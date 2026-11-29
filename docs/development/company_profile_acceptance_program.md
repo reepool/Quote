@@ -1,5 +1,9 @@
 # 公司画像分阶段验收计划
 
+2026-11-29 [6.GB离线工程完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-qualitative-core-policy-20261129/result.md)：显式v2定性主干/源拒绝反馈已接原四阶段，24新+7旧31用例通过，旧wire/Schema/默认及79研究501文件保持。程序不删数字/改业务/放宽源检查，受控原修订/终核/落盘可消费，坏数/单位/证据及无final仍拒；真实效果未测、0新模型/外传，不能宣称93.33%已提高或开启新20/100。GA最后API重载核验已通过、卡完成，正式失败保持。
+
+2026-11-29用户再次重启后，6.GA剩余部署核验通过：actual目录79家、20完整API投影含新增逐finding缺项与保存JSON相等，0模型/新任务，见[a-post-reload-verification](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-post-reload-verification.json)。GA卡全部收口而正式not_passed不改。继续[6.GB零调用主干策略修复](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-qualitative-core-policy-card.md)：针对4股单数字源拒绝连带丢描述及主业漏项，新增显式模型定性主干/数字不确定性策略，程序不猜改正文/放宽硬检查，先保存源和受控原链验证，真实效果未测不冒称95%/99%或新扩量。
+
 2026-11-29 [6.GA评估完成，正式未通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/result.md)：固定20全执行，完整自动稿437/440＝99.32%达到99%，但核心56/60＝93.33%低95%、三基础问完整17/20低首18/终19；3残留问题经A只在研究稿局部隔离，不回算自动。首读428/436/55核心仅诊断，实际补充220/219均全查，不凑400。98物理/3325098账本/0恢复/4066.187组秒/unknown费用，原401运行封存、旧分/原59保护。安全研究79股1966/2957、实际API安全内容/主要缺项可读；5股新增逐finding结构化gap仍需服务重载，未冒称完整HTTP相等。停止扩20/100，先针对有源候选消费/主要经营漏项改进，禁止换股稀释失败。
 
 2026-11-29新[6.GA完整自动20前瞻卡](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-complete-auto-prospective20-card.md)已由用户实施授权：当前版本两已实现策略、原两阶段完整自动层，固定20/60基础问，首发≥18、最终≥19、95%/99%及原分层底线/资源不降；首读诊断/A保护另列，旧FY/FZ不混分母。名单资格已排除实际旧run/旧checkpoint而非只看主DB，金融2银行/2证券/1含多类子业务金控不冒称未见独立保险集团。每股6000秒/100万/10物理含3恢复、组30600秒/2000万/200物理、并发4，已批既有模型/公开材料，0自动额外窗口或100/生产；准确实测进度见本卡，不用文档勾选作公司成绩。

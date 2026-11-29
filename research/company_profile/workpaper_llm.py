@@ -18,6 +18,7 @@ from .workpaper import (
     WorkpaperModelCall, bind_workpaper_draft, normalize_workpaper_draft,
     WORKPAPER_SUBJECT_INSTRUCTIONS,
     BUSINESS_ROLE_REVIEW_FLAG, BUSINESS_ROLE_REVIEW_POLICY, WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS,
+    BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS,
 )
 from .workpaper_sections import (
     SectionPacket, SectionSelection, build_section_packet,
@@ -51,7 +52,7 @@ def workpaper_processing_identity(
     subject_scope_limits: bool = False,
     business_role_review_policy: str | None = None,
 ) -> dict[str, Any]:
-    if business_role_review_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY):
+    if business_role_review_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY):
         raise ValueError("unknown workpaper business role review policy")
     if defer_review and not review:
         raise ValueError("deferred workpaper review requires an enabled review policy")
@@ -379,7 +380,7 @@ def run_workpaper(
 ) -> WorkpaperRun:
     """One selection and one company extraction, never eight per-element loops."""
     role_policy = processing_identity.get(BUSINESS_ROLE_REVIEW_FLAG)
-    if role_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY):
+    if role_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY):
         raise ValueError("unknown workpaper business role review policy")
     metric_format_policy = processing_identity.get(METRIC_FORMAT_FLAG)
     if metric_format_policy not in (None, *METRIC_FORMAT_POLICIES):
@@ -554,7 +555,8 @@ def run_workpaper(
                     **reading_targets,
                 },
                 instructions=EXTRACTION_INSTRUCTIONS + ("\n" + METRIC_FORMAT_INSTRUCTIONS if metric_format_policy else "") + ("\nThis is a supplemental reading: answer only targeted_reading questions from these original sections. Do not regenerate unrelated profile content. Keep required element keys; non-target elements have no facts and an explicit not-read-for-this-task limitation. Retain any remaining uncertainty; an answer does not establish exhaustive coverage." if enrichment else "")
-                + ("\n" + WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS if role_policy == BUSINESS_ROLE_REVIEW_POLICY else ""), response_model=WorkpaperDraftResponse,
+                + ("\n" + WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS if role_policy is not None else "")
+                + ("\n" + WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS if role_policy == BUSINESS_ROLE_QUALITATIVE_CORE_POLICY else ""), response_model=WorkpaperDraftResponse,
                 max_output_tokens=int(processing_identity.get("workpaper_max_output_tokens", 12_000)),
                 timeout_seconds=timeout,
                 **({"local_format_recovery": True} if automatic_format else {}),

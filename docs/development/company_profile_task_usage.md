@@ -1,8 +1,10 @@
 # 公司画像首读、复核与按需精读：日常命令
 
+后续新模型流程可显式选择`business_role_review_policy="source_business_roles.v2.qualitative-core"`，默认及旧v1不自动切换。它让模型优先保有源业务主干，数字不能可靠支持时可交不含该数字断言的定性说明/空metrics；仅新版本初核/修订收到程序源拒绝的技术反馈（不是原文证据）。不改变当前79画像、数值校验、读取API、来源或调用次数；本轮31项工程验证不证明模型真实提升，新的实际执行仍需有限授权，不能重开已结束计划。
+
 2026-11-29 6.GA新增20家安全研究稿已交同一研究根，现有79股1966条内容/2957指标；新增20家[人读版](../../data/research/company_profile_research_v1_20261123/twenty-reviewed-current-6ga-20261129.md)与[JSON](../../data/research/company_profile_research_v1_20261123/twenty-reviewed-current-6ga-20261129.json)保留来源/作者/复核/缺项。自动层99.32%准确率达到但核心93.33%/17基础完整未过正式验收，3条已知问题只在研究稿局部隔离，不回算自动。三股重要未交付及被拒原因已有实际API说明，不需重跑模型。
 
-本轮新增逐finding结构化缺项投影尚需正常服务重载，当前8000五股`information_gaps`细项与新本地投影不同，但全部20股事实/指标/来源/作者/当前版本与保存结果一致，已知坏记录不可见，主要缺项可读。管理员正常重启quote-system后，可从获准联网环境运行[只读完整核验脚本](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/verify_deployed_api.py)确认全profile相等；不触发模型/任务或追加处理窗口。详[实际HTTP结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-http-result.json)。下方旧59/20版本数字均保留其历史身份，不再代表当前总数。
+用户再次正常重启后，新增逐finding结构化缺项投影已实际生效，目录79家和全部20股完整API投影与保存JSON相等，见[重载后通过回执](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-post-reload-verification.json)。原[HTTP差异记录](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-http-result.json)保留其历史时点。只读[完整核验脚本](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/verify_deployed_api.py)不触发模型/任务或追加处理窗口。下方旧59/20版本数字均保留其历史身份，不再代表当前总数。
 
 运行服务已核验（6.FZ收尾）：用户于2026-11-29重启应用后，actual8000目录59股/1528内容/2371指标，两份新稿详情和批量结果与持久JSON完整相等，东航货品直销/贸易角色已可见，见[重启后回执](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-post-restart-verification.json)。此前重启权限失败留在[历史限制记录](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-service-load-limit.json)，当前阻塞已解除。GET画像和目录、POST批量查询均只读取保存数据，不触发模型/研究任务。
 

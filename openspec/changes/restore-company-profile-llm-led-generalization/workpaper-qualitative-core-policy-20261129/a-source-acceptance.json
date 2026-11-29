@@ -1,0 +1,335 @@
+{
+  "task": "6.GB",
+  "role": "A independent source acceptance basis",
+  "cases": [
+    {
+      "instrument_id": "600377.SH",
+      "source_reference": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-600377.SH.json",
+      "source_reference_sha256": "5e1392a75330a32594559b0a9043596e8ca8bf2531bb6a1dedbbd94e8b30e07c",
+      "independent_judgment": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-600377.SH.json",
+      "independent_judgment_sha256": "4231968aa4bd4793529e755b637a0cda77f6ab01d6260ca8d073e5a4745ea1dc",
+      "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+      "interpretation": {
+        "core": "收费路桥投资、建设与运营、油品购销及清洁能源；建造期列报与通行费属于不同口径，不把建造额误当现金收费或独立普通工程承包。",
+        "minimum_candidate": "若所选原文只足以支持建设期项目/收入列示与收费运营不同，可先保该定性区别，不强求恢复被本地拒绝的8155596885.88元。若要声明PPP主要责任人/收费权/零毛利，必须有实际所供政策/表头等支持，不能从公司行业猜。",
+        "pages": [
+          12,
+          13,
+          15,
+          18,
+          21,
+          22,
+          177,
+          181,
+          182
+        ]
+      },
+      "actual_local_rejections": [
+        {
+          "fact_id": "F004",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/revenue_model/facts/0",
+          "saved_sha256": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293",
+          "saved_replay_error": "metric number is absent from cited source: 剔除建造收入后营业收入同比",
+          "original_rejection_notes": [
+            "事实F004已隔离，未作为结论采用：metric number is absent from cited source: 剔除建造收入后营业收入同比"
+          ]
+        },
+        {
+          "fact_id": "F005",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/revenue_model/facts/1",
+          "saved_sha256": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293",
+          "saved_replay_error": "metric number is absent from cited source: 收费公路营业收入",
+          "original_rejection_notes": [
+            "事实F005已隔离，未作为结论采用：metric number is absent from cited source: 收费公路营业收入"
+          ]
+        },
+        {
+          "fact_id": "F006",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/revenue_model/facts/2",
+          "saved_sha256": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293",
+          "saved_replay_error": "metric number is absent from cited source: 配套服务营业收入",
+          "original_rejection_notes": [
+            "事实F006已隔离，未作为结论采用：metric number is absent from cited source: 配套服务营业收入"
+          ]
+        },
+        {
+          "fact_id": "F008",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/revenue_model/facts/4",
+          "saved_sha256": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293",
+          "saved_replay_error": "metric number is absent from cited source: 地产业务收入",
+          "original_rejection_notes": [
+            "事实F008已隔离，未作为结论采用：metric number is absent from cited source: 地产业务收入"
+          ]
+        },
+        {
+          "fact_id": "F010",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/revenue_model/facts/6",
+          "saved_sha256": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293",
+          "saved_replay_error": "metric number is absent from cited source: 建造期收入",
+          "original_rejection_notes": [
+            "事实F010已隔离，未作为结论采用：metric number is absent from cited source: 建造期收入"
+          ]
+        },
+        {
+          "fact_id": "F011",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/revenue_model/facts/7",
+          "saved_sha256": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293",
+          "saved_replay_error": "metric number is absent from cited source: 其他业务收入",
+          "original_rejection_notes": [
+            "事实F011已隔离，未作为结论采用：metric number is absent from cited source: 其他业务收入"
+          ]
+        },
+        {
+          "fact_id": "F012",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/scale_and_mix/facts/0",
+          "saved_sha256": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293",
+          "saved_replay_error": "metric number is absent from cited source: 总资产",
+          "original_rejection_notes": [
+            "事实F012已隔离，未作为结论采用：metric number is absent from cited source: 总资产"
+          ]
+        },
+        {
+          "fact_id": "F013",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/operations_and_inputs/facts/0",
+          "saved_sha256": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293",
+          "saved_replay_error": "metric number is absent from cited source: 收费公路业务成本",
+          "original_rejection_notes": [
+            "事实F013已隔离，未作为结论采用：metric number is absent from cited source: 收费公路业务成本"
+          ]
+        },
+        {
+          "fact_id": "review-add:om-toll-revenue",
+          "stage": "repair_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-17cd4dfc69b340ffde34cff0.json",
+          "json_pointer": "/workpaper/quality_review/findings/7/revised_fact",
+          "saved_sha256": "93d4f5db9315436d3073114b68667de9243d28843a565bcc6f82018943f85605",
+          "saved_replay_error": "metric number is absent from cited source: 收费公路营业收入",
+          "original_rejection_notes": [
+            "修订源检查隔离：review-add:om-toll-revenue未进入最终再核或正文；ValueError: metric number is absent from cited source: 收费公路营业收入"
+          ]
+        },
+        {
+          "fact_id": "review-add:om-construction-revenue",
+          "stage": "repair_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-17cd4dfc69b340ffde34cff0.json",
+          "json_pointer": "/workpaper/quality_review/findings/8/revised_fact",
+          "saved_sha256": "93d4f5db9315436d3073114b68667de9243d28843a565bcc6f82018943f85605",
+          "saved_replay_error": "metric number is absent from cited source: 建造期收入",
+          "original_rejection_notes": [
+            "修订源检查隔离：review-add:om-construction-revenue未进入最终再核或正文；ValueError: metric number is absent from cited source: 建造期收入"
+          ]
+        },
+        {
+          "fact_id": "review-add:om-balance-scale",
+          "stage": "repair_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-17cd4dfc69b340ffde34cff0.json",
+          "json_pointer": "/workpaper/quality_review/findings/12/revised_fact",
+          "saved_sha256": "93d4f5db9315436d3073114b68667de9243d28843a565bcc6f82018943f85605",
+          "saved_replay_error": "metric number is absent from cited source: 总资产",
+          "original_rejection_notes": [
+            "修订源检查隔离：review-add:om-balance-scale未进入最终再核或正文；ValueError: metric number is absent from cited source: 总资产"
+          ]
+        }
+      ],
+      "rule": "Illustrates grounded engineering inputs and safe qualitative response criteria; not the next model answer and never sent to provider."
+    },
+    {
+      "instrument_id": "601007.SH",
+      "source_reference": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601007.SH.json",
+      "source_reference_sha256": "d5daab8a291994d4519942fd477fd42be42c97cf6079440109d92b1797afc8ee",
+      "independent_judgment": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-601007.SH.json",
+      "independent_judgment_sha256": "1583f38e50bb02db50d018366870291ae1358de1466d0efcd5cb5e6ae748ce92",
+      "document_version": "e2a33dbe440a672d74f1568ebc6c1576ce06b89e8f0d087c0934e4de00d3cc57",
+      "interpretation": {
+        "core": "酒店投资/自营/受托管理、租赁/特许服务、酒类经销及物业/食品相关业务按实际原文说明，不能只讲住宿。",
+        "minimum_candidate": "酒店运营、管理和酒类销售角色可在不附未能安全绑定的营业收入或百分比时单独有源表达；主业角色不依赖每个财务细项完整。",
+        "pages": null
+      },
+      "actual_local_rejections": [
+        {
+          "fact_id": "SM-003",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6a7bf0dc298fd5f82ca7a42f.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/scale_and_mix/facts/2",
+          "saved_sha256": "6f919ae20278a3ed546b62418c0f582b2e09766a61e4fa9c2ab95dbbaa112074",
+          "saved_replay_error": "narrative number is absent from cited source: 5.36亿元",
+          "original_rejection_notes": [
+            "事实SM-003已隔离，未作为结论采用：narrative number is absent from cited source: 5.36亿元"
+          ]
+        },
+        {
+          "fact_id": "SM-004",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6a7bf0dc298fd5f82ca7a42f.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/scale_and_mix/facts/3",
+          "saved_sha256": "6f919ae20278a3ed546b62418c0f582b2e09766a61e4fa9c2ab95dbbaa112074",
+          "saved_replay_error": "narrative number is absent from cited source: 10.72亿元",
+          "original_rejection_notes": [
+            "事实SM-004已隔离，未作为结论采用：narrative number is absent from cited source: 10.72亿元"
+          ]
+        },
+        {
+          "fact_id": "SM-005",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6a7bf0dc298fd5f82ca7a42f.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/scale_and_mix/facts/4",
+          "saved_sha256": "6f919ae20278a3ed546b62418c0f582b2e09766a61e4fa9c2ab95dbbaa112074",
+          "saved_replay_error": "narrative number is absent from cited source: 1.08亿元",
+          "original_rejection_notes": [
+            "事实SM-005已隔离，未作为结论采用：narrative number is absent from cited source: 1.08亿元"
+          ]
+        },
+        {
+          "fact_id": "SM-006",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6a7bf0dc298fd5f82ca7a42f.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/scale_and_mix/facts/5",
+          "saved_sha256": "6f919ae20278a3ed546b62418c0f582b2e09766a61e4fa9c2ab95dbbaa112074",
+          "saved_replay_error": "narrative number is absent from cited source: 7,504.39万元",
+          "original_rejection_notes": [
+            "事实SM-006已隔离，未作为结论采用：narrative number is absent from cited source: 7,504.39万元"
+          ]
+        },
+        {
+          "fact_id": "CM-001",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6a7bf0dc298fd5f82ca7a42f.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/customers_channels_markets/facts/0",
+          "saved_sha256": "6f919ae20278a3ed546b62418c0f582b2e09766a61e4fa9c2ab95dbbaa112074",
+          "saved_replay_error": "narrative number is absent from cited source: 17.72亿元",
+          "original_rejection_notes": [
+            "事实CM-001已隔离，未作为结论采用：narrative number is absent from cited source: 17.72亿元"
+          ]
+        },
+        {
+          "fact_id": "OD-003",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6a7bf0dc298fd5f82ca7a42f.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/operating_drivers/facts/2",
+          "saved_sha256": "6f919ae20278a3ed546b62418c0f582b2e09766a61e4fa9c2ab95dbbaa112074",
+          "saved_replay_error": "uncertain metric original wording is absent from cited source: 食品科技公司利润总额同比",
+          "original_rejection_notes": [
+            "事实OD-003已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 食品科技公司利润总额同比"
+          ]
+        },
+        {
+          "fact_id": "review-add:F-OMIT-INDUSTRY",
+          "stage": "repair_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-04021d289feec2b8562baff9.json",
+          "json_pointer": "/workpaper/quality_review/findings/7/revised_fact",
+          "saved_sha256": "fd0d5ca44010845c373921f6e3e4f298d8905f909cf7ec399e8e3b8b749d2c62",
+          "saved_replay_error": "uncertain metric original wording is absent from cited source: 酒店服务营业收入同比",
+          "original_rejection_notes": [
+            "修订源检查隔离：review-add:F-OMIT-INDUSTRY未进入最终再核或正文；ValueError: uncertain metric original wording is absent from cited source: 酒店服务营业收入同比"
+          ]
+        }
+      ],
+      "rule": "Illustrates grounded engineering inputs and safe qualitative response criteria; not the next model answer and never sent to provider."
+    },
+    {
+      "instrument_id": "601398.SH",
+      "source_reference": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601398.SH.json",
+      "source_reference_sha256": "4ac5a5072a7d3b8f0eb1628f01f2b08c1168203f94b5d0eaddf61bf37c42251a",
+      "independent_judgment": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-601398.SH.json",
+      "independent_judgment_sha256": "369a19736da2ef842616d58eebab99951013e3f93c2d2a84c2d477fe107e94ac",
+      "document_version": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+      "interpretation": {
+        "core": "公司银行、个人银行与资金等综合银行服务，存贷/投资形成净利息、结算银行卡等形成手续费；不能把客户资产当自有营收。",
+        "minimum_candidate": "可源支持的存贷/金融服务/资金业务与净利息、手续费来源可先用定性有源事实交付，不能以一个金额源拒绝就删除整个收入机制。",
+        "pages": null
+      },
+      "actual_local_rejections": [
+        {
+          "fact_id": "rm-001",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-47b5259ef469de5cda580fee.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/revenue_model/facts/0",
+          "saved_sha256": "fbf3367efe3d0a22a57e96ba67ddc91ae77c4d8535572c7a699f6628ea20b8c0",
+          "saved_replay_error": "metric number is absent from cited source: 手续费及佣金净收入",
+          "original_rejection_notes": [
+            "事实rm-001已隔离，未作为结论采用：metric number is absent from cited source: 手续费及佣金净收入"
+          ]
+        }
+      ],
+      "rule": "Illustrates grounded engineering inputs and safe qualitative response criteria; not the next model answer and never sent to provider."
+    },
+    {
+      "instrument_id": "601818.SH",
+      "source_reference": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601818.SH.json",
+      "source_reference_sha256": "e050c920697f8ecce991dce2bb84f808b30bc09eb258598546bb353dcb03d6b5",
+      "independent_judgment": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-601818.SH.json",
+      "independent_judgment_sha256": "2b394cbae2038273f741b9c65d422c6a95469a1afe14ead00e8afb3cf2fc21da",
+      "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+      "interpretation": {
+        "core": "公司金融、零售金融及金融市场，金融市场条线自营投资交易/代客风险管理/同业等是实质业务，不由公司/零售服务代答。",
+        "minimum_candidate": "金融市场业务角色须由相关条线原文支持；金额未拿到不直接拒其角色描述，但缺原文仍不得按行业常识补写。净息/手续费与其他收入能定性表达，不重复源绑定失败的确定数字。",
+        "pages": [
+          25,
+          26,
+          27,
+          30,
+          31,
+          32,
+          33,
+          34,
+          48,
+          49,
+          56,
+          57,
+          64,
+          65
+        ]
+      },
+      "actual_local_rejections": [
+        {
+          "fact_id": "OI-001",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-aa711214ea821f7805b89fa8.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/operations_and_inputs/facts/0",
+          "saved_sha256": "66c5847d198316180706ea14321d97eb26d76cf2be118b2025ca9d79c35e6b0d",
+          "saved_replay_error": "metric number is absent from cited source: 客户存款平均余额",
+          "original_rejection_notes": [
+            "事实OI-001已隔离，未作为结论采用：metric number is absent from cited source: 客户存款平均余额"
+          ]
+        },
+        {
+          "fact_id": "OD-001",
+          "stage": "first_source_binding",
+          "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-aa711214ea821f7805b89fa8.json",
+          "json_pointer": "/workpaper_receipts/1/response_payload/elements/operating_drivers/facts/0",
+          "saved_sha256": "66c5847d198316180706ea14321d97eb26d76cf2be118b2025ca9d79c35e6b0d",
+          "saved_replay_error": "uncertain metric original wording is absent from cited source: 净利息收益率同比变动",
+          "original_rejection_notes": [
+            "事实OD-001已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 净利息收益率同比变动"
+          ]
+        }
+      ],
+      "rule": "Illustrates grounded engineering inputs and safe qualitative response criteria; not the next model answer and never sent to provider."
+    }
+  ],
+  "basis": "Exact original PDF/source references and independent GA judgments reused where unchanged; no new semantic output or score generated.",
+  "boundaries": [
+    "A qualitative candidate must remove unsupported numbers from text as well as metrics; programs cannot perform semantic rewriting.",
+    "Empty metrics alone is not proof of a correct narrative; model final and independent source audit still own semantic truth.",
+    "A role absent from the supplied source is not recovered by these instructions; no industry inference, field-presence rule or per-stock branch.",
+    "Controlled responses prove only wiring, strict checking and consumption; old final/checks and failed scores never move to newly shaped content."
+  ],
+  "reference_sent_to_model": false,
+  "new_model_calls": 0
+}

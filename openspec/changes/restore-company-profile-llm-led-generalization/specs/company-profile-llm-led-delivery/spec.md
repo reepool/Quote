@@ -2,6 +2,15 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: An explicit model policy preserves sourced qualitative core when numbers cannot bind
+An explicitly selected qualitative-core business-role policy MUST prioritize source-supported material businesses, products/services and earning roles across the original extraction, initial review, one bounded repair and final verification. When a numeric assertion cannot be safely sourced or standardized, the model MAY return a narrower supported qualitative assertion with empty metrics, but MUST also omit unsupported numeric assertions/comparisons from its text. It MUST NOT guess precision, unit, subject, period or direction, infer trade from cost alone, or disguise a known false assertion as unknown. Programs MUST NOT automatically delete numeric fields/text or weaken type/source hard constraints to accept a rejected fact. A repaired assertion still requires its own content-bound final verification. Optional numeric completeness and supply-chain details MUST NOT displace a supported basic business description.
+
+#### Scenario: A model repair would otherwise repeat a locally rejected amount
+- **WHEN** the explicit new policy receives existing program-generated source-rejection diagnostics during initial review or repair
+- **THEN** those diagnostics MUST be marked untrusted technical feedback rather than source evidence, and only supplied original material may support a narrower qualitative response or faithful source-native value/qualifier
+- **AND** arbitrary notes, independent A references/use decisions and unrelated private data MUST NOT be inserted; the existing response schema, call count, source checking and old absent/v1 request behavior remain unchanged
+- **AND** controlled saved-material tests establish wiring and safe consumption, not real model improvement, a rewritten failed score or new paid-run/production authority
+
 ### Requirement: Rejected invisible candidates disclose concrete reading gaps
 The original workpaper delivery projection MUST expose a concrete information gap when a real existing fact or revised candidate is rejected, verification fails or remains quarantined/unresolved and its fact slot is no longer visible. The gap MUST identify the element/fact, reason, original model finding and available evidence references, without restoring rejected text/metrics or treating local validation as a model source verdict. An actually visible independently accepted fact or final-accepted repair MUST NOT receive a false rejected-fact gap. Historical active/superseded reading semantics remain in the original reader, and ordinary reads MUST NOT start another model call. Such post-run disclosure corrections MUST NOT rewrite sealed automatic content or evaluation scores.
 

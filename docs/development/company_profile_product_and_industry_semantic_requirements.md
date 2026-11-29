@@ -7,6 +7,8 @@
 
 ## 0. 文档权威关系
 
+2026-11-29继续优化（6.GB）：原79研究/API部署已核一致，后续抽取应由LLM先保有源主要业务、产品服务和赚钱角色，不能因可选数字无法安全绑定就放弃基本描述。新的显式定性主干策略允许模型返回不含不受支持数字的较窄断言及空metrics，程序不能自动删数字/猜改正文/放宽源硬检查，修订仍需自己的终核。默认旧策略保持，零调用工程验证不算真实召回改善，GA失败不改分；实物与边界见[6.GB结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-qualitative-core-policy-20261129/result.md)。
+
 2026-11-29用户已明确授权[6.GA一次新20前瞻完整自动流程验收](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-complete-auto-prospective20-card.md)：按已批准§5.1完整自动层评分，四类各5、沪深各9/北2，先冻结来源/资格/独立主干参考/版本/资源再发送。原59研究交付/旧失败保护，不因本次授权放行100或生产；供应链与普通补充可缺，实质主要赚钱角色与已知错误仍须核清。
 
 2026-11-29用户批准的后续合同采用完整自动流程作为首次质量验收对象：低成本首读→高阶源核→合同内一次必要合并修订/终核，均须发生在A人工答案/安全限制之前；首读继续交待核稿并完整报告准确率、错误与遗漏，作为诊断而非另设99%前置。最终自动交付已审准确率≥99%、核心宏召回≥95%、已知错误零外放和原公司可用/分层/补救/资源条件保持；仅之后冻结的合同适用，6.FY及旧失败不回算。当前实施[6.FZ四份已见材料策略验证](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-automatic-delivery-check-card.md)，没有新20/100或生产运行授权。

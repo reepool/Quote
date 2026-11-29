@@ -1,0 +1,24 @@
+{
+  "task": "6.GA",
+  "state": "complete_after_user_service_restart",
+  "user_restart_reported": true,
+  "command": "bash scripts/quote_dev_env.sh /home/python/miniconda3/envs/Quote/bin/python openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/verify_deployed_api.py",
+  "execution_environment": "approved network environment, require_escalated",
+  "result": {
+    "state": "passed",
+    "companies": 79,
+    "checked_profiles": 20,
+    "status_codes": [200, 200],
+    "full_profiles_equal": true,
+    "new_model_calls": 0,
+    "research_tasks_submitted": 0
+  },
+  "projection_gap_reload_pending": false,
+  "previous_gap_only_HTTP_differences_resolved": true,
+  "service_restarted_by_agent": false,
+  "original_failed_acceptance_changed": false,
+  "formal_acceptance": "not_passed, unchanged",
+  "new20_or100_or_production_started": false,
+  "raw_HTTP_bodies_retained": false,
+  "note": "Deployment/content equality only; not a new semantic-quality score. Original a-http-result/a-final-close retain their pre-reload limitations."
+}

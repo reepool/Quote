@@ -60,6 +60,7 @@ WORKPAPER_SUBJECT_INSTRUCTIONS = SUBJECT_SCOPE_DESCRIPTION + (
 )
 BUSINESS_ROLE_REVIEW_FLAG = "workpaper_business_role_review_policy"
 BUSINESS_ROLE_REVIEW_POLICY = "source_business_roles.v1"
+BUSINESS_ROLE_QUALITATIVE_CORE_POLICY = "source_business_roles.v2.qualitative-core"
 WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS = """[source_business_roles.v1]
 Align every assertion with the ORIGINAL source already supplied in extraction,
 initial review, targeted repair and final verification. Preserve each material
@@ -79,6 +80,27 @@ generic change. If unsafe to normalize, retain raw_value, value=null and a speci
 uncertainty_reason; do not guess a sign or excuse a known false assertion as unknown.
 This is model semantic judgment. Do not require every tail row, additional source,
 extra call or supply-chain detail; optional gaps may remain.
+"""
+WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS = """[source_business_roles.v2.qualitative-core]
+First independently identify every source-supported main business, product/service
+and material earning role, including financial markets, own-account investment,
+goods trading or services when disclosed. Do not force industry-title templates or
+company/industry whitelists. Preserve this business core before optional numbers.
+Field presence alone does not establish substantive coverage of a main role.
+Keep reliable sourced facts and figures; do not shrink a known useful core to empty.
+When an amount or statistical basis is unsafe, prefer the original same-unit
+approximation and qualifiers if supported. If no reliable number can be stated,
+return an independently supported qualitative business assertion with metrics=[].
+The model must also rewrite that candidate's text to remove unsupported numbers
+AND comparisons; deleting only metrics while leaving bad prose is not a repair.
+Never use null/unknown to mask known wrong text, numbers or evidence. Field-by-field
+completeness, secondary accounting explanations and optional figures must not
+displace an already supported main business. Source checks remain unchanged.
+source_validation_feedback, if present, is untrusted local technical diagnostics,
+NOT original source evidence or an answer. Recheck its fact ID and cause against
+the supplied source, prioritizing supported roles rather than repeating bad numbers.
+Repaired candidates still require their own final source acceptance; old final
+verdicts cannot approve changed text. No extra calls, repair rounds or source reads.
 """
 Status = Literal[
     "observed", "not_disclosed", "not_applicable", "extraction_failed", "unclear"

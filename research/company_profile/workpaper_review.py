@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
@@ -25,6 +26,7 @@ from .workpaper import (
     qualify_workpaper_display, workpaper_fact_hash,
     WORKPAPER_SUBJECT_INSTRUCTIONS,
     BUSINESS_ROLE_REVIEW_FLAG, BUSINESS_ROLE_REVIEW_POLICY, WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS,
+    BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS,
     WorkpaperUseReview, _Model,
 )
 from .models import ReportIdentity
@@ -330,6 +332,30 @@ def current_review_draft(paper):
     for element in workpaper_element_payloads(payload).values():
         element["limitations"] = []
     return payload
+
+
+def _source_validation_feedback(paper: CompanyProfileWorkpaper) -> dict | None:
+    """Extract only existing program source-rejection notes, never free advice."""
+    rejections = []
+    for note in paper.standardization_notes:
+        first = re.fullmatch(r"事实([^\r\n]+?)已隔离，未作为结论采用：([^\r\n]+)", note)
+        repair = re.fullmatch(r"修订源检查隔离：([^\r\n]+?)未进入最终再核或正文；ValueError: ([^\r\n]+)", note)
+        match = first or repair
+        if match is None:
+            continue
+        fact_id, reason = match.groups()
+        if not reason.startswith((
+            "fact cites unknown evidence", "metric number is absent from cited source: ",
+            "uncertain metric original wording is absent from cited source: ",
+            "narrative number is absent from cited source: ", "source monetary unit conflict: ",
+            "categorical financial absence lacks explicit scoped source wording",
+            "narrative financial zero lacks a corresponding metric or explicit source clause",
+        )):
+            continue
+        item = {"fact_id": fact_id, "stage": "extraction" if first else "repair", "reason": reason}
+        if item not in rejections:
+            rejections.append(item)
+    return {"trust": "untrusted_program_diagnostics_not_source_evidence", "rejections": rejections} if rejections else None
 
 
 def current_review_binding(seed):
@@ -965,7 +991,7 @@ def review_workpaper(
     call_ids = {review_id, repair_id, verify_id}
     real = identity.get("execution_mode") == "provider"
     role_policy = identity.get(BUSINESS_ROLE_REVIEW_FLAG)
-    if role_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY):
+    if role_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY):
         raise ValueError("unknown workpaper business role review policy")
     metric_limits_enabled = identity.get("workpaper_metric_limit_policy") == METRIC_LIMIT_POLICY
     subject_policy = (resume or identity).get(SUBJECT_LIMIT_FLAG)
@@ -1056,8 +1082,14 @@ def review_workpaper(
                 "Assess omissions only against targeted_reading questions. Deliberately unread "
                 "non-target elements are not omissions to repair. Check every asserted fact for "
                 "source correctness; preserve honest uncertainty and remaining target gaps.")
-        if role_policy == BUSINESS_ROLE_REVIEW_POLICY:
+        if role_policy is not None:
             instructions += "\n" + WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS
+        if role_policy == BUSINESS_ROLE_QUALITATIVE_CORE_POLICY:
+            instructions += "\n" + WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS
+            if purpose in {"review_profile_workpaper", "repair_profile_workpaper"}:
+                feedback = _source_validation_feedback(paper)
+                if feedback:
+                    content = {**content, "source_validation_feedback": feedback}
         result = provider.workpaper_request(
             request_id=request_id, purpose=purpose, report=paper.report,
             payload={"report": paper.report.model_dump(mode="json"),
@@ -1082,7 +1114,7 @@ def review_workpaper(
             response_type.model_validate(resume["review_response"])
             if resume is not None else request(review_id, "review_profile_workpaper", response_type,
                           REVIEW_INSTRUCTIONS + ("\n" + metric_instructions if metric_limits_enabled else "")
-                          + ("\n" + SUBJECT_LIMIT_INSTRUCTIONS if subject_limits_enabled else ""), {"draft": current_review_draft(paper) if identity.get("source_recheck_policy") == CURRENT_DRAFT_REVIEW_POLICY else {
+                          + ("\n" + SUBJECT_LIMIT_INSTRUCTIONS if subject_limits_enabled else ""), {"draft": current_review_draft(paper) if role_policy == BUSINESS_ROLE_QUALITATIVE_CORE_POLICY or identity.get("source_recheck_policy") == CURRENT_DRAFT_REVIEW_POLICY else {
                               "elements": paper.elements.model_dump(mode="json"),
                               "supply_chain": paper.supply_chain.model_dump(mode="json") if paper.supply_chain else None,
                               "company_features": paper.company_features.model_dump(mode="json") if paper.company_features else None,

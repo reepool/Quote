@@ -1,5 +1,9 @@
 # 公司画像交付路径与开发任务卡
 
+6.GB零调用修复已完成：显式`source_business_roles.v2.qualitative-core`及仅程序源拒绝的不可信反馈到原四阶段，31直接/兼容验证通过；旧默认/v1不切、原79数据/API及旧分保持。真实语义效果未测，不为此再派离线准备轮或新20；后续有界真实验证须独立冻结具体问题/预算授权，按“有源主干是否实际恢复、主要角色是否少漏”评价。结果/清理与隔离Git见[同卡结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-qualitative-core-policy-20261129/result.md)，不追可选数字/供应链全齐，不放松硬约束。
+
+当前执行[6.GB有源主干优先/数字不确定性零调用修复](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-qualitative-core-policy-card.md)，接续用户“已经重启、继续”。6.GA完整API已实际核验且整卡结束，正式失败保留；不重开20/100。A冻结原4股原因及新显式模型策略，B沿四阶段原owner实施/小型直接验证，默认旧身份不切；程序不自动删数字/重写正文，无法可靠取数时由模型产有源定性业务、修订仍需自己的终核。0新真实模型/外传，旧79/501文件及成绩保护，前后清本人临时物、必要证据一套及隔离Git同卡收口。
+
 6.GA固定20真实运行和独立评估已结束，[结果正式未通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/result.md)：自动准确率99.32%达到，但核心93.33%/17基础完整未过，不再增加公司或启动100。原writer交20安全研究稿，当前79股1966/2957，API事实/主要缺项可读，原59保持；组后只修原投影21行缺项透明度P1，13+35相关验证通过，不当召回提高。完整逐finding结构化gap尚需服务重载验证，保原失败/未完成边界；必要证据一套后清临时库/重复导出/脚本并隔离Git，下一只处理有据候选消费和主业漏项共性原因，不逐字段付费补齐。
 
 当前执行[6.GA完整自动流程二十家前瞻验收](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-complete-auto-prospective20-card.md)，用户已合并授权名单/源参考/代码预算冻结、原入口一次整组运行及独审裁决。A源先行与独审，B连续原TaskService两阶段同累计预算；三方并行读源，先就绪首四可开、未读源不派发。整组冻结后不热修/换股/追加窗，到20给明确通过或失败，只有达到原§5.1标准才准备100，不启生产。原59/459文件、20既有dirty和旧分保护，前序无用垃圾已核清、本卡末端必要一套后清本人产物，普通Git只本人增量。

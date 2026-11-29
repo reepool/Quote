@@ -1,0 +1,33 @@
+{
+  "task": "6.GB",
+  "state": "offline_engineering_complete",
+  "overall_card_complete": true,
+  "preceding_GA_card": "complete after user restart; original formal evaluation still not_passed",
+  "real_semantic_effect": "unmeasured; no recovered-company or new95/99 claim",
+  "checks": {
+    "GA_actual79_catalog_full20_profiles_equal_persisted": true,
+    "old79_data_files_unchanged": 501,
+    "original_GA401_unchanged": true,
+    "tests": 31,
+    "strict": "passed",
+    "diff_check": "passed",
+    "review_blocking": 0
+  },
+  "real_model_calls": 0,
+  "new_company_runs": 0,
+  "external_transfers": 0,
+  "service_restarts_by_agent": 0,
+  "shared_configuration_changed": false,
+  "cleanup": {
+    "A_root": "/home/python/Quote/data/QuoteBak/company-profile-6ga-http-close-fb9HZzLc",
+    "A_regular_files": 21,
+    "A_file_bytes_removed": 4722356,
+    "B_file_bytes_removed": 2826314,
+    "preserved": "One authority baseline/selfcheck/source-acceptance/result set; no raw model/data changes. Old public PDFs/effective caches and original failed results retained.",
+    "recoverability": "Deleted only regenerable private test artifacts, duplicates and one-shot scripts/document snapshots; no user data or historical worktree removed"
+  },
+  "existing_dirty_count": 20,
+  "existing_dirty_not_submitted_or_reverted": true,
+  "git": "Isolated task source/test/docs and post-reload closure staged; normal commit/push follow, no history rewrite",
+  "next": "No automatic paid trial or20/100. Any real-effect validation needs its own bounded hypothesis/contract/resources and explicit authority."
+}

@@ -1,0 +1,328 @@
+{
+  "task": "6.GB",
+  "role": "B",
+  "state": "offline_engineering_complete_pending_A_acceptance",
+  "card": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/company-profile-qualitative-core-policy-card.md",
+  "scope": "Only three allowed workpaper modules, one new unit test and b-* evidence. No commit/push.",
+  "business_gap": {
+    "GA_accuracy": "437/440=99.32%",
+    "GA_core": "56/60=93.33%",
+    "basic_complete": "17/20",
+    "new_semantic_effect": "unmeasured",
+    "score_changes": 0
+  },
+  "increment_not_from_zero": "Existing REPAIR_INSTRUCTIONS/VERIFY_INSTRUCTIONS already prefer supported narrowed core assertions. New opt-in v2 carries the same qualitative-core priority explicitly through all four stages and returns existing program rejection ID/cause to initial review and repair. No automatic text/metric removal or new semantic checker.",
+  "policy": {
+    "flag": "workpaper_business_role_review_policy",
+    "value": "source_business_roles.v2.qualitative-core",
+    "constant": "BUSINESS_ROLE_QUALITATIVE_CORE_POLICY",
+    "default_changed": false,
+    "factory_example": "workpaper_processing_identity(..., business_role_review_policy=BUSINESS_ROLE_QUALITATIVE_CORE_POLICY)",
+    "feedback_field": "source_validation_feedback",
+    "feedback_trust": "untrusted_program_diagnostics_not_source_evidence",
+    "feedback_only": "Existing exact program source-rejection notes; no field absent actual program note; no arbitrary limitations, A decisions or old quality_review; diagnostics never create repair targets"
+  },
+  "final_source_test_sha256": {
+    "research/company_profile/workpaper.py": "1ce4382a3838cc5c3505a732d5616822e308e9153f16fdef26ec5fb880f2c238",
+    "research/company_profile/workpaper_llm.py": "1a406f2279001d2f169d5eafa542a57e1af05ed39a4238e8dcafbc80a8a465dc",
+    "research/company_profile/workpaper_review.py": "7be6dc221f591d9178e2fcc8a1a84c97565d336cdb9290c91df112a0da3dae5e",
+    "tests/unit/test_research/test_company_profile_qualitative_core_policy.py": "66e2381395447386602cab659eacd7280ef64cc7f70afd5c26b6515b97450bdb",
+    "tests/unit/test_research/test_company_profile_business_role_review_policy.py": "d016027aa5ba96657f436ed4966f1e14d32f1a4316e3a78d7ca8415002d2035f"
+  },
+  "baseline_sha256": "e8d1cc37b83a926250d9b4ac6b3dbe22adf6860a6b3d9142599fb5df6c2adae2",
+  "wire_proof": {
+    "transport": "ScriptedTransport through existing common gateway; all network resolution/connections denied",
+    "controlled_sends_per_complete_pipeline": 5,
+    "physical_model_sends": 0,
+    "stages": [
+      "selection",
+      "extraction",
+      "initial",
+      "repair",
+      "final"
+    ],
+    "payload_sha256": [
+      "dbafa76647cbdec79396b63ff6517d5606ae3b79a70cfdc0508306137c74d017",
+      "c20b779f48178ff4315bfc4bfd20e80702df3212314022f0081ee1f6a3fecd61",
+      "2bdce55b5552918f32833ac63753ea8c1632922382e00de795038d8031c0cc56",
+      "ff9bbecb3a7d021ad4acf40a4d703d40b0ef92b0d9351dc81d611d2204b6b513",
+      "993df9cfdfb10b2d9d1b3757640f2013ae6ab20fad3409e34a2a93baa598ce90"
+    ],
+    "feedback_stages": [
+      2,
+      3
+    ],
+    "feedback": {
+      "trust": "untrusted_program_diagnostics_not_source_evidence",
+      "rejections": [
+        {
+          "fact_id": "rejected-role",
+          "stage": "extraction",
+          "reason": "metric number is absent from cited source: 商品购销收入"
+        }
+      ]
+    },
+    "repair_targets": [
+      "review-add:missing-role"
+    ],
+    "unchanged": "v1/none full wire hashes and default identity exact against pre-edit capture; response Schema exact against 6FY; selection source/call count unchanged"
+  },
+  "saved_four_actual_notes": [
+    {
+      "instrument_id": "600377.SH",
+      "fact_id": "F004",
+      "cause": "metric number is absent from cited source: 剔除建造收入后营业收入同比",
+      "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+      "sha256": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293",
+      "pointer": "/workpaper_receipts/1/response_payload/elements/revenue_model/facts/0"
+    },
+    {
+      "instrument_id": "601398.SH",
+      "fact_id": "rm-001",
+      "cause": "metric number is absent from cited source: 手续费及佣金净收入",
+      "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-47b5259ef469de5cda580fee.json",
+      "sha256": "fbf3367efe3d0a22a57e96ba67ddc91ae77c4d8535572c7a699f6628ea20b8c0",
+      "pointer": "/workpaper_receipts/1/response_payload/elements/revenue_model/facts/0"
+    },
+    {
+      "instrument_id": "601818.SH",
+      "fact_id": "OI-001",
+      "cause": "metric number is absent from cited source: 客户存款平均余额",
+      "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-aa711214ea821f7805b89fa8.json",
+      "sha256": "66c5847d198316180706ea14321d97eb26d76cf2be118b2025ca9d79c35e6b0d",
+      "pointer": "/workpaper_receipts/1/response_payload/elements/operations_and_inputs/facts/0"
+    },
+    {
+      "instrument_id": "601007.SH",
+      "fact_id": "SM-003",
+      "cause": "narrative number is absent from cited source: 5.36亿元",
+      "saved_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6a7bf0dc298fd5f82ca7a42f.json",
+      "sha256": "6f919ae20278a3ed546b62418c0f582b2e09766a61e4fa9c2ab95dbbaa112074",
+      "pointer": "/workpaper_receipts/1/response_payload/elements/scale_and_mix/facts/2"
+    }
+  ],
+  "controlled_boundary": {
+    "positive": "Complete original saved ICBC initial review (all findings), full saved repair with one explicit qualitative revenue-role replacement and new controlled final verdicts; original writer/query/export/new-instance persist one nonempty sourced business assertion with metrics=[]",
+    "old_final": "Actual old accepted quality_review carried locally; new unavailable/rejected/wrong-ID final cannot promote changed candidate and old review is absent from wire",
+    "wrong_prose": "metrics=[] plus locatable838,270 wrongly attributed to fee income passes literal source check, reaches final and is explicitly rejected by CONTROLLED final. Program does not judge full economic semantics",
+    "hard_checks": "Unsupported narrative number/metric number, unambiguous same-table monetary-unit conflict, unknown evidence and known-wrong-null all remain rejected without final promotion",
+    "limits": "Scripted repair/final are explicit controlled substitutes, not new real model recovery or95/99 measurement. First-reading correct core remains nonempty. Material-role recall and convergence still need future separately authorized real evaluation."
+  },
+  "verification": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 15.335,
+    "command": "source /home/python/Quote/scripts/quote_dev_env.sh; /home/python/miniconda3/envs/Quote/bin/python -m pytest -q tests/unit/test_research/test_company_profile_qualitative_core_policy.py tests/unit/test_research/test_company_profile_business_role_review_policy.py --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6gb-b-5YJHPtDL/pytest-union -o cache_dir=/home/python/Quote/data/QuoteBak/company-profile-6gb-b-5YJHPtDL/cache --junitxml=/home/python/Quote/data/QuoteBak/company-profile-6gb-b-5YJHPtDL/junit.xml",
+    "cases": [
+      {
+        "name": "test_saved_four_rejection_ids_causes_and_unchanged_source_check[600377.SH]",
+        "seconds": "0.408"
+      },
+      {
+        "name": "test_saved_four_rejection_ids_causes_and_unchanged_source_check[601007.SH]",
+        "seconds": "0.149"
+      },
+      {
+        "name": "test_saved_four_rejection_ids_causes_and_unchanged_source_check[601398.SH]",
+        "seconds": "0.283"
+      },
+      {
+        "name": "test_saved_four_rejection_ids_causes_and_unchanged_source_check[601818.SH]",
+        "seconds": "0.250"
+      },
+      {
+        "name": "test_feedback_is_opt_in_and_omitted_without_real_program_note[None]",
+        "seconds": "0.116"
+      },
+      {
+        "name": "test_feedback_is_opt_in_and_omitted_without_real_program_note[source_business_roles.v1]",
+        "seconds": "0.116"
+      },
+      {
+        "name": "test_feedback_is_opt_in_and_omitted_without_real_program_note[source_business_roles.v2.qualitative-core]",
+        "seconds": "0.116"
+      },
+      {
+        "name": "test_saved_full_review_controlled_qualitative_repair_needs_own_final_and_persists[accepted]",
+        "seconds": "1.749"
+      },
+      {
+        "name": "test_saved_full_review_controlled_qualitative_repair_needs_own_final_and_persists[rejected]",
+        "seconds": "0.608"
+      },
+      {
+        "name": "test_saved_full_review_controlled_qualitative_repair_needs_own_final_and_persists[unavailable]",
+        "seconds": "0.585"
+      },
+      {
+        "name": "test_saved_full_review_controlled_qualitative_repair_needs_own_final_and_persists[wrong_id]",
+        "seconds": "0.542"
+      },
+      {
+        "name": "test_v2_keeps_original_number_unit_evidence_and_null_hard_constraints[bad_prose]",
+        "seconds": "0.507"
+      },
+      {
+        "name": "test_v2_keeps_original_number_unit_evidence_and_null_hard_constraints[bad_amount]",
+        "seconds": "0.516"
+      },
+      {
+        "name": "test_v2_keeps_original_number_unit_evidence_and_null_hard_constraints[unknown_evidence]",
+        "seconds": "0.483"
+      },
+      {
+        "name": "test_v2_keeps_original_number_unit_evidence_and_null_hard_constraints[known_wrong_null]",
+        "seconds": "0.507"
+      },
+      {
+        "name": "test_v2_keeps_unambiguous_same_table_monetary_unit_conflict_rejected",
+        "seconds": "0.108"
+      },
+      {
+        "name": "test_empty_metrics_do_not_let_locatable_but_wrong_numeric_prose_escape_final",
+        "seconds": "0.566"
+      },
+      {
+        "name": "test_small_actual_four_stage_wire_and_only_program_rejections",
+        "seconds": "0.601"
+      },
+      {
+        "name": "test_legacy_full_wire_hashes_and_identity_are_exact[False-none]",
+        "seconds": "0.652"
+      },
+      {
+        "name": "test_legacy_full_wire_hashes_and_identity_are_exact[True-v1]",
+        "seconds": "0.751"
+      },
+      {
+        "name": "test_unknown_policy_rejected_before_factory_or_wire[source_business_roles.v2]",
+        "seconds": "0.107"
+      },
+      {
+        "name": "test_unknown_policy_rejected_before_factory_or_wire[]",
+        "seconds": "0.108"
+      },
+      {
+        "name": "test_unknown_policy_rejected_before_factory_or_wire[False]",
+        "seconds": "0.107"
+      },
+      {
+        "name": "test_unknown_policy_rejected_before_factory_or_wire[source_business_roles.v3]",
+        "seconds": "0.124"
+      },
+      {
+        "name": "test_actual_four_stage_messages_and_schemas_use_only_explicit_role_policy[False]",
+        "seconds": "0.685"
+      },
+      {
+        "name": "test_actual_four_stage_messages_and_schemas_use_only_explicit_role_policy[True]",
+        "seconds": "0.709"
+      },
+      {
+        "name": "test_default_identity_hash_serialization_and_runtime_policy_do_not_mix",
+        "seconds": "0.099"
+      },
+      {
+        "name": "test_new_policy_cannot_change_unflagged_outputs_or_payloads",
+        "seconds": "1.078"
+      },
+      {
+        "name": "test_unknown_role_policy_rejects_before_request_at_factory_and_both_callers[source_business_roles.v2]",
+        "seconds": "0.108"
+      },
+      {
+        "name": "test_unknown_role_policy_rejects_before_request_at_factory_and_both_callers[]",
+        "seconds": "0.108"
+      },
+      {
+        "name": "test_unknown_role_policy_rejects_before_request_at_factory_and_both_callers[False]",
+        "seconds": "0.108"
+      }
+    ],
+    "strict": "openspec validate restore-company-profile-llm-led-generalization --strict: valid",
+    "diff_check": "git diff --check -- the three allowed source files: exit0 (read-only)",
+    "earlier_runs": [
+      "Initial pytest launch with -p no:cacheprovider: exit4; strict cache_dir option requires cache plugin; corrected command only, no product change",
+      "Initial direct23:22pass/1 negative-fixture failure; ICBC multi-source pack includes multiple unit magnitudes, so no unique unit mismatch. Replaced test with existing unambiguous same-table unit fixture; never changed source checker",
+      "Small actual wire first7pass; revised23pass; final necessary union31pass"
+    ],
+    "reused_6FY": "Unchanged numeric-format implementation/exact102-check evidence reused; no broad numeric/PDF replay. Old business-role direct test hash d016027aa5ba96657f436ed4966f1e14d32f1a4316e3a78d7ca8415002d2035f preserved."
+  },
+  "finite_review": {
+    "blocking_remaining": [],
+    "A_class_fixed": "No new product blocker found; tested source/identity/promotion boundaries. Wrong-unit initial failure was an ambiguous negative test, not a validator fix",
+    "B_nonblocking": "None expanded",
+    "C_unrelated": "20 existing dirty and all parallel A docs/tasks remain owned by others",
+    "all_original_workpaper_definitions_unchanged": true
+  },
+  "protection": {
+    "baseline_head_from_A": "4ddb2291",
+    "all_baseline_files": 1396,
+    "changed_protected_files": [],
+    "seals": {
+      "GA401": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-original-run-seal.json",
+        "sha256": "d5cd387ad4980c49f72220551b980cac813023bcb29de7001519aeda4000ffb2",
+        "files": 401,
+        "mismatches": []
+      },
+      "FY393": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/a-original-run-seal.json",
+        "sha256": "32ee0bbbe60442066025af82af34a13a25a0afa0d1219e6c6e00c45e323f4f6b",
+        "files": 393,
+        "mismatches": []
+      },
+      "FZ79": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-original-run-seal.json",
+        "sha256": "c0526c12ee0c38b4857ecb40214a17eb5fdcf261b666e8a2b3b5517b2d1f5288",
+        "files": 79,
+        "mismatches": []
+      }
+    },
+    "research_files": 501,
+    "research_content_sha256": "46de1f8e53dab42a08b0b4784e9317376c97868f8ae4267c4d56f0d83fbb9ee1",
+    "forbidden_sources_unchanged": {
+      "research/company_profile/runtime.py": "079f398bb0b635e6f927d54be819532653696b330d721162156d9790d69c50c4",
+      "research/company_profile/reads.py": "245a6cab3d784c242263db5757512fb9b1218bfae771eef29bfe810465b68135",
+      "research/company_profile/workpaper_metric_format.py": "cbec8943722bfa05c4bf88a770f1cddba64225fbf2d894471be896a93d755df4"
+    },
+    "parallel_baseline_changes": [
+      "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md"
+    ],
+    "attribution": "A independently updated docs/tasks while B only wrote allowed files; baseline tracked dirty core/test files untouched",
+    "API_reuse": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-post-reload-verification.json",
+      "sha256": "7e5e3d3a09298a8bbf91fdfb9f1073a837a40e7245803b50b0cfca19789e9142",
+      "note": "A already passed catalog79 and complete20 profiles; B made no HTTP request, deployment or service change"
+    }
+  },
+  "resources": {
+    "real_model_calls": 0,
+    "probes": 0,
+    "external_transfers": 0,
+    "new_company_runs": 0,
+    "new_model_usage": 0,
+    "paid_cost": 0,
+    "production_writes": 0,
+    "git_mutations": 0,
+    "controlled_attempts": "Only scripted HTTP/local providers; mock budget counters are not real paid calls"
+  },
+  "cleanup": {
+    "preclean": {
+      "own_old_roots_found": 0,
+      "deleted_bytes": 0,
+      "protected": "Unknown/parallel roots, GA401/79root, FY/FZ, PDF/cache and all existing dirty files"
+    },
+    "private_root": "/home/python/Quote/data/QuoteBak/company-profile-6gb-b-5YJHPtDL",
+    "state": "complete: exact private root removed after preserving one authority evidence set; no dependency or active test remains",
+    "removed_private_file_count": 34,
+    "removed_private_file_bytes": 2810066,
+    "removed_own_one_shot_scripts": ["b-capture-baseline.py", "b-finalize.py"],
+    "removed_script_bytes": 16248,
+    "total_removed_file_content_bytes": 2826314,
+    "measurement": "Sum of file content bytes, excluding directory/symlink metadata; not a filesystem allocated-space claim",
+    "retained": ["b-baseline.json", "b-self-check.json", "the new direct unit test and three source edits"],
+    "recovery": "Deleted items are regenerable test JSON/export/cache/JUnit and one-shot helpers; no user data, PDF/cache asset, frozen original or parallel root deleted"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "task": "6.GB",
+  "state": "A_accepted_offline_engineering_complete",
+  "causal_increment": "Existing repair guidance was already narrow-capable; new explicit4-stage alignment and actual untrusted local rejection feedback, not a new permissive validator.",
+  "code_review": {
+    "blocking_remaining": 0,
+    "source_checker_unchanged": true,
+    "numeric_rewriter_added": false,
+    "old_wire_schema_default_compatible": true,
+    "no_automatic_real_policy_switch": true,
+    "unsafe_empty_metric_prose_still_needs_semantic_final": true,
+    "nonblocking_style_not_expanded": true
+  },
+  "controlled_source_case": "A checked original ICBC supplied source14/26: net interest/noninterest/fee income qualitatively supported; test new text carries no unsupported numbers and uses its own controlled final.",
+  "source_test_hashes_verified": {
+    "research/company_profile/workpaper.py": "1ce4382a3838cc5c3505a732d5616822e308e9153f16fdef26ec5fb880f2c238",
+    "research/company_profile/workpaper_llm.py": "1a406f2279001d2f169d5eafa542a57e1af05ed39a4238e8dcafbc80a8a465dc",
+    "research/company_profile/workpaper_review.py": "7be6dc221f591d9178e2fcc8a1a84c97565d336cdb9290c91df112a0da3dae5e",
+    "tests/unit/test_research/test_company_profile_qualitative_core_policy.py": "66e2381395447386602cab659eacd7280ef64cc7f70afd5c26b6515b97450bdb",
+    "tests/unit/test_research/test_company_profile_business_role_review_policy.py": "d016027aa5ba96657f436ed4966f1e14d32f1a4316e3a78d7ca8415002d2035f"
+  },
+  "tests": "24 new plus7 legacy,31 passed; exact final snapshot reused",
+  "data_protection": {
+    "research_files": 501,
+    "all_unchanged": true,
+    "original_GA401_unchanged": true
+  },
+  "real_model_calls": 0,
+  "real_semantic_improvement": "not_measured",
+  "old_GA_failed_score_unchanged": true
+}
