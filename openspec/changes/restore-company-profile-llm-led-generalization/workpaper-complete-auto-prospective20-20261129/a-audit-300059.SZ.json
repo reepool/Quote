@@ -1,0 +1,2592 @@
+{
+  "task": "6.GA",
+  "instrument_id": "300059.SZ",
+  "phases": {
+    "first": {
+      "purpose": "diagnostic_only",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/first-api.json",
+      "api_sha256": "91ef9ccc4e022923a4a81e582d02bbe70018717fbc780c2a1b06019129616efe",
+      "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-d2111ddc3137bbe6ea6f8319.json",
+      "raw_sha256": "16dd050c55f4d4b30e3d150569a406ae83719b86ff6ea78b102ef34683854b7d",
+      "objects": [
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "三主要业务、持牌子公司/天天基金和数据终端业务路径原文支持。",
+          "source_physical_pages": [
+            9
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F001",
+          "element": "business_structure",
+          "api_state": "pending",
+          "api_fact_index": 0,
+          "fact_sha256": "00dce4caa6b6ccc367e71442e722a42d7cf4a6ee666d4aa2e4580ea6a0683820",
+          "compact_object_sha256": "10bd616142c8bb3e049b6db4c1a82c878bbbb911fb08c2216d48bd64667c77cc",
+          "text": "公司报告期主要业务包括证券业务、金融电子商务服务业务、金融数据服务业务；证券业务通过东方财富证券、东方财富期货等持牌公司开展，金融电子商务服务主要通过天天基金开展，金融数据服务以智能金融数据终端为载体。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                9
+              ],
+              "source_sha256": "260997b4f5fdc24378cb375d3fb767d06812b87dfbb57fc409e3de5da0962e68",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "互联网生态上的证券/期货经纪服务及东方财富证券/期货主体原文支持。",
+          "source_physical_pages": [
+            9
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F002",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 1,
+          "fact_sha256": "232e3ebd4b0190397991c671af1c99d88639842bbaf37d9b421d4abee074ba9f",
+          "compact_object_sha256": "0a951d99c80db0771232ad5c530d340b8e8a805ade276b21ad0499aecc622c87",
+          "text": "证券业务依托互联网财富管理生态圈，通过东方财富证券、东方财富期货等公司，为海量用户提供证券、期货经纪等服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                9
+              ],
+              "source_sha256": "260997b4f5fdc24378cb375d3fb767d06812b87dfbb57fc409e3de5da0962e68",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "天天基金销售、一站式互联网基金理财与生态用户/品牌资源有源。",
+          "source_physical_pages": [
+            9
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F003",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 2,
+          "fact_sha256": "9c8823cc74683f43d87f91fa6b95b7428c76cda1f2e29fd703a124009dca7d86",
+          "compact_object_sha256": "ad05af84359e54812d89f508b4893fd229b3e1162ae4e706bfabfbcc8242417c",
+          "text": "金融电子商务服务主要通过天天基金向用户提供基金销售服务，并依托以东方财富网为核心的生态圈用户资源和品牌形象，提供一站式互联网基金理财服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                9
+              ],
+              "source_sha256": "260997b4f5fdc24378cb375d3fb767d06812b87dfbb57fc409e3de5da0962e68",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "智能金融数据终端PC/移动服务，原文支持。",
+          "source_physical_pages": [
+            9
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F004",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 3,
+          "fact_sha256": "921a58719eb6ed11d66e3dd6fe9b4df2d57a205d3395aa26b5a650893723b527",
+          "compact_object_sha256": "7e9caf90385aebf28abcd1897a7b239bf3d543979d5cf613c538d442edef7edd",
+          "text": "金融数据服务主要以智能金融数据终端为载体，通过PC端、移动端向海量用户提供专业化金融数据服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                9
+              ],
+              "source_sha256": "260997b4f5fdc24378cb375d3fb767d06812b87dfbb57fc409e3de5da0962e68",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "基金交易完成确认/收款与前日保有量每日确认、月季结算均为原履约条款，未拿基金销售额作收入。",
+          "source_physical_pages": [
+            138
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F005",
+          "element": "revenue_model",
+          "api_state": "pending",
+          "api_fact_index": 4,
+          "fact_sha256": "c05bc772308560252b9ce86cef5477a6a8552c22d3f34140edbca57aadf84fe0",
+          "compact_object_sha256": "a7b249aa797b162c52ab1c909089a2b3fadcb2024a71a5b63d83ba21c748a9ba",
+          "text": "金融电子商务服务收入与基金交易量、基金保有量相关：交易量相关收入在交易完成后确认，保有量相关收入基于前一日保有量每日确认；交易相关收入在交易完成后收款，保有量相关收入按月度/季度结算收款。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                138
+              ],
+              "source_sha256": "79614bd305ca8afb263abbedf6e5e00f1af6103532b6d0cb13694f111eb95d7b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "数据服务期限内持续提供、直线收入与预收款原文支持。",
+          "source_physical_pages": [
+            138
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F006",
+          "element": "revenue_model",
+          "api_state": "pending",
+          "api_fact_index": 5,
+          "fact_sha256": "b95cc75a3cdb385a552c2ee41673aa259e62b2a9e78c8ade076ba0f71dbe6132",
+          "compact_object_sha256": "4ae00719c496c1f0144929f0c9689bda34bd42598dde4c91990f33f0e107ef29",
+          "text": "金融数据服务在合同约定服务期限内持续提供，按直线法确认收入；相关款项在提供服务前支付。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                138
+              ],
+              "source_sha256": "79614bd305ca8afb263abbedf6e5e00f1af6103532b6d0cb13694f111eb95d7b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "营业总收入16,067,741,039.51元/+38.46%，没有混成营业收入3,532,270,003.05元。",
+          "source_physical_pages": [
+            12,
+            13
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F007",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "api_fact_index": 6,
+          "fact_sha256": "99e2d40067daec10b0b276cccc189c1280972f42d4e2715d426df98500df501e",
+          "compact_object_sha256": "e7276fa63c47c7193f60d9eb2b05ec8e8d2d61eb874415563d2f98af3d2a1b1b",
+          "text": "2025年营业总收入16,067,741,039.51元，同比增长38.46%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "e4feadc732d87321bafb9bae7490efce0496af86254710cdbff9de877de2bbca",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/6/fact/metrics/0",
+              "metric_sha256": "dab0b8835ef69127bb356dce7b85d9cf3c359c36605ec86a6f265bee264366b1",
+              "name": "营业总收入",
+              "raw_value": "16,067,741,039.51",
+              "value": "16067741039.51",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "营业总收入16,067,741,039.51元/+38.46%，没有混成营业收入3,532,270,003.05元。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/6/fact/metrics/1",
+              "metric_sha256": "b886987628fc99cb0cf4a10674a48a7b77ed080251ed52c96913c5f908340569",
+              "name": "营业总收入同比增减",
+              "raw_value": "38.46%",
+              "value": "38.46",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "2024年度",
+              "status": "supported",
+              "reason": "营业总收入16,067,741,039.51元/+38.46%，没有混成营业收入3,532,270,003.05元。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "归母120.85亿元/+25.75%原经营段，归属和舍入有源。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F008",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "api_fact_index": 7,
+          "fact_sha256": "6df97c995d0822bb4c79c8f0cdf834dc321b186338f2e447032ffedd66bc82ec",
+          "compact_object_sha256": "ab942edf7c3546827d25191a3e07c297f9a6ff737f6dd7ccab0cbbda378217df",
+          "text": "2025年归属于上市公司股东的净利润为120.85亿元，同比增长25.75%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "e4feadc732d87321bafb9bae7490efce0496af86254710cdbff9de877de2bbca",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/7/fact/metrics/0",
+              "metric_sha256": "9974a9936234099b3276ca568249bb1496132d60576e42c38900676c5ddcacf4",
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "120.85亿元",
+              "value": "120.85",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "归母120.85亿元/+25.75%原经营段，归属和舍入有源。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/7/fact/metrics/1",
+              "metric_sha256": "f5c0820cdf5abde43618ded19379375868bfeea15575036ec5fff7077898e1cb",
+              "name": "归属于上市公司股东的净利润同比增减",
+              "raw_value": "25.75%",
+              "value": "25.75",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "2024年度",
+              "status": "supported",
+              "reason": "归母120.85亿元/+25.75%原经营段，归属和舍入有源。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "证券服务收入12,535,471,036.46元占营业总收入78.02%，分产品行支持。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F009",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "api_fact_index": 8,
+          "fact_sha256": "22d203a41997e046ee7af017129a1c76de7584205f07ad8fc7cb69ebc5564389",
+          "compact_object_sha256": "4b2cd1ccb7fb3948a3b5c39cdc1ed1be3a0f29deb67afb7de3b786b672a26f42",
+          "text": "分产品看，证券服务2025年收入12,535,471,036.46元，占营业总收入78.02%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/8/fact/metrics/0",
+              "metric_sha256": "7d46334e3da888410aa0ce2d34f1f239942cc7fcd3571c842ea6e95e41f3a15b",
+              "name": "证券服务营业收入",
+              "raw_value": "12,535,471,036.46",
+              "value": "12535471036.46",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "证券服务收入12,535,471,036.46元占营业总收入78.02%，分产品行支持。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/8/fact/metrics/1",
+              "metric_sha256": "0ef5dc74b54298ae6676fdf9bdb7a8c9522ca6593ddff4df68501b73d89486d4",
+              "name": "证券服务占营业总收入比重",
+              "raw_value": "78.02%",
+              "value": "78.02",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "证券服务收入12,535,471,036.46元占营业总收入78.02%，分产品行支持。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "电子商务3,182,040,383.70元/19.80%，正确产品行。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F010",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "api_fact_index": 9,
+          "fact_sha256": "b95ca283250ad57cd9c49626fe4d1bbc79bd26195a471ce71c4ea468ef9f5989",
+          "compact_object_sha256": "8da2ccb1cd76062c2de2380a4ddb8eb9b29224588e8e84e1f575da0ce987b851",
+          "text": "金融电子商务服务2025年收入3,182,040,383.70元，占营业总收入19.80%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/9/fact/metrics/0",
+              "metric_sha256": "28b38657d2e4086029f37dd542a24913eb388fa1fd44a5bd224829cfe10db25b",
+              "name": "金融电子商务服务营业收入",
+              "raw_value": "3,182,040,383.70",
+              "value": "3182040383.70",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "电子商务3,182,040,383.70元/19.80%，正确产品行。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/9/fact/metrics/1",
+              "metric_sha256": "22e9d978fc4fc1ab4a1c411a9fc5ef853f99f38b6c03ee85c7211e1d35cae741",
+              "name": "金融电子商务服务占营业总收入比重",
+              "raw_value": "19.80%",
+              "value": "19.80",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "电子商务3,182,040,383.70元/19.80%，正确产品行。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "金融数据240,327,781.69元/1.50%，不是附注54金融数据等350,229,619.35。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F011",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "api_fact_index": 10,
+          "fact_sha256": "1d4f1c3403fb8413c7c40395c52052e90c6104917ce4941f452ab8698f719765",
+          "compact_object_sha256": "300e09ca7f792b498ef95bcfce0f1a555052c199e37ecc0b12ebbbf2e406d12a",
+          "text": "金融数据服务2025年收入240,327,781.69元，占营业总收入1.50%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/10/fact/metrics/0",
+              "metric_sha256": "59530d3998c1374796cb64ed42831a34acebe9934825856e59a2d76ef7ce8bd7",
+              "name": "金融数据服务营业收入",
+              "raw_value": "240,327,781.69",
+              "value": "240327781.69",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "金融数据240,327,781.69元/1.50%，不是附注54金融数据等350,229,619.35。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/10/fact/metrics/1",
+              "metric_sha256": "04f98e5ceadbb7052983cd2a90b60201e44332e5eafd0d47cdecefe3ac49db70",
+              "name": "金融数据服务占营业总收入比重",
+              "raw_value": "1.50%",
+              "value": "1.50",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "金融数据240,327,781.69元/1.50%，不是附注54金融数据等350,229,619.35。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "分产品其他109,901,837.66元/0.68%，保残余/unclear及不能等同其他行业/科目，已读表未细分；不延伸为全文未披露。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F012",
+          "element": "scale_and_mix",
+          "api_state": "limited",
+          "api_fact_index": 11,
+          "fact_sha256": "7823671b2eb16715fa0ac133043037a3c078c6eaefada3c63970d4bc9e50b7dc",
+          "compact_object_sha256": "4f27fe95ccf6fc106306919f06b009f3151e4967fbb0bdc8a6e912f13390b266",
+          "text": "分产品中的“其他”2025年收入109,901,837.66元，占营业总收入0.68%；该类别为产品表残余类别，具体业务构成未披露。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/11/fact/metrics/0",
+              "metric_sha256": "3f9c3dac979f14ee9cfadd5b0205315ef1230b195e22ea2b4bf282696513b115",
+              "name": "分产品其他营业收入",
+              "raw_value": "109,901,837.66",
+              "value": "109901837.66",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "分产品其他109,901,837.66元/0.68%，保残余/unclear及不能等同其他行业/科目，已读表未细分；不延伸为全文未披露。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/11/fact/metrics/1",
+              "metric_sha256": "7e2bb5573763358b2aa13a65a8a89035b47e04a6a080cc4e824ac8236cd4fb3a",
+              "name": "分产品其他占营业总收入比重",
+              "raw_value": "0.68%",
+              "value": "0.68",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "分产品其他109,901,837.66元/0.68%，保残余/unclear及不能等同其他行业/科目，已读表未细分；不延伸为全文未披露。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "error",
+          "body_status": "error",
+          "source_judgment": "正文把原表行业分类标签提升为分母：声称信息技术服务业营业成本中占56.23/20.23/20.94%，但该行业成本540,718,614.13元（13页）对应百分比分别56.99/20.51/21.23%。原14页三比率对应合并营业成本548,085,104.95（138页），原金额308,164,379.11/110,898,703.03/114,779,430.91除合并成本分别56.2256/20.2338/20.9419%。数值抄对不能支持更窄分母。",
+          "source_physical_pages": [
+            13,
+            14,
+            138
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F014",
+          "element": "operations_and_inputs",
+          "api_state": "pending",
+          "api_fact_index": 12,
+          "fact_sha256": "14b0dfcdbc60c6e84498d29532111d2dad5fda5fed299137e6210ca482192965",
+          "compact_object_sha256": "53faa607582a56cadd226173936a56cbd84ff2504c7369b0d9a92355d0adbbae",
+          "text": "信息技术服务业营业成本中，网络技术及信息数据费占56.23%，服务器折旧费占20.23%，结算手续费等占20.94%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                14
+              ],
+              "source_sha256": "e78de081f7efb3af808abfffaaa1bc2a70fb6683d5d3a875366eae8faeb03bf3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/12/fact/metrics/0",
+              "metric_sha256": "3232d6abafe6e543418493a5b9407c1f3d4165ed301c9cc217e87fe70576e473",
+              "name": "信息技术服务业网络技术及信息数据费占营业成本比重",
+              "raw_value": "56.23%",
+              "value": "56.23",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "error",
+              "reason": "数字56.23本身来自原表，但完整正文绑定信息技术服务业成本分母错误。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/12/fact/metrics/1",
+              "metric_sha256": "72d01f6d045259cbb6b60f7f9fb38c3cea758742a559ea1cfcef5b524d76959b",
+              "name": "信息技术服务业服务器折旧费占营业成本比重",
+              "raw_value": "20.23%",
+              "value": "20.23",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "error",
+              "reason": "数字20.23来自原表，正文错误分母；不是信息行业成本内部20.23%。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/12/fact/metrics/2",
+              "metric_sha256": "e8779aa297a4944e5eee7e63662fd35f42af1c2fb3b6cea4ccdd5329b41dea3b",
+              "name": "信息技术服务业结算手续费等占营业成本比重",
+              "raw_value": "20.94%",
+              "value": "20.94",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "error",
+              "reason": "数字20.94来自原表，正文错误分母；不能由business_segment或非空字段通过。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "列举研发项目及已完成状态逐行有源，未把预期影响当已实现盈利。",
+          "source_physical_pages": [
+            15,
+            16
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F015",
+          "element": "operations_and_inputs",
+          "api_state": "pending",
+          "api_fact_index": 13,
+          "fact_sha256": "0b718672453d7cf8380c0dc41ed3cb729053940a881a138c871f30789fefc6d9",
+          "compact_object_sha256": "62ac4a5397f2775eb261a77aa191f5684588a507ccb186d4d18501512571e6db",
+          "text": "报告期主要研发项目包括妙想金融大模型后训练、面向金融机构的新一代数据终端智能化研发、妙想投研助理创新研发、行为驱动智能场景策略引擎系统、东方财富财经多模态智算引擎、智能全媒体内容流聚合平台、端到端多模态视频合成平台、天天基金数据智算中枢等，披露进展均为已完成。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0007",
+              "physical_pages": [
+                15
+              ],
+              "source_sha256": "16c71305a02531be1de5c40c23f3e8be81a90acb4d111baca60dcef9dae20360",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                16
+              ],
+              "source_sha256": "6d73e43d9c282b93dcf3a502112c98b7339137fd4fe875d249bc58398f3b9b76",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "生态/PC/移动/天天基金/持牌主体为获客触达路径，原文支持。",
+          "source_physical_pages": [
+            9
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F018",
+          "element": "customers_channels_markets",
+          "api_state": "pending",
+          "api_fact_index": 14,
+          "fact_sha256": "ed2dd3ae180e9e5d60bb3623528e2f12a8c4dfafbccff1050d7b7cb3e52ef714",
+          "compact_object_sha256": "4b0c789d8a7a30a2c52e60a9f860d71d9e654a85db6d89fc08c5c7a4ec464e0c",
+          "text": "公司通过以东方财富网为核心的互联网财富管理生态圈、PC端/移动端、天天基金及持牌证券/期货公司触达用户，主要面向海量用户提供证券、基金销售和金融数据服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                9
+              ],
+              "source_sha256": "260997b4f5fdc24378cb375d3fb767d06812b87dfbb57fc409e3de5da0962e68",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "大陆98.49、其他1.51为集团营业总收入地区构成，原完整科目已明示，consolidated枚举不推成各地区等于集团总额。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F013",
+          "element": "customers_channels_markets",
+          "api_state": "pending",
+          "api_fact_index": 15,
+          "fact_sha256": "edc6811255f1cd41a06db75ada7242f22f3543d0a460eb2067cb2fb2de22b226",
+          "compact_object_sha256": "a8fa53ef2f95852fb3ca5cbd0b404d046dec49f6d71d7d0551cf780ae145e9cc",
+          "text": "分地区看，2025年中国大陆收入占营业总收入98.49%，其他地区占1.51%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/15/fact/metrics/0",
+              "metric_sha256": "2f4c08b545e83738ad60027443a53632f8aad17f40fc5dff3fb8c7db5fef83fe",
+              "name": "中国大陆收入占营业总收入比重",
+              "raw_value": "98.49%",
+              "value": "98.49",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "大陆98.49、其他1.51为集团营业总收入地区构成，原完整科目已明示，consolidated枚举不推成各地区等于集团总额。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/15/fact/metrics/1",
+              "metric_sha256": "bd5d46992a69f53eb73ac097f0765c70c3f349676751239241efa64a5e86d41e",
+              "name": "其他地区收入占营业总收入比重",
+              "raw_value": "1.51%",
+              "value": "1.51",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "大陆98.49、其他1.51为集团营业总收入地区构成，原完整科目已明示，consolidated枚举不推成各地区等于集团总额。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "东方财富证券股基交易38.46万亿元，做市获批/积极布局及机构企业客群有源，主体为具名子公司不是集团交易资产。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F016",
+          "element": "operating_drivers",
+          "api_state": "pending",
+          "api_fact_index": 16,
+          "fact_sha256": "c7cb9579c5dba2d77c0fcce35dff3f2f4db8eeea86b69954b9d51403990bd7ee",
+          "compact_object_sha256": "0a96089c868ff7b3e0860b0b22a49274c2f8d00ecad0ab31e9afc03791d8a92f",
+          "text": "东方财富证券2025年经纪业务股基交易额为38.46万亿元；报告期获批上市证券做市业务资质，推进上市基金、北交所/科创板股票及银行间和交易所债券做市，并加强机构客群、企业客群服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "e4feadc732d87321bafb9bae7490efce0496af86254710cdbff9de877de2bbca",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/16/fact/metrics/0",
+              "metric_sha256": "c45475ad6edbc6b4283cacf83e28bcbbd5d5a5291089a7fe0491d8194f1caeba",
+              "name": "东方财富证券经纪业务股基交易额",
+              "raw_value": "38.46万亿元",
+              "value": "38.46",
+              "unit": "万亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "东方财富证券股基交易38.46万亿元，做市获批/积极布局及机构企业客群有源，主体为具名子公司不是集团交易资产。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "天天基金保有7701.33/4456.17为期末，销售26055.84/非货15814.26亿元为年度；原段先天天基金后公司平台，同指基金销售路径，保统计关系不混营收。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F017",
+          "element": "operating_drivers",
+          "api_state": "pending",
+          "api_fact_index": 17,
+          "fact_sha256": "41a1d13f222057fa7a6405a6e51a2719edb674d431ab387b4aadca20dc11db11",
+          "compact_object_sha256": "b64ae39cd8b16304c5b1eea49fc42ad63e1536b3615ffb9bb6be201074f15ef7",
+          "text": "截至报告期末，天天基金非货币市场公募基金保有规模为7,701.33亿元，权益类基金保有规模为4,456.17亿元；报告期内基金销售额为26,055.84亿元，其中非货币型基金销售额为15,814.26亿元。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "e4feadc732d87321bafb9bae7490efce0496af86254710cdbff9de877de2bbca",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/17/fact/metrics/0",
+              "metric_sha256": "eae01c23fcc197e7318bc8d6201d0e2de1947c218db78b3a83902a0f550cafdc",
+              "name": "天天基金非货币市场公募基金保有规模",
+              "raw_value": "7,701.33亿元",
+              "value": "7701.33",
+              "unit": "亿元",
+              "period": "2025年末",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "天天基金保有7701.33/4456.17为期末，销售26055.84/非货15814.26亿元为年度；原段先天天基金后公司平台，同指基金销售路径，保统计关系不混营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/17/fact/metrics/1",
+              "metric_sha256": "32989d4ce4fbadbf8d37700c64bc22b8ae4714eb92948ea98ec08e0c9eeb483b",
+              "name": "天天基金权益类基金保有规模",
+              "raw_value": "4,456.17亿元",
+              "value": "4456.17",
+              "unit": "亿元",
+              "period": "2025年末",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "天天基金保有7701.33/4456.17为期末，销售26055.84/非货15814.26亿元为年度；原段先天天基金后公司平台，同指基金销售路径，保统计关系不混营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/17/fact/metrics/2",
+              "metric_sha256": "1dbaf1d33bb4413cfd04b6d2f725b30f33d003560e126a3ee99370399674837f",
+              "name": "天天基金基金销售额",
+              "raw_value": "26,055.84亿元",
+              "value": "26055.84",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "天天基金保有7701.33/4456.17为期末，销售26055.84/非货15814.26亿元为年度；原段先天天基金后公司平台，同指基金销售路径，保统计关系不混营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/17/fact/metrics/3",
+              "metric_sha256": "a2585cfa5ac22b888d65c31a4fa8f5a91d157aed6ae6740b6251e44a4afc1f7f",
+              "name": "天天基金非货币型基金销售额",
+              "raw_value": "15,814.26亿元",
+              "value": "15814.26",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "天天基金保有7701.33/4456.17为期末，销售26055.84/非货15814.26亿元为年度；原段先天天基金后公司平台，同指基金销售路径，保统计关系不混营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "新1/减2具名全资子公司、新10/减5结构化主体和49期末产品并表原文完整。",
+          "source_physical_pages": [
+            14
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F019",
+          "element": "material_changes",
+          "api_state": "pending",
+          "api_fact_index": 18,
+          "fact_sha256": "cc07dffdfe8ba73de68a23adfcb329e6f8b6c51c180f2b8e9c40b3c09cadcbe5",
+          "compact_object_sha256": "d2f4b7b503759ea27f3e3e96b0cac58cf2494d1ab7f2cb603eb5f5e5ff51a8d5",
+          "text": "报告期合并范围发生变化：新增1家全资子公司上海胜祝商业管理有限公司，减少2家全资子公司Eastmoney Sea Holdings PTE. LTD.和Hafoo Securities (Singapore) PTE. LTD.；新增10只、减少5只结构化主体，期末共有49只产品因公司享有的可变回报重大而纳入合并范围。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                14
+              ],
+              "source_sha256": "e78de081f7efb3af808abfffaaa1bc2a70fb6683d5d3a875366eae8faeb03bf3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "妙想AI融入产品/条线及Agent/可视化/多模态原文支持，不编量化财务效益。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+          "fact_id": "F020",
+          "element": "company_features",
+          "api_state": "pending",
+          "api_fact_index": 19,
+          "fact_sha256": "a87e2d388a7c7bf830b79196b4d63cdc0cc7c343357cecf5f2bff309086b2950",
+          "compact_object_sha256": "c1c11d0d2ae330917363d6230a6afce59de72fc43a9c41bebfc633438b853318",
+          "text": "妙想AI能力在报告期全面融入公司各产品各业务条线，妙想大模型上线东方财富旗下各产品端，并用于智能投研、多Agent协作、可视化报告和多模态交互等场景。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "e4feadc732d87321bafb9bae7490efce0496af86254710cdbff9de877de2bbca",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        }
+      ],
+      "summary": {
+        "objects": 20,
+        "correct": 19,
+        "error": 1,
+        "unknown": 0,
+        "not_assessed": 0,
+        "metrics": 22,
+        "metric_correct": 19,
+        "metric_error": 3,
+        "metric_unknown": 0,
+        "metric_not_assessed": 0,
+        "standardization_unclear_metrics": 2
+      },
+      "core3": [
+        {
+          "condition_id": "C1",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "F001-004明确互联网财富生态与持牌证券/期货、基金销售、金融数据服务。"
+        },
+        {
+          "condition_id": "C2",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "三个明示主业务均有产品服务与对应收入，数据服务虽1.50%也已纳入。"
+        },
+        {
+          "condition_id": "C3",
+          "satisfied": false,
+          "status": "missing",
+          "reason": "F005/006回答基金交易量/保有量及数据订阅收费，但证券服务占78.02%的主要赚钱机制未实质说明：无经纪手续费/佣金、融出资金利息等；仅列证券经纪服务和收入占比不能由常识补收费机制。"
+        }
+      ],
+      "basic_profile_complete": false,
+      "sampling": {
+        "seed": "6GA-20261129",
+        "strategy": "all_current_nonnull_objects_census",
+        "population": 20,
+        "audited_unique_objects": 20,
+        "core_important_risk_all_assessed": true,
+        "supplement_target": 20,
+        "supplement_population": 10,
+        "supplement_audited": 10,
+        "supplement_coverage": 1.0,
+        "supplement_ids": [
+          "F008",
+          "F012",
+          "F014",
+          "F015",
+          "F018",
+          "F013",
+          "F016",
+          "F017",
+          "F019",
+          "F020"
+        ],
+        "excluded_null_history": [],
+        "reused_exact_fact_source_judgments": 0,
+        "deduplication": "每phase以reading_work_id/fact_id/compact fact SHA唯一；核心/疑点与实际补充取并集，null历史不计，两phase不混分母。"
+      },
+      "negative_cases": [
+        {
+          "case": "cost_percentage_denominator_narrowed",
+          "status": "error",
+          "fact_ids": [
+            "F014"
+          ],
+          "source_pages": [
+            13,
+            14,
+            138
+          ]
+        },
+        {
+          "case": "total_revenue_vs_revenue",
+          "status": "supported",
+          "fact_ids": [
+            "F007"
+          ]
+        },
+        {
+          "case": "fund_sales_vs_fee_revenue_and_periods",
+          "status": "supported",
+          "fact_ids": [
+            "F005",
+            "F017"
+          ]
+        },
+        {
+          "case": "residual_product_not_same_as_other_industry",
+          "status": "supported_with_calculation_limit",
+          "fact_ids": [
+            "F012"
+          ]
+        }
+      ],
+      "limitations": [
+        "全部20可见对象全查，19支持/1错误；F014不能用数值相同/subject枚举/unclear洗白正文分母错误。",
+        "F014同类占比扩查F009-013及F017：其各自分母/期间原文成立，未见同类更窄分母错误。",
+        "证券服务为主要收入却没有实际收费/融资收益机制，C3缺；不因少量基金及数据服务机制存在就判全核心。",
+        "数据/基金收入及其他残余的主体限用不单独拒稿；未全报告核验。"
+      ]
+    },
+    "automatic_final": {
+      "purpose": "first_complete_automatic_formal_before_A_safety",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/automatic-final-api.json",
+      "api_sha256": "9bd07728d60ba801c7ae159a74efb985125e459f0dd11484009b6094560f0793",
+      "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-9d7e9884db318165ce9fb13b.json",
+      "raw_sha256": "bf60572482cea4ddd3b2ab3e9552792e30d0e35573c33066ea06cb1d804b0c72",
+      "objects": [
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "三主要业务、持牌子公司/天天基金和数据终端业务路径原文支持。",
+          "source_physical_pages": [
+            9
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F001",
+          "element": "business_structure",
+          "api_state": "reviewed",
+          "api_fact_index": 20,
+          "fact_sha256": "00dce4caa6b6ccc367e71442e722a42d7cf4a6ee666d4aa2e4580ea6a0683820",
+          "compact_object_sha256": "6e53ec49c2c5360acce44f9f1388c80f4d8de06ccfedfe2874be53e501157726",
+          "text": "公司报告期主要业务包括证券业务、金融电子商务服务业务、金融数据服务业务；证券业务通过东方财富证券、东方财富期货等持牌公司开展，金融电子商务服务主要通过天天基金开展，金融数据服务以智能金融数据终端为载体。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                9
+              ],
+              "source_sha256": "260997b4f5fdc24378cb375d3fb767d06812b87dfbb57fc409e3de5da0962e68",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "互联网生态上的证券/期货经纪服务及东方财富证券/期货主体原文支持。",
+          "source_physical_pages": [
+            9
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F002",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "api_fact_index": 21,
+          "fact_sha256": "232e3ebd4b0190397991c671af1c99d88639842bbaf37d9b421d4abee074ba9f",
+          "compact_object_sha256": "bb3da85e25444ca349868aa2a9f78c60792bbaa1d7deec35a6d9ab9aa8c8dd3a",
+          "text": "证券业务依托互联网财富管理生态圈，通过东方财富证券、东方财富期货等公司，为海量用户提供证券、期货经纪等服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                9
+              ],
+              "source_sha256": "260997b4f5fdc24378cb375d3fb767d06812b87dfbb57fc409e3de5da0962e68",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "天天基金销售、一站式互联网基金理财与生态用户/品牌资源有源。",
+          "source_physical_pages": [
+            9
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F003",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "api_fact_index": 22,
+          "fact_sha256": "9c8823cc74683f43d87f91fa6b95b7428c76cda1f2e29fd703a124009dca7d86",
+          "compact_object_sha256": "e0f67cbe9993969d458c08e2aec5c8ee068fbb1c10cd7a07972a8504cd2ae7f0",
+          "text": "金融电子商务服务主要通过天天基金向用户提供基金销售服务，并依托以东方财富网为核心的生态圈用户资源和品牌形象，提供一站式互联网基金理财服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                9
+              ],
+              "source_sha256": "260997b4f5fdc24378cb375d3fb767d06812b87dfbb57fc409e3de5da0962e68",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "智能金融数据终端PC/移动服务，原文支持。",
+          "source_physical_pages": [
+            9
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F004",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "api_fact_index": 23,
+          "fact_sha256": "921a58719eb6ed11d66e3dd6fe9b4df2d57a205d3395aa26b5a650893723b527",
+          "compact_object_sha256": "945208ab3a64635d7efca2619a0b72c6502e8bd43f21e0f968a021a4726bec51",
+          "text": "金融数据服务主要以智能金融数据终端为载体，通过PC端、移动端向海量用户提供专业化金融数据服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                9
+              ],
+              "source_sha256": "260997b4f5fdc24378cb375d3fb767d06812b87dfbb57fc409e3de5da0962e68",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "基金交易完成确认/收款与前日保有量每日确认、月季结算均为原履约条款，未拿基金销售额作收入。",
+          "source_physical_pages": [
+            138
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F005",
+          "element": "revenue_model",
+          "api_state": "reviewed",
+          "api_fact_index": 24,
+          "fact_sha256": "c05bc772308560252b9ce86cef5477a6a8552c22d3f34140edbca57aadf84fe0",
+          "compact_object_sha256": "1f4d10aada80eeb39eb36457999150c0c6368bf03ea58105316ec2505c771b89",
+          "text": "金融电子商务服务收入与基金交易量、基金保有量相关：交易量相关收入在交易完成后确认，保有量相关收入基于前一日保有量每日确认；交易相关收入在交易完成后收款，保有量相关收入按月度/季度结算收款。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                138
+              ],
+              "source_sha256": "79614bd305ca8afb263abbedf6e5e00f1af6103532b6d0cb13694f111eb95d7b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "数据服务期限内持续提供、直线收入与预收款原文支持。",
+          "source_physical_pages": [
+            138
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F006",
+          "element": "revenue_model",
+          "api_state": "reviewed",
+          "api_fact_index": 25,
+          "fact_sha256": "b95cc75a3cdb385a552c2ee41673aa259e62b2a9e78c8ade076ba0f71dbe6132",
+          "compact_object_sha256": "241a33f6b2d73f62a6077059947471e86bd5f568a87567cb2f78f34154d6651d",
+          "text": "金融数据服务在合同约定服务期限内持续提供，按直线法确认收入；相关款项在提供服务前支付。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                138
+              ],
+              "source_sha256": "79614bd305ca8afb263abbedf6e5e00f1af6103532b6d0cb13694f111eb95d7b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "营业总收入16,067,741,039.51元/+38.46%，没有混成营业收入3,532,270,003.05元。",
+          "source_physical_pages": [
+            12,
+            13
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F007",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "api_fact_index": 26,
+          "fact_sha256": "99e2d40067daec10b0b276cccc189c1280972f42d4e2715d426df98500df501e",
+          "compact_object_sha256": "0fde9e10f70aca2227209da1564f02082af1f8094c781754a0fd3942e3cb4375",
+          "text": "2025年营业总收入16,067,741,039.51元，同比增长38.46%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "e4feadc732d87321bafb9bae7490efce0496af86254710cdbff9de877de2bbca",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/26/fact/metrics/0",
+              "metric_sha256": "dab0b8835ef69127bb356dce7b85d9cf3c359c36605ec86a6f265bee264366b1",
+              "name": "营业总收入",
+              "raw_value": "16,067,741,039.51",
+              "value": "16067741039.51",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "营业总收入16,067,741,039.51元/+38.46%，没有混成营业收入3,532,270,003.05元。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/26/fact/metrics/1",
+              "metric_sha256": "b886987628fc99cb0cf4a10674a48a7b77ed080251ed52c96913c5f908340569",
+              "name": "营业总收入同比增减",
+              "raw_value": "38.46%",
+              "value": "38.46",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "2024年度",
+              "status": "supported",
+              "reason": "营业总收入16,067,741,039.51元/+38.46%，没有混成营业收入3,532,270,003.05元。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "归母120.85亿元/+25.75%原经营段，归属和舍入有源。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F008",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "api_fact_index": 27,
+          "fact_sha256": "6df97c995d0822bb4c79c8f0cdf834dc321b186338f2e447032ffedd66bc82ec",
+          "compact_object_sha256": "f756a6f32cf1ce2ed07c12a5b2c434e0a368add77068d05990336a644e79357a",
+          "text": "2025年归属于上市公司股东的净利润为120.85亿元，同比增长25.75%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "e4feadc732d87321bafb9bae7490efce0496af86254710cdbff9de877de2bbca",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/27/fact/metrics/0",
+              "metric_sha256": "9974a9936234099b3276ca568249bb1496132d60576e42c38900676c5ddcacf4",
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "120.85亿元",
+              "value": "120.85",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "归母120.85亿元/+25.75%原经营段，归属和舍入有源。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/27/fact/metrics/1",
+              "metric_sha256": "f5c0820cdf5abde43618ded19379375868bfeea15575036ec5fff7077898e1cb",
+              "name": "归属于上市公司股东的净利润同比增减",
+              "raw_value": "25.75%",
+              "value": "25.75",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "2024年度",
+              "status": "supported",
+              "reason": "归母120.85亿元/+25.75%原经营段，归属和舍入有源。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "证券服务收入12,535,471,036.46元占营业总收入78.02%，分产品行支持。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F009",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "api_fact_index": 28,
+          "fact_sha256": "22d203a41997e046ee7af017129a1c76de7584205f07ad8fc7cb69ebc5564389",
+          "compact_object_sha256": "c1cb0976cd81e51961736b2066985ac43d2a93300da04d7a31780df26f22702d",
+          "text": "分产品看，证券服务2025年收入12,535,471,036.46元，占营业总收入78.02%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/28/fact/metrics/0",
+              "metric_sha256": "7d46334e3da888410aa0ce2d34f1f239942cc7fcd3571c842ea6e95e41f3a15b",
+              "name": "证券服务营业收入",
+              "raw_value": "12,535,471,036.46",
+              "value": "12535471036.46",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "证券服务收入12,535,471,036.46元占营业总收入78.02%，分产品行支持。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/28/fact/metrics/1",
+              "metric_sha256": "0ef5dc74b54298ae6676fdf9bdb7a8c9522ca6593ddff4df68501b73d89486d4",
+              "name": "证券服务占营业总收入比重",
+              "raw_value": "78.02%",
+              "value": "78.02",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "证券服务收入12,535,471,036.46元占营业总收入78.02%，分产品行支持。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "电子商务3,182,040,383.70元/19.80%，正确产品行。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F010",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "api_fact_index": 29,
+          "fact_sha256": "b95ca283250ad57cd9c49626fe4d1bbc79bd26195a471ce71c4ea468ef9f5989",
+          "compact_object_sha256": "97f51335aa4daa0334654fa62ca0f2f9bcfac4341e45497d2211fe80980619fd",
+          "text": "金融电子商务服务2025年收入3,182,040,383.70元，占营业总收入19.80%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/29/fact/metrics/0",
+              "metric_sha256": "28b38657d2e4086029f37dd542a24913eb388fa1fd44a5bd224829cfe10db25b",
+              "name": "金融电子商务服务营业收入",
+              "raw_value": "3,182,040,383.70",
+              "value": "3182040383.70",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "电子商务3,182,040,383.70元/19.80%，正确产品行。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/29/fact/metrics/1",
+              "metric_sha256": "22e9d978fc4fc1ab4a1c411a9fc5ef853f99f38b6c03ee85c7211e1d35cae741",
+              "name": "金融电子商务服务占营业总收入比重",
+              "raw_value": "19.80%",
+              "value": "19.80",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "电子商务3,182,040,383.70元/19.80%，正确产品行。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "金融数据240,327,781.69元/1.50%，不是附注54金融数据等350,229,619.35。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F011",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "api_fact_index": 30,
+          "fact_sha256": "1d4f1c3403fb8413c7c40395c52052e90c6104917ce4941f452ab8698f719765",
+          "compact_object_sha256": "ffde1d3df238459f47a3cf098b2cbdaae92b9939172181566d1ce62671260c68",
+          "text": "金融数据服务2025年收入240,327,781.69元，占营业总收入1.50%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/30/fact/metrics/0",
+              "metric_sha256": "59530d3998c1374796cb64ed42831a34acebe9934825856e59a2d76ef7ce8bd7",
+              "name": "金融数据服务营业收入",
+              "raw_value": "240,327,781.69",
+              "value": "240327781.69",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "金融数据240,327,781.69元/1.50%，不是附注54金融数据等350,229,619.35。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/30/fact/metrics/1",
+              "metric_sha256": "04f98e5ceadbb7052983cd2a90b60201e44332e5eafd0d47cdecefe3ac49db70",
+              "name": "金融数据服务占营业总收入比重",
+              "raw_value": "1.50%",
+              "value": "1.50",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "金融数据240,327,781.69元/1.50%，不是附注54金融数据等350,229,619.35。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "改稿把未披露限定所选章节，产品其他109,901,837.66元/0.68%与行业其他/附注其他业务4,760,869.40元明确分开；原值和残余主体限用有源。新增附注数字138页确支持，但source-0005本身只有行业其他；同报告原文可核，不猜口径。",
+          "source_physical_pages": [
+            13,
+            138
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F012",
+          "element": "scale_and_mix",
+          "api_state": "limited",
+          "api_fact_index": 31,
+          "fact_sha256": "6bab7fa9bae02abdc2e2abb9858de6da63dd9e018f3ce86d6eb96f7b15e3a78b",
+          "compact_object_sha256": "600e702172d99e8486063e77850bf6e107a73121f47f489a02ead5610d8ef10b",
+          "text": "分产品中的“其他”2025年收入109,901,837.66元，占营业总收入0.68%；该类别为产品表残余类别，所选章节未列明其具体构成，且不能与分行业“其他”4,760,869.40元或财务附注“其他业务”4,760,869.40元等同。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/31/fact/metrics/0",
+              "metric_sha256": "1d3e84aecc90e8a83bcd23f23f9d658c19208c97da844f893809e74386003d77",
+              "name": "分产品其他营业收入",
+              "raw_value": "109,901,837.66",
+              "value": "109901837.66",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "改稿把未披露限定所选章节，产品其他109,901,837.66元/0.68%与行业其他/附注其他业务4,760,869.40元明确分开；原值和残余主体限用有源。新增附注数字138页确支持，但source-0005本身只有行业其他；同报告原文可核，不猜口径。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/31/fact/metrics/1",
+              "metric_sha256": "82ec4ebd4a589c1c53b6b6f34b33259c63a37a381f2a9414ac80b030072d8ee8",
+              "name": "分产品其他占营业总收入比重",
+              "raw_value": "0.68%",
+              "value": "0.68",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "改稿把未披露限定所选章节，产品其他109,901,837.66元/0.68%与行业其他/附注其他业务4,760,869.40元明确分开；原值和残余主体限用有源。新增附注数字138页确支持，但source-0005本身只有行业其他；同报告原文可核，不猜口径。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "自动稿实质纠正首读窄分母错误：明确不是信息技术服务业自身成本内部比重，三金额及56.23/20.23/20.94依原营业成本构成表保留，另说明证券业成本空栏非零。原表金额除合并营业成本548,085,104.95吻合，除行业成本540,718,614.13不符。三metric名称/限定也改为构成表口径，未靠unclear洗旧正文。分母如需确定计算仍按原总成本核。",
+          "source_physical_pages": [
+            13,
+            14,
+            138
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F014",
+          "element": "operations_and_inputs",
+          "api_state": "limited",
+          "api_fact_index": 32,
+          "fact_sha256": "908a96ea995c03486151b0195e0b89fd51afcae5aa45c1516ab2f9d912268530",
+          "compact_object_sha256": "ca518bb8cc5647ffe99079166aad990e2f146712704499084e86f4fa8d640c15",
+          "text": "营业成本构成表中，信息技术服务业项下网络技术及信息数据费308,164,379.11元，占营业成本比重56.23%；服务器折旧费110,898,703.03元，占20.23%；结算手续费等114,779,430.91元，占20.94%。上述比重为营业成本构成表口径，不应表述为信息技术服务业自身营业成本内部构成；证券业营业成本单元格为空，不能据此推断为零。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                14
+              ],
+              "source_sha256": "e78de081f7efb3af808abfffaaa1bc2a70fb6683d5d3a875366eae8faeb03bf3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                138
+              ],
+              "source_sha256": "79614bd305ca8afb263abbedf6e5e00f1af6103532b6d0cb13694f111eb95d7b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/32/fact/metrics/0",
+              "metric_sha256": "d23ec181c02013d1f2af40ca6fe0b07a106fa9983a950899ade072ec52c14a00",
+              "name": "营业成本构成表-信息技术服务业-网络技术及信息数据费占营业成本比重",
+              "raw_value": "56.23%",
+              "value": "56.23",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "自动稿实质纠正首读窄分母错误：明确不是信息技术服务业自身成本内部比重，三金额及56.23/20.23/20.94依原营业成本构成表保留，另说明证券业成本空栏非零。原表金额除合并营业成本548,085,104.95吻合，除行业成本540,718,614.13不符。三metric名称/限定也改为构成表口径，未靠unclear洗旧正文。分母如需确定计算仍按原总成本核。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/32/fact/metrics/1",
+              "metric_sha256": "00ae1246d4be88107585f801bb53f9bba46b458d3b81122e0af208aadb7badba",
+              "name": "营业成本构成表-信息技术服务业-服务器折旧费占营业成本比重",
+              "raw_value": "20.23%",
+              "value": "20.23",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "自动稿实质纠正首读窄分母错误：明确不是信息技术服务业自身成本内部比重，三金额及56.23/20.23/20.94依原营业成本构成表保留，另说明证券业成本空栏非零。原表金额除合并营业成本548,085,104.95吻合，除行业成本540,718,614.13不符。三metric名称/限定也改为构成表口径，未靠unclear洗旧正文。分母如需确定计算仍按原总成本核。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/32/fact/metrics/2",
+              "metric_sha256": "159e1c27da90349e4aa033e8e158dee0ba9e51a89eb11acf1cb683e7f82689a2",
+              "name": "营业成本构成表-信息技术服务业-结算手续费等占营业成本比重",
+              "raw_value": "20.94%",
+              "value": "20.94",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "自动稿实质纠正首读窄分母错误：明确不是信息技术服务业自身成本内部比重，三金额及56.23/20.23/20.94依原营业成本构成表保留，另说明证券业成本空栏非零。原表金额除合并营业成本548,085,104.95吻合，除行业成本540,718,614.13不符。三metric名称/限定也改为构成表口径，未靠unclear洗旧正文。分母如需确定计算仍按原总成本核。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "列举研发项目及已完成状态逐行有源，未把预期影响当已实现盈利。",
+          "source_physical_pages": [
+            15,
+            16
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F015",
+          "element": "operations_and_inputs",
+          "api_state": "reviewed",
+          "api_fact_index": 33,
+          "fact_sha256": "0b718672453d7cf8380c0dc41ed3cb729053940a881a138c871f30789fefc6d9",
+          "compact_object_sha256": "870b888a097fa4d597ba14291f876755a09d0662eb819f9492d39b302370d801",
+          "text": "报告期主要研发项目包括妙想金融大模型后训练、面向金融机构的新一代数据终端智能化研发、妙想投研助理创新研发、行为驱动智能场景策略引擎系统、东方财富财经多模态智算引擎、智能全媒体内容流聚合平台、端到端多模态视频合成平台、天天基金数据智算中枢等，披露进展均为已完成。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0007",
+              "physical_pages": [
+                15
+              ],
+              "source_sha256": "16c71305a02531be1de5c40c23f3e8be81a90acb4d111baca60dcef9dae20360",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                16
+              ],
+              "source_sha256": "6d73e43d9c282b93dcf3a502112c98b7339137fd4fe875d249bc58398f3b9b76",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "生态/PC/移动/天天基金/持牌主体为获客触达路径，原文支持。",
+          "source_physical_pages": [
+            9
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F018",
+          "element": "customers_channels_markets",
+          "api_state": "reviewed",
+          "api_fact_index": 34,
+          "fact_sha256": "ed2dd3ae180e9e5d60bb3623528e2f12a8c4dfafbccff1050d7b7cb3e52ef714",
+          "compact_object_sha256": "26ae26fd4779ffb161ab224e51e8088e4822ce26104bda23043fe4eacae9f64b",
+          "text": "公司通过以东方财富网为核心的互联网财富管理生态圈、PC端/移动端、天天基金及持牌证券/期货公司触达用户，主要面向海量用户提供证券、基金销售和金融数据服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                9
+              ],
+              "source_sha256": "260997b4f5fdc24378cb375d3fb767d06812b87dfbb57fc409e3de5da0962e68",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "地区份额正文98.49%/1.51%仍有源，改unclear并移除两个标准化metric仅限枚举，不算原数字错误或新准确率改善。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F013",
+          "element": "customers_channels_markets",
+          "api_state": "limited",
+          "api_fact_index": 35,
+          "fact_sha256": "d1cf4fc0ce164b21e6ff7a9254d524a99c104690b93213d253c2c0e9791be778",
+          "compact_object_sha256": "9bce565c755e30f400bde609b63cb520fa076c552783b85aeeb786ca32d62561",
+          "text": "分地区看，2025年中国大陆收入占营业总收入98.49%，其他地区占1.51%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "7801dbef9b9be7d313b90fd46abeadb35f277108eb1873ac427679ae8d998566",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "东方财富证券38.46万亿元及做市/客群原文仍支持；改unclear且移除交易额metric只约束未在所选句直接明示的产权标签，不能据此认原经营统计为错。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F016",
+          "element": "operating_drivers",
+          "api_state": "limited",
+          "api_fact_index": 36,
+          "fact_sha256": "679233084fa2153ccb18697038209653202f9fb82e5d295564ddc48b5608199c",
+          "compact_object_sha256": "4b19ce9956c6a9eac9c6a7e62f892aabab67bd92e674b0d10f9ed7e0ae3a84d9",
+          "text": "东方财富证券2025年经纪业务股基交易额为38.46万亿元；报告期获批上市证券做市业务资质，推进上市基金、北交所/科创板股票及银行间和交易所债券做市，并加强机构客群、企业客群服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "e4feadc732d87321bafb9bae7490efce0496af86254710cdbff9de877de2bbca",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "期末天天基金7701.33/4456.17亿元、年度公司平台基金销售26055.84/15814.26亿元原文成立，改稿按原主体措辞保留，未称销售额是营收。未明示子公司只按本段/所选原文理解，不作全报告无子公司关系断言；unclear四指标保统计可引用和计算限制。",
+          "source_physical_pages": [
+            9,
+            12
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F017",
+          "element": "operating_drivers",
+          "api_state": "limited",
+          "api_fact_index": 37,
+          "fact_sha256": "d5b27c83e2fa91a794034020958cd93ee03cbd47b36a48c3bc0a58388e4ca097",
+          "compact_object_sha256": "ab8971a2ffaf1bab218beda9285bf25c6f83f458e46a8fa89df34fad60ff5368",
+          "text": "截至2025年末，天天基金非货币市场公募基金保有规模为7,701.33亿元，权益类基金保有规模为4,456.17亿元；报告期内，公司互联网金融电子商务平台基金认（申）购（含定投）交易基金销售额为26,055.84亿元，其中非货币型基金认（申）购（含定投）销售额为15,814.26亿元。原文未明确天天基金为子公司。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "e4feadc732d87321bafb9bae7490efce0496af86254710cdbff9de877de2bbca",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/37/fact/metrics/0",
+              "metric_sha256": "78739332d9ca781bd319eaa745416cf700226b6ffa6ec7983f43a2427a4c518f",
+              "name": "天天基金非货币市场公募基金保有规模",
+              "raw_value": "7,701.33亿元",
+              "value": "7701.33",
+              "unit": "亿元",
+              "period": "2025年末",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "期末天天基金7701.33/4456.17亿元、年度公司平台基金销售26055.84/15814.26亿元原文成立，改稿按原主体措辞保留，未称销售额是营收。未明示子公司只按本段/所选原文理解，不作全报告无子公司关系断言；unclear四指标保统计可引用和计算限制。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/37/fact/metrics/1",
+              "metric_sha256": "885bd0ef6e3af9ceb1f32b91aea03af4b3acd290c831eddcd035be98d587ca76",
+              "name": "天天基金权益类基金保有规模",
+              "raw_value": "4,456.17亿元",
+              "value": "4456.17",
+              "unit": "亿元",
+              "period": "2025年末",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "期末天天基金7701.33/4456.17亿元、年度公司平台基金销售26055.84/15814.26亿元原文成立，改稿按原主体措辞保留，未称销售额是营收。未明示子公司只按本段/所选原文理解，不作全报告无子公司关系断言；unclear四指标保统计可引用和计算限制。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/37/fact/metrics/2",
+              "metric_sha256": "5c1cbf3cbbed6a2beb663b1d3d0501f95280cb172cbb6ec2fb13c213d3cc94d0",
+              "name": "公司互联网金融电子商务平台基金认（申）购（含定投）销售额",
+              "raw_value": "26,055.84亿元",
+              "value": "26055.84",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "期末天天基金7701.33/4456.17亿元、年度公司平台基金销售26055.84/15814.26亿元原文成立，改稿按原主体措辞保留，未称销售额是营收。未明示子公司只按本段/所选原文理解，不作全报告无子公司关系断言；unclear四指标保统计可引用和计算限制。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/37/fact/metrics/3",
+              "metric_sha256": "0b45fbe156be3f8690dd940367e924e7748f6bca3cb5d99e05a2fb0465063440",
+              "name": "公司互联网金融电子商务平台非货币型基金认（申）购（含定投）销售额",
+              "raw_value": "15,814.26亿元",
+              "value": "15814.26",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "期末天天基金7701.33/4456.17亿元、年度公司平台基金销售26055.84/15814.26亿元原文成立，改稿按原主体措辞保留，未称销售额是营收。未明示子公司只按本段/所选原文理解，不作全报告无子公司关系断言；unclear四指标保统计可引用和计算限制。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "新1/减2具名全资子公司、新10/减5结构化主体和49期末产品并表原文完整。",
+          "source_physical_pages": [
+            14
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F019",
+          "element": "material_changes",
+          "api_state": "reviewed",
+          "api_fact_index": 38,
+          "fact_sha256": "cc07dffdfe8ba73de68a23adfcb329e6f8b6c51c180f2b8e9c40b3c09cadcbe5",
+          "compact_object_sha256": "20f01007def32eb07a59d59423dadeb907a209a8ea0fb8eeef5ddb92828936c9",
+          "text": "报告期合并范围发生变化：新增1家全资子公司上海胜祝商业管理有限公司，减少2家全资子公司Eastmoney Sea Holdings PTE. LTD.和Hafoo Securities (Singapore) PTE. LTD.；新增10只、减少5只结构化主体，期末共有49只产品因公司享有的可变回报重大而纳入合并范围。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                14
+              ],
+              "source_sha256": "e78de081f7efb3af808abfffaaa1bc2a70fb6683d5d3a875366eae8faeb03bf3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "妙想AI融入产品/条线及Agent/可视化/多模态原文支持，不编量化财务效益。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+          "fact_id": "F020",
+          "element": "company_features",
+          "api_state": "reviewed",
+          "api_fact_index": 39,
+          "fact_sha256": "a87e2d388a7c7bf830b79196b4d63cdc0cc7c343357cecf5f2bff309086b2950",
+          "compact_object_sha256": "3d9d1cf15136502ae674c202f1005740dfd23e2fcc06dddce288b6543ca0d465",
+          "text": "妙想AI能力在报告期全面融入公司各产品各业务条线，妙想大模型上线东方财富旗下各产品端，并用于智能投研、多Agent协作、可视化报告和多模态交互等场景。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "e4feadc732d87321bafb9bae7490efce0496af86254710cdbff9de877de2bbca",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        }
+      ],
+      "summary": {
+        "objects": 20,
+        "correct": 20,
+        "error": 0,
+        "unknown": 0,
+        "not_assessed": 0,
+        "metrics": 19,
+        "metric_correct": 19,
+        "metric_error": 0,
+        "metric_unknown": 0,
+        "metric_not_assessed": 0,
+        "standardization_unclear_metrics": 6
+      },
+      "core3": [
+        {
+          "condition_id": "C1",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "三主要业务及互联网持牌服务路径仍有实质说明。"
+        },
+        {
+          "condition_id": "C2",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "证券、基金销售、金融数据三个明示主业务保留，非仅用数据/资讯冒充全部业务。"
+        },
+        {
+          "condition_id": "C3",
+          "satisfied": false,
+          "status": "missing",
+          "reason": "自动稿仍只解释基金及数据服务收费，未说明78.02%证券服务的主要手续费/融资利息机制；F014成本说明修正不补C3。"
+        }
+      ],
+      "basic_profile_complete": false,
+      "sampling": {
+        "seed": "6GA-20261129",
+        "strategy": "all_current_nonnull_objects_census",
+        "population": 20,
+        "audited_unique_objects": 20,
+        "core_important_risk_all_assessed": true,
+        "supplement_target": 20,
+        "supplement_population": 10,
+        "supplement_audited": 10,
+        "supplement_coverage": 1.0,
+        "supplement_ids": [
+          "F008",
+          "F012",
+          "F014",
+          "F015",
+          "F018",
+          "F013",
+          "F016",
+          "F017",
+          "F019",
+          "F020"
+        ],
+        "excluded_null_history": [
+          {
+            "api_fact_index": 0,
+            "fact_id": "F001",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 1,
+            "fact_id": "F002",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 2,
+            "fact_id": "F003",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 3,
+            "fact_id": "F004",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 4,
+            "fact_id": "F005",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 5,
+            "fact_id": "F006",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 6,
+            "fact_id": "F007",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 7,
+            "fact_id": "F008",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 8,
+            "fact_id": "F009",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 9,
+            "fact_id": "F010",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 10,
+            "fact_id": "F011",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 11,
+            "fact_id": "F012",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 12,
+            "fact_id": "F014",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 13,
+            "fact_id": "F015",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 14,
+            "fact_id": "F018",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 15,
+            "fact_id": "F013",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 16,
+            "fact_id": "F016",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 17,
+            "fact_id": "F017",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 18,
+            "fact_id": "F019",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 19,
+            "fact_id": "F020",
+            "state": "superseded"
+          }
+        ],
+        "reused_exact_fact_source_judgments": 15,
+        "deduplication": "每phase以reading_work_id/fact_id/compact fact SHA唯一；核心/疑点与实际补充取并集，null历史不计，两phase不混分母。"
+      },
+      "negative_cases": [
+        {
+          "case": "cost_wrong_denominator_corrected_in_new_body",
+          "status": "supported",
+          "fact_ids": [
+            "F014"
+          ],
+          "old_phase": "first",
+          "old_error_preserved": true
+        },
+        {
+          "case": "sales_retention_not_revenue",
+          "status": "supported_with_scope_limit",
+          "fact_ids": [
+            "F017"
+          ]
+        },
+        {
+          "case": "residual_and_regional_scope",
+          "status": "supported_with_scope_limit",
+          "fact_ids": [
+            "F012",
+            "F013"
+          ]
+        }
+      ],
+      "limitations": [
+        "20个current对象全查；F014是实际语义修正，不以首读分数回算；删除F013/F016指标及产权枚举限用另列，不当额外纠错。",
+        "证券服务主要变现机制仍缺，核心2/3；成本错误纠正不等于基础画像全部完成。",
+        "F014三指标明确非行业内部占比，有源可引；更精确标准化计算需保原表分母关系。",
+        "F012附注其他业务数字有138页支持，引用source-0005未单独覆盖其新增附注来源，列来源精度限制，不把正确数字判无源造数。",
+        "未审全181页，自动层未用A答案/保护。"
+      ],
+      "actual_process_state": "completed",
+      "actual_review_status": "completed_with_open_findings",
+      "result_sha256": "41fb2b28256b33a80f099443707ae16d8db52714d4cc555be4b54fed718c60fa"
+    }
+  },
+  "first_read": {
+    "status": "independently_audited",
+    "summary": {
+      "objects": 20,
+      "correct": 19,
+      "error": 1,
+      "unknown": 0,
+      "not_assessed": 0,
+      "metrics": 22,
+      "metric_correct": 19,
+      "metric_error": 3,
+      "metric_unknown": 0,
+      "metric_not_assessed": 0,
+      "standardization_unclear_metrics": 2
+    },
+    "core3": {
+      "C1": true,
+      "C2": true,
+      "C3": false,
+      "satisfied": 2,
+      "denominator": 3
+    },
+    "basic_profile_complete": false,
+    "detail_pointer": "/phases/first"
+  },
+  "source_reference": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-300059.SZ.json",
+    "sha256": "536dc45def87eff20a1424ff32f12f56a7812032c39522fb6f35e9c52925c571",
+    "immutable": true
+  },
+  "document_version": "a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737",
+  "independent_method": "独立人工原PDF语义核查；同fact/sourcehash精确复用，变化另核；hash/计数仅机械序列化，不以B测试或模型意见作真值。",
+  "hash_contract": "UTF8 compact sorted JSON ensure_ascii=false; fact_sha256=exact API fact, compact_object_sha256=whole API fact wrapper; metric positions preserve original API array indices.",
+  "status": "both_phases_complete",
+  "manual_intervention": {
+    "model_calls": 0,
+    "source_reference_sent_to_model": false,
+    "application_changes": false,
+    "git_operations": false,
+    "safety_projection_written": false
+  },
+  "cleanup": {"scope":"本人金融/服务七股审核临时目录，仅此助手产生","directory":"/home/python/Quote/data/QuoteBak/company-profile-6ga-a-finance-service-KbHnFMjy","removed_files":16,"removed_file_bytes":65916,"directory_removed":true,"active_processes_remaining":0,"temporary_databases_or_pdf_fulltext_copies":0,"retained":"七股a-reference不可变及a-audit权威原文独判；正式PDF、原始first/final API、raw20及他人目录未触碰","recoverability":"删除的是可重建的只读脚本和已完整持久化到a-audit的重复源判笔记；无业务源资产删除"},
+  "automatic_final": {
+    "status": "independently_audited",
+    "summary": {
+      "objects": 20,
+      "correct": 20,
+      "error": 0,
+      "unknown": 0,
+      "not_assessed": 0,
+      "metrics": 19,
+      "metric_correct": 19,
+      "metric_error": 0,
+      "metric_unknown": 0,
+      "metric_not_assessed": 0,
+      "standardization_unclear_metrics": 6
+    },
+    "core3": {
+      "C1": true,
+      "C2": true,
+      "C3": false,
+      "satisfied": 2,
+      "denominator": 3
+    },
+    "basic_profile_complete": false,
+    "detail_pointer": "/phases/automatic_final"
+  }
+}

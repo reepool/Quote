@@ -1,0 +1,2289 @@
+{
+  "schema_version": "company_profile_research_api.v1",
+  "instrument_id": "002241.SZ",
+  "report": {
+    "instrument_id": "002241.SZ",
+    "report_id": "asset_e515ed07c0eef0a2f06720d5a63a4c9a",
+    "document_version": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-23T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "base_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+  "latest_reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+  "readings": [
+    {
+      "work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "workpaper_sha256": "b86bcc04a8d0e922a891a4827331a47c6bff30f11bfe2769fde504c949a6301f",
+      "enrichment": null,
+      "origin": "llm_generated",
+      "review_execution": "deferred",
+      "reading_scope": {
+        "sections": [
+          {
+            "section_id": "section-0019",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ],
+            "start_page": 11,
+            "end_page": 11,
+            "rationale": "选取公司业务与主要产品概述（section-0019）说明公司做什么、产品用途及经营模式；选取主营业务分析（section-0026）覆盖报告期收入成本、业务权重与经营规模，是解释收入来源和主要业务组合的核心；选取主要销售客户情况（section-0037）补充客户结构与市场侧信息；选取报告期内经营情况及下一年度经营计划（section-0076）说明本期经营变化、驱动因素及计划边界。上述均为公司经营层面的实质内容，未选取纯行业背景、泛化核心竞争力及治理、股东、债券等章节，且未同时选择父子节点。"
+          },
+          {
+            "section_id": "section-0026",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "start_page": 14,
+            "end_page": 17,
+            "rationale": "选取公司业务与主要产品概述（section-0019）说明公司做什么、产品用途及经营模式；选取主营业务分析（section-0026）覆盖报告期收入成本、业务权重与经营规模，是解释收入来源和主要业务组合的核心；选取主要销售客户情况（section-0037）补充客户结构与市场侧信息；选取报告期内经营情况及下一年度经营计划（section-0076）说明本期经营变化、驱动因素及计划边界。上述均为公司经营层面的实质内容，未选取纯行业背景、泛化核心竞争力及治理、股东、债券等章节，且未同时选择父子节点。"
+          },
+          {
+            "section_id": "section-0037",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "公司主要销售客户情况"
+            ],
+            "start_page": 17,
+            "end_page": 17,
+            "rationale": "选取公司业务与主要产品概述（section-0019）说明公司做什么、产品用途及经营模式；选取主营业务分析（section-0026）覆盖报告期收入成本、业务权重与经营规模，是解释收入来源和主要业务组合的核心；选取主要销售客户情况（section-0037）补充客户结构与市场侧信息；选取报告期内经营情况及下一年度经营计划（section-0076）说明本期经营变化、驱动因素及计划边界。上述均为公司经营层面的实质内容，未选取纯行业背景、泛化核心竞争力及治理、股东、债券等章节，且未同时选择父子节点。"
+          },
+          {
+            "section_id": "section-0076",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "十一、公司未来发展的展望",
+              "3、报告期内经营情况及下一年度经营计划"
+            ],
+            "start_page": 27,
+            "end_page": 29,
+            "rationale": "选取公司业务与主要产品概述（section-0019）说明公司做什么、产品用途及经营模式；选取主营业务分析（section-0026）覆盖报告期收入成本、业务权重与经营规模，是解释收入来源和主要业务组合的核心；选取主要销售客户情况（section-0037）补充客户结构与市场侧信息；选取报告期内经营情况及下一年度经营计划（section-0076）说明本期经营变化、驱动因素及计划边界。上述均为公司经营层面的实质内容，未选取纯行业背景、泛化核心竞争力及治理、股东、债券等章节，且未同时选择父子节点。"
+          }
+        ],
+        "unread_or_deferred": [
+          "公司主要供应商及采购明细未纳入：供应链属可选的同包补充，主营业务成本构成已可说明主要投入；若后续发现原材料或供应商集中度构成实质缺口，再定向补充供应商章节。",
+          "第八节财务报告中的财务报表附注、分部信息及关联交易明细：当前经营章节已覆盖公司口径收入与业务结构，无需为次要明细扩展至整份财务报告。",
+          "第四节公司治理、环境和社会；第六节股份变动及股东情况；第七节债券相关情况：与本公司产品、收入来源和经营变化解释关联较弱，不纳入本次阅读范围。"
+        ],
+        "selection_rationale": "选取公司业务与主要产品概述（section-0019）说明公司做什么、产品用途及经营模式；选取主营业务分析（section-0026）覆盖报告期收入成本、业务权重与经营规模，是解释收入来源和主要业务组合的核心；选取主要销售客户情况（section-0037）补充客户结构与市场侧信息；选取报告期内经营情况及下一年度经营计划（section-0076）说明本期经营变化、驱动因素及计划边界。上述均为公司经营层面的实质内容，未选取纯行业背景、泛化核心竞争力及治理、股东、债券等章节，且未同时选择父子节点。",
+        "stop_reason": "已覆盖主要业务与产品用途、主营业务收入成本及业务权重、客户情况、报告期经营变化与下一年度计划；剩余治理、股东、债券及财务附注明细并非解释公司经营结构所必需，故在此停止，不声称完成全报告阅读。",
+        "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+      },
+      "limitations": [
+        "仅依据选定章节回答，未阅读财务报告附注、公司治理、股东及债券章节，不声称完成全报告阅读。",
+        "未获取主要供应商及采购明细；未纳入财务报表附注中的分部信息、关联交易明细及分季度财务拆分。"
+      ],
+      "generation": {
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-45bd6c01ea115e3a13a99382:workpaper:sections",
+          "request_hash": "9acf0c098332319b1204bd8a005131e959115bf22c221ab4acb1b31253718ea2",
+          "response_hash": "0410787340113465ef53661e9d2237539f9dfa967e825a84893df2d66481b20c",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 18823,
+            "output_tokens": 5804,
+            "total_tokens": 24627
+          },
+          "scope_kind": "report_heading_index",
+          "heading_count": 724,
+          "section_ids": [
+            "section-0001",
+            "section-0002",
+            "section-0003",
+            "section-0004",
+            "section-0005",
+            "section-0006",
+            "section-0007",
+            "section-0008",
+            "section-0009",
+            "section-0010",
+            "section-0011",
+            "section-0012",
+            "section-0013",
+            "section-0014",
+            "section-0015",
+            "section-0016",
+            "section-0017",
+            "section-0018",
+            "section-0019",
+            "section-0020",
+            "section-0021",
+            "section-0022",
+            "section-0023",
+            "section-0024",
+            "section-0025",
+            "section-0026",
+            "section-0027",
+            "section-0028",
+            "section-0037",
+            "section-0038",
+            "section-0039",
+            "section-0040",
+            "section-0041",
+            "section-0042",
+            "section-0043",
+            "section-0044",
+            "section-0045",
+            "section-0046",
+            "section-0047",
+            "section-0048",
+            "section-0049",
+            "section-0050",
+            "section-0051",
+            "section-0052",
+            "section-0053",
+            "section-0054",
+            "section-0055",
+            "section-0056",
+            "section-0057",
+            "section-0058",
+            "section-0059",
+            "section-0062",
+            "section-0063",
+            "section-0064",
+            "section-0065",
+            "section-0066",
+            "section-0067",
+            "section-0068",
+            "section-0069",
+            "section-0070",
+            "section-0071",
+            "section-0076",
+            "section-0083",
+            "section-0084",
+            "section-0090",
+            "section-0091",
+            "section-0092",
+            "section-0093",
+            "section-0094",
+            "section-0095",
+            "section-0096",
+            "section-0097",
+            "section-0098",
+            "section-0099",
+            "section-0100",
+            "section-0101",
+            "section-0102",
+            "section-0103",
+            "section-0104",
+            "section-0105",
+            "section-0106",
+            "section-0107",
+            "section-0108",
+            "section-0109",
+            "section-0110",
+            "section-0111",
+            "section-0112",
+            "section-0113",
+            "section-0114",
+            "section-0117",
+            "section-0118",
+            "section-0119",
+            "section-0120",
+            "section-0121",
+            "section-0122",
+            "section-0123",
+            "section-0124",
+            "section-0125",
+            "section-0126",
+            "section-0127",
+            "section-0128",
+            "section-0129",
+            "section-0130",
+            "section-0131",
+            "section-0132",
+            "section-0133",
+            "section-0134",
+            "section-0135",
+            "section-0136",
+            "section-0137",
+            "section-0138",
+            "section-0139",
+            "section-0140",
+            "section-0141",
+            "section-0142",
+            "section-0147",
+            "section-0148",
+            "section-0149",
+            "section-0150",
+            "section-0151",
+            "section-0152",
+            "section-0153",
+            "section-0154",
+            "section-0155",
+            "section-0156",
+            "section-0157",
+            "section-0158",
+            "section-0159",
+            "section-0160",
+            "section-0161",
+            "section-0162",
+            "section-0163",
+            "section-0164",
+            "section-0176",
+            "section-0177",
+            "section-0178",
+            "section-0179",
+            "section-0180",
+            "section-0181",
+            "section-0182",
+            "section-0183",
+            "section-0184",
+            "section-0185",
+            "section-0186",
+            "section-0187",
+            "section-0188",
+            "section-0189",
+            "section-0190",
+            "section-0191",
+            "section-0192",
+            "section-0193",
+            "section-0194",
+            "section-0195",
+            "section-0196",
+            "section-0197",
+            "section-0198",
+            "section-0199",
+            "section-0200",
+            "section-0201",
+            "section-0202",
+            "section-0203",
+            "section-0204",
+            "section-0205",
+            "section-0206",
+            "section-0207",
+            "section-0208",
+            "section-0209",
+            "section-0210",
+            "section-0214",
+            "section-0215",
+            "section-0216",
+            "section-0217",
+            "section-0220",
+            "section-0221",
+            "section-0222",
+            "section-0223",
+            "section-0224",
+            "section-0225",
+            "section-0226",
+            "section-0227",
+            "section-0228",
+            "section-0229",
+            "section-0230",
+            "section-0231",
+            "section-0232",
+            "section-0233",
+            "section-0234",
+            "section-0235",
+            "section-0236",
+            "section-0237",
+            "section-0238",
+            "section-0239",
+            "section-0240",
+            "section-0241",
+            "section-0242",
+            "section-0243",
+            "section-0244",
+            "section-0245",
+            "section-0249",
+            "section-0250",
+            "section-0251",
+            "section-0252",
+            "section-0253",
+            "section-0254",
+            "section-0255",
+            "section-0256",
+            "section-0257",
+            "section-0258",
+            "section-0259",
+            "section-0260",
+            "section-0261",
+            "section-0262",
+            "section-0263",
+            "section-0264",
+            "section-0265",
+            "section-0266",
+            "section-0267",
+            "section-0268",
+            "section-0269",
+            "section-0270",
+            "section-0271",
+            "section-0272",
+            "section-0273",
+            "section-0274",
+            "section-0275",
+            "section-0276",
+            "section-0277",
+            "section-0278",
+            "section-0279",
+            "section-0280",
+            "section-0281",
+            "section-0282",
+            "section-0283",
+            "section-0284",
+            "section-0285",
+            "section-0286",
+            "section-0287",
+            "section-0293",
+            "section-0294",
+            "section-0295",
+            "section-0302",
+            "section-0303",
+            "section-0304",
+            "section-0305",
+            "section-0306",
+            "section-0307",
+            "section-0308",
+            "section-0309",
+            "section-0310",
+            "section-0311",
+            "section-0312",
+            "section-0313",
+            "section-0314",
+            "section-0315",
+            "section-0316",
+            "section-0317",
+            "section-0318",
+            "section-0319",
+            "section-0320",
+            "section-0321",
+            "section-0322",
+            "section-0323",
+            "section-0324",
+            "section-0325",
+            "section-0326",
+            "section-0327",
+            "section-0328",
+            "section-0329",
+            "section-0330",
+            "section-0331",
+            "section-0332",
+            "section-0333",
+            "section-0334",
+            "section-0335",
+            "section-0336",
+            "section-0337",
+            "section-0338",
+            "section-0339",
+            "section-0340",
+            "section-0341",
+            "section-0342",
+            "section-0343",
+            "section-0344",
+            "section-0345",
+            "section-0346",
+            "section-0347",
+            "section-0348",
+            "section-0349",
+            "section-0350",
+            "section-0351",
+            "section-0352",
+            "section-0353",
+            "section-0354",
+            "section-0355",
+            "section-0356",
+            "section-0357",
+            "section-0358",
+            "section-0359",
+            "section-0360",
+            "section-0361",
+            "section-0362",
+            "section-0363",
+            "section-0364",
+            "section-0365",
+            "section-0366",
+            "section-0367",
+            "section-0368",
+            "section-0369",
+            "section-0370",
+            "section-0371",
+            "section-0372",
+            "section-0373",
+            "section-0374",
+            "section-0375",
+            "section-0376",
+            "section-0377",
+            "section-0378",
+            "section-0379",
+            "section-0380",
+            "section-0381",
+            "section-0382",
+            "section-0383",
+            "section-0384",
+            "section-0385",
+            "section-0386",
+            "section-0387",
+            "section-0388",
+            "section-0389",
+            "section-0390",
+            "section-0391",
+            "section-0392",
+            "section-0393",
+            "section-0394",
+            "section-0395",
+            "section-0396",
+            "section-0397",
+            "section-0398",
+            "section-0399",
+            "section-0400",
+            "section-0401",
+            "section-0402",
+            "section-0403",
+            "section-0404",
+            "section-0405",
+            "section-0406",
+            "section-0407",
+            "section-0408",
+            "section-0409",
+            "section-0410",
+            "section-0411",
+            "section-0412",
+            "section-0413",
+            "section-0414",
+            "section-0415",
+            "section-0416",
+            "section-0417",
+            "section-0418",
+            "section-0419",
+            "section-0420",
+            "section-0421",
+            "section-0422",
+            "section-0423",
+            "section-0424",
+            "section-0425",
+            "section-0426",
+            "section-0427",
+            "section-0428",
+            "section-0429",
+            "section-0430",
+            "section-0431",
+            "section-0432",
+            "section-0433",
+            "section-0434",
+            "section-0435",
+            "section-0436",
+            "section-0437",
+            "section-0438",
+            "section-0439",
+            "section-0440",
+            "section-0441",
+            "section-0442",
+            "section-0443",
+            "section-0444",
+            "section-0445",
+            "section-0446",
+            "section-0447",
+            "section-0448",
+            "section-0449",
+            "section-0450",
+            "section-0451",
+            "section-0452",
+            "section-0453",
+            "section-0454",
+            "section-0455",
+            "section-0456",
+            "section-0457",
+            "section-0458",
+            "section-0459",
+            "section-0460",
+            "section-0461",
+            "section-0462",
+            "section-0463",
+            "section-0464",
+            "section-0465",
+            "section-0466",
+            "section-0467",
+            "section-0468",
+            "section-0469",
+            "section-0470",
+            "section-0471",
+            "section-0472",
+            "section-0473",
+            "section-0474",
+            "section-0475",
+            "section-0476",
+            "section-0477",
+            "section-0478",
+            "section-0479",
+            "section-0480",
+            "section-0481",
+            "section-0482",
+            "section-0483",
+            "section-0484",
+            "section-0485",
+            "section-0486",
+            "section-0487",
+            "section-0488",
+            "section-0491",
+            "section-0494",
+            "section-0495",
+            "section-0499",
+            "section-0507",
+            "section-0513",
+            "section-0514",
+            "section-0515",
+            "section-0516",
+            "section-0517",
+            "section-0518",
+            "section-0524",
+            "section-0527",
+            "section-0528",
+            "section-0532",
+            "section-0541",
+            "section-0542",
+            "section-0545",
+            "section-0546",
+            "section-0547",
+            "section-0548",
+            "section-0553",
+            "section-0554",
+            "section-0558",
+            "section-0559",
+            "section-0560",
+            "section-0561",
+            "section-0562",
+            "section-0567",
+            "section-0570",
+            "section-0571",
+            "section-0572",
+            "section-0583",
+            "section-0587",
+            "section-0588",
+            "section-0589",
+            "section-0605",
+            "section-0606",
+            "section-0607",
+            "section-0608",
+            "section-0615",
+            "section-0622",
+            "section-0631",
+            "section-0635",
+            "section-0636",
+            "section-0639",
+            "section-0644",
+            "section-0647",
+            "section-0648",
+            "section-0649",
+            "section-0650",
+            "section-0651",
+            "section-0652",
+            "section-0653",
+            "section-0655",
+            "section-0656",
+            "section-0657",
+            "section-0663",
+            "section-0667",
+            "section-0668",
+            "section-0669",
+            "section-0670",
+            "section-0673",
+            "section-0677",
+            "section-0678",
+            "section-0679",
+            "section-0680",
+            "section-0683",
+            "section-0686",
+            "section-0687",
+            "section-0688",
+            "section-0689",
+            "section-0695",
+            "section-0701",
+            "section-0703",
+            "section-0704",
+            "section-0705",
+            "section-0708",
+            "section-0711",
+            "section-0712",
+            "section-0713",
+            "section-0714",
+            "section-0717",
+            "section-0721",
+            "section-0722",
+            "section-0723",
+            "section-0724",
+            "section-0726",
+            "section-0728",
+            "section-0729",
+            "section-0730",
+            "section-0731",
+            "section-0733",
+            "section-0735",
+            "section-0736",
+            "section-0737",
+            "section-0742",
+            "section-0745",
+            "section-0746",
+            "section-0747",
+            "section-0748",
+            "section-0751",
+            "section-0754",
+            "section-0755",
+            "section-0756",
+            "section-0757",
+            "section-0759",
+            "section-0762",
+            "section-0763",
+            "section-0764",
+            "section-0765",
+            "section-0769",
+            "section-0770",
+            "section-0776",
+            "section-0777",
+            "section-0783",
+            "section-0784",
+            "section-0785",
+            "section-0786",
+            "section-0787",
+            "section-0788",
+            "section-0789",
+            "section-0790",
+            "section-0791",
+            "section-0792",
+            "section-0793",
+            "section-0794",
+            "section-0795",
+            "section-0796",
+            "section-0797",
+            "section-0798",
+            "section-0799",
+            "section-0802",
+            "section-0803",
+            "section-0804",
+            "section-0808",
+            "section-0809",
+            "section-0813",
+            "section-0814",
+            "section-0816",
+            "section-0817",
+            "section-0818",
+            "section-0820",
+            "section-0821",
+            "section-0822",
+            "section-0823",
+            "section-0824",
+            "section-0826",
+            "section-0827",
+            "section-0828",
+            "section-0829",
+            "section-0830",
+            "section-0831",
+            "section-0833",
+            "section-0834",
+            "section-0835",
+            "section-0836",
+            "section-0837",
+            "section-0838",
+            "section-0839",
+            "section-0840",
+            "section-0841",
+            "section-0842",
+            "section-0843",
+            "section-0844",
+            "section-0845",
+            "section-0846",
+            "section-0847",
+            "section-0848",
+            "section-0849",
+            "section-0850",
+            "section-0851",
+            "section-0852",
+            "section-0853",
+            "section-0854",
+            "section-0855",
+            "section-0856",
+            "section-0857",
+            "section-0858",
+            "section-0859",
+            "section-0860",
+            "section-0861",
+            "section-0862",
+            "section-0863",
+            "section-0864",
+            "section-0865",
+            "section-0868",
+            "section-0869",
+            "section-0873",
+            "section-0876",
+            "section-0878",
+            "section-0879",
+            "section-0880",
+            "section-0884",
+            "section-0885",
+            "section-0889",
+            "section-0890",
+            "section-0893",
+            "section-0895",
+            "section-0896",
+            "section-0897",
+            "section-0900",
+            "section-0901",
+            "section-0902",
+            "section-0903",
+            "section-0904",
+            "section-0905",
+            "section-0906",
+            "section-0907",
+            "section-0908",
+            "section-0909",
+            "section-0910",
+            "section-0911",
+            "section-0912",
+            "section-0918",
+            "section-0921",
+            "section-0930",
+            "section-0931",
+            "section-0932",
+            "section-0933",
+            "section-0934",
+            "section-0935",
+            "section-0936",
+            "section-0937",
+            "section-0938",
+            "section-0940",
+            "section-0942",
+            "section-0944",
+            "section-0945",
+            "section-0948",
+            "section-0952",
+            "section-0953",
+            "section-0954",
+            "section-0955",
+            "section-0956",
+            "section-0960",
+            "section-0961",
+            "section-0962",
+            "section-0963",
+            "section-0964",
+            "section-0965",
+            "section-0966",
+            "section-0967",
+            "section-0968",
+            "section-0969",
+            "section-0970",
+            "section-0971",
+            "section-0972",
+            "section-0973",
+            "section-0974",
+            "section-0975",
+            "section-0976",
+            "section-0977",
+            "section-0978",
+            "section-0987",
+            "section-0990",
+            "section-0991",
+            "section-0992",
+            "section-0993",
+            "section-0994",
+            "section-0995",
+            "section-0996",
+            "section-0997",
+            "section-0998",
+            "section-0999",
+            "section-1000",
+            "section-1001",
+            "section-1004",
+            "section-1005",
+            "section-1006",
+            "section-1007",
+            "section-1008",
+            "section-1009",
+            "section-1010",
+            "section-1011",
+            "section-1012",
+            "section-1013",
+            "section-1014",
+            "section-1015",
+            "section-1016",
+            "section-1021",
+            "section-1022",
+            "section-1023",
+            "section-1024",
+            "section-1030",
+            "section-1034",
+            "section-1035",
+            "section-1038",
+            "section-1039",
+            "section-1041",
+            "section-1042",
+            "section-1043",
+            "section-1044",
+            "section-1045",
+            "section-1046",
+            "section-1047",
+            "section-1051"
+          ],
+          "physical_pages": []
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-45bd6c01ea115e3a13a99382:workpaper:extract",
+          "request_hash": "00ed5961a3081fe5bde4591aec919bce5a21a2be3f753ece85cdaa6081f8a586",
+          "response_hash": "cfb608470b34ae043a7d13c7d31d05c1bb392bdb8edbeb4772160d2c872a0126",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 10468,
+            "output_tokens": 21988,
+            "total_tokens": 32456
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0019",
+            "section-0026",
+            "section-0037",
+            "section-0076"
+          ],
+          "physical_pages": [
+            11,
+            14,
+            15,
+            16,
+            17,
+            27,
+            28,
+            29
+          ]
+        }
+      },
+      "review_status": "not_reviewed",
+      "review_follow_up": {
+        "state": "planned",
+        "execution_started": false,
+        "next_purpose": "review_profile_workpaper",
+        "resume_mode": "review_saved_draft",
+        "retained_stages": [],
+        "candidate_ids": [],
+        "max_new_logical_requests": 3,
+        "original_draft_sha256": "b86bcc04a8d0e922a891a4827331a47c6bff30f11bfe2769fde504c949a6301f",
+        "binding_status": "required_before_execution",
+        "requires": [
+          "original_draft_and_source_binding",
+          "preserve_current_use_restrictions",
+          "explicit_model_and_finite_budget",
+          "publication_write_permission"
+        ],
+        "reason": "review_not_started"
+      },
+      "review_calls": [],
+      "evidence": [
+        {
+          "evidence_id": "source-0001",
+          "document_version": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "physical_pages": [
+            11
+          ],
+          "source_spans": [
+            {
+              "page": 11,
+              "start": 155,
+              "end": 1407,
+              "quote": "一、报告期内公司从事的主要业务\n\n\n    报告期内，公司致力于服务全球科技和消费电子行业领先客户，为客户提供精密零组件和智能硬件整机的垂直整合产\n\n品解决方案，以及相关设计研发和生产制造服务。\n\n    公司主营业务包括精密零组件业务、智能声学整机业务和智能硬件业务。其中，精密零组件业务聚焦于声学、光学、\n\n微电子、结构件等产品方向，主要产品包括微型扬声器/受话器、扬声器模组、触觉器件（马达）、无线充电器件、天线、\n\nMR  光学器件及模组、AR          光学器件及模组、微纳光学器件、3D                  结构光模组、AR HUD          模组、MEMS      声学传感器、其他\n\nMEMS  传感器、微系统模组、精密结构件等，上述产品广泛应用于智能手机、平板电脑、AI                                       智能眼镜、MR       混合现实、AR\n\n增强现实、智能可穿戴、智能无线耳机、智能家居、汽车电子等终端产品中。智能声学整机业务聚焦于与智能降噪、AI                                                       交\n\n互、空间音频等相关的产品方向，主要产品包括智能无线耳机、智能音箱等。智能硬件业务聚焦于与休闲娱乐、智能助理、\n\n运动健康、家居安防等相关的产品方向，主要产品包括                          AI 智能眼镜、MR        混合现实、AR       增强现实、智能可穿戴、智能游\n\n戏主机及配件、智能家居等。\n\n    公司在声学、光学、微电子、精密制造等领域内具有创新性竞争优势，在精密零组件领域内拥有丰富的自主知识产权，\n\n在智能硬件整机领域内，公司主要通过“ODM”、“JDM”等模式同行业领先客户合作，积累了丰富的产品项目经验。报告期\n\n内，公司继续巩固同全球科技和消费电子行业领先客户的长期合作，产品解决方案和服务能力得到客户认可，在微型扬声\n\n器、MEMS    声学传感器、AI        智能眼镜、MR       混合现实、智能可穿戴、智能无线耳机、智能游戏主机及配件等领域内占据领\n\n先的市场地位。\n\n    报告期内，公司位列          2025年度中国电子元器件骨干企业百强榜单第6位、2025                       年度中国电子信息竞争力百强企业第16\n\n位、2025年中国民营企业          500 强第  102 位、2025  年中国制造业民营企业           500 强第71   位及   2025年中国品牌500强第         135位。\n\n公司入选    2025 年《财富》中国科技          50 强，获得     2025年度中国电子元件行业协会科技进步一等奖、德国红点产品设计奖等\n\n多项荣誉。\n\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0002",
+          "document_version": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            14
+          ],
+          "source_spans": [
+            {
+              "page": 14,
+              "start": 212,
+              "end": 1736,
+              "quote": "四、主营业务分析\n\n1、概述\n\n\n    报告期内，公司继续秉持“精密零组件+智能硬件整机”的产品战略，聚焦于服务全球科技和消费电子行业领先客户，积\n\n极推动声学、光学、微电子、结构件等精密零组件和                        AI 智能眼镜、MR       混合现实、AR       增强现实、智能可穿戴、智能无线\n\n耳机、智能游戏主机、智能家居等新兴智能硬件业务的发展，同时持续加强在汽车电子领域内的业务拓展。在智能制造领\n\n域内，公司积极打造          GPS 歌尔制造体系，深度应用先进               AI技术，提升生产制造的信息化与智能化水平，构建具有歌尔特\n\n色的面向未来的智能制造模式，不断夯实公司作为制造企业的核心竞争力。\n\n    报告期内，AI技术与智能手机等硬件产品进一步融合，智能语音交互场景进一步发展，为公司                                          MEMS  声学传感器等相\n\n关精密零组件业务带来积极影响，公司精密零组件业务营收规模稳步成长。同时，AI                                      智能眼镜产品呈现爆发性增长，公司\n\n在此领域内兼具优质客户资源、系统解决方案能力和先发优势，相关业务营收规模显著增长。另一方面，公司个别智能声\n\n学整机和智能硬件产品项目受产品生命周期和迭代节奏的影响，报告期内营收规模有所下降。综合上述因素影响，公司整\n\n体营收规模相比去年同期略有下降。\n\n    2025年二季度，为应对国际贸易争端及关税政策波动，相关行业企业纷纷调整海外供应链规划，集中加大在越南等地\n\n的产能布局，进而导致越南在四季度的行业生产交付旺季中出现超预期的劳动力短缺问题。为保障客户合作和销售旺季生\n\n产交付，公司越南生产基地采用了加大招聘激励力度、提高入职奖金和工资待遇等多种方式进行应对。劳动力超预期短缺\n\n与行业旺季以及项目用工高峰期叠加，导致公司                      2025年四季度的综合用工成本出现预期之外的显著增加，单季度盈利能力\n\n出现短期下降。针对上述问题，公司已采取优化商务条款、调整产能分布、提升自动化水平等多种措施加以应对，预计上\n\n述因国际贸易形势波动、劳动力超预期短缺与项目用工高峰期叠加造成的短期性、季节性盈利波动问题将迅速得到缓解，\n\n不会对公司整体盈利能力产生长期性的影响。\n\n    报告期内，公司推动歌尔光学通过资本运作整合优质产业资源，显著地增强了歌尔光学在                                         AI智能眼镜、AR       增强现实\n\n和  MR  混合现实等产品的精密光学器件及模组领域内的竞争优势和行业地位。上述整合完成后，公司仍为歌尔光学的第一\n\n大股东，歌尔光学将作为公司的重要联营企业，继续承载和深化公司在精密光学领域内的未来业务发展。\n\n    面向未来，公司将紧抓          AI 技术快速发展为消费电子行业带来的全新发展机遇，依托公司稳固的核心竞争力与行业地位，\n\n积极拓展相关精密零组件和新兴智能硬件产品业务机会，做好业务拓展、客户服务、项目交付、运营提升等各项重要工作，\n\n力争持续改善经营业绩，实现公司长期健康发展。\n\n\n\n\n\n\n                                                                                                          14"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0003",
+          "document_version": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            15
+          ],
+          "source_spans": [
+            {
+              "page": 15,
+              "start": 0,
+              "end": 5260,
+              "quote": "                                                                                                                          歌尔股份有限公司                    2025   年年度报告全文\n\n\n      报告期内，公司实现营业收入                                9,655,016.96       万元，同比减少                  4.36%；实现归属于上市公司股东的净利润                                          394,031.35       万元，\n\n同比增长          47.85%。公司营业成本                      8,515,534.93       万元，同比减少                 5.13%。\n\n      报告期内，公司销售费用、管理费用、研发费用和财务费用合计                                                                    914,813.61      万元，同比增加                  17.70%。\n\n      报告期内，公司研发投入                            502,646.60       万元，占营业收入的比重为                              5.21%，占最近一期经审计归属于上市公司股东的净\n\n资产的        13.81%。\n\n      报告期内，公司经营活动现金流量净额为净流入                                                   684,887.72      万元，同比增加                  10.46%。\n\n\n2、收入与成本\n\n\n（1） 营业收入构成\n\n\n                                                                                                                                                                        单位：元\n                                                           2025    年                                                        2024    年                                 同比增减\n                                            金额                      占营业收入比重                                     金额                     占营业收入比重\n    营业收入合计                         96,550,169,615.26                                    100%           100,953,848,156.08                               100%               -4.36%\n    分行业\n    电子元器件                          94,724,744,409.34                                 98.11%              98,545,585,814.34                            97.61%               -3.88%\n    其他业务收入                          1,825,425,205.92                                   1.89%               2,408,262,341.74                            2.39%              -24.20%\n    分产品\n    精密零组件                          17,977,957,315.09                                 18.62%              15,050,929,866.12                            14.90%               19.45%\n    智能声学整机                         22,978,234,115.31                                 23.80%              26,296,149,936.78                            26.05%              -12.62%\n    智能硬件                           53,768,552,978.94                                 55.69%              57,198,506,011.44                            56.66%               -6.00%\n    其他业务收入                          1,825,425,205.92                                   1.89%               2,408,262,341.74                            2.39%              -24.20%\n    分地区\n    境内                             11,854,129,543.50                                 12.28%                9,379,102,600.90                            9.29%               26.39%\n    境外                             84,696,040,071.76                                 87.72%              91,574,745,555.18                            90.71%               -7.51%\n    分销售模式\n    直销                             95,813,015,442.88                                 99.24%            100,398,975,571.86                             99.45%               -4.57%\n    经销                                 737,154,172.38                                  0.76%                 554,872,584.22                            0.55%               32.85%\n\n\n（2） 占公司营业收入或营业利润                                   10%以上的行业、产品、地区、销售模式的情况\n\n\n适用 □不适用\n                                                                                                                                                                        单位：元\n                                    营业收入                           营业成本                       毛利率               营业收入比上                    营业成本比上                    毛利率比上\n                                                                                                                 年同期增减                      年同期增减                   年同期增减\n    分行业\n    电子元器件                     94,724,744,409.34               83,496,950,536.81                 11.85%                     -3.88%                     -4.65%                 0.71%\n    分产品\n    精密零组件                     17,977,957,315.09               13,750,311,081.88                 23.52%                     19.45%                    16.39%                  2.01%\n    智能声学整机                    22,978,234,115.31               22,093,096,063.96                   3.85%                   -12.62%                     -7.20%               -5.62%\n    智能硬件                      53,768,552,978.94               47,653,543,390.97                 11.37%                     -6.00%                     -8.27%                 2.20%\n    分地区\n    境内                        10,565,997,618.99                 9,086,852,993.16                14.00%                     42.18%                    35.04%                  4.55%\n    境外                        84,158,746,790.35               74,410,097,543.65                 11.58%                     -7.63%                     -7.96%                 0.31%\n\n\n                                                                                                                                                                                  15"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0004",
+          "document_version": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            16
+          ],
+          "source_spans": [
+            {
+              "page": 16,
+              "start": 0,
+              "end": 2896,
+              "quote": "                                                                                                 歌尔股份有限公司               2025  年年度报告全文\n\n\n                             营业收入                     营业成本                 毛利率           营业收入比上                营业成本比上              毛利率比上\n                                                                                           年同期增减                年同期增减              年同期增减\n   分销售模式\n   直销                   93,988,185,689.11         82,878,723,893.91          11.82%                -4.08%               -4.86%            0.72%\n   经销                       736,558,720.23           618,226,642.90          16.07%               32.83%                34.16%           -0.83%\n公司主营业务数据统计口径在报告期发生调整的情况下，公司最近                                                  1 年按报告期末口径调整后的主营业务数据\n□适用 不适用\n\n\n（3） 公司实物销售收入是否大于劳务收入\n\n\n是 □否\n\n        行业分类                       项目                      单位                     2025  年                 2024  年                同比增减\n                           销售量                     万只                               572,746.04               495,967.23                  15.48%\n   电子元器件行业                 生产量                     万只                               586,737.71               503,833.02                  16.45%\n                           库存量                     万只                                 60,380.27               46,388.60                  30.16%\n\n相关数据同比发生变动                 30%以上的原因说明\n适用 □不适用\n\n     报告期内，公司精密零组件等产品销售规模增加，库存量相应增加。\n\n\n（4） 公司已签订的重大销售合同、重大采购合同截至本报告期的履行情况\n\n\n□适用 不适用\n\n\n（5） 营业成本构成\n\n\n行业分类\n\n                                                                                                                                      单位：元\n\n                                                        2025年                                       2024  年\n      行业分类                 项目                   金额                占营业成本                      金额               占营业成本                同比增减\n                                                                      比重                                          比重\n                        直接材料              71,170,593,174.36              85.24%       76,426,496,813.47             87.27%               -6.88%\n   电子元器件                直接人工               5,254,170,168.58               6.29%         3,893,957,684.38             4.45%               34.93%\n                        制造费用               7,072,187,193.87               8.47%         7,251,853,011.79             8.28%               -2.48%\n\n\n（6） 报告期内合并范围是否发生变动\n\n\n是 □否\n\n     公司本期通过设立方式取得                     12  家子公司，分别为潍坊歌尔智能科技有限公司、青岛歌尔星启智能科技有限公司、合肥\n\n歌尔泰克科技有限公司、杭州歌尔泰克科技有限公司、东莞怡力科技有限公司、海南歌尔贸易有限公司、上海歌尔智研科\n\n技有限公司、歌尔光电科技（青岛）有限公司、歌尔光视科技（香港）有限公司、香港歌尔泰克控股有限公司、怡力科技\n\n（越南）有限公司、新加坡歌尔泰克控股有限公司。\n\n\n\n\n\n                                                                                                                                              16"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0005",
+          "document_version": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            17
+          ],
+          "source_spans": [
+            {
+              "page": 17,
+              "start": 0,
+              "end": 471,
+              "quote": "                                                                                               歌尔股份有限公司              2025  年年度报告全文\n\n\n     公司本期共计          16  家子公司不再纳入合并报表范围，分别为歌尔光学科技有限公司、歌尔光学科技（青岛）有限公司、\n\n歌尔光学科技（上海）有限公司、驭光科技（绍兴）有限公司、驭光科技（北京）有限公司、嘉兴驭光光电科技有限公司、\n\n绍兴驭光精密科技有限公司、杭州驭光光电科技有限公司、天津驭光科技有限公司、南京驭光科技有限公司、歌尔光学科\n\n技（香港）控股有限公司、歌尔光学科技（香港）有限公司、歌尔光电科技（青岛）有限公司、歌尔光视科技（香港）有\n\n限公司、青岛歌尔视显科技有限公司、西安歌尔视显科技有限责任公司。\n\n\n（7） 公司报告期内业务、产品或服务发生重大变化或调整有关情况\n\n\n□适用 不适用\n\n\n（8） 主要销售客户和主要供应商情况\n\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0006",
+          "document_version": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要销售客户情况"
+          ],
+          "physical_pages": [
+            17
+          ],
+          "source_spans": [
+            {
+              "page": 17,
+              "start": 471,
+              "end": 1907,
+              "quote": "公司主要销售客户情况\n\n   前五名客户合计销售金额（元）                                                                                                        76,322,447,489.05\n   前五名客户合计销售金额占年度销售总额比例                                                                                                              79.05%\n   前五名客户销售额中关联方销售额占年度销售总额比例                                                                                                            0.00%\n\n公司前     5 大客户资料\n\n                序号                               客户名称                             销售额（元）                         占年度销售总额比例\n                  1                   客户一                                             28,692,464,337.87                              29.72%\n                  2                   客户二                                             25,572,649,727.74                              26.49%\n                  3                   客户三                                             10,260,267,749.86                              10.63%\n                  4                   客户四                                              7,231,510,301.94                                7.49%\n                  5                   客户五                                              4,565,555,371.64                                4.73%\n                合计                                   --                               76,322,447,489.05                              79.05%\n\n主要客户其他情况说明\n□适用 不适用\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0007",
+          "document_version": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "十一、公司未来发展的展望",
+            "3、报告期内经营情况及下一年度经营计划"
+          ],
+          "physical_pages": [
+            27
+          ],
+          "source_spans": [
+            {
+              "page": 27,
+              "start": 1049,
+              "end": 1735,
+              "quote": "3、报告期内经营情况及下一年度经营计划\n\n    报告期内，公司坚持客户导向和大客户战略，发挥零组件业务和整机业务间的协同效应，成功完成了业务拓展、项目\n\n交付、运营提升等各项重要工作，核心竞争力和行业竞争地位得到进一步巩固。公司精密零组件业务稳步成长，以                                                   AI 智能\n\n眼镜为代表的新兴业务营收规模显著增长，但个别智能声学整机和智能硬件产品项目营收规模受产品生命周期和迭代节奏\n\n的影响而有所下降，公司整体营收规模同比略有下降。\n\n    报告期内，受国际贸易争端和关税政策波动以及相关行业企业海外供应链布局集中调整的影响，公司越南生产基地在\n\n四季度的项目用工高峰期遇到了超预期的劳动力短缺问题，为保障客户合作和销售旺季生产交付，公司采取多种临时性措\n\n施保障用工，进而导致公司四季度综合用工成本出现预期外的显著增加，单季度盈利能力出现短期波动。针对上述问题，\n\n公司已采取优化商务条款、调整产能分布、提升自动化水平等多种措施加以应对，预计上述短期性、季节性盈利波动问题\n\n将迅速得到缓解。报告期内，公司推动歌尔光学通过资本运作整合优质产业资源，显著地增强了歌尔光学在精密光学领域\n\n内的竞争优势和行业地位，同时产生了较为可观的投资收益。\n\n\n\n\n\n\n                                                                                                          27"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0008",
+          "document_version": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "十一、公司未来发展的展望",
+            "3、报告期内经营情况及下一年度经营计划"
+          ],
+          "physical_pages": [
+            28
+          ],
+          "source_spans": [
+            {
+              "page": 28,
+              "start": 0,
+              "end": 1652,
+              "quote": "                                                                         歌尔股份有限公司         2025 年年度报告全文\n\n\n    展望  2026 年，公司将继续围绕未来发展战略，聚焦主业，持续巩固精密零组件和智能硬件整机产品领域内的竞争优势，\n\n紧密跟踪    AI 大模型、智能体等技术的最新进展，积极布局端侧                        AI 智能硬件赛道，深化客户合作关系，全面提升自动化水\n\n平与精益运营水平，助力企业实现可持续的高质量发展。\n\n    （1）保持战略定力，把握发展机遇\n\n    继续秉持“精密零组件+智能硬件整机”的产品战略，充分发挥公司零组件业务和整机业务间的协同效应，把握                                                 AI 技术\n\n和新兴智能硬件产品融合的新机遇。一方面继续加强在声学、微电子、精密结构件等领域内的技术研发，继续增强公司在\n\n精密零组件领域内的面向未来的核心竞争力。另一方面积极获取新兴智能硬件项目机会，并积极拓展公司自研的声学、传\n\n感器、微系统模组、精密结构件等精密零组件产品在相关项目中的应用。将垂直整合的产品解决方案与公司精密制造和智\n\n能制造的核心能力相结合，持续提升公司的解决方案能力和盈利能力。与此同时，歌尔光学作为公司的重要联营企业，将\n\n继续承载和深化公司在精密光学领域内的未来业务发展。\n\n    （2）坚持客户导向，深耕战略客户\n\n    围绕战略客户的发展规划，进行相应的业务布局、技术研发、产品规划和产能规划。聚焦战略客户未来产品需求，进\n\n行前瞻性的技术和产品研发，构建面向未来的整体解决方案能力。配合战略客户业务节奏，提供行业一流的全流程研发制\n\n造服务。持续提升服务战略客户的能力，通过高水平的服务增强客户黏性，巩固战略合作关系，与客户合作共赢、共同成\n\n长。\n\n    （3）加强业务拓展，打造新的业务增长点\n\n    面对  AI技术带来的产业发展的新契机，不断拓展新的产品方向和业务机会。积极把握声学器件、触觉器件、MEMS                                                 传\n\n感器、微系统模组、AI         智能眼镜、MR混合现实、AR增强现实、智能可穿戴、智能无线耳机、智能游戏主机、智能家居等\n\n领域内的新机会，持续拓展公司的精密零组件产品在汽车电子领域内的应用，围绕消费电子和汽车电子行业领先客户需求，\n\n打造新的业务增长点。\n\n    （4）强化精益运营，做好重点项目交付\n\n    持续强化精益运营意识，切实提升精益运营水平，向运营要效益，以高质量、高效率的运营，支持公司经营目标的实\n\n现。积极打造       GPS 歌尔制造体系，构建满足未来市场需要的智能制造新模式。做好公司资源的统筹规划，保证与公司战略\n\n落地和业务目标达成紧密相关的一系列重点项目的交付工作，支持公司业绩目标的达成。\n\n    （5）继续投入自主研发和技术创新，强化人才战略，强化核心竞争力\n\n    围绕公司未来战略方向，持续投入自主研发和技术创新，强化公司在声学、微电子、精密制造、智能制造等领域内的\n\n核心技术能力。在全球范围内整合管理、技术人才，加强高端人才引进力度，做好人才的                                         “选育用留”工作，以高质量的人\n\n才梯队，支持公司战略落地和业务拓展。\n\n    （6）有效管控风险，持续健康经营\n\n\n\n\n                                                                                                           28"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "bs-001",
+      "element": "business_structure",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "fact": {
+        "fact_id": "bs-001",
+        "text": "公司主营业务包括精密零组件、智能声学整机和智能硬件三大业务，并为全球科技和消费电子行业领先客户提供垂直整合产品解决方案以及相关设计研发和生产制造服务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "bs-002",
+      "element": "business_structure",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002",
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "bs-002",
+        "text": "公司继续秉持“精密零组件+智能硬件整机”的产品战略，发挥零组件业务与整机业务间的协同效应，聚焦服务全球科技和消费电子行业领先客户。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002",
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "ps-001",
+      "element": "products_services",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "fact": {
+        "fact_id": "ps-001",
+        "text": "精密零组件业务聚焦声学、光学、微电子、结构件等方向，主要产品包括微型扬声器/受话器、扬声器模组、触觉器件（马达）、无线充电器件、天线、MR光学器件及模组、AR光学器件及模组、微纳光学器件、3D结构光模组、AR HUD模组、MEMS声学传感器、其他MEMS传感器、微系统模组、精密结构件等，应用于智能手机、平板电脑、AI智能眼镜、MR、AR、智能可穿戴、智能无线耳机、智能家居、汽车电子等终端。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "ps-002",
+      "element": "products_services",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "fact": {
+        "fact_id": "ps-002",
+        "text": "智能声学整机业务聚焦智能降噪、AI交互、空间音频等相关产品方向，主要产品包括智能无线耳机、智能音箱等。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "ps-003",
+      "element": "products_services",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "fact": {
+        "fact_id": "ps-003",
+        "text": "智能硬件业务聚焦休闲娱乐、智能助理、运动健康、家居安防等相关产品方向，主要产品包括AI智能眼镜、MR混合现实、AR增强现实、智能可穿戴、智能游戏主机及配件、智能家居等。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "rm-001",
+      "element": "revenue_model",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001",
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "rm-001",
+        "text": "营业收入构成表按产品、地区、销售模式列示收入，产品类别包括精密零组件、智能声学整机、智能硬件和其他业务收入；公司业务描述为向客户提供垂直整合产品解决方案以及设计研发、生产制造服务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001",
+          "source-0003"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "sm-001",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "sm-001",
+        "text": "公司2025年营业收入合计及同比变化见指标。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [
+          {
+            "name": "营业收入合计",
+            "raw_value": "96,550,169,615.26",
+            "value": "96550169615.26",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "营业收入合计同比增减",
+            "raw_value": "-4.36%",
+            "value": "-4.36",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "sm-002",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "sm-002",
+        "text": "精密零组件业务2025年营业收入、占营业收入比重、同比变化及毛利率见指标。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [
+          {
+            "name": "精密零组件营业收入",
+            "raw_value": "17,977,957,315.09",
+            "value": "17977957315.09",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "精密零组件营业收入占营业收入比重",
+            "raw_value": "18.62%",
+            "value": "18.62",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "精密零组件营业收入同比增减",
+            "raw_value": "19.45%",
+            "value": "19.45",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "精密零组件毛利率",
+            "raw_value": "23.52%",
+            "value": "23.52",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "sm-003",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "sm-003",
+        "text": "智能声学整机业务2025年营业收入、占营业收入比重、同比变化及毛利率见指标。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [
+          {
+            "name": "智能声学整机营业收入",
+            "raw_value": "22,978,234,115.31",
+            "value": "22978234115.31",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "智能声学整机营业收入占营业收入比重",
+            "raw_value": "23.80%",
+            "value": "23.80",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "智能声学整机营业收入同比增减",
+            "raw_value": "-12.62%",
+            "value": "-12.62",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "智能声学整机毛利率",
+            "raw_value": "3.85%",
+            "value": "3.85",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "sm-004",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "sm-004",
+        "text": "智能硬件业务2025年营业收入、占营业收入比重、同比变化及毛利率见指标。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [
+          {
+            "name": "智能硬件营业收入",
+            "raw_value": "53,768,552,978.94",
+            "value": "53768552978.94",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "智能硬件营业收入占营业收入比重",
+            "raw_value": "55.69%",
+            "value": "55.69",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "智能硬件营业收入同比增减",
+            "raw_value": "-6.00%",
+            "value": "-6.00",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "智能硬件毛利率",
+            "raw_value": "11.37%",
+            "value": "11.37",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "sm-005",
+      "element": "scale_and_mix",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "其他业务收入为报表单独列示的混合类别，无法对应单一业务。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "sm-005",
+        "text": "其他业务收入为报表单独列示类别，2025年金额、占营业收入比重及同比变化见指标；该类别并非公司披露的三大主营业务之一。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [
+          {
+            "name": "其他业务收入",
+            "raw_value": "1,825,425,205.92",
+            "value": "1825425205.92",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "其他业务收入为报表单独列示的混合类别，无法对应单一业务。"
+          },
+          {
+            "name": "其他业务收入占营业收入比重",
+            "raw_value": "1.89%",
+            "value": "1.89",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "其他业务收入为报表单独列示的混合类别，无法对应单一业务。"
+          },
+          {
+            "name": "其他业务收入同比增减",
+            "raw_value": "-24.20%",
+            "value": "-24.20",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "其他业务收入为报表单独列示的混合类别，无法对应单一业务。"
+          }
+        ],
+        "uncertainty_reason": "其他业务收入为报表单独列示的混合类别，无法对应单一业务。"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "oi-001",
+      "element": "operations_and_inputs",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "fact": {
+        "fact_id": "oi-001",
+        "text": "公司为全球科技和消费电子行业领先客户提供精密零组件和智能硬件整机的垂直整合产品解决方案，以及相关设计研发和生产制造服务；智能硬件整机领域主要通过ODM、JDM等模式与行业领先客户合作。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "oi-002",
+      "element": "operations_and_inputs",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "fact": {
+        "fact_id": "oi-002",
+        "text": "电子元器件行业营业成本按直接材料、直接人工、制造费用列示，2025年构成见指标。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "metrics": [
+          {
+            "name": "电子元器件行业营业成本-直接材料金额",
+            "raw_value": "71,170,593,174.36",
+            "value": "71170593174.36",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "电子元器件行业营业成本-直接材料占营业成本比重",
+            "raw_value": "85.24%",
+            "value": "85.24",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "电子元器件行业营业成本-直接人工金额",
+            "raw_value": "5,254,170,168.58",
+            "value": "5254170168.58",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "电子元器件行业营业成本-直接人工占营业成本比重",
+            "raw_value": "6.29%",
+            "value": "6.29",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "电子元器件行业营业成本-制造费用金额",
+            "raw_value": "7,072,187,193.87",
+            "value": "7072187193.87",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "电子元器件行业营业成本-制造费用占营业成本比重",
+            "raw_value": "8.47%",
+            "value": "8.47",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "oi-003",
+      "element": "operations_and_inputs",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "oi-003",
+        "text": "公司2025年研发投入及占营业收入、占最近一期经审计归属于上市公司股东的净资产比重见指标。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [
+          {
+            "name": "研发投入",
+            "raw_value": "502,646.60",
+            "value": "502646.60",
+            "unit": "万元",
+            "source_unit": "万元",
+            "currency": "CNY",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "研发投入占营业收入比重",
+            "raw_value": "5.21%",
+            "value": "5.21",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "研发投入占最近一期经审计归属于上市公司股东的净资产比重",
+            "raw_value": "13.81%",
+            "value": "13.81",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "cc-001",
+      "element": "customers_channels_markets",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "cc-001",
+        "text": "前五名客户合计销售金额及占年度销售总额比例、关联方销售占比见指标；前五大客户中客户一至客户五的销售占比也见指标，客户集中度较高。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [
+          {
+            "name": "前五名客户合计销售金额",
+            "raw_value": "76,322,447,489.05",
+            "value": "76322447489.05",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "前五名客户合计销售金额占年度销售总额比例",
+            "raw_value": "79.05%",
+            "value": "79.05",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "前五名客户销售额中关联方销售额占年度销售总额比例",
+            "raw_value": "0.00%",
+            "value": "0.00",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "客户一销售额占年度销售总额比例",
+            "raw_value": "29.72%",
+            "value": "29.72",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "客户二销售额占年度销售总额比例",
+            "raw_value": "26.49%",
+            "value": "26.49",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "客户三销售额占年度销售总额比例",
+            "raw_value": "10.63%",
+            "value": "10.63",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "客户四销售额占年度销售总额比例",
+            "raw_value": "7.49%",
+            "value": "7.49",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "客户五销售额占年度销售总额比例",
+            "raw_value": "4.73%",
+            "value": "4.73",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "cc-002",
+      "element": "customers_channels_markets",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "cc-002",
+        "text": "销售模式以直销为主，经销占比较小，具体收入占比见指标。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [
+          {
+            "name": "直销收入占营业收入比重",
+            "raw_value": "99.24%",
+            "value": "99.24",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "经销收入占营业收入比重",
+            "raw_value": "0.76%",
+            "value": "0.76",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "cc-003",
+      "element": "customers_channels_markets",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "cc-003",
+        "text": "按营业收入构成表，公司收入以境外市场为主，境内占比较小，具体占比见指标。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [
+          {
+            "name": "境内收入占营业收入比重",
+            "raw_value": "12.28%",
+            "value": "12.28",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "境外收入占营业收入比重",
+            "raw_value": "87.72%",
+            "value": "87.72",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "od-001",
+      "element": "operating_drivers",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002",
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "od-001",
+        "text": "报告期内AI技术与智能手机等硬件产品进一步融合、智能语音交互场景发展，对公司MEMS声学传感器等相关精密零组件业务带来积极影响；AI智能眼镜产品呈现爆发性增长，公司在该领域兼具优质客户资源、系统解决方案能力和先发优势，相关业务营收规模显著增长。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002",
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "od-002",
+      "element": "operating_drivers",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002",
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "od-002",
+        "text": "2025年第二季度起国际贸易争端及关税政策波动促使行业调整海外供应链、集中加大越南等地产能布局；2025年第四季度越南生产交付旺季出现超预期劳动力短缺。公司越南生产基地通过加大招聘激励、提高入职奖金和工资待遇等方式应对，叠加行业旺季与项目用工高峰，导致四季度综合用工成本预期外显著增加、单季度盈利能力短期下降；公司已采取优化商务条款、调整产能分布、提升自动化水平等措施。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年第二季度至第四季度",
+        "evidence_ids": [
+          "source-0002",
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "od-003",
+      "element": "operating_drivers",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "fact": {
+        "fact_id": "od-003",
+        "text": "展望2026年，公司计划继续聚焦主业，巩固精密零组件和智能硬件整机产品领域竞争优势，跟踪AI大模型、智能体等技术进展，积极布局端侧AI智能硬件赛道，深化客户合作关系并提升自动化与精益运营水平。",
+        "subject_scope": "consolidated_group",
+        "period": "2026年度计划",
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "mc-001",
+      "element": "material_changes",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002",
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "mc-001",
+        "text": "报告期内公司整体营收规模同比略有下降；精密零组件业务营收稳步成长，以AI智能眼镜为代表的新兴业务营收规模显著增长，但个别智能声学整机和智能硬件产品项目受产品生命周期和迭代节奏影响，营收规模有所下降。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002",
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "mc-002",
+      "element": "material_changes",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "歌尔光学为重要联营企业，现有主体范围枚举无联营企业类别。"
+      ],
+      "evidence_ids": [
+        "source-0002",
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "mc-002",
+        "text": "报告期内公司推动歌尔光学通过资本运作整合优质产业资源，完成后公司仍为歌尔光学第一大股东，歌尔光学作为重要联营企业继续承载精密光学领域未来业务发展；该事项产生较为可观的投资收益。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002",
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "歌尔光学为重要联营企业，现有主体范围枚举无联营企业类别。"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "fact_id": "mc-003",
+      "element": "material_changes",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0004",
+        "source-0005"
+      ],
+      "fact": {
+        "fact_id": "mc-003",
+        "text": "本期合并范围发生变化：通过设立方式取得12家子公司；16家子公司不再纳入合并报表范围，其中包括歌尔光学科技有限公司等。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0004",
+          "source-0005"
+        ],
+        "metrics": [
+          {
+            "name": "本期通过设立取得的子公司数量",
+            "raw_value": "12",
+            "value": "12",
+            "unit": "家",
+            "source_unit": "家",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "本期不再纳入合并报表范围的子公司数量",
+            "raw_value": "16",
+            "value": "16",
+            "unit": "家",
+            "source_unit": "家",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    }
+  ],
+  "information_gaps": [
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "element": "business_structure",
+      "status": "observed",
+      "reasons": [
+        "未纳入公司完整组织架构、各子公司层级及主要联营企业持股比例明细。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "element": "products_services",
+      "status": "observed",
+      "reasons": [
+        "未逐一列示各产品型号、规格及全部细分应用；仅保留选定章节披露的主要产品与用途。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "element": "revenue_model",
+      "status": "observed",
+      "reasons": [
+        "未获取分产品收入确认政策、定价机制及客户合同条款。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "element": "scale_and_mix",
+      "status": "observed",
+      "reasons": [
+        "其他业务收入未拆分至具体业务；未纳入分季度收入拆分。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "element": "operations_and_inputs",
+      "status": "observed",
+      "reasons": [
+        "未获取主要原材料具体品类、供应商名称及采购金额；成本构成仅为电子元器件行业口径。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "element": "customers_channels_markets",
+      "status": "observed",
+      "reasons": [
+        "客户名称匿名披露；未获取客户所在地区、行业及与公司具体合作产品明细。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "element": "operating_drivers",
+      "status": "observed",
+      "reasons": [
+        "驱动因素多为管理层定性说明，未提供量化贡献拆分；2026年计划不构成当前业绩。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "element": "material_changes",
+      "status": "observed",
+      "reasons": [
+        "歌尔光学为重要联营企业而非并表子公司，现有主体范围枚举无法单独表达该关系；未获取其持股比例和投资收益金额。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    }
+  ],
+  "suggested_acquisitions": [],
+  "coverage_assessment": "selected_scope_only",
+  "full_report_completeness": "not_assessed",
+  "cross_reading_reconciliation": "not_assessed",
+  "research_only": true,
+  "production_authorization": "not_authorized"
+}

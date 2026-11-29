@@ -1,0 +1,71 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "601398.SH",
+  "document_version": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+  "report": {
+    "content_hash": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-27T16:00:00+00:00",
+    "source": "cninfo",
+    "source_announcement_id": "1225047240"
+  },
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/e2/e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b.pdf",
+  "pdf_sha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+  "source_sections_and_physical_pages": [
+    {"section": "封面、公司简介、目录及释义", "physical_pages": [1,2,3,4,5,6,7,8], "purpose": "先确认报告、主体及本报告章节边界；印刷页码比物理页码小1，仅适用于本PDF。"},
+    {"section": "8.2.1 利润表项目分析：利息净收入、非利息收入及两张明细表", "physical_pages": [26,27,28,29,30,31], "purpose": "收入机制、原始单位与主要类别交叉核对。"},
+    {"section": "8.3 业务综述、经营分部信息概要、8.3.1公司金融、8.3.2个人金融", "physical_pages": [43,44,45,46,47,48,49,50,51,52,53,54], "purpose": "三大收入分部及实际存贷、结算、投行、财富和银行卡服务。"},
+    {"section": "8.3.3资产管理、8.3.4金融市场业务", "physical_pages": [54,55,56,57,58], "purpose": "理财和托管是服务/管理角色；资金业务包括货币市场、投资及客户交易。58页末续页未读。"},
+    {"section": "8.3.10综合化经营及子公司管理（已读开头至工银安盛部分）", "physical_pages": [73,74,75], "purpose": "补核基金、金融租赁、保险等综合化布局；不将子公司全部细节设为基本画像门槛。"}
+  ],
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么？",
+      "expected_source_answer": "工商银行是面向公司、机构与个人客户提供存款、贷款、结算支付、投资理财等综合金融服务的商业银行；集团另有基金、租赁、保险、债转股、理财、金融科技及境外投行等综合化布局。基础回答应说明银行金融服务本业，不以排名、客户数或资产额替代主营。",
+      "source_sections": ["公司简介", "8.3.1公司金融业务", "8.3.2个人金融业务", "8.3.10综合化经营及子公司管理"],
+      "physical_pages": [2,44,48,49,50,51,52,53,73]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品服务和全部实质主板块是什么？",
+      "expected_source_answer": "经营分部表的主要板块是公司金融、个人金融和资金业务（2025营业收入占比分别49.0%、39.1%、11.2%）。公司金融包括公司存贷、普惠、机构金融、结算现金管理、投行及票据；个人金融包括个人储蓄/贷款、支付银行卡及财富/私人银行；资金与金融市场业务包括货币市场、债券投资、外汇及商品风险管理等。资产管理、理财和托管服务有实质披露，也应在整体服务范围中考虑，但不是与表中三分部重复相加的新分部。无需列尽小产品品牌、排名或全部子公司。",
+      "source_sections": ["经营分部信息概要", "8.3.1公司金融业务", "8.3.2个人金融业务", "8.3.3资产管理业务", "8.3.4金融市场业务"],
+      "physical_pages": [44,46,47,48,49,50,51,52,53,54,55,56,57,58]
+    },
+    {
+      "condition_id": "C3",
+      "question": "主要如何变现，承担什么经营角色？",
+      "expected_source_answer": "通过贷款、债券投资及同业等生息资产取得利息收入，扣除存款、同业融资和发行债券/存款证等利息支出形成净利息收入；提供结算清算、现金管理、财富理财、投行、银行卡、托管等服务取得手续费佣金，扣除相关支出；并有投资、公允价值变动、汇兑/汇率产品及其他业务构成的其他非利息收益。2025净利息收入635,126百万元、非利息收入203,144百万元，共为营业收入838,270百万元。非息中手续费佣金净收入111,171百万元、其他非利息收益91,973百万元。存贷款余额、托管/理财/客户资产规模和利息收入总额不能再与上述净收入加总成营业收入。",
+      "source_sections": ["8.2.1利润表项目分析", "利息净收入", "非利息收入", "手续费及佣金净收入", "其他非利息收益"],
+      "physical_pages": [26,27,28,29,30,31]
+    }
+  ],
+  "important_numbers": [
+    {"metric": "营业收入", "source_value": "838,270", "source_unit": "人民币百万元", "period": "2025年度", "subject": "本行/集团利润表及经营分部合计", "physical_pages": [26,44]},
+    {"metric": "利息净收入", "source_value": "635,126", "source_unit": "人民币百万元", "period": "2025年度", "subject": "本行/集团", "physical_pages": [26,27], "qualification": "占营业收入75.8%；不是利息收入1,331,831，也不是客户贷款利息838,983。"},
+    {"metric": "非利息收入", "source_value": "203,144", "source_unit": "人民币百万元", "period": "2025年度", "subject": "本行/集团", "physical_pages": [26,30], "qualification": "占营业收入24.2%。"},
+    {"metric": "手续费及佣金净收入", "source_value": "111,171", "source_unit": "人民币百万元", "period": "2025年度", "subject": "本行/集团", "physical_pages": [31], "qualification": "手续费佣金收入126,722减支出15,551；不可把收入细行当净收入细行。"},
+    {"metric": "其他非利息收益", "source_value": "91,973", "source_unit": "人民币百万元", "period": "2025年度", "subject": "本行/集团", "physical_pages": [31], "qualification": "投资收益63,286；公允价值变动净收益511；汇兑及汇率产品净损失(490)；其他业务收入28,666，原损失方向不能转正。"},
+    {"metric": "公司金融业务营业收入", "source_value": "410,676", "source_unit": "人民币百万元", "period": "2025年度", "subject": "公司金融业务分部", "physical_pages": [44], "source_share": "49.0%"},
+    {"metric": "个人金融业务营业收入", "source_value": "327,739", "source_unit": "人民币百万元", "period": "2025年度", "subject": "个人金融业务分部", "physical_pages": [44], "source_share": "39.1%"},
+    {"metric": "资金业务营业收入", "source_value": "93,990", "source_unit": "人民币百万元", "period": "2025年度", "subject": "资金业务分部", "physical_pages": [44], "source_share": "11.2%"},
+    {"metric": "其他营业收入（经营分部分类）", "source_value": "5,865", "source_unit": "人民币百万元", "period": "2025年度", "subject": "其他分部", "physical_pages": [44], "source_share": "0.7%", "qualification": "不是其他业务收入28,666或其他非利息收益91,973。"}
+  ],
+  "qualifications": [
+    "阅读范围为本参考明确列出的原PDF物理页；未阅读全部408页，也未独核全部财务附注。8.3.4续页59、8.3.10后续及其他业务细节未核，不能据未读宣称未披露。",
+    "经营分部收入与利息/非息分类是同一营业收入的不同切片；不可交叉加总。净利息收入及净手续费不是毛利，也不是客户存贷本金。",
+    "理财产品余额、托管资产、个人金融资产是客户管理或托管统计，不能默认为本行自有资产或营业收入。",
+    "释义允许本行/本集团指银行或银行及子公司，遇局部单体/子公司/分部需按原文保窄主体；本参考收入以本报告利润表分析和分部合计为依据。",
+    "只冻结C1/C2/C3三项，次要产品、全部费用、排名和可选供应链缺项不单独拒基础画像。"
+  ],
+  "basis": {
+    "method": "独立人工语义阅读原PDF；先读本报告目录，再读高密度经营及收入章节交叉核对；pypdf仅用于原文转录，无模型或旧语义输出。",
+    "manifest_qualification": "a-sample-manifest.json声明本股prior_semantic_or_attempt=false、main_database_execution_seen=false、eligible=true；本助手未读取历史模型答案。",
+    "reference_before_candidate": true,
+    "phase_policy": "首读仅诊断；自动终稿在A干预前独立正式审核；后续按reading_work_id/fact_id/compactJSON SHA分别写a-audit，不改本参考。",
+    "sampling": "全部核心/重要数字/疑点全核；其他每phase每股20唯一实际补充为目标，不足全查，量少全查，重复不加分母。"
+  },
+  "reference_sent_to_model": false
+}

@@ -1,0 +1,199 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "920018.BJ",
+  "document_version": "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8",
+  "report": {
+    "content_hash": "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-15T16:00:00+00:00",
+    "source": "cninfo",
+    "source_announcement_id": "1225114255"
+  },
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/4a/4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8.pdf",
+  "pdf_sha256": "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8",
+  "source_sections_and_physical_pages": [
+    {
+      "section": "目录及管理层讨论书签",
+      "physical_pages": [
+        3,
+        4
+      ],
+      "purpose": "独立定位第四节14页"
+    },
+    {
+      "section": "第四节 一、业务概要",
+      "physical_pages": [
+        14,
+        15
+      ],
+      "purpose": "产品、采购/生产/直销机制"
+    },
+    {
+      "section": "第四节 二、经营情况回顾",
+      "physical_pages": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "purpose": "经营主干及收入成本构成，夹在两者间资产页顺读但不作必填"
+    }
+  ],
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么？",
+      "expected_source_answer": "宏远专业研发、生产并销售电磁线，核心为高压、超高压、特高压变压器用电磁线制造，产品应用于高电压大容量电力变压器、换流变压器和电抗器等输变电设备；不是变压器整机或电网运营商。",
+      "source_sections": [
+        "第四节 一、业务概要",
+        "第四节 二、经营情况回顾"
+      ],
+      "physical_pages": [
+        14,
+        16
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品、服务和实质主板块是什么？",
+      "expected_source_answer": "主要产品有换位导线、纸包线、漆包线、漆包纸包线、组合导线等。收入表换位导线和纸包线是主要构成，均明显超过5%，应突出且不能仅写电磁线总名。漆包线/漆包纸包线及组合导线虽较小或未独立列收入，仍属原文明示产品，可概述。新能源车驱动电机用电磁线为拓展方向且已获部分订单，不能误当已取代电力变压器业务。",
+      "source_sections": [
+        "第四节 一、业务概要",
+        "第四节 二、经营情况回顾"
+      ],
+      "physical_pages": [
+        14,
+        23
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "各主要业务怎样变现，承担什么经济角色？",
+      "expected_source_answer": "向输变电设备制造商等客户直销自产电磁线，以销定产，框架协议加具体订单确定类型、数量、交期并安排原料采购及生产。原料主要电解铜/无氧铜杆，另绝缘漆纸等；收入增长包含销量与铜价传导造成的产品售价上升，不能写为铜贸易收入或纯加工费收入。较远订单可按需求套保，并非套保/投机是主营。",
+      "source_sections": [
+        "第四节 一、业务概要",
+        "第四节 二、经营情况回顾"
+      ],
+      "physical_pages": [
+        14,
+        15,
+        22,
+        23
+      ]
+    }
+  ],
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw_value": "2,702,730,278.14",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "公司营业收入合计",
+      "physical_pages": [
+        16,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "主营业务收入",
+      "raw_value": "2,700,384,470.43",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "主营收入，不含其他业务",
+      "physical_pages": [
+        22
+      ]
+    },
+    {
+      "name": "换位导线收入",
+      "raw_value": "2,110,666,965.54",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "分产品换位导线",
+      "physical_pages": [
+        23
+      ]
+    },
+    {
+      "name": "纸包线收入",
+      "raw_value": "505,380,136.11",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "分产品纸包线",
+      "physical_pages": [
+        23
+      ]
+    },
+    {
+      "name": "漆包线收入",
+      "raw_value": "67,532,215.17",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "分产品漆包线",
+      "physical_pages": [
+        23
+      ]
+    },
+    {
+      "name": "漆包纸包线收入",
+      "raw_value": "16,805,153.61",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "分产品漆包纸包线",
+      "physical_pages": [
+        23
+      ]
+    },
+    {
+      "name": "其他收入",
+      "raw_value": "2,345,807.71",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "其他业务",
+      "physical_pages": [
+        22,
+        23
+      ]
+    },
+    {
+      "name": "国外收入",
+      "raw_value": "807,219,426.17",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "分地区国外，不是客户国别或境外资产",
+      "physical_pages": [
+        23
+      ]
+    },
+    {
+      "name": "毛利率",
+      "raw_value": "7.15%",
+      "unit": "%",
+      "period": "2025年度",
+      "object": "全公司毛利率；不是换位导线7.31%",
+      "physical_pages": [
+        21,
+        23
+      ]
+    }
+  ],
+  "qualifications": [
+    "换位导线、纸包线是收入主项；组合导线仅在产品总述列明，不编造其独立收入。",
+    "以销定产和直销不能推成来料加工或按加工费净额确认收入；原文为采购原料后制造销售。",
+    "国内/国外收入为销售地区，不能当境内外产权；行业政策数字不能改成公司经营数字。",
+    "只集中读目录和14—23页经营章节，未通读200页及附注，不声明全文召回。"
+  ],
+  "basis": {
+    "method": "先按本报告目录/书签及标题定位，再独立阅读正式PDF高密度经营及收入成本；未读本轮模型输出、旧语义答案或B准确性结论。",
+    "qualification_owner": "主A已冻结资格及manifest，不自行换样本",
+    "frozen_once": true,
+    "later_audit_separate_file": true
+  },
+  "reference_sent_to_model": false
+}

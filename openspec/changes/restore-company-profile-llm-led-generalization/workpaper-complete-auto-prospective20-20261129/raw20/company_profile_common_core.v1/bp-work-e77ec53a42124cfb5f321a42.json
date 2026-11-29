@@ -1,0 +1,3568 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-e77ec53a42124cfb5f321a42",
+  "report": {
+    "instrument_id": "000066.SZ",
+    "report_id": "asset_d54a41f27225b62a8bf5fd3288cb0df7",
+    "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-28T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "000066.SZ",
+      "report_id": "asset_d54a41f27225b62a8bf5fd3288cb0df7",
+      "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper",
+    "review_profile_workpaper",
+    "repair_profile_workpaper",
+    "verify_profile_workpaper_repair"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "000066.SZ",
+      "report_id": "asset_d54a41f27225b62a8bf5fd3288cb0df7",
+      "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2450.0,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "quality_review_profile": "semantic_extraction__scorpio_grok",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction__deepseek",
+        "review_existing_draft_hash": "95a422e48168809a7d03960b2ee7d56d2f2e6992a6237948a7b0f6ad583944ce",
+        "review_max_output_tokens": 16384,
+        "review_seed_receipts_hash": "6365a9dd63f3a02e1550dc2536996eac17d4f364176d6fe1d496ca66c50319e5",
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+        "workpaper_business_role_review_policy": "source_business_roles.v1",
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_max_output_tokens": 12000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_review_policy": "company_profile_workpaper_review.v16",
+        "workpaper_review_recovery": {
+          "base_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "base_workpaper_sha256": "95a422e48168809a7d03960b2ee7d56d2f2e6992a6237948a7b0f6ad583944ce",
+          "plan_sha256": "6c7471b26c0e581be3f9405499ccdab1e87767acec0f51ef5be2d67632c53a33",
+          "prior_use_review": null,
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+            "instrument_id": "000066.SZ",
+            "published_at": "2026-04-28T16:00:00+00:00",
+            "report_id": "asset_d54a41f27225b62a8bf5fd3288cb0df7",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "6fn-review-000066-SZ"
+        },
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 1000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 140985,
+      "tokens_remaining": 859015
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "000066.SZ",
+      "report_id": "asset_d54a41f27225b62a8bf5fd3288cb0df7",
+      "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0017",
+          "section_path": [
+            "第三节管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "start_page": 10,
+          "end_page": 11,
+          "rationale": "选择“报告期内公司从事的主要业务”以完整覆盖公司业务结构、计算产业与系统装备两大板块及主要产品/服务用途；选择“主营业务分析”以获取公司当期经营综述、收入与成本、营业收入构成及主要业务/产品/地区/销售模式等收入与利润变化解释。两者层级互补，不重复且能共同解释公司做什么、如何赚钱、收入规模与结构、经营驱动和本期变化。"
+        },
+        {
+          "section_id": "section-0036",
+          "section_path": [
+            "第三节管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "start_page": 14,
+          "end_page": 17,
+          "rationale": "选择“报告期内公司从事的主要业务”以完整覆盖公司业务结构、计算产业与系统装备两大板块及主要产品/服务用途；选择“主营业务分析”以获取公司当期经营综述、收入与成本、营业收入构成及主要业务/产品/地区/销售模式等收入与利润变化解释。两者层级互补，不重复且能共同解释公司做什么、如何赚钱、收入规模与结构、经营驱动和本期变化。"
+        }
+      ],
+      "unread_or_deferred": [
+        "行业背景与行业趋势仅作次要参考，暂不展开",
+        "核心竞争力分析偏概括性能力描述，暂不展开",
+        "未来发展战略、经营计划与风险因素偏前瞻性，暂不纳入本期经营事实",
+        "公司治理、董监高薪酬、员工与内控等非经营核心章节不纳入",
+        "财务报表附注中的分部、关联交易及资产明细仅在现有经营章节存在实质缺口时再定向补充"
+      ],
+      "selection_rationale": "选择“报告期内公司从事的主要业务”以完整覆盖公司业务结构、计算产业与系统装备两大板块及主要产品/服务用途；选择“主营业务分析”以获取公司当期经营综述、收入与成本、营业收入构成及主要业务/产品/地区/销售模式等收入与利润变化解释。两者层级互补，不重复且能共同解释公司做什么、如何赚钱、收入规模与结构、经营驱动和本期变化。",
+      "stop_reason": "已覆盖公司业务与产品、收入成本构成、经营规模与主要变化，足以回答业务结构和商业化主线；无需扩展到行业背景、治理或完整财务报告。现有范围可停止。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "BS-001",
+            "text": "报告期内公司主要业务包括计算产业、系统装备及其他业务，聚焦计算产业与系统装备两大核心主业，围绕“芯-端”构建自主计算产品链。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": []
+      },
+      "products_services": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "PS-001",
+            "text": "计算产业形成从芯片、关键部件、台式机、笔记本、服务器、网络交换设备到应用系统的产品谱系，服务党政办公、金融、能源、电信、交通、教育等重点信息化领域数字化转型。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-002",
+            "text": "计算产业子业务包括：计算终端发展台式机、笔记本、服务器等自主核心产品，提供从专项到整体的解决方案及服务；消费终端构筑笔电、云笔电、AI端侧硬件产品、工作站等产品体系，为全球客户提供全产业链智能制造服务；行业终端集金融机具、金融智能服务终端、新型交互终端、“AI+智慧金融”全栈解决方案及打印设备的研发、生产、销售与服务；整机部件涵盖开关电源等产品；产业服务依托园区及物业资产打造园区生态、构建信创生态链。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-003",
+            "text": "系统装备业务聚焦通信业务、特种计算业务、海洋信息化业务：通信产品覆盖无线通信设备、电子系统工程设备、通信系统与装备、卫星/北斗导航及集群通信；特种计算业务研发特种计算、网络设备与航天显示产品；海洋信息化业务主营海洋信息探测、通信、观测等领域核心产品。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取计算产业与系统装备各子业务、各产品的单独收入、利润和毛利率。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "RM-001",
+            "text": "公司主要通过销售计算产业与系统装备相关产品及服务获取收入：计算终端提供从专项到整体的解决方案及服务，行业终端和通信业务具备研发、生产、销售及服务一体化能力，产业服务依托园区及物业资产形成园区生态并支撑核心主业。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "所选章节未获取按产品销售、服务收费或解决方案等更深层收费方式拆分的收入金额。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "SM-001",
+            "text": "2025年公司营业收入合计15,808,600,064.94元，占营业收入比重100%，营业收入同比增减11.31%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入合计",
+                "raw_value": "15,808,600,064.94",
+                "value": "15808600064.94",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "占营业收入比重",
+                "raw_value": "100%",
+                "value": "100",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业收入同比增减",
+                "raw_value": "11.31%",
+                "value": "11.31",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-002",
+            "text": "计算产业2025年营业收入11,905,042,226.39元，占营业收入比重75.31%，营业收入比上年同期增减11.25%；营业成本10,065,744,062.11元，毛利率15.45%，营业成本比上年同期增减10.15%，毛利率比上年同期增减0.84个百分点。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0005"
+            ],
+            "metrics": [
+              {
+                "name": "计算产业营业收入",
+                "raw_value": "11,905,042,226.39",
+                "value": "11905042226.39",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "计算产业占营业收入比重",
+                "raw_value": "75.31%",
+                "value": "75.31",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "计算产业营业收入比上年同期增减",
+                "raw_value": "11.25%",
+                "value": "11.25",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "计算产业营业成本",
+                "raw_value": "10,065,744,062.11",
+                "value": "10065744062.11",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "计算产业毛利率",
+                "raw_value": "15.45%",
+                "value": "15.45",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "计算产业营业成本比上年同期增减",
+                "raw_value": "10.15%",
+                "value": "10.15",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "计算产业毛利率比上年同期增减",
+                "raw_value": "0.84%",
+                "value": "0.84",
+                "unit": "百分点",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-003",
+            "text": "系统装备2025年营业收入3,087,153,200.12元，占营业收入比重19.53%，营业收入比上年同期增减15.06%；营业成本2,559,051,114.72元，毛利率17.11%，营业成本比上年同期增减10.65%，毛利率比上年同期增减3.31个百分点。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0005"
+            ],
+            "metrics": [
+              {
+                "name": "系统装备营业收入",
+                "raw_value": "3,087,153,200.12",
+                "value": "3087153200.12",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "系统装备占营业收入比重",
+                "raw_value": "19.53%",
+                "value": "19.53",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "系统装备营业收入比上年同期增减",
+                "raw_value": "15.06%",
+                "value": "15.06",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "系统装备营业成本",
+                "raw_value": "2,559,051,114.72",
+                "value": "2559051114.72",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "系统装备毛利率",
+                "raw_value": "17.11%",
+                "value": "17.11",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "系统装备营业成本比上年同期增减",
+                "raw_value": "10.65%",
+                "value": "10.65",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "系统装备毛利率比上年同期增减",
+                "raw_value": "3.31%",
+                "value": "3.31",
+                "unit": "百分点",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-004",
+            "text": "其他业务2025年营业收入816,404,638.43元，占营业收入比重5.16%，同比增减-0.21%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "其他业务营业收入",
+                "raw_value": "816,404,638.43",
+                "value": "816404638.43",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "其他业务占营业收入比重",
+                "raw_value": "5.16%",
+                "value": "5.16",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "其他业务营业收入同比增减",
+                "raw_value": "-0.21%",
+                "value": "-0.21",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取计算产业与系统装备各子业务单独收入及利润，也未展开实物销量、产量与库存量。",
+          "营业收入构成表与10%以上行业/产品表的部分成本口径存在差异，本响应未合并不同口径。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "OI-001",
+            "text": "计算产业营业成本中，原材料成本8,959,987,991.14元，占营业成本比重70.97%，同比增减12.46%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005",
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "计算产业原材料成本",
+                "raw_value": "8,959,987,991.14",
+                "value": "8959987991.14",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "计算产业原材料占营业成本比重",
+                "raw_value": "70.97%",
+                "value": "70.97",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "计算产业原材料成本同比增减",
+                "raw_value": "12.46%",
+                "value": "12.46",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OI-002",
+            "text": "系统装备营业成本中，原材料成本1,875,847,069.78元，占营业成本比重14.86%，同比增减17.13%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005",
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "系统装备原材料成本",
+                "raw_value": "1,875,847,069.78",
+                "value": "1875847069.78",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "系统装备原材料占营业成本比重",
+                "raw_value": "14.86%",
+                "value": "14.86",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "系统装备原材料成本同比增减",
+                "raw_value": "17.13%",
+                "value": "17.13",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "营业成本中人工成本、费用等分项未全部展开；未披露具体原材料品种或供应商。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "CC-001",
+            "text": "计算终端专注服务党政及关键行业核心客户，为金融、央企等关键行业及客户的数字化转型提供支撑；消费终端与国际知名品牌、区域领导品牌商、一带一路客户深度合作。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "CC-002",
+            "text": "系统装备业务聚焦通信业务、特种计算业务、海洋信息化业务；通信业务不断强化在国防信息化建设中的核心支撑作用，专用通信核心供应商地位持续稳固；海洋信息化业务支撑海洋立体观测与海洋安全建设。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "CC-003",
+            "text": "分地区收入中，国内收入12,491,743,934.51元，占营业收入比重79.02%，同比增减15.67%；日本及其他收入2,236,219,736.10元，占营业收入比重14.15%，同比增减-6.24%。",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "国内营业收入",
+                "raw_value": "12,491,743,934.51",
+                "value": "12491743934.51",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区收入区域统计口径，非业务分部。"
+              },
+              {
+                "name": "国内占营业收入比重",
+                "raw_value": "79.02%",
+                "value": "79.02",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区收入区域统计口径，非业务分部。"
+              },
+              {
+                "name": "国内营业收入同比增减",
+                "raw_value": "15.67%",
+                "value": "15.67",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区收入区域统计口径，非业务分部。"
+              },
+              {
+                "name": "日本及其他营业收入",
+                "raw_value": "2,236,219,736.10",
+                "value": "2236219736.10",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区收入区域统计口径，非业务分部。"
+              },
+              {
+                "name": "日本及其他占营业收入比重",
+                "raw_value": "14.15%",
+                "value": "14.15",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区收入区域统计口径，非业务分部。"
+              },
+              {
+                "name": "日本及其他营业收入同比增减",
+                "raw_value": "-6.24%",
+                "value": "-6.24",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区收入区域统计口径，非业务分部。"
+              }
+            ],
+            "uncertainty_reason": "分地区收入为区域统计口径，非业务分部；采用营业收入构成表数据，未与10%以上地区表口径合并。"
+          },
+          {
+            "fact_id": "CC-004",
+            "text": "分销售模式收入中，直销模式收入12,520,685,061.18元，占营业收入比重79.20%，同比增减7.18%；分销模式收入3,287,915,003.76元，占营业收入比重20.80%，同比增减30.45%。",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "直销模式营业收入",
+                "raw_value": "12,520,685,061.18",
+                "value": "12520685061.18",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "销售模式为收入统计口径，非业务分部。"
+              },
+              {
+                "name": "直销模式占营业收入比重",
+                "raw_value": "79.20%",
+                "value": "79.20",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "销售模式为收入统计口径，非业务分部。"
+              },
+              {
+                "name": "直销模式营业收入同比增减",
+                "raw_value": "7.18%",
+                "value": "7.18",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "销售模式为收入统计口径，非业务分部。"
+              },
+              {
+                "name": "分销模式营业收入",
+                "raw_value": "3,287,915,003.76",
+                "value": "3287915003.76",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "销售模式为收入统计口径，非业务分部。"
+              },
+              {
+                "name": "分销模式占营业收入比重",
+                "raw_value": "20.80%",
+                "value": "20.80",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "销售模式为收入统计口径，非业务分部。"
+              },
+              {
+                "name": "分销模式营业收入同比增减",
+                "raw_value": "30.45%",
+                "value": "30.45",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "销售模式为收入统计口径，非业务分部。"
+              }
+            ],
+            "uncertainty_reason": "销售模式为收入统计口径，非业务分部；采用营业收入构成表数据，未与10%以上销售模式表口径合并。"
+          }
+        ],
+        "limitations": [
+          "分地区、分销售模式存在不同表口径，本响应采用营业收入构成表数据且未合并。",
+          "未获取主要客户和主要供应商名称及集中度。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "OD-001",
+            "text": "计算产业收入增长的市场拓展因素包括：信创业务抓住国家政策及行业市场机遇，在国税等重大项目上取得市场领先，巩固党政信创市场优势，并在金融等关键行业取得多个重大项目突破；整机部件业务依托服务器电源长期战略布局，抓住AI服务器需求增长机遇，业务规模再创历史新高。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OD-002",
+            "text": "计算产业产品能力提升包括：攻克飞腾腾锐D3000M功耗管理、集成显示等多项技术难题，打造长城N90/N80系列笔记本电脑；基于腾云S5000C-E研制新一代服务器；实现DeepSeek大模型与国产算力深度耦合，成功交付多款AI训推一体机。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OD-003",
+            "text": "计算产业经营质量改善来自重点产品线精细管理、精益制造能力提升，以及物料降本、优化研发设计、推进产线自动化升级等降本措施，带动产品毛利率增长、制造成本下降。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OD-004",
+            "text": "系统装备业务收入增长受国防装备建设“十四五”规划进入收官阶段、需求进一步释放带动；公司加大市场拓展力度，重点业务新签订单大幅增长，并强化生产统筹与供应链管理，保障重点项目按期交付与高质履约。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OD-005",
+            "text": "公司利润总额大幅改善的主要原因包括：把握“信创+AI”产业升级机遇，营业收入规模提升、业务结构优化，信创整机、关键部件、系统装备等重点业务收入有效增长；实施精细管理、降本增效，推动毛利率提升、费用下降；持续盘活资产、优化资产结构，实现投资收益增长。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "驱动因素多为定性说明，未获取对应量化贡献。"
+        ]
+      },
+      "material_changes": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "MC-001",
+            "text": "报告期内公司合并范围发生变动，具体内容详见财务报告附注“合并范围的变更”。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "合并范围变动的具体主体、交易及财务影响未在所选章节获取成功。",
+          "“业务、产品或服务发生重大变化或调整”披露项为不适用仅指该披露项，不据此推断无其他经济变化。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+        "section_path": [
+          "第三节管理层讨论与分析",
+          "一、报告期内公司从事的主要业务"
+        ],
+        "physical_pages": [
+          10
+        ],
+        "source_spans": [
+          {
+            "page": 10,
+            "start": 129,
+            "end": 1138,
+            "quote": "一、报告期内公司从事的主要业务\n\n\n    报告期内公司从事的主要业务包括：计算产业、系统装备及其他业务。\n\n    2025年，中国长城立足国家战略需求打造核心竞争力，围绕构建以“芯-端”为核心的自主计算\n\n产品链，聚焦计算产业与系统装备两大核心主业，做大做强主业规模，提升主业盈利能力，持续打造\n\n智算终端拳头产品，奋力向国家网信领域战略科技力量迈进。\n\n    （一）计算产业\n\n    聚焦自主智算产业，着力推进“芯端一体、端网融合，双轮驱动、有机发展”战略，加速推动服\n\n务器、计算芯片、算力网络等关键核心技术突破，构建了从芯片、关键部件、台式机、笔记本、服务\n\n器、网络交换设备到应用系统等具有完整知识产权的产品谱系，成功赋能党政办公、金融、能源、电\n\n信、交通、教育等重点信息化领域的数字化转型。\n\n    1、计算终端\n\n    专注服务党政及关键行业核心客户，深化信息化基础设施与信息安全领域布局，发展台式机、笔\n\n记本、服务器等自主核心产品，提供从专项到整体的解决方案及服务。历经多年创新实践，实现完全\n\n自主设计、自主制造，形成国内谱系最全、实力最强的自主安全产品线。2025                                年，公司入选“中国最\n\n佳信创厂商     TOP50”，并成功入选中央企业品牌引领行动优秀成果，成为信创领域领军企业，公司旗\n\n舰产品   N90 笔记本荣获第三届全国先进计算技术创新大赛“移动办公冠军奖”。紧跟信创产业从“安\n\n全可控”向“价值创造”战略跃迁，持续巩固党政市场优势，为金融、央企等关键行业及客户的数字\n\n化转型提供坚实支撑。\n\n    2、消费终端\n\n    致力于为全球客户提供高科技产品的全产业链服务，力争成为全球领先的智能制造服务商。通过\n\n强化提升营销、产品、供应、制造、运管五大能力，构筑以笔电、云笔电、AI                                 端侧硬件产品、工作站\n\n为主的产品体系，与国际知名品牌、区域领导品牌商、一带一路客户深度合作，有力推动全球计算产\n\n业发展和创新。\n\n    3、行业终端\n\n    集安全高端金融机具、金融智能服务终端、新型交互终端、“AI+智慧金融”全栈解决方案及文\n\n\n\n\n                                         —10—"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+        "section_path": [
+          "第三节管理层讨论与分析",
+          "一、报告期内公司从事的主要业务"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "source_spans": [
+          {
+            "page": 11,
+            "start": 0,
+            "end": 1060,
+            "quote": "                                                  中国长城科技集团股份有限公司         2025年年度报告全文\n\n\n印设备的研发、生产、销售与服务为一体，深耕金融机具领域数十年，连续六年稳居国内金融行业榜\n\n首，是智能网点与移动营销领域的行业领跑者。长城信息在金融信创自助终端产品方面处于领先地位，\n\n已成功试点入围       117 家银行。聚焦金融机具产品的数智化转型，积极布局金融业务的                              AI升级。2025\n\n年，长城信息成功获批第九批国家级制造业单项冠军企业，标志着公司行业终端业务发展迈上了新台\n\n阶。\n\n    4、整机部件\n\n    拥有  30 多年的开关电源产品技术研发基础与经验，是全球领先的服务器电源和台式机电源制造\n\n商，其中服务器电源市场占有率国内第一、国际前三。拥有实力强大的专业电源技术研发团队，是国\n\n内第一台电脑电源研发单位，电源国家标准主要起草单位之一，自主研发超高性能数据中心服务器电\n\n源。其中    CRPS  服务器电源已通过红宝石认证，是中国电子单项冠军产品，为全球知名的超级计算机\n\n配套，也使公司跻身于国际先进的超级计算机电源供应商行列。\n\n    5、产业服务\n\n    依托智算产业牵引，发挥园区及物业资产效能，聚集信创产业链资源，聚焦智算产业战略客户，\n\n持续打造园区生态，构建信创生态链，支撑保障中国长城核心主业发展。\n\n    （二）系统装备业务\n\n    聚焦通信业务、特种计算业务、海洋信息化业务，加强能力建设，助力国家系统装备业务发展。\n\n    1、通信业务\n\n    产品覆盖无线通信设备、电子系统工程设备、通信系统与装备、卫星/北斗导航及集群通信等领域，\n\n具备集研发、生产、销售及服务于一体的系统装备能力。持续深化关键领域技术攻关与自主创新，不\n\n断强化在国防信息化建设中的核心支撑作用，专用通信核心供应商地位持续稳固。\n\n    2、特种计算业务\n\n    深耕国产信息装备领域，持续整合特种计算核心资源和优势力量，研发特种计算、网络设备与航\n\n天显示产品，坚持自主创新，稳步发展成为主流特种计算产品和信息化系统的骨干提供商。\n\n    3、海洋信息化业务\n\n    锚定国家海洋强国战略，专注海洋信息分系统研制与市场布局，主营海洋信息探测、通信、观测\n\n等领域核心产品，核心技术行业领先，支撑海洋立体观测与海洋安全建设。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+        "section_path": [
+          "第三节管理层讨论与分析",
+          "四、主营业务分析"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "source_spans": [
+          {
+            "page": 14,
+            "start": 759,
+            "end": 1703,
+            "quote": "四、主营业务分析\n\n（一）概述\n\n    2025年，公司聚焦计算产业与系统装备两大核心主业，坚持“芯端一体，双核驱动”的发展战略，\n持续聚焦主责主业，紧抓市场机遇，深化产品和业务结构优化，实现业务稳定增长。强化内部精细管\n理，优化资产结构与资源配置，实现经营效率改善与质量改善。\n\n    1、计算产业\n    计算产业实现营业收入增长。一是市场拓展获得较大成效。信创业务方面，抓住国家政策及行业\n市场机遇，在国税等重大项目上取得市场领先，巩固了党政信创市场优势地位，在金融等关键行业市\n场取得多个重大项目突破；整机部件业务方面，依托公司在服务器电源市场的长期战略布局，抓住\nAI服务器需求增长机遇，业务规模再创历史新高。二是产品能力持续提升。攻克了飞腾腾锐                                          D3000M\n功耗管理、集成显示等多项技术难题，打造了集极致轻薄、长续航与硬件级可信安全于一体的长城\nN90/N80 系列笔记本电脑，为高端商务与政务移动办公提供极致体验；基于腾云                                  S5000C-E（80  核）\n研制新一代服务器，性能实测比肩业内高端产品；实现                          DeepSeek 大模型与国产算力深度耦合，成功\n交付多款    AI 训推一体机。系列成果显著增强自研产品能力，助力市场竞争力提升。三是经营质量稳\n步改善。公司深化精益管理落实，实施重点产品线精细管理，进一步提升精益制造能力，着力开展降\n本增效工作，通过物料降本、优化研发设计、推进产线自动化升级等降本措施，实现产品毛利率增长、\n制造成本下降，经营质量与效率提升。\n    2、系统装备\n    系统装备业务实现营业收入增长。国防装备建设“十四五”规划进入收官阶段，需求进一步释放，\n公司紧抓市场机遇，加大市场拓展力度，实现重点业务新签订单大幅增长。强化生产统筹与供应链管\n理，全力保障重点项目的按期交付与高质履约，实现系统装备业务收入规模提升。面对行业政策的深\n\n\n\n                                          —14—"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+        "section_path": [
+          "第三节管理层讨论与分析",
+          "四、主营业务分析"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 0,
+            "end": 3015,
+            "quote": "                                                                           中国长城科技集团股份有限公司                      2025  年年度报告全文\n\n\n度调整与市场环境的动态变化，公司主动应变、优化布局，通过精准配置资源，更加坚定聚焦主责主\n业，为服务国家系统装备事业的长远发展、筑牢安全基石提供坚实保障。\n      3、利润总额大幅改善的主要原因\n      一是把握“信创+AI”产业升级发展机遇，营业收入规模提升，业务结构进一步优化。市场拓展\n工作取得积极成效，信创整机、关键部件、系统装备等重点业务收入有效增长，带动经营利润提升。\n业务结构持续优化，高性能服务器电源、通信产品等高端产品占比提升，发展质量进一步提升。\n      二是实施精细管理、降本增效，推动营业毛利率稳步提升。公司大力推行产品线精细管理，优化\n研发设计，持续深化采购降本，推行精益生产与供应链管控，同时严控各项成本费用支出，实现毛利\n率提升，费用下降。\n      三是持续盘活资产、优化资产结构，实现投资收益增长。公司进一步聚焦智算产业核心主业，持\n续清退低效、无效资产，推动资源向主业集中，实现了产业结构的深度优化与资产质量的稳步提升。\n\n（二）收入与成本\n\n1、营业收入构成\n\n                                                                                                                             单位：元\n\n                                          2025  年                                          2024  年\n                                                                                                                         同比增减\n                                 金额                    占营业收入比重                    金额              占营业收入比重\n\n营业收入合计                            15,808,600,064.94                 100%    14,202,752,494.20                  100%       11.31%\n\n分行业/分产品\n\n计算产业                              11,905,042,226.39               75.31%    10,701,527,827.96                75.35%            11.25%\n\n系统装备                               3,087,153,200.12               19.53%      2,683,067,993.99               18.89%            15.06%\n\n其他业务                                 816,404,638.43                5.16%        818,156,672.25                5.76%            -0.21%\n\n                                                                                                                               分地区\n\n国内                                12,491,743,934.51               79.02%    10,799,774,807.97                76.04%            15.67%\n\n北美                                   621,463,787.28                3.93%        622,233,878.65                4.38%            -0.12%\n\n南美                                     6,300,483.44                0.04%          2,815,027.02                0.02%          123.82%\n\n欧洲                                   437,569,431.61                2.77%        374,300,856.24                2.64%            16.90%\n\n非洲                                    13,946,937.99                0.09%         18,602,961.28                0.13%           -25.03%\n\n澳洲                                     1,355,754.01                0.01%                   0.00               0.00%             0.00%\n\n日本及其他                              2,236,219,736.10               14.15%      2,385,024,963.04               16.79%            -6.24%\n\n分销售模式\n\n直销模式                              12,520,685,061.18               79.20%    11,682,223,713.74                82.25%             7.18%\n\n分销模式                               3,287,915,003.76               20.80%      2,520,528,780.46               17.75%            30.45%\n\n\n\n\n\n                                                               —15—"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+        "section_path": [
+          "第三节管理层讨论与分析",
+          "四、主营业务分析"
+        ],
+        "physical_pages": [
+          16
+        ],
+        "source_spans": [
+          {
+            "page": 16,
+            "start": 0,
+            "end": 2982,
+            "quote": "                                                                                  中国长城科技集团股份有限公司                          2025  年年度报告全文\n\n\n2、占公司营业收入或营业利润                              10%以上的行业、产品、地区、销售模式的情况\n\n√适用□不适用\n\n                                                                                                                                        单位：元\n\n                                 营业收入                       营业成本                  毛利率         营业收入比上             营业成本比上              毛利率比上\n                                                                                                年同期增减              年同期增减             年同期增减\n分行业及分产品\n\n计算产业                           11,905,042,226.39         10,065,744,062.11           15.45%            11.25%              10.15%             0.84%\n\n系统装备                            3,087,153,200.12          2,559,051,114.72           17.11%            15.06%              10.65%             3.31%\n\n分地区\n\n国内                             11,675,339,296.08          9,780,745,327.72           16.23%            16.97%              16.45%             0.37%\n\n日本及其他                           2,236,219,736.10          1,941,090,841.78           13.20%            -6.24%             -11.28%             4.93%\n\n分销售模式\n\n直销模式                           11,917,820,039.29          9,877,680,959.70           17.12%             9.70%               5.68%             3.15%\n\n分销模式                            3,074,375,387.22          2,747,114,217.13           10.64%            21.97%              30.52%            -5.86%\n\n公司主营业务数据统计口径在报告期发生调整的情况下，公司最近                                                   1 年按报告期末口径调整后的主营业务数据\n□适用√不适用\n\n3、公司实物销售收入是否大于劳务收入\n\n\n√是□否\n\n\n       行业分类                       项目                      单位                     2025  年                  2024  年                同比增减\n\n                                 销售量                      万台                      7,917                    7,932                  -0.19%\n\n       计算产业                      生产量                      万台                      7,729                    7,759                  -0.39%\n\n                                 库存量                      万台                        252                     241                    4.50%\n\n                                 销售量              万台（万千瓦时）                       493,168                  507,119                 -2.75%\n\n       系统装备                      生产量              万台（万千瓦时）                       475,545                  487,004                 -2.35%\n\n                                 库存量              万台（万千瓦时）                        4,131                    4,496                  -8.12%\n\n相关数据同比发生变动                  30%以上的原因说明\n□适用√不适用\n\n4、公司已签订的重大销售合同、重大采购合同截至本报告期的履行情况\n\n□适用√不适用\n\n5、营业成本构成\n\n行业和产品分类\n\n\n\n\n                                                                                                                                        单位：元\n\n\n\n\n                                                                     —16—"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+        "section_path": [
+          "第三节管理层讨论与分析",
+          "四、主营业务分析"
+        ],
+        "physical_pages": [
+          17
+        ],
+        "source_spans": [
+          {
+            "page": 17,
+            "start": 0,
+            "end": 1409,
+            "quote": "                                                                                    中国长城科技集团股份有限公司                          2025   年年度报告全文\n\n\n                                                         2025  年                                       2024  年\n 行业及产品分类                    项目                  金额             占营业成本比重                        金额             占营业成本比重                   同比增减\n\n\n                       原材料                8,959,987,991.14                 70.97%        7,967,110,894.31                69.58%               12.46%\n\n     计算产业              人工成本                 620,262,952.59                   4.91%         553,826,584.51                 4.84%               12.00%\n\n                       费用                   485,493,118.38                   3.85%         617,386,221.24                 5.39%              -21.36%\n\n                       原材料                1,875,847,069.78                 14.86%        1,601,530,084.50                13.99%               17.13%\n\n     系统装备              人工成本                 406,737,706.57                   3.22%         424,591,466.69                 3.71%                -4.20%\n\n                       费用                   276,466,338.37                   2.19%         286,636,149.22                 2.50%                -3.55%\n\n6、报告期内合并范围是否发生变动\n\n√是□否\n\n     详见财务报告附注“合并范围的变更”中的相关内容。\n\n7、公司报告期内业务、产品或服务发生重大变化或调整有关情况\n\n□适用√不适用\n\n8、主要销售客户和主要供应商情况\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "本工作底稿仅依据所选“主要业务”和“主营业务分析”章节，不覆盖行业趋势、未来计划、治理及完整财务报表附注。",
+      "未获取计算产业与系统装备各子业务的单独收入、利润、毛利率，以及主要客户/供应商名称及集中度。",
+      "分地区、分销售模式存在不同表口径，未合并；营业成本中人工与费用等分项未全部展开。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+      "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+      "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-47c6c56c1a88bab1aae11a3c:workpaper:sections",
+        "request_hash": "3a109409f23ffcbbe32f6625082a76253c83b9e5a98417f24ab1848439301e94",
+        "response_hash": "88f94aef9200852bdf132fea99390a0b8a0ebfb8a9a02c0ce0a08464a7dc0f98",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 26299,
+          "output_tokens": 3560,
+          "total_tokens": 29859
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 963,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0085",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0096",
+          "section-0097",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0148",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0240",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0269",
+          "section-0270",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0278",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0315",
+          "section-0316",
+          "section-0318",
+          "section-0319",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0462",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0544",
+          "section-0545",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0568",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0581",
+          "section-0582",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0600",
+          "section-0601",
+          "section-0602",
+          "section-0603",
+          "section-0608",
+          "section-0609",
+          "section-0610",
+          "section-0611",
+          "section-0612",
+          "section-0613",
+          "section-0614",
+          "section-0615",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0619",
+          "section-0627",
+          "section-0634",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0653",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0664",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0673",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0678",
+          "section-0682",
+          "section-0683",
+          "section-0684",
+          "section-0685",
+          "section-0688",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0697",
+          "section-0698",
+          "section-0699",
+          "section-0700",
+          "section-0701",
+          "section-0702",
+          "section-0705",
+          "section-0706",
+          "section-0707",
+          "section-0713",
+          "section-0714",
+          "section-0715",
+          "section-0724",
+          "section-0729",
+          "section-0735",
+          "section-0736",
+          "section-0737",
+          "section-0738",
+          "section-0741",
+          "section-0746",
+          "section-0747",
+          "section-0752",
+          "section-0755",
+          "section-0756",
+          "section-0758",
+          "section-0760",
+          "section-0764",
+          "section-0765",
+          "section-0766",
+          "section-0767",
+          "section-0768",
+          "section-0769",
+          "section-0770",
+          "section-0771",
+          "section-0772",
+          "section-0773",
+          "section-0774",
+          "section-0775",
+          "section-0776",
+          "section-0777",
+          "section-0778",
+          "section-0779",
+          "section-0780",
+          "section-0781",
+          "section-0782",
+          "section-0783",
+          "section-0784",
+          "section-0786",
+          "section-0787",
+          "section-0788",
+          "section-0789",
+          "section-0792",
+          "section-0793",
+          "section-0794",
+          "section-0795",
+          "section-0796",
+          "section-0797",
+          "section-0798",
+          "section-0800",
+          "section-0801",
+          "section-0802",
+          "section-0803",
+          "section-0804",
+          "section-0805",
+          "section-0806",
+          "section-0807",
+          "section-0808",
+          "section-0809",
+          "section-0811",
+          "section-0819",
+          "section-0820",
+          "section-0821",
+          "section-0823",
+          "section-0824",
+          "section-0825",
+          "section-0826",
+          "section-0827",
+          "section-0828",
+          "section-0829",
+          "section-0830",
+          "section-0831",
+          "section-0832",
+          "section-0833",
+          "section-0834",
+          "section-0835",
+          "section-0836",
+          "section-0837",
+          "section-0838",
+          "section-0839",
+          "section-0840",
+          "section-0841",
+          "section-0843",
+          "section-0844",
+          "section-0850",
+          "section-0856",
+          "section-0857",
+          "section-0859",
+          "section-0864",
+          "section-0865",
+          "section-0867",
+          "section-0870",
+          "section-0871",
+          "section-0872",
+          "section-0873",
+          "section-0874",
+          "section-0877",
+          "section-0878",
+          "section-0879",
+          "section-0880",
+          "section-0883",
+          "section-0887",
+          "section-0888",
+          "section-0890",
+          "section-0894",
+          "section-0895",
+          "section-0896",
+          "section-0897",
+          "section-0898",
+          "section-0899",
+          "section-0900",
+          "section-0901",
+          "section-0902",
+          "section-0903",
+          "section-0907",
+          "section-0911",
+          "section-0912",
+          "section-0915",
+          "section-0920",
+          "section-0921",
+          "section-0923",
+          "section-0925",
+          "section-0926",
+          "section-0927",
+          "section-0928",
+          "section-0929",
+          "section-0930",
+          "section-0931",
+          "section-0932",
+          "section-0933",
+          "section-0934",
+          "section-0935",
+          "section-0936",
+          "section-0937",
+          "section-0938",
+          "section-0939",
+          "section-0940",
+          "section-0941",
+          "section-0942",
+          "section-0943",
+          "section-0944",
+          "section-0945",
+          "section-0946",
+          "section-0947",
+          "section-0948",
+          "section-0949",
+          "section-0950",
+          "section-0951",
+          "section-0952",
+          "section-0953",
+          "section-0954",
+          "section-0955",
+          "section-0956",
+          "section-0957",
+          "section-0958",
+          "section-0959",
+          "section-0962",
+          "section-0963",
+          "section-0964",
+          "section-0965",
+          "section-0966",
+          "section-0967",
+          "section-0968",
+          "section-0969",
+          "section-0970",
+          "section-0971",
+          "section-0972",
+          "section-0973",
+          "section-0974",
+          "section-0975",
+          "section-0976",
+          "section-0977",
+          "section-0978",
+          "section-0979",
+          "section-0980",
+          "section-0981",
+          "section-0982",
+          "section-0983",
+          "section-0984",
+          "section-0985",
+          "section-0986",
+          "section-0987",
+          "section-0988",
+          "section-0989",
+          "section-0990",
+          "section-0991",
+          "section-0992",
+          "section-0993",
+          "section-0994",
+          "section-0995",
+          "section-0996",
+          "section-0997",
+          "section-0998",
+          "section-0999",
+          "section-1000",
+          "section-1001",
+          "section-1002",
+          "section-1003",
+          "section-1004",
+          "section-1005",
+          "section-1006",
+          "section-1007",
+          "section-1008",
+          "section-1009",
+          "section-1010",
+          "section-1011",
+          "section-1012",
+          "section-1013",
+          "section-1014",
+          "section-1015",
+          "section-1016",
+          "section-1017",
+          "section-1018",
+          "section-1019",
+          "section-1020",
+          "section-1021",
+          "section-1022",
+          "section-1025",
+          "section-1028",
+          "section-1032",
+          "section-1033",
+          "section-1034",
+          "section-1035",
+          "section-1036",
+          "section-1037",
+          "section-1038",
+          "section-1039",
+          "section-1040",
+          "section-1041",
+          "section-1042",
+          "section-1043",
+          "section-1044",
+          "section-1045",
+          "section-1046",
+          "section-1047",
+          "section-1048",
+          "section-1050",
+          "section-1051",
+          "section-1052",
+          "section-1054",
+          "section-1055",
+          "section-1056",
+          "section-1057",
+          "section-1058",
+          "section-1059",
+          "section-1060",
+          "section-1061",
+          "section-1062",
+          "section-1063",
+          "section-1064",
+          "section-1065",
+          "section-1066",
+          "section-1067",
+          "section-1068",
+          "section-1069",
+          "section-1070",
+          "section-1071",
+          "section-1072",
+          "section-1073",
+          "section-1074",
+          "section-1075",
+          "section-1076",
+          "section-1077",
+          "section-1078",
+          "section-1079",
+          "section-1080",
+          "section-1084",
+          "section-1085",
+          "section-1086",
+          "section-1087",
+          "section-1088",
+          "section-1089",
+          "section-1090",
+          "section-1091",
+          "section-1092",
+          "section-1093",
+          "section-1094",
+          "section-1095",
+          "section-1096",
+          "section-1097",
+          "section-1098",
+          "section-1099",
+          "section-1100",
+          "section-1101",
+          "section-1102",
+          "section-1103",
+          "section-1104",
+          "section-1105",
+          "section-1106",
+          "section-1109",
+          "section-1111",
+          "section-1114",
+          "section-1115",
+          "section-1116",
+          "section-1119",
+          "section-1120",
+          "section-1121",
+          "section-1122",
+          "section-1123",
+          "section-1125",
+          "section-1126",
+          "section-1127",
+          "section-1128",
+          "section-1129",
+          "section-1130",
+          "section-1131",
+          "section-1132",
+          "section-1133",
+          "section-1134",
+          "section-1141",
+          "section-1142",
+          "section-1143",
+          "section-1144",
+          "section-1145",
+          "section-1146",
+          "section-1147",
+          "section-1148",
+          "section-1149",
+          "section-1150",
+          "section-1151",
+          "section-1152",
+          "section-1153",
+          "section-1154",
+          "section-1155",
+          "section-1156",
+          "section-1157",
+          "section-1158",
+          "section-1159",
+          "section-1160",
+          "section-1161",
+          "section-1162",
+          "section-1163",
+          "section-1164",
+          "section-1167",
+          "section-1168",
+          "section-1169",
+          "section-1170",
+          "section-1171",
+          "section-1173",
+          "section-1180",
+          "section-1181",
+          "section-1184",
+          "section-1185",
+          "section-1186",
+          "section-1187",
+          "section-1188",
+          "section-1189",
+          "section-1190",
+          "section-1191",
+          "section-1192",
+          "section-1193",
+          "section-1194",
+          "section-1195",
+          "section-1196",
+          "section-1197",
+          "section-1198",
+          "section-1199",
+          "section-1200",
+          "section-1201",
+          "section-1202",
+          "section-1203",
+          "section-1204",
+          "section-1205",
+          "section-1206",
+          "section-1207",
+          "section-1208",
+          "section-1209",
+          "section-1210",
+          "section-1211",
+          "section-1212",
+          "section-1213"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-47c6c56c1a88bab1aae11a3c:workpaper:extract",
+        "request_hash": "252bc5af641d8c63d207d698a10a7f45c3c311984a0ee7e5256129cb8fd27d6a",
+        "response_hash": "5e9a220d76a2d3ddf744a85dafbaa8438e127fea891fc6e41302b5dbdb2650bf",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 8508,
+          "output_tokens": 26452,
+          "total_tokens": 34960
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0017",
+          "section-0036"
+        ],
+        "physical_pages": [
+          10,
+          11,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    "quality_review": {
+      "status": "completed",
+      "policy_version": "company_profile_workpaper_review.v16",
+      "original_draft_hash": "95a422e48168809a7d03960b2ee7d56d2f2e6992a6237948a7b0f6ad583944ce",
+      "findings": [
+        {
+          "finding_id": "F-CC-001",
+          "element": "customers_channels_markets",
+          "severity": "minor",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "CC-001",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "explanation": "计算产业总述写明产品谱系成功赋能党政办公、金融、能源、电信、交通、教育等重点信息化领域数字化转型；计算终端段落仅写专注服务党政及关键行业核心客户，并为金融、央企等关键行业及客户的数字化转型提供支撑。草稿把能源、电信、交通、教育下移到计算终端，且漏掉原文中的央企，属于子业务客户对象错置。消费终端与国际知名品牌、区域领导品牌商、一带一路客户合作的表述有原文支持，修正时应保留；计算终端客户应改回党政、金融、央企等关键行业。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "CC-001",
+            "text": "计算终端专注服务党政及关键行业核心客户，为金融、能源、电信、交通、教育等重点信息化领域数字化转型提供支撑；消费终端与国际知名品牌、区域领导品牌商、一带一路客户深度合作。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "CC-001",
+            "text": "计算终端专注服务党政及关键行业核心客户，为金融、央企等关键行业及客户的数字化转型提供支撑；消费终端与国际知名品牌、区域领导品牌商、一带一路客户深度合作。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "F-CC-002",
+          "element": "customers_channels_markets",
+          "severity": "minor",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "CC-002",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "explanation": "“在国防信息化建设中的核心支撑作用”和“专用通信核心供应商地位持续稳固”均位于通信业务段落，不是系统装备整体表述。系统装备总述只是聚焦通信、特种计算、海洋信息化并助力国家系统装备业务发展。草稿将国防信息化服务和专用通信核心供应商地位上收到整个系统装备业务，主体过宽。海洋信息化支撑海洋立体观测与海洋安全建设有原文支持，修正时应保留“支撑”关系，不要改写成整个系统装备的客户定位。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "CC-002",
+            "text": "系统装备业务服务国防信息化建设，专用通信核心供应商地位持续稳固；海洋信息化业务面向海洋立体观测与海洋安全建设。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "CC-002",
+            "text": "系统装备业务聚焦通信业务、特种计算业务、海洋信息化业务；通信业务不断强化在国防信息化建设中的核心支撑作用，专用通信核心供应商地位持续稳固；海洋信息化业务支撑海洋立体观测与海洋安全建设。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "F-RM-001",
+          "element": "revenue_model",
+          "severity": "minor",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-001",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0001",
+            "source-0002"
+          ],
+          "explanation": "行业终端“集研发、生产、销售与服务为一体”有原文支持；但“具备集研发、生产、销售及服务于一体的系统装备能力”只出现在通信业务项下，特种计算和海洋信息化没有该表述。草稿把一体化能力写成整个系统装备业务的收入方式，扩大了主体。计算终端提供从专项到整体的解决方案及服务、产业服务依托园区及物业资产支撑核心主业的表述可保留。修正时应把一体化能力限定为行业终端和通信业务，不要推断系统装备全部子业务均以同一方式获取收入。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-001",
+            "text": "公司主要通过销售计算产业与系统装备相关产品及服务获取收入：计算终端提供从专项到整体的解决方案及服务，行业终端和系统装备具备研发、生产、销售及服务一体化能力，产业服务依托园区及物业资产形成园区生态并支撑核心主业。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-001",
+            "text": "公司主要通过销售计算产业与系统装备相关产品及服务获取收入：计算终端提供从专项到整体的解决方案及服务，行业终端和通信业务具备研发、生产、销售及服务一体化能力，产业服务依托园区及物业资产形成园区生态并支撑核心主业。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        }
+      ],
+      "checked_fact_ids": [
+        "BS-001",
+        "PS-001",
+        "PS-002",
+        "PS-003",
+        "RM-001",
+        "SM-001",
+        "SM-002",
+        "SM-003",
+        "SM-004",
+        "OI-001",
+        "OI-002",
+        "CC-001",
+        "CC-002",
+        "CC-003",
+        "CC-004",
+        "OD-001",
+        "OD-002",
+        "OD-003",
+        "OD-004",
+        "OD-005",
+        "MC-001",
+        "CF-001",
+        "CF-002"
+      ],
+      "calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-e77ec53a42124cfb5f321a42:workpaper:review",
+          "request_hash": "39675cc6f1201959d8d960347d6f4c86ba6edc2f35e2d35572c2ec8061fa24a1",
+          "response_hash": "d3a311a3a730738df4065611f995207a03139120c538bb34bb2830f86d76f968",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "semantic_extraction__scorpio_grok",
+          "logical_profile": "semantic_extraction__scorpio_grok",
+          "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 16791,
+            "output_tokens": 672,
+            "total_tokens": 47000
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0017",
+            "section-0036"
+          ],
+          "physical_pages": [
+            10,
+            11,
+            14,
+            15,
+            16,
+            17
+          ]
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-e77ec53a42124cfb5f321a42:workpaper:repair",
+          "request_hash": "20478d573328efe342744eec6248f2f26f406db8e8d6380aec9da92968d35de3",
+          "response_hash": "f5dc73a418612672ab5a7b5bed8f356091a614eaa2e1f8f7d9b9e810baaa7d05",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 7105,
+            "output_tokens": 2406,
+            "total_tokens": 9511
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0017",
+            "section-0036"
+          ],
+          "physical_pages": [
+            10,
+            11,
+            14,
+            15,
+            16,
+            17
+          ]
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-e77ec53a42124cfb5f321a42:workpaper:repair-verify",
+          "request_hash": "4c5e8035d65d0d1b73725c293cb55bf0026bc2974219524b1cd12904f0f39cdc",
+          "response_hash": "0544c949ea467fed7ce590b7d4cebd9c315797697603098aeca2d7784fed13e4",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "semantic_extraction__scorpio_grok",
+          "logical_profile": "semantic_extraction__scorpio_grok",
+          "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 8155,
+            "output_tokens": 436,
+            "total_tokens": 19655
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0017",
+            "section-0036"
+          ],
+          "physical_pages": [
+            10,
+            11,
+            14,
+            15,
+            16,
+            17
+          ]
+        }
+      ],
+      "retained_request_ids": [],
+      "locally_revalidated_request_ids": [],
+      "error": null,
+      "checked_fact_hashes": {
+        "BS-001": "feb21f3cb1bf2477b67a302f3e7fe05de1de517ce9dd0a7914ea192a58c90903",
+        "PS-001": "5ba436df8efdf185d8ab485d1183c4d02e5951f04398de6f1265ee0268bac111",
+        "PS-002": "1857cf5776ceb4eef31998d6a38fe607c7461185c1a83e4e5f6005e35c4f9446",
+        "PS-003": "f134b5e020028452bde4fdabefd0e94154fc93f153522b2776d578ac02223b6c",
+        "RM-001": "bcf5721680606da27c0ec5f9eb8f85df4c78d4bfab16bd4efc01ed0e4205346f",
+        "SM-001": "664b81424c261318570b5e21f3afbaaa9bf8bc7c786a141c0953079362301b0f",
+        "SM-002": "839d88193e6910fc05e22aeb78407405606d615f78fb34a141d9d3bb682cdb1c",
+        "SM-003": "3b772c6634b9ad3c142798d901e4b0e89a43172939981040e66f879f1b405d35",
+        "SM-004": "8246f0694c3d17879d6a451d31c324c75b558227c54c3e5f8051bb538dbe24f9",
+        "OI-001": "09090a241bbf5286f2b11c6f9004e2d3a79fb4c31c381315c42ef0742948703d",
+        "OI-002": "d2df934433cee5a577d63eb718970da2c5dd6d88b0181f12d0d88c3adf5dfa86",
+        "CC-001": "7cffa233cdcdc38e7922a99b70050d164b516dd1ff46546cd7bb8ce74ead0be7",
+        "CC-002": "e221c07db23a40c6298930221a67f0b6f867d8996e06372ed5aeb85f26012236",
+        "CC-003": "59a69966c4ab53c886d2651d1fb8765a46b0763501aada905d9928aa37178b0f",
+        "CC-004": "c10c54ad4505dc01f1e7b1546d21f9514b469e24e56583da9748bc2b70685b4d",
+        "OD-001": "84769a8049403d0bc13eab99d0cb2704fde203b466f02c315122c1b0e5a9eeb8",
+        "OD-002": "02494f1014c874747dab871b03a2eacab800b25f4ed39ea6cbe4a185076740de",
+        "OD-003": "d282b3b354d8dd8894d15d59596af9757cdb919e8425611ce0a64a9b24c34909",
+        "OD-004": "f60ccdcb133e3f421967a30883b4eafa1da471169c65a298f7422924923ae4cb",
+        "OD-005": "2f6912c6a62555db5b51534858e18fc9b4be6489f9df06f1af95ec306a3f40b4",
+        "MC-001": "3b2b51c2433c79db04e947527ae180781edee851093e1bd10704bc8fc15edf7a",
+        "CF-001": "26ffd95b64939027fb288b2df1d901d15903b9777770fa1842f36b483931eea8",
+        "CF-002": "cb8d15841191b21cf79ce224d2a3507f64f61ff85c5cbd2716aedf1dd126c99b"
+      },
+      "metric_limit_policy": "source_review_exact_metric_limits.v1",
+      "subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+    },
+    "standardization_notes": [],
+    "company_features": {
+      "status": "observed",
+      "facts": [
+        {
+          "fact_id": "CF-001",
+          "text": "整机部件业务拥有开关电源产品技术研发基础，是全球领先的服务器电源和台式机电源制造商；服务器电源市场占有率国内第一、国际前三；CRPS服务器电源已通过红宝石认证，为中国电子单项冠军产品，并为全球知名超级计算机配套。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        {
+          "fact_id": "CF-002",
+          "text": "行业终端业务深耕金融机具领域，长城信息在金融信创自助终端产品方面已成功试点入围117家银行；2025年获批第九批国家级制造业单项冠军企业。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [
+            {
+              "name": "金融信创自助终端试点入围银行数",
+              "raw_value": "117",
+              "value": "117",
+              "unit": "家",
+              "source_unit": "家",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      ],
+      "limitations": [
+        "特色信息主要围绕电源与金融终端竞争地位，未展开其他奖项或非经营荣誉。"
+      ]
+    }
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-47c6c56c1a88bab1aae11a3c:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "3a109409f23ffcbbe32f6625082a76253c83b9e5a98417f24ab1848439301e94",
+      "response_hash": "88f94aef9200852bdf132fea99390a0b8a0ebfb8a9a02c0ce0a08464a7dc0f98",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0017\",\"section-0036\"],\"rationale\":\"选择“报告期内公司从事的主要业务”以完整覆盖公司业务结构、计算产业与系统装备两大板块及主要产品/服务用途；选择“主营业务分析”以获取公司当期经营综述、收入与成本、营业收入构成及主要业务/产品/地区/销售模式等收入与利润变化解释。两者层级互补，不重复且能共同解释公司做什么、如何赚钱、收入规模与结构、经营驱动和本期变化。\",\"deferred\":[\"行业背景与行业趋势仅作次要参考，暂不展开\",\"核心竞争力分析偏概括性能力描述，暂不展开\",\"未来发展战略、经营计划与风险因素偏前瞻性，暂不纳入本期经营事实\",\"公司治理、董监高薪酬、员工与内控等非经营核心章节不纳入\",\"财务报表附注中的分部、关联交易及资产明细仅在现有经营章节存在实质缺口时再定向补充\"],\"stop_reason\":\"已覆盖公司业务与产品、收入成本构成、经营规模与主要变化，足以回答业务结构和商业化主线；无需扩展到行业背景、治理或完整财务报告。现有范围可停止。\"}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0017",
+          "section-0036"
+        ],
+        "rationale": "选择“报告期内公司从事的主要业务”以完整覆盖公司业务结构、计算产业与系统装备两大板块及主要产品/服务用途；选择“主营业务分析”以获取公司当期经营综述、收入与成本、营业收入构成及主要业务/产品/地区/销售模式等收入与利润变化解释。两者层级互补，不重复且能共同解释公司做什么、如何赚钱、收入规模与结构、经营驱动和本期变化。",
+        "deferred": [
+          "行业背景与行业趋势仅作次要参考，暂不展开",
+          "核心竞争力分析偏概括性能力描述，暂不展开",
+          "未来发展战略、经营计划与风险因素偏前瞻性，暂不纳入本期经营事实",
+          "公司治理、董监高薪酬、员工与内控等非经营核心章节不纳入",
+          "财务报表附注中的分部、关联交易及资产明细仅在现有经营章节存在实质缺口时再定向补充"
+        ],
+        "stop_reason": "已覆盖公司业务与产品、收入成本构成、经营规模与主要变化，足以回答业务结构和商业化主线；无需扩展到行业背景、治理或完整财务报告。现有范围可停止。"
+      },
+      "usage": {
+        "input_tokens": 26299,
+        "output_tokens": 3560,
+        "total_tokens": 29859
+      },
+      "receipt_origin": "retained_receipt"
+    },
+    {
+      "request_id": "bp-work-47c6c56c1a88bab1aae11a3c:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "252bc5af641d8c63d207d698a10a7f45c3c311984a0ee7e5256129cb8fd27d6a",
+      "response_hash": "5e9a220d76a2d3ddf744a85dafbaa8438e127fea891fc6e41302b5dbdb2650bf",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"schema_version\": \"company_profile_workpaper_draft.v1\",\n  \"elements\": {\n    \"business_structure\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"BS-001\",\n          \"text\": \"报告期内公司主要业务包括计算产业、系统装备及其他业务，聚焦计算产业与系统装备两大核心主业，围绕“芯-端”构建自主计算产品链。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0001\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"limitations\": []\n    },\n    \"products_services\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"PS-001\",\n          \"text\": \"计算产业形成从芯片、关键部件、台式机、笔记本、服务器、网络交换设备到应用系统的产品谱系，服务党政办公、金融、能源、电信、交通、教育等重点信息化领域数字化转型。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0001\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        },\n        {\n          \"fact_id\": \"PS-002\",\n          \"text\": \"计算产业子业务包括：计算终端发展台式机、笔记本、服务器等自主核心产品，提供从专项到整体的解决方案及服务；消费终端构筑笔电、云笔电、AI端侧硬件产品、工作站等产品体系，为全球客户提供全产业链智能制造服务；行业终端集金融机具、金融智能服务终端、新型交互终端、“AI+智慧金融”全栈解决方案及打印设备的研发、生产、销售与服务；整机部件涵盖开关电源等产品；产业服务依托园区及物业资产打造园区生态、构建信创生态链。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0001\", \"source-0002\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        },\n        {\n          \"fact_id\": \"PS-003\",\n          \"text\": \"系统装备业务聚焦通信业务、特种计算业务、海洋信息化业务：通信产品覆盖无线通信设备、电子系统工程设备、通信系统与装备、卫星/北斗导航及集群通信；特种计算业务研发特种计算、网络设备与航天显示产品；海洋信息化业务主营海洋信息探测、通信、观测等领域核心产品。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0002\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"limitations\": [\n        \"未获取计算产业与系统装备各子业务、各产品的单独收入、利润和毛利率。\"\n      ]\n    },\n    \"revenue_model\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"RM-001\",\n          \"text\": \"公司主要通过销售计算产业与系统装备相关产品及服务获取收入：计算终端提供从专项到整体的解决方案及服务，行业终端和系统装备具备研发、生产、销售及服务一体化能力，产业服务依托园区及物业资产形成园区生态并支撑核心主业。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0001\", \"source-0002\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"limitations\": [\n        \"所选章节未获取按产品销售、服务收费或解决方案等更深层收费方式拆分的收入金额。\"\n      ]\n    },\n    \"scale_and_mix\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"SM-001\",\n          \"text\": \"2025年公司营业收入合计15,808,600,064.94元，占营业收入比重100%，营业收入同比增减11.31%。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0004\"],\n          \"metrics\": [\n            {\n              \"name\": \"营业收入合计\",\n              \"raw_value\": \"15,808,600,064.94\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"15808600064.94\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"占营业收入比重\",\n              \"raw_value\": \"100%\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"100\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"营业收入同比增减\",\n              \"raw_value\": \"11.31%\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"11.31\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": null\n            }\n          ],\n          \"uncertainty_reason\": null\n        },\n        {\n          \"fact_id\": \"SM-002\",\n          \"text\": \"计算产业2025年营业收入11,905,042,226.39元，占营业收入比重75.31%，营业收入比上年同期增减11.25%；营业成本10,065,744,062.11元，毛利率15.45%，营业成本比上年同期增减10.15%，毛利率比上年同期增减0.84个百分点。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0004\", \"source-0005\"],\n          \"metrics\": [\n            {\n              \"name\": \"计算产业营业收入\",\n              \"raw_value\": \"11,905,042,226.39\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"11905042226.39\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"计算产业占营业收入比重\",\n              \"raw_value\": \"75.31%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"75.31\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"计算产业营业收入比上年同期增减\",\n              \"raw_value\": \"11.25%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"11.25\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"计算产业营业成本\",\n              \"raw_value\": \"10,065,744,062.11\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"10065744062.11\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"计算产业毛利率\",\n              \"raw_value\": \"15.45%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"15.45\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"计算产业营业成本比上年同期增减\",\n              \"raw_value\": \"10.15%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"10.15\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"计算产业毛利率比上年同期增减\",\n              \"raw_value\": \"0.84%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"百分点\",\n              \"value\": \"0.84\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": null\n            }\n          ],\n          \"uncertainty_reason\": null\n        },\n        {\n          \"fact_id\": \"SM-003\",\n          \"text\": \"系统装备2025年营业收入3,087,153,200.12元，占营业收入比重19.53%，营业收入比上年同期增减15.06%；营业成本2,559,051,114.72元，毛利率17.11%，营业成本比上年同期增减10.65%，毛利率比上年同期增减3.31个百分点。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0004\", \"source-0005\"],\n          \"metrics\": [\n            {\n              \"name\": \"系统装备营业收入\",\n              \"raw_value\": \"3,087,153,200.12\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"3087153200.12\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"系统装备占营业收入比重\",\n              \"raw_value\": \"19.53%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"19.53\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"系统装备营业收入比上年同期增减\",\n              \"raw_value\": \"15.06%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"15.06\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"系统装备营业成本\",\n              \"raw_value\": \"2,559,051,114.72\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"2559051114.72\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"系统装备毛利率\",\n              \"raw_value\": \"17.11%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"17.11\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"系统装备营业成本比上年同期增减\",\n              \"raw_value\": \"10.65%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"10.65\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"系统装备毛利率比上年同期增减\",\n              \"raw_value\": \"3.31%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"百分点\",\n              \"value\": \"3.31\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": null\n            }\n          ],\n          \"uncertainty_reason\": null\n        },\n        {\n          \"fact_id\": \"SM-004\",\n          \"text\": \"其他业务2025年营业收入816,404,638.43元，占营业收入比重5.16%，同比增减-0.21%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0004\"],\n          \"metrics\": [\n            {\n              \"name\": \"其他业务营业收入\",\n              \"raw_value\": \"816,404,638.43\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"816404638.43\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"其他业务占营业收入比重\",\n              \"raw_value\": \"5.16%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"5.16\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"其他业务营业收入同比增减\",\n              \"raw_value\": \"-0.21%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"-0.21\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": null\n            }\n          ],\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"limitations\": [\n        \"未获取计算产业与系统装备各子业务单独收入及利润，也未展开实物销量、产量与库存量。\",\n        \"营业收入构成表与10%以上行业/产品表的部分成本口径存在差异，本响应未合并不同口径。\"\n      ]\n    },\n    \"operations_and_inputs\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"OI-001\",\n          \"text\": \"计算产业营业成本中，原材料成本8,959,987,991.14元，占营业成本比重70.97%，同比增减12.46%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0005\", \"source-0006\"],\n          \"metrics\": [\n            {\n              \"name\": \"计算产业原材料成本\",\n              \"raw_value\": \"8,959,987,991.14\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"8959987991.14\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"计算产业原材料占营业成本比重\",\n              \"raw_value\": \"70.97%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"70.97\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"计算产业原材料成本同比增减\",\n              \"raw_value\": \"12.46%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"12.46\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": null\n            }\n          ],\n          \"uncertainty_reason\": null\n        },\n        {\n          \"fact_id\": \"OI-002\",\n          \"text\": \"系统装备营业成本中，原材料成本1,875,847,069.78元，占营业成本比重14.86%，同比增减17.13%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0005\", \"source-0006\"],\n          \"metrics\": [\n            {\n              \"name\": \"系统装备原材料成本\",\n              \"raw_value\": \"1,875,847,069.78\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"1875847069.78\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"系统装备原材料占营业成本比重\",\n              \"raw_value\": \"14.86%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"14.86\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": null\n            },\n            {\n              \"name\": \"系统装备原材料成本同比增减\",\n              \"raw_value\": \"17.13%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"17.13\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": null\n            }\n          ],\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"limitations\": [\n        \"营业成本中人工成本、费用等分项未全部展开；未披露具体原材料品种或供应商。\"\n      ]\n    },\n    \"customers_channels_markets\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"CC-001\",\n          \"text\": \"计算终端专注服务党政及关键行业核心客户，为金融、能源、电信、交通、教育等重点信息化领域数字化转型提供支撑；消费终端与国际知名品牌、区域领导品牌商、一带一路客户深度合作。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0001\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        },\n        {\n          \"fact_id\": \"CC-002\",\n          \"text\": \"系统装备业务服务国防信息化建设，专用通信核心供应商地位持续稳固；海洋信息化业务面向海洋立体观测与海洋安全建设。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0002\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        },\n        {\n          \"fact_id\": \"CC-003\",\n          \"text\": \"分地区收入中，国内收入12,491,743,934.51元，占营业收入比重79.02%，同比增减15.67%；日本及其他收入2,236,219,736.10元，占营业收入比重14.15%，同比增减-6.24%。\",\n          \"subject_scope\": \"unclear\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0004\"],\n          \"metrics\": [\n            {\n              \"name\": \"国内营业收入\",\n              \"raw_value\": \"12,491,743,934.51\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"12491743934.51\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": \"分地区收入区域统计口径，非业务分部。\"\n            },\n            {\n              \"name\": \"国内占营业收入比重\",\n              \"raw_value\": \"79.02%\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"79.02\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": \"分地区收入区域统计口径，非业务分部。\"\n            },\n            {\n              \"name\": \"国内营业收入同比增减\",\n              \"raw_value\": \"15.67%\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"15.67\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": \"分地区收入区域统计口径，非业务分部。\"\n            },\n            {\n              \"name\": \"日本及其他营业收入\",\n              \"raw_value\": \"2,236,219,736.10\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"2236219736.10\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": \"分地区收入区域统计口径，非业务分部。\"\n            },\n            {\n              \"name\": \"日本及其他占营业收入比重\",\n              \"raw_value\": \"14.15%\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"14.15\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": \"分地区收入区域统计口径，非业务分部。\"\n            },\n            {\n              \"name\": \"日本及其他营业收入同比增减\",\n              \"raw_value\": \"-6.24%\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"-6.24\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": \"分地区收入区域统计口径，非业务分部。\"\n            }\n          ],\n          \"uncertainty_reason\": \"分地区收入为区域统计口径，非业务分部；采用营业收入构成表数据，未与10%以上地区表口径合并。\"\n        },\n        {\n          \"fact_id\": \"CC-004\",\n          \"text\": \"分销售模式收入中，直销模式收入12,520,685,061.18元，占营业收入比重79.20%，同比增减7.18%；分销模式收入3,287,915,003.76元，占营业收入比重20.80%，同比增减30.45%。\",\n          \"subject_scope\": \"unclear\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0004\"],\n          \"metrics\": [\n            {\n              \"name\": \"直销模式营业收入\",\n              \"raw_value\": \"12,520,685,061.18\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"12520685061.18\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": \"销售模式为收入统计口径，非业务分部。\"\n            },\n            {\n              \"name\": \"直销模式占营业收入比重\",\n              \"raw_value\": \"79.20%\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"79.20\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": \"销售模式为收入统计口径，非业务分部。\"\n            },\n            {\n              \"name\": \"直销模式营业收入同比增减\",\n              \"raw_value\": \"7.18%\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"7.18\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": \"销售模式为收入统计口径，非业务分部。\"\n            },\n            {\n              \"name\": \"分销模式营业收入\",\n              \"raw_value\": \"3,287,915,003.76\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"3287915003.76\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": \"销售模式为收入统计口径，非业务分部。\"\n            },\n            {\n              \"name\": \"分销模式占营业收入比重\",\n              \"raw_value\": \"20.80%\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"20.80\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": null,\n              \"uncertainty_reason\": \"销售模式为收入统计口径，非业务分部。\"\n            },\n            {\n              \"name\": \"分销模式营业收入同比增减\",\n              \"raw_value\": \"30.45%\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"30.45\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年度\",\n              \"uncertainty_reason\": \"销售模式为收入统计口径，非业务分部。\"\n            }\n          ],\n          \"uncertainty_reason\": \"销售模式为收入统计口径，非业务分部；采用营业收入构成表数据，未与10%以上销售模式表口径合并。\"\n        }\n      ],\n      \"limitations\": [\n        \"分地区、分销售模式存在不同表口径，本响应采用营业收入构成表数据且未合并。\",\n        \"未获取主要客户和主要供应商名称及集中度。\"\n      ]\n    },\n    \"operating_drivers\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"OD-001\",\n          \"text\": \"计算产业收入增长的市场拓展因素包括：信创业务抓住国家政策及行业市场机遇，在国税等重大项目上取得市场领先，巩固党政信创市场优势，并在金融等关键行业取得多个重大项目突破；整机部件业务依托服务器电源长期战略布局，抓住AI服务器需求增长机遇，业务规模再创历史新高。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0003\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        },\n        {\n          \"fact_id\": \"OD-002\",\n          \"text\": \"计算产业产品能力提升包括：攻克飞腾腾锐D3000M功耗管理、集成显示等多项技术难题，打造长城N90/N80系列笔记本电脑；基于腾云S5000C-E研制新一代服务器；实现DeepSeek大模型与国产算力深度耦合，成功交付多款AI训推一体机。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0003\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        },\n        {\n          \"fact_id\": \"OD-003\",\n          \"text\": \"计算产业经营质量改善来自重点产品线精细管理、精益制造能力提升，以及物料降本、优化研发设计、推进产线自动化升级等降本措施，带动产品毛利率增长、制造成本下降。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0003\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        },\n        {\n          \"fact_id\": \"OD-004\",\n          \"text\": \"系统装备业务收入增长受国防装备建设“十四五”规划进入收官阶段、需求进一步释放带动；公司加大市场拓展力度，重点业务新签订单大幅增长，并强化生产统筹与供应链管理，保障重点项目按期交付与高质履约。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0003\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        },\n        {\n          \"fact_id\": \"OD-005\",\n          \"text\": \"公司利润总额大幅改善的主要原因包括：把握“信创+AI”产业升级机遇，营业收入规模提升、业务结构优化，信创整机、关键部件、系统装备等重点业务收入有效增长；实施精细管理、降本增效，推动毛利率提升、费用下降；持续盘活资产、优化资产结构，实现投资收益增长。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0004\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"limitations\": [\n        \"驱动因素多为定性说明，未获取对应量化贡献。\"\n      ]\n    },\n    \"material_changes\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"MC-001\",\n          \"text\": \"报告期内公司合并范围发生变动，具体内容详见财务报告附注“合并范围的变更”。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0006\"],\n          \"metrics\": [],\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"limitations\": [\n        \"合并范围变动的具体主体、交易及财务影响未在所选章节获取成功。\",\n        \"“业务、产品或服务发生重大变化或调整”披露项为不适用仅指该披露项，不据此推断无其他经济变化。\"\n      ]\n    }\n  },\n  \"company_features\": {\n    \"status\": \"observed\",\n    \"facts\": [\n      {\n        \"fact_id\": \"CF-001\",\n        \"text\": \"整机部件业务拥有开关电源产品技术研发基础，是全球领先的服务器电源和台式机电源制造商；服务器电源市场占有率国内第一、国际前三；CRPS服务器电源已通过红宝石认证，为中国电子单项冠军产品，并为全球知名超级计算机配套。\",\n        \"subject_scope\": \"business_segment\",\n        \"period\": \"2025年度\",\n        \"evidence_ids\": [\"source-0002\"],\n        \"metrics\": [],\n        \"uncertainty_reason\": null\n      },\n      {\n        \"fact_id\": \"CF-002\",\n        \"text\": \"行业终端业务深耕金融机具领域，长城信息在金融信创自助终端产品方面已成功试点入围117家银行；2025年获批第九批国家级制造业单项冠军企业。\",\n        \"subject_scope\": \"business_segment\",\n        \"period\": \"2025年度\",\n        \"evidence_ids\": [\"source-0002\"],\n        \"metrics\": [\n          {\n            \"name\": \"金融信创自助终端试点入围银行数\",\n            \"raw_value\": \"117\",\n            \"subject_scope\": \"business_segment\",\n            \"period\": \"2025年度\",\n            \"currency\": null,\n            \"source_unit\": \"家\",\n            \"unit\": \"家\",\n            \"value\": \"117\",\n            \"qualifier\": \"exact\",\n            \"comparison_basis\": null,\n            \"uncertainty_reason\": null\n          }\n        ],\n        \"uncertainty_reason\": null\n      }\n    ],\n    \"limitations\": [\n      \"特色信息主要围绕电源与金融终端竞争地位，未展开其他奖项或非经营荣誉。\"\n    ]\n  },\n  \"supply_chain\": null,\n  \"limitations\": [\n    \"本工作底稿仅依据所选“主要业务”和“主营业务分析”章节，不覆盖行业趋势、未来计划、治理及完整财务报表附注。\",\n    \"未获取计算产业与系统装备各子业务的单独收入、利润、毛利率，以及主要客户/供应商名称及集中度。\",\n    \"分地区、分销售模式存在不同表口径，未合并；营业成本中人工与费用等分项未全部展开。\"\n  ]\n}",
+      "response_payload": {
+        "schema_version": "company_profile_workpaper_draft.v1",
+        "elements": {
+          "business_structure": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "BS-001",
+                "text": "报告期内公司主要业务包括计算产业、系统装备及其他业务，聚焦计算产业与系统装备两大核心主业，围绕“芯-端”构建自主计算产品链。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              }
+            ],
+            "limitations": []
+          },
+          "products_services": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "PS-001",
+                "text": "计算产业形成从芯片、关键部件、台式机、笔记本、服务器、网络交换设备到应用系统的产品谱系，服务党政办公、金融、能源、电信、交通、教育等重点信息化领域数字化转型。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "PS-002",
+                "text": "计算产业子业务包括：计算终端发展台式机、笔记本、服务器等自主核心产品，提供从专项到整体的解决方案及服务；消费终端构筑笔电、云笔电、AI端侧硬件产品、工作站等产品体系，为全球客户提供全产业链智能制造服务；行业终端集金融机具、金融智能服务终端、新型交互终端、“AI+智慧金融”全栈解决方案及打印设备的研发、生产、销售与服务；整机部件涵盖开关电源等产品；产业服务依托园区及物业资产打造园区生态、构建信创生态链。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0002"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "PS-003",
+                "text": "系统装备业务聚焦通信业务、特种计算业务、海洋信息化业务：通信产品覆盖无线通信设备、电子系统工程设备、通信系统与装备、卫星/北斗导航及集群通信；特种计算业务研发特种计算、网络设备与航天显示产品；海洋信息化业务主营海洋信息探测、通信、观测等领域核心产品。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              }
+            ],
+            "limitations": [
+              "未获取计算产业与系统装备各子业务、各产品的单独收入、利润和毛利率。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "RM-001",
+                "text": "公司主要通过销售计算产业与系统装备相关产品及服务获取收入：计算终端提供从专项到整体的解决方案及服务，行业终端和系统装备具备研发、生产、销售及服务一体化能力，产业服务依托园区及物业资产形成园区生态并支撑核心主业。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0002"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              }
+            ],
+            "limitations": [
+              "所选章节未获取按产品销售、服务收费或解决方案等更深层收费方式拆分的收入金额。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "SM-001",
+                "text": "2025年公司营业收入合计15,808,600,064.94元，占营业收入比重100%，营业收入同比增减11.31%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入合计",
+                    "raw_value": "15,808,600,064.94",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "15808600064.94",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "占营业收入比重",
+                    "raw_value": "100%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "100",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "营业收入同比增减",
+                    "raw_value": "11.31%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "11.31",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": null
+                  }
+                ],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "SM-002",
+                "text": "计算产业2025年营业收入11,905,042,226.39元，占营业收入比重75.31%，营业收入比上年同期增减11.25%；营业成本10,065,744,062.11元，毛利率15.45%，营业成本比上年同期增减10.15%，毛利率比上年同期增减0.84个百分点。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004",
+                  "source-0005"
+                ],
+                "metrics": [
+                  {
+                    "name": "计算产业营业收入",
+                    "raw_value": "11,905,042,226.39",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "11905042226.39",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "计算产业占营业收入比重",
+                    "raw_value": "75.31%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "75.31",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "计算产业营业收入比上年同期增减",
+                    "raw_value": "11.25%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "11.25",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "计算产业营业成本",
+                    "raw_value": "10,065,744,062.11",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "10065744062.11",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "计算产业毛利率",
+                    "raw_value": "15.45%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "15.45",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "计算产业营业成本比上年同期增减",
+                    "raw_value": "10.15%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "10.15",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "计算产业毛利率比上年同期增减",
+                    "raw_value": "0.84%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "百分点",
+                    "value": "0.84",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": null
+                  }
+                ],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "SM-003",
+                "text": "系统装备2025年营业收入3,087,153,200.12元，占营业收入比重19.53%，营业收入比上年同期增减15.06%；营业成本2,559,051,114.72元，毛利率17.11%，营业成本比上年同期增减10.65%，毛利率比上年同期增减3.31个百分点。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004",
+                  "source-0005"
+                ],
+                "metrics": [
+                  {
+                    "name": "系统装备营业收入",
+                    "raw_value": "3,087,153,200.12",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "3087153200.12",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "系统装备占营业收入比重",
+                    "raw_value": "19.53%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "19.53",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "系统装备营业收入比上年同期增减",
+                    "raw_value": "15.06%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "15.06",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "系统装备营业成本",
+                    "raw_value": "2,559,051,114.72",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "2559051114.72",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "系统装备毛利率",
+                    "raw_value": "17.11%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "17.11",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "系统装备营业成本比上年同期增减",
+                    "raw_value": "10.65%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "10.65",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "系统装备毛利率比上年同期增减",
+                    "raw_value": "3.31%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "百分点",
+                    "value": "3.31",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": null
+                  }
+                ],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "SM-004",
+                "text": "其他业务2025年营业收入816,404,638.43元，占营业收入比重5.16%，同比增减-0.21%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "其他业务营业收入",
+                    "raw_value": "816,404,638.43",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "816404638.43",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "其他业务占营业收入比重",
+                    "raw_value": "5.16%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "5.16",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "其他业务营业收入同比增减",
+                    "raw_value": "-0.21%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "-0.21",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": null
+                  }
+                ],
+                "uncertainty_reason": null
+              }
+            ],
+            "limitations": [
+              "未获取计算产业与系统装备各子业务单独收入及利润，也未展开实物销量、产量与库存量。",
+              "营业收入构成表与10%以上行业/产品表的部分成本口径存在差异，本响应未合并不同口径。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "OI-001",
+                "text": "计算产业营业成本中，原材料成本8,959,987,991.14元，占营业成本比重70.97%，同比增减12.46%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005",
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "计算产业原材料成本",
+                    "raw_value": "8,959,987,991.14",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "8959987991.14",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "计算产业原材料占营业成本比重",
+                    "raw_value": "70.97%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "70.97",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "计算产业原材料成本同比增减",
+                    "raw_value": "12.46%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "12.46",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": null
+                  }
+                ],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "OI-002",
+                "text": "系统装备营业成本中，原材料成本1,875,847,069.78元，占营业成本比重14.86%，同比增减17.13%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005",
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "系统装备原材料成本",
+                    "raw_value": "1,875,847,069.78",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "1875847069.78",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "系统装备原材料占营业成本比重",
+                    "raw_value": "14.86%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "14.86",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": null
+                  },
+                  {
+                    "name": "系统装备原材料成本同比增减",
+                    "raw_value": "17.13%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "17.13",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": null
+                  }
+                ],
+                "uncertainty_reason": null
+              }
+            ],
+            "limitations": [
+              "营业成本中人工成本、费用等分项未全部展开；未披露具体原材料品种或供应商。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "CC-001",
+                "text": "计算终端专注服务党政及关键行业核心客户，为金融、能源、电信、交通、教育等重点信息化领域数字化转型提供支撑；消费终端与国际知名品牌、区域领导品牌商、一带一路客户深度合作。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "CC-002",
+                "text": "系统装备业务服务国防信息化建设，专用通信核心供应商地位持续稳固；海洋信息化业务面向海洋立体观测与海洋安全建设。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "CC-003",
+                "text": "分地区收入中，国内收入12,491,743,934.51元，占营业收入比重79.02%，同比增减15.67%；日本及其他收入2,236,219,736.10元，占营业收入比重14.15%，同比增减-6.24%。",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "国内营业收入",
+                    "raw_value": "12,491,743,934.51",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "12491743934.51",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": "分地区收入区域统计口径，非业务分部。"
+                  },
+                  {
+                    "name": "国内占营业收入比重",
+                    "raw_value": "79.02%",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "79.02",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": "分地区收入区域统计口径，非业务分部。"
+                  },
+                  {
+                    "name": "国内营业收入同比增减",
+                    "raw_value": "15.67%",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "15.67",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": "分地区收入区域统计口径，非业务分部。"
+                  },
+                  {
+                    "name": "日本及其他营业收入",
+                    "raw_value": "2,236,219,736.10",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "2236219736.10",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": "分地区收入区域统计口径，非业务分部。"
+                  },
+                  {
+                    "name": "日本及其他占营业收入比重",
+                    "raw_value": "14.15%",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "14.15",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": "分地区收入区域统计口径，非业务分部。"
+                  },
+                  {
+                    "name": "日本及其他营业收入同比增减",
+                    "raw_value": "-6.24%",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "-6.24",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": "分地区收入区域统计口径，非业务分部。"
+                  }
+                ],
+                "uncertainty_reason": "分地区收入为区域统计口径，非业务分部；采用营业收入构成表数据，未与10%以上地区表口径合并。"
+              },
+              {
+                "fact_id": "CC-004",
+                "text": "分销售模式收入中，直销模式收入12,520,685,061.18元，占营业收入比重79.20%，同比增减7.18%；分销模式收入3,287,915,003.76元，占营业收入比重20.80%，同比增减30.45%。",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "直销模式营业收入",
+                    "raw_value": "12,520,685,061.18",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "12520685061.18",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": "销售模式为收入统计口径，非业务分部。"
+                  },
+                  {
+                    "name": "直销模式占营业收入比重",
+                    "raw_value": "79.20%",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "79.20",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": "销售模式为收入统计口径，非业务分部。"
+                  },
+                  {
+                    "name": "直销模式营业收入同比增减",
+                    "raw_value": "7.18%",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "7.18",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": "销售模式为收入统计口径，非业务分部。"
+                  },
+                  {
+                    "name": "分销模式营业收入",
+                    "raw_value": "3,287,915,003.76",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "3287915003.76",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": "销售模式为收入统计口径，非业务分部。"
+                  },
+                  {
+                    "name": "分销模式占营业收入比重",
+                    "raw_value": "20.80%",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "20.80",
+                    "qualifier": "exact",
+                    "comparison_basis": null,
+                    "uncertainty_reason": "销售模式为收入统计口径，非业务分部。"
+                  },
+                  {
+                    "name": "分销模式营业收入同比增减",
+                    "raw_value": "30.45%",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "30.45",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年度",
+                    "uncertainty_reason": "销售模式为收入统计口径，非业务分部。"
+                  }
+                ],
+                "uncertainty_reason": "销售模式为收入统计口径，非业务分部；采用营业收入构成表数据，未与10%以上销售模式表口径合并。"
+              }
+            ],
+            "limitations": [
+              "分地区、分销售模式存在不同表口径，本响应采用营业收入构成表数据且未合并。",
+              "未获取主要客户和主要供应商名称及集中度。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "OD-001",
+                "text": "计算产业收入增长的市场拓展因素包括：信创业务抓住国家政策及行业市场机遇，在国税等重大项目上取得市场领先，巩固党政信创市场优势，并在金融等关键行业取得多个重大项目突破；整机部件业务依托服务器电源长期战略布局，抓住AI服务器需求增长机遇，业务规模再创历史新高。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "OD-002",
+                "text": "计算产业产品能力提升包括：攻克飞腾腾锐D3000M功耗管理、集成显示等多项技术难题，打造长城N90/N80系列笔记本电脑；基于腾云S5000C-E研制新一代服务器；实现DeepSeek大模型与国产算力深度耦合，成功交付多款AI训推一体机。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "OD-003",
+                "text": "计算产业经营质量改善来自重点产品线精细管理、精益制造能力提升，以及物料降本、优化研发设计、推进产线自动化升级等降本措施，带动产品毛利率增长、制造成本下降。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "OD-004",
+                "text": "系统装备业务收入增长受国防装备建设“十四五”规划进入收官阶段、需求进一步释放带动；公司加大市场拓展力度，重点业务新签订单大幅增长，并强化生产统筹与供应链管理，保障重点项目按期交付与高质履约。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "OD-005",
+                "text": "公司利润总额大幅改善的主要原因包括：把握“信创+AI”产业升级机遇，营业收入规模提升、业务结构优化，信创整机、关键部件、系统装备等重点业务收入有效增长；实施精细管理、降本增效，推动毛利率提升、费用下降；持续盘活资产、优化资产结构，实现投资收益增长。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              }
+            ],
+            "limitations": [
+              "驱动因素多为定性说明，未获取对应量化贡献。"
+            ]
+          },
+          "material_changes": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "MC-001",
+                "text": "报告期内公司合并范围发生变动，具体内容详见财务报告附注“合并范围的变更”。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              }
+            ],
+            "limitations": [
+              "合并范围变动的具体主体、交易及财务影响未在所选章节获取成功。",
+              "“业务、产品或服务发生重大变化或调整”披露项为不适用仅指该披露项，不据此推断无其他经济变化。"
+            ]
+          }
+        },
+        "company_features": {
+          "status": "observed",
+          "facts": [
+            {
+              "fact_id": "CF-001",
+              "text": "整机部件业务拥有开关电源产品技术研发基础，是全球领先的服务器电源和台式机电源制造商；服务器电源市场占有率国内第一、国际前三；CRPS服务器电源已通过红宝石认证，为中国电子单项冠军产品，并为全球知名超级计算机配套。",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "evidence_ids": [
+                "source-0002"
+              ],
+              "metrics": [],
+              "uncertainty_reason": null
+            },
+            {
+              "fact_id": "CF-002",
+              "text": "行业终端业务深耕金融机具领域，长城信息在金融信创自助终端产品方面已成功试点入围117家银行；2025年获批第九批国家级制造业单项冠军企业。",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "evidence_ids": [
+                "source-0002"
+              ],
+              "metrics": [
+                {
+                  "name": "金融信创自助终端试点入围银行数",
+                  "raw_value": "117",
+                  "subject_scope": "business_segment",
+                  "period": "2025年度",
+                  "currency": null,
+                  "source_unit": "家",
+                  "unit": "家",
+                  "value": "117",
+                  "qualifier": "exact",
+                  "comparison_basis": null,
+                  "uncertainty_reason": null
+                }
+              ],
+              "uncertainty_reason": null
+            }
+          ],
+          "limitations": [
+            "特色信息主要围绕电源与金融终端竞争地位，未展开其他奖项或非经营荣誉。"
+          ]
+        },
+        "supply_chain": null,
+        "limitations": [
+          "本工作底稿仅依据所选“主要业务”和“主营业务分析”章节，不覆盖行业趋势、未来计划、治理及完整财务报表附注。",
+          "未获取计算产业与系统装备各子业务的单独收入、利润、毛利率，以及主要客户/供应商名称及集中度。",
+          "分地区、分销售模式存在不同表口径，未合并；营业成本中人工与费用等分项未全部展开。"
+        ]
+      },
+      "usage": {
+        "input_tokens": 8508,
+        "output_tokens": 26452,
+        "total_tokens": 34960
+      },
+      "receipt_origin": "retained_receipt"
+    },
+    {
+      "request_id": "bp-work-e77ec53a42124cfb5f321a42:workpaper:review",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "39675cc6f1201959d8d960347d6f4c86ba6edc2f35e2d35572c2ec8061fa24a1",
+      "response_hash": "d3a311a3a730738df4065611f995207a03139120c538bb34bb2830f86d76f968",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "semantic_extraction__scorpio_grok",
+      "logical_profile": "semantic_extraction__scorpio_grok",
+      "reasoning_effort": "high",
+      "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+      "contract_status": "accepted",
+      "raw_content": "{\"findings\":[{\"finding_id\":\"F-CC-001\",\"element\":\"customers_channels_markets\",\"severity\":\"minor\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"affected_fact_id\":\"CC-001\",\"evidence_ids\":[\"source-0001\"],\"explanation\":\"计算产业总述写明产品谱系成功赋能党政办公、金融、能源、电信、交通、教育等重点信息化领域数字化转型；计算终端段落仅写专注服务党政及关键行业核心客户，并为金融、央企等关键行业及客户的数字化转型提供支撑。草稿把能源、电信、交通、教育下移到计算终端，且漏掉原文中的央企，属于子业务客户对象错置。消费终端与国际知名品牌、区域领导品牌商、一带一路客户合作的表述有原文支持，修正时应保留；计算终端客户应改回党政、金融、央企等关键行业。\"},{\"finding_id\":\"F-CC-002\",\"element\":\"customers_channels_markets\",\"severity\":\"minor\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"affected_fact_id\":\"CC-002\",\"evidence_ids\":[\"source-0002\"],\"explanation\":\"“在国防信息化建设中的核心支撑作用”和“专用通信核心供应商地位持续稳固”均位于通信业务段落，不是系统装备整体表述。系统装备总述只是聚焦通信、特种计算、海洋信息化并助力国家系统装备业务发展。草稿将国防信息化服务和专用通信核心供应商地位上收到整个系统装备业务，主体过宽。海洋信息化支撑海洋立体观测与海洋安全建设有原文支持，修正时应保留“支撑”关系，不要改写成整个系统装备的客户定位。\"},{\"finding_id\":\"F-RM-001\",\"element\":\"revenue_model\",\"severity\":\"minor\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"affected_fact_id\":\"RM-001\",\"evidence_ids\":[\"source-0001\",\"source-0002\"],\"explanation\":\"行业终端“集研发、生产、销售与服务为一体”有原文支持；但“具备集研发、生产、销售及服务于一体的系统装备能力”只出现在通信业务项下，特种计算和海洋信息化没有该表述。草稿把一体化能力写成整个系统装备业务的收入方式，扩大了主体。计算终端提供从专项到整体的解决方案及服务、产业服务依托园区及物业资产支撑核心主业的表述可保留。修正时应把一体化能力限定为行业终端和通信业务，不要推断系统装备全部子业务均以同一方式获取收入。\"}],\"reviewed_fact_ids\":[\"BS-001\",\"PS-001\",\"PS-002\",\"PS-003\",\"RM-001\",\"SM-001\",\"SM-002\",\"SM-003\",\"SM-004\",\"OI-001\",\"OI-002\",\"CC-001\",\"CC-002\",\"CC-003\",\"CC-004\",\"OD-001\",\"OD-002\",\"OD-003\",\"OD-004\",\"OD-005\",\"MC-001\",\"CF-001\",\"CF-002\"]}",
+      "response_payload": {
+        "findings": [
+          {
+            "finding_id": "F-CC-001",
+            "element": "customers_channels_markets",
+            "severity": "minor",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "affected_fact_id": "CC-001",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "explanation": "计算产业总述写明产品谱系成功赋能党政办公、金融、能源、电信、交通、教育等重点信息化领域数字化转型；计算终端段落仅写专注服务党政及关键行业核心客户，并为金融、央企等关键行业及客户的数字化转型提供支撑。草稿把能源、电信、交通、教育下移到计算终端，且漏掉原文中的央企，属于子业务客户对象错置。消费终端与国际知名品牌、区域领导品牌商、一带一路客户合作的表述有原文支持，修正时应保留；计算终端客户应改回党政、金融、央企等关键行业。"
+          },
+          {
+            "finding_id": "F-CC-002",
+            "element": "customers_channels_markets",
+            "severity": "minor",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "affected_fact_id": "CC-002",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "explanation": "“在国防信息化建设中的核心支撑作用”和“专用通信核心供应商地位持续稳固”均位于通信业务段落，不是系统装备整体表述。系统装备总述只是聚焦通信、特种计算、海洋信息化并助力国家系统装备业务发展。草稿将国防信息化服务和专用通信核心供应商地位上收到整个系统装备业务，主体过宽。海洋信息化支撑海洋立体观测与海洋安全建设有原文支持，修正时应保留“支撑”关系，不要改写成整个系统装备的客户定位。"
+          },
+          {
+            "finding_id": "F-RM-001",
+            "element": "revenue_model",
+            "severity": "minor",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "affected_fact_id": "RM-001",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "explanation": "行业终端“集研发、生产、销售与服务为一体”有原文支持；但“具备集研发、生产、销售及服务于一体的系统装备能力”只出现在通信业务项下，特种计算和海洋信息化没有该表述。草稿把一体化能力写成整个系统装备业务的收入方式，扩大了主体。计算终端提供从专项到整体的解决方案及服务、产业服务依托园区及物业资产支撑核心主业的表述可保留。修正时应把一体化能力限定为行业终端和通信业务，不要推断系统装备全部子业务均以同一方式获取收入。"
+          }
+        ],
+        "reviewed_fact_ids": [
+          "BS-001",
+          "PS-001",
+          "PS-002",
+          "PS-003",
+          "RM-001",
+          "SM-001",
+          "SM-002",
+          "SM-003",
+          "SM-004",
+          "OI-001",
+          "OI-002",
+          "CC-001",
+          "CC-002",
+          "CC-003",
+          "CC-004",
+          "OD-001",
+          "OD-002",
+          "OD-003",
+          "OD-004",
+          "OD-005",
+          "MC-001",
+          "CF-001",
+          "CF-002"
+        ]
+      },
+      "usage": {
+        "input_tokens": 16791,
+        "output_tokens": 672,
+        "total_tokens": 47000
+      }
+    },
+    {
+      "request_id": "bp-work-e77ec53a42124cfb5f321a42:workpaper:repair",
+      "purpose": "repair_profile_workpaper",
+      "request_hash": "20478d573328efe342744eec6248f2f26f406db8e8d6380aec9da92968d35de3",
+      "response_hash": "f5dc73a418612672ab5a7b5bed8f356091a614eaa2e1f8f7d9b9e810baaa7d05",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"repaired_facts\":[{\"fact_id\":\"CC-001\",\"text\":\"计算终端专注服务党政及关键行业核心客户，为金融、央企等关键行业及客户的数字化转型提供支撑；消费终端与国际知名品牌、区域领导品牌商、一带一路客户深度合作。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[],\"uncertainty_reason\":null},{\"fact_id\":\"CC-002\",\"text\":\"系统装备业务聚焦通信业务、特种计算业务、海洋信息化业务；通信业务不断强化在国防信息化建设中的核心支撑作用，专用通信核心供应商地位持续稳固；海洋信息化业务支撑海洋立体观测与海洋安全建设。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[],\"uncertainty_reason\":null},{\"fact_id\":\"RM-001\",\"text\":\"公司主要通过销售计算产业与系统装备相关产品及服务获取收入：计算终端提供从专项到整体的解决方案及服务，行业终端和通信业务具备研发、生产、销售及服务一体化能力，产业服务依托园区及物业资产形成园区生态并支撑核心主业。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0002\"],\"metrics\":[],\"uncertainty_reason\":null}]}",
+      "response_payload": {
+        "repaired_facts": [
+          {
+            "fact_id": "CC-001",
+            "text": "计算终端专注服务党政及关键行业核心客户，为金融、央企等关键行业及客户的数字化转型提供支撑；消费终端与国际知名品牌、区域领导品牌商、一带一路客户深度合作。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "CC-002",
+            "text": "系统装备业务聚焦通信业务、特种计算业务、海洋信息化业务；通信业务不断强化在国防信息化建设中的核心支撑作用，专用通信核心供应商地位持续稳固；海洋信息化业务支撑海洋立体观测与海洋安全建设。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-001",
+            "text": "公司主要通过销售计算产业与系统装备相关产品及服务获取收入：计算终端提供从专项到整体的解决方案及服务，行业终端和通信业务具备研发、生产、销售及服务一体化能力，产业服务依托园区及物业资产形成园区生态并支撑核心主业。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 7105,
+        "output_tokens": 2406,
+        "total_tokens": 9511
+      }
+    },
+    {
+      "request_id": "bp-work-e77ec53a42124cfb5f321a42:workpaper:repair-verify",
+      "purpose": "verify_profile_workpaper_repair",
+      "request_hash": "4c5e8035d65d0d1b73725c293cb55bf0026bc2974219524b1cd12904f0f39cdc",
+      "response_hash": "0544c949ea467fed7ce590b7d4cebd9c315797697603098aeca2d7784fed13e4",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "semantic_extraction__scorpio_grok",
+      "logical_profile": "semantic_extraction__scorpio_grok",
+      "reasoning_effort": "high",
+      "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+      "contract_status": "accepted",
+      "raw_content": "{\"checked_fact_ids\":[\"CC-001\",\"CC-002\",\"RM-001\"],\"checks\":[{\"fact_id\":\"CC-001\",\"accepted\":true,\"evidence_ids\":[\"source-0001\"],\"explanation\":\"已按原文把计算终端客户收窄为专注服务党政及关键行业核心客户，并为金融、央企等关键行业及客户的数字化转型提供支撑，未再将计算产业总述中的能源、电信、交通、教育错置到计算终端，且补回央企。消费终端与国际知名品牌、区域领导品牌商、一带一路客户深度合作亦有原文支持。主体为指定业务线、期间为报告期，证据指向source-0001，实质纠正了客户对象错置。\"},{\"fact_id\":\"CC-002\",\"accepted\":true,\"evidence_ids\":[\"source-0002\"],\"explanation\":\"国防信息化建设中的核心支撑作用和专用通信核心供应商地位已限定于通信业务，不再上收到整个系统装备；系统装备仅表述为聚焦通信、特种计算和海洋信息化。海洋信息化保留“支撑”海洋立体观测与海洋安全建设的关系，未改写成系统装备整体客户定位。主体、期间与source-0002一致，实质纠正了主体过宽。\"},{\"fact_id\":\"RM-001\",\"accepted\":true,\"evidence_ids\":[\"source-0001\",\"source-0002\"],\"explanation\":\"研发、生产、销售及服务一体化能力已限定为行业终端和通信业务，未再推断特种计算、海洋信息化或整个系统装备以同一方式获取收入。计算终端提供从专项到整体的解决方案及服务、产业服务依托园区及物业资产打造园区生态并支撑核心主业，均有原文支持。公司层面以计算产业和系统装备相关产品及服务为主要收入来源的概括，与报告期两大核心主业及相应销售、服务表述相符；主体按公司合并口径、期间为报告期，证据覆盖续表两侧，实质纠正了收入方式主体扩大。\"}]}",
+      "response_payload": {
+        "checked_fact_ids": [
+          "CC-001",
+          "CC-002",
+          "RM-001"
+        ],
+        "checks": [
+          {
+            "fact_id": "CC-001",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "explanation": "已按原文把计算终端客户收窄为专注服务党政及关键行业核心客户，并为金融、央企等关键行业及客户的数字化转型提供支撑，未再将计算产业总述中的能源、电信、交通、教育错置到计算终端，且补回央企。消费终端与国际知名品牌、区域领导品牌商、一带一路客户深度合作亦有原文支持。主体为指定业务线、期间为报告期，证据指向source-0001，实质纠正了客户对象错置。"
+          },
+          {
+            "fact_id": "CC-002",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "explanation": "国防信息化建设中的核心支撑作用和专用通信核心供应商地位已限定于通信业务，不再上收到整个系统装备；系统装备仅表述为聚焦通信、特种计算和海洋信息化。海洋信息化保留“支撑”海洋立体观测与海洋安全建设的关系，未改写成系统装备整体客户定位。主体、期间与source-0002一致，实质纠正了主体过宽。"
+          },
+          {
+            "fact_id": "RM-001",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "explanation": "研发、生产、销售及服务一体化能力已限定为行业终端和通信业务，未再推断特种计算、海洋信息化或整个系统装备以同一方式获取收入。计算终端提供从专项到整体的解决方案及服务、产业服务依托园区及物业资产打造园区生态并支撑核心主业，均有原文支持。公司层面以计算产业和系统装备相关产品及服务为主要收入来源的概括，与报告期两大核心主业及相应销售、服务表述相符；主体按公司合并口径、期间为报告期，证据覆盖续表两侧，实质纠正了收入方式主体扩大。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 8155,
+        "output_tokens": 436,
+        "total_tokens": 19655
+      }
+    }
+  ]
+}

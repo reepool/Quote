@@ -1,0 +1,227 @@
+{
+  "task": "6.GA",
+  "removed": [
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/002475.SZ",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/600377.SH",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/601398.SH",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/000100.SZ",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/600660.SH",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/603183.SH",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/601818.SH",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/600256.SH",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/002241.SZ",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/002120.SZ",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/300059.SZ",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/000963.SZ",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/920018.BJ",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/601007.SH",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/601211.SH",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/000066.SZ",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/920037.BJ",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/301073.SZ",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/002423.SZ",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/600884.SH",
+      "files": 3,
+      "regular_bytes": 1257472,
+      "symlinks": 0,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/gap-tests",
+      "files": 16,
+      "regular_bytes": 1917925,
+      "symlinks": 5,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/gap-final-tests",
+      "files": 51,
+      "regular_bytes": 9477572,
+      "symlinks": 8,
+      "recovery": "Exact owner rows/raw/wires retained; test fixtures reproducible from source"
+    }
+  ],
+  "retained": [],
+  "removed_regular_bytes": 36544937,
+  "earlier_duplicate_export_regular_bytes": 16580628,
+  "originals401_unchanged": true,
+  "protection": {
+    "main_files": 459,
+    "main_original59_same": true,
+    "FY393_same": true,
+    "FZ79_same": true,
+    "main_writes": 0,
+    "git_commands": 0,
+    "existing_dirty_files": 20
+  },
+  "no_active_run_or_collector": true,
+  "remaining_private_files": [
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/b-run.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/saved_diagnostics.py",
+      "bytes": 8468,
+      "sha256": "d99aefb47ee7ce5995d2d18da06b04431f25a77032bf807dca48bb9a9b07fbd1"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/finish_6ga.py",
+      "bytes": 5568,
+      "sha256": "a23e58fff9ee004caccc46551c9eabe460cef9843d25589508d3037f94816b76"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/collect_6ga.py",
+      "bytes": 15741,
+      "sha256": "d5c06ea951668a904993375eded593be1de3f0a31580090959f540ade2b75351"
+    }
+  ],
+  "resource_owner_query_proofs_persisted": true,
+  "necessary_original_cache_retained": true,
+  "git_operations": 0,
+  "model_calls": 0,
+  "remaining_private_files_to_remove_after_process_exit": [
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/b-run.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/saved_diagnostics.py",
+      "bytes": 8468,
+      "sha256": "d99aefb47ee7ce5995d2d18da06b04431f25a77032bf807dca48bb9a9b07fbd1"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/finish_6ga.py",
+      "bytes": 5568,
+      "sha256": "a23e58fff9ee004caccc46551c9eabe460cef9843d25589508d3037f94816b76"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/collect_6ga.py",
+      "bytes": 15741,
+      "sha256": "d5c06ea951668a904993375eded593be1de3f0a31580090959f540ade2b75351"
+    }
+  ],
+  "private_root_final_cleanup_authorized": true,
+  "private_scripts_reproducibility": "All original sources, target pointers, result and necessary test source retained; transient collection/diagnostic helpers need not remain",
+  "private_root_removed": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5",
+  "private_root_absent": true,
+  "private_scripts_removed_regular_bytes": 29777,
+  "retained_temporary_objects": []
+}

@@ -1,0 +1,44 @@
+{
+  "task": "6.GA",
+  "authorization": "A explicit post401-seal narrow P1; only delivery.py and new direct test",
+  "source_path": "/home/python/Quote/research/company_profile/workpaper_delivery.py",
+  "source_sha256": "28d38276f28b066c46c8eae08b9d5a05dc59c66dccfd242826dfeccccb9aefef",
+  "added_logic_lines": 21,
+  "test_path": "/home/python/Quote/tests/unit/test_research/test_company_profile_rejected_candidate_gaps.py",
+  "test_sha256": "b7944fc3032ec99e0d411289f091eaf93aab22946e52dc1c2b3bbbe80ac0b8b8",
+  "verification": {
+    "new_cases": 13,
+    "relevant_legacy_cases": 35,
+    "total_passed": 48,
+    "warnings": 6,
+    "seconds": 165.94,
+    "first_direct_check": "12 passed in6.80s before original59 case added",
+    "command": "bash scripts/quote_dev_env.sh /home/python/miniconda3/envs/Quote/bin/python -m pytest -q tests/unit/test_research/test_company_profile_rejected_candidate_gaps.py tests/unit/test_research/test_company_profile_workpaper_delivery.py tests/unit/test_research/test_company_profile_explicit_research_release.py --basetemp /home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5/gap-final-tests --disable-warnings --tb=short"
+  },
+  "compatibility": "Original59 entire facts/metrics/evidence/authors/limits unchanged compared with exact hash-bound old implementation in memory; only additive gaps/suggestions allowed. No full-profile bitwise equality claim.",
+  "saved_cases": [
+    "002475.SZ mc-001",
+    "600377.SH review-add:om-construction-revenue"
+  ],
+  "final_accepted_no_false_gap": true,
+  "pending_unreviewed_legacy_shape_unchanged": true,
+  "review": {
+    "blocking": "Concrete gap absent for rejected invisible fact/candidate; fixed after seal",
+    "remaining_known_blockers_in_change": 0,
+    "unrelated_source_consumption_failures": "Recorded separately, not repaired or regraded",
+    "finite_scope": "No schema/model/profile/shared config/task changes"
+  },
+  "original401_unchanged": true,
+  "protection": {
+    "main_files": 459,
+    "main_original59_same": true,
+    "FY393_same": true,
+    "FZ79_same": true,
+    "main_writes": 0,
+    "git_commands": 0,
+    "existing_dirty_files": 20
+  },
+  "new_model_calls": 0,
+  "git_operations": 0,
+  "actual_service_reload": "A owned; not performed by B"
+}

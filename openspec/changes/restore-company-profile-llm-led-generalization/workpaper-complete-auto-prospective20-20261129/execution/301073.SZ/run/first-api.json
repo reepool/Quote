@@ -1,0 +1,2225 @@
+{
+  "schema_version": "company_profile_research_api.v1",
+  "instrument_id": "301073.SZ",
+  "report": {
+    "instrument_id": "301073.SZ",
+    "report_id": "asset_a8c8a3d0c0b9f9330096af344888fc1d",
+    "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-28T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "base_work_id": "bp-work-40ff8f0354bd082359be58c1",
+  "latest_reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+  "readings": [
+    {
+      "work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "workpaper_sha256": "b8d5aa3385341b04b35f6d5dd96bf81668b7f37c2582fa3cfc0ab220e469d58c",
+      "enrichment": null,
+      "origin": "llm_generated",
+      "review_execution": "deferred",
+      "reading_scope": {
+        "sections": [
+          {
+            "section_id": "section-0009",
+            "section_path": [
+              "第二节 公司简介和主要财务指标",
+              "五、主要会计数据和财务指标"
+            ],
+            "start_page": 7,
+            "end_page": 7,
+            "rationale": "选取公司主要会计数据和财务指标，先锁定报告期收入、利润与资产规模；选取“报告期内公司从事的主要业务”说明公司做什么、品牌与业务定位；选取“主营业务分析”获取经营回顾、成本费用与经营变化；选取“营业收入整体情况”获取收入构成、业务/产品权重及毛利率等变现结构；选取“主要控股参股公司分析”补充主要经营主体的规模与贡献；选取“其他重大事项的说明”覆盖开放加盟、Choice Hotels合作、收购少数股权及控制权拟变更等报告期重大经营/战略变化。上述章节均属公司层面实质经营与收入信息，且未同时选择其父级或子级，避免重复。"
+          },
+          {
+            "section_id": "section-0016",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ],
+            "start_page": 10,
+            "end_page": 10,
+            "rationale": "选取公司主要会计数据和财务指标，先锁定报告期收入、利润与资产规模；选取“报告期内公司从事的主要业务”说明公司做什么、品牌与业务定位；选取“主营业务分析”获取经营回顾、成本费用与经营变化；选取“营业收入整体情况”获取收入构成、业务/产品权重及毛利率等变现结构；选取“主要控股参股公司分析”补充主要经营主体的规模与贡献；选取“其他重大事项的说明”覆盖开放加盟、Choice Hotels合作、收购少数股权及控制权拟变更等报告期重大经营/战略变化。上述章节均属公司层面实质经营与收入信息，且未同时选择其父级或子级，避免重复。"
+          },
+          {
+            "section_id": "section-0023",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "start_page": 11,
+            "end_page": 15,
+            "rationale": "选取公司主要会计数据和财务指标，先锁定报告期收入、利润与资产规模；选取“报告期内公司从事的主要业务”说明公司做什么、品牌与业务定位；选取“主营业务分析”获取经营回顾、成本费用与经营变化；选取“营业收入整体情况”获取收入构成、业务/产品权重及毛利率等变现结构；选取“主要控股参股公司分析”补充主要经营主体的规模与贡献；选取“其他重大事项的说明”覆盖开放加盟、Choice Hotels合作、收购少数股权及控制权拟变更等报告期重大经营/战略变化。上述章节均属公司层面实质经营与收入信息，且未同时选择其父级或子级，避免重复。"
+          },
+          {
+            "section_id": "section-0032",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "营业收入整体情况"
+            ],
+            "start_page": 15,
+            "end_page": 18,
+            "rationale": "选取公司主要会计数据和财务指标，先锁定报告期收入、利润与资产规模；选取“报告期内公司从事的主要业务”说明公司做什么、品牌与业务定位；选取“主营业务分析”获取经营回顾、成本费用与经营变化；选取“营业收入整体情况”获取收入构成、业务/产品权重及毛利率等变现结构；选取“主要控股参股公司分析”补充主要经营主体的规模与贡献；选取“其他重大事项的说明”覆盖开放加盟、Choice Hotels合作、收购少数股权及控制权拟变更等报告期重大经营/战略变化。上述章节均属公司层面实质经营与收入信息，且未同时选择其父级或子级，避免重复。"
+          },
+          {
+            "section_id": "section-0068",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "九、主要控股参股公司分析"
+            ],
+            "start_page": 22,
+            "end_page": 27,
+            "rationale": "选取公司主要会计数据和财务指标，先锁定报告期收入、利润与资产规模；选取“报告期内公司从事的主要业务”说明公司做什么、品牌与业务定位；选取“主营业务分析”获取经营回顾、成本费用与经营变化；选取“营业收入整体情况”获取收入构成、业务/产品权重及毛利率等变现结构；选取“主要控股参股公司分析”补充主要经营主体的规模与贡献；选取“其他重大事项的说明”覆盖开放加盟、Choice Hotels合作、收购少数股权及控制权拟变更等报告期重大经营/战略变化。上述章节均属公司层面实质经营与收入信息，且未同时选择其父级或子级，避免重复。"
+          },
+          {
+            "section_id": "section-0275",
+            "section_path": [
+              "第五节 重要事项",
+              "十七、其他重大事项的说明"
+            ],
+            "start_page": 97,
+            "end_page": 99,
+            "rationale": "选取公司主要会计数据和财务指标，先锁定报告期收入、利润与资产规模；选取“报告期内公司从事的主要业务”说明公司做什么、品牌与业务定位；选取“主营业务分析”获取经营回顾、成本费用与经营变化；选取“营业收入整体情况”获取收入构成、业务/产品权重及毛利率等变现结构；选取“主要控股参股公司分析”补充主要经营主体的规模与贡献；选取“其他重大事项的说明”覆盖开放加盟、Choice Hotels合作、收购少数股权及控制权拟变更等报告期重大经营/战略变化。上述章节均属公司层面实质经营与收入信息，且未同时选择其父级或子级，避免重复。"
+          }
+        ],
+        "unread_or_deferred": [
+          "行业背景与泛化核心竞争力：对理解公司自身业务和收入结构不是必需，暂不扩读。",
+          "公司治理、董事薪酬、员工培训细节：与业务模式和收入变现关系较弱。",
+          "未来发展规划与风险章节：本期经营变化已由主营业务分析及重大事项覆盖，计划性内容暂不作为主读范围。",
+          "财务报告附注和审计细节：仅在有明确收入或经营缺口时定向补充，当前已有收入整体情况和主要子公司数据，停止扩读以避免整份财报漫游。"
+        ],
+        "selection_rationale": "选取公司主要会计数据和财务指标，先锁定报告期收入、利润与资产规模；选取“报告期内公司从事的主要业务”说明公司做什么、品牌与业务定位；选取“主营业务分析”获取经营回顾、成本费用与经营变化；选取“营业收入整体情况”获取收入构成、业务/产品权重及毛利率等变现结构；选取“主要控股参股公司分析”补充主要经营主体的规模与贡献；选取“其他重大事项的说明”覆盖开放加盟、Choice Hotels合作、收购少数股权及控制权拟变更等报告期重大经营/战略变化。上述章节均属公司层面实质经营与收入信息，且未同时选择其父级或子级，避免重复。",
+        "stop_reason": "已覆盖公司业务定位、主要产品/服务、报告期收入与成本分析、收入构成、主要子公司经营规模及重大经营变化，足以解释公司做什么、如何赚钱及本期主要变化；剩余多为行业背景、治理或财务附注细节，继续扩读的边际信息有限。",
+        "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+      },
+      "limitations": [
+        "本底稿仅依据选定章节撰写，未覆盖行业背景、未来规划、治理细节及财务报告附注；未读信息不作为事实。",
+        "主要子公司及参股公司的注册资本、总资产、净资产、营业收入、营业利润和净利润明细未逐项列示，因其不改变核心业务与收入结构判断。"
+      ],
+      "generation": {
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-40ff8f0354bd082359be58c1:workpaper:sections",
+          "request_hash": "a53a40b6fbe11cb93c4aa5359f46b0e68e10f6cc25048c91766d40d8f9011c69",
+          "response_hash": "a1487e54f6d3110ffc3c76c8d00a090d13e66f0147142382c75694550679a0c5",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 16878,
+            "output_tokens": 5361,
+            "total_tokens": 22239
+          },
+          "scope_kind": "report_heading_index",
+          "heading_count": 683,
+          "section_ids": [
+            "section-0001",
+            "section-0002",
+            "section-0003",
+            "section-0004",
+            "section-0005",
+            "section-0006",
+            "section-0007",
+            "section-0008",
+            "section-0009",
+            "section-0010",
+            "section-0011",
+            "section-0012",
+            "section-0013",
+            "section-0014",
+            "section-0015",
+            "section-0016",
+            "section-0017",
+            "section-0018",
+            "section-0019",
+            "section-0020",
+            "section-0021",
+            "section-0022",
+            "section-0023",
+            "section-0024",
+            "section-0030",
+            "section-0032",
+            "section-0038",
+            "section-0039",
+            "section-0040",
+            "section-0041",
+            "section-0044",
+            "section-0045",
+            "section-0046",
+            "section-0047",
+            "section-0048",
+            "section-0049",
+            "section-0050",
+            "section-0051",
+            "section-0052",
+            "section-0053",
+            "section-0054",
+            "section-0055",
+            "section-0056",
+            "section-0057",
+            "section-0058",
+            "section-0059",
+            "section-0060",
+            "section-0061",
+            "section-0062",
+            "section-0065",
+            "section-0066",
+            "section-0067",
+            "section-0068",
+            "section-0069",
+            "section-0070",
+            "section-0071",
+            "section-0072",
+            "section-0073",
+            "section-0074",
+            "section-0075",
+            "section-0076",
+            "section-0077",
+            "section-0078",
+            "section-0079",
+            "section-0080",
+            "section-0081",
+            "section-0082",
+            "section-0083",
+            "section-0084",
+            "section-0085",
+            "section-0086",
+            "section-0087",
+            "section-0088",
+            "section-0089",
+            "section-0090",
+            "section-0091",
+            "section-0092",
+            "section-0093",
+            "section-0094",
+            "section-0095",
+            "section-0096",
+            "section-0097",
+            "section-0098",
+            "section-0099",
+            "section-0100",
+            "section-0101",
+            "section-0102",
+            "section-0103",
+            "section-0104",
+            "section-0105",
+            "section-0106",
+            "section-0107",
+            "section-0108",
+            "section-0109",
+            "section-0110",
+            "section-0111",
+            "section-0112",
+            "section-0113",
+            "section-0114",
+            "section-0115",
+            "section-0116",
+            "section-0117",
+            "section-0118",
+            "section-0119",
+            "section-0120",
+            "section-0121",
+            "section-0122",
+            "section-0123",
+            "section-0124",
+            "section-0125",
+            "section-0126",
+            "section-0127",
+            "section-0128",
+            "section-0129",
+            "section-0130",
+            "section-0131",
+            "section-0132",
+            "section-0133",
+            "section-0134",
+            "section-0135",
+            "section-0136",
+            "section-0137",
+            "section-0138",
+            "section-0139",
+            "section-0140",
+            "section-0141",
+            "section-0142",
+            "section-0143",
+            "section-0144",
+            "section-0145",
+            "section-0146",
+            "section-0147",
+            "section-0148",
+            "section-0149",
+            "section-0150",
+            "section-0151",
+            "section-0152",
+            "section-0153",
+            "section-0154",
+            "section-0155",
+            "section-0156",
+            "section-0157",
+            "section-0158",
+            "section-0159",
+            "section-0160",
+            "section-0161",
+            "section-0162",
+            "section-0163",
+            "section-0164",
+            "section-0165",
+            "section-0166",
+            "section-0167",
+            "section-0168",
+            "section-0169",
+            "section-0170",
+            "section-0171",
+            "section-0172",
+            "section-0173",
+            "section-0174",
+            "section-0175",
+            "section-0178",
+            "section-0179",
+            "section-0180",
+            "section-0181",
+            "section-0182",
+            "section-0183",
+            "section-0184",
+            "section-0185",
+            "section-0186",
+            "section-0192",
+            "section-0193",
+            "section-0194",
+            "section-0195",
+            "section-0197",
+            "section-0203",
+            "section-0204",
+            "section-0205",
+            "section-0206",
+            "section-0207",
+            "section-0209",
+            "section-0210",
+            "section-0211",
+            "section-0212",
+            "section-0213",
+            "section-0214",
+            "section-0215",
+            "section-0216",
+            "section-0217",
+            "section-0218",
+            "section-0219",
+            "section-0220",
+            "section-0221",
+            "section-0222",
+            "section-0223",
+            "section-0224",
+            "section-0225",
+            "section-0226",
+            "section-0227",
+            "section-0228",
+            "section-0229",
+            "section-0230",
+            "section-0231",
+            "section-0232",
+            "section-0233",
+            "section-0234",
+            "section-0235",
+            "section-0236",
+            "section-0237",
+            "section-0238",
+            "section-0239",
+            "section-0240",
+            "section-0241",
+            "section-0242",
+            "section-0243",
+            "section-0244",
+            "section-0245",
+            "section-0246",
+            "section-0247",
+            "section-0248",
+            "section-0249",
+            "section-0250",
+            "section-0251",
+            "section-0252",
+            "section-0253",
+            "section-0254",
+            "section-0255",
+            "section-0259",
+            "section-0260",
+            "section-0261",
+            "section-0262",
+            "section-0265",
+            "section-0266",
+            "section-0267",
+            "section-0268",
+            "section-0271",
+            "section-0272",
+            "section-0273",
+            "section-0274",
+            "section-0275",
+            "section-0276",
+            "section-0277",
+            "section-0278",
+            "section-0279",
+            "section-0280",
+            "section-0281",
+            "section-0282",
+            "section-0283",
+            "section-0284",
+            "section-0285",
+            "section-0286",
+            "section-0287",
+            "section-0288",
+            "section-0289",
+            "section-0290",
+            "section-0291",
+            "section-0292",
+            "section-0293",
+            "section-0294",
+            "section-0295",
+            "section-0296",
+            "section-0297",
+            "section-0298",
+            "section-0299",
+            "section-0300",
+            "section-0301",
+            "section-0302",
+            "section-0303",
+            "section-0304",
+            "section-0305",
+            "section-0306",
+            "section-0307",
+            "section-0308",
+            "section-0309",
+            "section-0310",
+            "section-0311",
+            "section-0312",
+            "section-0313",
+            "section-0314",
+            "section-0315",
+            "section-0316",
+            "section-0317",
+            "section-0318",
+            "section-0319",
+            "section-0320",
+            "section-0321",
+            "section-0322",
+            "section-0323",
+            "section-0324",
+            "section-0325",
+            "section-0326",
+            "section-0327",
+            "section-0328",
+            "section-0329",
+            "section-0330",
+            "section-0331",
+            "section-0332",
+            "section-0333",
+            "section-0334",
+            "section-0335",
+            "section-0336",
+            "section-0337",
+            "section-0338",
+            "section-0339",
+            "section-0340",
+            "section-0341",
+            "section-0342",
+            "section-0343",
+            "section-0344",
+            "section-0345",
+            "section-0346",
+            "section-0347",
+            "section-0348",
+            "section-0349",
+            "section-0350",
+            "section-0351",
+            "section-0352",
+            "section-0353",
+            "section-0354",
+            "section-0355",
+            "section-0356",
+            "section-0357",
+            "section-0358",
+            "section-0359",
+            "section-0360",
+            "section-0361",
+            "section-0362",
+            "section-0363",
+            "section-0364",
+            "section-0365",
+            "section-0366",
+            "section-0367",
+            "section-0368",
+            "section-0369",
+            "section-0370",
+            "section-0371",
+            "section-0372",
+            "section-0373",
+            "section-0374",
+            "section-0375",
+            "section-0376",
+            "section-0377",
+            "section-0378",
+            "section-0379",
+            "section-0380",
+            "section-0381",
+            "section-0382",
+            "section-0383",
+            "section-0384",
+            "section-0385",
+            "section-0386",
+            "section-0387",
+            "section-0388",
+            "section-0389",
+            "section-0390",
+            "section-0391",
+            "section-0392",
+            "section-0393",
+            "section-0394",
+            "section-0395",
+            "section-0396",
+            "section-0397",
+            "section-0398",
+            "section-0399",
+            "section-0400",
+            "section-0401",
+            "section-0402",
+            "section-0403",
+            "section-0404",
+            "section-0405",
+            "section-0406",
+            "section-0407",
+            "section-0408",
+            "section-0409",
+            "section-0410",
+            "section-0411",
+            "section-0412",
+            "section-0413",
+            "section-0414",
+            "section-0415",
+            "section-0416",
+            "section-0419",
+            "section-0422",
+            "section-0423",
+            "section-0424",
+            "section-0427",
+            "section-0435",
+            "section-0436",
+            "section-0437",
+            "section-0438",
+            "section-0439",
+            "section-0440",
+            "section-0446",
+            "section-0447",
+            "section-0448",
+            "section-0449",
+            "section-0450",
+            "section-0453",
+            "section-0454",
+            "section-0457",
+            "section-0458",
+            "section-0459",
+            "section-0460",
+            "section-0461",
+            "section-0466",
+            "section-0467",
+            "section-0468",
+            "section-0469",
+            "section-0474",
+            "section-0475",
+            "section-0476",
+            "section-0477",
+            "section-0485",
+            "section-0486",
+            "section-0487",
+            "section-0488",
+            "section-0493",
+            "section-0496",
+            "section-0498",
+            "section-0508",
+            "section-0512",
+            "section-0513",
+            "section-0514",
+            "section-0515",
+            "section-0516",
+            "section-0519",
+            "section-0520",
+            "section-0521",
+            "section-0522",
+            "section-0523",
+            "section-0524",
+            "section-0531",
+            "section-0536",
+            "section-0541",
+            "section-0542",
+            "section-0547",
+            "section-0550",
+            "section-0552",
+            "section-0553",
+            "section-0555",
+            "section-0556",
+            "section-0558",
+            "section-0564",
+            "section-0565",
+            "section-0568",
+            "section-0569",
+            "section-0571",
+            "section-0575",
+            "section-0576",
+            "section-0577",
+            "section-0579",
+            "section-0583",
+            "section-0584",
+            "section-0585",
+            "section-0586",
+            "section-0590",
+            "section-0591",
+            "section-0592",
+            "section-0593",
+            "section-0594",
+            "section-0599",
+            "section-0601",
+            "section-0602",
+            "section-0603",
+            "section-0607",
+            "section-0609",
+            "section-0610",
+            "section-0611",
+            "section-0612",
+            "section-0614",
+            "section-0616",
+            "section-0617",
+            "section-0618",
+            "section-0619",
+            "section-0621",
+            "section-0623",
+            "section-0624",
+            "section-0625",
+            "section-0626",
+            "section-0631",
+            "section-0636",
+            "section-0640",
+            "section-0641",
+            "section-0643",
+            "section-0644",
+            "section-0645",
+            "section-0646",
+            "section-0647",
+            "section-0648",
+            "section-0649",
+            "section-0650",
+            "section-0652",
+            "section-0654",
+            "section-0655",
+            "section-0656",
+            "section-0657",
+            "section-0659",
+            "section-0661",
+            "section-0662",
+            "section-0663",
+            "section-0664",
+            "section-0666",
+            "section-0668",
+            "section-0669",
+            "section-0670",
+            "section-0672",
+            "section-0677",
+            "section-0678",
+            "section-0680",
+            "section-0681",
+            "section-0687",
+            "section-0688",
+            "section-0689",
+            "section-0690",
+            "section-0692",
+            "section-0693",
+            "section-0694",
+            "section-0695",
+            "section-0699",
+            "section-0703",
+            "section-0706",
+            "section-0707",
+            "section-0709",
+            "section-0710",
+            "section-0712",
+            "section-0713",
+            "section-0714",
+            "section-0715",
+            "section-0716",
+            "section-0718",
+            "section-0719",
+            "section-0720",
+            "section-0721",
+            "section-0722",
+            "section-0723",
+            "section-0724",
+            "section-0726",
+            "section-0730",
+            "section-0731",
+            "section-0732",
+            "section-0735",
+            "section-0738",
+            "section-0739",
+            "section-0740",
+            "section-0741",
+            "section-0742",
+            "section-0745",
+            "section-0746",
+            "section-0747",
+            "section-0748",
+            "section-0749",
+            "section-0750",
+            "section-0751",
+            "section-0752",
+            "section-0753",
+            "section-0754",
+            "section-0755",
+            "section-0756",
+            "section-0757",
+            "section-0758",
+            "section-0759",
+            "section-0760",
+            "section-0761",
+            "section-0762",
+            "section-0763",
+            "section-0764",
+            "section-0765",
+            "section-0766",
+            "section-0767",
+            "section-0770",
+            "section-0771",
+            "section-0773",
+            "section-0776",
+            "section-0778",
+            "section-0779",
+            "section-0780",
+            "section-0782",
+            "section-0783",
+            "section-0786",
+            "section-0787",
+            "section-0789",
+            "section-0791",
+            "section-0792",
+            "section-0795",
+            "section-0796",
+            "section-0797",
+            "section-0798",
+            "section-0799",
+            "section-0800",
+            "section-0801",
+            "section-0808",
+            "section-0812",
+            "section-0813",
+            "section-0814",
+            "section-0815",
+            "section-0816",
+            "section-0817",
+            "section-0818",
+            "section-0819",
+            "section-0820",
+            "section-0821",
+            "section-0827",
+            "section-0830",
+            "section-0834",
+            "section-0835",
+            "section-0836",
+            "section-0837",
+            "section-0838",
+            "section-0839",
+            "section-0840",
+            "section-0841",
+            "section-0842",
+            "section-0843",
+            "section-0844",
+            "section-0848",
+            "section-0849",
+            "section-0850",
+            "section-0854",
+            "section-0858",
+            "section-0859",
+            "section-0860",
+            "section-0861",
+            "section-0862",
+            "section-0863",
+            "section-0864",
+            "section-0865",
+            "section-0869",
+            "section-0870",
+            "section-0871",
+            "section-0872",
+            "section-0873",
+            "section-0874",
+            "section-0875",
+            "section-0876",
+            "section-0877",
+            "section-0878",
+            "section-0879",
+            "section-0880",
+            "section-0889",
+            "section-0892",
+            "section-0893",
+            "section-0894",
+            "section-0895",
+            "section-0896",
+            "section-0897",
+            "section-0898",
+            "section-0899",
+            "section-0900",
+            "section-0901",
+            "section-0902",
+            "section-0903",
+            "section-0906",
+            "section-0907",
+            "section-0908",
+            "section-0909",
+            "section-0910",
+            "section-0911",
+            "section-0912",
+            "section-0913",
+            "section-0916",
+            "section-0917",
+            "section-0920",
+            "section-0921",
+            "section-0922",
+            "section-0927",
+            "section-0928",
+            "section-0929",
+            "section-0930",
+            "section-0934",
+            "section-0936",
+            "section-0938",
+            "section-0940",
+            "section-0942",
+            "section-0943",
+            "section-0946",
+            "section-0947",
+            "section-0949",
+            "section-0950",
+            "section-0951",
+            "section-0952",
+            "section-0953",
+            "section-0954",
+            "section-0955",
+            "section-0959"
+          ],
+          "physical_pages": []
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-40ff8f0354bd082359be58c1:workpaper:extract",
+          "request_hash": "ed04ad3b823938b8729b32250babda49c953687030530b131818d164517a8abf",
+          "response_hash": "32bab0069fb17a13e70058e064f8c9f7c9318fb13b80ade4e4b7c72f325b8e07",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 17196,
+            "output_tokens": 33687,
+            "total_tokens": 50883
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0009",
+            "section-0016",
+            "section-0023",
+            "section-0032",
+            "section-0068",
+            "section-0275"
+          ],
+          "physical_pages": [
+            7,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            97,
+            98,
+            99
+          ]
+        }
+      },
+      "review_status": "not_reviewed",
+      "review_follow_up": {
+        "state": "planned",
+        "execution_started": false,
+        "next_purpose": "review_profile_workpaper",
+        "resume_mode": "review_saved_draft",
+        "retained_stages": [],
+        "candidate_ids": [],
+        "max_new_logical_requests": 3,
+        "original_draft_sha256": "b8d5aa3385341b04b35f6d5dd96bf81668b7f37c2582fa3cfc0ab220e469d58c",
+        "binding_status": "required_before_execution",
+        "requires": [
+          "original_draft_and_source_binding",
+          "preserve_current_use_restrictions",
+          "explicit_model_and_finite_budget",
+          "publication_write_permission"
+        ],
+        "reason": "review_not_started"
+      },
+      "review_calls": [],
+      "evidence": [
+        {
+          "evidence_id": "source-0001",
+          "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "五、主要会计数据和财务指标"
+          ],
+          "physical_pages": [
+            7
+          ],
+          "source_spans": [
+            {
+              "page": 7,
+              "start": 608,
+              "end": 2382,
+              "quote": "五、主要会计数据和财务指标\n\n\n公司是否需追溯调整或重述以前年度会计数据\n□是   否\n\n                                      2025  年                       2024  年                 本年比上年增减                            2023   年\n营业收入（元）                               673,100,544.05                675,849,372.65                         -0.41%               533,978,862.98\n归属于上市公司股东                               23,084,758.34                 25,199,661.98                        -8.39%                30,519,867.00\n的净利润（元）\n归属于上市公司股东\n的扣除非经常性损益                               18,139,389.43                 21,703,454.00                       -16.42%                27,593,515.11\n的净利润（元）\n经营活动产生的现金                             270,652,449.71                261,418,596.53                          3.53%               244,852,479.67\n流量净额（元）\n基本每股收益（元/                                          0.12                          0.13                      -7.69%                           0.16\n股）\n稀释每股收益（元/                                          0.12                          0.13                      -7.69%                           0.16\n股）\n加权平均净资产收益                                        2.31%                        2.51%                        -0.20%                         3.04%\n率\n                                     2025  年末                     2024   年末               本年末比上年末增减                           2023  年末\n资产总额（元）                             2,337,806,677.95              2,547,336,789.82                         -8.23%             2,424,794,765.49\n归属于上市公司股东                             878,999,627.54                973,970,430.47                         -9.75%               977,938,425.39\n的净资产（元）\n\n公司最近三个会计年度扣除非经常性损益前后净利润孰低者均为负值，且最近一年审计报告显示公司持续经营能力存在\n不确定性\n□是   否\n公司报告期内经审计利润总额、净利润、扣除非经常性损益后的净利润三者孰低为负值\n□是   否\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0002",
+          "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "physical_pages": [
+            10
+          ],
+          "source_spans": [
+            {
+              "page": 10,
+              "start": 142,
+              "end": 549,
+              "quote": "一、报告期内公司从事的主要业务\n\n    报告期内，公司主营业务包括有限服务类型和全服务类型的中高端酒店运营及酒店管理业务。\n    酒店运营业务，又称直营酒店运营，是指通过酒店运营子公司对投资酒店进行直接运营的业务，包\n括酒店的住宿、餐饮及其他配套服务等酒店运营业务。公司的酒店运营服务主要包括：客房住宿服务、\n餐饮服务及其他配套服务（会议、宴会及酒店物业出租等），酒店运营业务收入主要来源于客房住宿服\n务。公司酒店运营服务功能及用途为满足居民旅游、商务、公务等出行住宿等相关消费需求。\n    酒店管理业务主要为酒店受托管理服务，即公司接受酒店业主方的委托对受托管理酒店提供集团品\n牌标准及特色的酒店管理服务。公司的酒店管理服务是指在酒店业主的委托范围内对受托管理酒店提供\n酒店设计及装修咨询、委派酒店管理人员、授权使用集团系列商标及管理和服务体系等酒店管理服务以\n满足酒店业主对外委托酒店运营管理的需求。\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0004",
+          "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            12
+          ],
+          "source_spans": [
+            {
+              "page": 12,
+              "start": 0,
+              "end": 934,
+              "quote": "                                                           君亭酒店集团股份有限公司          2025 年年度报告全文\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    注：平均房价含佣金不含早餐成本\n\n    报告期内，公司直营门店核心经营指标整体承压，平均可出租客房收入、入住率及平均房价均较上\n年同期有所回落。受团队客源恢复乏力、商务出行需求偏弱、旺季提价空间收窄等因素影响，叠加存量\n市场竞争加剧及新开业门店爬坡效应，全年直营店RevPAR同比下降6.20%，但修复趋势逐季显现：一季\n度同比下降15.30%，二季度降幅收窄至7.03%，三季度进一步缩窄至3.32%，四季度实现同比增长0.98%，\n经营数据迎来正向改善，经营底部回暖信号逐步明确。\n    分区域来看，市场分化特征显著，广州、深圳等华南区域受益于休闲度假需求持续释放、入境免签\n政策红利及会展商旅活动回温，同时三亚依托度假需求高位运营，成为区域业绩亮点。上海、北京区域\n直营店表现相对平稳，全年RevPAR与去年同期基本持平，显示出成熟市场较强的需求韧性。成都、杭州\n等城市受区域内中高端供给集中放量、商务及会展需求修复不及预期等因素拖累，存量门店竞争加剧，\n直营店RevPAR表现承压明显。近两年新开业的直营店作为公司再融资募集资金重点投向，在度过市场爬\n坡培育阶段后，经营表现稳步提升，其稳健运营为公司后续发展提供了有力支撑。\n    报告期内，公司实现营业收入67,310万元，较上年同期减少0.41%；实现归属于上市公司股东的净利\n润2,308万元，较上年同期减少8.39%；实现归属于上市公司股东的扣除非经常性损益的净利润1,814万元，\n较上年同期下降16.42%；2025年12月31日，归属于上市公司股东的净资产为87,900万元，较上年同期减少\n9.75%，2025年度，公司实现经营活动产生的现金流量净额27,065万元，较上年同期增长3.53%。\n\n\n                                                12"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0005",
+          "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            13
+          ],
+          "source_spans": [
+            {
+              "page": 13,
+              "start": 0,
+              "end": 2201,
+              "quote": "                                                           君亭酒店集团股份有限公司           2025 年年度报告全文\n\n\n\n    2025年，面对宏观经济波动与行业供给侧结构性改革、国内酒店市场结构性调整与消费需求变化的\n多重挑战，公司在波动中展现出强大的战略韧性与变革决心，以“品质引领、稳健发展、创新突破”为核心\n战略，深耕中高端酒店市场，强化品牌矩阵建设，提高运营管理效率，积极应对市场变化。\n\n    （1）国际化战略的破局与全球品牌矩阵的建立\n\n    2025年5  月，集团与全球最大的加盟型酒店集团之一                             ——精选国际酒店集团（Choice                 Hotels\nInternational）达成战略合作。根据协议，集团获得了精选国际旗下两大核心品牌凯富（Comfort™）和凯\n艺（Quality™）在中国大陆地区的独家特许经营权。2025年，集团成功将两个品牌引入国内市场，并推\n动本土化落地。2025年12月，集团在杭州、重庆等地举办了两大品牌的中国区发布会，获得市场热烈反\n响，并与投资方签约首批凯富/凯艺品牌酒店。同时，集团旗下首批68家酒店全面接入精选国际的全球分\n销系统（GDS），直接触达其全球约6900万的忠诚会员，极大地提升了集团获取入境游客源的能力，构\n建了“全球资源+本土运营”的强大护城河。同时，双方将逐步打通会员体系，实现与海外客户的链接。\n\n    （2）“轻资产”转型与委管业务的体系化构建\n\n    2025年是公司加盟业务的开局之年，君行加盟平台自年初正式运营以来，迅速搭建团队，完善加盟\n模型，通过构建标准化的加盟模型和全链路的赋能体系，成功吸引了大量投资人，在广东、河北、江苏\n等核心一、二线城市签约多个项目，为集团贡献了主要的规模增量。同时，通过与精选国际的合作，成\n功将凯富酒店和凯艺酒店两大国际知名品牌引入中国，标志着集团的品牌矩阵正式迈向国际化，开启“国\n际品牌本土运营”的规模扩张新路径。君澜品牌坚持“度假先导与核心布局”战略，重点落地三亚、青岛、\n新疆等文旅资源富集区及核心城市标杆项目。景澜品牌以“规模突破与模式创新”为核心，重点深耕“大浙\n江”区域并向福建拓展，成功落地EPCO（设计－采购－施工－运营）及乡村宿集等新模式，国企与政府\n平台项目签约占比达67%。\n    截至报告期末，公司投资和管理的酒店总数达到506家，客房总数超10万间。\n                           截至2025年12月31日公司酒店数量统计表\n\n                    开业酒店                  待开业酒店                            合计\n\n               酒店数        客房数         酒店数         客房数         酒店数          占比         客房数\n\n       君澜        143      36036        136        35283        279        55.14%      71319\n\n       君亭        87       11958         45         5802        132        26.09%      17760\n\n       景澜        59        6794         36         4168         95        18.77%      10962\n\n       总计        289      54788        217        45253        506        100%        100041\n\n\n\n    （3）结构化修复与体系赋能筑牢经营护城河\n\n    2025年，公司从运营、品质、营销多维度发力，筑牢经营根基、提升品牌势能。运营管理上，面对\n市场及商务会议需求下行压力，以“精准对冲、系统赋能、体验溢价”为核心，调整客源结构，通过动态调\n价、渠道优化等收益管理措施实现直营店较为稳定的收益率，深耕区域差异经营，巩固华南及海南度假\n目的地优势；推动营运体系升级，落地三大服务手册，实施节假日时段房型灵活调整配置，构建差异化\n竞争壁垒。品质管理方面，通过“数据监测+专项活动+实地督导”模式，深化平台合作，推动用户评分及\nCSI评价分稳步提升，开展“服务质量月”行动，强化实地督导，实现服务品质质效双增。营销领域，紧扣“\n全域深耕、价值赋能”目标，会员、商旅、产品三大线上板块营收达成预期；持续扩大会员规模，深化头\n部企业商旅合作，提升OTA运营成效，创新新媒体运营模式；拓展异业合作，接入精选国际全球分销体\n系，截至2025年底自有会员总数超1900万，全球约7000万合作渠道会员，构建多元权益网络，不断提升\n品牌影响力。\n\n\n                                                 13"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0006",
+          "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            14
+          ],
+          "source_spans": [
+            {
+              "page": 14,
+              "start": 0,
+              "end": 2829,
+              "quote": "                                                             君亭酒店集团股份有限公司            2025年年度报告全文\n\n\n    （4）多维度构建人才发展与价值赋能生态\n\n    2025年，人力资源部紧扣“打造高效人力、降本增效、人才发展”核心目标，通过发布管理手册2.0版\n本与梳理24项模块化标准流程，构建了敏捷高效的标准化组织运行机制。在运营层面，创新灵活用工模\n式试点及深化校企合作，在人员规模同比减少的前提下，实现了人均成本、人房比及人工占营收比的稳\n健平衡。在人才赋能方面，全年组织各类培训160场次，系统性研发了55门核心课程，深度推进“未来总\n经理成长计划”与“造星计划”，成功打通了从实习生到中高层管理者的成长路径，成功培养数十名储备总\n经理，并辅以多元化的企业文化活动与数字化培训，在有效降低员工流失率的同时，为集团战略的持续\n扩张筑牢了人才蓄水池。\n\n    （5）重塑品牌价值体系与强化差异化竞争力\n\n    报告期内，公司凭借优秀的运营能力和品牌差异化发展策略，驱动三大核心品牌在各自细分赛道实\n现价值提升与声量突破。开启国际化发展新篇章的同时，依托产品迭代与ESG可持续发展实践，斩获多项\n行业殊荣，稳固了中高端精选酒店的领军地位。\n    君澜品牌聚焦度假核心，驱动流量与体验双爆发。围绕“真正的度假”价值核心，通过“一城一晨味”及\n“跟着节气去旅行”等特色IP，将传统文化深度植入消费场景。凭借全网超2500万次的品牌曝光，君澜MBI\n指数稳居国内高端前五，实现了品牌影响力向经营价值的高效转化。\n    景澜品牌加速规模扩张，重塑社区生活化标准。发布《景澜品牌标准体系3.0》，加快推进品牌标准\n化建设。2025年年内新开酒店18家，创下历史规模新高。通过全媒体矩阵与私域流量的深耕，景澜在泛\n生活方式酒店领域异军突起，区域影响力与品牌潜力获得行业高度认可。\n\n    中国酒店行业正加速从粗放式“跑马圈地”向“精细化运营”转型，公司将通过数字化技术深度赋\n能降本增效，将中高端产品迭代与泛休闲度假市场作为增长双引擎，跨界融合创造新盈利空间，同时借\n助入境游复苏与打造中国服务的新动能，以品质化、品牌化、数字化为核心迈入高质量发展新周期。加\n快连锁化与结构化升级，精细化运营，从依赖房价增长转向深耕运营效率与体验增值，积极布局亲子休\n闲、健康养生、文商旅体融合等细分赛道，借助品牌化与数字化手段降本增效，在存量市场中寻求“高\n质量的生存”。\n\n                                利润表及现金流量表主要变动分析\n                                                                                              单位：元\n\n      项目名称                 2025年度              2024 年度            变动比例                 主要原因\n\n                                                                                主要系：本报告期部分直\n营业收入                        673,100,544.05       675,849,372.65         -0.41%  营店营业收入较去年同期\n                                                                                有所下降所致。\n                                                                                主要系：本报告期自营酒\n营业成本                        462,494,850.29       455,146,700.40          1.61%  店开业对应租金、长摊等\n                                                                                计入营业成本所致。\n                                                                                主要系：本报告期部分直\n销售费用                         50,782,715.22        51,768,503.30         -1.90%  营酒店销售渠道发生改\n                                                                                变，对应的销售费用减少\n                                                                                所致。\n                                                                                主要系：本报告期新增子\n管理费用                         79,082,446.77        78,932,393.38          0.19%  公司开展业务，管理人员\n                                                                                人力成本增加所致。\n                                                                                主要系：1、本报告期租\n财务费用                         53,097,444.53        48,737,401.18          8.95%  赁项目较多，财务费用增\n                                                                                加。2、利息收入较上年\n\n\n\n                                                  14"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0008",
+          "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "营业收入整体情况"
+          ],
+          "physical_pages": [
+            15
+          ],
+          "source_spans": [
+            {
+              "page": 15,
+              "start": 3347,
+              "end": 3901,
+              "quote": "营业收入整体情况\n                                                                                                                        单位：元\n                                      2025  年                                      2024 年                          同比增减\n                             金额              占营业收入比重                     金额              占营业收入比重\n营业收入合计                   673,100,544.05                  100%         675,849,372.65                  100%                -0.41%\n分行业\n\n\n\n                                                                 15"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0009",
+          "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "营业收入整体情况"
+          ],
+          "physical_pages": [
+            16
+          ],
+          "source_spans": [
+            {
+              "page": 16,
+              "start": 0,
+              "end": 5462,
+              "quote": "                                                                                                            君亭酒店集团股份有限公司                              2025   年年度报告全文\n\n\n酒店运营及管理                            673,100,544.05                         100.00%              675,849,372.65                         100.00%                          -0.41%\n分产品\n住宿服务                               455,417,671.32                           67.66%             454,910,117.75                           67.31%                          0.11%\n餐饮服务                                63,166,084.10                            9.38%               67,040,325.92                            9.92%                        -5.78%\n其他配套服务                              26,561,579.34                            3.95%               35,266,524.90                            5.22%                      -24.68%\n酒店管理                               127,955,209.29                           19.01%             118,632,404.08                           17.55%                          7.86%\n分地区\n浙江省                                219,567,778.40                           32.62%             257,579,287.02                           38.11%                       -14.76%\n上海市                                105,502,405.51                           15.68%             110,741,876.02                           16.39%                         -4.73%\n海南省                                 80,774,000.12                           12.00%               83,327,035.86                          12.33%                         -3.06%\n四川省                                 61,804,214.50                            9.18%               54,682,438.50                            8.09%                       13.02%\n广东省                                 40,467,163.00                            6.01%               33,380,569.45                            4.94%                       21.23%\n重庆市                                 46,525,001.09                            6.91%               33,262,465.15                            4.92%                       39.87%\n安徽省                                 22,443,642.40                            3.34%               30,909,017.37                            4.57%                      -27.39%\n北京市                                 35,694,563.30                            5.30%               25,654,452.60                            3.80%                       39.14%\n江苏省                                 13,107,057.50                            1.95%               14,105,173.93                            2.09%                        -7.08%\n其他地区                                47,214,718.23                            7.01%               32,207,056.75                            4.76%                       46.60%\n分销售模式\n酒店运营                               545,145,334.76                           80.99%             557,216,968.57                           82.45%                         -2.17%\n酒店管理                               127,955,209.29                           19.01%             118,632,404.08                           17.55%                          7.86%\n\n\n（2）       占公司营业收入或营业利润                             10%以上的行业、产品、地区、销售模式的情况\n\n\n适用        □不适用\n                                                                                                                                                                    单位：元\n                              营业收入                     营业成本                        毛利率                  营业收入比上                    营业成本比上                    毛利率比上年\n                                                                                                          年同期增减                    年同期增减                       同期增减\n分行业\n酒店运营及管                    673,100,544.05            462,494,850.29                       31.29%                    -0.41%                     1.61%                    -1.37%\n理\n分产品\n住宿服务                      455,417,671.32            323,802,555.91                       28.90%                     0.11%                     3.73%                    -2.48%\n酒店管理                      127,955,209.29              32,387,436.08                      74.69%                     7.86%                     4.09%                     0.92%\n分地区\n浙江省                       219,567,778.40            160,599,284.70                       26.86%                  -14.76%                   -10.63%                     -3.37%\n上海市                       105,502,405.51              63,476,172.06                      39.83%                    -4.73%                    -1.15%                    -2.18%\n海南省                         80,774,000.12             67,215,682.13                      16.79%                    -3.06%                    -4.10%                     0.90%\n分销售模式\n酒店运营                      545,145,334.76            430,107,414.21                       21.10%                    -2.17%                     1.43%                    -2.80%\n酒店管理                      127,955,209.29              32,387,436.08                      74.69%                     7.86%                     4.09%                     0.92%\n公司主营业务数据统计口径在报告期发生调整的情况下，公司最近                                                                      1 年按报告期末口径调整后的主营业务数据\n□适用       不适用\n\n\n（3）       公司实物销售收入是否大于劳务收入\n\n\n□是     否\n\n\n（4）       公司已签订的重大销售合同、重大采购合同截至本报告期的履行情况\n\n\n□适用       不适用\n\n\n\n                                                                                        16"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0010",
+          "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "营业收入整体情况"
+          ],
+          "physical_pages": [
+            17
+          ],
+          "source_spans": [
+            {
+              "page": 17,
+              "start": 0,
+              "end": 5412,
+              "quote": "                                                                                                   君亭酒店集团股份有限公司                          2025   年年度报告全文\n\n\n（5）      营业成本构成\n\n\n产品分类\n产品分类\n\n                                                                                                                                                      单位：元\n\n                                                                2025   年                                       2024   年\n   产品分类                       项目                      金额               占营业成本比                        金额                占营业成本比                     同比增减\n                                                                               重                                               重\n住宿服务                   租金成本                     117,379,596.95                   25.38%        105,411,488.12                    23.16%                 11.35%\n住宿服务                   人工成本                      69,105,370.55                   14.94%          65,315,013.40                   14.35%                   5.80%\n住宿服务                   长期待摊费用                    61,682,281.71                   13.34%          57,955,014.36                   12.73%                   6.43%\n住宿服务                   能源成本                      25,129,050.95                     5.43%         27,475,522.00                    6.04%                  -8.54%\n住宿服务                   客房物料成本                    13,947,741.73                     3.02%         21,044,369.63                    4.62%                -33.72%\n住宿服务                   客房洗涤成本                      7,443,702.57                    1.61%          6,638,727.62                    1.46%                 12.13%\n住宿服务                   固定资产折旧                      4,176,328.56                    0.90%          3,873,831.87                    0.85%                   7.81%\n住宿服务                   维修保养成本                      6,929,371.17                    1.50%          6,168,739.53                    1.36%                 12.33%\n住宿服务                   其他成本                      18,009,111.72                     3.89%         18,262,765.20                    4.01%                  -1.39%\n住宿服务                   小计                       323,802,555.91                   70.01%        312,145,471.73                    68.58%                   3.73%\n餐饮服务                   材料成本                      30,403,083.88                     6.58%         37,862,630.53                    8.32%                -19.70%\n餐饮服务                   人工成本                      33,390,333.87                     7.22%         32,608,348.23                    7.16%                   2.40%\n餐饮服务                   租赁成本                        8,938,721.10                    1.93%          8,268,172.21                    1.82%                   8.11%\n餐饮服务                   长期待摊费用                      5,371,195.97                    1.16%          5,132,774.37                    1.13%                   4.65%\n餐饮服务                   能源成本                        3,945,216.25                    0.85%          4,230,213.91                    0.93%                  -6.74%\n餐饮服务                   固定资产折旧                      1,921,954.81                    0.42%          1,677,906.18                    0.37%                 14.54%\n餐饮服务                   其他成本                        6,667,622.83                    1.44%          4,779,443.65                    1.05%                 39.51%\n餐饮服务                   小计                        90,638,128.71                   19.60%          94,559,489.08                   20.78%                  -4.15%\n其他配套服务                 租赁成本                        5,560,724.33                    1.20%          5,869,022.15                    1.29%                  -5.25%\n其他配套服务                 其他成本                      10,106,005.26                     2.19%         11,456,609.60                    2.52%                -11.79%\n其他配套服务                 小计                        15,666,729.59                     3.39%         17,325,631.75                    3.81%                  -9.57%\n酒店管理                   人工成本                      27,246,878.87                     5.89%         27,655,288.12                    6.08%                  -1.48%\n酒店管理                   其他成本                        5,140,557.21                    1.11%          3,460,819.72                    0.75%                 48.54%\n酒店管理                   小计                        32,387,436.08                     7.00%         31,116,107.84                    6.83%                   4.09%\n营业成本总额                 合计                       462,494,850.29                  100.00%        455,146,700.40                  100.00%                    1.61%\n说明\n\n\n2025  年公司主营业务成本                    462,494,850.29      元，比上年同期增加                    7,348,149.89     元，增加比例为                1.61%，主要系本期自营酒\n店开业对应租金、长摊等计入营业成本所致。\n\n\n（6）      报告期内合并范围是否发生变动\n\n\n是     □否\n\n\n1、本集团于           2025   年   7  月  9  日设立厦门颐豪君亭酒店管理有限公司，注册资本为人民币                                                       1,000   万元，本年合并范围增加\n厦门颐豪君亭酒店管理有限公司。\n\n\n2、本集团于           2025   年   8  月  8  日注销上海智创盈商业发展有限公司，本年合并范围减少上海智创盈商业发展有限公司。\n\n\n3、本集团于           2025   年   8  月  8  日注销上海智创联商业发展有限公司，本年合并范围减少上海智创联商业发展有限公司。\n\n\n4、本集团于           2025   年   8  月  8  日注销上海智汇合商业发展有限公司，本年合并范围减少上海智汇合商业发展有限公司。\n\n\n\n                                                                                 17"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0018",
+          "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+          "section_path": [
+            "第五节 重要事项",
+            "十七、其他重大事项的说明"
+          ],
+          "physical_pages": [
+            97
+          ],
+          "source_spans": [
+            {
+              "page": 97,
+              "start": 1056,
+              "end": 1520,
+              "quote": "十七、其他重大事项的说明\n\n\n适用    □不适用\n\n    1、开放加盟业务\n\n    基于全面加快布局高端及中高端酒店加盟规模化的战略目标，公司首次开放加盟业务。具体详见公\n司在巨潮资讯网披露的《2025                 年  1 月  7 日投资者关系活动记录表》。\n\n    2、与    Choice  Hotels Licensing  B.V.签订总特许经营及分销相关合作协议\n\n    2025  年  5 月，公司与精选国际酒店集团（英文名：CHOICE                              HOTELS    INTERNATIONAL,       INC.，纽\n约证券交易所代码：CHH）全资子公司                         Choice Hotels Licensing, B.V.（以下简称“Choice”）签署了总特\n\n\n                                                       97"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0019",
+          "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+          "section_path": [
+            "第五节 重要事项",
+            "十七、其他重大事项的说明"
+          ],
+          "physical_pages": [
+            98
+          ],
+          "source_spans": [
+            {
+              "page": 98,
+              "start": 0,
+              "end": 2463,
+              "quote": "                                                             君亭酒店集团股份有限公司           2025 年年度报告全文\n\n\n许经营及分销相关合作协议，公司取得                      Choice 旗下的    COMFORT™（凯富）和           QUALITY™（凯艺）两\n大酒店品牌系列在中国大陆地区的独占品牌使用和特许经营权。另君亭旗下首批                                            68 家酒店接入       Choice\n的全球分销渠道，包括             Choice的网站及移动应用程序，并接受                   Choice提供的分销服务（包括销售、营\n销、分销和预订服务和权利）。具体详见公司在巨潮资讯网披露的《关于与                                             Choice HotelsLicensing\nB.V.签订总特许经营及分销相关合作协议的公告》（2025-016）。\n\n    3、实施    2024 年年度权益分派\n\n    2025 年  5月  22 日，公司      2024 年年度股东大会审议通过了《关于                   2024 年度利润分配预案的议案》，\n具体方案如下：以公司现有总股本                   194,451,046 股为基数，向全体股东按每                10 股派发现金股利          1.5 元\n（含税），共分配现金股利               29,167,656.90 元（含税），本年度不送红股，不以资本公积金转增股本。\n该权益分派方案已于            2025 年 6 月  13 日实施完毕。具体详见公司在巨潮资讯网披露的《2024                             年年度权\n益分派实施公告》（2025-017）。\n\n    4、实施    2025 年半年度权益分派\n\n    2025 年  9月  15 日，公司      2025 年第一次临时股东大会审议通过了《关于公司                         2025 年半年度利润分\n配预案的议案》，具体方案如下：以现有总股本                           194,451,046 股为基数，向全体股东每               10 股派发现金\n股利   0.75元（含税），合计派发现金股利                  14,583,828.45 元（含税），不送红股，不以资本公积金转增\n股本。该权益分派方案已于               2025 年  10 月 17 日实施完毕。具体详见公司在巨潮资讯网披露的《2025                             年\n半年度权益分派实施公告》（2025-029）。\n\n    5、修订《公司章程》并完成公司治理结构调整\n\n    公司于    2025  年 9 月  15 日召开的      2025 年第一次临时股东大会审议通过了调整董事会人数并修订\n《公司章程》的相关议案，将董事会成员人数增至                           8 名（新增     1 名职工代表董事），并正式取消监事及\n监事会设置。同日，公司职工代表大会选举朱正武先生为职工代表董事。至此，公司治理结构调整已完\n成法定程序。具体详见公司在巨潮资讯网披露的《关于拟修订公司章程并办理工商变更登记的公告》\n（2025-022）、《2025      年第一次临时股东大会决议公告》（2025-027）及《关于选举公司职工代表董事\n的公告》（2025-029）。\n\n    6、补选董事并调整部分董事会专门委员会成员\n\n    报告期内，公司原董事甘圣宏先生因个人原因申请辞去所担任的第四届董事会非独立董事职务，同\n时辞去第四届董事会专门委员会成员职务。经董事会提名，赵可先生于                                      2025 年  9 月 15 日经公司临时股\n东大会选举为公司第四届董事会非独立董事。具体详见公司在巨潮资讯网披露的《关于公司董事辞职、\n补选董事并调整部分董事会专门委员会成员的公告》（2025-025）和《2025                                    年第一次临时股东大会决\n议公告》（2025-027）。\n\n    7、制定及修订        33 项公司治理制度\n\n    为适应治理结构变化并提升规范运作水平，公司分别召开第四届董事会第五次会议和                                               2025 年第一\n次临时股东大会，审议通过制定及修订的多项核心治理制度，包括《公司章程》《股东会议事规则》\n《董事会议事规则》《独立董事工作制度》等。具体详见公司在巨潮资讯网披露的《关于制定及修订公\n司部分治理制度的公告》（2025-023）和《2025                    年第一次临时股东大会决议公告》（2025-027）。\n\n    8、公司募集资金投资项目延期\n\n    公司于    2025 年  10 月  23 日召开第四届董事会第七次会议，审议通过了《关于募集资金投资项目延\n期的议案》，同意公司结合当前募投项目实际进展情况，在募投项目实施主体、募集资金用途及投资规\n\n\n\n                                                  98"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0020",
+          "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+          "section_path": [
+            "第五节 重要事项",
+            "十七、其他重大事项的说明"
+          ],
+          "physical_pages": [
+            99
+          ],
+          "source_spans": [
+            {
+              "page": 99,
+              "start": 0,
+              "end": 1190,
+              "quote": "                                                          君亭酒店集团股份有限公司           2025年年度报告全文\n\n\n模不发生变更的情况下，将“新增直营酒店投资开发项目”“现有酒店装修升级项目”达到预定可使用状态\n日期延期至      2027 年  12月。具体详见公司在巨潮资讯网披露的《关于募集资金投资项目延期的公告》\n（2025-032）。\n\n    9、现金收购控股子公司君澜管理少数股权\n\n    公司于    2025 年 11 月  20日召开第四届董事会第八次会议，审议通过了《关于现金收购控股子公司\n少数股权的议案》，同意公司收购君澜管理剩余的                          21%股权。收购资金来源为自有资金，本次交易完\n成后，公司持有浙江君澜酒店管理有限公司                      100%股权，标的公司成为公司全资子公司。具体详见公司\n在巨潮资讯网披露的《关于现金收购控股子公司少数股权的公告》（2025-034）。\n    10、公司控制权拟变更\n    2025 年 12 月，湖北文化旅游集团有限公司（以下简称“湖北文旅”）与吴启元、从波、施晨宁签署\n《股份转让协议》，湖北文旅拟通过协议转让方式受让吴启元、从波、施晨宁直接持有的公司\n58,315,869无限售流通股股份（占上市公司股份总数的                      29.99%）。\n    自该部分股份完成过户登记之日起，上市公司控股股东、实际控制人吴启元不可撤销地、不设任何\n限制地放弃其所持上市公司剩余未转让的                     19,445,105股（占上市公司股份总数的               10.00%）股份所对应\n的表决权。湖北文旅向除其自身外的上市公司全体股东发出不可撤销的部分要约收购，本次要约收购上\n市公司的股份数量为          11,686,508 股（占上市公司股份总数的              6.01%）。自部分要约收购期限起始日起                   5\n日内吴启元应以其持有的上市公司                 11,686,508股股份（占上市公司股份总数的                 6.01%）申报预受要约。\n    交易完成后，湖北文旅将拥有上市公司                    36.00%的股份及该等股份对应的表决权，上市公司控股股\n东变更为湖北文旅，实际控制人变更为湖北省人民政府国有资产监督管理委员会。具体详见公司在巨潮\n资讯网披露的《关于控股股东及相关方签署股份转让协议暨控制权拟发生变更的提示性公告》（2025-\n038）。\n\n\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-BS-001",
+      "element": "business_structure",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "fact": {
+        "fact_id": "F-BS-001",
+        "text": "公司主营业务包括有限服务类型和全服务类型的中高端酒店运营及酒店管理业务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-BS-002",
+      "element": "business_structure",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "fact": {
+        "fact_id": "F-BS-002",
+        "text": "酒店运营业务又称直营酒店运营，通过酒店运营子公司对投资酒店进行直接运营；酒店管理业务主要为接受酒店业主委托的受托管理服务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-BS-003",
+      "element": "business_structure",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "酒店数量为投资和管理口径，包含直营及受托管理酒店，不等同于合并报表范围或自有资产。"
+      ],
+      "evidence_ids": [
+        "source-0005"
+      ],
+      "fact": {
+        "fact_id": "F-BS-003",
+        "text": "截至2025年末，公司投资和管理的酒店总数为506家、客房总数100,041间；其中开业酒店289家、客房54,788间，待开业酒店217家、客房45,253间。",
+        "subject_scope": "unclear",
+        "period": "2025-12-31",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [
+          {
+            "name": "投资和管理酒店总数",
+            "raw_value": "506",
+            "value": "506",
+            "unit": "家",
+            "source_unit": "家",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025-12-31",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "投资和管理口径包含直营及受托管理酒店，不等同于合并报表范围或自有资产。"
+          },
+          {
+            "name": "投资和管理客房总数",
+            "raw_value": "100041",
+            "value": "100041",
+            "unit": "间",
+            "source_unit": "间",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025-12-31",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "投资和管理口径包含直营及受托管理酒店，不等同于合并报表范围或自有资产。"
+          },
+          {
+            "name": "开业酒店数",
+            "raw_value": "289",
+            "value": "289",
+            "unit": "家",
+            "source_unit": "家",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025-12-31",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "开业酒店为投资和管理口径中的已开业部分。"
+          },
+          {
+            "name": "开业酒店客房数",
+            "raw_value": "54788",
+            "value": "54788",
+            "unit": "间",
+            "source_unit": "间",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025-12-31",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "开业酒店为投资和管理口径中的已开业部分。"
+          },
+          {
+            "name": "待开业酒店数",
+            "raw_value": "217",
+            "value": "217",
+            "unit": "家",
+            "source_unit": "家",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025-12-31",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "待开业酒店为投资和管理口径中的尚未开业部分。"
+          },
+          {
+            "name": "待开业酒店客房数",
+            "raw_value": "45253",
+            "value": "45253",
+            "unit": "间",
+            "source_unit": "间",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025-12-31",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "待开业酒店为投资和管理口径中的尚未开业部分。"
+          }
+        ],
+        "uncertainty_reason": "酒店数量为投资和管理口径，包含直营及受托管理酒店，不等同于合并报表范围或自有资产。"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-PS-001",
+      "element": "products_services",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "fact": {
+        "fact_id": "F-PS-001",
+        "text": "酒店运营服务主要包括客房住宿服务、餐饮服务及其他配套服务（会议、宴会及酒店物业出租等），酒店运营业务收入主要来源于客房住宿服务；其功能及用途为满足居民旅游、商务、公务等出行住宿等相关消费需求。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-PS-002",
+      "element": "products_services",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "fact": {
+        "fact_id": "F-PS-002",
+        "text": "酒店管理服务是在酒店业主委托范围内，提供酒店设计及装修咨询、委派酒店管理人员、授权使用集团系列商标及管理和服务体系等受托管理服务，以满足酒店业主对外委托酒店运营管理的需求。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-PS-003",
+      "element": "products_services",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0005"
+      ],
+      "fact": {
+        "fact_id": "F-PS-003",
+        "text": "公司运营君澜、君亭、景澜等核心品牌，覆盖中高端酒店市场。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-RM-001",
+      "element": "revenue_model",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "fact": {
+        "fact_id": "F-RM-001",
+        "text": "公司收入按业务模式分为酒店运营和酒店管理：酒店运营通过直营酒店提供住宿、餐饮及其他配套服务取得收入；酒店管理通过受托管理、品牌授权、管理人员委派及设计装修咨询等服务取得管理服务收入。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-RM-002",
+      "element": "revenue_model",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "同一事实同时比较酒店管理业务与酒店运营及管理整体，单一主体范围无法同时覆盖。"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "F-RM-002",
+        "text": "2025年酒店管理业务毛利率为74.69%，酒店运营及管理整体毛利率为31.29%，管理输出模式与整体业务的毛利率存在明显差异。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "分产品-酒店管理-毛利率",
+            "raw_value": "74.69%",
+            "value": "74.69",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "分行业-酒店运营及管理-毛利率",
+            "raw_value": "31.29%",
+            "value": "31.29",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": "同一事实同时比较酒店管理业务与酒店运营及管理整体，单一主体范围无法同时覆盖。"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-SM-001",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "fact": {
+        "fact_id": "F-SM-001",
+        "text": "2025年公司实现营业收入673,100,544.05元，较上年同期减少0.41%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "metrics": [
+          {
+            "name": "营业收入合计",
+            "raw_value": "673,100,544.05",
+            "value": "673100544.05",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "营业收入合计同比",
+            "raw_value": "-0.41%",
+            "value": "-0.41",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "上年同期",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-SM-002",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008",
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "F-SM-002",
+        "text": "分产品看，住宿服务2025年收入455,417,671.32元，占营业收入67.66%。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008",
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "分产品-住宿服务-营业收入",
+            "raw_value": "455,417,671.32",
+            "value": "455417671.32",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "分产品-住宿服务-占营业收入比重",
+            "raw_value": "67.66%",
+            "value": "67.66",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-SM-003",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008",
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "F-SM-003",
+        "text": "分产品看，餐饮服务2025年收入63,166,084.10元，占营业收入9.38%。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008",
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "分产品-餐饮服务-营业收入",
+            "raw_value": "63,166,084.10",
+            "value": "63166084.10",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "分产品-餐饮服务-占营业收入比重",
+            "raw_value": "9.38%",
+            "value": "9.38",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-SM-004",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008",
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "F-SM-004",
+        "text": "分产品看，其他配套服务2025年收入26,561,579.34元，占营业收入3.95%。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008",
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "分产品-其他配套服务-营业收入",
+            "raw_value": "26,561,579.34",
+            "value": "26561579.34",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "分产品-其他配套服务-占营业收入比重",
+            "raw_value": "3.95%",
+            "value": "3.95",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-SM-005",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008",
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "F-SM-005",
+        "text": "分产品看，酒店管理2025年收入127,955,209.29元，占营业收入19.01%。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008",
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "分产品-酒店管理-营业收入",
+            "raw_value": "127,955,209.29",
+            "value": "127955209.29",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "分产品-酒店管理-占营业收入比重",
+            "raw_value": "19.01%",
+            "value": "19.01",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-OI-001",
+      "element": "operations_and_inputs",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "同一事实并列住宿服务、餐饮服务及酒店管理成本分类，单一主体范围无法同时覆盖。"
+      ],
+      "evidence_ids": [
+        "source-0010"
+      ],
+      "fact": {
+        "fact_id": "F-OI-001",
+        "text": "酒店运营成本中，住宿服务主要包括租金、人工、长期待摊费用、能源、客房物料、洗涤、折旧和维修保养等；餐饮服务主要包括材料、人工、租赁、长期待摊费用、能源、折旧等；酒店管理成本主要为人工成本和其他成本。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "同一事实并列住宿服务、餐饮服务及酒店管理成本分类，单一主体范围无法同时覆盖。"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-CC-001",
+      "element": "customers_channels_markets",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "fact": {
+        "fact_id": "F-CC-001",
+        "text": "酒店运营服务面向居民旅游、商务、公务等出行住宿需求；酒店管理服务面向酒店业主，满足其对外委托酒店运营管理的需求。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-CC-003",
+      "element": "customers_channels_markets",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "同一事实并列多个地区营业收入占比，单一主体范围无法同时覆盖；地区收入行按地理区域划分，不等同于业务分部。"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "F-CC-003",
+        "text": "分地区看，2025年浙江省营业收入占32.62%、上海市占15.68%、海南省占12.00%，为收入占比较高的区域。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "分地区-浙江省-占营业收入比重",
+            "raw_value": "32.62%",
+            "value": "32.62",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "地区收入行按地理区域划分，不等同于业务分部。"
+          },
+          {
+            "name": "分地区-上海市-占营业收入比重",
+            "raw_value": "15.68%",
+            "value": "15.68",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "地区收入行按地理区域划分，不等同于业务分部。"
+          },
+          {
+            "name": "分地区-海南省-占营业收入比重",
+            "raw_value": "12.00%",
+            "value": "12.00",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "地区收入行按地理区域划分，不等同于业务分部。"
+          }
+        ],
+        "uncertainty_reason": "同一事实并列多个地区营业收入占比，单一主体范围无法同时覆盖；地区收入行按地理区域划分，不等同于业务分部。"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-OD-001",
+      "element": "operating_drivers",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "fact": {
+        "fact_id": "F-OD-001",
+        "text": "2025年直营门店核心经营指标整体承压，平均可出租客房收入、入住率及平均房价均较上年同期回落；全年直营店RevPAR同比下降6.20%，四季度实现同比增长0.98%。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "metrics": [
+          {
+            "name": "直营店RevPAR同比",
+            "raw_value": "同比下降6.20%",
+            "value": null,
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "上年同期",
+            "qualifier": "exact",
+            "uncertainty_reason": "源文为同比下降幅度表述，未转换为带符号数值。"
+          },
+          {
+            "name": "直营店RevPAR四季度同比",
+            "raw_value": "同比增长0.98%",
+            "value": null,
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年第四季度",
+            "comparison_basis": "上年同期",
+            "qualifier": "exact",
+            "uncertainty_reason": "源文为同比增长幅度表述，未转换为带符号数值。"
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-OD-002",
+      "element": "operating_drivers",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "同一事实并列直营店经营驱动及多个区域表现，单一主体范围无法同时覆盖。"
+      ],
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "fact": {
+        "fact_id": "F-OD-002",
+        "text": "公司解释直营店经营承压受团队客源恢复乏力、商务出行需求偏弱、旺季提价空间收窄、存量市场竞争加剧及新开业门店爬坡效应影响；分区域看，广州、深圳等华南区域及三亚受益于休闲度假、入境免签及会展商旅回温，上海、北京相对平稳，成都、杭州受供给放量和商务会展需求修复不及预期拖累。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "同一事实并列直营店经营驱动及多个区域表现，单一主体范围无法同时覆盖。"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-OD-003",
+      "element": "operating_drivers",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "F-OD-003",
+        "text": "公司说明营业收入同比减少主要系部分直营店营业收入较去年同期下降；营业成本同比增加主要系本报告期自营酒店开业对应租金、长摊等计入营业成本。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-MC-001",
+      "element": "material_changes",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "evidence_ids": [
+        "source-0019"
+      ],
+      "fact": {
+        "fact_id": "F-MC-001",
+        "text": "2025年5月，公司与Choice Hotels Licensing B.V.签署总特许经营及分销合作协议，取得Comfort™（凯富）和Quality™（凯艺）在中国大陆地区的独占品牌使用和特许经营权；首批68家酒店接入Choice全球分销渠道并接受其分销服务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年5月",
+        "evidence_ids": [
+          "source-0019"
+        ],
+        "metrics": [
+          {
+            "name": "首批接入Choice全球分销渠道酒店数",
+            "raw_value": "68",
+            "value": "68",
+            "unit": "家",
+            "source_unit": "家",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "源文称“旗下首批68家酒店”，未明确直营或受托管理及合并范围。"
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-MC-002",
+      "element": "material_changes",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0005",
+        "source-0018"
+      ],
+      "fact": {
+        "fact_id": "F-MC-002",
+        "text": "2025年公司首次开放加盟业务，君行加盟平台自年初正式运营，搭建标准化加盟模型和全链路赋能体系，并在广东、河北、江苏等核心一二线城市签约多个项目，为集团贡献主要规模增量。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0005",
+          "source-0018"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-MC-003",
+      "element": "material_changes",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0020"
+      ],
+      "fact": {
+        "fact_id": "F-MC-003",
+        "text": "2025年11月，公司董事会审议通过以自有资金现金收购控股子公司君澜管理剩余少数股权；交易完成后，君澜管理成为公司全资子公司。",
+        "subject_scope": "issuer",
+        "period": "2025年11月",
+        "evidence_ids": [
+          "source-0020"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-MC-004",
+      "element": "material_changes",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0020"
+      ],
+      "fact": {
+        "fact_id": "F-MC-004",
+        "text": "2025年12月，湖北文化旅游集团有限公司与吴启元、从波、施晨宁签署《股份转让协议》，拟通过协议转让及部分要约收购取得公司控制权；交易完成后，湖北文旅将拥有公司36.00%的股份及对应表决权，控股股东拟变更为湖北文旅，实际控制人拟变更为湖北省人民政府国有资产监督管理委员会。",
+        "subject_scope": "issuer",
+        "period": "2025年12月（拟变更）",
+        "evidence_ids": [
+          "source-0020"
+        ],
+        "metrics": [
+          {
+            "name": "交易完成后湖北文旅拥有公司股份及表决权比例",
+            "raw_value": "36.00%",
+            "value": "36.00",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "issuer",
+            "period": "2025年12月（拟变更）",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "fact_id": "F-MC-005",
+      "element": "material_changes",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "fact": {
+        "fact_id": "F-MC-005",
+        "text": "2025年归属于上市公司股东的净利润23,084,758.34元，同比减少8.39%；扣除非经常性损益的归母净利润18,139,389.43元，同比减少16.42%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001"
+        ],
+        "metrics": [
+          {
+            "name": "归属于上市公司股东的净利润",
+            "raw_value": "23,084,758.34",
+            "value": "23084758.34",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "归属于上市公司股东的净利润同比",
+            "raw_value": "-8.39%",
+            "value": "-8.39",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "上年同期",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "扣除非经常性损益的归母净利润",
+            "raw_value": "18,139,389.43",
+            "value": "18139389.43",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "扣除非经常性损益的归母净利润同比",
+            "raw_value": "-16.42%",
+            "value": "-16.42",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "上年同期",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    }
+  ],
+  "information_gaps": [
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "element": "business_structure",
+      "status": "observed",
+      "reasons": [
+        "未获取各品牌单独的收入、利润及门店层面明细；酒店数量为投资和管理口径合计。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "element": "products_services",
+      "status": "observed",
+      "reasons": [
+        "未获取各品牌、各产品子类的单独收入或利润；产品与服务描述以原文分类为准。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "element": "revenue_model",
+      "status": "observed",
+      "reasons": [
+        "未获取分销售模式、分产品更细的利润率；毛利率为报告期披露值。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "element": "scale_and_mix",
+      "status": "observed",
+      "reasons": [
+        "未获取分产品营业利润或分产品净利润；收入构成按分产品列示。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "element": "operations_and_inputs",
+      "status": "observed",
+      "reasons": [
+        "未获取具体物业租赁面积、主要供应商名单及采购金额；上述成本分类不构成特定供应商关系。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "element": "customers_channels_markets",
+      "status": "observed",
+      "reasons": [
+        "未获取各渠道、各客户类型对应的收入贡献；地区收入占比仅列示原文中占比较高的区域。",
+        "指标格式隔离：事实F-CC-002未作为结论采用；metrics.0: Value error, source_unit cannot relabel a numeric magnitude；原内容保留在模型回执。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "element": "operating_drivers",
+      "status": "observed",
+      "reasons": [
+        "未获取入住率、平均房价的完整数值序列；RevPAR同比为原文方向性表述，未转换为带符号数值。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "element": "material_changes",
+      "status": "observed",
+      "reasons": [
+        "控制权变更尚为拟变更，交易完成及审批进度未在选定章节明确；Choice合作与加盟业务的部分运营数据未在选定章节量化。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    }
+  ],
+  "suggested_acquisitions": [],
+  "coverage_assessment": "selected_scope_only",
+  "full_report_completeness": "not_assessed",
+  "cross_reading_reconciliation": "not_assessed",
+  "research_only": true,
+  "production_authorization": "not_authorized"
+}

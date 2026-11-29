@@ -2,6 +2,14 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Rejected invisible candidates disclose concrete reading gaps
+The original workpaper delivery projection MUST expose a concrete information gap when a real existing fact or revised candidate is rejected, verification fails or remains quarantined/unresolved and its fact slot is no longer visible. The gap MUST identify the element/fact, reason, original model finding and available evidence references, without restoring rejected text/metrics or treating local validation as a model source verdict. An actually visible independently accepted fact or final-accepted repair MUST NOT receive a false rejected-fact gap. Historical active/superseded reading semantics remain in the original reader, and ordinary reads MUST NOT start another model call. Such post-run disclosure corrections MUST NOT rewrite sealed automatic content or evaluation scores.
+
+#### Scenario: A rejected replacement leaves only a superseded historical API row
+- **WHEN** the retained source-review finding and local rejection note show that the original or revised fact was not delivered in the current reading
+- **THEN** the current API/query/export/fresh projection exposes its concrete missing scope and cause rather than only a generic completed-with-open-findings state
+- **AND** the bad values remain excluded, valid unrelated facts/legacy pending shapes remain unchanged, and there is no automatic retry, inferred business answer or improvement to the frozen semantic score
+
 ### Requirement: Explicit same-report research publication selects its bound successor
 When an independently source-checked research successor intentionally replaces the current reading for the same report, the original reader MUST honor an explicit release marker bound to the exact previous root work ID/workpaper hash and current reading ID, with optional exact current-reading hash. It MUST validate the same report and the existing content-bound model-review parent lineage before selecting the successor for catalog, detail, batch query and export. Legacy markers without this predecessor binding and explicit historical queries MUST retain prior behavior. Wrong report/hash/parent or conflicting releases MUST NOT choose a successor by random work ID or filesystem modification time. This is local research-read selection, not another writer, semantic review, model run or production authorization.
 

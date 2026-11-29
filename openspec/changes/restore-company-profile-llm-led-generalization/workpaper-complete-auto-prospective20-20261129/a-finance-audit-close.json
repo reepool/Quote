@@ -1,0 +1,115 @@
+{
+  "task": "6.GA",
+  "role": "A_independent_financial_and_service_source_audit",
+  "status": "complete_frozen",
+  "assigned_companies": 7,
+  "completed_audit_layers": 14,
+  "frozen_artifacts": [
+    {
+      "instrument_id": "601398.SH",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-601398.SH.json",
+      "audit_sha256": "369a19736da2ef842616d58eebab99951013e3f93c2d2a84c2d477fe107e94ac",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601398.SH.json",
+      "reference_sha256": "4ac5a5072a7d3b8f0eb1628f01f2b08c1168203f94b5d0eaddf61bf37c42251a",
+      "phases_complete": [
+        "first",
+        "automatic_final"
+      ]
+    },
+    {
+      "instrument_id": "601818.SH",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-601818.SH.json",
+      "audit_sha256": "2b394cbae2038273f741b9c65d422c6a95469a1afe14ead00e8afb3cf2fc21da",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601818.SH.json",
+      "reference_sha256": "e050c920697f8ecce991dce2bb84f808b30bc09eb258598546bb353dcb03d6b5",
+      "phases_complete": [
+        "first",
+        "automatic_final"
+      ]
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-300059.SZ.json",
+      "audit_sha256": "ff09e7449a1e12de2a13fedbbd261ec7ebe68621f35c5f21410b0021cc11197f",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-300059.SZ.json",
+      "reference_sha256": "536dc45def87eff20a1424ff32f12f56a7812032c39522fb6f35e9c52925c571",
+      "phases_complete": [
+        "first",
+        "automatic_final"
+      ]
+    },
+    {
+      "instrument_id": "601211.SH",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-601211.SH.json",
+      "audit_sha256": "d13eb6d7e013514b8c6dd892e482b5c7ccc63ed487a8179b7827d71fa1546a9d",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601211.SH.json",
+      "reference_sha256": "d13e9d7650a41fe986b18ac9875eb3d41d5b4c3106e0faffb95dcc37e1880680",
+      "phases_complete": [
+        "first",
+        "automatic_final"
+      ]
+    },
+    {
+      "instrument_id": "002423.SZ",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-002423.SZ.json",
+      "audit_sha256": "7ef0b9b4d9e2c9e2a1a547e29d51adccf3165035d5398f035360b766d770174d",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-002423.SZ.json",
+      "reference_sha256": "2db3d74ecdd5ae232e5ff4a309ff6261f6ebc310ba0c34b256c984ee2f5dc654",
+      "phases_complete": [
+        "first",
+        "automatic_final"
+      ]
+    },
+    {
+      "instrument_id": "002120.SZ",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-002120.SZ.json",
+      "audit_sha256": "85937aee35de201db8786e19481807fba84472cabd99b94c596644cfa4f4417d",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-002120.SZ.json",
+      "reference_sha256": "7ff56a06800cadb72cfaa404b5879d51cf8a100c6ca9293651012cd94810a64b",
+      "phases_complete": [
+        "first",
+        "automatic_final"
+      ]
+    },
+    {
+      "instrument_id": "601007.SH",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-601007.SH.json",
+      "audit_sha256": "1583f38e50bb02db50d018366870291ae1358de1466d0efcd5cb5e6ae748ce92",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601007.SH.json",
+      "reference_sha256": "d5daab8a291994d4519942fd477fd42be42c97cf6079440109d92b1797afc8ee",
+      "phases_complete": [
+        "first",
+        "automatic_final"
+      ]
+    }
+  ],
+  "closeout_actions": {
+    "source_or_audit_rewrite": false,
+    "new_model_or_company_calls": 0,
+    "application_changes": false,
+    "git_operations": false,
+    "new_source_reading": false
+  },
+  "cleanup": {
+    "owned_root": "/home/python/Quote/data/QuoteBak/company-profile-6ga-a-finance-service-KbHnFMjy",
+    "state": "already_removed_confirmed_absent",
+    "removed_files": 16,
+    "removed_file_bytes": 65916,
+    "newly_deleted_this_closeout": 0,
+    "remaining_owned_root_bytes": 0,
+    "remaining_cleanup_candidates": [],
+    "temporary_databases_or_pdf_fulltext_copies": 0,
+    "recoverability": "只删除可重建的本人只读脚本及已持久到a-audit的重复notes；源PDF、原始API/raw20、七份参考、七份独审及他人根未删除。",
+    "byte_measurement": "文件逻辑字节；未声称文件系统实际释放块数。"
+  },
+  "acceptance_boundary": {
+    "batch_result": "Main A reports formal complete-auto batch not passed; this receipt does not rescore the batch.",
+    "retained_core_gaps": {
+      "601818.SH": "C2 金融市场主板块服务/角色缺项",
+      "300059.SZ": "C3 证券收费及融资收益等主要变现机制缺项"
+    },
+    "automatic_score_not_raised_by_A_safety": true,
+    "first_read_not_recomputed": true,
+    "no_further_reading_or_standard_changes": true
+  }
+}

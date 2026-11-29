@@ -1,0 +1,33 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "300059.SZ",
+  "document_version": "a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737",
+  "report": {"content_hash": "a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737", "report_period": "2025-12-31", "published_at": "2026-03-19T16:00:00+00:00", "source": "cninfo", "source_announcement_id": "1225019509"},
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/a5/a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737.pdf",
+  "pdf_sha256": "a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737",
+  "source_sections_and_physical_pages": [
+    {"section": "目录、释义及公司信息", "physical_pages": [3,4,5,6], "purpose": "先定本报告目录；本PDF印刷页与物理页同号。"},
+    {"section": "第三节一主要业务、三核心竞争力、四主营分析及收入成本", "physical_pages": [9,10,11,12,13,14,15,16], "purpose": "三主要业务、互联网生态、营收产品构成与范围。"},
+    {"section": "合并利润表；附注54营业收入成本、55利息净收入、56手续费佣金净收入", "physical_pages": [74,138,139,140], "purpose": "营业总收入与营业收入不同；定向补足实际收费、利息及确认机制。"}
+  ],
+  "core_conditions": [
+    {"condition_id": "C1", "question": "公司做什么？", "expected_source_answer": "东方财富是以东方财富网为核心的互联网财富管理综合运营商，依托互联网用户、金融数据技术及有牌照子公司提供证券期货、基金销售和金融数据等服务。不能仅称资讯网站或仅称一家证券经纪公司。", "source_sections": ["第三节一主要业务", "三核心竞争力"], "physical_pages": [9,10,11]},
+    {"condition_id": "C2", "question": "主要产品服务和全部实质主板块是什么？", "expected_source_answer": "原文明示三主要业务：证券服务（东方财富证券、东方财富期货等提供证券期货经纪，另有融资、财富/资管、基金管理/咨询及做市等披露）、金融电子商务服务（天天基金的一站式互联网基金销售）、金融数据服务（PC/移动智能终端，Choice等）。证券服务与基金销售为主要收入板块；数据服务虽仅1.50%但明示主业，应纳入考虑。证券相关细目无需逐项齐全才认基础成立。", "source_sections": ["第三节一主要业务", "四主营业务概述与营业总收入构成", "研发项目", "附注55-56"], "physical_pages": [9,11,12,13,16,139,140]},
+    {"condition_id": "C3", "question": "主要如何变现，承担什么经营角色？", "expected_source_answer": "证券/期货经纪及其他证券服务赚手续费佣金净收入，融资融券等融出资金与存放资金/债券等赚利息，扣除融资资金成本形成利息净收入；天天基金按基金交易量及保有量获取销售服务收入，前者交易完成确认、后者按前一日保有量每日确认；金融数据服务在合同期内持续服务并直线确认收入。证券投资收益另在合并利润表营业总收入之外列示，不把它或基金销售额/保有量混加成营业总收入。2025营业总收入16,067,741,039.51元，包含营业收入3,532,270,003.05、净利息3,435,457,699.90、净手续费佣金9,100,013,336.56。", "source_sections": ["营业总收入构成", "合并利润表", "附注54-56"], "physical_pages": [13,74,138,139,140]}
+  ],
+  "important_numbers": [
+    {"metric": "营业总收入", "source_value": "16,067,741,039.51", "source_unit": "元", "period": "2025年度", "subject": "集团合并", "physical_pages": [13,74]},
+    {"metric": "营业收入", "source_value": "3,532,270,003.05", "source_unit": "元", "period": "2025年度", "subject": "集团合并利润表营业收入科目", "physical_pages": [74,138], "qualification": "不是营业总收入，包含信息服务等营业收入。"},
+    {"metric": "证券服务收入", "source_value": "12,535,471,036.46", "source_unit": "元", "period": "2025年度", "subject": "分产品证券服务", "source_share": "78.02%", "physical_pages": [13]},
+    {"metric": "金融电子商务服务收入", "source_value": "3,182,040,383.70", "source_unit": "元", "period": "2025年度", "subject": "分产品金融电子商务服务", "source_share": "19.80%", "physical_pages": [13,138]},
+    {"metric": "金融数据服务收入", "source_value": "240,327,781.69", "source_unit": "元", "period": "2025年度", "subject": "分产品金融数据服务", "source_share": "1.50%", "physical_pages": [13], "qualification": "附注54金融数据服务等350,229,619.35包括等项，不能同名替换。"},
+    {"metric": "其他产品收入", "source_value": "109,901,837.66", "source_unit": "元", "period": "2025年度", "subject": "分产品其他", "source_share": "0.68%", "physical_pages": [13], "qualification": "分行业其他4,760,869.40不是同口径。"},
+    {"metric": "利息净收入", "source_value": "3,435,457,699.90", "source_unit": "元", "period": "2025年度", "subject": "集团合并", "physical_pages": [74,138,139]},
+    {"metric": "手续费及佣金净收入", "source_value": "9,100,013,336.56", "source_unit": "元", "period": "2025年度", "subject": "集团合并", "physical_pages": [74,139,140]},
+    {"metric": "互联网金融电子商务平台基金销售额", "source_value": "26,055.84", "source_unit": "亿元", "period": "2025年度", "subject": "公司互联网基金平台交易统计", "physical_pages": [12], "qualification": "交易金额，不是销售服务收入；非货币基金销售15,814.26亿元是其中统计，不能再次相加。"}
+  ],
+  "qualifications": ["只读明列页，未核全181页；细分证券收费及投资收益明细不要求逐项列尽。", "基金销售/保有规模和证券成交金额是客户交易统计，不是集团营收或自有资产；行业宏观数字不属于公司。", "合并营业总收入、营业收入、分产品证券服务、分行业信息服务及附注金融数据服务等须保原名与主体。", "证券投资收益在合并利润表加项，不能凭证券业务常识并入本表营业总收入；未阅读全文不等于没有相关投资业务。", "次要收费、研发荣誉及可选供应链缺项不独立拒稿。"],
+  "basis": {"method": "独立人工读原PDF目录、业务、收入原表及定向会计附注；pypdf仅转录。", "manifest_qualification": "最终manifest标eligible=true、prior_semantic_or_attempt=false；旧选择回执仅元数据见证，不读旧语义。", "reference_before_candidate": true, "phase_policy": "first诊断/完整自动稿正式分列；后审另写a-audit，不改此参考。", "sampling": "核心、全部重要数字及疑点全核；20唯一实际补充为目标，不足全查，去重。"},
+  "reference_sent_to_model": false
+}

@@ -1,0 +1,204 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "920037.BJ",
+  "document_version": "aa598ba71846c51365b3169934717d41727d607b6e0526ce6e21b6f262a93624",
+  "report": {
+    "content_hash": "aa598ba71846c51365b3169934717d41727d607b6e0526ce6e21b6f262a93624",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-29T16:00:00+00:00",
+    "source": "cninfo",
+    "source_announcement_id": "1225061743"
+  },
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/aa/aa598ba71846c51365b3169934717d41727d607b6e0526ce6e21b6f262a93624.pdf",
+  "pdf_sha256": "aa598ba71846c51365b3169934717d41727d607b6e0526ce6e21b6f262a93624",
+  "source_sections_and_physical_pages": [
+    {
+      "section": "目录及第四节管理层讨论书签",
+      "physical_pages": [
+        3,
+        4
+      ],
+      "purpose": "本报告独立定位14页起"
+    },
+    {
+      "section": "第四节 一、业务概要及二、经营计划/行业",
+      "physical_pages": [
+        14,
+        15,
+        16
+      ],
+      "purpose": "原料、制造、销售方式及产品角色"
+    },
+    {
+      "section": "第四节 二、财务分析及营业情况/收入构成",
+      "physical_pages": [
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "purpose": "主要构成及必要续页"
+    },
+    {
+      "section": "第四节 现金流、投资及主要公司表入口",
+      "physical_pages": [
+        22,
+        23
+      ],
+      "purpose": "顺读的补充材料，不要求补齐金融尾项"
+    }
+  ],
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么？",
+      "expected_source_answer": "广信科技研发、生产、销售纤维绝缘材料和绝缘成型件，服务高压/超高压/特高压交直流输电变压器和轨道交通牵引变压设备；本身是绝缘制品制造供应商，不是变压器制造商或电网运营商。",
+      "source_sections": [
+        "第四节 一、业务概要及二、经营计划/行业",
+        "第四节 二、财务分析及营业情况/收入构成",
+        "第四节 现金流、投资及主要公司表入口"
+      ],
+      "physical_pages": [
+        14
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品、服务和实质主板块是什么？",
+      "expected_source_answer": "必须同时覆盖绝缘板材与绝缘成型件两项，均为重要收入构成；用途是变压器等设备的绝缘材料/部件。其他业务主要原材料销售，金额极小，无需作为第三主板块追齐；不能只写绝缘材料总称而不交代两类主要产品。",
+      "source_sections": [
+        "第四节 一、业务概要及二、经营计划/行业",
+        "第四节 二、财务分析及营业情况/收入构成",
+        "第四节 现金流、投资及主要公司表入口"
+      ],
+      "physical_pages": [
+        14,
+        19,
+        20
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "各主要业务怎样变现，承担什么经济角色？",
+      "expected_source_answer": "以木浆为主要原料制造绝缘纤维材料/成型制品，对输变电设备厂商主要直销并提供售后，辅以经销商买断销售。生产采取以销定产加安全库存、少量备货；电子级木浆主要通过进口品牌国内指定经销商采购，普通级兼有国内采购和进口。公司是生产销售主体，经销是自己的销售渠道之一，不应据此说全部主业为材料贸易/代理佣金，也不能把上游木浆供应商行为当自身制浆业务。",
+      "source_sections": [
+        "第四节 一、业务概要及二、经营计划/行业",
+        "第四节 二、财务分析及营业情况/收入构成",
+        "第四节 现金流、投资及主要公司表入口"
+      ],
+      "physical_pages": [
+        14,
+        20
+      ]
+    }
+  ],
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw_value": "795,524,694.58",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "公司营业收入",
+      "physical_pages": [
+        18,
+        20
+      ]
+    },
+    {
+      "name": "主营业务收入",
+      "raw_value": "794,693,404.21",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "主营业务",
+      "physical_pages": [
+        19
+      ]
+    },
+    {
+      "name": "绝缘板材收入",
+      "raw_value": "460,991,530.40",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "分产品绝缘板材",
+      "physical_pages": [
+        20
+      ]
+    },
+    {
+      "name": "绝缘成型件收入",
+      "raw_value": "333,701,873.81",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "分产品绝缘成型件",
+      "physical_pages": [
+        20
+      ]
+    },
+    {
+      "name": "其他业务收入",
+      "raw_value": "831,290.37",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "其他业务，原材料销售等，不改成第三主板块",
+      "physical_pages": [
+        19,
+        20
+      ]
+    },
+    {
+      "name": "绝缘板材毛利率",
+      "raw_value": "38.41%",
+      "unit": "%",
+      "period": "2025年度",
+      "object": "绝缘板材，不是全公司",
+      "physical_pages": [
+        20
+      ]
+    },
+    {
+      "name": "绝缘成型件毛利率",
+      "raw_value": "39.68%",
+      "unit": "%",
+      "period": "2025年度",
+      "object": "绝缘成型件",
+      "physical_pages": [
+        20
+      ]
+    },
+    {
+      "name": "全公司毛利率",
+      "raw_value": "38.99%",
+      "unit": "%",
+      "period": "2025年度",
+      "object": "全公司合计",
+      "physical_pages": [
+        18
+      ]
+    },
+    {
+      "name": "境外收入",
+      "raw_value": "600,364.95",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "分地区境外；不能把进口木浆采购国当销售市场",
+      "physical_pages": [
+        20
+      ]
+    }
+  ],
+  "qualifications": [
+    "电子级/普通级木浆采购与公司绝缘材料生产不同层级，不推定自营制浆。",
+    "第15页归母净利润19,783.86万元与第19页净利润197,400,094.84元主体科目不同，不因数值相近混为一个指标。",
+    "下游电网投资是行业前景，不是公司已获订单或自身投资金额。",
+    "仅读目录及上述14—23页集中章节；未通读165页与附注，不声明全文召回或全部经营细数已核。"
+  ],
+  "basis": {
+    "method": "先按本报告目录/书签及标题定位，再独立阅读正式PDF高密度经营及收入成本；未读本轮模型输出、旧语义答案或B准确性结论。",
+    "qualification_owner": "主A冻结资格及manifest，不自行换样本",
+    "frozen_once": true,
+    "later_audit_separate_file": true
+  },
+  "reference_sent_to_model": false
+}

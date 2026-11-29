@@ -7,6 +7,8 @@
 
 ## 0. 文档权威关系
 
+2026-11-29用户已明确授权[6.GA一次新20前瞻完整自动流程验收](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-complete-auto-prospective20-card.md)：按已批准§5.1完整自动层评分，四类各5、沪深各9/北2，先冻结来源/资格/独立主干参考/版本/资源再发送。原59研究交付/旧失败保护，不因本次授权放行100或生产；供应链与普通补充可缺，实质主要赚钱角色与已知错误仍须核清。
+
 2026-11-29用户批准的后续合同采用完整自动流程作为首次质量验收对象：低成本首读→高阶源核→合同内一次必要合并修订/终核，均须发生在A人工答案/安全限制之前；首读继续交待核稿并完整报告准确率、错误与遗漏，作为诊断而非另设99%前置。最终自动交付已审准确率≥99%、核心宏召回≥95%、已知错误零外放和原公司可用/分层/补救/资源条件保持；仅之后冻结的合同适用，6.FY及旧失败不回算。当前实施[6.FZ四份已见材料策略验证](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-automatic-delivery-check-card.md)，没有新20/100或生产运行授权。
 
 2026-11-28本轮6.FY已完成固定20家独立评估：基础19/20、核心98.33%，首读对象98.5%未过99%，自动审后本组417对象/631指标有源支持；评估完成与正式通过分开，不以审后分数回算首读。研究稿保缺项继续交，东航重要货品贸易变现缺口明示；亚泰金融投资细节及可选供应链不拒基础画像。原程序两类组后修正与实际质量差距、交付边界见[本卡结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/result.md)，不自动扩S3或启生产。

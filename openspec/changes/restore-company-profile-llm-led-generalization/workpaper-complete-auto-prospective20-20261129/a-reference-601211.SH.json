@@ -1,0 +1,36 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "601211.SH",
+  "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+  "report": {"content_hash": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc", "report_period": "2025-12-31", "published_at": "2026-03-27T16:00:00+00:00", "source": "cninfo", "source_announcement_id": "1225047952"},
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/32/32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc.pdf",
+  "pdf_sha256": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+  "source_sections_and_physical_pages": [
+    {"section": "重要提示、目录", "physical_pages": [3,4,5], "purpose": "先读目录，管理层讨论从物理31页定位；本PDF正文印刷页与物理页差5，不跨报告复用。"},
+    {"section": "管理层讨论一业务情况、三经营情况及各主要业务", "physical_pages": [31,32,33,34,37,38,39,40,41,42,44,45,46], "purpose": "五大业务定义和经营角色；融资租赁也为主要业务。"},
+    {"section": "主营业务分析：利润表变动及收入成本分行业表", "physical_pages": [49,50], "purpose": "总收入、五大板块和主要收入科目，合并比较限制。"},
+    {"section": "尝试读取期货/信用及地区表", "physical_pages": [35,36,43,47,48,51], "purpose": "部分pypdf文字乱码或大表未完整逐行复原；不据这些页残片冻结精确数字。"}
+  ],
+  "core_conditions": [
+    {"condition_id": "C1", "question": "公司做什么？", "expected_source_answer": "国泰海通是面向零售、机构及企业客户的综合金融服务商/证券公司，2025年吸收合并海通证券，提供财富管理、投行、机构交易、投资管理和融资租赁等综合金融服务，不仅是证券经纪。", "source_sections": ["一报告期公司业务情况", "三总体经营情况", "主营业务分析"], "physical_pages": [31,32,33,49]},
+    {"condition_id": "C2", "question": "主要产品服务和全部实质主板块是什么？", "expected_source_answer": "全部五大主板块均须纳入：财富管理（证券/期货经纪、金融产品、投顾、融资融券/股票质押等）；投资银行（上市保荐、股债承销、结构融资、并购顾问）；机构及交易（研究、主经纪/席位、托管外包、权益和FICC/衍生品交易、自营及另类投资）；投资管理（基金、资管、私募股权基金管理）；融资租赁（融资/经营租赁及咨询）。五块2025收入均超过集团5%，融资租赁不能因券商标签而漏掉。细分产品/全部子公司无需穷举。", "source_sections": ["一报告期公司业务情况", "三主营业务经营情况", "主营业务分行业表"], "physical_pages": [31,33,34,37,39,40,41,42,44,45,46,50]},
+    {"condition_id": "C3", "question": "主要如何变现，承担什么经营角色？", "expected_source_answer": "提供金融产品/中介服务赚手续费及佣金，融资融券和新增租赁等取得利息并承担融资成本，证券/股权及交易投资取得投资收益，亦有公允价值等损益。2025营业收入631.07亿元，主要科目为手续费佣金净269.49亿元、投资收益267.00亿元、利息净82.78亿元；与五业务板块是不同分类，不可交叉相加。租赁是实际经营主业，客户托管/资管规模不是公司收入。", "source_sections": ["一报告期公司业务情况", "融资租赁", "利润表及收入成本分析"], "physical_pages": [31,46,49,50]}
+  ],
+  "important_numbers": [
+    {"metric": "营业收入", "source_value": "63,107,440,954", "source_unit": "人民币元", "period": "2025年度", "subject": "本集团合并", "physical_pages": [49,50]},
+    {"metric": "财富管理营业收入", "source_value": "24,949,618,551", "source_unit": "人民币元", "period": "2025年度", "subject": "财富管理板块", "physical_pages": [50]},
+    {"metric": "投资银行营业收入", "source_value": "4,746,946,908", "source_unit": "人民币元", "period": "2025年度", "subject": "投资银行板块", "physical_pages": [50], "qualification": "不是投资银行业务手续费净收入4,657,250,498。"},
+    {"metric": "机构及交易营业收入", "source_value": "19,594,461,418", "source_unit": "人民币元", "period": "2025年度", "subject": "机构及交易板块", "physical_pages": [50]},
+    {"metric": "投资管理营业收入", "source_value": "7,615,891,734", "source_unit": "人民币元", "period": "2025年度", "subject": "投资管理板块", "physical_pages": [50], "qualification": "不是资产管理业务手续费净收入6,393,499,378。"},
+    {"metric": "融资租赁营业收入", "source_value": "5,490,588,613", "source_unit": "人民币元", "period": "2025年度", "subject": "融资租赁板块", "physical_pages": [50], "qualification": "不是海通恒信2025收入总额68.20亿元（物理46页），主体/并表期间有差异。"},
+    {"metric": "其他板块营业收入", "source_value": "709,933,730", "source_unit": "人民币元", "period": "2025年度", "subject": "其他板块", "physical_pages": [50]},
+    {"metric": "手续费及佣金净收入", "source_value": "269.49", "source_unit": "亿元", "period": "2025年度", "subject": "本集团", "physical_pages": [50], "source_share": "42.70%"},
+    {"metric": "投资收益", "source_value": "26,700,096,895", "source_unit": "人民币元", "period": "2025年度", "subject": "本集团", "physical_pages": [49,50], "source_share": "42.31%"},
+    {"metric": "利息净收入", "source_value": "8,277,948,370", "source_unit": "人民币元", "period": "2025年度", "subject": "本集团", "physical_pages": [49,50], "source_share": "13.12%"},
+    {"metric": "公允价值变动损益", "source_value": "-142,505,997", "source_unit": "人民币元", "period": "2025年度", "subject": "本集团", "physical_pages": [49], "qualification": "负向损失，不是正收益。"}
+  ],
+  "qualifications": ["2025年3月14日完成非同一控制下合并；财务比较期为原国泰君安，业务表另有模拟/静态合并数据，不能无条件称全部同比同口径内生增长。", "五大板块收入和手续费/净利息/投资收益是不同分类；公允价值损益需保方向，客户资金/资管/承销金额不能当公司营收。", "pypdf部分字体乱码，35-36和51等页的数字/句子未复原，不能猜；已冻结主干来自清晰31和49-50页及相应清晰业务章。", "未逐页阅读396页及全部附注；范围外内容未评，普通补充及可选供应链缺项不拒基础画像。"],
+  "basis": {"method": "独立人工原PDF目录/业务/收入成本交叉阅读，pypdf转录，未读旧语义答案。", "manifest_qualification": "最终manifest eligible=true、prior_semantic_or_attempt=false；仅旧元数据选择回执见证。", "reference_before_candidate": true, "phase_policy": "first诊断与完整automatic-final正式分别审；候选落盘后另写a-audit，参考不可变。", "sampling": "核心/重要数字/疑点全核；其他20唯一实际补充为目标，不足全查；去重。"},
+  "reference_sent_to_model": false
+}

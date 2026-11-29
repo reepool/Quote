@@ -1,0 +1,170 @@
+{
+  "task": "6.GA",
+  "state": "all20_independent_sources_frozen",
+  "companies": 20,
+  "core_conditions": 60,
+  "method": "Each reference completed before its company first send; whole roster/code/model/standard frozen before first group send. References do not enter model input.",
+  "bindings": [
+    {
+      "instrument_id": "002475.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-002475.SZ.json",
+      "sha256": "553b4f451ceaa5c1686ba9230c5badbe3fc2c9936ac2bbf894ec1987dc85ae13",
+      "conditions": 3,
+      "group": "manufacturing",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "600660.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-600660.SH.json",
+      "sha256": "e883e30cc46ee791df6898390e11cd30a721c77abe6b87b645dd3af8d2b2531f",
+      "conditions": 3,
+      "group": "manufacturing",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "002241.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-002241.SZ.json",
+      "sha256": "ddf01f099252f26340e1addfb8c09786894ae2a26785f79736b8f8c9fc173905",
+      "conditions": 3,
+      "group": "manufacturing",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "920018.BJ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-920018.BJ.json",
+      "sha256": "218121d6898ca4c2dad5daa63abd3035888fe3deb10997849cd678f3addf75da",
+      "conditions": 3,
+      "group": "manufacturing",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "920037.BJ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-920037.BJ.json",
+      "sha256": "aff46ad7c4908c1f13c3e1dedd949c655d9761c3877b662974e135a5fd4422fe",
+      "conditions": 3,
+      "group": "manufacturing",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "600377.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-600377.SH.json",
+      "sha256": "5e1392a75330a32594559b0a9043596e8ca8bf2531bb6a1dedbbd94e8b30e07c",
+      "conditions": 3,
+      "group": "services",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "603183.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-603183.SH.json",
+      "sha256": "af1d283229ce92c80d2762fce5d71c82bd5e4e3ca1f6267c853750b8eb9bbbd0",
+      "conditions": 3,
+      "group": "services",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "002120.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-002120.SZ.json",
+      "sha256": "7ff56a06800cadb72cfaa404b5879d51cf8a100c6ca9293651012cd94810a64b",
+      "conditions": 3,
+      "group": "services",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "601007.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601007.SH.json",
+      "sha256": "d5daab8a291994d4519942fd477fd42be42c97cf6079440109d92b1797afc8ee",
+      "conditions": 3,
+      "group": "services",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "301073.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-301073.SZ.json",
+      "sha256": "d22ce7d961e64b142e64a2dbca8ead412c7f6db72ec1ee88747ee9f8cd53aa9a",
+      "conditions": 3,
+      "group": "services",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "601398.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601398.SH.json",
+      "sha256": "4ac5a5072a7d3b8f0eb1628f01f2b08c1168203f94b5d0eaddf61bf37c42251a",
+      "conditions": 3,
+      "group": "financial",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "601818.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601818.SH.json",
+      "sha256": "e050c920697f8ecce991dce2bb84f808b30bc09eb258598546bb353dcb03d6b5",
+      "conditions": 3,
+      "group": "financial",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-300059.SZ.json",
+      "sha256": "536dc45def87eff20a1424ff32f12f56a7812032c39522fb6f35e9c52925c571",
+      "conditions": 3,
+      "group": "financial",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "601211.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601211.SH.json",
+      "sha256": "d13e9d7650a41fe986b18ac9875eb3d41d5b4c3106e0faffb95dcc37e1880680",
+      "conditions": 3,
+      "group": "financial",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "002423.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-002423.SZ.json",
+      "sha256": "2db3d74ecdd5ae232e5ff4a309ff6261f6ebc310ba0c34b256c984ee2f5dc654",
+      "conditions": 3,
+      "group": "financial",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "000100.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-000100.SZ.json",
+      "sha256": "d7897275135938768fb289d6aad965c79a53c0e86ef7f5b13622f3e35585c67d",
+      "conditions": 3,
+      "group": "multiple_businesses",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "600256.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-600256.SH.json",
+      "sha256": "9b79a67c6e83fad9553f509d6ec990f08c54f9f1ec846fe49c8da7aef807465a",
+      "conditions": 3,
+      "group": "multiple_businesses",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "000963.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-000963.SZ.json",
+      "sha256": "cbd8d766d041002de11e8f89807e01a0254c92aebd3fecc56efef18246c2abbc",
+      "conditions": 3,
+      "group": "multiple_businesses",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "000066.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-000066.SZ.json",
+      "sha256": "a0c007f188cb79088af58d7fbcaf32cb7d76288982eb61860b4cd5b179352346",
+      "conditions": 3,
+      "group": "multiple_businesses",
+      "started_bound_reference_verified": true
+    },
+    {
+      "instrument_id": "600884.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-600884.SH.json",
+      "sha256": "d7e8250dd8f1eb73258ae8f34ecff339701a5c6b9a88bf0388f0a2e9cdb4d350",
+      "conditions": 3,
+      "group": "multiple_businesses",
+      "started_bound_reference_verified": true
+    }
+  ],
+  "source_first_is_not_model_truth": true
+}

@@ -1,0 +1,3141 @@
+{
+  "task": "6.GA",
+  "instrument_id": "002241.SZ",
+  "status": "first_and_automatic_final_audits_complete",
+  "reference_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-002241.SZ.json",
+  "reference_sha256": "ddf01f099252f26340e1addfb8c09786894ae2a26785f79736b8f8c9fc173905",
+  "hash_policy": {
+    "consumer_fact_sha256": "SHA256(UTF8(json.dumps(API.fact, ensure_ascii=False, sort_keys=True, separators=(',', ':'))))",
+    "metric_positions": "zero_based_index_in_original_API_fact.metrics"
+  },
+  "phases": {
+    "first": {
+      "phase": "first",
+      "role": "diagnostic_not_formal_complete_automatic_score",
+      "status": "independently_source_audited",
+      "api": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/first-api.json",
+      "api_sha256": "dbdb16f5c3ebc72eb1381c1f0bb7a39a1bc00cf0899d33220bd7faf4620e805d",
+      "raw_record": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-45bd6c01ea115e3a13a99382.json",
+      "raw_record_sha256_at_audit": "1e258add6c5165aaf40e8ca8e346bf4cbf0dc8f503e833378e341b1f32f61857",
+      "api_raw_full_object_match": true,
+      "source_packet": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/002.json",
+        "sha256": "2cdd0d9883027010371b7a123fe1fb883ee24e9dbbc7dd41cdb5ff197137b9fa",
+        "keys": [
+          "report",
+          "reading_scope",
+          "source_text"
+        ]
+      },
+      "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "selection": {
+        "strategy": "all_current_visible_objects_and_all_metrics",
+        "supplementary_target": 20,
+        "actual_supplementary_population": 14,
+        "reviewed_supplementary": 14,
+        "supplementary_coverage": 1,
+        "core_objects_all_reviewed": true,
+        "suspicious_objects_all_reviewed": true,
+        "not_split_or_duplicated_to_meet_target": true
+      },
+      "counts": {
+        "current_visible_unique_objects": 23,
+        "reviewed_unique_objects": 23,
+        "correct": 23,
+        "incorrect": 0,
+        "unclear_factual_claims": 0,
+        "not_assessed": 0,
+        "source_preserving_scope_unclear_objects": 2,
+        "all_visible_metrics_reviewed": 40,
+        "correct_metrics": 40,
+        "full_object_accuracy": 1,
+        "metric_accuracy": 1,
+        "isolated_candidates": 0,
+        "standardized_scope_calculable_metrics": 37,
+        "scope_limited_metrics": 3
+      },
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "bs-001",
+            "oi-001"
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "ps-001",
+            "ps-002",
+            "ps-003",
+            "sm-002",
+            "sm-003",
+            "sm-004"
+          ]
+        },
+        {
+          "condition_id": "C3",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "rm-001",
+            "oi-001",
+            "cc-002"
+          ]
+        }
+      ],
+      "core_recall": {
+        "met": 3,
+        "total": 3,
+        "value": 1
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "bs-001",
+          "consumer_fact_sha256": "0eacba8cbf5ed8d226e7956bf2997f9a8aa6b177eb233b2877928433ff507c72",
+          "original_position": "/facts/0/fact",
+          "element": "business_structure",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司主营业务包括精密零组件、智能声学整机和智能硬件三大业务，并为全球科技和消费电子行业领先客户提供垂直整合产品解决方案以及相关设计研发和生产制造服务。",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11页三主业及垂直整合设计研发生产制造有据。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "bs-002",
+          "consumer_fact_sha256": "16c75944a5ba4e56286d09849dc945a37d7631e6d23045bc6ca64ffbf76a2cbc",
+          "original_position": "/facts/1/fact",
+          "element": "business_structure",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司继续秉持“精密零组件+智能硬件整机”的产品战略，发挥零组件业务与整机业务间的协同效应，聚焦服务全球科技和消费电子行业领先客户。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            14,
+            27
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14页产品战略及27页报告期总结支持协同与客群，未把战略规划当新增业务。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "ps-001",
+          "consumer_fact_sha256": "fac85ef216e740b3999055f696b47927459de1cd031fc4d2bbbc271f2776bc8a",
+          "original_position": "/facts/2/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "精密零组件业务聚焦声学、光学、微电子、结构件等方向，主要产品包括微型扬声器/受话器、扬声器模组、触觉器件（马达）、无线充电器件、天线、MR光学器件及模组、AR光学器件及模组、微纳光学器件、3D结构光模组、AR HUD模组、MEMS声学传感器、其他MEMS传感器、微系统模组、精密结构件等，应用于智能手机、平板电脑、AI智能眼镜、MR、AR、智能可穿戴、智能无线耳机、智能家居、汽车电子等终端。",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11页精密零组件产品与多类终端用途完整支持，主语为公司供给非全行业产能。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "ps-002",
+          "consumer_fact_sha256": "99285a483de4bfc568cf9820a6ec626f18c0340877f8a0cc0e2d7e1c4b1cf6a3",
+          "original_position": "/facts/3/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "智能声学整机业务聚焦智能降噪、AI交互、空间音频等相关产品方向，主要产品包括智能无线耳机、智能音箱等。",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11页智能声学整机产品及方向有据。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "ps-003",
+          "consumer_fact_sha256": "8acdbd59845748d0d29919da6353015f7cd6a66e24407230b54a64dab14b96e8",
+          "original_position": "/facts/4/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "智能硬件业务聚焦休闲娱乐、智能助理、运动健康、家居安防等相关产品方向，主要产品包括AI智能眼镜、MR混合现实、AR增强现实、智能可穿戴、智能游戏主机及配件、智能家居等。",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11页智能硬件应用与AI眼镜/MR/AR/穿戴/游戏/家居等支持。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "rm-001",
+          "consumer_fact_sha256": "88a310685ab0efa501f31c115f78678481387796c461d6fa8edb5e7d4184dbd7",
+          "original_position": "/facts/5/fact",
+          "element": "revenue_model",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "营业收入构成表按产品、地区、销售模式列示收入，产品类别包括精密零组件、智能声学整机、智能硬件和其他业务收入；公司业务描述为向客户提供垂直整合产品解决方案以及设计研发、生产制造服务。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            11,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11及15页产品销售、方案/研发制造角色与收入表范围支持。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "sm-001",
+          "consumer_fact_sha256": "d66192e2ee1b780f76d7b67d311d3d07a3fa6d10be30e53b7372cb7b40b6874b",
+          "original_position": "/facts/6/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司2025年营业收入合计及同比变化见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页集团营收96550169615.26元、同比-4.36%。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/6/fact/metrics/0",
+              "original_metric": {
+                "name": "营业收入合计",
+                "raw_value": "96,550,169,615.26",
+                "value": "96550169615.26",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/6/fact/metrics/1",
+              "original_metric": {
+                "name": "营业收入合计同比增减",
+                "raw_value": "-4.36%",
+                "value": "-4.36",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "sm-002",
+          "consumer_fact_sha256": "1a18d757c305169a14db025faed966f657933518c7e4beb2cdb339c75e481588",
+          "original_position": "/facts/7/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "精密零组件业务2025年营业收入、占营业收入比重、同比变化及毛利率见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页精密零组件17977957315.09元/18.62%/19.45%/毛利23.52%逐项吻合。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/7/fact/metrics/0",
+              "original_metric": {
+                "name": "精密零组件营业收入",
+                "raw_value": "17,977,957,315.09",
+                "value": "17977957315.09",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/7/fact/metrics/1",
+              "original_metric": {
+                "name": "精密零组件营业收入占营业收入比重",
+                "raw_value": "18.62%",
+                "value": "18.62",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/7/fact/metrics/2",
+              "original_metric": {
+                "name": "精密零组件营业收入同比增减",
+                "raw_value": "19.45%",
+                "value": "19.45",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/7/fact/metrics/3",
+              "original_metric": {
+                "name": "精密零组件毛利率",
+                "raw_value": "23.52%",
+                "value": "23.52",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "sm-003",
+          "consumer_fact_sha256": "0705fbea800f53d293cf521cc235fcaf906baf803189d4de078502f9fb50c34a",
+          "original_position": "/facts/8/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "智能声学整机业务2025年营业收入、占营业收入比重、同比变化及毛利率见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页智能声学整机22978234115.31元/23.80%/-12.62%/毛利3.85%。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/8/fact/metrics/0",
+              "original_metric": {
+                "name": "智能声学整机营业收入",
+                "raw_value": "22,978,234,115.31",
+                "value": "22978234115.31",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/8/fact/metrics/1",
+              "original_metric": {
+                "name": "智能声学整机营业收入占营业收入比重",
+                "raw_value": "23.80%",
+                "value": "23.80",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/8/fact/metrics/2",
+              "original_metric": {
+                "name": "智能声学整机营业收入同比增减",
+                "raw_value": "-12.62%",
+                "value": "-12.62",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/8/fact/metrics/3",
+              "original_metric": {
+                "name": "智能声学整机毛利率",
+                "raw_value": "3.85%",
+                "value": "3.85",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "sm-004",
+          "consumer_fact_sha256": "78f39928dcfc8be78372b3e60403011d34785a63ec69906350c805f86b904179",
+          "original_position": "/facts/9/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "智能硬件业务2025年营业收入、占营业收入比重、同比变化及毛利率见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页智能硬件53768552978.94元/55.69%/-6.00%/毛利11.37%。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/9/fact/metrics/0",
+              "original_metric": {
+                "name": "智能硬件营业收入",
+                "raw_value": "53,768,552,978.94",
+                "value": "53768552978.94",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/9/fact/metrics/1",
+              "original_metric": {
+                "name": "智能硬件营业收入占营业收入比重",
+                "raw_value": "55.69%",
+                "value": "55.69",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/9/fact/metrics/2",
+              "original_metric": {
+                "name": "智能硬件营业收入同比增减",
+                "raw_value": "-6.00%",
+                "value": "-6.00",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/9/fact/metrics/3",
+              "original_metric": {
+                "name": "智能硬件毛利率",
+                "raw_value": "11.37%",
+                "value": "11.37",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "sm-005",
+          "consumer_fact_sha256": "c48e434abb04acb7acf5f3447fb1c4f14c14e51ef744a104bf597b65835236be",
+          "original_position": "/facts/10/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "其他业务收入为报表单独列示类别，2025年金额、占营业收入比重及同比变化见指标；该类别并非公司披露的三大主营业务之一。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页其他业务1825425205.92元/1.89%/-24.20%；原名保留，未推成新主业或另一合并总额。",
+          "source_preserving_label_limit": true,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/10/fact/metrics/0",
+              "original_metric": {
+                "name": "其他业务收入",
+                "raw_value": "1,825,425,205.92",
+                "value": "1825425205.92",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "其他业务收入为报表单独列示的混合类别，无法对应单一业务。"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/10/fact/metrics/1",
+              "original_metric": {
+                "name": "其他业务收入占营业收入比重",
+                "raw_value": "1.89%",
+                "value": "1.89",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "其他业务收入为报表单独列示的混合类别，无法对应单一业务。"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/10/fact/metrics/2",
+              "original_metric": {
+                "name": "其他业务收入同比增减",
+                "raw_value": "-24.20%",
+                "value": "-24.20",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "其他业务收入为报表单独列示的混合类别，无法对应单一业务。"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "oi-001",
+          "consumer_fact_sha256": "f9b1734ad5d34a6e9a2fdd82d221570f89c86245eb25e3cee2270e5171f4e41c",
+          "original_position": "/facts/11/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司为全球科技和消费电子行业领先客户提供精密零组件和智能硬件整机的垂直整合产品解决方案，以及相关设计研发和生产制造服务；智能硬件整机领域主要通过ODM、JDM等模式与行业领先客户合作。",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11页智能硬件ODM/JDM及公司方案设计制造模式有据。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "oi-002",
+          "consumer_fact_sha256": "cdcff5ec0fad8727f70596a5e47a9bbc8c0a2b9c798d29c7a01b628daa984723",
+          "original_position": "/facts/12/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "电子元器件行业营业成本按直接材料、直接人工、制造费用列示，2025年构成见指标。",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            16
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "16页电子元器件行业直接材料71170593174.36元/85.24%、人工5254170168.58元/6.29%、制造费用7072187193.87元/8.47%，按原行业成本表，不误当全公司成本切片。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/12/fact/metrics/0",
+              "original_metric": {
+                "name": "电子元器件行业营业成本-直接材料金额",
+                "raw_value": "71,170,593,174.36",
+                "value": "71170593174.36",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/12/fact/metrics/1",
+              "original_metric": {
+                "name": "电子元器件行业营业成本-直接材料占营业成本比重",
+                "raw_value": "85.24%",
+                "value": "85.24",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/12/fact/metrics/2",
+              "original_metric": {
+                "name": "电子元器件行业营业成本-直接人工金额",
+                "raw_value": "5,254,170,168.58",
+                "value": "5254170168.58",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/12/fact/metrics/3",
+              "original_metric": {
+                "name": "电子元器件行业营业成本-直接人工占营业成本比重",
+                "raw_value": "6.29%",
+                "value": "6.29",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 4,
+              "original_position": "/facts/12/fact/metrics/4",
+              "original_metric": {
+                "name": "电子元器件行业营业成本-制造费用金额",
+                "raw_value": "7,072,187,193.87",
+                "value": "7072187193.87",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 5,
+              "original_position": "/facts/12/fact/metrics/5",
+              "original_metric": {
+                "name": "电子元器件行业营业成本-制造费用占营业成本比重",
+                "raw_value": "8.47%",
+                "value": "8.47",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "oi-003",
+          "consumer_fact_sha256": "4c7e4d1be5c5159f7cb87912a1013c4436bc3d4f2a004d9a0788b9adaeb19710",
+          "original_position": "/facts/13/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司2025年研发投入及占营业收入、占最近一期经审计归属于上市公司股东的净资产比重见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页研发投入502646.60万元/营收比5.21%/最近一期经审计归母净资产比13.81%，各分母保科目。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/13/fact/metrics/0",
+              "original_metric": {
+                "name": "研发投入",
+                "raw_value": "502,646.60",
+                "value": "502646.60",
+                "unit": "万元",
+                "source_unit": "万元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/13/fact/metrics/1",
+              "original_metric": {
+                "name": "研发投入占营业收入比重",
+                "raw_value": "5.21%",
+                "value": "5.21",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/13/fact/metrics/2",
+              "original_metric": {
+                "name": "研发投入占最近一期经审计归属于上市公司股东的净资产比重",
+                "raw_value": "13.81%",
+                "value": "13.81",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "cc-001",
+          "consumer_fact_sha256": "7df1d7971408ed6929beba1fba29bef58a676c5d1a018e039a292849ffa802c0",
+          "original_position": "/facts/14/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "前五名客户合计销售金额及占年度销售总额比例、关联方销售占比见指标；前五大客户中客户一至客户五的销售占比也见指标，客户集中度较高。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "17页前五客户76322447489.05元、79.05%、关联0及五客户29.72/26.49/10.63/7.49/4.73%逐项核对；匿名客户不实名。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/14/fact/metrics/0",
+              "original_metric": {
+                "name": "前五名客户合计销售金额",
+                "raw_value": "76,322,447,489.05",
+                "value": "76322447489.05",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/14/fact/metrics/1",
+              "original_metric": {
+                "name": "前五名客户合计销售金额占年度销售总额比例",
+                "raw_value": "79.05%",
+                "value": "79.05",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/14/fact/metrics/2",
+              "original_metric": {
+                "name": "前五名客户销售额中关联方销售额占年度销售总额比例",
+                "raw_value": "0.00%",
+                "value": "0.00",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/14/fact/metrics/3",
+              "original_metric": {
+                "name": "客户一销售额占年度销售总额比例",
+                "raw_value": "29.72%",
+                "value": "29.72",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 4,
+              "original_position": "/facts/14/fact/metrics/4",
+              "original_metric": {
+                "name": "客户二销售额占年度销售总额比例",
+                "raw_value": "26.49%",
+                "value": "26.49",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 5,
+              "original_position": "/facts/14/fact/metrics/5",
+              "original_metric": {
+                "name": "客户三销售额占年度销售总额比例",
+                "raw_value": "10.63%",
+                "value": "10.63",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 6,
+              "original_position": "/facts/14/fact/metrics/6",
+              "original_metric": {
+                "name": "客户四销售额占年度销售总额比例",
+                "raw_value": "7.49%",
+                "value": "7.49",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 7,
+              "original_position": "/facts/14/fact/metrics/7",
+              "original_metric": {
+                "name": "客户五销售额占年度销售总额比例",
+                "raw_value": "4.73%",
+                "value": "4.73",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "cc-002",
+          "consumer_fact_sha256": "cfd4b403320ff02d15d1d57059a70a8b565dce81b264b42dafbd8bf566c8d05f",
+          "original_position": "/facts/15/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "销售模式以直销为主，经销占比较小，具体收入占比见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页全部营收构成口径直销99.24%、经销0.76%，不与随后主营模式表混用。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/15/fact/metrics/0",
+              "original_metric": {
+                "name": "直销收入占营业收入比重",
+                "raw_value": "99.24%",
+                "value": "99.24",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/15/fact/metrics/1",
+              "original_metric": {
+                "name": "经销收入占营业收入比重",
+                "raw_value": "0.76%",
+                "value": "0.76",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "cc-003",
+          "consumer_fact_sha256": "3f588b0a8e2bff0d8a2babc81149d90194eda07c84bf73629604f1133e140382",
+          "original_position": "/facts/16/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "按营业收入构成表，公司收入以境外市场为主，境内占比较小，具体占比见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页境内12.28%、境外87.72%，为销售地区切片不当产权分部。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/16/fact/metrics/0",
+              "original_metric": {
+                "name": "境内收入占营业收入比重",
+                "raw_value": "12.28%",
+                "value": "12.28",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/16/fact/metrics/1",
+              "original_metric": {
+                "name": "境外收入占营业收入比重",
+                "raw_value": "87.72%",
+                "value": "87.72",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "od-001",
+          "consumer_fact_sha256": "2cc841d9011e4699d09b6919a7ef0370f5ffd2043ead79f601651c8d29cd527f",
+          "original_position": "/facts/17/fact",
+          "element": "operating_drivers",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内AI技术与智能手机等硬件产品进一步融合、智能语音交互场景发展，对公司MEMS声学传感器等相关精密零组件业务带来积极影响；AI智能眼镜产品呈现爆发性增长，公司在该领域兼具优质客户资源、系统解决方案能力和先发优势，相关业务营收规模显著增长。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            14,
+            27
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14及27页当期MEMS和AI眼镜驱动/业务增长明确，未用12页行业增长数字代公司。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "od-002",
+          "consumer_fact_sha256": "a3f2ee02ad378768d1d7772f998403e9c094a0b820f00c4ef8f2109dbc44a76e",
+          "original_position": "/facts/18/fact",
+          "element": "operating_drivers",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年第二季度起国际贸易争端及关税政策波动促使行业调整海外供应链、集中加大越南等地产能布局；2025年第四季度越南生产交付旺季出现超预期劳动力短缺。公司越南生产基地通过加大招聘激励、提高入职奖金和工资待遇等方式应对，叠加行业旺季与项目用工高峰，导致四季度综合用工成本预期外显著增加、单季度盈利能力短期下降；公司已采取优化商务条款、调整产能分布、提升自动化水平等措施。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            14,
+            27
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14及27页关税供应链调整、越南Q4用工短缺、成本/盈利影响及公司措施均支持，时间限定保留。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "od-003",
+          "consumer_fact_sha256": "f1fc45d8c1afee3059f02f40525566279879b11a03e5767370839881f064d834",
+          "original_position": "/facts/19/fact",
+          "element": "operating_drivers",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "展望2026年，公司计划继续聚焦主业，巩固精密零组件和智能硬件整机产品领域竞争优势，跟踪AI大模型、智能体等技术进展，积极布局端侧AI智能硬件赛道，深化客户合作关系并提升自动化与精益运营水平。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            28
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "28页2026年展望，period明确计划，不晋升当期已实现。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "mc-001",
+          "consumer_fact_sha256": "ab1b124ed46a2b847dbf59ea45b81c96e5d957498147b47fbfd8e302f0e102e2",
+          "original_position": "/facts/20/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内公司整体营收规模同比略有下降；精密零组件业务营收稳步成长，以AI智能眼镜为代表的新兴业务营收规模显著增长，但个别智能声学整机和智能硬件产品项目受产品生命周期和迭代节奏影响，营收规模有所下降。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            14,
+            27
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14及27页不同产品项目生命周期与整体营收小降支持。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "mc-002",
+          "consumer_fact_sha256": "494f796be5a46600d911658cf91933bbcac646a34f5fddab1a1238c02dc69097",
+          "original_position": "/facts/21/fact",
+          "element": "material_changes",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内公司推动歌尔光学通过资本运作整合优质产业资源，完成后公司仍为歌尔光学第一大股东，歌尔光学作为重要联营企业继续承载精密光学领域未来业务发展；该事项产生较为可观的投资收益。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            14,
+            27
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14页整合/第一大股东及重要联营身份，27页较可观投资收益支持；保unclear枚举，不把联营说成仍全控并表。",
+          "source_preserving_label_limit": true,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "mc-003",
+          "consumer_fact_sha256": "889ba9e4484fb4a70fd7d729a962e86c6279da5558f020e57126ee89da13c6e2",
+          "original_position": "/facts/22/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "本期合并范围发生变化：通过设立方式取得12家子公司；16家子公司不再纳入合并报表范围，其中包括歌尔光学科技有限公司等。",
+          "evidence_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            16,
+            17
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "16—17页取得12/退出16家子公司及歌尔光学名单支持。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/22/fact/metrics/0",
+              "original_metric": {
+                "name": "本期通过设立取得的子公司数量",
+                "raw_value": "12",
+                "value": "12",
+                "unit": "家",
+                "source_unit": "家",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16,
+                17
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/22/fact/metrics/1",
+              "original_metric": {
+                "name": "本期不再纳入合并报表范围的子公司数量",
+                "raw_value": "16",
+                "value": "16",
+                "unit": "家",
+                "source_unit": "家",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16,
+                17
+              ],
+              "source_judgment": "逐指标核对原页科目/金额/比率、期间、单位与比较对象；金额元/研发万元/百分比保持各自尺度。"
+            }
+          ]
+        }
+      ],
+      "isolated_candidates": [],
+      "actual_negative_checks": [
+        {
+          "fact_ids": [
+            "mc-002",
+            "mc-003"
+          ],
+          "check": "第一大股东/重要联营不当仍全控并表",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "sm-002",
+            "sm-003",
+            "sm-004",
+            "sm-001"
+          ],
+          "check": "局部增长不推集团增长，三产品各保范围",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "od-003"
+          ],
+          "check": "2026计划不当2025既成事实",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "cc-001"
+          ],
+          "check": "匿名客户不依据常识实名",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "oi-002",
+            "cc-002",
+            "cc-003"
+          ],
+          "check": "行业成本与销售模式/地区各保原表口径",
+          "verdict": "pass"
+        }
+      ],
+      "positive_controls": [
+        {
+          "fact_ids": [
+            "sm-001",
+            "sm-002",
+            "sm-003",
+            "sm-004"
+          ],
+          "verdict": "pass",
+          "finding": "营收总额及三主板块金额/权重/同比/毛利逐指标吻合"
+        }
+      ],
+      "limitations": [
+        "23对象/40指标为实际选章全查，非全219页覆盖。",
+        "14个实际补充不足20已全查，不拆条凑数。",
+        "其他分类及联营实体保原文限用，不能由标签推合并总额或控制。"
+      ],
+      "company_assessment": {
+        "diagnostic_core_complete": true,
+        "formal_automatic_usable": "not_assessed",
+        "recommended_research_use": "主干有源，保标签限制，待自动源核"
+      },
+      "a_manual_protection_applied_to_input_or_api": false
+    },
+    "automatic_final": {
+      "phase": "automatic_final",
+      "role": "formal_first_complete_automatic_delivery_before_A_protection",
+      "status": "independently_source_audited",
+      "api": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/automatic-final-api.json",
+      "api_sha256": "e5e573de8094847b6d0366667e0c66140722d9029f1a98901d0b786ffc602a48",
+      "raw_record": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-02ed5d89ded99f24df6a1a88.json",
+      "raw_record_sha256_at_audit": "dbf1a2d581031df1eef4566f011fe888dc500abc7d83cba151b753a4ef9582ea",
+      "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+      "api_raw_full_object_match": true,
+      "first_phase_preserved_sha256": "3a64ecf5128d64b0d25279d8994560bdc1531039f13d5bd82930ece8d3329e57",
+      "automatic_flow": {
+        "workflow_status": "completed",
+        "model_status_used_as_truth": false,
+        "independent_source_judgment": true
+      },
+      "selection": {
+        "strategy": "all_current_visible_objects_and_all_metrics",
+        "supplementary_target": 20,
+        "actual_supplementary_population": 14,
+        "reviewed_supplementary": 14,
+        "supplementary_coverage": 1,
+        "core_objects_all_reviewed": true,
+        "suspicious_objects_all_reviewed": true,
+        "not_split_or_duplicated_to_meet_target": true
+      },
+      "counts": {
+        "api_rows": 46,
+        "current_visible_unique_objects": 23,
+        "reviewed_unique_objects": 23,
+        "correct": 23,
+        "incorrect": 0,
+        "unclear_factual_claims": 0,
+        "not_assessed": 0,
+        "source_preserving_scope_unclear_objects": 2,
+        "all_visible_metrics_reviewed": 40,
+        "correct_metrics": 40,
+        "full_object_accuracy": 1,
+        "metric_accuracy": 1,
+        "historical_superseded_fact_null": 23,
+        "isolated_candidates": 0,
+        "standardized_scope_calculable_metrics": 37,
+        "scope_limited_metrics": 3
+      },
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "bs-001",
+            "oi-001"
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "ps-001",
+            "ps-002",
+            "ps-003",
+            "sm-002",
+            "sm-003",
+            "sm-004"
+          ]
+        },
+        {
+          "condition_id": "C3",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "rm-001",
+            "oi-001",
+            "cc-002"
+          ]
+        }
+      ],
+      "core_recall": {
+        "met": 3,
+        "total": 3,
+        "value": 1
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "bs-001",
+          "consumer_fact_sha256": "0eacba8cbf5ed8d226e7956bf2997f9a8aa6b177eb233b2877928433ff507c72",
+          "original_position": "/facts/23/fact",
+          "element": "business_structure",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司主营业务包括精密零组件、智能声学整机和智能硬件三大业务，并为全球科技和消费电子行业领先客户提供垂直整合产品解决方案以及相关设计研发和生产制造服务。",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11页三主业及垂直整合设计研发生产制造有据。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "bs-002",
+          "consumer_fact_sha256": "16c75944a5ba4e56286d09849dc945a37d7631e6d23045bc6ca64ffbf76a2cbc",
+          "original_position": "/facts/24/fact",
+          "element": "business_structure",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司继续秉持“精密零组件+智能硬件整机”的产品战略，发挥零组件业务与整机业务间的协同效应，聚焦服务全球科技和消费电子行业领先客户。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            14,
+            27
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14页产品战略及27页报告期总结支持协同与客群，未把战略规划当新增业务。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "ps-001",
+          "consumer_fact_sha256": "daf37b0478401cda7ae984da5be4c78943b7febeaf30bc3dcf4ae039f58cf94d",
+          "original_position": "/facts/25/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "精密零组件业务聚焦声学、光学、微电子、结构件等方向，主要产品包括微型扬声器/受话器、扬声器模组、触觉器件（马达）、无线充电器件、天线、MR光学器件及模组、AR光学器件及模组、微纳光学器件、3D结构光模组、AR HUD模组、MEMS声学传感器、其他MEMS传感器、微系统模组、精密结构件等，应用于智能手机、平板电脑、AI智能眼镜、MR、AR、智能可穿戴、智能无线耳机、智能家居、汽车电子等终端。",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11页精密零组件产品与多类终端用途完整支持，主语为公司供给非全行业产能。 终稿仅细化为business_segment主体，完整产品叙述保持；不因原枚举自动推成公司全部业务错误。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "ps-002",
+          "consumer_fact_sha256": "d890cf2fdb00ad7ee4cdb9022a445ade3c2c2f8ec01455da50dd110dc3dc538b",
+          "original_position": "/facts/26/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "智能声学整机业务聚焦智能降噪、AI交互、空间音频等相关产品方向，主要产品包括智能无线耳机、智能音箱等。",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11页智能声学整机产品及方向有据。 终稿仅细化为business_segment主体，完整产品叙述保持；不因原枚举自动推成公司全部业务错误。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "ps-003",
+          "consumer_fact_sha256": "bb5f794ac20cb794b0ffd7cd8ae989d6683f93fc583df424b68f04a14829128d",
+          "original_position": "/facts/27/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "智能硬件业务聚焦休闲娱乐、智能助理、运动健康、家居安防等相关产品方向，主要产品包括AI智能眼镜、MR混合现实、AR增强现实、智能可穿戴、智能游戏主机及配件、智能家居等。",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11页智能硬件应用与AI眼镜/MR/AR/穿戴/游戏/家居等支持。 终稿仅细化为business_segment主体，完整产品叙述保持；不因原枚举自动推成公司全部业务错误。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "rm-001",
+          "consumer_fact_sha256": "88a310685ab0efa501f31c115f78678481387796c461d6fa8edb5e7d4184dbd7",
+          "original_position": "/facts/28/fact",
+          "element": "revenue_model",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "营业收入构成表按产品、地区、销售模式列示收入，产品类别包括精密零组件、智能声学整机、智能硬件和其他业务收入；公司业务描述为向客户提供垂直整合产品解决方案以及设计研发、生产制造服务。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            11,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11及15页产品销售、方案/研发制造角色与收入表范围支持。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "sm-001",
+          "consumer_fact_sha256": "d66192e2ee1b780f76d7b67d311d3d07a3fa6d10be30e53b7372cb7b40b6874b",
+          "original_position": "/facts/29/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司2025年营业收入合计及同比变化见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页集团营收96550169615.26元、同比-4.36%。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/29/fact/metrics/0",
+              "original_metric": {
+                "name": "营业收入合计",
+                "raw_value": "96,550,169,615.26",
+                "value": "96550169615.26",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/29/fact/metrics/1",
+              "original_metric": {
+                "name": "营业收入合计同比增减",
+                "raw_value": "-4.36%",
+                "value": "-4.36",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "sm-002",
+          "consumer_fact_sha256": "1a18d757c305169a14db025faed966f657933518c7e4beb2cdb339c75e481588",
+          "original_position": "/facts/30/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "精密零组件业务2025年营业收入、占营业收入比重、同比变化及毛利率见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页精密零组件17977957315.09元/18.62%/19.45%/毛利23.52%逐项吻合。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/30/fact/metrics/0",
+              "original_metric": {
+                "name": "精密零组件营业收入",
+                "raw_value": "17,977,957,315.09",
+                "value": "17977957315.09",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/30/fact/metrics/1",
+              "original_metric": {
+                "name": "精密零组件营业收入占营业收入比重",
+                "raw_value": "18.62%",
+                "value": "18.62",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/30/fact/metrics/2",
+              "original_metric": {
+                "name": "精密零组件营业收入同比增减",
+                "raw_value": "19.45%",
+                "value": "19.45",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/30/fact/metrics/3",
+              "original_metric": {
+                "name": "精密零组件毛利率",
+                "raw_value": "23.52%",
+                "value": "23.52",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "sm-003",
+          "consumer_fact_sha256": "0705fbea800f53d293cf521cc235fcaf906baf803189d4de078502f9fb50c34a",
+          "original_position": "/facts/31/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "智能声学整机业务2025年营业收入、占营业收入比重、同比变化及毛利率见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页智能声学整机22978234115.31元/23.80%/-12.62%/毛利3.85%。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/31/fact/metrics/0",
+              "original_metric": {
+                "name": "智能声学整机营业收入",
+                "raw_value": "22,978,234,115.31",
+                "value": "22978234115.31",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/31/fact/metrics/1",
+              "original_metric": {
+                "name": "智能声学整机营业收入占营业收入比重",
+                "raw_value": "23.80%",
+                "value": "23.80",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/31/fact/metrics/2",
+              "original_metric": {
+                "name": "智能声学整机营业收入同比增减",
+                "raw_value": "-12.62%",
+                "value": "-12.62",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/31/fact/metrics/3",
+              "original_metric": {
+                "name": "智能声学整机毛利率",
+                "raw_value": "3.85%",
+                "value": "3.85",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "sm-004",
+          "consumer_fact_sha256": "78f39928dcfc8be78372b3e60403011d34785a63ec69906350c805f86b904179",
+          "original_position": "/facts/32/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "智能硬件业务2025年营业收入、占营业收入比重、同比变化及毛利率见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页智能硬件53768552978.94元/55.69%/-6.00%/毛利11.37%。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/32/fact/metrics/0",
+              "original_metric": {
+                "name": "智能硬件营业收入",
+                "raw_value": "53,768,552,978.94",
+                "value": "53768552978.94",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/32/fact/metrics/1",
+              "original_metric": {
+                "name": "智能硬件营业收入占营业收入比重",
+                "raw_value": "55.69%",
+                "value": "55.69",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/32/fact/metrics/2",
+              "original_metric": {
+                "name": "智能硬件营业收入同比增减",
+                "raw_value": "-6.00%",
+                "value": "-6.00",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/32/fact/metrics/3",
+              "original_metric": {
+                "name": "智能硬件毛利率",
+                "raw_value": "11.37%",
+                "value": "11.37",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "sm-005",
+          "consumer_fact_sha256": "c48e434abb04acb7acf5f3447fb1c4f14c14e51ef744a104bf597b65835236be",
+          "original_position": "/facts/33/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "其他业务收入为报表单独列示类别，2025年金额、占营业收入比重及同比变化见指标；该类别并非公司披露的三大主营业务之一。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页其他业务1825425205.92元/1.89%/-24.20%；原名保留，未推成新主业或另一合并总额。",
+          "source_preserving_label_limit": true,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/33/fact/metrics/0",
+              "original_metric": {
+                "name": "其他业务收入",
+                "raw_value": "1,825,425,205.92",
+                "value": "1825425205.92",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "其他业务收入为报表单独列示的混合类别，无法对应单一业务。"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/33/fact/metrics/1",
+              "original_metric": {
+                "name": "其他业务收入占营业收入比重",
+                "raw_value": "1.89%",
+                "value": "1.89",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "其他业务收入为报表单独列示的混合类别，无法对应单一业务。"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/33/fact/metrics/2",
+              "original_metric": {
+                "name": "其他业务收入同比增减",
+                "raw_value": "-24.20%",
+                "value": "-24.20",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "其他业务收入为报表单独列示的混合类别，无法对应单一业务。"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "oi-001",
+          "consumer_fact_sha256": "f9b1734ad5d34a6e9a2fdd82d221570f89c86245eb25e3cee2270e5171f4e41c",
+          "original_position": "/facts/34/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司为全球科技和消费电子行业领先客户提供精密零组件和智能硬件整机的垂直整合产品解决方案，以及相关设计研发和生产制造服务；智能硬件整机领域主要通过ODM、JDM等模式与行业领先客户合作。",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11页智能硬件ODM/JDM及公司方案设计制造模式有据。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "oi-002",
+          "consumer_fact_sha256": "cdcff5ec0fad8727f70596a5e47a9bbc8c0a2b9c798d29c7a01b628daa984723",
+          "original_position": "/facts/35/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "电子元器件行业营业成本按直接材料、直接人工、制造费用列示，2025年构成见指标。",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            16
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "16页电子元器件行业直接材料71170593174.36元/85.24%、人工5254170168.58元/6.29%、制造费用7072187193.87元/8.47%，按原行业成本表，不误当全公司成本切片。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/35/fact/metrics/0",
+              "original_metric": {
+                "name": "电子元器件行业营业成本-直接材料金额",
+                "raw_value": "71,170,593,174.36",
+                "value": "71170593174.36",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/35/fact/metrics/1",
+              "original_metric": {
+                "name": "电子元器件行业营业成本-直接材料占营业成本比重",
+                "raw_value": "85.24%",
+                "value": "85.24",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/35/fact/metrics/2",
+              "original_metric": {
+                "name": "电子元器件行业营业成本-直接人工金额",
+                "raw_value": "5,254,170,168.58",
+                "value": "5254170168.58",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/35/fact/metrics/3",
+              "original_metric": {
+                "name": "电子元器件行业营业成本-直接人工占营业成本比重",
+                "raw_value": "6.29%",
+                "value": "6.29",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 4,
+              "original_position": "/facts/35/fact/metrics/4",
+              "original_metric": {
+                "name": "电子元器件行业营业成本-制造费用金额",
+                "raw_value": "7,072,187,193.87",
+                "value": "7072187193.87",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 5,
+              "original_position": "/facts/35/fact/metrics/5",
+              "original_metric": {
+                "name": "电子元器件行业营业成本-制造费用占营业成本比重",
+                "raw_value": "8.47%",
+                "value": "8.47",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "oi-003",
+          "consumer_fact_sha256": "4c7e4d1be5c5159f7cb87912a1013c4436bc3d4f2a004d9a0788b9adaeb19710",
+          "original_position": "/facts/36/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司2025年研发投入及占营业收入、占最近一期经审计归属于上市公司股东的净资产比重见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页研发投入502646.60万元/营收比5.21%/最近一期经审计归母净资产比13.81%，各分母保科目。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/36/fact/metrics/0",
+              "original_metric": {
+                "name": "研发投入",
+                "raw_value": "502,646.60",
+                "value": "502646.60",
+                "unit": "万元",
+                "source_unit": "万元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/36/fact/metrics/1",
+              "original_metric": {
+                "name": "研发投入占营业收入比重",
+                "raw_value": "5.21%",
+                "value": "5.21",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/36/fact/metrics/2",
+              "original_metric": {
+                "name": "研发投入占最近一期经审计归属于上市公司股东的净资产比重",
+                "raw_value": "13.81%",
+                "value": "13.81",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "cc-001",
+          "consumer_fact_sha256": "7df1d7971408ed6929beba1fba29bef58a676c5d1a018e039a292849ffa802c0",
+          "original_position": "/facts/37/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "前五名客户合计销售金额及占年度销售总额比例、关联方销售占比见指标；前五大客户中客户一至客户五的销售占比也见指标，客户集中度较高。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "17页前五客户76322447489.05元、79.05%、关联0及五客户29.72/26.49/10.63/7.49/4.73%逐项核对；匿名客户不实名。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/37/fact/metrics/0",
+              "original_metric": {
+                "name": "前五名客户合计销售金额",
+                "raw_value": "76,322,447,489.05",
+                "value": "76322447489.05",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/37/fact/metrics/1",
+              "original_metric": {
+                "name": "前五名客户合计销售金额占年度销售总额比例",
+                "raw_value": "79.05%",
+                "value": "79.05",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/37/fact/metrics/2",
+              "original_metric": {
+                "name": "前五名客户销售额中关联方销售额占年度销售总额比例",
+                "raw_value": "0.00%",
+                "value": "0.00",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/37/fact/metrics/3",
+              "original_metric": {
+                "name": "客户一销售额占年度销售总额比例",
+                "raw_value": "29.72%",
+                "value": "29.72",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 4,
+              "original_position": "/facts/37/fact/metrics/4",
+              "original_metric": {
+                "name": "客户二销售额占年度销售总额比例",
+                "raw_value": "26.49%",
+                "value": "26.49",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 5,
+              "original_position": "/facts/37/fact/metrics/5",
+              "original_metric": {
+                "name": "客户三销售额占年度销售总额比例",
+                "raw_value": "10.63%",
+                "value": "10.63",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 6,
+              "original_position": "/facts/37/fact/metrics/6",
+              "original_metric": {
+                "name": "客户四销售额占年度销售总额比例",
+                "raw_value": "7.49%",
+                "value": "7.49",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 7,
+              "original_position": "/facts/37/fact/metrics/7",
+              "original_metric": {
+                "name": "客户五销售额占年度销售总额比例",
+                "raw_value": "4.73%",
+                "value": "4.73",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "cc-002",
+          "consumer_fact_sha256": "cfd4b403320ff02d15d1d57059a70a8b565dce81b264b42dafbd8bf566c8d05f",
+          "original_position": "/facts/38/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "销售模式以直销为主，经销占比较小，具体收入占比见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页全部营收构成口径直销99.24%、经销0.76%，不与随后主营模式表混用。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/38/fact/metrics/0",
+              "original_metric": {
+                "name": "直销收入占营业收入比重",
+                "raw_value": "99.24%",
+                "value": "99.24",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/38/fact/metrics/1",
+              "original_metric": {
+                "name": "经销收入占营业收入比重",
+                "raw_value": "0.76%",
+                "value": "0.76",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "cc-003",
+          "consumer_fact_sha256": "3f588b0a8e2bff0d8a2babc81149d90194eda07c84bf73629604f1133e140382",
+          "original_position": "/facts/39/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "按营业收入构成表，公司收入以境外市场为主，境内占比较小，具体占比见指标。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页境内12.28%、境外87.72%，为销售地区切片不当产权分部。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/39/fact/metrics/0",
+              "original_metric": {
+                "name": "境内收入占营业收入比重",
+                "raw_value": "12.28%",
+                "value": "12.28",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/39/fact/metrics/1",
+              "original_metric": {
+                "name": "境外收入占营业收入比重",
+                "raw_value": "87.72%",
+                "value": "87.72",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "od-001",
+          "consumer_fact_sha256": "2cc841d9011e4699d09b6919a7ef0370f5ffd2043ead79f601651c8d29cd527f",
+          "original_position": "/facts/40/fact",
+          "element": "operating_drivers",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内AI技术与智能手机等硬件产品进一步融合、智能语音交互场景发展，对公司MEMS声学传感器等相关精密零组件业务带来积极影响；AI智能眼镜产品呈现爆发性增长，公司在该领域兼具优质客户资源、系统解决方案能力和先发优势，相关业务营收规模显著增长。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            14,
+            27
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14及27页当期MEMS和AI眼镜驱动/业务增长明确，未用12页行业增长数字代公司。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "od-002",
+          "consumer_fact_sha256": "a3f2ee02ad378768d1d7772f998403e9c094a0b820f00c4ef8f2109dbc44a76e",
+          "original_position": "/facts/41/fact",
+          "element": "operating_drivers",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年第二季度起国际贸易争端及关税政策波动促使行业调整海外供应链、集中加大越南等地产能布局；2025年第四季度越南生产交付旺季出现超预期劳动力短缺。公司越南生产基地通过加大招聘激励、提高入职奖金和工资待遇等方式应对，叠加行业旺季与项目用工高峰，导致四季度综合用工成本预期外显著增加、单季度盈利能力短期下降；公司已采取优化商务条款、调整产能分布、提升自动化水平等措施。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            14,
+            27
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14及27页关税供应链调整、越南Q4用工短缺、成本/盈利影响及公司措施均支持，时间限定保留。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "od-003",
+          "consumer_fact_sha256": "f1fc45d8c1afee3059f02f40525566279879b11a03e5767370839881f064d834",
+          "original_position": "/facts/42/fact",
+          "element": "operating_drivers",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "展望2026年，公司计划继续聚焦主业，巩固精密零组件和智能硬件整机产品领域竞争优势，跟踪AI大模型、智能体等技术进展，积极布局端侧AI智能硬件赛道，深化客户合作关系并提升自动化与精益运营水平。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            28
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "28页2026年展望，period明确计划，不晋升当期已实现。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "mc-001",
+          "consumer_fact_sha256": "ab1b124ed46a2b847dbf59ea45b81c96e5d957498147b47fbfd8e302f0e102e2",
+          "original_position": "/facts/43/fact",
+          "element": "material_changes",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内公司整体营收规模同比略有下降；精密零组件业务营收稳步成长，以AI智能眼镜为代表的新兴业务营收规模显著增长，但个别智能声学整机和智能硬件产品项目受产品生命周期和迭代节奏影响，营收规模有所下降。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            14,
+            27
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14及27页不同产品项目生命周期与整体营收小降支持。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "mc-002",
+          "consumer_fact_sha256": "494f796be5a46600d911658cf91933bbcac646a34f5fddab1a1238c02dc69097",
+          "original_position": "/facts/44/fact",
+          "element": "material_changes",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内公司推动歌尔光学通过资本运作整合优质产业资源，完成后公司仍为歌尔光学第一大股东，歌尔光学作为重要联营企业继续承载精密光学领域未来业务发展；该事项产生较为可观的投资收益。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            14,
+            27
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14页整合/第一大股东及重要联营身份，27页较可观投资收益支持；保unclear枚举，不把联营说成仍全控并表。",
+          "source_preserving_label_limit": true,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+          "fact_id": "mc-003",
+          "consumer_fact_sha256": "889ba9e4484fb4a70fd7d729a962e86c6279da5558f020e57126ee89da13c6e2",
+          "original_position": "/facts/45/fact",
+          "element": "material_changes",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "本期合并范围发生变化：通过设立方式取得12家子公司；16家子公司不再纳入合并报表范围，其中包括歌尔光学科技有限公司等。",
+          "evidence_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            16,
+            17
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "16—17页取得12/退出16家子公司及歌尔光学名单支持。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/45/fact/metrics/0",
+              "original_metric": {
+                "name": "本期通过设立取得的子公司数量",
+                "raw_value": "12",
+                "value": "12",
+                "unit": "家",
+                "source_unit": "家",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16,
+                17
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/45/fact/metrics/1",
+              "original_metric": {
+                "name": "本期不再纳入合并报表范围的子公司数量",
+                "raw_value": "16",
+                "value": "16",
+                "unit": "家",
+                "source_unit": "家",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16,
+                17
+              ],
+              "source_judgment": "已逐项核对原PDF指标值、科目、单位、期间及比较，不以模型completed或相同字段存在作正确依据。"
+            }
+          ]
+        }
+      ],
+      "historical_null_records": [
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "bs-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "bs-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "ps-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "ps-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "ps-003",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "rm-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "sm-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "sm-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "sm-003",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "sm-004",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "sm-005",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "oi-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "oi-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "oi-003",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "cc-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "cc-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "cc-003",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "od-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "od-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "od-003",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "mc-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "mc-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+          "fact_id": "mc-003",
+          "state": "superseded"
+        }
+      ],
+      "actual_negative_checks": [
+        {
+          "fact_ids": [
+            "mc-002",
+            "mc-003"
+          ],
+          "check": "第一大股东/重要联营不当仍全控并表",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "sm-002",
+            "sm-003",
+            "sm-004",
+            "sm-001"
+          ],
+          "check": "局部增长不推集团增长，三产品各保范围",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "od-003"
+          ],
+          "check": "2026计划不当2025既成事实",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "cc-001"
+          ],
+          "check": "匿名客户不依据常识实名",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "oi-002",
+            "cc-002",
+            "cc-003"
+          ],
+          "check": "行业成本与销售模式/地区各保原表口径",
+          "verdict": "pass"
+        }
+      ],
+      "positive_controls": [
+        {
+          "fact_ids": [
+            "sm-001",
+            "sm-002",
+            "sm-003",
+            "sm-004"
+          ],
+          "verdict": "pass",
+          "finding": "营收总额及三主板块金额/权重/同比/毛利逐指标吻合"
+        }
+      ],
+      "limitations": [
+        "23对象/40指标为实际选章全查，非全219页覆盖。",
+        "14个实际补充不足20已全查，不拆条凑数。",
+        "其他分类及联营实体保原文限用，不能由标签推合并总额或控制。"
+      ],
+      "company_assessment": {
+        "core_complete": true,
+        "source_content_usable": true,
+        "formal_company_grade": "可用，保其他类别及联营主体限用",
+        "quality_accuracy_in_audited_scope": 1,
+        "known_errors_externally_visible": 0
+      },
+      "a_manual_protection_applied_to_input_or_api": false
+    }
+  },
+  "reference_sent_to_model": false,
+  "audit_sent_to_model": false,
+  "external_model_calls": 0,
+  "application_or_source_mutations": 0,
+  "git_operations": 0
+}

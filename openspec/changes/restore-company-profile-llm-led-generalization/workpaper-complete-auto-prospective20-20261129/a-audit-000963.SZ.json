@@ -1,0 +1,3741 @@
+{
+  "task": "6.GA",
+  "instrument_id": "000963.SZ",
+  "reviewer": "A-independent-back5",
+  "schema_version": "company_profile_independent_source_audit.v1",
+  "method": "Human independent original-PDF review; no model calls, application/Git changes or A restrictions applied to delivery. Complete economic assertion objects retained; pure semantic duplicates alone excluded from unique counts.",
+  "hash_contract": "SHA256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')); original PDF/file byte hashes explicitly identified separately.",
+  "reference_binding": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-000963.SZ.json",
+    "sha256": "6648f2365302a0ac8af55c8f2ab197f834bc1f9816385435a5085ca944f08c87",
+    "unchanged": true
+  },
+  "source_contract_conflicts": [],
+  "phases": {
+    "automatic_final": {
+      "consumer_withholding_and_state_details": [
+        {
+          "kind": "model_withheld_metric",
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "MC-001",
+          "original_metric_index": 0,
+          "original_fact_sha256": "802a5f5fa98158e5c8d504827606f193463131f6baeea76f24a24db55f451f55",
+          "original_metric_sha256": "5113b1dca2aa5d0ed13095fc3ec3771c37d0df4059a86acd0be040d2cf840a8c",
+          "name": "商誉减值",
+          "model_consumer_state": "withheld",
+          "counted_as_visible_metric": false,
+          "independent_source_assessment": "原正文与数值/方向有源；保留模型现有消费限制，不仅凭枚举推为错数或全集团总额。",
+          "source_bindings": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "de0da83be78b89a9c72aaa450cb915bbaa5e3e726bae5f311b0c348d0b4f7cb1",
+              "physical_pages": [
+                22
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "repair_rejected_not_visible",
+          "fact_id": "CM-003",
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "original_fact_sha256": "993a109a44a826344c87fb58287917428686503b8881d7babf7d2ab98b0d64e0",
+          "revised_fact_sha256": "4221e1fdab89a690b24031775b418368d2115e127a6f5275e2d06070a5a5c946",
+          "counted_in_current_population": false,
+          "independent_source_assessment": "修订正文全国拓展/核药等内容在原27–28页可找到，但修订仅引source-0011的27页范围，缺必要28页绑定；候选未外放，不将其算当前正确对象。",
+          "source_pages": [
+            27,
+            28
+          ]
+        }
+      ],
+      "status": "audited",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/automatic-final-api.json",
+      "api_sha256": "4a46294e3e869eff1ccb44567c3978ea880afee6b5fd660d903cdf3a0848f7ac",
+      "api_file_sha256": "24a6167f198a7d6db5dff7cced5b1267fe72cac59acd999643fc007d350ea6b2",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-9017c638060b6d9fa1015ae9.json",
+      "raw_snapshot_sha256": "b4c109f5c7f0c41b1a756937b9eea3a89218a489ba9689609994f52ab74f6ad3",
+      "report": {
+        "instrument_id": "000963.SZ",
+        "report_id": "asset_d1766e5521663fa0465eeb1ec7542916",
+        "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-23T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "BS-001",
+          "consumer_fact_sha256": "7bff3743ff8f928048ccf8c242971179d63e24385e8ca40285b0186bc77aa196",
+          "original_fact_sha256": "7bff3743ff8f928048ccf8c242971179d63e24385e8ca40285b0186bc77aa196",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "原已核15–16页四大板块、23页中美华东、28页Sinclair及欣可丽中国7.80亿元、29页欣可丽美学品牌/渠道运营、32页芜湖华仁及南农动药分别支持修订关系；不把国内医美全部行业行与7.80亿元混为同一范围。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16,
+            23,
+            28,
+            29,
+            31,
+            32
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "867c6822c7db802e14fb772b11db81ccc2d19e1a9174bfa2c3fe73d96b375747",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 121,
+                  "end": 1359,
+                  "quote_sha256": "de37d79ad8b06a6353361b49d722b981d47e2bb10128967824c241c2c42920ba"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "a301269c9b1b9437265e0eacc88342657aa2a98b0051e8c88f1aabf018bd8cef",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1626,
+                  "quote_sha256": "51df823e5cb9aef635970743eb4ca9388b2519db3ab4eca67247e22cdaf61bf5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "9902ee151558ad9de392dbdc4c7a570a2be46fb0a18e26660e26c356e573bef8",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                28
+              ],
+              "spans": [
+                {
+                  "page": 28,
+                  "start": 0,
+                  "end": 1505,
+                  "quote_sha256": "6fbcbbe04be63a1686c40fdbce2fbc7606ac049d1b52339066f48f942697e5e3"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0013",
+              "source_sha256": "635246b69246f208e7e0bb3812ad801b687ff4ea22d3a3d107c0fe33bc95fa03",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                29
+              ],
+              "spans": [
+                {
+                  "page": 29,
+                  "start": 0,
+                  "end": 1755,
+                  "quote_sha256": "a1d7e474ef071304d708db0275a5fc6ed0adc4455a142b81af2c545414b5d10a"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0015",
+              "source_sha256": "808f22c58f23068cf52907502948bf673e6c48f781df4c881f50693eee26cb11",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                31
+              ],
+              "spans": [
+                {
+                  "page": 31,
+                  "start": 0,
+                  "end": 827,
+                  "quote_sha256": "a2489b6ab3fd649646a3f7ae06b20063205fb07f25377237b378a1c09d7e6f57"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0016",
+              "source_sha256": "73bac2261b5bcb3013357ea8b9d9d8f6980cefb82f282bf833010e19032fa980",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                32
+              ],
+              "spans": [
+                {
+                  "page": 32,
+                  "start": 0,
+                  "end": 1733,
+                  "quote_sha256": "fa4523df8f593a0d9a478407ba2a4c93341730a20cc63b9bd0fa36a633ffdec2"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "PS-001",
+          "consumer_fact_sha256": "001a1ffb7158a57f0651d7bbc6f695eebae9adc6d271ff31b19a651bd9667db8",
+          "original_fact_sha256": "001a1ffb7158a57f0651d7bbc6f695eebae9adc6d271ff31b19a651bd9667db8",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "23页已商业化创新产品矩阵逐项支持所列品牌及通用名/疾病领域，25–26页支持TGFR；仅列产品，不冒称所述所有当前渠道数皆为2025。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            23,
+            25,
+            26
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "a301269c9b1b9437265e0eacc88342657aa2a98b0051e8c88f1aabf018bd8cef",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1626,
+                  "quote_sha256": "51df823e5cb9aef635970743eb4ca9388b2519db3ab4eca67247e22cdaf61bf5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bdc67ec5acdaa5dacffeb0bd3a4cb827bee5345b5ee6327fb7f80b51a2d57dd7",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                25
+              ],
+              "spans": [
+                {
+                  "page": 25,
+                  "start": 0,
+                  "end": 1928,
+                  "quote_sha256": "a9a051347d855e54a2cad18f710f2d89c78be03b02f6890ded64f9dcf180f58d"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0010",
+              "source_sha256": "7b57d14c7cb0b1c92f422d08d1e72c4a6061f33276321e1761cf778a6f28bcbb",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 0,
+                  "end": 1596,
+                  "quote_sha256": "3e91de2eb7a311f9c7e10b1dd38cc6c5c2ea3c668eadf963f46dec71dda1673b"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "PS-002",
+          "consumer_fact_sha256": "e11afb51cd6396811099508bbe76c1d1416a8b244f70961523145d0d3c334e3e",
+          "original_fact_sha256": "e11afb51cd6396811099508bbe76c1d1416a8b244f70961523145d0d3c334e3e",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页商业业务完整支持药品/器械/饮片及渠道/项目/政务/合规、CSO、SPD、冷链与电商服务；27页延续药事服务角色。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "867c6822c7db802e14fb772b11db81ccc2d19e1a9174bfa2c3fe73d96b375747",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 121,
+                  "end": 1359,
+                  "quote_sha256": "de37d79ad8b06a6353361b49d722b981d47e2bb10128967824c241c2c42920ba"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "9b16aef7a7191776618b9234317ed54590b97f9ddc3b9e9bbc3123447916755d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 1662,
+                  "quote_sha256": "920a155a990186e1c5301425ef884281484f9cd78138d825d4496982f0d83c06"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "PS-003",
+          "consumer_fact_sha256": "088b9f76e2b13d5d4a8758ae54703eec1c75bf897fe04df66305a1e7dab1fe46",
+          "original_fact_sha256": "088b9f76e2b13d5d4a8758ae54703eec1c75bf897fe04df66305a1e7dab1fe46",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页医美业务连续介绍支持产品矩阵与技术范围，29页直接支持Ellansé、MaiLi Extreme、Glacial spa及Reaction代表产品；不把产品清单视为全产品注册情况。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16,
+            29
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e949f076ba8716ef6907a4639c417eeaaac809bc2706583022923fda145d9325",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 556,
+                  "quote_sha256": "3196f9f3d060d9cc7b9f67dc73297fa46a5ad0c91dbb64598b4e73e2610de7b2"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0013",
+              "source_sha256": "635246b69246f208e7e0bb3812ad801b687ff4ea22d3a3d107c0fe33bc95fa03",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                29
+              ],
+              "spans": [
+                {
+                  "page": 29,
+                  "start": 0,
+                  "end": 1755,
+                  "quote_sha256": "a1d7e474ef071304d708db0275a5fc6ed0adc4455a142b81af2c545414b5d10a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "PS-004",
+          "consumer_fact_sha256": "004f8a14d055101bd85ffa7caba867990ad2de15a69f588d25fb00c520fe441f",
+          "original_fact_sha256": "004f8a14d055101bd85ffa7caba867990ad2de15a69f588d25fb00c520fe441f",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页工业微生物四方向及31–32页分项支持核酸原料、GalNAc、定制单体、ADC毒素多肽、生物材料及宠物保健赛道，未将注册在研品冒称均已商业上市。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            31,
+            32
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e949f076ba8716ef6907a4639c417eeaaac809bc2706583022923fda145d9325",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 556,
+                  "quote_sha256": "3196f9f3d060d9cc7b9f67dc73297fa46a5ad0c91dbb64598b4e73e2610de7b2"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0015",
+              "source_sha256": "808f22c58f23068cf52907502948bf673e6c48f781df4c881f50693eee26cb11",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                31
+              ],
+              "spans": [
+                {
+                  "page": 31,
+                  "start": 0,
+                  "end": 827,
+                  "quote_sha256": "a2489b6ab3fd649646a3f7ae06b20063205fb07f25377237b378a1c09d7e6f57"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0016",
+              "source_sha256": "73bac2261b5bcb3013357ea8b9d9d8f6980cefb82f282bf833010e19032fa980",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                32
+              ],
+              "spans": [
+                {
+                  "page": 32,
+                  "start": 0,
+                  "end": 1733,
+                  "quote_sha256": "fa4523df8f593a0d9a478407ba2a4c93341730a20cc63b9bd0fa36a633ffdec2"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "RM-001",
+          "consumer_fact_sha256": "cfc5babe87b7052d5f8e44f23a235e73da4b622d47123209c6e518565ee14d8d",
+          "original_fact_sha256": "cfc5babe87b7052d5f8e44f23a235e73da4b622d47123209c6e518565ee14d8d",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "工业研发制造销售及代理CSO、商业流通与服务、医美产品销售、微生物产品及ADC毒素CDMO均为已披露经营角色。32页已签CDMO且临床/上市阶段稳定供应，不凭在研计划虚构成熟产能。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16,
+            23,
+            27,
+            28,
+            31,
+            32
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "a301269c9b1b9437265e0eacc88342657aa2a98b0051e8c88f1aabf018bd8cef",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1626,
+                  "quote_sha256": "51df823e5cb9aef635970743eb4ca9388b2519db3ab4eca67247e22cdaf61bf5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "9b16aef7a7191776618b9234317ed54590b97f9ddc3b9e9bbc3123447916755d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 1662,
+                  "quote_sha256": "920a155a990186e1c5301425ef884281484f9cd78138d825d4496982f0d83c06"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e949f076ba8716ef6907a4639c417eeaaac809bc2706583022923fda145d9325",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 556,
+                  "quote_sha256": "3196f9f3d060d9cc7b9f67dc73297fa46a5ad0c91dbb64598b4e73e2610de7b2"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0015",
+              "source_sha256": "808f22c58f23068cf52907502948bf673e6c48f781df4c881f50693eee26cb11",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                31
+              ],
+              "spans": [
+                {
+                  "page": 31,
+                  "start": 0,
+                  "end": 827,
+                  "quote_sha256": "a2489b6ab3fd649646a3f7ae06b20063205fb07f25377237b378a1c09d7e6f57"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0016",
+              "source_sha256": "73bac2261b5bcb3013357ea8b9d9d8f6980cefb82f282bf833010e19032fa980",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                32
+              ],
+              "spans": [
+                {
+                  "page": 32,
+                  "start": 0,
+                  "end": 1733,
+                  "quote_sha256": "fa4523df8f593a0d9a478407ba2a4c93341730a20cc63b9bd0fa36a633ffdec2"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "SC-001",
+          "consumer_fact_sha256": "1a6154850edd1931bb2451749f16dc33d94da2d75edee1c6212dbc55a5393030",
+          "original_fact_sha256": "1a6154850edd1931bb2451749f16dc33d94da2d75edee1c6212dbc55a5393030",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "12页财务指标收入43612009891.02元/+4.07%、归母净利润3414335326.41元/-2.78%与四metric逐项一致，22页经营叙述相印证。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "12页财务指标收入43612009891.02元/+4.07%、归母净利润3414335326.41元/-2.78%与四metric逐项一致，22页经营叙述相印证。",
+              "name": "营业收入",
+              "consumer_metric_sha256": "faf072dd5160c8909487e0c09fcec8c4bbed60b63e3ec107022bbf9f5d6eff5a",
+              "original_metric_sha256": "faf072dd5160c8909487e0c09fcec8c4bbed60b63e3ec107022bbf9f5d6eff5a"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "12页财务指标收入43612009891.02元/+4.07%、归母净利润3414335326.41元/-2.78%与四metric逐项一致，22页经营叙述相印证。",
+              "name": "营业收入同比增减",
+              "consumer_metric_sha256": "3e6efb9a33f3235d87ebf4d49d831be86c94714b41889960cdb525c324c62287",
+              "original_metric_sha256": "3e6efb9a33f3235d87ebf4d49d831be86c94714b41889960cdb525c324c62287"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "12页财务指标收入43612009891.02元/+4.07%、归母净利润3414335326.41元/-2.78%与四metric逐项一致，22页经营叙述相印证。",
+              "name": "归属于上市公司股东的净利润",
+              "consumer_metric_sha256": "f5badc4a929a523423da59d9d5b53c61cf048a29062477e8a05f139753830d00",
+              "original_metric_sha256": "f5badc4a929a523423da59d9d5b53c61cf048a29062477e8a05f139753830d00"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "12页财务指标收入43612009891.02元/+4.07%、归母净利润3414335326.41元/-2.78%与四metric逐项一致，22页经营叙述相印证。",
+              "name": "归属于上市公司股东的净利润同比增减",
+              "consumer_metric_sha256": "9db1bf903efe3e5d67487c5ce146d17fa9ddb6f7621391f9db7b8be831247f43",
+              "original_metric_sha256": "9db1bf903efe3e5d67487c5ce146d17fa9ddb6f7621391f9db7b8be831247f43"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            12,
+            22
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "3c87ba695f1dc5f461386b7d529627549a506f8b42352c0e6c33566802ebaece",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 710,
+                  "end": 2694,
+                  "quote_sha256": "4d62af354bf15b7464e4ac71427a0be16fa980e5f2650225b65f51bd04987dd5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "de0da83be78b89a9c72aaa450cb915bbaa5e3e726bae5f311b0c348d0b4f7cb1",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                22
+              ],
+              "spans": [
+                {
+                  "page": 22,
+                  "start": 321,
+                  "end": 1391,
+                  "quote_sha256": "ced95d93c124ceb33ee3da12a4202d934d3932fc14bdd2da69fef4d22d3bfb4c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "SC-002",
+          "consumer_fact_sha256": "32d3156736c987944c216712119d4b332812345091ee22085754e09fb8f01c1c",
+          "original_fact_sha256": "32d3156736c987944c216712119d4b332812345091ee22085754e09fb8f01c1c",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "35页营业收入构成商业行业行29449035991.19元、67.53%、3.44%均一致；正文明确表行口径，没有替代286.97亿元板块口径。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "35页营业收入构成商业行业行29449035991.19元、67.53%、3.44%均一致；正文明确表行口径，没有替代286.97亿元板块口径。",
+              "name": "商业行业行营业收入",
+              "consumer_metric_sha256": "9c1cf7974321c4ecbeb2f52f8888aceec80f62b764fc2d29af41ff24b1a90f3b",
+              "original_metric_sha256": "9c1cf7974321c4ecbeb2f52f8888aceec80f62b764fc2d29af41ff24b1a90f3b"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "35页营业收入构成商业行业行29449035991.19元、67.53%、3.44%均一致；正文明确表行口径，没有替代286.97亿元板块口径。",
+              "name": "商业行业行营业收入占营业收入比重",
+              "consumer_metric_sha256": "b20326dc331cfc50822ac6a3a1689500a6d335f15169e4cfb75b4e4c1f1a281e",
+              "original_metric_sha256": "b20326dc331cfc50822ac6a3a1689500a6d335f15169e4cfb75b4e4c1f1a281e"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "35页营业收入构成商业行业行29449035991.19元、67.53%、3.44%均一致；正文明确表行口径，没有替代286.97亿元板块口径。",
+              "name": "商业行业行营业收入同比增减",
+              "consumer_metric_sha256": "35c7effad35e65c361675b510d3996838ea24b6a3d3b7f46fa66997e61bdfa78",
+              "original_metric_sha256": "35c7effad35e65c361675b510d3996838ea24b6a3d3b7f46fa66997e61bdfa78"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "SC-003",
+          "consumer_fact_sha256": "f015d3a32e626da9c105184e7b9d5f8df7ebe143c87845bfdda072dc60b0738d",
+          "original_fact_sha256": "f015d3a32e626da9c105184e7b9d5f8df7ebe143c87845bfdda072dc60b0738d",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "35页制造业行业行15846613196.31元/36.34%有据；不与工业及医美子项重复加总。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "35页制造业行业行15846613196.31元/36.34%有据；不与工业及医美子项重复加总。",
+              "name": "制造业行业行营业收入",
+              "consumer_metric_sha256": "957bb85610b3d4ce80df98f8b03ddf0d812df3f4082e462766411a5174423ead",
+              "original_metric_sha256": "957bb85610b3d4ce80df98f8b03ddf0d812df3f4082e462766411a5174423ead"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "35页制造业行业行15846613196.31元/36.34%有据；不与工业及医美子项重复加总。",
+              "name": "制造业行业行营业收入占营业收入比重",
+              "consumer_metric_sha256": "00f27fe86b5009610cfc71f835519ce6da789e0d179e5717647d38c27beb504a",
+              "original_metric_sha256": "00f27fe86b5009610cfc71f835519ce6da789e0d179e5717647d38c27beb504a"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "SC-004",
+          "consumer_fact_sha256": "c59ecb9aa898e7de44a457a05d5a7c2736401d9bb8a0a6375f5493bf0033415d",
+          "original_fact_sha256": "c59ecb9aa898e7de44a457a05d5a7c2736401d9bb8a0a6375f5493bf0033415d",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "35页工业子行14783948709.90元/33.90%/+7.50%与23页医药工业含CSO归母净利润33.55亿元/+15.59%各自有据且分别命名。未把表行同比7.50%改成叙述收入同比7.04%，未混算两种口径。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "35页工业子行14783948709.90元/33.90%/+7.50%与23页医药工业含CSO归母净利润33.55亿元/+15.59%各自有据且分别命名。未把表行同比7.50%改成叙述收入同比7.04%，未混算两种口径。",
+              "name": "工业行营业收入",
+              "consumer_metric_sha256": "3e74faec4f80ff63c0f47a51f64ac9be17b963ed5ee32ba050877362f6969ac7",
+              "original_metric_sha256": "3e74faec4f80ff63c0f47a51f64ac9be17b963ed5ee32ba050877362f6969ac7"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "35页工业子行14783948709.90元/33.90%/+7.50%与23页医药工业含CSO归母净利润33.55亿元/+15.59%各自有据且分别命名。未把表行同比7.50%改成叙述收入同比7.04%，未混算两种口径。",
+              "name": "工业行营业收入占营业收入比重",
+              "consumer_metric_sha256": "265029f000332fb977539d0a1cc28cf64bc9b79fb3e26d471609de9455ef4ff2",
+              "original_metric_sha256": "265029f000332fb977539d0a1cc28cf64bc9b79fb3e26d471609de9455ef4ff2"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "35页工业子行14783948709.90元/33.90%/+7.50%与23页医药工业含CSO归母净利润33.55亿元/+15.59%各自有据且分别命名。未把表行同比7.50%改成叙述收入同比7.04%，未混算两种口径。",
+              "name": "工业行营业收入同比增减",
+              "consumer_metric_sha256": "fea4cd805458ab4ce4128cf42bd0476f43b92d42d638a2e2f052789fa9503bee",
+              "original_metric_sha256": "fea4cd805458ab4ce4128cf42bd0476f43b92d42d638a2e2f052789fa9503bee"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "35页工业子行14783948709.90元/33.90%/+7.50%与23页医药工业含CSO归母净利润33.55亿元/+15.59%各自有据且分别命名。未把表行同比7.50%改成叙述收入同比7.04%，未混算两种口径。",
+              "name": "医药工业（含CSO业务）归母净利润",
+              "consumer_metric_sha256": "a834cab7494a9710eaa3cf163b57098b7c80e3ad5fb9da96efce8d6d20800a49",
+              "original_metric_sha256": "a834cab7494a9710eaa3cf163b57098b7c80e3ad5fb9da96efce8d6d20800a49"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "35页工业子行14783948709.90元/33.90%/+7.50%与23页医药工业含CSO归母净利润33.55亿元/+15.59%各自有据且分别命名。未把表行同比7.50%改成叙述收入同比7.04%，未混算两种口径。",
+              "name": "医药工业（含CSO业务）归母净利润同比增减",
+              "consumer_metric_sha256": "a4cc7d27011492657c34db0e84c9150942b54d95fc382b03bf4b1c2e68db3b36",
+              "original_metric_sha256": "a4cc7d27011492657c34db0e84c9150942b54d95fc382b03bf4b1c2e68db3b36"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            23,
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "a301269c9b1b9437265e0eacc88342657aa2a98b0051e8c88f1aabf018bd8cef",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1626,
+                  "quote_sha256": "51df823e5cb9aef635970743eb4ca9388b2519db3ab4eca67247e22cdaf61bf5"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "SC-005",
+          "consumer_fact_sha256": "3654d8fc1545cf4154770bfcba11d9e1fd89ed1a98bcf1a97b0beb8ec49256c4",
+          "original_fact_sha256": "3654d8fc1545cf4154770bfcba11d9e1fd89ed1a98bcf1a97b0beb8ec49256c4",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "35页医美业务1826005939.49元/4.19%/-21.50%与28页板块经营（剔除内部抵消）一致；市场周期与竞争压力原文明示。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "35页医美业务1826005939.49元/4.19%/-21.50%与28页板块经营（剔除内部抵消）一致；市场周期与竞争压力原文明示。",
+              "name": "医美业务营业收入",
+              "consumer_metric_sha256": "8879cda80059d79b3d8cef67e6370b87897d0d9325587b16f98a082a511919f8",
+              "original_metric_sha256": "8879cda80059d79b3d8cef67e6370b87897d0d9325587b16f98a082a511919f8"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "35页医美业务1826005939.49元/4.19%/-21.50%与28页板块经营（剔除内部抵消）一致；市场周期与竞争压力原文明示。",
+              "name": "医美业务营业收入占营业收入比重",
+              "consumer_metric_sha256": "1b3b18847bc33ad10d6c3368f31f8594491649a324a65fde68b038e86cffd3b6",
+              "original_metric_sha256": "1b3b18847bc33ad10d6c3368f31f8594491649a324a65fde68b038e86cffd3b6"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "35页医美业务1826005939.49元/4.19%/-21.50%与28页板块经营（剔除内部抵消）一致；市场周期与竞争压力原文明示。",
+              "name": "医美业务营业收入同比增减",
+              "consumer_metric_sha256": "ad4161164d0c9e911052e87b72f6f25cd926df0bfebea61c95d47374a5e1a734",
+              "original_metric_sha256": "ad4161164d0c9e911052e87b72f6f25cd926df0bfebea61c95d47374a5e1a734"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            28,
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "9902ee151558ad9de392dbdc4c7a570a2be46fb0a18e26660e26c356e573bef8",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                28
+              ],
+              "spans": [
+                {
+                  "page": 28,
+                  "start": 0,
+                  "end": 1505,
+                  "quote_sha256": "6fbcbbe04be63a1686c40fdbce2fbc7606ac049d1b52339066f48f942697e5e3"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [
+            "医美金额按原文剔除内部抵消，不能与国际/国内医美行无依据加总。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "SC-006",
+          "consumer_fact_sha256": "835ef1b881ee5d5be12f15e2112bb3fa4cc3e3b2ae197e448a834b72230aae40",
+          "original_fact_sha256": "835ef1b881ee5d5be12f15e2112bb3fa4cc3e3b2ae197e448a834b72230aae40",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "35页分部间抵消-1683639296.48元，负号/元/期间准确；正文明确为报表调整，scope不确定未洗成普通业务收入。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "35页分部间抵消-1683639296.48元，负号/元/期间准确；正文明确为报表调整，scope不确定未洗成普通业务收入。",
+              "name": "分部间抵消",
+              "consumer_metric_sha256": "dafaedd150f190e0edc6ce80b087673748025b582e00876c11efa3d85b43d341",
+              "original_metric_sha256": "dafaedd150f190e0edc6ce80b087673748025b582e00876c11efa3d85b43d341"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "抵消对象范围未展开，不作为独立经营业务或正向产品收入。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "SC-007",
+          "consumer_fact_sha256": "11151154429c5f6eb8f55406e6d579707b8295ab6b1fbb6035c59f96814d40dc",
+          "original_fact_sha256": "11151154429c5f6eb8f55406e6d579707b8295ab6b1fbb6035c59f96814d40dc",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27页板块收入286.97亿元/+5.92%、净利润4.79亿元/+5.16%及稳健经营原因逐项支持；35页表商业行不同数字明确保留差异，不盲加或强行统一。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "27页板块收入286.97亿元/+5.92%、净利润4.79亿元/+5.16%及稳健经营原因逐项支持；35页表商业行不同数字明确保留差异，不盲加或强行统一。",
+              "name": "医药商业板块营业收入",
+              "consumer_metric_sha256": "cce590dcda2f777d9f4c33fb9f39c12893b9280cb62cea53ed81fc6757fcb5ae",
+              "original_metric_sha256": "cce590dcda2f777d9f4c33fb9f39c12893b9280cb62cea53ed81fc6757fcb5ae"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "27页板块收入286.97亿元/+5.92%、净利润4.79亿元/+5.16%及稳健经营原因逐项支持；35页表商业行不同数字明确保留差异，不盲加或强行统一。",
+              "name": "医药商业板块营业收入同比增减",
+              "consumer_metric_sha256": "c0d9836d142f91526062960aed96f91901e590195b257297345102635a647cb0",
+              "original_metric_sha256": "c0d9836d142f91526062960aed96f91901e590195b257297345102635a647cb0"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "27页板块收入286.97亿元/+5.92%、净利润4.79亿元/+5.16%及稳健经营原因逐项支持；35页表商业行不同数字明确保留差异，不盲加或强行统一。",
+              "name": "医药商业板块净利润",
+              "consumer_metric_sha256": "c228e421b2edbf6416c5f35eb0c7e9d72483413258be08e6a0e03c8ae591327a",
+              "original_metric_sha256": "c228e421b2edbf6416c5f35eb0c7e9d72483413258be08e6a0e03c8ae591327a"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "27页板块收入286.97亿元/+5.92%、净利润4.79亿元/+5.16%及稳健经营原因逐项支持；35页表商业行不同数字明确保留差异，不盲加或强行统一。",
+              "name": "医药商业板块净利润同比增减",
+              "consumer_metric_sha256": "b0ef96402cade6527db4b4e99ed377e7e976d6f6f63447b5fb64b8a6619b5ac8",
+              "original_metric_sha256": "b0ef96402cade6527db4b4e99ed377e7e976d6f6f63447b5fb64b8a6619b5ac8"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27,
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "9b16aef7a7191776618b9234317ed54590b97f9ddc3b9e9bbc3123447916755d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 1662,
+                  "quote_sha256": "920a155a990186e1c5301425ef884281484f9cd78138d825d4496982f0d83c06"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [
+            "286.97亿元为医药商业板块叙述，非35页294.49亿元行业行的替代值。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "SC-008",
+          "consumer_fact_sha256": "4e042db8e4a39914ecd894aa44b9f07fc902260cea84eb59c76233d0f3c3dc90",
+          "original_fact_sha256": "4e042db8e4a39914ecd894aa44b9f07fc902260cea84eb59c76233d0f3c3dc90",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "31页工业微生物合计销售收入7.77亿元及+9.34%直接支持，未与工业子行相加。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "31页工业微生物合计销售收入7.77亿元及+9.34%直接支持，未与工业子行相加。",
+              "name": "工业微生物业务销售收入",
+              "consumer_metric_sha256": "fa3eb0ebe45afa4e9b6da9c7b4188dafddce884e818c3aa8847d74bebca7c29b",
+              "original_metric_sha256": "fa3eb0ebe45afa4e9b6da9c7b4188dafddce884e818c3aa8847d74bebca7c29b"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "31页工业微生物合计销售收入7.77亿元及+9.34%直接支持，未与工业子行相加。",
+              "name": "工业微生物业务销售收入同比增减",
+              "consumer_metric_sha256": "acc4893b92800e5f3af00b72b1cb70e72e0c5a16c37e808f835ab12233897cd3",
+              "original_metric_sha256": "acc4893b92800e5f3af00b72b1cb70e72e0c5a16c37e808f835ab12233897cd3"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            31
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0015",
+              "source_sha256": "808f22c58f23068cf52907502948bf673e6c48f781df4c881f50693eee26cb11",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                31
+              ],
+              "spans": [
+                {
+                  "page": 31,
+                  "start": 0,
+                  "end": 827,
+                  "quote_sha256": "a2489b6ab3fd649646a3f7ae06b20063205fb07f25377237b378a1c09d7e6f57"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "OP-001",
+          "consumer_fact_sha256": "0f015360d3bdaaaf9213f935d8846d9ae4163b41fc3c5eaa22383113a27cc986",
+          "original_fact_sha256": "0f015360d3bdaaaf9213f935d8846d9ae4163b41fc3c5eaa22383113a27cc986",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "按原已核26页及27页必要续文，修订分别写明中美华东生产系统、公司质量采购体系和各具体项目；16页工业微生物七基地相符。实际与2026计划、3条生产线/20种规划均分开；unclear仅限制单一枚举，不是事实含糊。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            23,
+            26,
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "a301269c9b1b9437265e0eacc88342657aa2a98b0051e8c88f1aabf018bd8cef",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1626,
+                  "quote_sha256": "51df823e5cb9aef635970743eb4ca9388b2519db3ab4eca67247e22cdaf61bf5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0010",
+              "source_sha256": "7b57d14c7cb0b1c92f422d08d1e72c4a6061f33276321e1761cf778a6f28bcbb",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 0,
+                  "end": 1596,
+                  "quote_sha256": "3e91de2eb7a311f9c7e10b1dd38cc6c5c2ea3c668eadf963f46dec71dda1673b"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "9b16aef7a7191776618b9234317ed54590b97f9ddc3b9e9bbc3123447916755d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 1662,
+                  "quote_sha256": "920a155a990186e1c5301425ef884281484f9cd78138d825d4496982f0d83c06"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e949f076ba8716ef6907a4639c417eeaaac809bc2706583022923fda145d9325",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 556,
+                  "quote_sha256": "3196f9f3d060d9cc7b9f67dc73297fa46a5ad0c91dbb64598b4e73e2610de7b2"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [
+            "多主体组合按正文各自引用，不按单一集团主体汇总产能。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "OP-002",
+          "consumer_fact_sha256": "7055c358acaefd569999be9cef1949e22437bad94ee6fbecd0c23d890b9f21d2",
+          "original_fact_sha256": "7055c358acaefd569999be9cef1949e22437bad94ee6fbecd0c23d890b9f21d2",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27页研发投入不含股权投资29.82亿元，直接研发支出占医药工业收入16.60%逐项有据。16.60%的分子是另列直接支出24.72亿元，不将29.82当同一比率分子。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "27页研发投入不含股权投资29.82亿元，直接研发支出占医药工业收入16.60%逐项有据。16.60%的分子是另列直接支出24.72亿元，不将29.82当同一比率分子。",
+              "name": "医药工业研发投入（不含股权投资）",
+              "consumer_metric_sha256": "0973b67c5698ffd227bef92d8eff152b73df1cfa22e07d5e84bf5b0422015f93",
+              "original_metric_sha256": "0973b67c5698ffd227bef92d8eff152b73df1cfa22e07d5e84bf5b0422015f93"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "27页研发投入不含股权投资29.82亿元，直接研发支出占医药工业收入16.60%逐项有据。16.60%的分子是另列直接支出24.72亿元，不将29.82当同一比率分子。",
+              "name": "直接研发支出占医药工业营收比例",
+              "consumer_metric_sha256": "7dac91e86a1c2a02fc7d28e191b683f57bef7c850cac835b3871113aabdde153",
+              "original_metric_sha256": "7dac91e86a1c2a02fc7d28e191b683f57bef7c850cac835b3871113aabdde153"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "9b16aef7a7191776618b9234317ed54590b97f9ddc3b9e9bbc3123447916755d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 1662,
+                  "quote_sha256": "920a155a990186e1c5301425ef884281484f9cd78138d825d4496982f0d83c06"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "OP-003",
+          "consumer_fact_sha256": "1831f773387ccae93b39735a5bfaf4af980fa80b3050a5912219edd4460064d6",
+          "original_fact_sha256": "1831f773387ccae93b39735a5bfaf4af980fa80b3050a5912219edd4460064d6",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页直接支持三供应链公司、13地区仓、超19万平方米及冷链/疫苗/特药物流；超字限定保留，不将经营仓库误写产权。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "867c6822c7db802e14fb772b11db81ccc2d19e1a9174bfa2c3fe73d96b375747",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 121,
+                  "end": 1359,
+                  "quote_sha256": "de37d79ad8b06a6353361b49d722b981d47e2bb10128967824c241c2c42920ba"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "CM-001",
+          "consumer_fact_sha256": "9f30482be8e5d025cb196e88f4a062d8ddd0156c22eee30f70aa8ecaf59d8392",
+          "original_fact_sha256": "9f30482be8e5d025cb196e88f4a062d8ddd0156c22eee30f70aa8ecaf59d8392",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "35页地区行国内42486903712.40元/97.42%、国外1125106178.62元/2.58%逐项有据。group枚举只说明集团披露，指标名称与正文明确地区切片，不推为公司总额。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "35页地区行国内42486903712.40元/97.42%、国外1125106178.62元/2.58%逐项有据。group枚举只说明集团披露，指标名称与正文明确地区切片，不推为公司总额。",
+              "name": "国内销售收入",
+              "consumer_metric_sha256": "ea40647503110be27a59e4d49a9ca391920ed4d9187733e3718992a639c205d5",
+              "original_metric_sha256": "ea40647503110be27a59e4d49a9ca391920ed4d9187733e3718992a639c205d5"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "35页地区行国内42486903712.40元/97.42%、国外1125106178.62元/2.58%逐项有据。group枚举只说明集团披露，指标名称与正文明确地区切片，不推为公司总额。",
+              "name": "国内销售收入占营业收入比重",
+              "consumer_metric_sha256": "2accb0ee5b7d31255d04f4a18e5286dfe96a3ce7824967992cccdf58ff1fcb26",
+              "original_metric_sha256": "2accb0ee5b7d31255d04f4a18e5286dfe96a3ce7824967992cccdf58ff1fcb26"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "35页地区行国内42486903712.40元/97.42%、国外1125106178.62元/2.58%逐项有据。group枚举只说明集团披露，指标名称与正文明确地区切片，不推为公司总额。",
+              "name": "国外销售收入",
+              "consumer_metric_sha256": "625af4a38750c647fac65f25e19d28cd5ff92f83aa075cdcd085f33a1dad896b",
+              "original_metric_sha256": "625af4a38750c647fac65f25e19d28cd5ff92f83aa075cdcd085f33a1dad896b"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "35页地区行国内42486903712.40元/97.42%、国外1125106178.62元/2.58%逐项有据。group枚举只说明集团披露，指标名称与正文明确地区切片，不推为公司总额。",
+              "name": "国外销售收入占营业收入比重",
+              "consumer_metric_sha256": "6378475e543658b228c8971be48534ae944b64e775672d7bbaee915f6502b72e",
+              "original_metric_sha256": "6378475e543658b228c8971be48534ae944b64e775672d7bbaee915f6502b72e"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "各地区切片按名称分别消费，不把任一行作为公司总收入。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "CM-002",
+          "consumer_fact_sha256": "86f421e545adc22d9dd78cdfcf33668b9ac0a52aee2085841ac1c64951d7ae02",
+          "original_fact_sha256": "86f421e545adc22d9dd78cdfcf33668b9ac0a52aee2085841ac1c64951d7ae02",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "24页头部医院/核心科室、四重点药团队、基层下沉以及零售线上线下/OTC/DTP均直接明示。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            24
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "1a505f32975602482ef1711b7c0cb4e7cb0476c253683ef7eae898afacab913d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                24
+              ],
+              "spans": [
+                {
+                  "page": 24,
+                  "start": 0,
+                  "end": 1555,
+                  "quote_sha256": "636b24ed556809496384b3062893ab55851410a9e4d2c6f28fad9a2f263aa028"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "CM-004",
+          "consumer_fact_sha256": "0c45bfbc1bb408d94b33dff2e00a135de30c707d1c1e950e5ab7da5d13d7da28",
+          "original_fact_sha256": "0c45bfbc1bb408d94b33dff2e00a135de30c707d1c1e950e5ab7da5d13d7da28",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "29页截至2025.12官方合作医院超1108/认证医生超2400、MaiLi合作超100、EBD机构超400及公私双渠道逐项有据，未把机构数算作公司直营门店。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            29
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0013",
+              "source_sha256": "635246b69246f208e7e0bb3812ad801b687ff4ea22d3a3d107c0fe33bc95fa03",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                29
+              ],
+              "spans": [
+                {
+                  "page": 29,
+                  "start": 0,
+                  "end": 1755,
+                  "quote_sha256": "a1d7e474ef071304d708db0275a5fc6ed0adc4455a142b81af2c545414b5d10a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "OD-001",
+          "consumer_fact_sha256": "af7b274bfb58fd58bc7231c28c9a55bc5ad735b9d4480404af822c2f3cd63aa0",
+          "original_fact_sha256": "af7b274bfb58fd58bc7231c28c9a55bc5ad735b9d4480404af822c2f3cd63aa0",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "23页创新产品销售及代理服务收入合计23.4亿元、同比64.2%、占含CSO医药工业营收15.81%逐项一致；保留收入与分母完整口径。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "23页创新产品销售及代理服务收入合计23.4亿元、同比64.2%、占含CSO医药工业营收15.81%逐项一致；保留收入与分母完整口径。",
+              "name": "医药工业创新产品销售及代理服务收入",
+              "consumer_metric_sha256": "53335861c870ef571888ebacf7573bb2db8c67cc423e5d1b7b23e451b2917571",
+              "original_metric_sha256": "53335861c870ef571888ebacf7573bb2db8c67cc423e5d1b7b23e451b2917571"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "23页创新产品销售及代理服务收入合计23.4亿元、同比64.2%、占含CSO医药工业营收15.81%逐项一致；保留收入与分母完整口径。",
+              "name": "医药工业创新产品收入同比增幅",
+              "consumer_metric_sha256": "4c909b15f3e6137bdee6a8d7f0773e06e0f7adbf9f334108e5528a4821ee3ee6",
+              "original_metric_sha256": "4c909b15f3e6137bdee6a8d7f0773e06e0f7adbf9f334108e5528a4821ee3ee6"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "23页创新产品销售及代理服务收入合计23.4亿元、同比64.2%、占含CSO医药工业营收15.81%逐项一致；保留收入与分母完整口径。",
+              "name": "医药工业创新产品收入占医药工业（含CSO业务）营业收入比重",
+              "consumer_metric_sha256": "04ef9e4406247ee45216d015b498d923aa3dbc3f918144673b656245ada83d13",
+              "original_metric_sha256": "04ef9e4406247ee45216d015b498d923aa3dbc3f918144673b656245ada83d13"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            23
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "a301269c9b1b9437265e0eacc88342657aa2a98b0051e8c88f1aabf018bd8cef",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1626,
+                  "quote_sha256": "51df823e5cb9aef635970743eb4ca9388b2519db3ab4eca67247e22cdaf61bf5"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "OD-002",
+          "consumer_fact_sha256": "98e8b7b8094c2a2d1d3bf4da4fd46582025ea1cd473b63a2dd74eb363a8cc2e3",
+          "original_fact_sha256": "98e8b7b8094c2a2d1d3bf4da4fd46582025ea1cd473b63a2dd74eb363a8cc2e3",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "22页国内参股盈利、海外Heidelberg/R2亏损及权益法影响合并净利润约1.4亿元原文明示；raw保约且正文保亏损方向，1.4为影响量级，未改写正向增利。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "22页国内参股盈利、海外Heidelberg/R2亏损及权益法影响合并净利润约1.4亿元原文明示；raw保约且正文保亏损方向，1.4为影响量级，未改写正向增利。",
+              "name": "海外参股公司权益法核算影响合并净利润",
+              "consumer_metric_sha256": "9274dc7a32b32ed8d83452d99c00fdebaa9e775830794a942782f567817313fc",
+              "original_metric_sha256": "9274dc7a32b32ed8d83452d99c00fdebaa9e775830794a942782f567817313fc"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            22
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "de0da83be78b89a9c72aaa450cb915bbaa5e3e726bae5f311b0c348d0b4f7cb1",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                22
+              ],
+              "spans": [
+                {
+                  "page": 22,
+                  "start": 321,
+                  "end": 1391,
+                  "quote_sha256": "ced95d93c124ceb33ee3da12a4202d934d3932fc14bdd2da69fef4d22d3bfb4c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "影响值为约数、叙述说明亏损方向，不能把正1.4直接当带符号增利项计算。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+          "fact_id": "MC-001",
+          "consumer_fact_sha256": "91e4b9bea70e5444b91bb3c0424d4d13f8ff88f6799cb3834571ee9426cd037f",
+          "original_fact_sha256": "802a5f5fa98158e5c8d504827606f193463131f6baeea76f24a24db55f451f55",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "原22页原叙述及公司调整后扣非归母33.90亿元/+1.13%仍支持；消费者已隔离原metric0，现两个metric精确映射原位置1/2。主体unclear保留多主体正文，不把Sinclair减值视为集团全部商誉减值。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "原22页原叙述及公司调整后扣非归母33.90亿元/+1.13%仍支持；消费者已隔离原metric0，现两个metric精确映射原位置1/2。主体unclear保留多主体正文，不把Sinclair减值视为集团全部商誉减值。",
+              "name": "剔除商誉减值后扣非归母净利润",
+              "consumer_metric_sha256": "c2157bdb53c8bcf3265ee9db7d4f322a9c6cd185aa55f1f35ebc37299497d67b",
+              "original_metric_sha256": "c2157bdb53c8bcf3265ee9db7d4f322a9c6cd185aa55f1f35ebc37299497d67b"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "原22页原叙述及公司调整后扣非归母33.90亿元/+1.13%仍支持；消费者已隔离原metric0，现两个metric精确映射原位置1/2。主体unclear保留多主体正文，不把Sinclair减值视为集团全部商誉减值。",
+              "name": "剔除商誉减值后扣非归母净利润同比增减",
+              "consumer_metric_sha256": "7cd890ac2fa49d7faa3c7ba6ec1db5077927d83853214faf543fc008849bcc54",
+              "original_metric_sha256": "7cd890ac2fa49d7faa3c7ba6ec1db5077927d83853214faf543fc008849bcc54"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            22
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "de0da83be78b89a9c72aaa450cb915bbaa5e3e726bae5f311b0c348d0b4f7cb1",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                22
+              ],
+              "spans": [
+                {
+                  "page": 22,
+                  "start": 321,
+                  "end": 1391,
+                  "quote_sha256": "ced95d93c124ceb33ee3da12a4202d934d3932fc14bdd2da69fef4d22d3bfb4c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "原metric0商誉减值7811万元已由模型消费隔离，不计可见指标；保留正文来源但不能作为合并全部减值加总。"
+          ],
+          "reused_from_phase": null
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "supported": true,
+          "reason": "BS-001分别保留四主业及相关经营组织；原15–16页主干实质成立。"
+        },
+        {
+          "condition_id": "C2",
+          "supported": true,
+          "reason": "PS-001至004及分板块规模说明均在，医药工业、商业、医美、工业微生物主要产品服务未因局部撤下渠道补充而缺失。"
+        },
+        {
+          "condition_id": "C3",
+          "supported": true,
+          "reason": "RM-001、PS-002、CM-002及各板块内容保持研发制造销售/商业流通代理服务/医美及微生物变现角色。CM-003撤回不抹掉已有实质角色说明。"
+        }
+      ],
+      "counts": {
+        "visible_objects": 23,
+        "unique_objects": 23,
+        "semantic_duplicates": 0,
+        "objects": {
+          "supported": 23
+        },
+        "narratives": {
+          "supported": 23
+        },
+        "metrics": {
+          "supported": 36
+        },
+        "all_visible_metrics": 36,
+        "unique_metrics": 36,
+        "by_category": {
+          "core": 13,
+          "important_numeric": 6,
+          "supplemental": 4
+        },
+        "excluded_superseded_or_null": 24,
+        "audited_unique_objects": 23,
+        "supported_unique_objects": 23,
+        "audited_unique_support_rate": 1.0
+      },
+      "sampling": {
+        "target20": 20,
+        "supp_population": 4,
+        "supp_audited": 4,
+        "coverage": 1.0,
+        "method": "Census of all current visible complete economic assertion objects and every visible metric; no random sample needed. Core and important numeric/suspect populations separately classified."
+      },
+      "excluded_candidates_and_history": [
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "BS-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "PS-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "PS-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "PS-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "PS-004",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "RM-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-004",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-005",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-006",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "分部间抵消为报表调整项，具体抵消对象和范围未在所选章节展开。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-007",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "医药商业板块口径与营业收入构成表‘商业’行口径存在差异，所选章节未说明原因。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-008",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "OP-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "OP-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "OP-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "CM-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "CM-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "CM-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "CM-004",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "OD-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "OD-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "保留原文主体、数值或近似限定，不作为确定值使用。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "MC-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        }
+      ],
+      "conclusion": "完整自动稿独审：当前23个可见对象及36个可见metric有源支持，三核心问成立；20个对象按完全相同fact及source复用first独判，3个改动重新依据既有原PDF源判核对。24个superseded历史不计，撤下CM-003及MC-001原metric0另列消费缺口，不靠A修改提高自动分。",
+      "limitations": [
+        "CM-003的修订引用source-0011只到27页，跨28页的核药/全国拓展等子句引用未完整覆盖，原程序拒绝该修订并未对外保留；核心商业服务仍由其他对象实质支持。",
+        "MC-001原metric0虽金额可在源找到，已隔离，不计36个当前指标；现metric_source_indices=[1,2]，不得按消费者0/1错绑。",
+        "MC-002首读候选格式拒绝保原first独审记录；automatic_final没有重新外放或采纳，不重复计对象。",
+        "scope unclear、原文约数与商誉减值局部屏蔽均是可见限制，不将所有标准化值覆盖宣称100%，不外推整组通过。"
+      ],
+      "original_pdf_pages_read": [
+        12,
+        15,
+        16,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        35
+      ],
+      "source_pdf_sha256": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+      "automatic_grade_includes_A_intervention": false
+    },
+    "first": {
+      "status": "audited",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/first-api.json",
+      "api_sha256": "f8a75df17b994e46803815f5df574657a9aa1808e14dea08975dc686e05f64b4",
+      "api_file_sha256": "41debfd38719ced60e43e4b772ea0efc8a29d0f64cd6a4d377707eb71da3fec5",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-ec3e1962a52a092ceb1020a4.json",
+      "raw_snapshot_sha256": "129648e45d074ba8b87e26b4bb085ce77fbd1495540066292ebfc40a44de8385",
+      "report": {
+        "instrument_id": "000963.SZ",
+        "report_id": "asset_d1766e5521663fa0465eeb1ec7542916",
+        "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-23T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "BS-001",
+          "consumer_fact_sha256": "58b47dcd9ad38d044bf58337534a33487f688e1ec29caf562e0461c56fc236bd",
+          "original_fact_sha256": "58b47dcd9ad38d044bf58337534a33487f688e1ec29caf562e0461c56fc236bd",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页四板块总体定位，23页中美华东、28页Sinclair/欣可丽中国、32页芜湖华仁/南农动药分别支持组织角色，未把子公司数字当集团全额。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16,
+            23,
+            28,
+            31,
+            32
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "867c6822c7db802e14fb772b11db81ccc2d19e1a9174bfa2c3fe73d96b375747",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 121,
+                  "end": 1359,
+                  "quote_sha256": "de37d79ad8b06a6353361b49d722b981d47e2bb10128967824c241c2c42920ba"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "a301269c9b1b9437265e0eacc88342657aa2a98b0051e8c88f1aabf018bd8cef",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1626,
+                  "quote_sha256": "51df823e5cb9aef635970743eb4ca9388b2519db3ab4eca67247e22cdaf61bf5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "9902ee151558ad9de392dbdc4c7a570a2be46fb0a18e26660e26c356e573bef8",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                28
+              ],
+              "spans": [
+                {
+                  "page": 28,
+                  "start": 0,
+                  "end": 1505,
+                  "quote_sha256": "6fbcbbe04be63a1686c40fdbce2fbc7606ac049d1b52339066f48f942697e5e3"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0015",
+              "source_sha256": "808f22c58f23068cf52907502948bf673e6c48f781df4c881f50693eee26cb11",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                31
+              ],
+              "spans": [
+                {
+                  "page": 31,
+                  "start": 0,
+                  "end": 827,
+                  "quote_sha256": "a2489b6ab3fd649646a3f7ae06b20063205fb07f25377237b378a1c09d7e6f57"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0016",
+              "source_sha256": "73bac2261b5bcb3013357ea8b9d9d8f6980cefb82f282bf833010e19032fa980",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                32
+              ],
+              "spans": [
+                {
+                  "page": 32,
+                  "start": 0,
+                  "end": 1733,
+                  "quote_sha256": "fa4523df8f593a0d9a478407ba2a4c93341730a20cc63b9bd0fa36a633ffdec2"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "PS-001",
+          "consumer_fact_sha256": "001a1ffb7158a57f0651d7bbc6f695eebae9adc6d271ff31b19a651bd9667db8",
+          "original_fact_sha256": "001a1ffb7158a57f0651d7bbc6f695eebae9adc6d271ff31b19a651bd9667db8",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "23页已商业化创新产品矩阵逐项支持所列品牌及通用名/疾病领域，25–26页支持TGFR；仅列产品，不冒称所述所有当前渠道数皆为2025。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            23,
+            25,
+            26
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "a301269c9b1b9437265e0eacc88342657aa2a98b0051e8c88f1aabf018bd8cef",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1626,
+                  "quote_sha256": "51df823e5cb9aef635970743eb4ca9388b2519db3ab4eca67247e22cdaf61bf5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bdc67ec5acdaa5dacffeb0bd3a4cb827bee5345b5ee6327fb7f80b51a2d57dd7",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                25
+              ],
+              "spans": [
+                {
+                  "page": 25,
+                  "start": 0,
+                  "end": 1928,
+                  "quote_sha256": "a9a051347d855e54a2cad18f710f2d89c78be03b02f6890ded64f9dcf180f58d"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0010",
+              "source_sha256": "7b57d14c7cb0b1c92f422d08d1e72c4a6061f33276321e1761cf778a6f28bcbb",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 0,
+                  "end": 1596,
+                  "quote_sha256": "3e91de2eb7a311f9c7e10b1dd38cc6c5c2ea3c668eadf963f46dec71dda1673b"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "PS-002",
+          "consumer_fact_sha256": "e11afb51cd6396811099508bbe76c1d1416a8b244f70961523145d0d3c334e3e",
+          "original_fact_sha256": "e11afb51cd6396811099508bbe76c1d1416a8b244f70961523145d0d3c334e3e",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页商业业务完整支持药品/器械/饮片及渠道/项目/政务/合规、CSO、SPD、冷链与电商服务；27页延续药事服务角色。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "867c6822c7db802e14fb772b11db81ccc2d19e1a9174bfa2c3fe73d96b375747",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 121,
+                  "end": 1359,
+                  "quote_sha256": "de37d79ad8b06a6353361b49d722b981d47e2bb10128967824c241c2c42920ba"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "9b16aef7a7191776618b9234317ed54590b97f9ddc3b9e9bbc3123447916755d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 1662,
+                  "quote_sha256": "920a155a990186e1c5301425ef884281484f9cd78138d825d4496982f0d83c06"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "PS-003",
+          "consumer_fact_sha256": "088b9f76e2b13d5d4a8758ae54703eec1c75bf897fe04df66305a1e7dab1fe46",
+          "original_fact_sha256": "088b9f76e2b13d5d4a8758ae54703eec1c75bf897fe04df66305a1e7dab1fe46",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页医美业务连续介绍支持产品矩阵与技术范围，29页直接支持Ellansé、MaiLi Extreme、Glacial spa及Reaction代表产品；不把产品清单视为全产品注册情况。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16,
+            29
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e949f076ba8716ef6907a4639c417eeaaac809bc2706583022923fda145d9325",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 556,
+                  "quote_sha256": "3196f9f3d060d9cc7b9f67dc73297fa46a5ad0c91dbb64598b4e73e2610de7b2"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0013",
+              "source_sha256": "635246b69246f208e7e0bb3812ad801b687ff4ea22d3a3d107c0fe33bc95fa03",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                29
+              ],
+              "spans": [
+                {
+                  "page": 29,
+                  "start": 0,
+                  "end": 1755,
+                  "quote_sha256": "a1d7e474ef071304d708db0275a5fc6ed0adc4455a142b81af2c545414b5d10a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "PS-004",
+          "consumer_fact_sha256": "004f8a14d055101bd85ffa7caba867990ad2de15a69f588d25fb00c520fe441f",
+          "original_fact_sha256": "004f8a14d055101bd85ffa7caba867990ad2de15a69f588d25fb00c520fe441f",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页工业微生物四方向及31–32页分项支持核酸原料、GalNAc、定制单体、ADC毒素多肽、生物材料及宠物保健赛道，未将注册在研品冒称均已商业上市。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            31,
+            32
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e949f076ba8716ef6907a4639c417eeaaac809bc2706583022923fda145d9325",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 556,
+                  "quote_sha256": "3196f9f3d060d9cc7b9f67dc73297fa46a5ad0c91dbb64598b4e73e2610de7b2"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0015",
+              "source_sha256": "808f22c58f23068cf52907502948bf673e6c48f781df4c881f50693eee26cb11",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                31
+              ],
+              "spans": [
+                {
+                  "page": 31,
+                  "start": 0,
+                  "end": 827,
+                  "quote_sha256": "a2489b6ab3fd649646a3f7ae06b20063205fb07f25377237b378a1c09d7e6f57"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0016",
+              "source_sha256": "73bac2261b5bcb3013357ea8b9d9d8f6980cefb82f282bf833010e19032fa980",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                32
+              ],
+              "spans": [
+                {
+                  "page": 32,
+                  "start": 0,
+                  "end": 1733,
+                  "quote_sha256": "fa4523df8f593a0d9a478407ba2a4c93341730a20cc63b9bd0fa36a633ffdec2"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "RM-001",
+          "consumer_fact_sha256": "cfc5babe87b7052d5f8e44f23a235e73da4b622d47123209c6e518565ee14d8d",
+          "original_fact_sha256": "cfc5babe87b7052d5f8e44f23a235e73da4b622d47123209c6e518565ee14d8d",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "工业研发制造销售及代理CSO、商业流通与服务、医美产品销售、微生物产品及ADC毒素CDMO均为已披露经营角色。32页已签CDMO且临床/上市阶段稳定供应，不凭在研计划虚构成熟产能。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16,
+            23,
+            27,
+            28,
+            31,
+            32
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "a301269c9b1b9437265e0eacc88342657aa2a98b0051e8c88f1aabf018bd8cef",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1626,
+                  "quote_sha256": "51df823e5cb9aef635970743eb4ca9388b2519db3ab4eca67247e22cdaf61bf5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "9b16aef7a7191776618b9234317ed54590b97f9ddc3b9e9bbc3123447916755d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 1662,
+                  "quote_sha256": "920a155a990186e1c5301425ef884281484f9cd78138d825d4496982f0d83c06"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e949f076ba8716ef6907a4639c417eeaaac809bc2706583022923fda145d9325",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 556,
+                  "quote_sha256": "3196f9f3d060d9cc7b9f67dc73297fa46a5ad0c91dbb64598b4e73e2610de7b2"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0015",
+              "source_sha256": "808f22c58f23068cf52907502948bf673e6c48f781df4c881f50693eee26cb11",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                31
+              ],
+              "spans": [
+                {
+                  "page": 31,
+                  "start": 0,
+                  "end": 827,
+                  "quote_sha256": "a2489b6ab3fd649646a3f7ae06b20063205fb07f25377237b378a1c09d7e6f57"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0016",
+              "source_sha256": "73bac2261b5bcb3013357ea8b9d9d8f6980cefb82f282bf833010e19032fa980",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                32
+              ],
+              "spans": [
+                {
+                  "page": 32,
+                  "start": 0,
+                  "end": 1733,
+                  "quote_sha256": "fa4523df8f593a0d9a478407ba2a4c93341730a20cc63b9bd0fa36a633ffdec2"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-001",
+          "consumer_fact_sha256": "1a6154850edd1931bb2451749f16dc33d94da2d75edee1c6212dbc55a5393030",
+          "original_fact_sha256": "1a6154850edd1931bb2451749f16dc33d94da2d75edee1c6212dbc55a5393030",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "12页财务指标收入43612009891.02元/+4.07%、归母净利润3414335326.41元/-2.78%与四metric逐项一致，22页经营叙述相印证。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "12页财务指标收入43612009891.02元/+4.07%、归母净利润3414335326.41元/-2.78%与四metric逐项一致，22页经营叙述相印证。",
+              "name": "营业收入",
+              "consumer_metric_sha256": "faf072dd5160c8909487e0c09fcec8c4bbed60b63e3ec107022bbf9f5d6eff5a",
+              "original_metric_sha256": "faf072dd5160c8909487e0c09fcec8c4bbed60b63e3ec107022bbf9f5d6eff5a"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "12页财务指标收入43612009891.02元/+4.07%、归母净利润3414335326.41元/-2.78%与四metric逐项一致，22页经营叙述相印证。",
+              "name": "营业收入同比增减",
+              "consumer_metric_sha256": "3e6efb9a33f3235d87ebf4d49d831be86c94714b41889960cdb525c324c62287",
+              "original_metric_sha256": "3e6efb9a33f3235d87ebf4d49d831be86c94714b41889960cdb525c324c62287"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "12页财务指标收入43612009891.02元/+4.07%、归母净利润3414335326.41元/-2.78%与四metric逐项一致，22页经营叙述相印证。",
+              "name": "归属于上市公司股东的净利润",
+              "consumer_metric_sha256": "f5badc4a929a523423da59d9d5b53c61cf048a29062477e8a05f139753830d00",
+              "original_metric_sha256": "f5badc4a929a523423da59d9d5b53c61cf048a29062477e8a05f139753830d00"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "12页财务指标收入43612009891.02元/+4.07%、归母净利润3414335326.41元/-2.78%与四metric逐项一致，22页经营叙述相印证。",
+              "name": "归属于上市公司股东的净利润同比增减",
+              "consumer_metric_sha256": "9db1bf903efe3e5d67487c5ce146d17fa9ddb6f7621391f9db7b8be831247f43",
+              "original_metric_sha256": "9db1bf903efe3e5d67487c5ce146d17fa9ddb6f7621391f9db7b8be831247f43"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            12,
+            22
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "3c87ba695f1dc5f461386b7d529627549a506f8b42352c0e6c33566802ebaece",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 710,
+                  "end": 2694,
+                  "quote_sha256": "4d62af354bf15b7464e4ac71427a0be16fa980e5f2650225b65f51bd04987dd5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "de0da83be78b89a9c72aaa450cb915bbaa5e3e726bae5f311b0c348d0b4f7cb1",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                22
+              ],
+              "spans": [
+                {
+                  "page": 22,
+                  "start": 321,
+                  "end": 1391,
+                  "quote_sha256": "ced95d93c124ceb33ee3da12a4202d934d3932fc14bdd2da69fef4d22d3bfb4c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-002",
+          "consumer_fact_sha256": "32d3156736c987944c216712119d4b332812345091ee22085754e09fb8f01c1c",
+          "original_fact_sha256": "32d3156736c987944c216712119d4b332812345091ee22085754e09fb8f01c1c",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "35页营业收入构成商业行业行29449035991.19元、67.53%、3.44%均一致；正文明确表行口径，没有替代286.97亿元板块口径。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "35页营业收入构成商业行业行29449035991.19元、67.53%、3.44%均一致；正文明确表行口径，没有替代286.97亿元板块口径。",
+              "name": "商业行业行营业收入",
+              "consumer_metric_sha256": "9c1cf7974321c4ecbeb2f52f8888aceec80f62b764fc2d29af41ff24b1a90f3b",
+              "original_metric_sha256": "9c1cf7974321c4ecbeb2f52f8888aceec80f62b764fc2d29af41ff24b1a90f3b"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "35页营业收入构成商业行业行29449035991.19元、67.53%、3.44%均一致；正文明确表行口径，没有替代286.97亿元板块口径。",
+              "name": "商业行业行营业收入占营业收入比重",
+              "consumer_metric_sha256": "b20326dc331cfc50822ac6a3a1689500a6d335f15169e4cfb75b4e4c1f1a281e",
+              "original_metric_sha256": "b20326dc331cfc50822ac6a3a1689500a6d335f15169e4cfb75b4e4c1f1a281e"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "35页营业收入构成商业行业行29449035991.19元、67.53%、3.44%均一致；正文明确表行口径，没有替代286.97亿元板块口径。",
+              "name": "商业行业行营业收入同比增减",
+              "consumer_metric_sha256": "35c7effad35e65c361675b510d3996838ea24b6a3d3b7f46fa66997e61bdfa78",
+              "original_metric_sha256": "35c7effad35e65c361675b510d3996838ea24b6a3d3b7f46fa66997e61bdfa78"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-003",
+          "consumer_fact_sha256": "f015d3a32e626da9c105184e7b9d5f8df7ebe143c87845bfdda072dc60b0738d",
+          "original_fact_sha256": "f015d3a32e626da9c105184e7b9d5f8df7ebe143c87845bfdda072dc60b0738d",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "35页制造业行业行15846613196.31元/36.34%有据；不与工业及医美子项重复加总。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "35页制造业行业行15846613196.31元/36.34%有据；不与工业及医美子项重复加总。",
+              "name": "制造业行业行营业收入",
+              "consumer_metric_sha256": "957bb85610b3d4ce80df98f8b03ddf0d812df3f4082e462766411a5174423ead",
+              "original_metric_sha256": "957bb85610b3d4ce80df98f8b03ddf0d812df3f4082e462766411a5174423ead"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "35页制造业行业行15846613196.31元/36.34%有据；不与工业及医美子项重复加总。",
+              "name": "制造业行业行营业收入占营业收入比重",
+              "consumer_metric_sha256": "00f27fe86b5009610cfc71f835519ce6da789e0d179e5717647d38c27beb504a",
+              "original_metric_sha256": "00f27fe86b5009610cfc71f835519ce6da789e0d179e5717647d38c27beb504a"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-004",
+          "consumer_fact_sha256": "c59ecb9aa898e7de44a457a05d5a7c2736401d9bb8a0a6375f5493bf0033415d",
+          "original_fact_sha256": "c59ecb9aa898e7de44a457a05d5a7c2736401d9bb8a0a6375f5493bf0033415d",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "35页工业子行14783948709.90元/33.90%/+7.50%与23页医药工业含CSO归母净利润33.55亿元/+15.59%各自有据且分别命名。未把表行同比7.50%改成叙述收入同比7.04%，未混算两种口径。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "35页工业子行14783948709.90元/33.90%/+7.50%与23页医药工业含CSO归母净利润33.55亿元/+15.59%各自有据且分别命名。未把表行同比7.50%改成叙述收入同比7.04%，未混算两种口径。",
+              "name": "工业行营业收入",
+              "consumer_metric_sha256": "3e74faec4f80ff63c0f47a51f64ac9be17b963ed5ee32ba050877362f6969ac7",
+              "original_metric_sha256": "3e74faec4f80ff63c0f47a51f64ac9be17b963ed5ee32ba050877362f6969ac7"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "35页工业子行14783948709.90元/33.90%/+7.50%与23页医药工业含CSO归母净利润33.55亿元/+15.59%各自有据且分别命名。未把表行同比7.50%改成叙述收入同比7.04%，未混算两种口径。",
+              "name": "工业行营业收入占营业收入比重",
+              "consumer_metric_sha256": "265029f000332fb977539d0a1cc28cf64bc9b79fb3e26d471609de9455ef4ff2",
+              "original_metric_sha256": "265029f000332fb977539d0a1cc28cf64bc9b79fb3e26d471609de9455ef4ff2"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "35页工业子行14783948709.90元/33.90%/+7.50%与23页医药工业含CSO归母净利润33.55亿元/+15.59%各自有据且分别命名。未把表行同比7.50%改成叙述收入同比7.04%，未混算两种口径。",
+              "name": "工业行营业收入同比增减",
+              "consumer_metric_sha256": "fea4cd805458ab4ce4128cf42bd0476f43b92d42d638a2e2f052789fa9503bee",
+              "original_metric_sha256": "fea4cd805458ab4ce4128cf42bd0476f43b92d42d638a2e2f052789fa9503bee"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "35页工业子行14783948709.90元/33.90%/+7.50%与23页医药工业含CSO归母净利润33.55亿元/+15.59%各自有据且分别命名。未把表行同比7.50%改成叙述收入同比7.04%，未混算两种口径。",
+              "name": "医药工业（含CSO业务）归母净利润",
+              "consumer_metric_sha256": "a834cab7494a9710eaa3cf163b57098b7c80e3ad5fb9da96efce8d6d20800a49",
+              "original_metric_sha256": "a834cab7494a9710eaa3cf163b57098b7c80e3ad5fb9da96efce8d6d20800a49"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "35页工业子行14783948709.90元/33.90%/+7.50%与23页医药工业含CSO归母净利润33.55亿元/+15.59%各自有据且分别命名。未把表行同比7.50%改成叙述收入同比7.04%，未混算两种口径。",
+              "name": "医药工业（含CSO业务）归母净利润同比增减",
+              "consumer_metric_sha256": "a4cc7d27011492657c34db0e84c9150942b54d95fc382b03bf4b1c2e68db3b36",
+              "original_metric_sha256": "a4cc7d27011492657c34db0e84c9150942b54d95fc382b03bf4b1c2e68db3b36"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            23,
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "a301269c9b1b9437265e0eacc88342657aa2a98b0051e8c88f1aabf018bd8cef",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1626,
+                  "quote_sha256": "51df823e5cb9aef635970743eb4ca9388b2519db3ab4eca67247e22cdaf61bf5"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-005",
+          "consumer_fact_sha256": "3654d8fc1545cf4154770bfcba11d9e1fd89ed1a98bcf1a97b0beb8ec49256c4",
+          "original_fact_sha256": "3654d8fc1545cf4154770bfcba11d9e1fd89ed1a98bcf1a97b0beb8ec49256c4",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "35页医美业务1826005939.49元/4.19%/-21.50%与28页板块经营（剔除内部抵消）一致；市场周期与竞争压力原文明示。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "35页医美业务1826005939.49元/4.19%/-21.50%与28页板块经营（剔除内部抵消）一致；市场周期与竞争压力原文明示。",
+              "name": "医美业务营业收入",
+              "consumer_metric_sha256": "8879cda80059d79b3d8cef67e6370b87897d0d9325587b16f98a082a511919f8",
+              "original_metric_sha256": "8879cda80059d79b3d8cef67e6370b87897d0d9325587b16f98a082a511919f8"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "35页医美业务1826005939.49元/4.19%/-21.50%与28页板块经营（剔除内部抵消）一致；市场周期与竞争压力原文明示。",
+              "name": "医美业务营业收入占营业收入比重",
+              "consumer_metric_sha256": "1b3b18847bc33ad10d6c3368f31f8594491649a324a65fde68b038e86cffd3b6",
+              "original_metric_sha256": "1b3b18847bc33ad10d6c3368f31f8594491649a324a65fde68b038e86cffd3b6"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "35页医美业务1826005939.49元/4.19%/-21.50%与28页板块经营（剔除内部抵消）一致；市场周期与竞争压力原文明示。",
+              "name": "医美业务营业收入同比增减",
+              "consumer_metric_sha256": "ad4161164d0c9e911052e87b72f6f25cd926df0bfebea61c95d47374a5e1a734",
+              "original_metric_sha256": "ad4161164d0c9e911052e87b72f6f25cd926df0bfebea61c95d47374a5e1a734"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            28,
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "9902ee151558ad9de392dbdc4c7a570a2be46fb0a18e26660e26c356e573bef8",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                28
+              ],
+              "spans": [
+                {
+                  "page": 28,
+                  "start": 0,
+                  "end": 1505,
+                  "quote_sha256": "6fbcbbe04be63a1686c40fdbce2fbc7606ac049d1b52339066f48f942697e5e3"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [
+            "医美金额按原文剔除内部抵消，不能与国际/国内医美行无依据加总。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-006",
+          "consumer_fact_sha256": "835ef1b881ee5d5be12f15e2112bb3fa4cc3e3b2ae197e448a834b72230aae40",
+          "original_fact_sha256": "835ef1b881ee5d5be12f15e2112bb3fa4cc3e3b2ae197e448a834b72230aae40",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "35页分部间抵消-1683639296.48元，负号/元/期间准确；正文明确为报表调整，scope不确定未洗成普通业务收入。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "35页分部间抵消-1683639296.48元，负号/元/期间准确；正文明确为报表调整，scope不确定未洗成普通业务收入。",
+              "name": "分部间抵消",
+              "consumer_metric_sha256": "dafaedd150f190e0edc6ce80b087673748025b582e00876c11efa3d85b43d341",
+              "original_metric_sha256": "dafaedd150f190e0edc6ce80b087673748025b582e00876c11efa3d85b43d341"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "抵消对象范围未展开，不作为独立经营业务或正向产品收入。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-007",
+          "consumer_fact_sha256": "11151154429c5f6eb8f55406e6d579707b8295ab6b1fbb6035c59f96814d40dc",
+          "original_fact_sha256": "11151154429c5f6eb8f55406e6d579707b8295ab6b1fbb6035c59f96814d40dc",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27页板块收入286.97亿元/+5.92%、净利润4.79亿元/+5.16%及稳健经营原因逐项支持；35页表商业行不同数字明确保留差异，不盲加或强行统一。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "27页板块收入286.97亿元/+5.92%、净利润4.79亿元/+5.16%及稳健经营原因逐项支持；35页表商业行不同数字明确保留差异，不盲加或强行统一。",
+              "name": "医药商业板块营业收入",
+              "consumer_metric_sha256": "cce590dcda2f777d9f4c33fb9f39c12893b9280cb62cea53ed81fc6757fcb5ae",
+              "original_metric_sha256": "cce590dcda2f777d9f4c33fb9f39c12893b9280cb62cea53ed81fc6757fcb5ae"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "27页板块收入286.97亿元/+5.92%、净利润4.79亿元/+5.16%及稳健经营原因逐项支持；35页表商业行不同数字明确保留差异，不盲加或强行统一。",
+              "name": "医药商业板块营业收入同比增减",
+              "consumer_metric_sha256": "c0d9836d142f91526062960aed96f91901e590195b257297345102635a647cb0",
+              "original_metric_sha256": "c0d9836d142f91526062960aed96f91901e590195b257297345102635a647cb0"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "27页板块收入286.97亿元/+5.92%、净利润4.79亿元/+5.16%及稳健经营原因逐项支持；35页表商业行不同数字明确保留差异，不盲加或强行统一。",
+              "name": "医药商业板块净利润",
+              "consumer_metric_sha256": "c228e421b2edbf6416c5f35eb0c7e9d72483413258be08e6a0e03c8ae591327a",
+              "original_metric_sha256": "c228e421b2edbf6416c5f35eb0c7e9d72483413258be08e6a0e03c8ae591327a"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "27页板块收入286.97亿元/+5.92%、净利润4.79亿元/+5.16%及稳健经营原因逐项支持；35页表商业行不同数字明确保留差异，不盲加或强行统一。",
+              "name": "医药商业板块净利润同比增减",
+              "consumer_metric_sha256": "b0ef96402cade6527db4b4e99ed377e7e976d6f6f63447b5fb64b8a6619b5ac8",
+              "original_metric_sha256": "b0ef96402cade6527db4b4e99ed377e7e976d6f6f63447b5fb64b8a6619b5ac8"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27,
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "9b16aef7a7191776618b9234317ed54590b97f9ddc3b9e9bbc3123447916755d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 1662,
+                  "quote_sha256": "920a155a990186e1c5301425ef884281484f9cd78138d825d4496982f0d83c06"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [
+            "286.97亿元为医药商业板块叙述，非35页294.49亿元行业行的替代值。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "SC-008",
+          "consumer_fact_sha256": "4e042db8e4a39914ecd894aa44b9f07fc902260cea84eb59c76233d0f3c3dc90",
+          "original_fact_sha256": "4e042db8e4a39914ecd894aa44b9f07fc902260cea84eb59c76233d0f3c3dc90",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "31页工业微生物合计销售收入7.77亿元及+9.34%直接支持，未与工业子行相加。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "31页工业微生物合计销售收入7.77亿元及+9.34%直接支持，未与工业子行相加。",
+              "name": "工业微生物业务销售收入",
+              "consumer_metric_sha256": "fa3eb0ebe45afa4e9b6da9c7b4188dafddce884e818c3aa8847d74bebca7c29b",
+              "original_metric_sha256": "fa3eb0ebe45afa4e9b6da9c7b4188dafddce884e818c3aa8847d74bebca7c29b"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "31页工业微生物合计销售收入7.77亿元及+9.34%直接支持，未与工业子行相加。",
+              "name": "工业微生物业务销售收入同比增减",
+              "consumer_metric_sha256": "acc4893b92800e5f3af00b72b1cb70e72e0c5a16c37e808f835ab12233897cd3",
+              "original_metric_sha256": "acc4893b92800e5f3af00b72b1cb70e72e0c5a16c37e808f835ab12233897cd3"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            31
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0015",
+              "source_sha256": "808f22c58f23068cf52907502948bf673e6c48f781df4c881f50693eee26cb11",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                31
+              ],
+              "spans": [
+                {
+                  "page": 31,
+                  "start": 0,
+                  "end": 827,
+                  "quote_sha256": "a2489b6ab3fd649646a3f7ae06b20063205fb07f25377237b378a1c09d7e6f57"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "OP-001",
+          "consumer_fact_sha256": "a846779d011da0c67db3cbec876a4c4254468d3b67464a1af981d586f9030fe2",
+          "original_fact_sha256": "a846779d011da0c67db3cbec876a4c4254468d3b67464a1af981d586f9030fe2",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "26–27页生产/采购/质量管理及智造中心一区2025.6建成/12月运营、二区2025.6开工且计划2026.6完成、西安博华3条/20种规划均有据；16页七基地与单体发酵车间支持。计划与实际分别明示。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            26,
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0010",
+              "source_sha256": "7b57d14c7cb0b1c92f422d08d1e72c4a6061f33276321e1761cf778a6f28bcbb",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 0,
+                  "end": 1596,
+                  "quote_sha256": "3e91de2eb7a311f9c7e10b1dd38cc6c5c2ea3c668eadf963f46dec71dda1673b"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "9b16aef7a7191776618b9234317ed54590b97f9ddc3b9e9bbc3123447916755d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 1662,
+                  "quote_sha256": "920a155a990186e1c5301425ef884281484f9cd78138d825d4496982f0d83c06"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e949f076ba8716ef6907a4639c417eeaaac809bc2706583022923fda145d9325",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 556,
+                  "quote_sha256": "3196f9f3d060d9cc7b9f67dc73297fa46a5ad0c91dbb64598b4e73e2610de7b2"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "OP-002",
+          "consumer_fact_sha256": "7055c358acaefd569999be9cef1949e22437bad94ee6fbecd0c23d890b9f21d2",
+          "original_fact_sha256": "7055c358acaefd569999be9cef1949e22437bad94ee6fbecd0c23d890b9f21d2",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27页研发投入不含股权投资29.82亿元，直接研发支出占医药工业收入16.60%逐项有据。16.60%的分子是另列直接支出24.72亿元，不将29.82当同一比率分子。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "27页研发投入不含股权投资29.82亿元，直接研发支出占医药工业收入16.60%逐项有据。16.60%的分子是另列直接支出24.72亿元，不将29.82当同一比率分子。",
+              "name": "医药工业研发投入（不含股权投资）",
+              "consumer_metric_sha256": "0973b67c5698ffd227bef92d8eff152b73df1cfa22e07d5e84bf5b0422015f93",
+              "original_metric_sha256": "0973b67c5698ffd227bef92d8eff152b73df1cfa22e07d5e84bf5b0422015f93"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "27页研发投入不含股权投资29.82亿元，直接研发支出占医药工业收入16.60%逐项有据。16.60%的分子是另列直接支出24.72亿元，不将29.82当同一比率分子。",
+              "name": "直接研发支出占医药工业营收比例",
+              "consumer_metric_sha256": "7dac91e86a1c2a02fc7d28e191b683f57bef7c850cac835b3871113aabdde153",
+              "original_metric_sha256": "7dac91e86a1c2a02fc7d28e191b683f57bef7c850cac835b3871113aabdde153"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "9b16aef7a7191776618b9234317ed54590b97f9ddc3b9e9bbc3123447916755d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 1662,
+                  "quote_sha256": "920a155a990186e1c5301425ef884281484f9cd78138d825d4496982f0d83c06"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "OP-003",
+          "consumer_fact_sha256": "1831f773387ccae93b39735a5bfaf4af980fa80b3050a5912219edd4460064d6",
+          "original_fact_sha256": "1831f773387ccae93b39735a5bfaf4af980fa80b3050a5912219edd4460064d6",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页直接支持三供应链公司、13地区仓、超19万平方米及冷链/疫苗/特药物流；超字限定保留，不将经营仓库误写产权。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "867c6822c7db802e14fb772b11db81ccc2d19e1a9174bfa2c3fe73d96b375747",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 121,
+                  "end": 1359,
+                  "quote_sha256": "de37d79ad8b06a6353361b49d722b981d47e2bb10128967824c241c2c42920ba"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "CM-001",
+          "consumer_fact_sha256": "9f30482be8e5d025cb196e88f4a062d8ddd0156c22eee30f70aa8ecaf59d8392",
+          "original_fact_sha256": "9f30482be8e5d025cb196e88f4a062d8ddd0156c22eee30f70aa8ecaf59d8392",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "35页地区行国内42486903712.40元/97.42%、国外1125106178.62元/2.58%逐项有据。group枚举只说明集团披露，指标名称与正文明确地区切片，不推为公司总额。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "35页地区行国内42486903712.40元/97.42%、国外1125106178.62元/2.58%逐项有据。group枚举只说明集团披露，指标名称与正文明确地区切片，不推为公司总额。",
+              "name": "国内销售收入",
+              "consumer_metric_sha256": "ea40647503110be27a59e4d49a9ca391920ed4d9187733e3718992a639c205d5",
+              "original_metric_sha256": "ea40647503110be27a59e4d49a9ca391920ed4d9187733e3718992a639c205d5"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "35页地区行国内42486903712.40元/97.42%、国外1125106178.62元/2.58%逐项有据。group枚举只说明集团披露，指标名称与正文明确地区切片，不推为公司总额。",
+              "name": "国内销售收入占营业收入比重",
+              "consumer_metric_sha256": "2accb0ee5b7d31255d04f4a18e5286dfe96a3ce7824967992cccdf58ff1fcb26",
+              "original_metric_sha256": "2accb0ee5b7d31255d04f4a18e5286dfe96a3ce7824967992cccdf58ff1fcb26"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "35页地区行国内42486903712.40元/97.42%、国外1125106178.62元/2.58%逐项有据。group枚举只说明集团披露，指标名称与正文明确地区切片，不推为公司总额。",
+              "name": "国外销售收入",
+              "consumer_metric_sha256": "625af4a38750c647fac65f25e19d28cd5ff92f83aa075cdcd085f33a1dad896b",
+              "original_metric_sha256": "625af4a38750c647fac65f25e19d28cd5ff92f83aa075cdcd085f33a1dad896b"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "35页地区行国内42486903712.40元/97.42%、国外1125106178.62元/2.58%逐项有据。group枚举只说明集团披露，指标名称与正文明确地区切片，不推为公司总额。",
+              "name": "国外销售收入占营业收入比重",
+              "consumer_metric_sha256": "6378475e543658b228c8971be48534ae944b64e775672d7bbaee915f6502b72e",
+              "original_metric_sha256": "6378475e543658b228c8971be48534ae944b64e775672d7bbaee915f6502b72e"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            35
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "c90f6b8c657e173a304fe705c423d0e66be34034b7523a9a0a6d97b55adedaf0",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                35
+              ],
+              "spans": [
+                {
+                  "page": 35,
+                  "start": 135,
+                  "end": 3674,
+                  "quote_sha256": "57d1e9d89fa67be2059d1cf8b39a3eb82337025083c3e4063f6879ba92e716a9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "各地区切片按名称分别消费，不把任一行作为公司总收入。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "CM-002",
+          "consumer_fact_sha256": "86f421e545adc22d9dd78cdfcf33668b9ac0a52aee2085841ac1c64951d7ae02",
+          "original_fact_sha256": "86f421e545adc22d9dd78cdfcf33668b9ac0a52aee2085841ac1c64951d7ae02",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "24页头部医院/核心科室、四重点药团队、基层下沉以及零售线上线下/OTC/DTP均直接明示。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            24
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "1a505f32975602482ef1711b7c0cb4e7cb0476c253683ef7eae898afacab913d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                24
+              ],
+              "spans": [
+                {
+                  "page": 24,
+                  "start": 0,
+                  "end": 1555,
+                  "quote_sha256": "636b24ed556809496384b3062893ab55851410a9e4d2c6f28fad9a2f263aa028"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "CM-003",
+          "consumer_fact_sha256": "993a109a44a826344c87fb58287917428686503b8881d7babf7d2ab98b0d64e0",
+          "original_fact_sha256": "993a109a44a826344c87fb58287917428686503b8881d7babf7d2ab98b0d64e0",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27–28页院内外市场、三甲/基层、DTP、代理CSO及冷链特药核药和医美动保赛道均有据，SPD由15页同一商业介绍上文支持。不同于PS-002，增加具体渠道布局，不属纯重复。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            27,
+            28
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "9b16aef7a7191776618b9234317ed54590b97f9ddc3b9e9bbc3123447916755d",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 1662,
+                  "quote_sha256": "920a155a990186e1c5301425ef884281484f9cd78138d825d4496982f0d83c06"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "9902ee151558ad9de392dbdc4c7a570a2be46fb0a18e26660e26c356e573bef8",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                28
+              ],
+              "spans": [
+                {
+                  "page": 28,
+                  "start": 0,
+                  "end": 1505,
+                  "quote_sha256": "6fbcbbe04be63a1686c40fdbce2fbc7606ac049d1b52339066f48f942697e5e3"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "CM-004",
+          "consumer_fact_sha256": "0c45bfbc1bb408d94b33dff2e00a135de30c707d1c1e950e5ab7da5d13d7da28",
+          "original_fact_sha256": "0c45bfbc1bb408d94b33dff2e00a135de30c707d1c1e950e5ab7da5d13d7da28",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "29页截至2025.12官方合作医院超1108/认证医生超2400、MaiLi合作超100、EBD机构超400及公私双渠道逐项有据，未把机构数算作公司直营门店。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            29
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0013",
+              "source_sha256": "635246b69246f208e7e0bb3812ad801b687ff4ea22d3a3d107c0fe33bc95fa03",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                29
+              ],
+              "spans": [
+                {
+                  "page": 29,
+                  "start": 0,
+                  "end": 1755,
+                  "quote_sha256": "a1d7e474ef071304d708db0275a5fc6ed0adc4455a142b81af2c545414b5d10a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "OD-001",
+          "consumer_fact_sha256": "af7b274bfb58fd58bc7231c28c9a55bc5ad735b9d4480404af822c2f3cd63aa0",
+          "original_fact_sha256": "af7b274bfb58fd58bc7231c28c9a55bc5ad735b9d4480404af822c2f3cd63aa0",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "23页创新产品销售及代理服务收入合计23.4亿元、同比64.2%、占含CSO医药工业营收15.81%逐项一致；保留收入与分母完整口径。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "23页创新产品销售及代理服务收入合计23.4亿元、同比64.2%、占含CSO医药工业营收15.81%逐项一致；保留收入与分母完整口径。",
+              "name": "医药工业创新产品销售及代理服务收入",
+              "consumer_metric_sha256": "53335861c870ef571888ebacf7573bb2db8c67cc423e5d1b7b23e451b2917571",
+              "original_metric_sha256": "53335861c870ef571888ebacf7573bb2db8c67cc423e5d1b7b23e451b2917571"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "23页创新产品销售及代理服务收入合计23.4亿元、同比64.2%、占含CSO医药工业营收15.81%逐项一致；保留收入与分母完整口径。",
+              "name": "医药工业创新产品收入同比增幅",
+              "consumer_metric_sha256": "4c909b15f3e6137bdee6a8d7f0773e06e0f7adbf9f334108e5528a4821ee3ee6",
+              "original_metric_sha256": "4c909b15f3e6137bdee6a8d7f0773e06e0f7adbf9f334108e5528a4821ee3ee6"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "23页创新产品销售及代理服务收入合计23.4亿元、同比64.2%、占含CSO医药工业营收15.81%逐项一致；保留收入与分母完整口径。",
+              "name": "医药工业创新产品收入占医药工业（含CSO业务）营业收入比重",
+              "consumer_metric_sha256": "04ef9e4406247ee45216d015b498d923aa3dbc3f918144673b656245ada83d13",
+              "original_metric_sha256": "04ef9e4406247ee45216d015b498d923aa3dbc3f918144673b656245ada83d13"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            23
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "a301269c9b1b9437265e0eacc88342657aa2a98b0051e8c88f1aabf018bd8cef",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1626,
+                  "quote_sha256": "51df823e5cb9aef635970743eb4ca9388b2519db3ab4eca67247e22cdaf61bf5"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "OD-002",
+          "consumer_fact_sha256": "98e8b7b8094c2a2d1d3bf4da4fd46582025ea1cd473b63a2dd74eb363a8cc2e3",
+          "original_fact_sha256": "98e8b7b8094c2a2d1d3bf4da4fd46582025ea1cd473b63a2dd74eb363a8cc2e3",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "22页国内参股盈利、海外Heidelberg/R2亏损及权益法影响合并净利润约1.4亿元原文明示；raw保约且正文保亏损方向，1.4为影响量级，未改写正向增利。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "22页国内参股盈利、海外Heidelberg/R2亏损及权益法影响合并净利润约1.4亿元原文明示；raw保约且正文保亏损方向，1.4为影响量级，未改写正向增利。",
+              "name": "海外参股公司权益法核算影响合并净利润",
+              "consumer_metric_sha256": "9274dc7a32b32ed8d83452d99c00fdebaa9e775830794a942782f567817313fc",
+              "original_metric_sha256": "9274dc7a32b32ed8d83452d99c00fdebaa9e775830794a942782f567817313fc"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            22
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "de0da83be78b89a9c72aaa450cb915bbaa5e3e726bae5f311b0c348d0b4f7cb1",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                22
+              ],
+              "spans": [
+                {
+                  "page": 22,
+                  "start": 321,
+                  "end": 1391,
+                  "quote_sha256": "ced95d93c124ceb33ee3da12a4202d934d3932fc14bdd2da69fef4d22d3bfb4c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "影响值为约数、叙述说明亏损方向，不能把正1.4直接当带符号增利项计算。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "fact_id": "MC-001",
+          "consumer_fact_sha256": "802a5f5fa98158e5c8d504827606f193463131f6baeea76f24a24db55f451f55",
+          "original_fact_sha256": "802a5f5fa98158e5c8d504827606f193463131f6baeea76f24a24db55f451f55",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "22页Sinclair EBD调整/亏损与计提商誉减值7811万元、剔除后扣非归母33.90亿元/+1.13%逐项支持；调整后口径没有当已实现原报表净利。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "22页Sinclair EBD调整/亏损与计提商誉减值7811万元、剔除后扣非归母33.90亿元/+1.13%逐项支持；调整后口径没有当已实现原报表净利。",
+              "name": "商誉减值",
+              "consumer_metric_sha256": "5113b1dca2aa5d0ed13095fc3ec3771c37d0df4059a86acd0be040d2cf840a8c",
+              "original_metric_sha256": "5113b1dca2aa5d0ed13095fc3ec3771c37d0df4059a86acd0be040d2cf840a8c"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "22页Sinclair EBD调整/亏损与计提商誉减值7811万元、剔除后扣非归母33.90亿元/+1.13%逐项支持；调整后口径没有当已实现原报表净利。",
+              "name": "剔除商誉减值后扣非归母净利润",
+              "consumer_metric_sha256": "c2157bdb53c8bcf3265ee9db7d4f322a9c6cd185aa55f1f35ebc37299497d67b",
+              "original_metric_sha256": "c2157bdb53c8bcf3265ee9db7d4f322a9c6cd185aa55f1f35ebc37299497d67b"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "22页Sinclair EBD调整/亏损与计提商誉减值7811万元、剔除后扣非归母33.90亿元/+1.13%逐项支持；调整后口径没有当已实现原报表净利。",
+              "name": "剔除商誉减值后扣非归母净利润同比增减",
+              "consumer_metric_sha256": "7cd890ac2fa49d7faa3c7ba6ec1db5077927d83853214faf543fc008849bcc54",
+              "original_metric_sha256": "7cd890ac2fa49d7faa3c7ba6ec1db5077927d83853214faf543fc008849bcc54"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            22
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "de0da83be78b89a9c72aaa450cb915bbaa5e3e726bae5f311b0c348d0b4f7cb1",
+              "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+              "physical_pages": [
+                22
+              ],
+              "spans": [
+                {
+                  "page": 22,
+                  "start": 321,
+                  "end": 1391,
+                  "quote_sha256": "ced95d93c124ceb33ee3da12a4202d934d3932fc14bdd2da69fef4d22d3bfb4c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "supported": true,
+          "reason": "BS-001实质说明综合医药集团及工业、商业、医美、工业微生物四板块，原15–16页全部主干均保。"
+        },
+        {
+          "condition_id": "C2",
+          "supported": true,
+          "reason": "PS-001至004分别说明专科/创新药、药品器械饮片与综合药事服务、医美、微生物四类产品服务，工业微生物未因收入小而省略。"
+        },
+        {
+          "condition_id": "C3",
+          "supported": true,
+          "reason": "RM-001和各产品/渠道事实实质回答研发生产销售、商业流通/代理服务、医美国内外产品推广及微生物制造/CDMO，未将商业写成自产。"
+        }
+      ],
+      "counts": {
+        "visible_objects": 24,
+        "unique_objects": 24,
+        "semantic_duplicates": 0,
+        "objects": {
+          "supported": 24
+        },
+        "narratives": {
+          "supported": 24
+        },
+        "metrics": {
+          "supported": 37
+        },
+        "all_visible_metrics": 37,
+        "unique_metrics": 37,
+        "by_category": {
+          "core": 13,
+          "important_numeric": 6,
+          "supplemental": 5
+        },
+        "excluded_superseded_or_null": 0,
+        "audited_unique_objects": 24,
+        "supported_unique_objects": 24,
+        "audited_unique_support_rate": 1.0
+      },
+      "sampling": {
+        "target20": 20,
+        "supp_population": 5,
+        "supp_audited": 5,
+        "coverage": 1.0,
+        "method": "Census of all current visible complete economic assertion objects and every visible metric; no random sample needed. Core and important numeric/suspect populations separately classified."
+      },
+      "excluded_candidates_and_history": [],
+      "conclusion": "首读诊断：24个当前可见完整断言及全部可见metric均独立核源，三核心问题成立。各行与各板块scope独立保留；1个格式拒绝候选另列，不进当前分母。pending首读不能冒称完成自动层验收。",
+      "limitations": [
+        "全报告完整性未评估；原PDF中已核页与所需续文可定位。",
+        "原35页工业行和23页含CSO叙述存在同比/口径差异，稿件分别命名，无合同冲突，不改变源分母。",
+        "普通供应链对手、全部临床管线及新品销售候选缺失不单独拒基础画像。",
+        "本股独判不推全组95%/99%或18/19家公司标准。"
+      ],
+      "original_pdf_pages_read": [
+        12,
+        15,
+        16,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        35
+      ],
+      "source_pdf_sha256": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+      "automatic_grade_includes_A_intervention": false,
+      "unpublished_candidates": [
+        {
+          "fact_id": "MC-002",
+          "status": "format_rejected_before_consumer_projection",
+          "reason": "API缺项明示metrics.1 qualifier与raw不符，原回执保留；原PDF25页爱拉赫约6800万元及赛乐信国内含税接近3亿元均有来源。候选未进入first消费者事实，不能计已支持分母，接近/约与含税原范围继续保留。",
+          "source_pages": [
+            25
+          ],
+          "narrative_source_status": "supported",
+          "raw_candidate_sha256": "b72aca5d9a3d6f658b9218529c96497572f3f6aa15b9e870f15d51d38a361aaa",
+          "reading_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+          "request_id": "bp-work-ec3e1962a52a092ceb1020a4:workpaper:extract",
+          "consumer_fact": null,
+          "counted_in_current_population": false,
+          "original_metric_positions": [
+            0,
+            1
+          ],
+          "source_bindings": [
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bdc67ec5acdaa5dacffeb0bd3a4cb827bee5345b5ee6327fb7f80b51a2d57dd7",
+              "pages": [
+                25
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pending_phases": []
+}

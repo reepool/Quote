@@ -1,0 +1,1843 @@
+{
+  "task": "6.GA",
+  "fixed_denominator": 20,
+  "actual_started": 20,
+  "terminal_states": {
+    "completed": 20
+  },
+  "per_company": [
+    {
+      "instrument_id": "002475.SZ",
+      "group": "manufacturing",
+      "first": {
+        "work_id": "bp-work-afec780cb2dca943be7dc0a1",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-afec780cb2dca943be7dc0a1.json",
+        "record_sha256": "299df0011f4cf64c56c28aff9e01639f2adefcf1d90dc36108a4c573e1501d0a",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/first-api.json",
+        "API_sha256": "7ba647132e969a83a293979c0eba991474bb41456cd3cdfade45c5e79427421e"
+      },
+      "automatic": {
+        "work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-abcf920e8513f4fe27ca55bc.json",
+        "record_sha256": "7584c64a6ab377f20b8fa4bfe8b411cb975bdb3153686e9c409263f421d007a5",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/automatic-final-api.json",
+        "API_sha256": "982cca6a31474ead455c00e0e63062944bd0dbd3b8d0e5d9b79d858d4f602cbb"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/002.json",
+          "source_characters": 20701,
+          "source_text_sha256": "b9e846f69024987410c91bd9b21074a925a08386206cfabe013d77b2fd03a27b"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/003.json",
+          "source_characters": 20701,
+          "source_text_sha256": "b9e846f69024987410c91bd9b21074a925a08386206cfabe013d77b2fd03a27b"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/004.json",
+          "source_characters": 20701,
+          "source_text_sha256": "b9e846f69024987410c91bd9b21074a925a08386206cfabe013d77b2fd03a27b"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/005.json",
+          "source_characters": 20701,
+          "source_text_sha256": "b9e846f69024987410c91bd9b21074a925a08386206cfabe013d77b2fd03a27b"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 24,
+        "visible_metrics": 22,
+        "fact_states": {
+          "pending": 24
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-afec780cb2dca943be7dc0a1",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 23,
+        "visible_metrics": 23,
+        "fact_states": {
+          "superseded": 24,
+          "reviewed": 23
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-afec780cb2dca943be7dc0a1",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 155775,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "de2d93af838ad64d54243c83d4bb932e3e7132d6dce7fdb85b878ef8479b8192",
+      "cache_sha256_after": "de2d93af838ad64d54243c83d4bb932e3e7132d6dce7fdb85b878ef8479b8192",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "600377.SH",
+      "group": "services",
+      "first": {
+        "work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+        "record_sha256": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/first-api.json",
+        "API_sha256": "3fc97f5a59c48a3b0344a595417f64118b7c7fa865fa9f36dc8dfd354ad3cb29"
+      },
+      "automatic": {
+        "work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-17cd4dfc69b340ffde34cff0.json",
+        "record_sha256": "93d4f5db9315436d3073114b68667de9243d28843a565bcc6f82018943f85605",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/automatic-final-api.json",
+        "API_sha256": "25435294d90d9d550098cc0cfda5a03bceb01d20abdc57e355b08bcd936ef9a3"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/002.json",
+          "source_characters": 91982,
+          "source_text_sha256": "527eb2e1d3a9f32d24b279b9d1d5f45b6fb807405c6cad18d78c59cc4eb1e6f1"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/003.json",
+          "source_characters": 91982,
+          "source_text_sha256": "527eb2e1d3a9f32d24b279b9d1d5f45b6fb807405c6cad18d78c59cc4eb1e6f1"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/004.json",
+          "source_characters": 91982,
+          "source_text_sha256": "527eb2e1d3a9f32d24b279b9d1d5f45b6fb807405c6cad18d78c59cc4eb1e6f1"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/005.json",
+          "source_characters": 91982,
+          "source_text_sha256": "527eb2e1d3a9f32d24b279b9d1d5f45b6fb807405c6cad18d78c59cc4eb1e6f1"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 16,
+        "visible_metrics": 18,
+        "fact_states": {
+          "limited": 2,
+          "pending": 14
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 19,
+        "visible_metrics": 21,
+        "fact_states": {
+          "superseded": 16,
+          "limited": 4,
+          "reviewed": 15
+        },
+        "metric_gap_count": 1,
+        "subject_gap_count": 0,
+        "active_information_gaps": 10,
+        "review_states": [
+          {
+            "work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 267820,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "e3188defdc1cfa57d79421279681ac048e1a865b7c5eb44456c3ae5ace1660c5",
+      "cache_sha256_after": "e3188defdc1cfa57d79421279681ac048e1a865b7c5eb44456c3ae5ace1660c5",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "601398.SH",
+      "group": "financial",
+      "first": {
+        "work_id": "bp-work-47b5259ef469de5cda580fee",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-47b5259ef469de5cda580fee.json",
+        "record_sha256": "fbf3367efe3d0a22a57e96ba67ddc91ae77c4d8535572c7a699f6628ea20b8c0",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/first-api.json",
+        "API_sha256": "ec1055d9960dfc6ead3c00336737aa7de5effa19cf85a5e19db49faecd62ed53"
+      },
+      "automatic": {
+        "work_id": "bp-work-e945342197507b7b96490b47",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-e945342197507b7b96490b47.json",
+        "record_sha256": "2297d4a50f2991e2ac8205628bd6847a956175a71918b89f97ab663bf40e8f58",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/automatic-final-api.json",
+        "API_sha256": "a8ba3993b610e7123c20f00fc6a177037eb154979135dcf380039e128f30bc76"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/002.json",
+          "source_characters": 50927,
+          "source_text_sha256": "cea03cc963a6247d4788ed81c3e156f85b840fdf313cb56f8a5617a01c688c98"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/003.json",
+          "source_characters": 50927,
+          "source_text_sha256": "cea03cc963a6247d4788ed81c3e156f85b840fdf313cb56f8a5617a01c688c98"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/004.json",
+          "source_characters": 50927,
+          "source_text_sha256": "cea03cc963a6247d4788ed81c3e156f85b840fdf313cb56f8a5617a01c688c98"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/005.json",
+          "source_characters": 50927,
+          "source_text_sha256": "cea03cc963a6247d4788ed81c3e156f85b840fdf313cb56f8a5617a01c688c98"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 18,
+        "visible_metrics": 26,
+        "fact_states": {
+          "pending": 17,
+          "limited": 1
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-47b5259ef469de5cda580fee",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 20,
+        "visible_metrics": 32,
+        "fact_states": {
+          "superseded": 18,
+          "reviewed": 18,
+          "limited": 2
+        },
+        "metric_gap_count": 2,
+        "subject_gap_count": 0,
+        "active_information_gaps": 9,
+        "review_states": [
+          {
+            "work_id": "bp-work-47b5259ef469de5cda580fee",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-e945342197507b7b96490b47",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 205288,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "4687e2d3c871f267fdcdcb8bc1289dffdfc9b625247f0e76ebe773b99f057102",
+      "cache_sha256_after": "4687e2d3c871f267fdcdcb8bc1289dffdfc9b625247f0e76ebe773b99f057102",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "000100.SZ",
+      "group": "multiple_businesses",
+      "first": {
+        "work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-bac3e51ac4670d06c195e2a8.json",
+        "record_sha256": "a7a2cc6cf5869568bcde9ca971bad2ad6d2a050a4ff6090b1f32ca27a9a37cec",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/first-api.json",
+        "API_sha256": "5a623b42a103fed2268b6bbbb8c57933a00c768a3e8bd85264bef80ba95b1712"
+      },
+      "automatic": {
+        "work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dbe7cd0ad6a71f3b62449e8d.json",
+        "record_sha256": "63a403f10f2f542a98ade91e1ea00bbf1fa64e281bedda3ee48b1b22c412abb2",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/automatic-final-api.json",
+        "API_sha256": "8c16b5f0b257892790338c7d3f7b9759a686d86fa603286f33f42071bb9d0220"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/002.json",
+          "source_characters": 22221,
+          "source_text_sha256": "94c9bb1ea15f2fc645e362f7e6fff76320e8f8cb8d21213f11a40232ff79e0dd"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/003.json",
+          "source_characters": 22221,
+          "source_text_sha256": "94c9bb1ea15f2fc645e362f7e6fff76320e8f8cb8d21213f11a40232ff79e0dd"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/004.json",
+          "source_characters": 22221,
+          "source_text_sha256": "94c9bb1ea15f2fc645e362f7e6fff76320e8f8cb8d21213f11a40232ff79e0dd"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/005.json",
+          "source_characters": 22221,
+          "source_text_sha256": "94c9bb1ea15f2fc645e362f7e6fff76320e8f8cb8d21213f11a40232ff79e0dd"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 23,
+        "visible_metrics": 36,
+        "fact_states": {
+          "pending": 22,
+          "limited": 1
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 9,
+        "review_states": [
+          {
+            "work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 24,
+        "visible_metrics": 35,
+        "fact_states": {
+          "superseded": 23,
+          "reviewed": 20,
+          "limited": 4
+        },
+        "metric_gap_count": 4,
+        "subject_gap_count": 0,
+        "active_information_gaps": 11,
+        "review_states": [
+          {
+            "work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 177959,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "38a8a4624536cb34edbb8f1f53f6c303b2e696cd6d0124d63cf09a1e922d0738",
+      "cache_sha256_after": "38a8a4624536cb34edbb8f1f53f6c303b2e696cd6d0124d63cf09a1e922d0738",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "600660.SH",
+      "group": "manufacturing",
+      "first": {
+        "work_id": "bp-work-8ee7494b846260674a418f19",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-8ee7494b846260674a418f19.json",
+        "record_sha256": "627b45aa566096e4e473c30afa16ebd57b880df6896d5481895b1e564790433a",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/first-api.json",
+        "API_sha256": "bec6d83c13dda2babab30a5a0d3511587d639dafd9382d3a80ad18e8b63bb9dd"
+      },
+      "automatic": {
+        "work_id": "bp-work-e0a54ef96367e92979eadca2",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-e0a54ef96367e92979eadca2.json",
+        "record_sha256": "638fd3bb54995fcedc886819e47356a0079a6ed323cf383cbb691f9206be83ef",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/automatic-final-api.json",
+        "API_sha256": "a2b5b6f57e4bab5d9666d2d6bfe388d6cc7eb952c23f77713df59e43b756e140"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/002.json",
+          "source_characters": 11516,
+          "source_text_sha256": "881f492ecc7cec837948df833422b23eb0c6b5f68f803e1fcccd6338dd63d18b"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/003.json",
+          "source_characters": 11516,
+          "source_text_sha256": "881f492ecc7cec837948df833422b23eb0c6b5f68f803e1fcccd6338dd63d18b"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/004.json",
+          "source_characters": 11516,
+          "source_text_sha256": "881f492ecc7cec837948df833422b23eb0c6b5f68f803e1fcccd6338dd63d18b"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/005.json",
+          "source_characters": 11516,
+          "source_text_sha256": "881f492ecc7cec837948df833422b23eb0c6b5f68f803e1fcccd6338dd63d18b"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 23,
+        "visible_metrics": 36,
+        "fact_states": {
+          "pending": 20,
+          "limited": 3
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 11,
+        "review_states": [
+          {
+            "work_id": "bp-work-8ee7494b846260674a418f19",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 23,
+        "visible_metrics": 36,
+        "fact_states": {
+          "superseded": 23,
+          "reviewed": 20,
+          "limited": 3
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 11,
+        "review_states": [
+          {
+            "work_id": "bp-work-8ee7494b846260674a418f19",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-e0a54ef96367e92979eadca2",
+            "status": "completed"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 132467,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "e5c95fec439ec2d768564152aa2cff30fe6bdca128bd41ef9e2ee729191991c1",
+      "cache_sha256_after": "e5c95fec439ec2d768564152aa2cff30fe6bdca128bd41ef9e2ee729191991c1",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "603183.SH",
+      "group": "services",
+      "first": {
+        "work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-0af92fca3d7d365bd12c8f7f.json",
+        "record_sha256": "feeaf57e88e4a6a6972f7153c3e40cc0ae382499ef09004969b88a9e90d0d9a3",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/first-api.json",
+        "API_sha256": "1c51658e9b5bb2e93a008b84feddf42a1d05258d62368711603ae5f21b45bd42"
+      },
+      "automatic": {
+        "work_id": "bp-work-dc5a93126182048eac88d657",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dc5a93126182048eac88d657.json",
+        "record_sha256": "8408d24cd5c5c568222ed75c6d1c0e81f10f3f488b841737baafb910e682d084",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/automatic-final-api.json",
+        "API_sha256": "5c1309a63abf2b72d47ef8421176191e54ca5471eb4bebcc8c02284ef1254cf7"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/wires/002.json",
+          "source_characters": 15145,
+          "source_text_sha256": "d288c2c3c7b3b731f50a4d925af15b19b3387bc88e0977e43e147eb435769a83"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/wires/003.json",
+          "source_characters": 15145,
+          "source_text_sha256": "d288c2c3c7b3b731f50a4d925af15b19b3387bc88e0977e43e147eb435769a83"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 24,
+        "visible_metrics": 33,
+        "fact_states": {
+          "pending": 23,
+          "limited": 1
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 24,
+        "visible_metrics": 33,
+        "fact_states": {
+          "superseded": 24,
+          "reviewed": 23,
+          "limited": 1
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-dc5a93126182048eac88d657",
+            "status": "completed"
+          }
+        ]
+      },
+      "physical_requests": 3,
+      "conservative_ledger": 117807,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/budget.json",
+      "reported_usage_attempts": 3,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "a350f4a7d1749ff2dd9861ea42019f25d678b8dead6dbea5f5fc9d0c610ec6bf",
+      "cache_sha256_after": "a350f4a7d1749ff2dd9861ea42019f25d678b8dead6dbea5f5fc9d0c610ec6bf",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "601818.SH",
+      "group": "financial",
+      "first": {
+        "work_id": "bp-work-aa711214ea821f7805b89fa8",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-aa711214ea821f7805b89fa8.json",
+        "record_sha256": "66c5847d198316180706ea14321d97eb26d76cf2be118b2025ca9d79c35e6b0d",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/first-api.json",
+        "API_sha256": "12128da1c480ca39047dc81925517a0282374244a84f890747c6129919aa97f9"
+      },
+      "automatic": {
+        "work_id": "bp-work-5e1b8377299519a6a1768267",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-5e1b8377299519a6a1768267.json",
+        "record_sha256": "92d54db4d0bd8981fde7d1d65e8293bb33f4e628cb91af533ac596ce9e59bb80",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/automatic-final-api.json",
+        "API_sha256": "d2136ce6784ead957a3e00ee03cda28250509fcfa395fe70369cd909550da2d1"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/002.json",
+          "source_characters": 58892,
+          "source_text_sha256": "2d005e1738550e89062ef73227e278c3abdb239f84755ed94b87ddeedbbdf32e"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/003.json",
+          "source_characters": 58892,
+          "source_text_sha256": "2d005e1738550e89062ef73227e278c3abdb239f84755ed94b87ddeedbbdf32e"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/004.json",
+          "source_characters": 58892,
+          "source_text_sha256": "2d005e1738550e89062ef73227e278c3abdb239f84755ed94b87ddeedbbdf32e"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/005.json",
+          "source_characters": 58892,
+          "source_text_sha256": "2d005e1738550e89062ef73227e278c3abdb239f84755ed94b87ddeedbbdf32e"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 21,
+        "visible_metrics": 36,
+        "fact_states": {
+          "pending": 19,
+          "limited": 2
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-aa711214ea821f7805b89fa8",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 21,
+        "visible_metrics": 36,
+        "fact_states": {
+          "superseded": 21,
+          "reviewed": 19,
+          "limited": 2
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-aa711214ea821f7805b89fa8",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-5e1b8377299519a6a1768267",
+            "status": "completed"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 190690,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "17243a5f34625086e7a3c0471886bca85037dc416c5c334dac7782f88753585c",
+      "cache_sha256_after": "17243a5f34625086e7a3c0471886bca85037dc416c5c334dac7782f88753585c",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "600256.SH",
+      "group": "multiple_businesses",
+      "first": {
+        "work_id": "bp-work-486eef46010d7a9418adf069",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-486eef46010d7a9418adf069.json",
+        "record_sha256": "e860102f9991efa8392b3e5ed5fe5254d40a5810f02371ee331711631ba25c8f",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/first-api.json",
+        "API_sha256": "e0c9991dcb2f5aad0d416c02fdf8fc7494da6832df58de85dbb6e6639a65ba05"
+      },
+      "automatic": {
+        "work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-7ad0bc3bf852ecdd7521ea0c.json",
+        "record_sha256": "5a5598b1e6bbe5f2373a1de3a509b76e119dc1f757b19d33cc24ac3539a13e9b",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/automatic-final-api.json",
+        "API_sha256": "a06c55770bc9af00049b5cbcc4264895cfb8af9be747fedd6ea90aeb7a0f7cc4"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/002.json",
+          "source_characters": 25364,
+          "source_text_sha256": "e065257ac2de3a6d44bb684484a9479e493fa51b7bba19a8dcbb276789a8188a"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/003.json",
+          "source_characters": 25364,
+          "source_text_sha256": "e065257ac2de3a6d44bb684484a9479e493fa51b7bba19a8dcbb276789a8188a"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/004.json",
+          "source_characters": 25364,
+          "source_text_sha256": "e065257ac2de3a6d44bb684484a9479e493fa51b7bba19a8dcbb276789a8188a"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/005.json",
+          "source_characters": 25364,
+          "source_text_sha256": "e065257ac2de3a6d44bb684484a9479e493fa51b7bba19a8dcbb276789a8188a"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 24,
+        "visible_metrics": 35,
+        "fact_states": {
+          "pending": 22,
+          "limited": 2
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 11,
+        "review_states": [
+          {
+            "work_id": "bp-work-486eef46010d7a9418adf069",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 24,
+        "visible_metrics": 35,
+        "fact_states": {
+          "superseded": 24,
+          "reviewed": 21,
+          "limited": 3
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 11,
+        "review_states": [
+          {
+            "work_id": "bp-work-486eef46010d7a9418adf069",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 167577,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "fa5888fadb2c020dd395f782186bc7260bfab0be98f7351489264faee8d37e05",
+      "cache_sha256_after": "fa5888fadb2c020dd395f782186bc7260bfab0be98f7351489264faee8d37e05",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "002241.SZ",
+      "group": "manufacturing",
+      "first": {
+        "work_id": "bp-work-45bd6c01ea115e3a13a99382",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-45bd6c01ea115e3a13a99382.json",
+        "record_sha256": "1e258add6c5165aaf40e8ca8e346bf4cbf0dc8f503e833378e341b1f32f61857",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/first-api.json",
+        "API_sha256": "dbdb16f5c3ebc72eb1381c1f0bb7a39a1bc00cf0899d33220bd7faf4620e805d"
+      },
+      "automatic": {
+        "work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-02ed5d89ded99f24df6a1a88.json",
+        "record_sha256": "dbf1a2d581031df1eef4566f011fe888dc500abc7d83cba151b753a4ef9582ea",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/automatic-final-api.json",
+        "API_sha256": "e5e573de8094847b6d0366667e0c66140722d9029f1a98901d0b786ffc602a48"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/002.json",
+          "source_characters": 16356,
+          "source_text_sha256": "0d307522be0fee956598e19167d8343c3a69ac6b3b6f4a14de6d8da615b8d524"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/003.json",
+          "source_characters": 16356,
+          "source_text_sha256": "0d307522be0fee956598e19167d8343c3a69ac6b3b6f4a14de6d8da615b8d524"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/004.json",
+          "source_characters": 16356,
+          "source_text_sha256": "0d307522be0fee956598e19167d8343c3a69ac6b3b6f4a14de6d8da615b8d524"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/005.json",
+          "source_characters": 16356,
+          "source_text_sha256": "0d307522be0fee956598e19167d8343c3a69ac6b3b6f4a14de6d8da615b8d524"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 23,
+        "visible_metrics": 40,
+        "fact_states": {
+          "pending": 21,
+          "limited": 2
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-45bd6c01ea115e3a13a99382",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 23,
+        "visible_metrics": 40,
+        "fact_states": {
+          "superseded": 23,
+          "reviewed": 21,
+          "limited": 2
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-45bd6c01ea115e3a13a99382",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+            "status": "completed"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 119150,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "2e92a171f56776ecc8c6aa6f510cebffb27f34632c29dadeebd4d2498e9fa6ea",
+      "cache_sha256_after": "2e92a171f56776ecc8c6aa6f510cebffb27f34632c29dadeebd4d2498e9fa6ea",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "002120.SZ",
+      "group": "services",
+      "first": {
+        "work_id": "bp-work-6d4a922348d2f42a006863a6",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6d4a922348d2f42a006863a6.json",
+        "record_sha256": "afeee1738c5361778f259d58f74071188c6bc2f78c6f0de0896cff1ca68679e0",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/first-api.json",
+        "API_sha256": "9c39885d9dfdc38be639e7a1b42dc11960eb6ce2f5d1e3eb2f9bb2e8117ed0ec"
+      },
+      "automatic": {
+        "work_id": "bp-work-10013224a4b754cedf516168",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-10013224a4b754cedf516168.json",
+        "record_sha256": "fc9481bc19a41da645f85daa34f3006c2c17b9324d630146afc58cef2cefff0e",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/automatic-final-api.json",
+        "API_sha256": "b8adf5c01d7bb87ec28c9590efda3b6cfc2a2330b05956d8d8432290ff5c76c7"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/002.json",
+          "source_characters": 34502,
+          "source_text_sha256": "1d90bb7b9986c448cdf759bf292f04b9b7878f70a4d784a82ab1964d8b272829"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/003.json",
+          "source_characters": 34502,
+          "source_text_sha256": "1d90bb7b9986c448cdf759bf292f04b9b7878f70a4d784a82ab1964d8b272829"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/004.json",
+          "source_characters": 34502,
+          "source_text_sha256": "1d90bb7b9986c448cdf759bf292f04b9b7878f70a4d784a82ab1964d8b272829"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/005.json",
+          "source_characters": 34502,
+          "source_text_sha256": "1d90bb7b9986c448cdf759bf292f04b9b7878f70a4d784a82ab1964d8b272829"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 21,
+        "visible_metrics": 26,
+        "fact_states": {
+          "pending": 20,
+          "limited": 1
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 12,
+        "review_states": [
+          {
+            "work_id": "bp-work-6d4a922348d2f42a006863a6",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 20,
+        "visible_metrics": 26,
+        "fact_states": {
+          "superseded": 21,
+          "reviewed": 18,
+          "limited": 2
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 13,
+        "review_states": [
+          {
+            "work_id": "bp-work-6d4a922348d2f42a006863a6",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-10013224a4b754cedf516168",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 163147,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "72ffa470dc7c689b6b0dc18a9aa1a6fe7bc1c62f8ff374a68be93d610976cf7b",
+      "cache_sha256_after": "72ffa470dc7c689b6b0dc18a9aa1a6fe7bc1c62f8ff374a68be93d610976cf7b",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "group": "financial",
+      "first": {
+        "work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-d2111ddc3137bbe6ea6f8319.json",
+        "record_sha256": "16dd050c55f4d4b30e3d150569a406ae83719b86ff6ea78b102ef34683854b7d",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/first-api.json",
+        "API_sha256": "91ef9ccc4e022923a4a81e582d02bbe70018717fbc780c2a1b06019129616efe"
+      },
+      "automatic": {
+        "work_id": "bp-work-9d7e9884db318165ce9fb13b",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-9d7e9884db318165ce9fb13b.json",
+        "record_sha256": "bf60572482cea4ddd3b2ab3e9552792e30d0e35573c33066ea06cb1d804b0c72",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/automatic-final-api.json",
+        "API_sha256": "9bd07728d60ba801c7ae159a74efb985125e459f0dd11484009b6094560f0793"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/002.json",
+          "source_characters": 16452,
+          "source_text_sha256": "3b159eb9315fcbb3ae621dfdf42e1690bc91e617b2f588fe24d29ac15f4fecbc"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/003.json",
+          "source_characters": 16452,
+          "source_text_sha256": "3b159eb9315fcbb3ae621dfdf42e1690bc91e617b2f588fe24d29ac15f4fecbc"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/004.json",
+          "source_characters": 16452,
+          "source_text_sha256": "3b159eb9315fcbb3ae621dfdf42e1690bc91e617b2f588fe24d29ac15f4fecbc"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/005.json",
+          "source_characters": 16452,
+          "source_text_sha256": "3b159eb9315fcbb3ae621dfdf42e1690bc91e617b2f588fe24d29ac15f4fecbc"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 20,
+        "visible_metrics": 22,
+        "fact_states": {
+          "pending": 19,
+          "limited": 1
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 9,
+        "review_states": [
+          {
+            "work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 20,
+        "visible_metrics": 19,
+        "fact_states": {
+          "superseded": 20,
+          "reviewed": 15,
+          "limited": 5
+        },
+        "metric_gap_count": 3,
+        "subject_gap_count": 0,
+        "active_information_gaps": 13,
+        "review_states": [
+          {
+            "work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-9d7e9884db318165ce9fb13b",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 145850,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "78e90c2b214b6318a0276248aaccd07e205439a3d2197e6121bf02a2d2174c45",
+      "cache_sha256_after": "78e90c2b214b6318a0276248aaccd07e205439a3d2197e6121bf02a2d2174c45",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "000963.SZ",
+      "group": "multiple_businesses",
+      "first": {
+        "work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-ec3e1962a52a092ceb1020a4.json",
+        "record_sha256": "af7ed6cfc8aad0b5495394802ae2baad2d6305ee1ed9cd12807eadc0445f90c2",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/first-api.json",
+        "API_sha256": "41debfd38719ced60e43e4b772ea0efc8a29d0f64cd6a4d377707eb71da3fec5"
+      },
+      "automatic": {
+        "work_id": "bp-work-9017c638060b6d9fa1015ae9",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-9017c638060b6d9fa1015ae9.json",
+        "record_sha256": "a7f14894aebc4999b5bb3553b867064c301f4cc234a69d6a5af109031346b4bb",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/automatic-final-api.json",
+        "API_sha256": "24a6167f198a7d6db5dff7cced5b1267fe72cac59acd999643fc007d350ea6b2"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/002.json",
+          "source_characters": 27868,
+          "source_text_sha256": "1580cbac1661c9a86c1f050cb897caf5ffd189546e3ac70059e3e4aa83ffa6e2"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/003.json",
+          "source_characters": 27868,
+          "source_text_sha256": "1580cbac1661c9a86c1f050cb897caf5ffd189546e3ac70059e3e4aa83ffa6e2"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/004.json",
+          "source_characters": 27868,
+          "source_text_sha256": "1580cbac1661c9a86c1f050cb897caf5ffd189546e3ac70059e3e4aa83ffa6e2"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/005.json",
+          "source_characters": 27868,
+          "source_text_sha256": "1580cbac1661c9a86c1f050cb897caf5ffd189546e3ac70059e3e4aa83ffa6e2"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 24,
+        "visible_metrics": 37,
+        "fact_states": {
+          "pending": 21,
+          "limited": 3
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 23,
+        "visible_metrics": 36,
+        "fact_states": {
+          "superseded": 24,
+          "reviewed": 18,
+          "limited": 5
+        },
+        "metric_gap_count": 1,
+        "subject_gap_count": 0,
+        "active_information_gaps": 10,
+        "review_states": [
+          {
+            "work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-9017c638060b6d9fa1015ae9",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 196944,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "1325e6bfd43c29296144f08811d91c82a71701491a1deb04d86a4db7b166c24c",
+      "cache_sha256_after": "1325e6bfd43c29296144f08811d91c82a71701491a1deb04d86a4db7b166c24c",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "920018.BJ",
+      "group": "manufacturing",
+      "first": {
+        "work_id": "bp-work-af6795293a4eff58ed173e83",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-af6795293a4eff58ed173e83.json",
+        "record_sha256": "471877f140f24e7e9c616036fe73067537ad5e1667a98fd87ee1c83b2a499ea0",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/first-api.json",
+        "API_sha256": "8f39dc415b6cdc2ccb98d760bc729b870b6a4d3cc1aa4d7d19c080e30cf02240"
+      },
+      "automatic": {
+        "work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6e98bfb7e9a6858f24ce3fb7.json",
+        "record_sha256": "4d4814d1dd3eabf6a6c339a62138ed09553205c07b415a2c41e3a242fae2020d",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/automatic-final-api.json",
+        "API_sha256": "8f8dddade690575041bc416b011bc4e035360fb087e9b101d293bd676433eb8d"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/002.json",
+          "source_characters": 54869,
+          "source_text_sha256": "4b8495e31c2c88da96bdfc158733291228031fac4bf9d07c102aba6afb5f8502"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/003.json",
+          "source_characters": 54869,
+          "source_text_sha256": "4b8495e31c2c88da96bdfc158733291228031fac4bf9d07c102aba6afb5f8502"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/004.json",
+          "source_characters": 54869,
+          "source_text_sha256": "4b8495e31c2c88da96bdfc158733291228031fac4bf9d07c102aba6afb5f8502"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/005.json",
+          "source_characters": 54869,
+          "source_text_sha256": "4b8495e31c2c88da96bdfc158733291228031fac4bf9d07c102aba6afb5f8502"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 22,
+        "visible_metrics": 28,
+        "fact_states": {
+          "pending": 21,
+          "limited": 1
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 7,
+        "review_states": [
+          {
+            "work_id": "bp-work-af6795293a4eff58ed173e83",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 22,
+        "visible_metrics": 28,
+        "fact_states": {
+          "superseded": 22,
+          "reviewed": 21,
+          "limited": 1
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 7,
+        "review_states": [
+          {
+            "work_id": "bp-work-af6795293a4eff58ed173e83",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+            "status": "completed"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 161595,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "50510e08bad4c8ff2041c7e6c3a1e7ccba586f7eb4d0f10b4880c300ef00ac2f",
+      "cache_sha256_after": "50510e08bad4c8ff2041c7e6c3a1e7ccba586f7eb4d0f10b4880c300ef00ac2f",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "601007.SH",
+      "group": "services",
+      "first": {
+        "work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6a7bf0dc298fd5f82ca7a42f.json",
+        "record_sha256": "6f919ae20278a3ed546b62418c0f582b2e09766a61e4fa9c2ab95dbbaa112074",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/first-api.json",
+        "API_sha256": "b52a9a03d842063707e4db5bccc3a97a9eff1856ebd56f2e4839072f5f4dfca6"
+      },
+      "automatic": {
+        "work_id": "bp-work-04021d289feec2b8562baff9",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-04021d289feec2b8562baff9.json",
+        "record_sha256": "fd0d5ca44010845c373921f6e3e4f298d8905f909cf7ec399e8e3b8b749d2c62",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/automatic-final-api.json",
+        "API_sha256": "ec117380ee0711c138e7ef6c01a6fe0608b59432e15fec7e6adc812c67cafc0c"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/002.json",
+          "source_characters": 14730,
+          "source_text_sha256": "c30968ff406fa8d3b4e9c9bcd919eaf4541561de520887780c33b184b0b3a991"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/003.json",
+          "source_characters": 14730,
+          "source_text_sha256": "c30968ff406fa8d3b4e9c9bcd919eaf4541561de520887780c33b184b0b3a991"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/004.json",
+          "source_characters": 14730,
+          "source_text_sha256": "c30968ff406fa8d3b4e9c9bcd919eaf4541561de520887780c33b184b0b3a991"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/005.json",
+          "source_characters": 14730,
+          "source_text_sha256": "c30968ff406fa8d3b4e9c9bcd919eaf4541561de520887780c33b184b0b3a991"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 16,
+        "visible_metrics": 20,
+        "fact_states": {
+          "pending": 10,
+          "limited": 6
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 14,
+        "visible_metrics": 16,
+        "fact_states": {
+          "superseded": 16,
+          "reviewed": 7,
+          "limited": 7
+        },
+        "metric_gap_count": 4,
+        "subject_gap_count": 0,
+        "active_information_gaps": 11,
+        "review_states": [
+          {
+            "work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-04021d289feec2b8562baff9",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 182903,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "580d7b8f2a037c187cd739f1dbe94e404d978c7b269749e58c2c44059feee129",
+      "cache_sha256_after": "580d7b8f2a037c187cd739f1dbe94e404d978c7b269749e58c2c44059feee129",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "601211.SH",
+      "group": "financial",
+      "first": {
+        "work_id": "bp-work-c178cc2366b04d1cfbb8dd27",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-c178cc2366b04d1cfbb8dd27.json",
+        "record_sha256": "ba1d9c4ded74817f2c2d43b9a40da7a16f3de557f879e9601a6bd4c50e4f683d",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/first-api.json",
+        "API_sha256": "f6f09dacb710667eb55eb686bedce4e87412cef38923aa15d8097913bd0476b9"
+      },
+      "automatic": {
+        "work_id": "bp-work-3a393c3bffe30cbb9812c208",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-3a393c3bffe30cbb9812c208.json",
+        "record_sha256": "00ad2776d843eaee802383396089f8c8c785828d9cb83bc51b94c734fe1bb24d",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/automatic-final-api.json",
+        "API_sha256": "5815dba7a3358751750931642796934ed1d9b50a2c6d3959d140a524f6526f66"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/002.json",
+          "source_characters": 34792,
+          "source_text_sha256": "9dc96e22e550c9a06d9d9ba91cc80807d62a44345e8be3c4332db3b175485ede"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/003.json",
+          "source_characters": 34792,
+          "source_text_sha256": "9dc96e22e550c9a06d9d9ba91cc80807d62a44345e8be3c4332db3b175485ede"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/004.json",
+          "source_characters": 34792,
+          "source_text_sha256": "9dc96e22e550c9a06d9d9ba91cc80807d62a44345e8be3c4332db3b175485ede"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/005.json",
+          "source_characters": 34792,
+          "source_text_sha256": "9dc96e22e550c9a06d9d9ba91cc80807d62a44345e8be3c4332db3b175485ede"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 22,
+        "visible_metrics": 40,
+        "fact_states": {
+          "pending": 19,
+          "limited": 3
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-c178cc2366b04d1cfbb8dd27",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 22,
+        "visible_metrics": 35,
+        "fact_states": {
+          "superseded": 22,
+          "reviewed": 17,
+          "limited": 5
+        },
+        "metric_gap_count": 5,
+        "subject_gap_count": 0,
+        "active_information_gaps": 11,
+        "review_states": [
+          {
+            "work_id": "bp-work-c178cc2366b04d1cfbb8dd27",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-3a393c3bffe30cbb9812c208",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 142875,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "9de6008e27216f427d380ecf217cbb264af5eab1ca04c095fd7dc94a8108e84a",
+      "cache_sha256_after": "9de6008e27216f427d380ecf217cbb264af5eab1ca04c095fd7dc94a8108e84a",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "000066.SZ",
+      "group": "multiple_businesses",
+      "first": {
+        "work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-47c6c56c1a88bab1aae11a3c.json",
+        "record_sha256": "01ee64dc6b44b3006f589bfc6d965b83f5e32da7d264d2b238a5222a870c8b24",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/first-api.json",
+        "API_sha256": "6c068a78b07cb14b7a8a74c8b8d29b7b1c16327536da96da49c5f2fdcb3b8cc0"
+      },
+      "automatic": {
+        "work_id": "bp-work-e77ec53a42124cfb5f321a42",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-e77ec53a42124cfb5f321a42.json",
+        "record_sha256": "69d0ebc1a3070e6717efff99de7a75b94ce9aef2977d9fb2329b47315a27a248",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/automatic-final-api.json",
+        "API_sha256": "cc503a5aea2fc974f1f0f8e1f7b163e29ad7cff0f12deb29946a95141dd86d51"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/002.json",
+          "source_characters": 11048,
+          "source_text_sha256": "22f4f9e67b661273f1bf6a4ecd2af2897bfe18571046d329ae6efbfaf37438ba"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/003.json",
+          "source_characters": 11048,
+          "source_text_sha256": "22f4f9e67b661273f1bf6a4ecd2af2897bfe18571046d329ae6efbfaf37438ba"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/004.json",
+          "source_characters": 11048,
+          "source_text_sha256": "22f4f9e67b661273f1bf6a4ecd2af2897bfe18571046d329ae6efbfaf37438ba"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/005.json",
+          "source_characters": 11048,
+          "source_text_sha256": "22f4f9e67b661273f1bf6a4ecd2af2897bfe18571046d329ae6efbfaf37438ba"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 23,
+        "visible_metrics": 39,
+        "fact_states": {
+          "pending": 21,
+          "limited": 2
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 23,
+        "visible_metrics": 39,
+        "fact_states": {
+          "superseded": 23,
+          "reviewed": 21,
+          "limited": 2
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-e77ec53a42124cfb5f321a42",
+            "status": "completed"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 140985,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "2f7abe333b92ed7b40e3ed3c101fd7060ff4a46150970c9762649392aa1c3707",
+      "cache_sha256_after": "2f7abe333b92ed7b40e3ed3c101fd7060ff4a46150970c9762649392aa1c3707",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "920037.BJ",
+      "group": "manufacturing",
+      "first": {
+        "work_id": "bp-work-0b5257271c3242c6e45fd77f",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-0b5257271c3242c6e45fd77f.json",
+        "record_sha256": "6fcd52c5f9121eee59d6893283ed8050e0e08af3f5465397b251405703e4ed3c",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/first-api.json",
+        "API_sha256": "ca9ef3264c2989cd8f83e5d04ab29f759536cacec944c9bd7a11ef25e081b736"
+      },
+      "automatic": {
+        "work_id": "bp-work-4d6e4710731624fbe1fcf083",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-4d6e4710731624fbe1fcf083.json",
+        "record_sha256": "7ab08b34e19db1fbc31b84b1ad5643819bcff044ec6b7b4b8a1ba9d48036fccf",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/automatic-final-api.json",
+        "API_sha256": "7121efadde02944bf2a3fcc5d94d2584d29cce5b2eaf12843926ae93c561434d"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/002.json",
+          "source_characters": 34389,
+          "source_text_sha256": "7b1b571b6d49f0f578840cda867eedf5deaad6867bd91db36824e52ba9e3424c"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/003.json",
+          "source_characters": 34389,
+          "source_text_sha256": "7b1b571b6d49f0f578840cda867eedf5deaad6867bd91db36824e52ba9e3424c"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/004.json",
+          "source_characters": 34389,
+          "source_text_sha256": "7b1b571b6d49f0f578840cda867eedf5deaad6867bd91db36824e52ba9e3424c"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/005.json",
+          "source_characters": 34389,
+          "source_text_sha256": "7b1b571b6d49f0f578840cda867eedf5deaad6867bd91db36824e52ba9e3424c"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 24,
+        "visible_metrics": 27,
+        "fact_states": {
+          "pending": 22,
+          "limited": 2
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 9,
+        "review_states": [
+          {
+            "work_id": "bp-work-0b5257271c3242c6e45fd77f",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 24,
+        "visible_metrics": 27,
+        "fact_states": {
+          "superseded": 24,
+          "reviewed": 22,
+          "limited": 2
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 9,
+        "review_states": [
+          {
+            "work_id": "bp-work-0b5257271c3242c6e45fd77f",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-4d6e4710731624fbe1fcf083",
+            "status": "completed"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 140864,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "5f0c2f6240889d9019fc85a31b0c4a1a242db2a1ec0feb9e417bb7d619858820",
+      "cache_sha256_after": "5f0c2f6240889d9019fc85a31b0c4a1a242db2a1ec0feb9e417bb7d619858820",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "301073.SZ",
+      "group": "services",
+      "first": {
+        "work_id": "bp-work-40ff8f0354bd082359be58c1",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-40ff8f0354bd082359be58c1.json",
+        "record_sha256": "c56d390d841405173b3f6a6b9fbff9767ce9cf012b4047498f80c78f140e6c33",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/first-api.json",
+        "API_sha256": "8a3b4e1a2bd4c5cd169131c3d1ebf3c9a3cd07a6af4e5fa0d47b0116fb9f8359"
+      },
+      "automatic": {
+        "work_id": "bp-work-08206781c54f1214b1df4b1b",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-08206781c54f1214b1df4b1b.json",
+        "record_sha256": "eb2bae07400c679e0a21823c97938b28e8139c0c99e8c8906a211f2b1189d3cb",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/automatic-final-api.json",
+        "API_sha256": "74a263624b7920c6ac740c2f6faffd6c1ed172c160c4e08fc2527f141b93cabf"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/002.json",
+          "source_characters": 42774,
+          "source_text_sha256": "fa1a68ac3762ca13ce9a8c905cebd0ec027a775354e928f6daa4ec570f0a6c5c"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/003.json",
+          "source_characters": 42774,
+          "source_text_sha256": "fa1a68ac3762ca13ce9a8c905cebd0ec027a775354e928f6daa4ec570f0a6c5c"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/004.json",
+          "source_characters": 42774,
+          "source_text_sha256": "fa1a68ac3762ca13ce9a8c905cebd0ec027a775354e928f6daa4ec570f0a6c5c"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/005.json",
+          "source_characters": 42774,
+          "source_text_sha256": "fa1a68ac3762ca13ce9a8c905cebd0ec027a775354e928f6daa4ec570f0a6c5c"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 24,
+        "visible_metrics": 29,
+        "fact_states": {
+          "pending": 17,
+          "limited": 7
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 8,
+        "review_states": [
+          {
+            "work_id": "bp-work-40ff8f0354bd082359be58c1",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 24,
+        "visible_metrics": 27,
+        "fact_states": {
+          "superseded": 24,
+          "reviewed": 17,
+          "limited": 7
+        },
+        "metric_gap_count": 2,
+        "subject_gap_count": 0,
+        "active_information_gaps": 10,
+        "review_states": [
+          {
+            "work_id": "bp-work-40ff8f0354bd082359be58c1",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-08206781c54f1214b1df4b1b",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 187671,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "55e48aff0b88f5b7b511310c35213938b073768484ffc560194cfb4c667dcc51",
+      "cache_sha256_after": "55e48aff0b88f5b7b511310c35213938b073768484ffc560194cfb4c667dcc51",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "002423.SZ",
+      "group": "financial",
+      "first": {
+        "work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-56ddbbbf10da38c8c50058e4.json",
+        "record_sha256": "6916125e41d1946eb067f933e025d6b08a6a84af7dd3f867e475d244eb1afe35",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/first-api.json",
+        "API_sha256": "0ad820a6d8fcf0d117c53f414336e4070aa7e15011b24dc81ddd753ef75c407c"
+      },
+      "automatic": {
+        "work_id": "bp-work-d85b6b746decf196fea38830",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-d85b6b746decf196fea38830.json",
+        "record_sha256": "b8c55970e9e80d9596c6c73a958fa46cc1b99e2e15e71f74153114cd89a040b5",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/automatic-final-api.json",
+        "API_sha256": "daa98f0fbe826ce35cca8d36e5ac0ab1e76242d082c25dc25e3cb4c423972253"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/002.json",
+          "source_characters": 18732,
+          "source_text_sha256": "ef006359ee7f47d7de63a2025815f16936f02cd8957e5bb4b5ed818199556a25"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/003.json",
+          "source_characters": 18732,
+          "source_text_sha256": "ef006359ee7f47d7de63a2025815f16936f02cd8957e5bb4b5ed818199556a25"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/004.json",
+          "source_characters": 18732,
+          "source_text_sha256": "ef006359ee7f47d7de63a2025815f16936f02cd8957e5bb4b5ed818199556a25"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/005.json",
+          "source_characters": 18732,
+          "source_text_sha256": "ef006359ee7f47d7de63a2025815f16936f02cd8957e5bb4b5ed818199556a25"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 23,
+        "visible_metrics": 33,
+        "fact_states": {
+          "pending": 18,
+          "limited": 5
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 11,
+        "review_states": [
+          {
+            "work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 23,
+        "visible_metrics": 27,
+        "fact_states": {
+          "superseded": 23,
+          "reviewed": 16,
+          "limited": 7
+        },
+        "metric_gap_count": 6,
+        "subject_gap_count": 0,
+        "active_information_gaps": 13,
+        "review_states": [
+          {
+            "work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-d85b6b746decf196fea38830",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 155792,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "b7275f67c6bce09d80c62378c166927c1a4c98f90e304acf558e8abcb8aee0eb",
+      "cache_sha256_after": "b7275f67c6bce09d80c62378c166927c1a4c98f90e304acf558e8abcb8aee0eb",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    },
+    {
+      "instrument_id": "600884.SH",
+      "group": "multiple_businesses",
+      "first": {
+        "work_id": "bp-work-804f45d063364c65c5469cc0",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-804f45d063364c65c5469cc0.json",
+        "record_sha256": "433cd560513eb030c237c0ab05757b8c0b2cfed86479eba6866863917ef0d76b",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/first-api.json",
+        "API_sha256": "aab96c207af581ca69f1194e2fa7be574cd1e0cd2ac7f06138b6c407b5a83763"
+      },
+      "automatic": {
+        "work_id": "bp-work-32b200b6f16c55409046aaf4",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-32b200b6f16c55409046aaf4.json",
+        "record_sha256": "9712f78ef6f85fd9c355c94cce13467450c31184c8c5e82574bd03e25f23e2a5",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/automatic-final-api.json",
+        "API_sha256": "4543bf2d5dde8f28f61e9dafdddae9fa73b5ee82655fa3892ceebac320c0d924"
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/002.json",
+          "source_characters": 20275,
+          "source_text_sha256": "dbea1afb813ca0d66b5154f3d3ab019095a88eb451ed3ecdee8de1f6d7a42ab5"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/003.json",
+          "source_characters": 20275,
+          "source_text_sha256": "dbea1afb813ca0d66b5154f3d3ab019095a88eb451ed3ecdee8de1f6d7a42ab5"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/004.json",
+          "source_characters": 20275,
+          "source_text_sha256": "dbea1afb813ca0d66b5154f3d3ab019095a88eb451ed3ecdee8de1f6d7a42ab5"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/005.json",
+          "source_characters": 20275,
+          "source_text_sha256": "dbea1afb813ca0d66b5154f3d3ab019095a88eb451ed3ecdee8de1f6d7a42ab5"
+        }
+      ],
+      "first_read_diagnostic": {
+        "visible_facts": 21,
+        "visible_metrics": 7,
+        "fact_states": {
+          "pending": 16,
+          "limited": 5
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 12,
+        "review_states": [
+          {
+            "work_id": "bp-work-804f45d063364c65c5469cc0",
+            "status": "not_reviewed"
+          }
+        ]
+      },
+      "automatic_snapshot": {
+        "visible_facts": 25,
+        "visible_metrics": 21,
+        "fact_states": {
+          "superseded": 21,
+          "reviewed": 14,
+          "limited": 9,
+          "pending": 2
+        },
+        "metric_gap_count": 0,
+        "subject_gap_count": 0,
+        "active_information_gaps": 13,
+        "review_states": [
+          {
+            "work_id": "bp-work-804f45d063364c65c5469cc0",
+            "status": "not_reviewed"
+          },
+          {
+            "work_id": "bp-work-32b200b6f16c55409046aaf4",
+            "status": "completed_with_open_findings"
+          }
+        ]
+      },
+      "physical_requests": 5,
+      "conservative_ledger": 171939,
+      "recoveries": 0,
+      "per_logical_max_recoveries": 0,
+      "original_ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/budget.json",
+      "reported_usage_attempts": 5,
+      "unknown_usage_attempts": 0,
+      "state": "completed",
+      "cache_sha256_before": "695c93cdfa491a8fc7cc883900be476f9b187ac6e82cfa2d5cbed811fc13e122",
+      "cache_sha256_after": "695c93cdfa491a8fc7cc883900be476f9b187ac6e82cfa2d5cbed811fc13e122",
+      "source_scope_note": "First and automatic reading scopes are the original model-selected source; no semantic comparison with A reference made by this collector"
+    }
+  ],
+  "per_model_source": [
+    {
+      "profile": "semantic_extraction__deepseek",
+      "model": "deepseek-flash",
+      "source_label": "deepseek:deepseek-flash",
+      "physical_requests": 59,
+      "conservative_ledger": 1792073,
+      "reported_total_tokens": 1792073,
+      "reported_input_tokens": 955397,
+      "reported_output_tokens": 836676,
+      "unknown_usage_attempts": 0,
+      "known_cost_cny": "0",
+      "unknown_cost_attempts": 59
+    },
+    {
+      "profile": "semantic_extraction__scorpio_grok",
+      "model": "grok-4.7",
+      "source_label": "scorpio:grok-4.7",
+      "physical_requests": 39,
+      "conservative_ledger": 1533025,
+      "reported_total_tokens": 1533025,
+      "reported_input_tokens": 750993,
+      "reported_output_tokens": 30574,
+      "unknown_usage_attempts": 0,
+      "known_cost_cny": "0",
+      "unknown_cost_attempts": 39
+    }
+  ],
+  "total_recoveries": 0,
+  "group_stop": null,
+  "protected": {
+    "main_files": 459,
+    "main_original59_same": true,
+    "FY393_same": true,
+    "FZ79_same": true,
+    "main_writes": 0,
+    "git_commands": 0,
+    "existing_dirty_files": 20
+  },
+  "collector_model_calls": 0,
+  "collector_network_calls": 0,
+  "semantic_quality": "A independent source audit pending; engineering completion is not usability or accuracy",
+  "fees": "Unknown supplier price remains unknown; known cost subtotal is not a total RMB commitment",
+  "owner_rows": "b-owner-rows.json contains exact minimal isolated-owner rows before DB cleanup"
+}

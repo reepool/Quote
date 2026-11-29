@@ -1,0 +1,20 @@
+{
+  "task": "6.GA",
+  "change": "Test selection only: catalog minus a-sample-manifest fixed20, then assert59. No application change.",
+  "application_sha256": "28d38276f28b066c46c8eae08b9d5a05dc59c66dccfd242826dfeccccb9aefef",
+  "test_path": "/home/python/Quote/tests/unit/test_research/test_company_profile_rejected_candidate_gaps.py",
+  "test_sha256": "af87922f3e6a9f5db3624c9eb7e4b5098785893a93bd14bfd220babe52f65bb5",
+  "prior48_receipt_sha256": "616409cdedbd826785442c3ef70c0ea0fe7c36a3ad9b71712340de4817bde103",
+  "reuse": "Application identity and other47 cases reused; only amended scope case rerun.",
+  "command": "bash scripts/quote_dev_env.sh /home/python/miniconda3/envs/Quote/bin/python -m pytest -q tests/unit/test_research/test_company_profile_rejected_candidate_gaps.py::test_original59_preserves_facts_metrics_sources_authors_and_limits --basetemp /home/python/Quote/data/QuoteBak/company-profile-6ga-b-legacy-scope-0QEGP3Hy/tests --disable-warnings --tb=short",
+  "result": "1 passed,6 warnings,169.57s,exit0",
+  "root_state": "79 distinct stock identities observed before test; new20 excluded, legacy59 compared against exact old implementation",
+  "main_writer_mutations": 0,
+  "model_calls": 0,
+  "git_operations": 0,
+  "original_first_run_rewritten": false,
+  "private_test_root": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-legacy-scope-0QEGP3Hy",
+  "private_regular_bytes": 0,
+  "cleanup": "Exact owned test root removed after receipt persistence; no original or shared file removed",
+  "private_root_absent": true
+}

@@ -1,0 +1,36 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "601818.SH",
+  "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+  "report": {"content_hash": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc", "report_period": "2025-12-31", "published_at": "2026-03-30T16:00:00+00:00", "source": "cninfo", "source_announcement_id": "1225068417"},
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/00/004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc.pdf",
+  "pdf_sha256": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+  "source_sections_and_physical_pages": [
+    {"section": "重要提示、目录、释义", "physical_pages": [2,3,4], "purpose": "目录先行；本行和本集团定义不同；本PDF印刷页比物理页小1。"},
+    {"section": "第六节一至七：战略、主要工作、整体经营、利润表及收入分析", "physical_pages": [22,23,24,25,26,27,28,29,30,31,32,33,34,35,36], "purpose": "高密度业务概括、全部收入主类别及单位/净额口径。"},
+    {"section": "十二分部经营业绩；十四公司金融、零售金融、金融市场业务起始小节", "physical_pages": [46,48,49,56,57,64,65], "purpose": "三主条线实质及条线收入；区域分部与业务条线分类不同。"}
+  ],
+  "core_conditions": [
+    {"condition_id": "C1", "question": "公司做什么？", "expected_source_answer": "光大银行为全国性股份制商业银行，面向企业、个人和金融机构开展存贷款、支付结算、财富管理及投资交易等综合金融服务。光大集团环保、文旅、康养等业务是股东背景，不能写成上市银行自身主业。", "source_sections": ["第六节四本行核心竞争力", "十四各业务条线经营业绩"], "physical_pages": [27,48,56,64,65]},
+    {"condition_id": "C2", "question": "主要产品服务和全部实质主板块是什么？", "expected_source_answer": "三条主营业务线为公司金融、零售金融和金融市场。公司金融包括对公存贷、债券/并购等综合融资、收付结算、供应链、现金管理、跨境及代发；零售包括储蓄、个人融资、信用卡/支付及财富管理；金融市场包括自营投资交易、代客外汇/衍生品避险、同业经营、理财投资管理及托管。云缴费、光大理财和阳光投行/交易等特色可保留，不要求列尽品牌或所有细目。", "source_sections": ["发展战略实施情况", "十四各业务条线经营业绩"], "physical_pages": [25,26,48,49,56,57,64,65]},
+    {"condition_id": "C3", "question": "主要如何变现，承担什么经营角色？", "expected_source_answer": "经营银行资产负债取得利息净收入，包括贷款、融资租赁、投资及同业等利息收入扣除客户存款、同业/回购和债券利息支出；提供银行卡、理财、结算清算、托管受托、代理、承兑担保和承销咨询服务获取手续费佣金净收入；其他收入包括投资净收益、公允价值变动净损益、汇兑及其他营业收入等。2025集团营业收入126,311百万元，由净利息92,101、手续费佣金净20,252和其他13,958组成。管理客户资产/理财规模不是营收。", "source_sections": ["七利润表主要项目分析"], "physical_pages": [30,31,32,33,34]}
+  ],
+  "important_numbers": [
+    {"metric": "营业收入", "source_value": "126,311", "source_unit": "人民币百万元", "period": "2025年度", "subject": "本集团合并", "physical_pages": [30,31,46]},
+    {"metric": "利息净收入", "source_value": "92,101", "source_unit": "人民币百万元", "period": "2025年度", "subject": "本集团合并", "physical_pages": [30,31,32], "source_share": "72.92%", "qualification": "利息收入211,158减利息支出119,057。"},
+    {"metric": "手续费及佣金净收入", "source_value": "20,252", "source_unit": "人民币百万元", "period": "2025年度", "subject": "本集团合并", "physical_pages": [31,34], "source_share": "16.03%", "qualification": "手续费佣金收入23,263减支出3,011；原表银行卡7,355、理财6,198等为毛收入细行。"},
+    {"metric": "其他收入", "source_value": "13,958", "source_unit": "人民币百万元", "period": "2025年度", "subject": "本集团合并", "physical_pages": [31,34], "source_share": "11.05%", "qualification": "公允价值变动净损失(4,366)、投资净收益15,398、汇兑净收益1,023、其他营业收入1,789、其他收益114；不能将负数写成收益。"},
+    {"metric": "公司金融业务营业收入", "source_value": "497.29", "source_unit": "亿元", "period": "2025年度", "subject": "本行业务条线：公司金融", "physical_pages": [48], "source_share": "全行营业收入39.37%"},
+    {"metric": "零售金融业务营业收入", "source_value": "504.42", "source_unit": "亿元", "period": "2025年度", "subject": "本行业务条线：零售金融", "physical_pages": [56], "source_share": "全行营业收入39.93%"},
+    {"metric": "金融市场业务营业收入", "source_value": "260.72", "source_unit": "亿元", "period": "2025年度", "subject": "本行业务条线：金融市场", "physical_pages": [65], "source_share": "全行营业收入20.65%", "qualification": "三条线百分比分母明示全行；不可强求其与集团或合并附注业务分部精确加总一致。"}
+  ],
+  "qualifications": [
+    "已读页按本参考明列；其余财务附注、业务条线内部续页未逐页核，不宣称全文完整。",
+    "本行/全行是光大银行，本集团含附属子公司；股东光大集团不是本集团。条线收入与区域分部表是不同统计切片。",
+    "FPA、AUM、GMV、托管规模及理财余额不能当银行自有资产或收入；不可把净利息与其毛收入再加总。",
+    "只有C1/C2/C3为基础分母，次要金融细项及可选供应链可留缺项。"
+  ],
+  "basis": {"method": "目录先行、人工独立读原PDF业务及收入原表；pypdf转录，无模型或旧语义答案。", "manifest_qualification": "最终manifest本股eligible=true、prior_semantic_or_attempt=false；未发现另有真实处理证据。", "reference_before_candidate": true, "phase_policy": "first诊断与automatic-final正式稿分列；后续另写a-audit，本参考交付后不改。", "sampling": "全部核心、重要数字、疑点全核；每phase20唯一实际补充为目标，不足全查，去重不重复计分。"},
+  "reference_sent_to_model": false
+}

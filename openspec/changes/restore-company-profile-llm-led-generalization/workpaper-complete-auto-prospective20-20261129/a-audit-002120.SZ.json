@@ -1,0 +1,3019 @@
+{
+  "task": "6.GA",
+  "instrument_id": "002120.SZ",
+  "phases": {
+    "first": {
+      "purpose": "diagnostic_only",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/first-api.json",
+      "api_sha256": "9c39885d9dfdc38be639e7a1b42dc11960eb6ce2f5d1e3eb2f9bb2e8117ed0ec",
+      "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6d4a922348d2f42a006863a6.json",
+      "raw_sha256": "afeee1738c5361778f259d58f74071188c6bc2f78c6f0de0896cff1ca68679e0",
+      "objects": [
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "快递综合服务、标准为基础及国际/供应链/驿站协同均原文明示，当前业务与五年目标分开。",
+          "source_physical_pages": [
+            10
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-BS-01",
+          "element": "business_structure",
+          "api_state": "pending",
+          "api_fact_index": 0,
+          "fact_sha256": "f7f1f8ca9f20ff1e3caa38d81aa882ec21fe2b96654ecda418afc5b3c1fe073e",
+          "compact_object_sha256": "e07cbf831ee4c5544e0f68c070febb7a9ceed3c429724b6b1ae6e728d1b9ae8b",
+          "text": "韵达股份是国内领先的快递综合服务提供商，报告期内聚焦快递主业，以标准快递服务为基础，协同发展国际、供应链、门店驿站等周边产业链。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "bdd2d26a52335d3c831207a08d967cb350be504ac212b1fe3c964869218d97c3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "核心枢纽总部设立投资运营管理，末端揽派由持证加盟商承担，橄榄型网络原文支持，未说全网自营。",
+          "source_physical_pages": [
+            11
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-BS-02",
+          "element": "business_structure",
+          "api_state": "pending",
+          "api_fact_index": 1,
+          "fact_sha256": "80e5b2af7d92382fef06ac8585d0aac44cc520722ec1e3dac2627c4cf43f9d91",
+          "compact_object_sha256": "8103a85d6d96c80f88229da580ad76ae07c007e1c563cd19235ace600654c956",
+          "text": "公司采用“核心枢纽中转自营与末端网络加盟”的快递经营模式：总部负责核心枢纽转运中心的设立、投资、运营和管理，具备快递经营许可的加盟商承担全网的收派两端、业务开拓和客户体验，形成“橄榄型”网络运营模式。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "36f7979628235bef33ed46920865431b7fc3f2a67c143129059f1dadfc8c8671",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "标准/分层/散单及列举代收保价门店调拨逆向隐私预约等服务均有原文。",
+          "source_physical_pages": [
+            10,
+            11
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-PS-01",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 2,
+          "fact_sha256": "83d500c40b18dc252d4287f59a84ac783034f806fe6f73a49d9a2a3b483045bd",
+          "compact_object_sha256": "1e86526f0a1504e26a5cc4b9d1f6bd644758e50978663c1f7edd05a4727b54f1",
+          "text": "快递产品包括标准快递、服务分层产品（智橙网、电商平台增值服务产品）和散单业务等；增值服务包括代收货款、保价业务、门店调拨、签单返还、逆向物流、隐私面单、预约配送等。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "bdd2d26a52335d3c831207a08d967cb350be504ac212b1fe3c964869218d97c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "c68b9767c8784afb993794b9c1cfaae3ac1615a4084ebb79ad5edce069549f03",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "供应链仓配调拨数据软件及国际进出口/保税海外仓储原文支持。",
+          "source_physical_pages": [
+            11
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-PS-02",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 3,
+          "fact_sha256": "2c2397b31273764a9a6aa64ee9ef28ec699b566053627d1e1881d7ede4114563",
+          "compact_object_sha256": "21aec5adb4aeb4fac8916e0de583a4d235e2596a17b6d6b923aa01a6ed4ccf6f",
+          "text": "韵达供应链提供仓配一体、仓店调拨、数据和软件服务、整体解决方案等；韵达国际提供标准进口和出口服务（国际专线、国际特惠、国际小包、国际重货等）以及保税仓储、海外仓储。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "c68b9767c8784afb993794b9c1cfaae3ac1615a4084ebb79ad5edce069549f03",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "驿站末端功能及新场景明确探索，保留探索限定，无把计划说成全部已实现。",
+          "source_physical_pages": [
+            11
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-PS-03",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 4,
+          "fact_sha256": "a8fbaeb568950bc1de59f85e554d448f3b7b3b894b94dec9dcf9bd7f1e942505",
+          "compact_object_sha256": "9168d910ace24cc7cc98ce31e8c52c011c436cc10c0b04edc792247faa4b2339",
+          "text": "韵达门店驿站用于解决快递“最后一公里”配送难题，并嫁接快递流量探索社区团购、零售电商、便利店、洗衣收寄等新型服务场景，同时提供品牌宣传、产品推广、到家等服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "c68b9767c8784afb993794b9c1cfaae3ac1615a4084ebb79ad5edce069549f03",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "36f7979628235bef33ed46920865431b7fc3f2a67c143129059f1dadfc8c8671",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "派费/中转/面单的付款方、服务角色及服务完成确认时点均与原文一致；韵达货运为集团服务主体，不替代为无据第三方。",
+          "source_physical_pages": [
+            26
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-RM-01",
+          "element": "revenue_model",
+          "api_state": "pending",
+          "api_fact_index": 5,
+          "fact_sha256": "ae86eeb537616d41c48f5b7494c392f36ae70910db3c6ea757943035fb5d5d94",
+          "compact_object_sha256": "817b39e6d36400272f7a30dd326c5029e45f93dc5f77a16322be09dd136244b4",
+          "text": "快递收入主要由派费收入、中转费收入与面单销售收入构成：派费收入是包裹到达目的地转运中心后，公司直接或委托末端加盟商将包裹送达收件人而向揽件端加盟商收取的服务费；中转收入是揽件加盟网点将快件运至始发转运中心后，由韵达货运通过自营枢纽转运中心转运并向其收取的中转费用；面单销售收入是揽件加盟网点向韵达货运支付快递面单费，公司在整个快递服务完成后确认收入。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0014",
+              "physical_pages": [
+                26
+              ],
+              "source_sha256": "49d1ad63a05f7ad7f4a9988d010544636529934acb588775adf9a60e987dc3f0",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "六产品收入金额全部对应2025列：派33,094,173,893.97、中转16,038,515,301.62、面单1,600,232,540.25、物料73,633,728.42、特许31,067,047.52、其他636,884,033.59元；两大类别排序正确，产品切片非公司总额。",
+          "source_physical_pages": [
+            24
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-RM-02",
+          "element": "revenue_model",
+          "api_state": "pending",
+          "api_fact_index": 6,
+          "fact_sha256": "d0256466d718236d9cf65830fdd02ffea66b4e0ff5122f11668e8318987bc6f3",
+          "compact_object_sha256": "5ef6c78c3eb00e39c4e55048c0decab52f79af1807b8d2e285bd1937364227ea",
+          "text": "按产品披露的营业收入构成为：派费收入33,094,173,893.97元，中转费收入16,038,515,301.62元，面单销售收入1,600,232,540.25元，物料销售收入73,633,728.42元，特许收入31,067,047.52元，其他收入636,884,033.59元；派费收入和中转费收入是金额最大的两类。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                24
+              ],
+              "source_sha256": "fc6be325ede3edbeafb293c0ee899c51aa015b34d9e904a0b01aa27144b1e9bb",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/6/fact/metrics/0",
+              "metric_sha256": "774434989059d32963b23215ba7f1ac2637cb3a832fd7048ae10217952457a5a",
+              "name": "派费收入",
+              "raw_value": "33,094,173,893.97",
+              "value": "33094173893.97",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "六产品收入金额全部对应2025列：派33,094,173,893.97、中转16,038,515,301.62、面单1,600,232,540.25、物料73,633,728.42、特许31,067,047.52、其他636,884,033.59元；两大类别排序正确，产品切片非公司总额。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/6/fact/metrics/1",
+              "metric_sha256": "16c757ef91ae35010be7bee193762da43d3a07003d07968acd5519f5f6409ba7",
+              "name": "中转费收入",
+              "raw_value": "16,038,515,301.62",
+              "value": "16038515301.62",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "六产品收入金额全部对应2025列：派33,094,173,893.97、中转16,038,515,301.62、面单1,600,232,540.25、物料73,633,728.42、特许31,067,047.52、其他636,884,033.59元；两大类别排序正确，产品切片非公司总额。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/6/fact/metrics/2",
+              "metric_sha256": "2194d024a9c95bf2dbeb221c1ed9594ee4312ded0c029abb9ed5252d12119602",
+              "name": "面单销售收入",
+              "raw_value": "1,600,232,540.25",
+              "value": "1600232540.25",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "六产品收入金额全部对应2025列：派33,094,173,893.97、中转16,038,515,301.62、面单1,600,232,540.25、物料73,633,728.42、特许31,067,047.52、其他636,884,033.59元；两大类别排序正确，产品切片非公司总额。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/6/fact/metrics/3",
+              "metric_sha256": "546cf73e6296d9a6020772aa5fbf8f156e8686c2453407e0f7dc883e33bac026",
+              "name": "物料销售收入",
+              "raw_value": "73,633,728.42",
+              "value": "73633728.42",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "六产品收入金额全部对应2025列：派33,094,173,893.97、中转16,038,515,301.62、面单1,600,232,540.25、物料73,633,728.42、特许31,067,047.52、其他636,884,033.59元；两大类别排序正确，产品切片非公司总额。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 4,
+              "metric_position": "/facts/6/fact/metrics/4",
+              "metric_sha256": "1ca69ea2adff40022aecee33a9dd1b9f648ec6388f8383511be0725070793a10",
+              "name": "特许收入",
+              "raw_value": "31,067,047.52",
+              "value": "31067047.52",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "六产品收入金额全部对应2025列：派33,094,173,893.97、中转16,038,515,301.62、面单1,600,232,540.25、物料73,633,728.42、特许31,067,047.52、其他636,884,033.59元；两大类别排序正确，产品切片非公司总额。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 5,
+              "metric_position": "/facts/6/fact/metrics/5",
+              "metric_sha256": "9eb3425c04dfef7126df06887cab3971a9909ff97c0d73f9d0c23d1aa0d3a2ce",
+              "name": "其他收入",
+              "raw_value": "636,884,033.59",
+              "value": "636884033.59",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "六产品收入金额全部对应2025列：派33,094,173,893.97、中转16,038,515,301.62、面单1,600,232,540.25、物料73,633,728.42、特许31,067,047.52、其他636,884,033.59元；两大类别排序正确，产品切片非公司总额。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "合并2025营收51,474,506,545.37元、同比+6.04%，数值/单位/期间方向正确。",
+          "source_physical_pages": [
+            24
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-SM-01",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "api_fact_index": 7,
+          "fact_sha256": "38b74dfb9e77acccd0c0b3742b889cc3c5617a5e0944decb9552ca4ad710b45d",
+          "compact_object_sha256": "0551ec72d5fd6d495602cade82f27dc49f996428678d5d16dfd59a6cb0534309",
+          "text": "2025年公司营业收入51,474,506,545.37元，同比增长6.04%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                24
+              ],
+              "source_sha256": "fc6be325ede3edbeafb293c0ee899c51aa015b34d9e904a0b01aa27144b1e9bb",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/7/fact/metrics/0",
+              "metric_sha256": "8d4f7c944f2b55068e8ec69844396088eca5825f99e8d4cdbf7522db5c7cb566",
+              "name": "营业收入",
+              "raw_value": "51,474,506,545.37",
+              "value": "51474506545.37",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "合并2025营收51,474,506,545.37元、同比+6.04%，数值/单位/期间方向正确。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/7/fact/metrics/1",
+              "metric_sha256": "aadf0fb6deb5b9b9eb62f52eec517735647d5d0fbdbea20e8cbadb3d18f0dd4f",
+              "name": "营业收入同比增长率",
+              "raw_value": "6.04%",
+              "value": "6.04",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "合并2025营收51,474,506,545.37元、同比+6.04%，数值/单位/期间方向正确。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "快递收入50,763,988,783.36元、同比+6.01%、营收占比98.62%，保分行业口径。",
+          "source_physical_pages": [
+            24
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-SM-02",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "api_fact_index": 8,
+          "fact_sha256": "7c8256d4ad2f4f5926d079aaaf2a1840545f312781e2469f7838b65b941bd5a6",
+          "compact_object_sha256": "c9f027a5d79396a75b580f37c2d6875255cd747413df0332f896b7729e1182bf",
+          "text": "快递服务收入50,763,988,783.36元，同比增长6.01%，占营业收入的98.62%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                24
+              ],
+              "source_sha256": "fc6be325ede3edbeafb293c0ee899c51aa015b34d9e904a0b01aa27144b1e9bb",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/8/fact/metrics/0",
+              "metric_sha256": "0f679622b7affb4d3db4050f63a080c3207e19b01450869a9bf70838ff37827c",
+              "name": "快递服务收入",
+              "raw_value": "50,763,988,783.36",
+              "value": "50763988783.36",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "快递收入50,763,988,783.36元、同比+6.01%、营收占比98.62%，保分行业口径。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/8/fact/metrics/1",
+              "metric_sha256": "6f1c0aac21ce672dbaddc27c39bd4102c543f9085c6adb2b9b18c37da6c848f3",
+              "name": "快递服务收入同比增长率",
+              "raw_value": "6.01%",
+              "value": "6.01",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "快递收入50,763,988,783.36元、同比+6.01%、营收占比98.62%，保分行业口径。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/8/fact/metrics/2",
+              "metric_sha256": "703c7ec46fb2689a21a8f800680a7ae1c2ea44515cf43aad193278d0bd0e1cbd",
+              "name": "快递服务收入占营业收入比重",
+              "raw_value": "98.62%",
+              "value": "98.62",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "快递收入50,763,988,783.36元、同比+6.01%、营收占比98.62%，保分行业口径。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "业务量256.01亿票、同比7.64%为报告期公司经营统计，不是营收。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-SM-03",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "api_fact_index": 9,
+          "fact_sha256": "15b5a081b48652fe22f456ce6105415610d60c6d018b368cf0eb5b12c9720b25",
+          "compact_object_sha256": "6d994412c8cfd0c4549e2ebb78d0b27f7fb072aeb57bcb03513b8d774fe63699",
+          "text": "报告期公司累计完成快递业务量256.01亿票，同比增长7.64%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "ba101544f1abb711476369dbaa636a5278d07066c15c6ccf7bf7a4aca175d3c4",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/9/fact/metrics/0",
+              "metric_sha256": "517dab689d91cb2861cfcd02b4f4ec97cccf995585a676105f9a8165184a244e",
+              "name": "快递业务量",
+              "raw_value": "256.01亿票",
+              "value": "256.01",
+              "unit": "亿票",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "业务量256.01亿票、同比7.64%为报告期公司经营统计，不是营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/9/fact/metrics/1",
+              "metric_sha256": "59a00681dde10c0031c3b2434b585eb5bc5719d1ae894982f62145ec97337896",
+              "name": "快递业务量同比增长率",
+              "raw_value": "7.64%",
+              "value": "7.64",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "业务量256.01亿票、同比7.64%为报告期公司经营统计，不是营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "原表资产37,213,402,860.84和归母净资产21,121,858,791.69为期末；归母净利1,171,447,387.79为年度，各metric各保期间，未混单位/权益主体。",
+          "source_physical_pages": [
+            7
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-SM-04",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "api_fact_index": 10,
+          "fact_sha256": "5b91e6e23b56d9450b0aa177acc7197cfcaaceb3c9b4539c3a85e7bf06f062e6",
+          "compact_object_sha256": "4439bbc11bf64e7661f111926fe09d7274c0075c6e7f0605ae24f78396f8aaf3",
+          "text": "截至报告期末，公司总资产37,213,402,860.84元，归属于上市公司股东的净资产21,121,858,791.69元；报告期归属于上市公司股东的净利润1,171,447,387.79元。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                7
+              ],
+              "source_sha256": "42831cb84539212988aaa13bbaf85a892f7fd6c6f16a72838cb0eba1345b0355",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/10/fact/metrics/0",
+              "metric_sha256": "1d5e8ce5570c93a4a1f84a845be53a46376d9952701612dfbe78bd802804fb59",
+              "name": "总资产",
+              "raw_value": "37,213,402,860.84",
+              "value": "37213402860.84",
+              "unit": "元",
+              "period": "2025年末",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原表资产37,213,402,860.84和归母净资产21,121,858,791.69为期末；归母净利1,171,447,387.79为年度，各metric各保期间，未混单位/权益主体。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/10/fact/metrics/1",
+              "metric_sha256": "d2ae282b418de7ed8b175a5d503a23e458e9e7fb212894344b79d66f056d0b1e",
+              "name": "归属于上市公司股东的净资产",
+              "raw_value": "21,121,858,791.69",
+              "value": "21121858791.69",
+              "unit": "元",
+              "period": "2025年末",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原表资产37,213,402,860.84和归母净资产21,121,858,791.69为期末；归母净利1,171,447,387.79为年度，各metric各保期间，未混单位/权益主体。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/10/fact/metrics/2",
+              "metric_sha256": "7ac7c96fa258f276d6f440251a0cfa063caf804d538ba140328665b277c8e3cb",
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "1,171,447,387.79",
+              "value": "1171447387.79",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原表资产37,213,402,860.84和归母净资产21,121,858,791.69为期末；归母净利1,171,447,387.79为年度，各metric各保期间，未混单位/权益主体。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "前五客户4,485,101,523.42元/8.71%、客户一1,603,781,289.63/3.12%，原表2025及匿名身份正确。",
+          "source_physical_pages": [
+            27
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-CC-01",
+          "element": "customers_channels_markets",
+          "api_state": "pending",
+          "api_fact_index": 11,
+          "fact_sha256": "1cc6141d0379f51fc4fc4f58df99eb46d3ea6ae0da158281fa9f0dbdb095f43f",
+          "compact_object_sha256": "4e1e120d56e29e65bd488b95225c39f484ce8383d1b4610fcf7ca69bbaef2dac",
+          "text": "前五名客户合计销售金额4,485,101,523.42元，占年度销售总额的8.71%；其中客户一销售额1,603,781,289.63元，占年度销售总额的3.12%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0016",
+              "physical_pages": [
+                27
+              ],
+              "source_sha256": "1c0d722a9aaefd5a49e6b7147189647b85b95a82d4be766ce531258481ef58bb",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/11/fact/metrics/0",
+              "metric_sha256": "a706f2f75acce39784e9ed754543a45c0172b4f664a86c4124adebd7fba55268",
+              "name": "前五名客户合计销售金额",
+              "raw_value": "4,485,101,523.42",
+              "value": "4485101523.42",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "前五客户4,485,101,523.42元/8.71%、客户一1,603,781,289.63/3.12%，原表2025及匿名身份正确。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/11/fact/metrics/1",
+              "metric_sha256": "1e5ce0515098785fdd647fd85233c62c64d4263ba7cf4111c8dff58e0d63e4fd",
+              "name": "前五名客户合计销售金额占年度销售总额比例",
+              "raw_value": "8.71%",
+              "value": "8.71",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "前五客户4,485,101,523.42元/8.71%、客户一1,603,781,289.63/3.12%，原表2025及匿名身份正确。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/11/fact/metrics/2",
+              "metric_sha256": "e7e0cd899366387a6e23622263a6ef1caf4fe7d8341a99feccd0c2e11d92ee3e",
+              "name": "客户一销售额",
+              "raw_value": "1,603,781,289.63",
+              "value": "1603781289.63",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "前五客户4,485,101,523.42元/8.71%、客户一1,603,781,289.63/3.12%，原表2025及匿名身份正确。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/11/fact/metrics/3",
+              "metric_sha256": "ac7db1c8edeb5cb949576fc53d32b652da7f6b0db74c010f69d45a6dfe2f510a",
+              "name": "客户一销售额占年度销售总额比例",
+              "raw_value": "3.12%",
+              "value": "3.12",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "前五客户4,485,101,523.42元/8.71%、客户一1,603,781,289.63/3.12%，原表2025及匿名身份正确。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "华东58.58%、华南13.04%、华北10.92%是区域收入统计，不是业务分部；unclear保原文和计算限制，真实值及主导方向明确。",
+          "source_physical_pages": [
+            24
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-CC-02",
+          "element": "customers_channels_markets",
+          "api_state": "limited",
+          "api_fact_index": 12,
+          "fact_sha256": "e16c4e11500be4166e1434048502342bf8e7cfd74f3952711d2bf5c4fa05fbdc",
+          "compact_object_sha256": "17fcb166e74a02b4d051dfeb0237021be28ee65df982ad7a3db007b48890a3e4",
+          "text": "分地区收入中，华东大区占营业收入的58.58%，华南大区占13.04%，华北大区占10.92%，收入分布以华东为主。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                24
+              ],
+              "source_sha256": "fc6be325ede3edbeafb293c0ee899c51aa015b34d9e904a0b01aa27144b1e9bb",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/12/fact/metrics/0",
+              "metric_sha256": "51e64748c476c883006f43a62eaea282696a8252706b8bcc3a3c09e634004bb3",
+              "name": "华东大区收入占营业收入比重",
+              "raw_value": "58.58%",
+              "value": "58.58",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "华东58.58%、华南13.04%、华北10.92%是区域收入统计，不是业务分部；unclear保原文和计算限制，真实值及主导方向明确。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/12/fact/metrics/1",
+              "metric_sha256": "4afe5148db829d4f5e4b51533ff01da021cf859db00aabed12d540234be04936",
+              "name": "华南大区收入占营业收入比重",
+              "raw_value": "13.04%",
+              "value": "13.04",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "华东58.58%、华南13.04%、华北10.92%是区域收入统计，不是业务分部；unclear保原文和计算限制，真实值及主导方向明确。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/12/fact/metrics/2",
+              "metric_sha256": "d63dbfa8bed7e2f5c573de6ae6e80e3adf78db2ac1c42064d16604cd2146610f",
+              "name": "华北大区收入占营业收入比重",
+              "raw_value": "10.92%",
+              "value": "10.92",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "华东58.58%、华南13.04%、华北10.92%是区域收入统计，不是业务分部；unclear保原文和计算限制，真实值及主导方向明确。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "全网自动化/仓网/无人应用及1+N+AI列场景均有原文；只述举措未无据宣称未来智能体全部完成。",
+          "source_physical_pages": [
+            11,
+            12,
+            14,
+            15
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-OD-01",
+          "element": "operating_drivers",
+          "api_state": "pending",
+          "api_fact_index": 13,
+          "fact_sha256": "954cb3309c5268eb51d8ec7db1b5c3c539afdebc122f9135f00fa7339997f67e",
+          "compact_object_sha256": "9e42580d6ac7a5f1717a9b6b03a3d046f230f0d4dd2137fcfb45f2d87572a85c",
+          "text": "报告期公司深入实施“全网自动化工程”，将自动化设备由总部向网点延伸覆盖，持续推进集包仓、网格仓等末端资源建设，并以无人车、无人机、无人驿站、智能货架等扩大智能化和无人基础设施应用场景；同时深化“1+N+AI”科技战略，将人工智能应用于末端揽派、智能地图、时效预警、拦截包裹、智能工单、智能路由、货量预测、智慧客服等全流程。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "36f7979628235bef33ed46920865431b7fc3f2a67c143129059f1dadfc8c8671",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "ba101544f1abb711476369dbaa636a5278d07066c15c6ccf7bf7a4aca175d3c4",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                14
+              ],
+              "source_sha256": "e910ac09afc95bfcb68832c5f67f277d997640f71e6c7e9692b4a8dde0f8f9e1",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                15
+              ],
+              "source_sha256": "0f63fbf2315a763e51f94e46093d763e9b6c387c713f01ebf8e58bce54563226",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "单票核心成本降幅10.29%、四项费用减少1.45亿元/降幅7.35%及平均装载率提升均有原文；指标名称明确降幅/减少额，正值不是错误增长方向。",
+          "source_physical_pages": [
+            12,
+            13,
+            16
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-OD-02",
+          "element": "operating_drivers",
+          "api_state": "pending",
+          "api_fact_index": 14,
+          "fact_sha256": "8e2ca637b9b737b96f49535a5240f496cbe01c2083930f32289316bdee338ae4",
+          "compact_object_sha256": "a20f78f27261aa3011eae9d429c0a0cc2ffddf7836b01fb9ca5c607ffc5c074f",
+          "text": "2025年公司单票核心运营成本同比下降10.29%；四项费用同比下降1.45亿元，同比下降比例为7.35%；公司同时表示平均装载率进一步提升。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "ba101544f1abb711476369dbaa636a5278d07066c15c6ccf7bf7a4aca175d3c4",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0007",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "464ecf563dea88f4be74a4c9186358ef782a61db63fa33f361b543e6d5720892",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0010",
+              "physical_pages": [
+                16
+              ],
+              "source_sha256": "cb06b69fcda946ed75ba1ad087cfac1f3167a678c493b6e0e891667b15dfb4a8",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/14/fact/metrics/0",
+              "metric_sha256": "2194c8487fad8449d14865f03a6683943c97142d125b1cfaac84624877e19792",
+              "name": "单票核心运营成本同比降幅",
+              "raw_value": "10.29%",
+              "value": "10.29",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "单票核心成本降幅10.29%、四项费用减少1.45亿元/降幅7.35%及平均装载率提升均有原文；指标名称明确降幅/减少额，正值不是错误增长方向。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/14/fact/metrics/1",
+              "metric_sha256": "5b436269e7ecccf3635898154d49e1df0a2fed71015db3d6909addf75239766c",
+              "name": "四项费用同比减少额",
+              "raw_value": "1.45亿元",
+              "value": "1.45",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "单票核心成本降幅10.29%、四项费用减少1.45亿元/降幅7.35%及平均装载率提升均有原文；指标名称明确降幅/减少额，正值不是错误增长方向。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/14/fact/metrics/2",
+              "metric_sha256": "b99475d5c2cd8296d600daa68683337918025d950f8a4792789a8df3d2c6649c",
+              "name": "四项费用同比降幅",
+              "raw_value": "7.35%",
+              "value": "7.35",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "单票核心成本降幅10.29%、四项费用减少1.45亿元/降幅7.35%及平均装载率提升均有原文；指标名称明确降幅/减少额，正值不是错误增长方向。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "原文第四季度单票快递业务收入改善以及经营净现金流和快递毛利率同比环比双升，驱动语句直接披露，未编幅度。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-MC-01",
+          "element": "material_changes",
+          "api_state": "pending",
+          "api_fact_index": 15,
+          "fact_sha256": "97f832bdb8e966b3901ea17270ab18100e12232572271cef0f42ceb003d86be2",
+          "compact_object_sha256": "580a72c62d53ddbb8854626805e7b0fb2dbbaac5fc423f2d025062cd6e90e48d",
+          "text": "第四季度，得益于“反内卷”及快递行业进入传统旺季、公司服务质量提升以及产品结构优化，公司单票快递业务收入改善明显，经营活动现金流量净额、快递服务毛利率同比环比双升。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "ba101544f1abb711476369dbaa636a5278d07066c15c6ccf7bf7a4aca175d3c4",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "合并范围变动适用有明确披露和第八节九引用；只记变动未展开，不据勾选推无变化。",
+          "source_physical_pages": [
+            26
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-MC-02",
+          "element": "material_changes",
+          "api_state": "pending",
+          "api_fact_index": 16,
+          "fact_sha256": "607b0d7d7576bf8ee6e700c11f74df586208ae4b787678f7910de19aa7eac5cc",
+          "compact_object_sha256": "f84da17f94edccbc86d43adb8e3b208cfab1b3eafa17ce32d77a7f2da7d9072b",
+          "text": "报告期内公司合并范围发生变动，具体内容详见第八节、九；本次未展开该等明细。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0014",
+              "physical_pages": [
+                26
+              ],
+              "source_sha256": "49d1ad63a05f7ad7f4a9988d010544636529934acb588775adf9a60e987dc3f0",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "快递网络运营服务、自营枢纽/末端加盟与产品服务有源归纳。",
+          "source_physical_pages": [
+            10,
+            11
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-SC-01",
+          "element": "position",
+          "api_state": "pending",
+          "api_fact_index": 17,
+          "fact_sha256": "5b61144b70860e500b32cab8040bfded8732d40ed0122b685cfdf3c5ff05ace8",
+          "compact_object_sha256": "6e9c2f9a72aca30758dbda0f3a30d260d6868ef0485a2ad5475387d06d0940f5",
+          "text": "公司处于快递服务网络的运营服务环节，核心枢纽中转中心自营，末端收派网络加盟，提供标准快递、分层产品及增值服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "bdd2d26a52335d3c831207a08d967cb350be504ac212b1fe3c964869218d97c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "36f7979628235bef33ed46920865431b7fc3f2a67c143129059f1dadfc8c8671",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "运输、装卸扫描、薪酬、折旧、办公租赁是原成本类别；仅限定这些类别未列具体上游名称，不作全文未披露断言。",
+          "source_physical_pages": [
+            26
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-SC-02",
+          "element": "upstream_inputs",
+          "api_state": "pending",
+          "api_fact_index": 18,
+          "fact_sha256": "400aa99685b8e052d8f8243ca34fc9651e53b246de1dbfc8a70d1b4c5cb783c9",
+          "compact_object_sha256": "f228abba00d7d431d09e4d54c995c8739f44a8e01db85352768b7a1e5588c38f",
+          "text": "营业成本构成中，运输成本、装卸扫描费、职工薪酬、折旧摊销、办公及租赁等是已披露的资源投入类别；公司未在该等成本类别中披露具体上游供应商名称。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0014",
+              "physical_pages": [
+                26
+              ],
+              "source_sha256": "49d1ad63a05f7ad7f4a9988d010544636529934acb588775adf9a60e987dc3f0",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "服务商家/消费者及匿名客户一至五是已读范围原文，未造具名客户。",
+          "source_physical_pages": [
+            10,
+            15,
+            27
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-SC-03",
+          "element": "downstream_customers",
+          "api_state": "pending",
+          "api_fact_index": 19,
+          "fact_sha256": "97e720dee846e06d83c767eb26e8f3e38d5fac78f9439b05394e38285d8b005f",
+          "compact_object_sha256": "8b3c48462a51c3ad9b4b7dc063dff60e2923aacdd21672f9e3169d1dd8f1db34",
+          "text": "公司服务实体经济，面向商家、客户和消费者提供寄递及增值服务；主要客户名称以客户一至客户五匿名列示，未披露具体身份。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "bdd2d26a52335d3c831207a08d967cb350be504ac212b1fe3c964869218d97c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                15
+              ],
+              "source_sha256": "0f63fbf2315a763e51f94e46093d763e9b6c387c713f01ebf8e58bce54563226",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0016",
+              "physical_pages": [
+                27
+              ],
+              "source_sha256": "1c0d722a9aaefd5a49e6b7147189647b85b95a82d4be766ce531258481ef58bb",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "协发委吸收优秀加盟商、标准化委员会、安全中心以及总部省区网点流程为实际披露管理机制，无无据财务后果。",
+          "source_physical_pages": [
+            11
+          ],
+          "reading_work_id": "bp-work-6d4a922348d2f42a006863a6",
+          "fact_id": "F-CF-01",
+          "element": "company_features",
+          "api_state": "pending",
+          "api_fact_index": 20,
+          "fact_sha256": "46b2fa0b443a9c089e3df56eec2c35ad673b894e93af7666bfe50bb25b64808b",
+          "compact_object_sha256": "1397c79b89ce438235177e53ca09a73c32c1647c3ecc5dd97a636adf2fc16d22",
+          "text": "公司通过“协发委”组织机制吸收优秀加盟商参与快递网络管理，并成立“标准化委员会”和“安全中心”，以标准化、信息化流程优化总部—职能部门—省区—网点管理。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "36f7979628235bef33ed46920865431b7fc3f2a67c143129059f1dadfc8c8671",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        }
+      ],
+      "summary": {
+        "objects": 21,
+        "correct": 21,
+        "error": 0,
+        "unknown": 0,
+        "not_assessed": 0,
+        "metrics": 26,
+        "metric_correct": 26,
+        "metric_error": 0,
+        "metric_unknown": 0,
+        "metric_not_assessed": 0,
+        "standardization_unclear_metrics": 3
+      },
+      "core3": [
+        {
+          "condition_id": "C1",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "F-BS-01/02实质说明快递主业和自营枢纽/末端加盟经营。"
+        },
+        {
+          "condition_id": "C2",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "快递、供应链、国际、门店驿站服务范围及派件/中转主要收入均纳入，主要业务未漏。"
+        },
+        {
+          "condition_id": "C3",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "F-RM-01说明谁提供服务、向谁收派费/中转/面单费及服务完成确认，F-RM-02给收入构成，不是仅数字或字段。"
+        }
+      ],
+      "basic_profile_complete": true,
+      "sampling": {
+        "seed": "6GA-20261129",
+        "strategy": "all_current_nonnull_objects_census",
+        "population": 21,
+        "audited_unique_objects": 21,
+        "core_important_risk_all_assessed": true,
+        "supplement_target": 20,
+        "supplement_population": 12,
+        "supplement_audited": 12,
+        "supplement_coverage": 1.0,
+        "supplement_ids": [
+          "F-SM-03",
+          "F-SM-04",
+          "F-CC-01",
+          "F-CC-02",
+          "F-OD-01",
+          "F-OD-02",
+          "F-MC-01",
+          "F-MC-02",
+          "F-SC-01",
+          "F-SC-02",
+          "F-SC-03",
+          "F-CF-01"
+        ],
+        "excluded_null_history": [],
+        "reused_exact_fact_source_judgments": 0,
+        "deduplication": "每phase以reading_work_id/fact_id/compact fact SHA唯一；核心/疑点与实际补充取并集，null历史不计，两phase不混分母。"
+      },
+      "negative_cases": [
+        {
+          "case": "franchise_vs_owned_network",
+          "status": "supported",
+          "fact_ids": [
+            "F-BS-02",
+            "F-SC-01"
+          ]
+        },
+        {
+          "case": "regional_scope_unclear",
+          "status": "supported_with_calculation_limit",
+          "fact_ids": [
+            "F-CC-02"
+          ]
+        },
+        {
+          "case": "cost_decrease_positive_magnitude",
+          "status": "supported",
+          "fact_ids": [
+            "F-OD-02"
+          ]
+        },
+        {
+          "case": "change_applicability",
+          "status": "supported",
+          "fact_ids": [
+            "F-MC-02"
+          ]
+        }
+      ],
+      "limitations": [
+        "21个非空可见对象全部核源，纯补充12个不足20全查，不凑量。",
+        "三个地区指标主体unclear是标准化限制；正文及数值可引用，不当集团合计/独立业务板块。",
+        "首读三条运营资源事实格式隔离不可见，本轮不拿不可见当已核或错误已纠正，也不因普通资源缺项拒基础。",
+        "新增定向核7/27页，其余来自冻结已读章节；未审全249页。"
+      ]
+    },
+    "automatic_final": {
+      "purpose": "first_complete_automatic_formal_before_A_safety",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/automatic-final-api.json",
+      "api_sha256": "b8adf5c01d7bb87ec28c9590efda3b6cfc2a2330b05956d8d8432290ff5c76c7",
+      "reading_work_id": "bp-work-10013224a4b754cedf516168",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-10013224a4b754cedf516168.json",
+      "raw_sha256": "fc9481bc19a41da645f85daa34f3006c2c17b9324d630146afc58cef2cefff0e",
+      "objects": [
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "快递综合服务、标准为基础及国际/供应链/驿站协同均原文明示，当前业务与五年目标分开。",
+          "source_physical_pages": [
+            10
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-BS-01",
+          "element": "business_structure",
+          "api_state": "reviewed",
+          "api_fact_index": 21,
+          "fact_sha256": "f7f1f8ca9f20ff1e3caa38d81aa882ec21fe2b96654ecda418afc5b3c1fe073e",
+          "compact_object_sha256": "853acb4daee447710b6f5d711f20fbea230e7f5707cdb023c60b91cd1a684513",
+          "text": "韵达股份是国内领先的快递综合服务提供商，报告期内聚焦快递主业，以标准快递服务为基础，协同发展国际、供应链、门店驿站等周边产业链。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "bdd2d26a52335d3c831207a08d967cb350be504ac212b1fe3c964869218d97c3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "核心枢纽总部设立投资运营管理，末端揽派由持证加盟商承担，橄榄型网络原文支持，未说全网自营。",
+          "source_physical_pages": [
+            11
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-BS-02",
+          "element": "business_structure",
+          "api_state": "reviewed",
+          "api_fact_index": 22,
+          "fact_sha256": "80e5b2af7d92382fef06ac8585d0aac44cc520722ec1e3dac2627c4cf43f9d91",
+          "compact_object_sha256": "832374bcd5535c070e88699ba57dd0a3f60caa7737abfc1768fc7496c34aef73",
+          "text": "公司采用“核心枢纽中转自营与末端网络加盟”的快递经营模式：总部负责核心枢纽转运中心的设立、投资、运营和管理，具备快递经营许可的加盟商承担全网的收派两端、业务开拓和客户体验，形成“橄榄型”网络运营模式。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "36f7979628235bef33ed46920865431b7fc3f2a67c143129059f1dadfc8c8671",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "标准/分层/散单及列举代收保价门店调拨逆向隐私预约等服务均有原文。",
+          "source_physical_pages": [
+            10,
+            11
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-PS-01",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "api_fact_index": 23,
+          "fact_sha256": "83d500c40b18dc252d4287f59a84ac783034f806fe6f73a49d9a2a3b483045bd",
+          "compact_object_sha256": "4c8d804a62f8aebcd3f63907e56a00101259387c62ded057c4e1dcffc6256576",
+          "text": "快递产品包括标准快递、服务分层产品（智橙网、电商平台增值服务产品）和散单业务等；增值服务包括代收货款、保价业务、门店调拨、签单返还、逆向物流、隐私面单、预约配送等。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "bdd2d26a52335d3c831207a08d967cb350be504ac212b1fe3c964869218d97c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "c68b9767c8784afb993794b9c1cfaae3ac1615a4084ebb79ad5edce069549f03",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "供应链仓配调拨数据软件及国际进出口/保税海外仓储原文支持。",
+          "source_physical_pages": [
+            11
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-PS-02",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "api_fact_index": 24,
+          "fact_sha256": "2c2397b31273764a9a6aa64ee9ef28ec699b566053627d1e1881d7ede4114563",
+          "compact_object_sha256": "c78b1bdc4bfd4403cb1e1bd5d4da1f6e49c2de5d791c1f7069d4e853d2151def",
+          "text": "韵达供应链提供仓配一体、仓店调拨、数据和软件服务、整体解决方案等；韵达国际提供标准进口和出口服务（国际专线、国际特惠、国际小包、国际重货等）以及保税仓储、海外仓储。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "c68b9767c8784afb993794b9c1cfaae3ac1615a4084ebb79ad5edce069549f03",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "驿站末端功能及新场景明确探索，保留探索限定，无把计划说成全部已实现。",
+          "source_physical_pages": [
+            11
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-PS-03",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "api_fact_index": 25,
+          "fact_sha256": "a8fbaeb568950bc1de59f85e554d448f3b7b3b894b94dec9dcf9bd7f1e942505",
+          "compact_object_sha256": "e77b4861024a2074275d23b9afe17b36a4ae5690dfb9e1d0683fc94b7c5d4296",
+          "text": "韵达门店驿站用于解决快递“最后一公里”配送难题，并嫁接快递流量探索社区团购、零售电商、便利店、洗衣收寄等新型服务场景，同时提供品牌宣传、产品推广、到家等服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "c68b9767c8784afb993794b9c1cfaae3ac1615a4084ebb79ad5edce069549f03",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "36f7979628235bef33ed46920865431b7fc3f2a67c143129059f1dadfc8c8671",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "改稿只把汇总事实主体保unclear；六产品金额、期间、单位和两大类别排序仍逐行有源，指标各自业务产品范围保留，不能因fact限用继承所有指标为不确定；也不以删主体当纠错。",
+          "source_physical_pages": [
+            24
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-RM-02",
+          "element": "revenue_model",
+          "api_state": "limited",
+          "api_fact_index": 26,
+          "fact_sha256": "03705075c13fed1e4920ccb062e4d764a245ff9e0be164c9b044f7049fc23ad7",
+          "compact_object_sha256": "6a86b7c1325936483505d5e3a46b5f2464a44456dcb62420e1d67044368718e2",
+          "text": "按产品披露的营业收入构成为：派费收入33,094,173,893.97元，中转费收入16,038,515,301.62元，面单销售收入1,600,232,540.25元，物料销售收入73,633,728.42元，特许收入31,067,047.52元，其他收入636,884,033.59元；派费收入和中转费收入是金额最大的两类。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                24
+              ],
+              "source_sha256": "fc6be325ede3edbeafb293c0ee899c51aa015b34d9e904a0b01aa27144b1e9bb",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/26/fact/metrics/0",
+              "metric_sha256": "774434989059d32963b23215ba7f1ac2637cb3a832fd7048ae10217952457a5a",
+              "name": "派费收入",
+              "raw_value": "33,094,173,893.97",
+              "value": "33094173893.97",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "改稿只把汇总事实主体保unclear；六产品金额、期间、单位和两大类别排序仍逐行有源，指标各自业务产品范围保留，不能因fact限用继承所有指标为不确定；也不以删主体当纠错。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/26/fact/metrics/1",
+              "metric_sha256": "16c757ef91ae35010be7bee193762da43d3a07003d07968acd5519f5f6409ba7",
+              "name": "中转费收入",
+              "raw_value": "16,038,515,301.62",
+              "value": "16038515301.62",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "改稿只把汇总事实主体保unclear；六产品金额、期间、单位和两大类别排序仍逐行有源，指标各自业务产品范围保留，不能因fact限用继承所有指标为不确定；也不以删主体当纠错。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/26/fact/metrics/2",
+              "metric_sha256": "2194d024a9c95bf2dbeb221c1ed9594ee4312ded0c029abb9ed5252d12119602",
+              "name": "面单销售收入",
+              "raw_value": "1,600,232,540.25",
+              "value": "1600232540.25",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "改稿只把汇总事实主体保unclear；六产品金额、期间、单位和两大类别排序仍逐行有源，指标各自业务产品范围保留，不能因fact限用继承所有指标为不确定；也不以删主体当纠错。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/26/fact/metrics/3",
+              "metric_sha256": "546cf73e6296d9a6020772aa5fbf8f156e8686c2453407e0f7dc883e33bac026",
+              "name": "物料销售收入",
+              "raw_value": "73,633,728.42",
+              "value": "73633728.42",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "改稿只把汇总事实主体保unclear；六产品金额、期间、单位和两大类别排序仍逐行有源，指标各自业务产品范围保留，不能因fact限用继承所有指标为不确定；也不以删主体当纠错。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 4,
+              "metric_position": "/facts/26/fact/metrics/4",
+              "metric_sha256": "1ca69ea2adff40022aecee33a9dd1b9f648ec6388f8383511be0725070793a10",
+              "name": "特许收入",
+              "raw_value": "31,067,047.52",
+              "value": "31067047.52",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "改稿只把汇总事实主体保unclear；六产品金额、期间、单位和两大类别排序仍逐行有源，指标各自业务产品范围保留，不能因fact限用继承所有指标为不确定；也不以删主体当纠错。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 5,
+              "metric_position": "/facts/26/fact/metrics/5",
+              "metric_sha256": "9eb3425c04dfef7126df06887cab3971a9909ff97c0d73f9d0c23d1aa0d3a2ce",
+              "name": "其他收入",
+              "raw_value": "636,884,033.59",
+              "value": "636884033.59",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "改稿只把汇总事实主体保unclear；六产品金额、期间、单位和两大类别排序仍逐行有源，指标各自业务产品范围保留，不能因fact限用继承所有指标为不确定；也不以删主体当纠错。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "合并2025营收51,474,506,545.37元、同比+6.04%，数值/单位/期间方向正确。",
+          "source_physical_pages": [
+            24
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-SM-01",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "api_fact_index": 27,
+          "fact_sha256": "38b74dfb9e77acccd0c0b3742b889cc3c5617a5e0944decb9552ca4ad710b45d",
+          "compact_object_sha256": "8467260a1796b2fcb67a1c5a6e1376cd8add40a3914f37d5b0809d1c203879af",
+          "text": "2025年公司营业收入51,474,506,545.37元，同比增长6.04%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                24
+              ],
+              "source_sha256": "fc6be325ede3edbeafb293c0ee899c51aa015b34d9e904a0b01aa27144b1e9bb",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/27/fact/metrics/0",
+              "metric_sha256": "8d4f7c944f2b55068e8ec69844396088eca5825f99e8d4cdbf7522db5c7cb566",
+              "name": "营业收入",
+              "raw_value": "51,474,506,545.37",
+              "value": "51474506545.37",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "合并2025营收51,474,506,545.37元、同比+6.04%，数值/单位/期间方向正确。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/27/fact/metrics/1",
+              "metric_sha256": "aadf0fb6deb5b9b9eb62f52eec517735647d5d0fbdbea20e8cbadb3d18f0dd4f",
+              "name": "营业收入同比增长率",
+              "raw_value": "6.04%",
+              "value": "6.04",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "合并2025营收51,474,506,545.37元、同比+6.04%，数值/单位/期间方向正确。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "快递收入50,763,988,783.36元、同比+6.01%、营收占比98.62%，保分行业口径。",
+          "source_physical_pages": [
+            24
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-SM-02",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "api_fact_index": 28,
+          "fact_sha256": "7c8256d4ad2f4f5926d079aaaf2a1840545f312781e2469f7838b65b941bd5a6",
+          "compact_object_sha256": "ecd4754ff7321b16a0f4ef871823b45144d9cddebcf0473a6fa03337860fc91e",
+          "text": "快递服务收入50,763,988,783.36元，同比增长6.01%，占营业收入的98.62%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                24
+              ],
+              "source_sha256": "fc6be325ede3edbeafb293c0ee899c51aa015b34d9e904a0b01aa27144b1e9bb",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/28/fact/metrics/0",
+              "metric_sha256": "0f679622b7affb4d3db4050f63a080c3207e19b01450869a9bf70838ff37827c",
+              "name": "快递服务收入",
+              "raw_value": "50,763,988,783.36",
+              "value": "50763988783.36",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "快递收入50,763,988,783.36元、同比+6.01%、营收占比98.62%，保分行业口径。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/28/fact/metrics/1",
+              "metric_sha256": "6f1c0aac21ce672dbaddc27c39bd4102c543f9085c6adb2b9b18c37da6c848f3",
+              "name": "快递服务收入同比增长率",
+              "raw_value": "6.01%",
+              "value": "6.01",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "快递收入50,763,988,783.36元、同比+6.01%、营收占比98.62%，保分行业口径。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/28/fact/metrics/2",
+              "metric_sha256": "703c7ec46fb2689a21a8f800680a7ae1c2ea44515cf43aad193278d0bd0e1cbd",
+              "name": "快递服务收入占营业收入比重",
+              "raw_value": "98.62%",
+              "value": "98.62",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "快递收入50,763,988,783.36元、同比+6.01%、营收占比98.62%，保分行业口径。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "业务量256.01亿票、同比7.64%为报告期公司经营统计，不是营收。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-SM-03",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "api_fact_index": 29,
+          "fact_sha256": "15b5a081b48652fe22f456ce6105415610d60c6d018b368cf0eb5b12c9720b25",
+          "compact_object_sha256": "35f79fbbce3d3c94accb819df2eb437fb6ddff785af0aad56c626f15e366f682",
+          "text": "报告期公司累计完成快递业务量256.01亿票，同比增长7.64%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "ba101544f1abb711476369dbaa636a5278d07066c15c6ccf7bf7a4aca175d3c4",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/29/fact/metrics/0",
+              "metric_sha256": "517dab689d91cb2861cfcd02b4f4ec97cccf995585a676105f9a8165184a244e",
+              "name": "快递业务量",
+              "raw_value": "256.01亿票",
+              "value": "256.01",
+              "unit": "亿票",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "业务量256.01亿票、同比7.64%为报告期公司经营统计，不是营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/29/fact/metrics/1",
+              "metric_sha256": "59a00681dde10c0031c3b2434b585eb5bc5719d1ae894982f62145ec97337896",
+              "name": "快递业务量同比增长率",
+              "raw_value": "7.64%",
+              "value": "7.64",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "业务量256.01亿票、同比7.64%为报告期公司经营统计，不是营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "原表资产37,213,402,860.84和归母净资产21,121,858,791.69为期末；归母净利1,171,447,387.79为年度，各metric各保期间，未混单位/权益主体。",
+          "source_physical_pages": [
+            7
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-SM-04",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "api_fact_index": 30,
+          "fact_sha256": "5b91e6e23b56d9450b0aa177acc7197cfcaaceb3c9b4539c3a85e7bf06f062e6",
+          "compact_object_sha256": "fc755d25471b11b98487065579618831096cccfa4924a046994c94859ae6a581",
+          "text": "截至报告期末，公司总资产37,213,402,860.84元，归属于上市公司股东的净资产21,121,858,791.69元；报告期归属于上市公司股东的净利润1,171,447,387.79元。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                7
+              ],
+              "source_sha256": "42831cb84539212988aaa13bbaf85a892f7fd6c6f16a72838cb0eba1345b0355",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/30/fact/metrics/0",
+              "metric_sha256": "1d5e8ce5570c93a4a1f84a845be53a46376d9952701612dfbe78bd802804fb59",
+              "name": "总资产",
+              "raw_value": "37,213,402,860.84",
+              "value": "37213402860.84",
+              "unit": "元",
+              "period": "2025年末",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原表资产37,213,402,860.84和归母净资产21,121,858,791.69为期末；归母净利1,171,447,387.79为年度，各metric各保期间，未混单位/权益主体。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/30/fact/metrics/1",
+              "metric_sha256": "d2ae282b418de7ed8b175a5d503a23e458e9e7fb212894344b79d66f056d0b1e",
+              "name": "归属于上市公司股东的净资产",
+              "raw_value": "21,121,858,791.69",
+              "value": "21121858791.69",
+              "unit": "元",
+              "period": "2025年末",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原表资产37,213,402,860.84和归母净资产21,121,858,791.69为期末；归母净利1,171,447,387.79为年度，各metric各保期间，未混单位/权益主体。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/30/fact/metrics/2",
+              "metric_sha256": "7ac7c96fa258f276d6f440251a0cfa063caf804d538ba140328665b277c8e3cb",
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "1,171,447,387.79",
+              "value": "1171447387.79",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原表资产37,213,402,860.84和归母净资产21,121,858,791.69为期末；归母净利1,171,447,387.79为年度，各metric各保期间，未混单位/权益主体。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "前五客户4,485,101,523.42元/8.71%、客户一1,603,781,289.63/3.12%，原表2025及匿名身份正确。",
+          "source_physical_pages": [
+            27
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-CC-01",
+          "element": "customers_channels_markets",
+          "api_state": "reviewed",
+          "api_fact_index": 31,
+          "fact_sha256": "1cc6141d0379f51fc4fc4f58df99eb46d3ea6ae0da158281fa9f0dbdb095f43f",
+          "compact_object_sha256": "479d4a8a75ce23dc09f794017b3fdac521421664727cdd211a1bb9940e2d98b7",
+          "text": "前五名客户合计销售金额4,485,101,523.42元，占年度销售总额的8.71%；其中客户一销售额1,603,781,289.63元，占年度销售总额的3.12%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0016",
+              "physical_pages": [
+                27
+              ],
+              "source_sha256": "1c0d722a9aaefd5a49e6b7147189647b85b95a82d4be766ce531258481ef58bb",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/31/fact/metrics/0",
+              "metric_sha256": "a706f2f75acce39784e9ed754543a45c0172b4f664a86c4124adebd7fba55268",
+              "name": "前五名客户合计销售金额",
+              "raw_value": "4,485,101,523.42",
+              "value": "4485101523.42",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "前五客户4,485,101,523.42元/8.71%、客户一1,603,781,289.63/3.12%，原表2025及匿名身份正确。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/31/fact/metrics/1",
+              "metric_sha256": "1e5ce0515098785fdd647fd85233c62c64d4263ba7cf4111c8dff58e0d63e4fd",
+              "name": "前五名客户合计销售金额占年度销售总额比例",
+              "raw_value": "8.71%",
+              "value": "8.71",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "前五客户4,485,101,523.42元/8.71%、客户一1,603,781,289.63/3.12%，原表2025及匿名身份正确。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/31/fact/metrics/2",
+              "metric_sha256": "e7e0cd899366387a6e23622263a6ef1caf4fe7d8341a99feccd0c2e11d92ee3e",
+              "name": "客户一销售额",
+              "raw_value": "1,603,781,289.63",
+              "value": "1603781289.63",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "前五客户4,485,101,523.42元/8.71%、客户一1,603,781,289.63/3.12%，原表2025及匿名身份正确。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/31/fact/metrics/3",
+              "metric_sha256": "ac7db1c8edeb5cb949576fc53d32b652da7f6b0db74c010f69d45a6dfe2f510a",
+              "name": "客户一销售额占年度销售总额比例",
+              "raw_value": "3.12%",
+              "value": "3.12",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "前五客户4,485,101,523.42元/8.71%、客户一1,603,781,289.63/3.12%，原表2025及匿名身份正确。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "华东58.58%、华南13.04%、华北10.92%是区域收入统计，不是业务分部；unclear保原文和计算限制，真实值及主导方向明确。",
+          "source_physical_pages": [
+            24
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-CC-02",
+          "element": "customers_channels_markets",
+          "api_state": "limited",
+          "api_fact_index": 32,
+          "fact_sha256": "e16c4e11500be4166e1434048502342bf8e7cfd74f3952711d2bf5c4fa05fbdc",
+          "compact_object_sha256": "c33f160f68e2b4302c9db307ad3588571a1071580f562596ad4eadf4865e5f18",
+          "text": "分地区收入中，华东大区占营业收入的58.58%，华南大区占13.04%，华北大区占10.92%，收入分布以华东为主。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                24
+              ],
+              "source_sha256": "fc6be325ede3edbeafb293c0ee899c51aa015b34d9e904a0b01aa27144b1e9bb",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/32/fact/metrics/0",
+              "metric_sha256": "51e64748c476c883006f43a62eaea282696a8252706b8bcc3a3c09e634004bb3",
+              "name": "华东大区收入占营业收入比重",
+              "raw_value": "58.58%",
+              "value": "58.58",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "华东58.58%、华南13.04%、华北10.92%是区域收入统计，不是业务分部；unclear保原文和计算限制，真实值及主导方向明确。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/32/fact/metrics/1",
+              "metric_sha256": "4afe5148db829d4f5e4b51533ff01da021cf859db00aabed12d540234be04936",
+              "name": "华南大区收入占营业收入比重",
+              "raw_value": "13.04%",
+              "value": "13.04",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "华东58.58%、华南13.04%、华北10.92%是区域收入统计，不是业务分部；unclear保原文和计算限制，真实值及主导方向明确。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/32/fact/metrics/2",
+              "metric_sha256": "d63dbfa8bed7e2f5c573de6ae6e80e3adf78db2ac1c42064d16604cd2146610f",
+              "name": "华北大区收入占营业收入比重",
+              "raw_value": "10.92%",
+              "value": "10.92",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "华东58.58%、华南13.04%、华北10.92%是区域收入统计，不是业务分部；unclear保原文和计算限制，真实值及主导方向明确。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "全网自动化/仓网/无人应用及1+N+AI列场景均有原文；只述举措未无据宣称未来智能体全部完成。",
+          "source_physical_pages": [
+            11,
+            12,
+            14,
+            15
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-OD-01",
+          "element": "operating_drivers",
+          "api_state": "reviewed",
+          "api_fact_index": 33,
+          "fact_sha256": "954cb3309c5268eb51d8ec7db1b5c3c539afdebc122f9135f00fa7339997f67e",
+          "compact_object_sha256": "7a76dab4eb4fd10c575ee521cb21f2064e01e9c8ce3f3c7b704b00b2b3d46f78",
+          "text": "报告期公司深入实施“全网自动化工程”，将自动化设备由总部向网点延伸覆盖，持续推进集包仓、网格仓等末端资源建设，并以无人车、无人机、无人驿站、智能货架等扩大智能化和无人基础设施应用场景；同时深化“1+N+AI”科技战略，将人工智能应用于末端揽派、智能地图、时效预警、拦截包裹、智能工单、智能路由、货量预测、智慧客服等全流程。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "36f7979628235bef33ed46920865431b7fc3f2a67c143129059f1dadfc8c8671",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "ba101544f1abb711476369dbaa636a5278d07066c15c6ccf7bf7a4aca175d3c4",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                14
+              ],
+              "source_sha256": "e910ac09afc95bfcb68832c5f67f277d997640f71e6c7e9692b4a8dde0f8f9e1",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                15
+              ],
+              "source_sha256": "0f63fbf2315a763e51f94e46093d763e9b6c387c713f01ebf8e58bce54563226",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "单票核心成本降幅10.29%、四项费用减少1.45亿元/降幅7.35%及平均装载率提升均有原文；指标名称明确降幅/减少额，正值不是错误增长方向。",
+          "source_physical_pages": [
+            12,
+            13,
+            16
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-OD-02",
+          "element": "operating_drivers",
+          "api_state": "reviewed",
+          "api_fact_index": 34,
+          "fact_sha256": "8e2ca637b9b737b96f49535a5240f496cbe01c2083930f32289316bdee338ae4",
+          "compact_object_sha256": "f179b5037186a520f7507d38a02286550c3c891a91fa032d373d1abaf0867cd3",
+          "text": "2025年公司单票核心运营成本同比下降10.29%；四项费用同比下降1.45亿元，同比下降比例为7.35%；公司同时表示平均装载率进一步提升。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "ba101544f1abb711476369dbaa636a5278d07066c15c6ccf7bf7a4aca175d3c4",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0007",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "464ecf563dea88f4be74a4c9186358ef782a61db63fa33f361b543e6d5720892",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0010",
+              "physical_pages": [
+                16
+              ],
+              "source_sha256": "cb06b69fcda946ed75ba1ad087cfac1f3167a678c493b6e0e891667b15dfb4a8",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/34/fact/metrics/0",
+              "metric_sha256": "2194c8487fad8449d14865f03a6683943c97142d125b1cfaac84624877e19792",
+              "name": "单票核心运营成本同比降幅",
+              "raw_value": "10.29%",
+              "value": "10.29",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "单票核心成本降幅10.29%、四项费用减少1.45亿元/降幅7.35%及平均装载率提升均有原文；指标名称明确降幅/减少额，正值不是错误增长方向。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/34/fact/metrics/1",
+              "metric_sha256": "5b436269e7ecccf3635898154d49e1df0a2fed71015db3d6909addf75239766c",
+              "name": "四项费用同比减少额",
+              "raw_value": "1.45亿元",
+              "value": "1.45",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "单票核心成本降幅10.29%、四项费用减少1.45亿元/降幅7.35%及平均装载率提升均有原文；指标名称明确降幅/减少额，正值不是错误增长方向。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/34/fact/metrics/2",
+              "metric_sha256": "b99475d5c2cd8296d600daa68683337918025d950f8a4792789a8df3d2c6649c",
+              "name": "四项费用同比降幅",
+              "raw_value": "7.35%",
+              "value": "7.35",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "单票核心成本降幅10.29%、四项费用减少1.45亿元/降幅7.35%及平均装载率提升均有原文；指标名称明确降幅/减少额，正值不是错误增长方向。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "原文第四季度单票快递业务收入改善以及经营净现金流和快递毛利率同比环比双升，驱动语句直接披露，未编幅度。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-MC-01",
+          "element": "material_changes",
+          "api_state": "reviewed",
+          "api_fact_index": 35,
+          "fact_sha256": "97f832bdb8e966b3901ea17270ab18100e12232572271cef0f42ceb003d86be2",
+          "compact_object_sha256": "41f29cf6f918625165134bf6939e844a6d030c21c8d15a389743b931a1c17137",
+          "text": "第四季度，得益于“反内卷”及快递行业进入传统旺季、公司服务质量提升以及产品结构优化，公司单票快递业务收入改善明显，经营活动现金流量净额、快递服务毛利率同比环比双升。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "ba101544f1abb711476369dbaa636a5278d07066c15c6ccf7bf7a4aca175d3c4",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "合并范围变动适用有明确披露和第八节九引用；只记变动未展开，不据勾选推无变化。",
+          "source_physical_pages": [
+            26
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-MC-02",
+          "element": "material_changes",
+          "api_state": "reviewed",
+          "api_fact_index": 36,
+          "fact_sha256": "607b0d7d7576bf8ee6e700c11f74df586208ae4b787678f7910de19aa7eac5cc",
+          "compact_object_sha256": "f1063123f9482ec80cb1c0a41e256427a006f51eb2d5bc54cb203d31e10cfbd1",
+          "text": "报告期内公司合并范围发生变动，具体内容详见第八节、九；本次未展开该等明细。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0014",
+              "physical_pages": [
+                26
+              ],
+              "source_sha256": "49d1ad63a05f7ad7f4a9988d010544636529934acb588775adf9a60e987dc3f0",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "快递网络运营服务、自营枢纽/末端加盟与产品服务有源归纳。",
+          "source_physical_pages": [
+            10,
+            11
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-SC-01",
+          "element": "position",
+          "api_state": "reviewed",
+          "api_fact_index": 37,
+          "fact_sha256": "5b61144b70860e500b32cab8040bfded8732d40ed0122b685cfdf3c5ff05ace8",
+          "compact_object_sha256": "4f9108cb3173d87588d907141633ff60bc7f0ea7aade7255cd5461df52624e7e",
+          "text": "公司处于快递服务网络的运营服务环节，核心枢纽中转中心自营，末端收派网络加盟，提供标准快递、分层产品及增值服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "bdd2d26a52335d3c831207a08d967cb350be504ac212b1fe3c964869218d97c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "36f7979628235bef33ed46920865431b7fc3f2a67c143129059f1dadfc8c8671",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "运输、装卸扫描、薪酬、折旧、办公租赁是原成本类别；仅限定这些类别未列具体上游名称，不作全文未披露断言。",
+          "source_physical_pages": [
+            26
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-SC-02",
+          "element": "upstream_inputs",
+          "api_state": "reviewed",
+          "api_fact_index": 38,
+          "fact_sha256": "400aa99685b8e052d8f8243ca34fc9651e53b246de1dbfc8a70d1b4c5cb783c9",
+          "compact_object_sha256": "25edd1e514823bb89b7c0743c6652b075ae3eefd4b9dbff2c04eb7ffa520453c",
+          "text": "营业成本构成中，运输成本、装卸扫描费、职工薪酬、折旧摊销、办公及租赁等是已披露的资源投入类别；公司未在该等成本类别中披露具体上游供应商名称。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0014",
+              "physical_pages": [
+                26
+              ],
+              "source_sha256": "49d1ad63a05f7ad7f4a9988d010544636529934acb588775adf9a60e987dc3f0",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "服务商家/消费者及匿名客户一至五是已读范围原文，未造具名客户。",
+          "source_physical_pages": [
+            10,
+            15,
+            27
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-SC-03",
+          "element": "downstream_customers",
+          "api_state": "reviewed",
+          "api_fact_index": 39,
+          "fact_sha256": "97e720dee846e06d83c767eb26e8f3e38d5fac78f9439b05394e38285d8b005f",
+          "compact_object_sha256": "735b2f090346da7aac1e1929c3904e0d7c55880f798cd6ea32c3fd915b60c264",
+          "text": "公司服务实体经济，面向商家、客户和消费者提供寄递及增值服务；主要客户名称以客户一至客户五匿名列示，未披露具体身份。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "bdd2d26a52335d3c831207a08d967cb350be504ac212b1fe3c964869218d97c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                15
+              ],
+              "source_sha256": "0f63fbf2315a763e51f94e46093d763e9b6c387c713f01ebf8e58bce54563226",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0016",
+              "physical_pages": [
+                27
+              ],
+              "source_sha256": "1c0d722a9aaefd5a49e6b7147189647b85b95a82d4be766ce531258481ef58bb",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "协发委吸收优秀加盟商、标准化委员会、安全中心以及总部省区网点流程为实际披露管理机制，无无据财务后果。",
+          "source_physical_pages": [
+            11
+          ],
+          "reading_work_id": "bp-work-10013224a4b754cedf516168",
+          "fact_id": "F-CF-01",
+          "element": "company_features",
+          "api_state": "reviewed",
+          "api_fact_index": 40,
+          "fact_sha256": "46b2fa0b443a9c089e3df56eec2c35ad673b894e93af7666bfe50bb25b64808b",
+          "compact_object_sha256": "c6893fec44ddc9644019fb4e060fbc74f9a9adfbed11f60f5afd05bfd03a7b8e",
+          "text": "公司通过“协发委”组织机制吸收优秀加盟商参与快递网络管理，并成立“标准化委员会”和“安全中心”，以标准化、信息化流程优化总部—职能部门—省区—网点管理。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0005",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "36f7979628235bef33ed46920865431b7fc3f2a67c143129059f1dadfc8c8671",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        }
+      ],
+      "summary": {
+        "objects": 20,
+        "correct": 20,
+        "error": 0,
+        "unknown": 0,
+        "not_assessed": 0,
+        "metrics": 26,
+        "metric_correct": 26,
+        "metric_error": 0,
+        "metric_unknown": 0,
+        "metric_not_assessed": 0,
+        "standardization_unclear_metrics": 3
+      },
+      "core3": [
+        {
+          "condition_id": "C1",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "保留快递核心服务及枢纽自营/末端加盟实际经营模式。"
+        },
+        {
+          "condition_id": "C2",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "快递及供应链/国际/驿站范围保留，主要收入产品构成也仍可见。"
+        },
+        {
+          "condition_id": "C3",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "虽F-RM-01详细收费对象/确认时点不再current，F-RM-02派费/中转费/面单收费主构成与F-BS-02自营转运/加盟揽派角色合读，仍实质回答主要收费及服务角色；不要求每种收费条款齐全。"
+        }
+      ],
+      "basic_profile_complete": true,
+      "sampling": {
+        "seed": "6GA-20261129",
+        "strategy": "all_current_nonnull_objects_census",
+        "population": 20,
+        "audited_unique_objects": 20,
+        "core_important_risk_all_assessed": true,
+        "supplement_target": 20,
+        "supplement_population": 12,
+        "supplement_audited": 12,
+        "supplement_coverage": 1.0,
+        "supplement_ids": [
+          "F-SM-03",
+          "F-SM-04",
+          "F-CC-01",
+          "F-CC-02",
+          "F-OD-01",
+          "F-OD-02",
+          "F-MC-01",
+          "F-MC-02",
+          "F-SC-01",
+          "F-SC-02",
+          "F-SC-03",
+          "F-CF-01"
+        ],
+        "excluded_null_history": [
+          {
+            "api_fact_index": 0,
+            "fact_id": "F-BS-01",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 1,
+            "fact_id": "F-BS-02",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 2,
+            "fact_id": "F-PS-01",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 3,
+            "fact_id": "F-PS-02",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 4,
+            "fact_id": "F-PS-03",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 5,
+            "fact_id": "F-RM-01",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 6,
+            "fact_id": "F-RM-02",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 7,
+            "fact_id": "F-SM-01",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 8,
+            "fact_id": "F-SM-02",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 9,
+            "fact_id": "F-SM-03",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 10,
+            "fact_id": "F-SM-04",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 11,
+            "fact_id": "F-CC-01",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 12,
+            "fact_id": "F-CC-02",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 13,
+            "fact_id": "F-OD-01",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 14,
+            "fact_id": "F-OD-02",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 15,
+            "fact_id": "F-MC-01",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 16,
+            "fact_id": "F-MC-02",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 17,
+            "fact_id": "F-SC-01",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 18,
+            "fact_id": "F-SC-02",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 19,
+            "fact_id": "F-SC-03",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 20,
+            "fact_id": "F-CF-01",
+            "state": "superseded"
+          }
+        ],
+        "reused_exact_fact_source_judgments": 19,
+        "deduplication": "每phase以reading_work_id/fact_id/compact fact SHA唯一；核心/疑点与实际补充取并集，null历史不计，两phase不混分母。"
+      },
+      "negative_cases": [
+        {
+          "case": "franchise_not_all_owned",
+          "status": "supported",
+          "fact_ids": [
+            "F-BS-02",
+            "F-SC-01"
+          ]
+        },
+        {
+          "case": "fact_scope_vs_own_metric_scope",
+          "status": "supported_with_calculation_limit",
+          "fact_ids": [
+            "F-RM-02"
+          ]
+        },
+        {
+          "case": "regional_shares",
+          "status": "supported_with_calculation_limit",
+          "fact_ids": [
+            "F-CC-02"
+          ]
+        }
+      ],
+      "limitations": [
+        "20个current非空对象全查，21个null历史不计；大部分samefact/sourcehash复用；F-RM-01原有源收费机制细节未再交付，不记错误纠正或新增召回。",
+        "F-RM-02事实级unclear、三地区指标unclear各自保限制；准确引用原文和确定口径可计算覆盖分开。",
+        "F-SC-01与经营模式说明有语义重叠，仅是已存在独立结构对象；不把其增加算新核心或业务进展，抽审按实际对象去重。",
+        "流程completed、复核completed_with_open_findings以实际result记录；不借A保护改自动稿。",
+        "未评全249页，已审准确率仅属这20对象26指标。"
+      ],
+      "actual_process_state": "completed",
+      "actual_review_status": "completed_with_open_findings",
+      "result_sha256": "81eb18e54e835302beb6d92a297e0da37dedfd1eb6aeef82ea4e97516a073a3a"
+    }
+  },
+  "first_read": {
+    "status": "independently_audited",
+    "summary": {
+      "objects": 21,
+      "correct": 21,
+      "error": 0,
+      "unknown": 0,
+      "not_assessed": 0,
+      "metrics": 26,
+      "metric_correct": 26,
+      "metric_error": 0,
+      "metric_unknown": 0,
+      "metric_not_assessed": 0,
+      "standardization_unclear_metrics": 3
+    },
+    "core3": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "satisfied": 3,
+      "denominator": 3
+    },
+    "basic_profile_complete": true,
+    "detail_pointer": "/phases/first"
+  },
+  "source_reference": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-002120.SZ.json",
+    "sha256": "7ff56a06800cadb72cfaa404b5879d51cf8a100c6ca9293651012cd94810a64b",
+    "immutable": true
+  },
+  "document_version": "b154e485de681d6b6fe18f9e0687e32c6a73bd522328e62070649d8c9fdcfab5",
+  "independent_method": "独立人工原PDF语义核查；同fact/sourcehash精确复用，变化另核；hash/计数仅机械序列化，不以B测试或模型意见作真值。",
+  "hash_contract": "UTF8 compact sorted JSON ensure_ascii=false; fact_sha256=exact API fact, compact_object_sha256=whole API fact wrapper; metric positions preserve original API array indices.",
+  "status": "both_phases_complete",
+  "manual_intervention": {
+    "model_calls": 0,
+    "source_reference_sent_to_model": false,
+    "application_changes": false,
+    "git_operations": false,
+    "safety_projection_written": false
+  },
+  "cleanup": {"scope":"本人金融/服务七股审核临时目录，仅此助手产生","directory":"/home/python/Quote/data/QuoteBak/company-profile-6ga-a-finance-service-KbHnFMjy","removed_files":16,"removed_file_bytes":65916,"directory_removed":true,"active_processes_remaining":0,"temporary_databases_or_pdf_fulltext_copies":0,"retained":"七股a-reference不可变及a-audit权威原文独判；正式PDF、原始first/final API、raw20及他人目录未触碰","recoverability":"删除的是可重建的只读脚本和已完整持久化到a-audit的重复源判笔记；无业务源资产删除"},
+  "automatic_final": {
+    "status": "independently_audited",
+    "summary": {
+      "objects": 20,
+      "correct": 20,
+      "error": 0,
+      "unknown": 0,
+      "not_assessed": 0,
+      "metrics": 26,
+      "metric_correct": 26,
+      "metric_error": 0,
+      "metric_unknown": 0,
+      "metric_not_assessed": 0,
+      "standardization_unclear_metrics": 3
+    },
+    "core3": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "satisfied": 3,
+      "denominator": 3
+    },
+    "basic_profile_complete": true,
+    "detail_pointer": "/phases/automatic_final"
+  }
+}

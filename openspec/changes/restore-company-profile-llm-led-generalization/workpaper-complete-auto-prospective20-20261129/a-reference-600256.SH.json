@@ -1,0 +1,86 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "600256.SH",
+  "name": "广汇能源",
+  "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+  "report": {
+    "content_hash": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-23T16:00:00+00:00",
+    "source": "cninfo",
+    "source_announcement_id": "1225170913"
+  },
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/1f/1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271.pdf",
+  "pdf_sha256": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+  "source_sections_and_physical_pages": "第三节/一公司业务及经营模式15–17；五主要经营/主营收入成本26–28；目录6",
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么",
+      "expected_source_answer": "以煤油气资源、煤炭开发转化为核心并以能源物流支撑的综合能源企业，主要经营煤炭、天然气及煤化工。",
+      "source_sections": [
+        "第三节/一公司业务及经营模式15–17；五主要经营/主营收入成本26–28；目录6"
+      ],
+      "physical_pages": [
+        15,
+        16,
+        17,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品服务及实质主板块",
+      "expected_source_answer": "煤炭/原煤及提质煤、自产和外购LNG/天然气、甲醇煤焦油乙二醇等煤化工产品，CCUS/氢能按披露可补充。资源或规划项目不自动当当期成熟收入。",
+      "source_sections": [
+        "第三节/一公司业务及经营模式15–17；五主要经营/主营收入成本26–28；目录6"
+      ],
+      "physical_pages": [
+        15,
+        16,
+        17,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "怎么赚钱及经营角色",
+      "expected_source_answer": "开采/销售煤炭，煤制气及煤化工加工销售，启东LNG站海外采购贸易/价差销售，槽车和管网及直接向工业客户销售。天然气贸易与自产角色均保，不能只写开采。",
+      "source_sections": [
+        "第三节/一公司业务及经营模式15–17；五主要经营/主营收入成本26–28；目录6"
+      ],
+      "physical_pages": [
+        15,
+        16,
+        17,
+        26,
+        27,
+        28
+      ]
+    }
+  ],
+  "important_numbers": {
+    "company_revenue_CNY": "30440011232.34",
+    "gas_revenue_CNY": "9561974019.86",
+    "coal_revenue_CNY": "16009936590.50",
+    "coal_chemical_revenue_CNY": "4322040259.01",
+    "other_CNY": "546060362.97",
+    "company_revenue_yoy": "-16.47%",
+    "raw_coal_production_10000tonnes": "4890.66",
+    "natural_gas_production_10000m3": "65732.46",
+    "natural_gas_sales_10000m3": "301565.90"
+  },
+  "qualifications": [
+    "天然气产量和销量因外购贸易不同，不按销量全当自产；原煤和提质煤与煤化工单位按原表。",
+    "工业/商业和分产品是不同轴，不能将LNG贸易简单等于分行业商业546060362.97元，经营介绍贸易机制与会计列示各保原口径。",
+    "成本明细份额分母为表列总成本，非所在产品成本；甲醇/LNG联产规划产能与实际产量分开。",
+    "煤油气拥有资源不等于本期油气各占收入；2026前景不当2025已实现，供应链细目不全非失败。"
+  ],
+  "basis": "A direct original PDF chapter/TOC reading before this company first send; no current model outputs or old answers accessed",
+  "reference_sent_to_model": false
+}

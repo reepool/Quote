@@ -1,0 +1,2734 @@
+{
+  "task": "6.GA",
+  "instrument_id": "920018.BJ",
+  "status": "first_and_automatic_final_audits_complete",
+  "reference_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-920018.BJ.json",
+  "reference_sha256": "218121d6898ca4c2dad5daa63abd3035888fe3deb10997849cd678f3addf75da",
+  "hash_policy": {
+    "consumer_fact_sha256": "SHA256(UTF8(json.dumps(API.fact, ensure_ascii=False, sort_keys=True, separators=(',', ':'))))",
+    "metric_positions": "zero_based_index_in_original_API_fact.metrics"
+  },
+  "phases": {
+    "first": {
+      "phase": "first",
+      "role": "diagnostic_not_formal_complete_automatic_score",
+      "status": "independently_source_audited",
+      "api": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/first-api.json",
+      "api_sha256": "8f39dc415b6cdc2ccb98d760bc729b870b6a4d3cc1aa4d7d19c080e30cf02240",
+      "raw_record": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-af6795293a4eff58ed173e83.json",
+      "raw_record_sha256_at_audit": "471877f140f24e7e9c616036fe73067537ad5e1667a98fd87ee1c83b2a499ea0",
+      "api_raw_full_object_match": true,
+      "source_packet": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/002.json",
+        "sha256": "af5f3f5722941827bedcca1b4ec28966654e171d6af3689c89332d9e15c4e403",
+        "keys": [
+          "report",
+          "reading_scope",
+          "source_text"
+        ]
+      },
+      "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+      "selection": {
+        "strategy": "all_current_visible_objects_and_all_metrics",
+        "supplementary_target": 20,
+        "actual_supplementary_population": 15,
+        "reviewed_supplementary": 15,
+        "supplementary_coverage": 1,
+        "core_objects_all_reviewed": true,
+        "suspicious_objects_all_reviewed": true,
+        "not_split_or_duplicated_to_meet_target": true
+      },
+      "counts": {
+        "current_visible_unique_objects": 22,
+        "reviewed_unique_objects": 22,
+        "correct": 22,
+        "incorrect": 0,
+        "unclear_factual_claims": 0,
+        "not_assessed": 0,
+        "source_preserving_scope_unclear_objects": 1,
+        "all_visible_metrics_reviewed": 28,
+        "correct_metrics": 28,
+        "full_object_accuracy": 1,
+        "metric_accuracy": 1,
+        "isolated_candidates": 0
+      },
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "f-001",
+            "f-002"
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "f-001",
+            "f-002",
+            "f-008",
+            "f-009",
+            "f-010",
+            "f-011"
+          ]
+        },
+        {
+          "condition_id": "C3",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "f-003",
+            "f-015",
+            "f-016",
+            "f-013"
+          ]
+        }
+      ],
+      "core_recall": {
+        "met": 3,
+        "total": 3,
+        "value": 1
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-001",
+          "consumer_fact_sha256": "1ef54617547d3aea6156451f01d5a32a0009cc226f98facf7e6385993affa2ca",
+          "original_position": "/facts/0/fact",
+          "element": "business_structure",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司是一家专业从事电磁线研发、生产与销售的高新技术企业，产品主要包括换位导线、纸包线、漆包线、漆包纸包线、组合导线等品类；报告期内商业模式未发生重大变化。",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14—15页电磁线研发生产销售、五类产品及商业模式未重大变化明确。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-002",
+          "consumer_fact_sha256": "58f5630b6c02321122d9bc3d620bc50a0d4df425159d2233307ea01ff658bc04",
+          "original_position": "/facts/1/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司电磁线产品主要应用于高电压、大容量电力变压器、换流变压器和电抗器等大型输变电设备；同时布局新能源车高功率驱动电机用电磁线，已获得国内外部分新能源车企或电机企业订单，并为越南新能源车制造商VinFast的合格供应商。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            14
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14页高压大容量输变电用途、新能源车电机布局、订单及VinFast合格供应商均支持，不推其已为最大业务。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-003",
+          "consumer_fact_sha256": "7143ee772420af0d981b17ae3af884a7c868d79146d935cbf3fc5362286e5457",
+          "original_position": "/facts/2/fact",
+          "element": "revenue_model",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司主要采用直销模式销售电磁线，主要客户为输变电设备制造企业；对签署年度供货框架协议的客户，框架协议约定产品类型、价格计算方式、货款结算方式，合同年度内客户按实际需求下达具体订单，公司据订单安排采购和生产。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页直销、输变电客户、框架协议和订单安排采购生产有据，非纯加工费业务。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-004",
+          "consumer_fact_sha256": "91643bbf85a94874a73ea51f4a109a1c1364bf26edcd9d02d1bd7f30cc8065c6",
+          "original_position": "/facts/3/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年公司实现营业收入2,702,730,278.14元，同比增长30.41%。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            10,
+            16
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "10及16页公司营业收入2702730278.14元、30.41%一致。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/3/fact/metrics/0",
+              "original_metric": {
+                "name": "营业收入",
+                "raw_value": "2,702,730,278.14",
+                "value": "2702730278.14",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/3/fact/metrics/1",
+              "original_metric": {
+                "name": "营业收入同比增减",
+                "raw_value": "30.41%",
+                "value": "30.41",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-005",
+          "consumer_fact_sha256": "fcc75dfc12035d74c98f9e72dda397f3e3ed21eb1b379c0733ce33a1b1a40c89",
+          "original_position": "/facts/4/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年归属于上市公司股东的净利润106,367,274.57元，同比增长5.00%。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            10,
+            16
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "10及16页归母利润106367274.57元、5.00%一致，不与净利润107467209.85元/5.74%混用。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/4/fact/metrics/0",
+              "original_metric": {
+                "name": "归属于上市公司股东的净利润",
+                "raw_value": "106,367,274.57",
+                "value": "106367274.57",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/4/fact/metrics/1",
+              "original_metric": {
+                "name": "归属于上市公司股东的净利润同比增减",
+                "raw_value": "5.00%",
+                "value": "5.00",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-006",
+          "consumer_fact_sha256": "ae6325b03a5fc27cd237c34d4a64abb583816508d120789a8641bcf5a865e126",
+          "original_position": "/facts/5/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年末资产总计2,230,817,528.82元，较上年末增长65.39%；归属于上市公司股东的净资产960,277,405.78元，较上年末增长77.83%。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            10,
+            16
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "10及16页资产2230817528.82元/65.39%、归母净资产960277405.78元/77.83%，时点年末。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/5/fact/metrics/0",
+              "original_metric": {
+                "name": "资产总计",
+                "raw_value": "2,230,817,528.82",
+                "value": "2230817528.82",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/5/fact/metrics/1",
+              "original_metric": {
+                "name": "资产总计同比增减",
+                "raw_value": "65.39%",
+                "value": "65.39",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": "上年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/5/fact/metrics/2",
+              "original_metric": {
+                "name": "归属于上市公司股东的净资产",
+                "raw_value": "960,277,405.78",
+                "value": "960277405.78",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/5/fact/metrics/3",
+              "original_metric": {
+                "name": "归属于上市公司股东的净资产同比增减",
+                "raw_value": "77.83%",
+                "value": "77.83",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": "上年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-007",
+          "consumer_fact_sha256": "6bef627a5d88a0b268f889af1853541b84bcfddf7b30bcca981799a1d03c82fb",
+          "original_position": "/facts/6/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年主营业务收入2,700,384,470.43元，主营业务成本2,507,513,938.92元。",
+          "evidence_ids": [
+            "source-0015",
+            "source-0024"
+          ],
+          "source_physical_pages": [
+            22,
+            172
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "22页主营收入2700384470.43元、成本2507513938.92元一致，非集团全部收入。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/6/fact/metrics/0",
+              "original_metric": {
+                "name": "主营业务收入",
+                "raw_value": "2,700,384,470.43",
+                "value": "2700384470.43",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                22,
+                172
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/6/fact/metrics/1",
+              "original_metric": {
+                "name": "主营业务成本",
+                "raw_value": "2,507,513,938.92",
+                "value": "2507513938.92",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                22,
+                172
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-008",
+          "consumer_fact_sha256": "62796bb0330392d21274a1ca75b6e077e3f96ea347930d7ea64d7a1f45f981be",
+          "original_position": "/facts/7/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "2025年换位导线营业收入2,110,666,965.54元，毛利率7.31%。",
+          "evidence_ids": [
+            "source-0016",
+            "source-0024"
+          ],
+          "source_physical_pages": [
+            23,
+            172
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "23页换位导线2110666965.54元、毛利7.31%一致。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/7/fact/metrics/0",
+              "original_metric": {
+                "name": "换位导线营业收入",
+                "raw_value": "2,110,666,965.54",
+                "value": "2110666965.54",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/7/fact/metrics/1",
+              "original_metric": {
+                "name": "换位导线毛利率",
+                "raw_value": "7.31%",
+                "value": "7.31",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-009",
+          "consumer_fact_sha256": "f6c274f544ec9b6aeca9382ec6bd3bb6b437ab6a176321a0a0280141950d3981",
+          "original_position": "/facts/8/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "2025年纸包线营业收入505,380,136.11元，毛利率6.87%。",
+          "evidence_ids": [
+            "source-0016",
+            "source-0024"
+          ],
+          "source_physical_pages": [
+            23,
+            172
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "23页纸包线505380136.11元、毛利6.87%一致。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/8/fact/metrics/0",
+              "original_metric": {
+                "name": "纸包线营业收入",
+                "raw_value": "505,380,136.11",
+                "value": "505380136.11",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/8/fact/metrics/1",
+              "original_metric": {
+                "name": "纸包线毛利率",
+                "raw_value": "6.87%",
+                "value": "6.87",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-010",
+          "consumer_fact_sha256": "86410c389629e9bfbf7e78a7cfd4425c7e58da1fcb2b78a23c67f8f723615927",
+          "original_position": "/facts/9/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年漆包线营业收入67,532,215.17元，毛利率2.63%。",
+          "evidence_ids": [
+            "source-0016",
+            "source-0024"
+          ],
+          "source_physical_pages": [
+            23,
+            172
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "23页漆包线67532215.17元、毛利2.63%一致。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/9/fact/metrics/0",
+              "original_metric": {
+                "name": "漆包线营业收入",
+                "raw_value": "67,532,215.17",
+                "value": "67532215.17",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/9/fact/metrics/1",
+              "original_metric": {
+                "name": "漆包线毛利率",
+                "raw_value": "2.63%",
+                "value": "2.63",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-011",
+          "consumer_fact_sha256": "c78f7fd857dcced3845e72ef53d656dee35ca6ce68b037bf24ea0de9079173c1",
+          "original_position": "/facts/10/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年漆包纸包线营业收入16,805,153.61元，毛利率12.84%。",
+          "evidence_ids": [
+            "source-0016",
+            "source-0024"
+          ],
+          "source_physical_pages": [
+            23,
+            172
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "23页漆包纸包线16805153.61元、毛利12.84%一致。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/10/fact/metrics/0",
+              "original_metric": {
+                "name": "漆包纸包线营业收入",
+                "raw_value": "16,805,153.61",
+                "value": "16805153.61",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/10/fact/metrics/1",
+              "original_metric": {
+                "name": "漆包纸包线毛利率",
+                "raw_value": "12.84%",
+                "value": "12.84",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-012",
+          "consumer_fact_sha256": "cc7d8f86020c4952b8ce32d151b041b9bbc7b6178fba6c696a47b80ec1c2abb7",
+          "original_position": "/facts/11/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年其他业务收入2,345,807.71元，其他业务成本2,023,698.96元。",
+          "evidence_ids": [
+            "source-0015"
+          ],
+          "source_physical_pages": [
+            22
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "22页其他业务2345807.71元/成本2023698.96元，明确科目不冒充全公司。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/11/fact/metrics/0",
+              "original_metric": {
+                "name": "其他业务收入",
+                "raw_value": "2,345,807.71",
+                "value": "2345807.71",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                22
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/11/fact/metrics/1",
+              "original_metric": {
+                "name": "其他业务成本",
+                "raw_value": "2,023,698.96",
+                "value": "2023698.96",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                22
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-015",
+          "consumer_fact_sha256": "7582c2557a61c849cba5a82fb7f24959f8e173686eb476fde6dca30d383e9630",
+          "original_position": "/facts/12/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司主要原材料为电解铜、无氧铜杆、绝缘漆、绝缘纸、网带等；采购模式主要是直接采购原材料，短期订单直接向供应商采购电解铜，远期订单根据采购需求量和时间要求决定是否对电解铜套期保值。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            14
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14页原料、直接采购与按远期需求决定套保机制支持，不把套保当主营金融投资。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-016",
+          "consumer_fact_sha256": "d6c9416db4fa74904e0132a6bfc5fedbfc253568249e107a18b87c2c5b053121",
+          "original_position": "/facts/13/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "生产主要采用以销定产模式，公司与主要客户建立长期合作关系，框架合同下由客户下达订单；生产部根据订单、交货期限和生产情况安排生产计划，技术研发部根据客户要求制定生产工艺。研发以市场需求为导向，分为常规订单产品开发、特殊订单产品开发和新产品研发。",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14—15页以销定产、订单/研发工艺及三研发类型支持。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-017",
+          "consumer_fact_sha256": "4f9ea4903b156e42a792a282caa9d6c43e0de45aa4fbf7b814680c93fcac9986",
+          "original_position": "/facts/14/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年公司新增授权专利9项，截至2025年末拥有有效专利87项。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            16
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "16页新增9、期末有效87项专利，增量与存量/期间分清。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/14/fact/metrics/0",
+              "original_metric": {
+                "name": "新增授权专利",
+                "raw_value": "9",
+                "value": "9",
+                "unit": "项",
+                "source_unit": "项",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/14/fact/metrics/1",
+              "original_metric": {
+                "name": "有效专利",
+                "raw_value": "87",
+                "value": "87",
+                "unit": "项",
+                "source_unit": "项",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-018",
+          "consumer_fact_sha256": "c777c268d1b8ede698287739f731083bccc32177f6a1f10041afa4d431ae1e86",
+          "original_position": "/facts/15/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司客户涵盖国内外主要大型输变电设备制造商，产品远销北美、中东、东南亚、东亚等多个国家和地区；主要客户包括特变电工股份有限公司及关联企业、中国电气装备集团有限公司及关联企业等，主要客户为输变电设备制造企业。",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0017"
+          ],
+          "source_physical_pages": [
+            14,
+            15,
+            24
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14—15页客户区域/输变电客户类型及24页两个具名客户集团支持，不将客户关联企业当上市公司关联方。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-013",
+          "consumer_fact_sha256": "a5d0f141b1a3075608e9377ed0145e0ad91ae43a50161a42b1fcb17d62c7152a",
+          "original_position": "/facts/16/fact",
+          "element": "operating_drivers",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司披露营业收入增长主要系市场需求增加、销量增加，同时原材料铜价格上涨使销售价格相应增长；营业成本增长主要随营业收入增加。",
+          "evidence_ids": [
+            "source-0015"
+          ],
+          "source_physical_pages": [
+            22
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "22页收入增长为销量与铜价传导、成本随营收增加原因支持。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-014",
+          "consumer_fact_sha256": "bbee846f55cc3ccef182488be583327886834985c992f7c47dfc92c4c89c3981",
+          "original_position": "/facts/17/fact",
+          "element": "operating_drivers",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司产品下游为高电压等级变压器行业，行业周期受经济、电力需求、能源政策及技术进步等多重因素影响；电力需求稳步上升及清洁能源投资增加可带动高电压等级变压器和配套电磁线需求。",
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "17页行业周期和需求驱动为行业叙述，unclear保此边界，不当公司已实现订单或投资。",
+          "source_preserving_label_limit": true,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-019",
+          "consumer_fact_sha256": "fa48dd85400b41d74b8e4235b9d893a07d26663a74e752b8e814e7cdc8a6b94d",
+          "original_position": "/facts/18/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年销售费用20,176,368.72元，同比增长68.23%，主要系销售增加使差旅费、招待费、广宣费等增加，同时国际销售增长使销售佣金增加。",
+          "evidence_ids": [
+            "source-0014",
+            "source-0015"
+          ],
+          "source_physical_pages": [
+            21,
+            22
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "21—22页销售费20176368.72元、68.23%与销售增长/国际佣金原因支持。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/18/fact/metrics/0",
+              "original_metric": {
+                "name": "销售费用",
+                "raw_value": "20,176,368.72",
+                "value": "20176368.72",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                21,
+                22
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/18/fact/metrics/1",
+              "original_metric": {
+                "name": "销售费用同比增减",
+                "raw_value": "68.23%",
+                "value": "68.23",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                21,
+                22
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-020",
+          "consumer_fact_sha256": "48135f11d53db5c098dcadebc42e2dcf2af451d1e9e563d8391bdae12b23371b",
+          "original_position": "/facts/19/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年财务费用9,580,275.53元，同比增长314.11%，主要系报告期银行承兑汇票贴现费用计入财务费用、不再计入投资收益。",
+          "evidence_ids": [
+            "source-0014",
+            "source-0015"
+          ],
+          "source_physical_pages": [
+            21,
+            22
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "21—22页财务费9580275.53元、314.11%，票据贴现费用改列原因支持。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/19/fact/metrics/0",
+              "original_metric": {
+                "name": "财务费用",
+                "raw_value": "9,580,275.53",
+                "value": "9580275.53",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                21,
+                22
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/19/fact/metrics/1",
+              "original_metric": {
+                "name": "财务费用同比增减",
+                "raw_value": "314.11%",
+                "value": "314.11",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                21,
+                22
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-021",
+          "consumer_fact_sha256": "4c670ed7bea798b34e9fb9d5c43d80d2c0f1445462b0259249c910bed23e6048",
+          "original_position": "/facts/20/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年经营活动产生的现金流量净额282,580.07元，同比减少99.01%，主要系销售规模增加导致购买原材料支出增加，同时期末部分营业收入尚未回款。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0017"
+          ],
+          "source_physical_pages": [
+            11,
+            24
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11及24页经营净现金流282580.07元、-99.01%及采购/未回款原因支持，未把负同比写成负净流量。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/20/fact/metrics/0",
+              "original_metric": {
+                "name": "经营活动产生的现金流量净额",
+                "raw_value": "282,580.07",
+                "value": "282580.07",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                11,
+                24
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/20/fact/metrics/1",
+              "original_metric": {
+                "name": "经营活动产生的现金流量净额同比增减",
+                "raw_value": "-99.01%",
+                "value": "-99.01",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                11,
+                24
+              ],
+              "source_judgment": "按原PDF对应表/叙述逐项核科目、值、期间、单位、符号与同比；归母/总净利、主营/其他分项不混用。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-022",
+          "consumer_fact_sha256": "3d97fa607adacf843870d1eeaebb30859c4356e150465b7c0af9d7945d86e25f",
+          "original_position": "/facts/21/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年公司在北京证券交易所发行上市。",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页2025北交所发行上市为当期事实。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        }
+      ],
+      "isolated_candidates": [],
+      "actual_negative_checks": [
+        {
+          "fact_ids": [
+            "f-013",
+            "f-015",
+            "f-016"
+          ],
+          "check": "铜价传导/套保不当铜贸易或金融投资主营",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "f-005"
+          ],
+          "check": "归母利润不混总净利润",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "f-014"
+          ],
+          "check": "行业投资需求不当公司已获收入/订单",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "f-021"
+          ],
+          "check": "负同比不等于负净现金流",
+          "verdict": "pass"
+        }
+      ],
+      "positive_controls": [
+        {
+          "fact_ids": [
+            "f-008",
+            "f-009",
+            "f-010",
+            "f-011"
+          ],
+          "verdict": "pass",
+          "finding": "四类产品收入及毛利8指标原PDF23页逐项吻合；两主要收入品类清楚"
+        }
+      ],
+      "limitations": [
+        "22对象/28指标全部核查；未声明200页全文或全部附注覆盖。",
+        "实际补充15对象不足20已全查，不拆条凑数。",
+        "行业背景保原unclear和可引用性，不当合并经营指标计算。"
+      ],
+      "company_assessment": {
+        "diagnostic_core_complete": true,
+        "formal_automatic_usable": "not_assessed",
+        "recommended_research_use": "主干有源，行业背景保限定，待自动源核"
+      },
+      "a_manual_protection_applied_to_input_or_api": false
+    },
+    "automatic_final": {
+      "phase": "automatic_final",
+      "role": "formal_first_complete_automatic_delivery_before_A_protection",
+      "status": "independently_source_audited",
+      "api": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/automatic-final-api.json",
+      "api_sha256": "8f8dddade690575041bc416b011bc4e035360fb087e9b101d293bd676433eb8d",
+      "raw_record": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6e98bfb7e9a6858f24ce3fb7.json",
+      "raw_record_sha256_at_audit": "4d4814d1dd3eabf6a6c339a62138ed09553205c07b415a2c41e3a242fae2020d",
+      "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+      "api_raw_full_object_match": true,
+      "first_phase_preserved_sha256": "6705a47f26c5bb6aa8f8ef6bb8d7a0d211597b1d77b499cf0d9b3012f3d672a1",
+      "automatic_flow": {
+        "workflow_status": "completed",
+        "model_status_used_as_truth": false,
+        "independent_source_judgment": true
+      },
+      "selection": {
+        "strategy": "all_current_visible_objects_and_all_metrics",
+        "supplementary_target": 20,
+        "actual_supplementary_population": 15,
+        "reviewed_supplementary": 15,
+        "supplementary_coverage": 1,
+        "core_objects_all_reviewed": true,
+        "suspicious_objects_all_reviewed": true,
+        "not_split_or_duplicated_to_meet_target": true
+      },
+      "counts": {
+        "api_rows": 44,
+        "current_visible_unique_objects": 22,
+        "reviewed_unique_objects": 22,
+        "correct": 22,
+        "incorrect": 0,
+        "unclear_factual_claims": 0,
+        "not_assessed": 0,
+        "source_preserving_scope_unclear_objects": 1,
+        "all_visible_metrics_reviewed": 28,
+        "correct_metrics": 28,
+        "full_object_accuracy": 1,
+        "metric_accuracy": 1,
+        "historical_superseded_fact_null": 22,
+        "isolated_candidates": 0
+      },
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "f-001",
+            "f-002"
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "f-001",
+            "f-002",
+            "f-008",
+            "f-009",
+            "f-010",
+            "f-011"
+          ]
+        },
+        {
+          "condition_id": "C3",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "f-003",
+            "f-015",
+            "f-016",
+            "f-013"
+          ]
+        }
+      ],
+      "core_recall": {
+        "met": 3,
+        "total": 3,
+        "value": 1
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-001",
+          "consumer_fact_sha256": "1ef54617547d3aea6156451f01d5a32a0009cc226f98facf7e6385993affa2ca",
+          "original_position": "/facts/22/fact",
+          "element": "business_structure",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司是一家专业从事电磁线研发、生产与销售的高新技术企业，产品主要包括换位导线、纸包线、漆包线、漆包纸包线、组合导线等品类；报告期内商业模式未发生重大变化。",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14—15页电磁线研发生产销售、五类产品及商业模式未重大变化明确。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-002",
+          "consumer_fact_sha256": "58f5630b6c02321122d9bc3d620bc50a0d4df425159d2233307ea01ff658bc04",
+          "original_position": "/facts/23/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司电磁线产品主要应用于高电压、大容量电力变压器、换流变压器和电抗器等大型输变电设备；同时布局新能源车高功率驱动电机用电磁线，已获得国内外部分新能源车企或电机企业订单，并为越南新能源车制造商VinFast的合格供应商。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            14
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14页高压大容量输变电用途、新能源车电机布局、订单及VinFast合格供应商均支持，不推其已为最大业务。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-003",
+          "consumer_fact_sha256": "7143ee772420af0d981b17ae3af884a7c868d79146d935cbf3fc5362286e5457",
+          "original_position": "/facts/24/fact",
+          "element": "revenue_model",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司主要采用直销模式销售电磁线，主要客户为输变电设备制造企业；对签署年度供货框架协议的客户，框架协议约定产品类型、价格计算方式、货款结算方式，合同年度内客户按实际需求下达具体订单，公司据订单安排采购和生产。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页直销、输变电客户、框架协议和订单安排采购生产有据，非纯加工费业务。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-004",
+          "consumer_fact_sha256": "91643bbf85a94874a73ea51f4a109a1c1364bf26edcd9d02d1bd7f30cc8065c6",
+          "original_position": "/facts/25/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年公司实现营业收入2,702,730,278.14元，同比增长30.41%。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            10,
+            16
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "10及16页公司营业收入2702730278.14元、30.41%一致。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/25/fact/metrics/0",
+              "original_metric": {
+                "name": "营业收入",
+                "raw_value": "2,702,730,278.14",
+                "value": "2702730278.14",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/25/fact/metrics/1",
+              "original_metric": {
+                "name": "营业收入同比增减",
+                "raw_value": "30.41%",
+                "value": "30.41",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-005",
+          "consumer_fact_sha256": "fcc75dfc12035d74c98f9e72dda397f3e3ed21eb1b379c0733ce33a1b1a40c89",
+          "original_position": "/facts/26/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年归属于上市公司股东的净利润106,367,274.57元，同比增长5.00%。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            10,
+            16
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "10及16页归母利润106367274.57元、5.00%一致，不与净利润107467209.85元/5.74%混用。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/26/fact/metrics/0",
+              "original_metric": {
+                "name": "归属于上市公司股东的净利润",
+                "raw_value": "106,367,274.57",
+                "value": "106367274.57",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/26/fact/metrics/1",
+              "original_metric": {
+                "name": "归属于上市公司股东的净利润同比增减",
+                "raw_value": "5.00%",
+                "value": "5.00",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-006",
+          "consumer_fact_sha256": "ae6325b03a5fc27cd237c34d4a64abb583816508d120789a8641bcf5a865e126",
+          "original_position": "/facts/27/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年末资产总计2,230,817,528.82元，较上年末增长65.39%；归属于上市公司股东的净资产960,277,405.78元，较上年末增长77.83%。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            10,
+            16
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "10及16页资产2230817528.82元/65.39%、归母净资产960277405.78元/77.83%，时点年末。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/27/fact/metrics/0",
+              "original_metric": {
+                "name": "资产总计",
+                "raw_value": "2,230,817,528.82",
+                "value": "2230817528.82",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/27/fact/metrics/1",
+              "original_metric": {
+                "name": "资产总计同比增减",
+                "raw_value": "65.39%",
+                "value": "65.39",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": "上年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/27/fact/metrics/2",
+              "original_metric": {
+                "name": "归属于上市公司股东的净资产",
+                "raw_value": "960,277,405.78",
+                "value": "960277405.78",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/27/fact/metrics/3",
+              "original_metric": {
+                "name": "归属于上市公司股东的净资产同比增减",
+                "raw_value": "77.83%",
+                "value": "77.83",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": "上年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                10,
+                16
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-007",
+          "consumer_fact_sha256": "6bef627a5d88a0b268f889af1853541b84bcfddf7b30bcca981799a1d03c82fb",
+          "original_position": "/facts/28/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年主营业务收入2,700,384,470.43元，主营业务成本2,507,513,938.92元。",
+          "evidence_ids": [
+            "source-0015",
+            "source-0024"
+          ],
+          "source_physical_pages": [
+            22,
+            172
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "22页主营收入2700384470.43元、成本2507513938.92元一致，非集团全部收入。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/28/fact/metrics/0",
+              "original_metric": {
+                "name": "主营业务收入",
+                "raw_value": "2,700,384,470.43",
+                "value": "2700384470.43",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                22,
+                172
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/28/fact/metrics/1",
+              "original_metric": {
+                "name": "主营业务成本",
+                "raw_value": "2,507,513,938.92",
+                "value": "2507513938.92",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                22,
+                172
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-008",
+          "consumer_fact_sha256": "62796bb0330392d21274a1ca75b6e077e3f96ea347930d7ea64d7a1f45f981be",
+          "original_position": "/facts/29/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "2025年换位导线营业收入2,110,666,965.54元，毛利率7.31%。",
+          "evidence_ids": [
+            "source-0016",
+            "source-0024"
+          ],
+          "source_physical_pages": [
+            23,
+            172
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "23页换位导线2110666965.54元、毛利7.31%一致。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/29/fact/metrics/0",
+              "original_metric": {
+                "name": "换位导线营业收入",
+                "raw_value": "2,110,666,965.54",
+                "value": "2110666965.54",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/29/fact/metrics/1",
+              "original_metric": {
+                "name": "换位导线毛利率",
+                "raw_value": "7.31%",
+                "value": "7.31",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-009",
+          "consumer_fact_sha256": "f6c274f544ec9b6aeca9382ec6bd3bb6b437ab6a176321a0a0280141950d3981",
+          "original_position": "/facts/30/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "2025年纸包线营业收入505,380,136.11元，毛利率6.87%。",
+          "evidence_ids": [
+            "source-0016",
+            "source-0024"
+          ],
+          "source_physical_pages": [
+            23,
+            172
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "23页纸包线505380136.11元、毛利6.87%一致。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/30/fact/metrics/0",
+              "original_metric": {
+                "name": "纸包线营业收入",
+                "raw_value": "505,380,136.11",
+                "value": "505380136.11",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/30/fact/metrics/1",
+              "original_metric": {
+                "name": "纸包线毛利率",
+                "raw_value": "6.87%",
+                "value": "6.87",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-010",
+          "consumer_fact_sha256": "86410c389629e9bfbf7e78a7cfd4425c7e58da1fcb2b78a23c67f8f723615927",
+          "original_position": "/facts/31/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年漆包线营业收入67,532,215.17元，毛利率2.63%。",
+          "evidence_ids": [
+            "source-0016",
+            "source-0024"
+          ],
+          "source_physical_pages": [
+            23,
+            172
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "23页漆包线67532215.17元、毛利2.63%一致。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/31/fact/metrics/0",
+              "original_metric": {
+                "name": "漆包线营业收入",
+                "raw_value": "67,532,215.17",
+                "value": "67532215.17",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/31/fact/metrics/1",
+              "original_metric": {
+                "name": "漆包线毛利率",
+                "raw_value": "2.63%",
+                "value": "2.63",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-011",
+          "consumer_fact_sha256": "c78f7fd857dcced3845e72ef53d656dee35ca6ce68b037bf24ea0de9079173c1",
+          "original_position": "/facts/32/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年漆包纸包线营业收入16,805,153.61元，毛利率12.84%。",
+          "evidence_ids": [
+            "source-0016",
+            "source-0024"
+          ],
+          "source_physical_pages": [
+            23,
+            172
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "23页漆包纸包线16805153.61元、毛利12.84%一致。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/32/fact/metrics/0",
+              "original_metric": {
+                "name": "漆包纸包线营业收入",
+                "raw_value": "16,805,153.61",
+                "value": "16805153.61",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/32/fact/metrics/1",
+              "original_metric": {
+                "name": "漆包纸包线毛利率",
+                "raw_value": "12.84%",
+                "value": "12.84",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                23,
+                172
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-012",
+          "consumer_fact_sha256": "cc7d8f86020c4952b8ce32d151b041b9bbc7b6178fba6c696a47b80ec1c2abb7",
+          "original_position": "/facts/33/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年其他业务收入2,345,807.71元，其他业务成本2,023,698.96元。",
+          "evidence_ids": [
+            "source-0015"
+          ],
+          "source_physical_pages": [
+            22
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "22页其他业务2345807.71元/成本2023698.96元，明确科目不冒充全公司。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/33/fact/metrics/0",
+              "original_metric": {
+                "name": "其他业务收入",
+                "raw_value": "2,345,807.71",
+                "value": "2345807.71",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                22
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/33/fact/metrics/1",
+              "original_metric": {
+                "name": "其他业务成本",
+                "raw_value": "2,023,698.96",
+                "value": "2023698.96",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                22
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-015",
+          "consumer_fact_sha256": "7582c2557a61c849cba5a82fb7f24959f8e173686eb476fde6dca30d383e9630",
+          "original_position": "/facts/34/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司主要原材料为电解铜、无氧铜杆、绝缘漆、绝缘纸、网带等；采购模式主要是直接采购原材料，短期订单直接向供应商采购电解铜，远期订单根据采购需求量和时间要求决定是否对电解铜套期保值。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            14
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14页原料、直接采购与按远期需求决定套保机制支持，不把套保当主营金融投资。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-016",
+          "consumer_fact_sha256": "d6c9416db4fa74904e0132a6bfc5fedbfc253568249e107a18b87c2c5b053121",
+          "original_position": "/facts/35/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "生产主要采用以销定产模式，公司与主要客户建立长期合作关系，框架合同下由客户下达订单；生产部根据订单、交货期限和生产情况安排生产计划，技术研发部根据客户要求制定生产工艺。研发以市场需求为导向，分为常规订单产品开发、特殊订单产品开发和新产品研发。",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14—15页以销定产、订单/研发工艺及三研发类型支持。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-017",
+          "consumer_fact_sha256": "4f9ea4903b156e42a792a282caa9d6c43e0de45aa4fbf7b814680c93fcac9986",
+          "original_position": "/facts/36/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年公司新增授权专利9项，截至2025年末拥有有效专利87项。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            16
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "16页新增9、期末有效87项专利，增量与存量/期间分清。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/36/fact/metrics/0",
+              "original_metric": {
+                "name": "新增授权专利",
+                "raw_value": "9",
+                "value": "9",
+                "unit": "项",
+                "source_unit": "项",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/36/fact/metrics/1",
+              "original_metric": {
+                "name": "有效专利",
+                "raw_value": "87",
+                "value": "87",
+                "unit": "项",
+                "source_unit": "项",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                16
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-018",
+          "consumer_fact_sha256": "c777c268d1b8ede698287739f731083bccc32177f6a1f10041afa4d431ae1e86",
+          "original_position": "/facts/37/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司客户涵盖国内外主要大型输变电设备制造商，产品远销北美、中东、东南亚、东亚等多个国家和地区；主要客户包括特变电工股份有限公司及关联企业、中国电气装备集团有限公司及关联企业等，主要客户为输变电设备制造企业。",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0017"
+          ],
+          "source_physical_pages": [
+            14,
+            15,
+            24
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "14—15页客户区域/输变电客户类型及24页两个具名客户集团支持，不将客户关联企业当上市公司关联方。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-013",
+          "consumer_fact_sha256": "8cacea55434a10bbeabc9db9d8ffdd02d514d1a99564ffec14733bf0ab93f8d9",
+          "original_position": "/facts/38/fact",
+          "element": "operating_drivers",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司披露2025年营业收入增长主要系市场需求增加、销量增加，同时原材料铜价格上涨使销售价格相应增长；营业成本增长主要系营业收入增加、营业成本相应增加。",
+          "evidence_ids": [
+            "source-0015",
+            "source-0016"
+          ],
+          "source_physical_pages": [
+            22,
+            23
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "22页source-0015支持需求/销量、原料价格与成本关系，新增23页source-0016明确铜价传导，修订现完整支持。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-014",
+          "consumer_fact_sha256": "bbee846f55cc3ccef182488be583327886834985c992f7c47dfc92c4c89c3981",
+          "original_position": "/facts/39/fact",
+          "element": "operating_drivers",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司产品下游为高电压等级变压器行业，行业周期受经济、电力需求、能源政策及技术进步等多重因素影响；电力需求稳步上升及清洁能源投资增加可带动高电压等级变压器和配套电磁线需求。",
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "17页行业周期和需求驱动为行业叙述，unclear保此边界，不当公司已实现订单或投资。",
+          "source_preserving_label_limit": true,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-019",
+          "consumer_fact_sha256": "fa48dd85400b41d74b8e4235b9d893a07d26663a74e752b8e814e7cdc8a6b94d",
+          "original_position": "/facts/40/fact",
+          "element": "material_changes",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年销售费用20,176,368.72元，同比增长68.23%，主要系销售增加使差旅费、招待费、广宣费等增加，同时国际销售增长使销售佣金增加。",
+          "evidence_ids": [
+            "source-0014",
+            "source-0015"
+          ],
+          "source_physical_pages": [
+            21,
+            22
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "21—22页销售费20176368.72元、68.23%与销售增长/国际佣金原因支持。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/40/fact/metrics/0",
+              "original_metric": {
+                "name": "销售费用",
+                "raw_value": "20,176,368.72",
+                "value": "20176368.72",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                21,
+                22
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/40/fact/metrics/1",
+              "original_metric": {
+                "name": "销售费用同比增减",
+                "raw_value": "68.23%",
+                "value": "68.23",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                21,
+                22
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-020",
+          "consumer_fact_sha256": "48135f11d53db5c098dcadebc42e2dcf2af451d1e9e563d8391bdae12b23371b",
+          "original_position": "/facts/41/fact",
+          "element": "material_changes",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年财务费用9,580,275.53元，同比增长314.11%，主要系报告期银行承兑汇票贴现费用计入财务费用、不再计入投资收益。",
+          "evidence_ids": [
+            "source-0014",
+            "source-0015"
+          ],
+          "source_physical_pages": [
+            21,
+            22
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "21—22页财务费9580275.53元、314.11%，票据贴现费用改列原因支持。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/41/fact/metrics/0",
+              "original_metric": {
+                "name": "财务费用",
+                "raw_value": "9,580,275.53",
+                "value": "9580275.53",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                21,
+                22
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/41/fact/metrics/1",
+              "original_metric": {
+                "name": "财务费用同比增减",
+                "raw_value": "314.11%",
+                "value": "314.11",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                21,
+                22
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-021",
+          "consumer_fact_sha256": "4c670ed7bea798b34e9fb9d5c43d80d2c0f1445462b0259249c910bed23e6048",
+          "original_position": "/facts/42/fact",
+          "element": "material_changes",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年经营活动产生的现金流量净额282,580.07元，同比减少99.01%，主要系销售规模增加导致购买原材料支出增加，同时期末部分营业收入尚未回款。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0017"
+          ],
+          "source_physical_pages": [
+            11,
+            24
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "11及24页经营净现金流282580.07元、-99.01%及采购/未回款原因支持，未把负同比写成负净流量。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/42/fact/metrics/0",
+              "original_metric": {
+                "name": "经营活动产生的现金流量净额",
+                "raw_value": "282,580.07",
+                "value": "282580.07",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                11,
+                24
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/42/fact/metrics/1",
+              "original_metric": {
+                "name": "经营活动产生的现金流量净额同比增减",
+                "raw_value": "-99.01%",
+                "value": "-99.01",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                11,
+                24
+              ],
+              "source_judgment": "复用已完成独立源判，并逐一核本轮当前对象及原metric值/单位/期间/对象未变；不以reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+          "fact_id": "f-022",
+          "consumer_fact_sha256": "3d97fa607adacf843870d1eeaebb30859c4356e150465b7c0af9d7945d86e25f",
+          "original_position": "/facts/43/fact",
+          "element": "material_changes",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年公司在北京证券交易所发行上市。",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "15页2025北交所发行上市为当期事实。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        }
+      ],
+      "historical_null_records": [
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-003",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-004",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-005",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-006",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-007",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-008",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-009",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-010",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-011",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-012",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-015",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-016",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-017",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-018",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-013",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-014",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-019",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-020",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-021",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-af6795293a4eff58ed173e83",
+          "fact_id": "f-022",
+          "state": "superseded"
+        }
+      ],
+      "actual_negative_checks": [
+        {
+          "fact_ids": [
+            "f-013",
+            "f-015",
+            "f-016"
+          ],
+          "check": "铜价传导/套保不当铜贸易或金融投资主营",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "f-005"
+          ],
+          "check": "归母利润不混总净利润",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "f-014"
+          ],
+          "check": "行业投资需求不当公司已获收入/订单",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "f-021"
+          ],
+          "check": "负同比不等于负净现金流",
+          "verdict": "pass"
+        }
+      ],
+      "positive_controls": [
+        {
+          "fact_ids": [
+            "f-008",
+            "f-009",
+            "f-010",
+            "f-011"
+          ],
+          "verdict": "pass",
+          "finding": "四类产品收入及毛利8指标原PDF23页逐项吻合；两主要收入品类清楚"
+        }
+      ],
+      "limitations": [
+        "22对象/28指标全部核查；未声明200页全文或全部附注覆盖。",
+        "实际补充15对象不足20已全查，不拆条凑数。",
+        "行业背景保原unclear和可引用性，不当合并经营指标计算。"
+      ],
+      "company_assessment": {
+        "core_complete": true,
+        "source_content_usable": true,
+        "formal_company_grade": "可用，行业背景保原限定",
+        "quality_accuracy_in_audited_scope": 1,
+        "known_errors_externally_visible": 0
+      },
+      "a_manual_protection_applied_to_input_or_api": false
+    }
+  },
+  "post_freeze_first_clarifications": {
+    "status": "additional_independent_first_diagnostic_finding_after_initial_snapshot",
+    "frozen_first_snapshot_sha256": "6705a47f26c5bb6aa8f8ef6bb8d7a0d211597b1d77b499cf0d9b3012f3d672a1",
+    "frozen_first_not_modified": true,
+    "additional_first_errors": [
+      {
+        "fact_id": "f-013",
+        "error_type": "evidence_binding_incomplete",
+        "source_pages": [
+          22,
+          23
+        ],
+        "judgment": "原首读只引22页source-0015，原文为原材料价格上涨，具体铜价传导在23页source-0016；经济内容有据，铜限定未完整绑引用，首次A漏判在此保留。"
+      }
+    ],
+    "first_diagnostic_corrected_evidence_count": {
+      "reviewed": 22,
+      "correct": 21,
+      "incorrect": 1,
+      "full_object_accuracy": 0.9545454545454546,
+      "metrics_correct": 28,
+      "metrics_reviewed": 28
+    },
+    "automatic_final_errors_fixed": true,
+    "distinction": "只追加新发现及原错轨迹，不覆盖已冻首读快照；auto当前引用补齐后22/22独立成立。"
+  },
+  "reference_sent_to_model": false,
+  "audit_sent_to_model": false,
+  "external_model_calls": 0,
+  "application_or_source_mutations": 0,
+  "git_operations": 0
+}

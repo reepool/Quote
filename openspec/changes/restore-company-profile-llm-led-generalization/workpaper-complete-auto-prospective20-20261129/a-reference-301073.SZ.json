@@ -1,0 +1,90 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "301073.SZ",
+  "name": "君亭酒店",
+  "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+  "report": {
+    "content_hash": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-28T16:00:00+00:00",
+    "source": "cninfo",
+    "source_announcement_id": "1225225535"
+  },
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/c6/c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a.pdf",
+  "pdf_sha256": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+  "source_sections_and_physical_pages": "第三节/一主要业务10；四经营分析/概述12–13及收入成本15–16；目录3",
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么",
+      "expected_source_answer": "中高端有限服务与全服务酒店运营、酒店管理集团，直营投资酒店和受托管理酒店两种角色并存。",
+      "source_sections": [
+        "第三节/一主要业务10；四经营分析/概述12–13及收入成本15–16；目录3"
+      ],
+      "physical_pages": [
+        10,
+        11,
+        12,
+        13,
+        15,
+        16
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品服务及实质主板块",
+      "expected_source_answer": "住宿、餐饮、会议宴会及物业出租等配套酒店运营服务；业主受托管理中的设计装修咨询、派驻人员、品牌/管理体系使用等服务，君亭/君澜/景澜及国际品牌合作可按源补充。",
+      "source_sections": [
+        "第三节/一主要业务10；四经营分析/概述12–13及收入成本15–16；目录3"
+      ],
+      "physical_pages": [
+        10,
+        11,
+        12,
+        13,
+        15,
+        16
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "怎么赚钱及经营角色",
+      "expected_source_answer": "直营酒店运营收入主要来自客房住宿，另有餐饮及配套；受业主委托提供品牌/运营管理取得酒店管理收入。不能把受托/待开业酒店总数当自有直营或已开业数量。",
+      "source_sections": [
+        "第三节/一主要业务10；四经营分析/概述12–13及收入成本15–16；目录3"
+      ],
+      "physical_pages": [
+        10,
+        11,
+        12,
+        13,
+        15,
+        16
+      ]
+    }
+  ],
+  "important_numbers": {
+    "company_revenue_CNY": "673100544.05",
+    "hotel_operations_revenue_CNY": "545145334.76",
+    "hotel_management_revenue_CNY": "127955209.29",
+    "accommodation_revenue_CNY": "455417671.32",
+    "catering_revenue_CNY": "63166084.10",
+    "supporting_revenue_CNY": "26561579.34",
+    "management_share": "19.01%",
+    "operations_share": "80.99%",
+    "all_invested_or_managed_hotels": "506",
+    "open_hotels": "289",
+    "planned_hotels": "217",
+    "open_rooms": "54788",
+    "all_rooms": "100041"
+  },
+  "qualifications": [
+    "管理酒店并非资产产权归属；截至2025末506家含289开业/217待开，不能当506家已运营或全自有。",
+    "15页总收入表从第16页续出分产品/分模式，单位元；酒店运营80.99%包含住宿/餐饮/配套，不能重复相加。",
+    "直营RevPAR同比-6.20%，季度四季度+0.98%等不同期间保留；行业全市场酒店/房间不当公司规模。",
+    "2025合作引入品牌及待开业/未来加盟计划按状态表达，供应链细目和全品牌清单可缺。"
+  ],
+  "basis": "A direct original PDF chapter/TOC reading before this company first send; no current model outputs or old answers accessed",
+  "reference_sent_to_model": false
+}

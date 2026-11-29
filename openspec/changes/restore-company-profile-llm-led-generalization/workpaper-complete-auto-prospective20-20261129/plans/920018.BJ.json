@@ -1,0 +1,46 @@
+{
+  "schema_version": "company_profile_task_plan.v1",
+  "run_id": "6ga-920018-BJ",
+  "authorization_status": "planned",
+  "approval_reference": "",
+  "action": "first_read",
+  "instrument_ids": [
+    "920018.BJ"
+  ],
+  "document_versions": {
+    "920018.BJ": "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8"
+  },
+  "knowledge_cutoff": "2026-11-25",
+  "output_root": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20",
+  "checkpoint_root": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ",
+  "extract": {
+    "name": "semantic_extraction__deepseek",
+    "model": "deepseek-flash",
+    "host": "api.deepseek.com",
+    "attempt_seconds": 600.0,
+    "reasoning_effort": "high",
+    "disable_thinking": null,
+    "max_output_tokens_field": null
+  },
+  "review": {
+    "name": "semantic_extraction__scorpio_grok",
+    "model": "grok-4.7",
+    "host": "scorpio.reepool.com",
+    "attempt_seconds": 1200.0,
+    "reasoning_effort": "high",
+    "disable_thinking": null,
+    "max_output_tokens_field": null
+  },
+  "budget": {
+    "seconds": 6000.0,
+    "tokens": 1000000,
+    "physical_requests": 10,
+    "recoveries": 3,
+    "logical_seconds": 2450.0,
+    "priced_cost_cny": "10",
+    "billing_mode": "development_unpriced"
+  },
+  "review_plans": [],
+  "enrichment_plan": null,
+  "subject_scope_limits": true
+}

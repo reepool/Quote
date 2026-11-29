@@ -1,0 +1,36 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "601007.SH",
+  "document_version": "e2a33dbe440a672d74f1568ebc6c1576ce06b89e8f0d087c0934e4de00d3cc57",
+  "report": {"content_hash": "e2a33dbe440a672d74f1568ebc6c1576ce06b89e8f0d087c0934e4de00d3cc57", "report_period": "2025-12-31", "published_at": "2026-03-30T16:00:00+00:00", "source": "cninfo", "source_announcement_id": "1225054079"},
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/e2/e2a33dbe440a672d74f1568ebc6c1576ce06b89e8f0d087c0934e4de00d3cc57.pdf",
+  "pdf_sha256": "e2a33dbe440a672d74f1568ebc6c1576ce06b89e8f0d087c0934e4de00d3cc57",
+  "source_sections_and_physical_pages": [
+    {"section": "目录、释义及公司简介", "physical_pages": [3,4,5], "purpose": "先读本报告目录；物理页与印刷页同号。"},
+    {"section": "第三节一业务、三经营讨论、四竞争力、五主营收入成本", "physical_pages": [10,11,12,13,14,15,16,17,18], "purpose": "1+N主业/协同、酒店与商品贸易/租赁/物业/食品等实际角色及紧凑主要收入原表。"},
+    {"section": "会计政策34收入、附注61营业收入成本", "physical_pages": [112,113,160], "purpose": "经营收费与销售、租赁收入不同机制；总营收与主营分项合计不混同。160后续分类未完整复读。"}
+  ],
+  "core_conditions": [
+    {"condition_id": "C1", "question": "公司做什么？", "expected_source_answer": "金陵构建以酒店投资管理为核心主业、商业综合体运营、酒类贸易、物业管理、食品科技等为协同的1+N布局。既经营/管理酒店，也通过苏糖等经销酒水商品、出租商业物业并提供物业服务和食品研销；不能因证券简称/酒店分类把画像缩为住宿餐饮。", "source_sections": ["第三节一公司业务", "三经营讨论", "五主要经营情况"], "physical_pages": [10,13,14,16,17,18]},
+    {"condition_id": "C2", "question": "主要产品服务和全部实质主板块是什么？", "expected_source_answer": "酒店服务包括客房、餐饮、其他酒店服务及酒店管理；主要收入构成另有商品贸易（以苏糖酒类经销为主）、房屋租赁、物业管理。食品科技原文明示为协同业务，提供经典菜品、面点卤菜、小吃礼盒等研发生产经营销售，应纳入业务范围，不强求独立收入。商品贸易10.72亿元、酒店服务5.36亿元及租赁1.08亿元均超过公司营收5%；物业和食品虽小仍明示，不因小而当不存在。", "source_sections": ["第三节一业务", "三战新产业", "主营业务分行业及分产品"], "physical_pages": [10,13,14,17,18]},
+    {"condition_id": "C3", "question": "主要如何变现，承担什么经营角色？", "expected_source_answer": "酒店通过自建自营/租赁经营获得客房餐饮等服务收入，通过受托/特许等品牌管理模式取得管理服务收入；苏糖取得品牌经销权销售酒水商品，属经销贸易，不是自酿酒；商业物业出租取得租金，物业公司提供管理运营服务收费；食品科技通过研发、标准化规模生产和线上线下销售金陵食品变现。自营、受托管理及资产产权须分开，不能把连锁签约酒店或股权托管酒店全部算公司自有。", "source_sections": ["第三节一业务及经营模式", "主营业务分产品", "会计政策34收入"], "physical_pages": [10,13,14,17,18,112,113]}
+  ],
+  "important_numbers": [
+    {"metric": "营业收入", "source_value": "1,822,615,352.54", "source_unit": "人民币元", "period": "2025年度", "subject": "集团合并", "physical_pages": [16,160]},
+    {"metric": "主营业务收入合计", "source_value": "1,790,896,059.16", "source_unit": "人民币元", "period": "2025年度", "subject": "合并主营业务", "physical_pages": [160], "qualification": "总营收还含其他业务31,719,293.38，不能将主营合计冒称营业收入总额。"},
+    {"metric": "酒店服务收入", "source_value": "535,540,002.13", "source_unit": "人民币元", "period": "2025年度", "subject": "主营酒店服务板块", "physical_pages": [17]},
+    {"metric": "商品贸易收入", "source_value": "1,072,204,796.54", "source_unit": "人民币元", "period": "2025年度", "subject": "主营商品贸易板块", "physical_pages": [17,18], "qualification": "不是苏糖单体营业收入10.38亿元，不能合并两主体。"},
+    {"metric": "房屋租赁收入", "source_value": "108,107,401.85", "source_unit": "人民币元", "period": "2025年度", "subject": "主营房屋租赁板块", "physical_pages": [17,18]},
+    {"metric": "物业管理收入", "source_value": "75,043,858.64", "source_unit": "人民币元", "period": "2025年度", "subject": "主营物业管理板块", "physical_pages": [17,18]},
+    {"metric": "客房收入", "source_value": "202,914,552.86", "source_unit": "人民币元", "period": "2025年度", "subject": "酒店服务分产品客房", "physical_pages": [18]},
+    {"metric": "餐饮收入", "source_value": "209,105,214.01", "source_unit": "人民币元", "period": "2025年度", "subject": "酒店服务分产品餐饮", "physical_pages": [18]},
+    {"metric": "酒店管理收入", "source_value": "114,698,964.42", "source_unit": "人民币元", "period": "2025年度", "subject": "酒店服务分产品管理", "physical_pages": [18]},
+    {"metric": "其他酒店服务收入", "source_value": "8,821,270.84", "source_unit": "人民币元", "period": "2025年度", "subject": "酒店服务分产品其他", "physical_pages": [18], "qualification": "停车场、健身房、美容室、订房佣金等；不是全部其他业务收入。"},
+    {"metric": "金陵连锁酒店签约总数", "source_value": "245", "source_unit": "家", "period": "原文10页称报告期末，12页称报告披露日", "subject": "金陵连锁签约网络", "physical_pages": [10,12], "qualification": "保留原文时点，不由两个相同数值推算新开数量；签约不等于全部在营或自有。"},
+    {"metric": "股权托管酒店", "source_value": "11", "source_unit": "家", "period": "2025年度业务披露", "subject": "金陵饭店集团旗下、由公司一体化管控的股权托管酒店", "physical_pages": [10,13], "qualification": "经营管理不是上市公司拥有全部产权。"}
+  ],
+  "qualifications": ["房产销售原表为空并同比-100%，本参考不把空单元格强行标准化为确定零收入，也不据会计政策列名把它提升为2025主要收入板块。", "酒店核心主业与商品贸易为最大营收板块可同时成立；不能按收入大小改写原文经营定位，也不能漏商品贸易/租赁变现。", "连锁签约酒店、11家股权托管、自营酒店及物业在管面积分别是经营关系，不自动等于合并自有资产/雇员。", "行业入住率/房价/RevPAR不是公司指标；食品科技营收增长12%和苏糖10.38亿元有各自子公司主体。", "阅读仅明列页，未逐页核全206页/全部财务附注；次要品种、全部客户和可选供应链缺项不独立拒基础画像。"],
+  "basis": {"method": "独立人工目录先行，原PDF业务/收入成本/定向会计附注交叉核；pypdf转录，没有模型/旧语义答案。", "manifest_qualification": "最终manifest eligible=true、prior_semantic_or_attempt=false。", "reference_before_candidate": true, "phase_policy": "first诊断、automatic-final正式分列；后续逐对象a-audit另写，参考冻结不可变。", "sampling": "全部核心/重要数字/疑点核源，其他20唯一实际补充目标、不足全查；小总体全查且去重。"},
+  "reference_sent_to_model": false
+}

@@ -1,0 +1,92 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "000100.SZ",
+  "name": "TCL科技",
+  "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+  "report": {
+    "content_hash": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-27T16:00:00+00:00",
+    "source": "cninfo",
+    "source_announcement_id": "1225045623"
+  },
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/d2/d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1.pdf",
+  "pdf_sha256": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+  "source_sections_and_physical_pages": "第三节/一整体经营12；二主营业务经营12–15；四主营分析/概述及收入成本18–21；目录物理5定位。",
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么",
+      "expected_source_answer": "以半导体显示、新能源光伏、半导体材料为核心的科技制造集团，同时有重要电子产品分销业务；不能只据核心口号省掉占营收18.82%的分销。",
+      "source_sections": [
+        "第三节/一、二、四/2"
+      ],
+      "physical_pages": [
+        12,
+        14,
+        15,
+        18,
+        19
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品服务及所有实质板块",
+      "expected_source_answer": "显示面板/器件及模组、显示终端代工，光伏材料/硅片及电池组件、半导体硅材料，电子产品分销；电视/显示器/笔电/手机/车载等应用按原文明示，不强求每个型号/出货排名。",
+      "source_sections": [
+        "第三节/二主营经营",
+        "四/收入构成"
+      ],
+      "physical_pages": [
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "怎么赚钱",
+      "expected_source_answer": "制造销售显示、光伏和半导体材料产品，茂佳提供智能显示终端代工，分销板块经营电子产品分销取得销售收入；各主板块角色要实质成立，不要求精细金融投资收益/小额其他收入。",
+      "source_sections": [
+        "第三节/二及四/收入与成本"
+      ],
+      "physical_pages": [
+        12,
+        14,
+        15,
+        18,
+        19,
+        20
+      ]
+    }
+  ],
+  "important_numbers": {
+    "company_revenue_CNY": "184063390556",
+    "display_revenue_CNY": "120720415020",
+    "display_share": "65.59%",
+    "solar_and_semiconductor_materials_revenue_CNY": "29050247640",
+    "share": "15.78%",
+    "distribution_revenue_CNY": "34649079784",
+    "distribution_share": "18.82%",
+    "other_and_elimination_CNY": "-356351888",
+    "tcl_csot_revenue_100million_CNY": "1052.4",
+    "maojia_revenue_100million_CNY": "217.3",
+    "solar_business_revenue_100million_CNY": "227.3",
+    "semiconductor_materials_revenue_100million_CNY": "57.1"
+  },
+  "qualifications": [
+    "集团半导体显示1207.20亿元不等于TCL华星1052.4亿元；茂佳217.3是终端代工主体，不与集团显示行简单加成集团营收。",
+    "分销业务收入346.49亿元与分销售模式分销268.85亿元是不同分类轴；按原名称/章节语境解释，不能凭相同词交换金额。",
+    "新能源光伏业务227.3亿元与光伏及半导体材料合并行290.50亿元对象不同；光伏材料122.4/电池组件93.2不强求相加等全部。",
+    "2026恢复性增长、t8在建/未来规划不当2025已完成；PCB与金融投资等小业务可补充，不用微小缺项拒基础。",
+    "原表2025显示销售/生产万平方米、模组整机万台、硅片万片/材料百万平方英寸不能混维度。",
+    "供应链具体原料或客户未收集不失败；表中其他及抵销为调整负额，不当新增负营收业务。"
+  ],
+  "basis": "A direct original PDF read, TOC5→business12–16→revenue/cost18–21; no model outputs accessed, no full-report recall claim",
+  "reference_sent_to_model": false
+}

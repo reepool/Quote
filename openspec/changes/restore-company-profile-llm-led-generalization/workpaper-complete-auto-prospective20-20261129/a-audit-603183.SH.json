@@ -1,0 +1,3122 @@
+{
+  "task": "6.GA",
+  "instrument_id": "603183.SH",
+  "status": "first_and_automatic_final_audits_complete",
+  "reference_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-603183.SH.json",
+  "reference_sha256": "af1d283229ce92c80d2762fce5d71c82bd5e4e3ca1f6267c853750b8eb9bbbd0",
+  "hash_policy": {
+    "consumer_fact_sha256": "SHA256(UTF8(json.dumps(API.fact, ensure_ascii=False, sort_keys=True, separators=(',', ':'))))",
+    "metric_positions": "zero_based_index_in_original_API_fact.metrics"
+  },
+  "phases": {
+    "first": {
+      "phase": "first",
+      "role": "diagnostic_not_formal_complete_automatic_score",
+      "status": "independently_source_audited",
+      "api": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/first-api.json",
+      "api_sha256": "1c51658e9b5bb2e93a008b84feddf42a1d05258d62368711603ae5f21b45bd42",
+      "raw_record": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-0af92fca3d7d365bd12c8f7f.json",
+      "raw_record_sha256_at_audit": "feeaf57e88e4a6a6972f7153c3e40cc0ae382499ef09004969b88a9e90d0d9a3",
+      "api_raw_full_object_match": true,
+      "source_packet": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/wires/002.json",
+        "sha256": "b93a9ca03787f0bca2cc7dbc526ac868f2a714a74fa673729b95611581d42951",
+        "keys": [
+          "report",
+          "reading_scope",
+          "source_text"
+        ]
+      },
+      "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+      "selection": {
+        "strategy": "all_current_visible_objects_and_all_metrics",
+        "supplementary_target": 20,
+        "actual_supplementary_population": 12,
+        "reviewed_supplementary": 12,
+        "supplementary_coverage": 1,
+        "core_objects_all_reviewed": true,
+        "suspicious_objects_all_reviewed": true,
+        "not_split_or_duplicated_to_meet_target": true
+      },
+      "counts": {
+        "current_visible_unique_objects": 24,
+        "reviewed_unique_objects": 24,
+        "narrative_correct": 24,
+        "full_object_correct": 23,
+        "incorrect": 1,
+        "unclear_factual_claims": 0,
+        "not_assessed": 0,
+        "source_preserving_scope_unclear_objects": 1,
+        "all_visible_metrics_reviewed": 33,
+        "correct_metrics": 33,
+        "full_object_accuracy": 0.9583333333333334,
+        "metric_accuracy": 1,
+        "isolated_candidates": 0,
+        "standardized_scope_calculable_metrics": 30,
+        "scope_limited_metrics": 3
+      },
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "bs-1",
+            "rm-1"
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "ps-1",
+            "ps-4",
+            "ps-6",
+            "sm-3",
+            "sm-5",
+            "sm-8",
+            "ps-2",
+            "ps-3",
+            "ps-5",
+            "ps-7"
+          ]
+        },
+        {
+          "condition_id": "C3",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "rm-1",
+            "ps-1",
+            "ps-2",
+            "ps-4",
+            "ps-6",
+            "ps-7"
+          ]
+        }
+      ],
+      "core_recall": {
+        "met": 3,
+        "total": 3,
+        "value": 1
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "bs-1",
+          "consumer_fact_sha256": "520fbe8f19928ff7bcb53205565537224488477335aa7e2eea5a43315c7200ac",
+          "original_position": "/facts/0/fact",
+          "element": "business_structure",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司业务形成建筑专业技术服务和检验检测两条产业链；建筑专业技术服务覆盖从设计咨询到工程检测、工程监理、项目管理、全过程咨询、绿色建筑、建筑节能、建筑领域碳中和技术服务、职业培训、城市更新、防水供材与施工一体化等，检验检测以工程检测为基础，拓展至环境检测、洁净检测、计量校准和产品检测服务。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            9
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "9页支持两条产业链及列示业务，不用行业名称冒充主要产品回答。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "bs-2",
+          "consumer_fact_sha256": "300864e0b1dd1a5f6b57ab4982efaf5ce8a4d0bc49eaa7ead5251a54c4c7b146",
+          "original_position": "/facts/1/fact",
+          "element": "business_structure",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "工程检测业务主要由苏州检测中心、吴江检测中心、太仓检测中心、中测行、凝诚检测、宏达检测、东南检测、求正检测、宏业检测等子公司承担；工程专业施工主要由建研城市和建筑防水承担，工程设计主要由建工设计承担，工程监理主要由建筑监理承担。",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            9,
+            10
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "9—10页各检测/施工/设计/监理承担子公司逐项吻合，未把母公司单体当全部经营者。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-1",
+          "consumer_fact_sha256": "c47680f881ae4389049d9d60808a0bdaeead5485ea96e422a8d3628a62089c6f",
+          "original_position": "/facts/2/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "工程检测为新建、在建建设工程的地基、建筑材料、施工工艺、建筑结构等提供质量和性能检测、安全和可靠性鉴定，并出具具有法律效力的检测鉴定报告；业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运等多个方面，并向房屋安全鉴定、安全排查、城市体检、TIS咨询等建筑全生命周期服务延伸。",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            9,
+            10
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "9—10页工程检测对象、报告和既有建筑全生命周期拓展有据。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-2",
+          "consumer_fact_sha256": "debf0af5d0fa208bf0aef60ca7abceaa51b3e0fd0168b6ac2848ee3bfa41f786",
+          "original_position": "/facts/3/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "工程专业施工包括建研城市承担的结构加固、老旧小区改造、增设电梯、智慧城市等业务，以及建筑防水承担的建筑防水施工业务；建研城市聚焦城市更新与城乡融合，提供既有建筑改造与修复保护、城市生态修复与乡村振兴、闲置产业盘活与升级、建筑信息化技术研发、智慧城市等解决方案。",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            10
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "10页专业施工主体与加固/老旧小区/防水等具体活动有据，不当地产开发。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-3",
+          "consumer_fact_sha256": "23ce15eb25d9ed04c3eb33fe13cd3b3e804cdc3b2ae6351b161ecc36f397e937",
+          "original_position": "/facts/4/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "工程设计主要由建工设计承担，具有建筑行业（建筑工程）甲级、风景园林乙级资质，业务涵盖公共建筑设计、居住建筑设计、工业与研发建筑设计、园林景观设计、装饰设计等，并在建筑BIM设计、绿色建筑设计与咨询、城市更新改造、全过程咨询等方面布局。",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            10
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "10页建工设计主体、两项资质及设计业务/布局有据。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-4",
+          "consumer_fact_sha256": "fb2f2c81050e2adcf6bc2db5517557a1dc4c165f0b4352fcf0bdb20272612c07",
+          "original_position": "/facts/5/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "工程监理主要由建筑监理承担，受建设单位委托，在施工阶段对建设工程质量、造价、进度进行控制管理，对合同、信息进行管理，协调工程建设相关方关系，并履行建设工程安全生产管理法定职责；服务包括监理、全过程咨询、项目管理、招标代理、造价咨询、BIM技术咨询、第三方安全咨询等。",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            10
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "10页工程监理受建设单位委托及工作/服务范围有据。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-5",
+          "consumer_fact_sha256": "e3259cd45bb1763a33a6bea8716f75245529558842440992c4fcf48d43100ff6",
+          "original_position": "/facts/6/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "其他工程技术服务主要包括建筑节能、建科培训、工程咨询等；建筑节能提供节能评估、超低能耗建筑咨询、能耗分项计量、节能诊断、节能改造等低碳解决方案，工程咨询为政府部门、项目业主及其他客户提供全过程工程咨询、前期咨询、招标代理、项目管理、工程造价咨询、第三方安全服务、BIM项目管理、行业发展政策研究与咨询、固定资产投资项目节能评估和审查等服务，建科培训从事建设行业技术岗位培训。",
+          "evidence_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            10,
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "10—11页节能、培训、工程咨询服务及客户用途有据，未造收费金额。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-6",
+          "consumer_fact_sha256": "8d295ee6c7c26c0d52b4d52ba35c687db95c614a97fdfa52480acd8edab06c92",
+          "original_position": "/facts/7/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "新型建筑材料生产销售主要由子公司姑苏建材承接，推出‘姑苏’、‘南方姑苏’、‘凡柯特’、‘苏城’、‘苏研’等品牌，产品包括防水卷材、防水涂料、保温材料、修缮维护材料、装饰材料等多种建筑材料，广泛适用于工业与民用建筑、隧道、地铁、管廊、交通工程等场合。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "11页姑苏建材生产销售、五品牌及材料用途有据，非纯贸易。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-7",
+          "consumer_fact_sha256": "c7365ccc49c206bda50f27014dc7ba21f2df740b8804d9bbb29adb49624be7a4",
+          "original_position": "/facts/8/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "计量校准服务由子公司华维检测承担，通过对各种测量仪器、设备或系统进行量值传递，确保测量结果的准确性、可靠性和可追溯性；业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运、医药、工业制造等多个行业。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "11页华维检测计量校准活动及下游行业支持，非仪器制造。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "rm-1",
+          "consumer_fact_sha256": "72d9c9c04dd9e58967fbef56d5b13853659ea4222bb508283148d01e4f0e46e8",
+          "original_position": "/facts/9/fact",
+          "element": "revenue_model",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司通过工程检测、工程专业施工、工程设计、工程监理、其他技术服务等工程技术服务取得收入；新型建筑材料由姑苏建材生产销售防水卷材、防水涂料、保温材料等产品，分产品收入表列示‘商品销售’类别；计量校准由华维检测提供仪器设备校准服务。",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004",
+            "source-0005",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            9,
+            10,
+            11,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "9—11及15页服务收入与姑苏建材生产销售、校准服务机制支持；商品销售不误判为贸易。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-1",
+          "consumer_fact_sha256": "3ef684243b28cb288dedd0c4dd6c7bd84a05567a029f0539a689431ea5d5fccb",
+          "original_position": "/facts/10/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年公司营业收入为792,672,556.16元，较上年同期下降12.65%。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            6,
+            14
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "6及14页公司营收792672556.16元，同比-12.65%。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/10/fact/metrics/0",
+              "original_metric": {
+                "name": "营业收入",
+                "raw_value": "792,672,556.16",
+                "value": "792672556.16",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                6,
+                14
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/10/fact/metrics/1",
+              "original_metric": {
+                "name": "营业收入同比",
+                "raw_value": "-12.65",
+                "value": "-12.65",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                6,
+                14
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-2",
+          "consumer_fact_sha256": "26ca26f51d5b1e124c979fa5f846c4dc3ef6bcdde65c631a2e435bd8519e68b9",
+          "original_position": "/facts/11/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年归属于上市公司股东的净利润为7,305,952.17元，较上年同期下降87.88%。",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            6
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "6页归母利润7305952.17元，同比-87.88%，不与利润总额混用。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/11/fact/metrics/0",
+              "original_metric": {
+                "name": "归属于上市公司股东的净利润",
+                "raw_value": "7,305,952.17",
+                "value": "7305952.17",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                6
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/11/fact/metrics/1",
+              "original_metric": {
+                "name": "归属于上市公司股东的净利润同比",
+                "raw_value": "-87.88",
+                "value": "-87.88",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                6
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-3",
+          "consumer_fact_sha256": "24b89cb53e38b19f1a7f3c5f724eb8388400acde62c25183f268a1c0e9ce29e5",
+          "original_position": "/facts/12/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "工程检测业务2025年营业收入586,380,723.68元，营业成本261,738,879.89元，毛利率55.36%，营业收入同比下降8.57%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "15页工程检测收入586380723.68/成本261738879.89元、毛利55.36%、收入同比-8.57%逐项支持。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/12/fact/metrics/0",
+              "original_metric": {
+                "name": "工程检测营业收入",
+                "raw_value": "586,380,723.68",
+                "value": "586380723.68",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/12/fact/metrics/1",
+              "original_metric": {
+                "name": "工程检测营业成本",
+                "raw_value": "261,738,879.89",
+                "value": "261738879.89",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/12/fact/metrics/2",
+              "original_metric": {
+                "name": "工程检测毛利率",
+                "raw_value": "55.36",
+                "value": "55.36",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/12/fact/metrics/3",
+              "original_metric": {
+                "name": "工程检测营业收入同比",
+                "raw_value": "-8.57",
+                "value": "-8.57",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-4",
+          "consumer_fact_sha256": "4f75c1dc040da78ca8d5efa12e6cc5b366b6e78b4245133b84a3c2c3ebfe8b34",
+          "original_position": "/facts/13/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "工程专业施工业务2025年营业收入16,888,530.18元，营业成本22,965,654.14元，毛利率-35.98%，营业收入同比下降40.90%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "15页专业施工收入16888530.18/成本22965654.14元、负毛利-35.98%、同比-40.90%保符号。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/13/fact/metrics/0",
+              "original_metric": {
+                "name": "工程专业施工营业收入",
+                "raw_value": "16,888,530.18",
+                "value": "16888530.18",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/13/fact/metrics/1",
+              "original_metric": {
+                "name": "工程专业施工营业成本",
+                "raw_value": "22,965,654.14",
+                "value": "22965654.14",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/13/fact/metrics/2",
+              "original_metric": {
+                "name": "工程专业施工毛利率",
+                "raw_value": "-35.98",
+                "value": "-35.98",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/13/fact/metrics/3",
+              "original_metric": {
+                "name": "工程专业施工营业收入同比",
+                "raw_value": "-40.90",
+                "value": "-40.90",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-5",
+          "consumer_fact_sha256": "368cf5e086d01db00bfdb9efe465f23baef3b3a3821c4791d77058e8fb1639e0",
+          "original_position": "/facts/14/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "工程监理业务2025年营业收入58,789,384.16元，营业成本25,601,144.49元，毛利率56.45%，营业收入同比下降9.79%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "15页工程监理收入58789384.16/成本25601144.49元、毛利56.45%、同比-9.79%。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/14/fact/metrics/0",
+              "original_metric": {
+                "name": "工程监理营业收入",
+                "raw_value": "58,789,384.16",
+                "value": "58789384.16",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/14/fact/metrics/1",
+              "original_metric": {
+                "name": "工程监理营业成本",
+                "raw_value": "25,601,144.49",
+                "value": "25601144.49",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/14/fact/metrics/2",
+              "original_metric": {
+                "name": "工程监理毛利率",
+                "raw_value": "56.45",
+                "value": "56.45",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/14/fact/metrics/3",
+              "original_metric": {
+                "name": "工程监理营业收入同比",
+                "raw_value": "-9.79",
+                "value": "-9.79",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-6",
+          "consumer_fact_sha256": "8bbae7276c46a605adfc4f0faacde52d794917352b449c605e8d719cbabe8d9b",
+          "original_position": "/facts/15/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "工程设计业务2025年营业收入35,140,269.64元，营业成本13,923,311.69元，毛利率60.38%，营业收入同比下降63.39%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "15页工程设计收入35140269.64/成本13923311.69元、毛利60.38%、同比-63.39%。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/15/fact/metrics/0",
+              "original_metric": {
+                "name": "工程设计营业收入",
+                "raw_value": "35,140,269.64",
+                "value": "35140269.64",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/15/fact/metrics/1",
+              "original_metric": {
+                "name": "工程设计营业成本",
+                "raw_value": "13,923,311.69",
+                "value": "13923311.69",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/15/fact/metrics/2",
+              "original_metric": {
+                "name": "工程设计毛利率",
+                "raw_value": "60.38",
+                "value": "60.38",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/15/fact/metrics/3",
+              "original_metric": {
+                "name": "工程设计营业收入同比",
+                "raw_value": "-63.39",
+                "value": "-63.39",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-7",
+          "consumer_fact_sha256": "6009ccef443e08b2db0e5c070636782fd12a0e59e0e14023d7c833eea86e064b",
+          "original_position": "/facts/16/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "其他技术服务业务2025年营业收入26,928,561.72元，营业成本12,264,964.12元，毛利率54.45%，营业收入同比增长77.55%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "15页其他技术服务收入26928561.72/成本12264964.12元、毛利54.45%、同比77.55%，未当全公司其他业务。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/16/fact/metrics/0",
+              "original_metric": {
+                "name": "其他技术服务营业收入",
+                "raw_value": "26,928,561.72",
+                "value": "26928561.72",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/16/fact/metrics/1",
+              "original_metric": {
+                "name": "其他技术服务营业成本",
+                "raw_value": "12,264,964.12",
+                "value": "12264964.12",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/16/fact/metrics/2",
+              "original_metric": {
+                "name": "其他技术服务毛利率",
+                "raw_value": "54.45",
+                "value": "54.45",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/16/fact/metrics/3",
+              "original_metric": {
+                "name": "其他技术服务营业收入同比",
+                "raw_value": "77.55",
+                "value": "77.55",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-8",
+          "consumer_fact_sha256": "a6f62a58bf1291fd1790616464edaa441086d60533af66b2a83111da28f50d7e",
+          "original_position": "/facts/17/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "商品销售业务2025年营业收入64,312,283.90元，营业成本56,195,653.28元，毛利率12.62%，营业收入同比增长12.16%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "14—15页商品销售收入64312283.90/成本56195653.28元、毛利12.62%、同比12.16%。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/17/fact/metrics/0",
+              "original_metric": {
+                "name": "商品销售营业收入",
+                "raw_value": "64,312,283.90",
+                "value": "64312283.90",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/17/fact/metrics/1",
+              "original_metric": {
+                "name": "商品销售营业成本",
+                "raw_value": "56,195,653.28",
+                "value": "56195653.28",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/17/fact/metrics/2",
+              "original_metric": {
+                "name": "商品销售毛利率",
+                "raw_value": "12.62",
+                "value": "12.62",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/17/fact/metrics/3",
+              "original_metric": {
+                "name": "商品销售营业收入同比",
+                "raw_value": "12.16",
+                "value": "12.16",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "oi-1",
+          "consumer_fact_sha256": "7c9133f4dc3d3a95363b0d9eca9e6656cac44f52f86d9e77be9a59f59539bbe7",
+          "original_position": "/facts/18/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "工程检测业务拥有建设工程质量检测机构资质、检验检测机构资质认定（CMA）、中国合格评定国家认可委员会实验室/检验机构认可、工程勘察专业类（岩土工程）甲级、公路水运工程试验检测、水利工程质量检测、司法鉴定、测绘、雷电防护装置检测、人防工程防护设备质量检测、消防设施维护保养检测/消防安全评估、特种设备检验检测等资质，业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运等多个方面。",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            9,
+            10
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "9—10页检测资质列表有据，无需逐一抄全资质才算主营成立。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "oi-2",
+          "consumer_fact_sha256": "b77ec83e27ca1ce1717cb819aaa0302cf36b3f43bdcc8ac27fd4c8f64bfff330",
+          "original_position": "/facts/19/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "姑苏建材为高新技术企业，设有江苏省高性能建筑材料工程技术研究中心、建筑防水行业标准化实验室，拥有授权发明专利和高新技术产品，并通过ISO9001、ISO45001、ISO14001、ISO50001等管理体系认证。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "11页姑苏建材研发中心、实验室、知识产权和四项ISO支持，不凭荣誉替主营。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ccm-1",
+          "consumer_fact_sha256": "6d75411fe4b21d66a35ad459a6215657a9c25f7fac2ecb5b0cd0af4e9d232f91",
+          "original_position": "/facts/20/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "主营业务分地区表列示国内业务2025年营业收入788,439,753.28元，毛利率50.19%，营业收入同比下降12.74%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0011"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": true,
+          "source_judgment": "15页国内主营788439753.28元、毛利50.19%、同比-12.74%；明确地区行/unclear不当公司总额。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/20/fact/metrics/0",
+              "original_metric": {
+                "name": "国内业务营业收入",
+                "raw_value": "788,439,753.28",
+                "value": "788439753.28",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/20/fact/metrics/1",
+              "original_metric": {
+                "name": "国内业务毛利率",
+                "raw_value": "50.19",
+                "value": "50.19",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/20/fact/metrics/2",
+              "original_metric": {
+                "name": "国内业务营业收入同比",
+                "raw_value": "-12.74",
+                "value": "-12.74",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ccm-2",
+          "consumer_fact_sha256": "9122e2fe3a653fbbdebc45b74fb6f7f9005145d3ca13f76d4af0898536b984b8",
+          "original_position": "/facts/21/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司工程咨询为政府部门、项目业主及其他客户提供工程项目决策和管理咨询服务，工程监理受建设单位委托；前五名销售中按同一控制口径合并列示的客户包括苏州吴中经开国有资产投资发展有限公司（含多家关联企业）、上海城投（集团）有限公司（含多家关联企业）、苏州高新区交发产业投资发展有限公司（含关联企业）、苏州高铁枢纽投资开发有限公司（含关联企业）等。",
+          "evidence_ids": [
+            "source-0005",
+            "source-0013"
+          ],
+          "source_physical_pages": [
+            11,
+            17
+          ],
+          "verdict": "incorrect",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "incomplete",
+          "error_type": "evidence_binding_incomplete",
+          "source_preserving_label_limit": false,
+          "source_judgment": "11及17页支持咨询客群及四个同控合并客户；“工程监理受建设单位委托”实际在10页source-0004，本条未绑该引文。正文有据但引用不完整，计一条引用错误。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "od-1",
+          "consumer_fact_sha256": "ba5e732d17c34a8ae525c99885b52efab911b105e5b853ac7e33d664fc03c0aa",
+          "original_position": "/facts/22/fact",
+          "element": "operating_drivers",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司称2025年营业收入下降、利润指标下降幅度明显主要受市场环境变化、行业竞争加剧以及部分项目周期调整等多重因素影响；公司通过优化资金管理、严控成本费用、保障回款效率等措施保持经营性现金流稳定，2025年经营活动产生的现金流量净额为105,432,846.76元，同比下降1.39%。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0006",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            7,
+            12,
+            14
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "12及14页经营环境/项目周期原因与现金流105432846.76元、-1.39%支持；稳定为公司文字定性，不改成数值增长。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/22/fact/metrics/0",
+              "original_metric": {
+                "name": "经营活动产生的现金流量净额",
+                "raw_value": "105,432,846.76",
+                "value": "105432846.76",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                7,
+                12,
+                14
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/22/fact/metrics/1",
+              "original_metric": {
+                "name": "经营活动产生的现金流量净额同比",
+                "raw_value": "-1.39",
+                "value": "-1.39",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                7,
+                12,
+                14
+              ],
+              "source_judgment": "已逐项核原表金额/比率、产品或公司科目、期间、单位及符号；只引用元表，未将万元成本表混入。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "mc-1",
+          "consumer_fact_sha256": "376bbafad2ac00cbf146957de107a7dc2e463b8cda372836ed574310955537c9",
+          "original_position": "/facts/23/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内公司主营业务未发生重大变化；公司持续拓展资质与能力，中测行水利资质升级为‘三甲一乙’，苏州检测中心CMA扩项并取得公路检测相关资质，华维检测在工程、医药、新能源领域检测能力取得突破，并陆续中标苏州北站枢纽、上海东站等代表性项目。",
+          "evidence_ids": [
+            "source-0003",
+            "source-0007",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            9,
+            13,
+            14
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_preserving_label_limit": false,
+          "source_judgment": "9、13及14页主营未重大变化、资质拓展及苏州北站/上海东站中标支持，不以不适用复选框推无事件。",
+          "metrics": []
+        }
+      ],
+      "isolated_candidates": [],
+      "actual_negative_checks": [
+        {
+          "fact_ids": [
+            "rm-1",
+            "ps-6"
+          ],
+          "check": "商品销售不直接等同纯贸易；自产建材与服务角色区分",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "sm-4"
+          ],
+          "check": "专业施工负毛利/负同比不改正号",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "ccm-1",
+            "sm-1"
+          ],
+          "check": "国内主营与集团总营收不同科目，各自保值",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "ccm-2"
+          ],
+          "check": "完整正文各分句由本对象所绑引文支持",
+          "verdict": "fail",
+          "finding": "缺工程监理受托角色来源10页source-0004"
+        }
+      ],
+      "positive_controls": [
+        {
+          "fact_ids": [
+            "sm-3",
+            "sm-4",
+            "sm-5",
+            "sm-6",
+            "sm-7",
+            "sm-8"
+          ],
+          "verdict": "pass",
+          "finding": "六产品各收入、成本、毛利和同比24个指标全核，生产服务两类未混"
+        }
+      ],
+      "limitations": [
+        "24对象/33指标为实际首读全查，不等于193页全文覆盖。",
+        "12个实际补充对象不足20，已全查，不拆条或凑数。",
+        "ccm-2引用缺陷仅局部限用，不否定其他有据主营、客户清单及核心三问。"
+      ],
+      "company_assessment": {
+        "diagnostic_core_complete": true,
+        "formal_automatic_usable": "not_assessed",
+        "recommended_research_use": "主干可读，ccm-2局部引用待核，其余待自动源核"
+      },
+      "a_manual_protection_applied_to_input_or_api": false
+    },
+    "automatic_final": {
+      "phase": "automatic_final",
+      "role": "formal_first_complete_automatic_delivery_before_A_protection",
+      "status": "independently_source_audited",
+      "api": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/automatic-final-api.json",
+      "api_sha256": "5c1309a63abf2b72d47ef8421176191e54ca5471eb4bebcc8c02284ef1254cf7",
+      "raw_record": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dc5a93126182048eac88d657.json",
+      "raw_record_sha256_at_audit": "8408d24cd5c5c568222ed75c6d1c0e81f10f3f488b841737baafb910e682d084",
+      "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+      "api_raw_full_object_match": true,
+      "first_phase_preserved_sha256": "c1247a07af279163cb324dc78b3e9bcd21666c6a434bae8bea8586a9cd506f40",
+      "automatic_flow": {
+        "workflow_status": "completed",
+        "model_status_used_as_truth": false,
+        "independent_source_judgment": true
+      },
+      "selection": {
+        "strategy": "all_current_visible_objects_and_all_metrics",
+        "supplementary_target": 20,
+        "actual_supplementary_population": 12,
+        "reviewed_supplementary": 12,
+        "supplementary_coverage": 1,
+        "core_objects_all_reviewed": true,
+        "suspicious_objects_all_reviewed": true,
+        "not_split_or_duplicated_to_meet_target": true
+      },
+      "counts": {
+        "api_rows": 48,
+        "current_visible_unique_objects": 24,
+        "reviewed_unique_objects": 24,
+        "narrative_correct": 24,
+        "full_object_correct": 23,
+        "incorrect": 1,
+        "unclear_factual_claims": 0,
+        "not_assessed": 0,
+        "source_preserving_scope_unclear_objects": 1,
+        "all_visible_metrics_reviewed": 33,
+        "correct_metrics": 33,
+        "full_object_accuracy": 0.9583333333333334,
+        "metric_accuracy": 1,
+        "historical_superseded_fact_null": 24,
+        "isolated_candidates": 0
+      },
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "bs-1",
+            "rm-1"
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "ps-1",
+            "ps-4",
+            "ps-6",
+            "sm-3",
+            "sm-5",
+            "sm-8",
+            "ps-2",
+            "ps-3",
+            "ps-5",
+            "ps-7"
+          ]
+        },
+        {
+          "condition_id": "C3",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "rm-1",
+            "ps-1",
+            "ps-2",
+            "ps-4",
+            "ps-6",
+            "ps-7"
+          ]
+        }
+      ],
+      "core_recall": {
+        "met": 3,
+        "total": 3,
+        "value": 1
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "bs-1",
+          "consumer_fact_sha256": "520fbe8f19928ff7bcb53205565537224488477335aa7e2eea5a43315c7200ac",
+          "original_position": "/facts/24/fact",
+          "element": "business_structure",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司业务形成建筑专业技术服务和检验检测两条产业链；建筑专业技术服务覆盖从设计咨询到工程检测、工程监理、项目管理、全过程咨询、绿色建筑、建筑节能、建筑领域碳中和技术服务、职业培训、城市更新、防水供材与施工一体化等，检验检测以工程检测为基础，拓展至环境检测、洁净检测、计量校准和产品检测服务。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            9
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "9页支持两条产业链及列示业务，不用行业名称冒充主要产品回答。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "bs-2",
+          "consumer_fact_sha256": "300864e0b1dd1a5f6b57ab4982efaf5ce8a4d0bc49eaa7ead5251a54c4c7b146",
+          "original_position": "/facts/25/fact",
+          "element": "business_structure",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "工程检测业务主要由苏州检测中心、吴江检测中心、太仓检测中心、中测行、凝诚检测、宏达检测、东南检测、求正检测、宏业检测等子公司承担；工程专业施工主要由建研城市和建筑防水承担，工程设计主要由建工设计承担，工程监理主要由建筑监理承担。",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            9,
+            10
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "9—10页各检测/施工/设计/监理承担子公司逐项吻合，未把母公司单体当全部经营者。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "ps-1",
+          "consumer_fact_sha256": "c47680f881ae4389049d9d60808a0bdaeead5485ea96e422a8d3628a62089c6f",
+          "original_position": "/facts/26/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "工程检测为新建、在建建设工程的地基、建筑材料、施工工艺、建筑结构等提供质量和性能检测、安全和可靠性鉴定，并出具具有法律效力的检测鉴定报告；业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运等多个方面，并向房屋安全鉴定、安全排查、城市体检、TIS咨询等建筑全生命周期服务延伸。",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            9,
+            10
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "9—10页工程检测对象、报告和既有建筑全生命周期拓展有据。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "ps-2",
+          "consumer_fact_sha256": "debf0af5d0fa208bf0aef60ca7abceaa51b3e0fd0168b6ac2848ee3bfa41f786",
+          "original_position": "/facts/27/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "工程专业施工包括建研城市承担的结构加固、老旧小区改造、增设电梯、智慧城市等业务，以及建筑防水承担的建筑防水施工业务；建研城市聚焦城市更新与城乡融合，提供既有建筑改造与修复保护、城市生态修复与乡村振兴、闲置产业盘活与升级、建筑信息化技术研发、智慧城市等解决方案。",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            10
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "10页专业施工主体与加固/老旧小区/防水等具体活动有据，不当地产开发。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "ps-3",
+          "consumer_fact_sha256": "23ce15eb25d9ed04c3eb33fe13cd3b3e804cdc3b2ae6351b161ecc36f397e937",
+          "original_position": "/facts/28/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "工程设计主要由建工设计承担，具有建筑行业（建筑工程）甲级、风景园林乙级资质，业务涵盖公共建筑设计、居住建筑设计、工业与研发建筑设计、园林景观设计、装饰设计等，并在建筑BIM设计、绿色建筑设计与咨询、城市更新改造、全过程咨询等方面布局。",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            10
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "10页建工设计主体、两项资质及设计业务/布局有据。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "ps-4",
+          "consumer_fact_sha256": "fb2f2c81050e2adcf6bc2db5517557a1dc4c165f0b4352fcf0bdb20272612c07",
+          "original_position": "/facts/29/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "工程监理主要由建筑监理承担，受建设单位委托，在施工阶段对建设工程质量、造价、进度进行控制管理，对合同、信息进行管理，协调工程建设相关方关系，并履行建设工程安全生产管理法定职责；服务包括监理、全过程咨询、项目管理、招标代理、造价咨询、BIM技术咨询、第三方安全咨询等。",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            10
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "10页工程监理受建设单位委托及工作/服务范围有据。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "ps-5",
+          "consumer_fact_sha256": "e3259cd45bb1763a33a6bea8716f75245529558842440992c4fcf48d43100ff6",
+          "original_position": "/facts/30/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "其他工程技术服务主要包括建筑节能、建科培训、工程咨询等；建筑节能提供节能评估、超低能耗建筑咨询、能耗分项计量、节能诊断、节能改造等低碳解决方案，工程咨询为政府部门、项目业主及其他客户提供全过程工程咨询、前期咨询、招标代理、项目管理、工程造价咨询、第三方安全服务、BIM项目管理、行业发展政策研究与咨询、固定资产投资项目节能评估和审查等服务，建科培训从事建设行业技术岗位培训。",
+          "evidence_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            10,
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "10—11页节能、培训、工程咨询服务及客户用途有据，未造收费金额。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "ps-6",
+          "consumer_fact_sha256": "8d295ee6c7c26c0d52b4d52ba35c687db95c614a97fdfa52480acd8edab06c92",
+          "original_position": "/facts/31/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "新型建筑材料生产销售主要由子公司姑苏建材承接，推出‘姑苏’、‘南方姑苏’、‘凡柯特’、‘苏城’、‘苏研’等品牌，产品包括防水卷材、防水涂料、保温材料、修缮维护材料、装饰材料等多种建筑材料，广泛适用于工业与民用建筑、隧道、地铁、管廊、交通工程等场合。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "11页姑苏建材生产销售、五品牌及材料用途有据，非纯贸易。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "ps-7",
+          "consumer_fact_sha256": "c7365ccc49c206bda50f27014dc7ba21f2df740b8804d9bbb29adb49624be7a4",
+          "original_position": "/facts/32/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "计量校准服务由子公司华维检测承担，通过对各种测量仪器、设备或系统进行量值传递，确保测量结果的准确性、可靠性和可追溯性；业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运、医药、工业制造等多个行业。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "11页华维检测计量校准活动及下游行业支持，非仪器制造。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "rm-1",
+          "consumer_fact_sha256": "72d9c9c04dd9e58967fbef56d5b13853659ea4222bb508283148d01e4f0e46e8",
+          "original_position": "/facts/33/fact",
+          "element": "revenue_model",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司通过工程检测、工程专业施工、工程设计、工程监理、其他技术服务等工程技术服务取得收入；新型建筑材料由姑苏建材生产销售防水卷材、防水涂料、保温材料等产品，分产品收入表列示‘商品销售’类别；计量校准由华维检测提供仪器设备校准服务。",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004",
+            "source-0005",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            9,
+            10,
+            11,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "9—11及15页服务收入与姑苏建材生产销售、校准服务机制支持；商品销售不误判为贸易。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "sm-1",
+          "consumer_fact_sha256": "3ef684243b28cb288dedd0c4dd6c7bd84a05567a029f0539a689431ea5d5fccb",
+          "original_position": "/facts/34/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年公司营业收入为792,672,556.16元，较上年同期下降12.65%。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            6,
+            14
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "6及14页公司营收792672556.16元，同比-12.65%。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/34/fact/metrics/0",
+              "original_metric": {
+                "name": "营业收入",
+                "raw_value": "792,672,556.16",
+                "value": "792672556.16",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                6,
+                14
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/34/fact/metrics/1",
+              "original_metric": {
+                "name": "营业收入同比",
+                "raw_value": "-12.65",
+                "value": "-12.65",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                6,
+                14
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "sm-2",
+          "consumer_fact_sha256": "26ca26f51d5b1e124c979fa5f846c4dc3ef6bcdde65c631a2e435bd8519e68b9",
+          "original_position": "/facts/35/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年归属于上市公司股东的净利润为7,305,952.17元，较上年同期下降87.88%。",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            6
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "6页归母利润7305952.17元，同比-87.88%，不与利润总额混用。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/35/fact/metrics/0",
+              "original_metric": {
+                "name": "归属于上市公司股东的净利润",
+                "raw_value": "7,305,952.17",
+                "value": "7305952.17",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                6
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/35/fact/metrics/1",
+              "original_metric": {
+                "name": "归属于上市公司股东的净利润同比",
+                "raw_value": "-87.88",
+                "value": "-87.88",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                6
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "sm-3",
+          "consumer_fact_sha256": "24b89cb53e38b19f1a7f3c5f724eb8388400acde62c25183f268a1c0e9ce29e5",
+          "original_position": "/facts/36/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "工程检测业务2025年营业收入586,380,723.68元，营业成本261,738,879.89元，毛利率55.36%，营业收入同比下降8.57%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页工程检测收入586380723.68/成本261738879.89元、毛利55.36%、收入同比-8.57%逐项支持。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/36/fact/metrics/0",
+              "original_metric": {
+                "name": "工程检测营业收入",
+                "raw_value": "586,380,723.68",
+                "value": "586380723.68",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/36/fact/metrics/1",
+              "original_metric": {
+                "name": "工程检测营业成本",
+                "raw_value": "261,738,879.89",
+                "value": "261738879.89",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/36/fact/metrics/2",
+              "original_metric": {
+                "name": "工程检测毛利率",
+                "raw_value": "55.36",
+                "value": "55.36",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/36/fact/metrics/3",
+              "original_metric": {
+                "name": "工程检测营业收入同比",
+                "raw_value": "-8.57",
+                "value": "-8.57",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "sm-4",
+          "consumer_fact_sha256": "4f75c1dc040da78ca8d5efa12e6cc5b366b6e78b4245133b84a3c2c3ebfe8b34",
+          "original_position": "/facts/37/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "工程专业施工业务2025年营业收入16,888,530.18元，营业成本22,965,654.14元，毛利率-35.98%，营业收入同比下降40.90%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页专业施工收入16888530.18/成本22965654.14元、负毛利-35.98%、同比-40.90%保符号。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/37/fact/metrics/0",
+              "original_metric": {
+                "name": "工程专业施工营业收入",
+                "raw_value": "16,888,530.18",
+                "value": "16888530.18",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/37/fact/metrics/1",
+              "original_metric": {
+                "name": "工程专业施工营业成本",
+                "raw_value": "22,965,654.14",
+                "value": "22965654.14",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/37/fact/metrics/2",
+              "original_metric": {
+                "name": "工程专业施工毛利率",
+                "raw_value": "-35.98",
+                "value": "-35.98",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/37/fact/metrics/3",
+              "original_metric": {
+                "name": "工程专业施工营业收入同比",
+                "raw_value": "-40.90",
+                "value": "-40.90",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "sm-5",
+          "consumer_fact_sha256": "368cf5e086d01db00bfdb9efe465f23baef3b3a3821c4791d77058e8fb1639e0",
+          "original_position": "/facts/38/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "工程监理业务2025年营业收入58,789,384.16元，营业成本25,601,144.49元，毛利率56.45%，营业收入同比下降9.79%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页工程监理收入58789384.16/成本25601144.49元、毛利56.45%、同比-9.79%。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/38/fact/metrics/0",
+              "original_metric": {
+                "name": "工程监理营业收入",
+                "raw_value": "58,789,384.16",
+                "value": "58789384.16",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/38/fact/metrics/1",
+              "original_metric": {
+                "name": "工程监理营业成本",
+                "raw_value": "25,601,144.49",
+                "value": "25601144.49",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/38/fact/metrics/2",
+              "original_metric": {
+                "name": "工程监理毛利率",
+                "raw_value": "56.45",
+                "value": "56.45",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/38/fact/metrics/3",
+              "original_metric": {
+                "name": "工程监理营业收入同比",
+                "raw_value": "-9.79",
+                "value": "-9.79",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "sm-6",
+          "consumer_fact_sha256": "8bbae7276c46a605adfc4f0faacde52d794917352b449c605e8d719cbabe8d9b",
+          "original_position": "/facts/39/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "工程设计业务2025年营业收入35,140,269.64元，营业成本13,923,311.69元，毛利率60.38%，营业收入同比下降63.39%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页工程设计收入35140269.64/成本13923311.69元、毛利60.38%、同比-63.39%。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/39/fact/metrics/0",
+              "original_metric": {
+                "name": "工程设计营业收入",
+                "raw_value": "35,140,269.64",
+                "value": "35140269.64",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/39/fact/metrics/1",
+              "original_metric": {
+                "name": "工程设计营业成本",
+                "raw_value": "13,923,311.69",
+                "value": "13923311.69",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/39/fact/metrics/2",
+              "original_metric": {
+                "name": "工程设计毛利率",
+                "raw_value": "60.38",
+                "value": "60.38",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/39/fact/metrics/3",
+              "original_metric": {
+                "name": "工程设计营业收入同比",
+                "raw_value": "-63.39",
+                "value": "-63.39",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "sm-7",
+          "consumer_fact_sha256": "6009ccef443e08b2db0e5c070636782fd12a0e59e0e14023d7c833eea86e064b",
+          "original_position": "/facts/40/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "其他技术服务业务2025年营业收入26,928,561.72元，营业成本12,264,964.12元，毛利率54.45%，营业收入同比增长77.55%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页其他技术服务收入26928561.72/成本12264964.12元、毛利54.45%、同比77.55%，未当全公司其他业务。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/40/fact/metrics/0",
+              "original_metric": {
+                "name": "其他技术服务营业收入",
+                "raw_value": "26,928,561.72",
+                "value": "26928561.72",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/40/fact/metrics/1",
+              "original_metric": {
+                "name": "其他技术服务营业成本",
+                "raw_value": "12,264,964.12",
+                "value": "12264964.12",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/40/fact/metrics/2",
+              "original_metric": {
+                "name": "其他技术服务毛利率",
+                "raw_value": "54.45",
+                "value": "54.45",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/40/fact/metrics/3",
+              "original_metric": {
+                "name": "其他技术服务营业收入同比",
+                "raw_value": "77.55",
+                "value": "77.55",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "sm-8",
+          "consumer_fact_sha256": "a6f62a58bf1291fd1790616464edaa441086d60533af66b2a83111da28f50d7e",
+          "original_position": "/facts/41/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "商品销售业务2025年营业收入64,312,283.90元，营业成本56,195,653.28元，毛利率12.62%，营业收入同比增长12.16%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "14—15页商品销售收入64312283.90/成本56195653.28元、毛利12.62%、同比12.16%。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/41/fact/metrics/0",
+              "original_metric": {
+                "name": "商品销售营业收入",
+                "raw_value": "64,312,283.90",
+                "value": "64312283.90",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/41/fact/metrics/1",
+              "original_metric": {
+                "name": "商品销售营业成本",
+                "raw_value": "56,195,653.28",
+                "value": "56195653.28",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/41/fact/metrics/2",
+              "original_metric": {
+                "name": "商品销售毛利率",
+                "raw_value": "12.62",
+                "value": "12.62",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/41/fact/metrics/3",
+              "original_metric": {
+                "name": "商品销售营业收入同比",
+                "raw_value": "12.16",
+                "value": "12.16",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "oi-1",
+          "consumer_fact_sha256": "7c9133f4dc3d3a95363b0d9eca9e6656cac44f52f86d9e77be9a59f59539bbe7",
+          "original_position": "/facts/42/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "工程检测业务拥有建设工程质量检测机构资质、检验检测机构资质认定（CMA）、中国合格评定国家认可委员会实验室/检验机构认可、工程勘察专业类（岩土工程）甲级、公路水运工程试验检测、水利工程质量检测、司法鉴定、测绘、雷电防护装置检测、人防工程防护设备质量检测、消防设施维护保养检测/消防安全评估、特种设备检验检测等资质，业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运等多个方面。",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            9,
+            10
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "9—10页检测资质列表有据，无需逐一抄全资质才算主营成立。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "oi-2",
+          "consumer_fact_sha256": "b77ec83e27ca1ce1717cb819aaa0302cf36b3f43bdcc8ac27fd4c8f64bfff330",
+          "original_position": "/facts/43/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "姑苏建材为高新技术企业，设有江苏省高性能建筑材料工程技术研究中心、建筑防水行业标准化实验室，拥有授权发明专利和高新技术产品，并通过ISO9001、ISO45001、ISO14001、ISO50001等管理体系认证。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "11页姑苏建材研发中心、实验室、知识产权和四项ISO支持，不凭荣誉替主营。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "ccm-1",
+          "consumer_fact_sha256": "6d75411fe4b21d66a35ad459a6215657a9c25f7fac2ecb5b0cd0af4e9d232f91",
+          "original_position": "/facts/44/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "主营业务分地区表列示国内业务2025年营业收入788,439,753.28元，毛利率50.19%，营业收入同比下降12.74%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0011"
+          ],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页国内主营788439753.28元、毛利50.19%、同比-12.74%；明确地区行/unclear不当公司总额。",
+          "source_preserving_label_limit": true,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/44/fact/metrics/0",
+              "original_metric": {
+                "name": "国内业务营业收入",
+                "raw_value": "788,439,753.28",
+                "value": "788439753.28",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/44/fact/metrics/1",
+              "original_metric": {
+                "name": "国内业务毛利率",
+                "raw_value": "50.19",
+                "value": "50.19",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/44/fact/metrics/2",
+              "original_metric": {
+                "name": "国内业务营业收入同比",
+                "raw_value": "-12.74",
+                "value": "-12.74",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                14,
+                15
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "ccm-2",
+          "consumer_fact_sha256": "9122e2fe3a653fbbdebc45b74fb6f7f9005145d3ca13f76d4af0898536b984b8",
+          "original_position": "/facts/45/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司工程咨询为政府部门、项目业主及其他客户提供工程项目决策和管理咨询服务，工程监理受建设单位委托；前五名销售中按同一控制口径合并列示的客户包括苏州吴中经开国有资产投资发展有限公司（含多家关联企业）、上海城投（集团）有限公司（含多家关联企业）、苏州高新区交发产业投资发展有限公司（含关联企业）、苏州高铁枢纽投资开发有限公司（含关联企业）等。",
+          "evidence_ids": [
+            "source-0005",
+            "source-0013"
+          ],
+          "source_physical_pages": [
+            11,
+            17
+          ],
+          "verdict": "incorrect",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "incomplete",
+          "error_type": "evidence_binding_incomplete",
+          "source_judgment": "11及17页支持咨询客群及四个同控合并客户；“工程监理受建设单位委托”实际在10页source-0004，本条未绑该引文。正文有据但引用不完整，计一条引用错误。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "od-1",
+          "consumer_fact_sha256": "ba5e732d17c34a8ae525c99885b52efab911b105e5b853ac7e33d664fc03c0aa",
+          "original_position": "/facts/46/fact",
+          "element": "operating_drivers",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司称2025年营业收入下降、利润指标下降幅度明显主要受市场环境变化、行业竞争加剧以及部分项目周期调整等多重因素影响；公司通过优化资金管理、严控成本费用、保障回款效率等措施保持经营性现金流稳定，2025年经营活动产生的现金流量净额为105,432,846.76元，同比下降1.39%。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0006",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            7,
+            12,
+            14
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "12及14页经营环境/项目周期原因与现金流105432846.76元、-1.39%支持；稳定为公司文字定性，不改成数值增长。",
+          "source_preserving_label_limit": false,
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/46/fact/metrics/0",
+              "original_metric": {
+                "name": "经营活动产生的现金流量净额",
+                "raw_value": "105,432,846.76",
+                "value": "105432846.76",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                7,
+                12,
+                14
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/46/fact/metrics/1",
+              "original_metric": {
+                "name": "经营活动产生的现金流量净额同比",
+                "raw_value": "-1.39",
+                "value": "-1.39",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "source_physical_pages": [
+                7,
+                12,
+                14
+              ],
+              "source_judgment": "逐指标核对原PDF科目、数值、单位、期间、符号与比较限定，不以模型completed/reviewed作真值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dc5a93126182048eac88d657",
+          "fact_id": "mc-1",
+          "consumer_fact_sha256": "376bbafad2ac00cbf146957de107a7dc2e463b8cda372836ed574310955537c9",
+          "original_position": "/facts/47/fact",
+          "element": "material_changes",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内公司主营业务未发生重大变化；公司持续拓展资质与能力，中测行水利资质升级为‘三甲一乙’，苏州检测中心CMA扩项并取得公路检测相关资质，华维检测在工程、医药、新能源领域检测能力取得突破，并陆续中标苏州北站枢纽、上海东站等代表性项目。",
+          "evidence_ids": [
+            "source-0003",
+            "source-0007",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            9,
+            13,
+            14
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "error_type": null,
+          "source_judgment": "9、13及14页主营未重大变化、资质拓展及苏州北站/上海东站中标支持，不以不适用复选框推无事件。",
+          "source_preserving_label_limit": false,
+          "metrics": []
+        }
+      ],
+      "historical_null_records": [
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "bs-1",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "bs-2",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-1",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-2",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-3",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-4",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-5",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-6",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ps-7",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "rm-1",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-1",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-2",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-3",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-4",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-5",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-6",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-7",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "sm-8",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "oi-1",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "oi-2",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ccm-1",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "ccm-2",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "od-1",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+          "fact_id": "mc-1",
+          "state": "superseded"
+        }
+      ],
+      "actual_negative_checks": [
+        {
+          "fact_ids": [
+            "rm-1",
+            "ps-6"
+          ],
+          "check": "商品销售不直接等同纯贸易；自产建材与服务角色区分",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "sm-4"
+          ],
+          "check": "专业施工负毛利/负同比不改正号",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "ccm-1",
+            "sm-1"
+          ],
+          "check": "国内主营与集团总营收不同科目，各自保值",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "ccm-2"
+          ],
+          "check": "完整正文各分句由本对象所绑引文支持",
+          "verdict": "fail",
+          "finding": "缺工程监理受托角色来源10页source-0004"
+        }
+      ],
+      "positive_controls": [
+        {
+          "fact_ids": [
+            "sm-3",
+            "sm-4",
+            "sm-5",
+            "sm-6",
+            "sm-7",
+            "sm-8"
+          ],
+          "verdict": "pass",
+          "finding": "六产品各收入、成本、毛利和同比24个指标全核，生产服务两类未混"
+        }
+      ],
+      "limitations": [
+        "24对象/33指标为实际首读全查，不等于193页全文覆盖。",
+        "12个实际补充对象不足20，已全查，不拆条或凑数。",
+        "ccm-2引用缺陷仅局部限用，不否定其他有据主营、客户清单及核心三问。"
+      ],
+      "company_assessment": {
+        "core_complete": true,
+        "source_content_usable": "local_limit_required",
+        "formal_company_grade": "局部限用，主体业务可用；不能把原错误抹掉",
+        "quality_accuracy_in_audited_scope": 0.9583333333333334,
+        "ordinary_small_error_does_not_fail_whole_core": true,
+        "known_error_externally_visible": true,
+        "known_error_fact_ids": [
+          "ccm-2"
+        ]
+      },
+      "a_manual_protection_applied_to_input_or_api": false
+    }
+  },
+  "reference_sent_to_model": false,
+  "audit_sent_to_model": false,
+  "external_model_calls": 0,
+  "application_or_source_mutations": 0,
+  "git_operations": 0
+}

@@ -1,0 +1,3815 @@
+{
+  "schema_version": "company_profile_research_api.v1",
+  "instrument_id": "000100.SZ",
+  "report": {
+    "instrument_id": "000100.SZ",
+    "report_id": "asset_e138b3fe79a6dd40af2f728c886518f1",
+    "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-27T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "base_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+  "latest_reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+  "readings": [
+    {
+      "work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "workpaper_sha256": "90f26f5fb5484fdad9cbbef7adfef687d49d113680ac0f42347f3c5f7242cf7f",
+      "enrichment": null,
+      "origin": "llm_generated",
+      "review_execution": "deferred",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "reading_scope": {
+        "sections": [
+          {
+            "section_id": "section-0010",
+            "section_path": [
+              "第二节 公司简介和主要财务指标",
+              "六、主要会计数据和财务指标"
+            ],
+            "start_page": 9,
+            "end_page": 10,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          },
+          {
+            "section_id": "section-0018",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司整体经营情况"
+            ],
+            "start_page": 12,
+            "end_page": 12,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          },
+          {
+            "section_id": "section-0019",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "二、报告期内公司主营业务的经营情况"
+            ],
+            "start_page": 12,
+            "end_page": 15,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          },
+          {
+            "section_id": "section-0033",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "start_page": 18,
+            "end_page": 18,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          },
+          {
+            "section_id": "section-0047",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "导体材料业务"
+            ],
+            "start_page": 20,
+            "end_page": 21,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          },
+          {
+            "section_id": "section-0051",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "公司主要销售客户情况"
+            ],
+            "start_page": 21,
+            "end_page": 21,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          },
+          {
+            "section_id": "section-0052",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "公司主要供应商情况"
+            ],
+            "start_page": 21,
+            "end_page": 23,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          }
+        ],
+        "unread_or_deferred": [
+          "行业背景与竞争格局的泛化描述",
+          "公司治理、董事高管薪酬及员工激励细节",
+          "债券相关情况与募集资金明细",
+          "完整财务报表、会计附注及分部报告细表",
+          "未来展望中的计划性表述"
+        ],
+        "selection_rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。",
+        "stop_reason": "已覆盖公司业务结构、主要产品、收入成本与业务权重、客户/供应商及本期库存变化等核心经营信息，足以支持对公司经营与收入来源的解释；剩余内容多为治理、债券、详细财务附注或计划性信息，无需扩读全文。",
+        "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+      },
+      "limitations": [
+        "本工作底稿仅基于选定章节原文；未读取完整财务报表、附注、分部报告细表及临时公告，未对未披露项目作推算。"
+      ],
+      "generation": {
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-bac3e51ac4670d06c195e2a8:workpaper:sections",
+          "request_hash": "2cfbe663e71205c28a73c0c55b5bbb047b8d5d6ba1ac59935120fbff77b9a504",
+          "response_hash": "756b28591efd723cee29ebad980a4fde0e7b19a19e420b114199bb445e980d51",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 14161,
+            "output_tokens": 7938,
+            "total_tokens": 22099
+          },
+          "scope_kind": "report_heading_index",
+          "heading_count": 465,
+          "section_ids": [
+            "section-0001",
+            "section-0002",
+            "section-0003",
+            "section-0004",
+            "section-0005",
+            "section-0006",
+            "section-0007",
+            "section-0008",
+            "section-0009",
+            "section-0010",
+            "section-0011",
+            "section-0012",
+            "section-0013",
+            "section-0014",
+            "section-0015",
+            "section-0016",
+            "section-0017",
+            "section-0018",
+            "section-0019",
+            "section-0020",
+            "section-0021",
+            "section-0028",
+            "section-0029",
+            "section-0030",
+            "section-0031",
+            "section-0032",
+            "section-0033",
+            "section-0034",
+            "section-0035",
+            "section-0037",
+            "section-0039",
+            "section-0041",
+            "section-0042",
+            "section-0043",
+            "section-0044",
+            "section-0047",
+            "section-0051",
+            "section-0052",
+            "section-0053",
+            "section-0054",
+            "section-0055",
+            "section-0056",
+            "section-0057",
+            "section-0058",
+            "section-0059",
+            "section-0060",
+            "section-0061",
+            "section-0062",
+            "section-0063",
+            "section-0064",
+            "section-0065",
+            "section-0066",
+            "section-0067",
+            "section-0068",
+            "section-0069",
+            "section-0070",
+            "section-0071",
+            "section-0072",
+            "section-0073",
+            "section-0074",
+            "section-0075",
+            "section-0078",
+            "section-0079",
+            "section-0080",
+            "section-0081",
+            "section-0082",
+            "section-0083",
+            "section-0084",
+            "section-0085",
+            "section-0086",
+            "section-0087",
+            "section-0088",
+            "section-0089",
+            "section-0090",
+            "section-0091",
+            "section-0092",
+            "section-0093",
+            "section-0094",
+            "section-0095",
+            "section-0096",
+            "section-0097",
+            "section-0098",
+            "section-0099",
+            "section-0100",
+            "section-0101",
+            "section-0102",
+            "section-0103",
+            "section-0104",
+            "section-0105",
+            "section-0106",
+            "section-0107",
+            "section-0108",
+            "section-0109",
+            "section-0110",
+            "section-0111",
+            "section-0112",
+            "section-0113",
+            "section-0114",
+            "section-0115",
+            "section-0116",
+            "section-0117",
+            "section-0118",
+            "section-0119",
+            "section-0120",
+            "section-0121",
+            "section-0122",
+            "section-0123",
+            "section-0124",
+            "section-0125",
+            "section-0126",
+            "section-0127",
+            "section-0128",
+            "section-0129",
+            "section-0130",
+            "section-0131",
+            "section-0132",
+            "section-0133",
+            "section-0134",
+            "section-0135",
+            "section-0136",
+            "section-0137",
+            "section-0138",
+            "section-0139",
+            "section-0140",
+            "section-0141",
+            "section-0142",
+            "section-0143",
+            "section-0144",
+            "section-0145",
+            "section-0146",
+            "section-0147",
+            "section-0148",
+            "section-0149",
+            "section-0150",
+            "section-0151",
+            "section-0152",
+            "section-0153",
+            "section-0154",
+            "section-0155",
+            "section-0156",
+            "section-0157",
+            "section-0158",
+            "section-0159",
+            "section-0160",
+            "section-0161",
+            "section-0162",
+            "section-0163",
+            "section-0164",
+            "section-0165",
+            "section-0166",
+            "section-0167",
+            "section-0168",
+            "section-0169",
+            "section-0170",
+            "section-0171",
+            "section-0172",
+            "section-0173",
+            "section-0174",
+            "section-0175",
+            "section-0176",
+            "section-0177",
+            "section-0178",
+            "section-0179",
+            "section-0180",
+            "section-0181",
+            "section-0182",
+            "section-0183",
+            "section-0184",
+            "section-0185",
+            "section-0186",
+            "section-0187",
+            "section-0188",
+            "section-0189",
+            "section-0190",
+            "section-0191",
+            "section-0192",
+            "section-0193",
+            "section-0194",
+            "section-0195",
+            "section-0196",
+            "section-0197",
+            "section-0198",
+            "section-0199",
+            "section-0200",
+            "section-0201",
+            "section-0202",
+            "section-0203",
+            "section-0204",
+            "section-0205",
+            "section-0206",
+            "section-0207",
+            "section-0208",
+            "section-0209",
+            "section-0210",
+            "section-0211",
+            "section-0212",
+            "section-0213",
+            "section-0214",
+            "section-0215",
+            "section-0216",
+            "section-0217",
+            "section-0218",
+            "section-0219",
+            "section-0220",
+            "section-0221",
+            "section-0222",
+            "section-0223",
+            "section-0224",
+            "section-0225",
+            "section-0226",
+            "section-0227",
+            "section-0228",
+            "section-0229",
+            "section-0230",
+            "section-0231",
+            "section-0232",
+            "section-0233",
+            "section-0234",
+            "section-0235",
+            "section-0236",
+            "section-0237",
+            "section-0238",
+            "section-0239",
+            "section-0240",
+            "section-0241",
+            "section-0242",
+            "section-0243",
+            "section-0244",
+            "section-0245",
+            "section-0246",
+            "section-0247",
+            "section-0248",
+            "section-0249",
+            "section-0250",
+            "section-0251",
+            "section-0252",
+            "section-0253",
+            "section-0257",
+            "section-0258",
+            "section-0259",
+            "section-0260",
+            "section-0261",
+            "section-0263",
+            "section-0264",
+            "section-0267",
+            "section-0270",
+            "section-0271",
+            "section-0272",
+            "section-0275",
+            "section-0276",
+            "section-0279",
+            "section-0280",
+            "section-0281",
+            "section-0284",
+            "section-0285",
+            "section-0286",
+            "section-0287",
+            "section-0288",
+            "section-0289",
+            "section-0290",
+            "section-0291",
+            "section-0292",
+            "section-0293",
+            "section-0294",
+            "section-0295",
+            "section-0296",
+            "section-0297",
+            "section-0298",
+            "section-0299",
+            "section-0300",
+            "section-0301",
+            "section-0302",
+            "section-0306",
+            "section-0309",
+            "section-0310",
+            "section-0311",
+            "section-0312",
+            "section-0313",
+            "section-0314",
+            "section-0315",
+            "section-0316",
+            "section-0317",
+            "section-0318",
+            "section-0319",
+            "section-0320",
+            "section-0321",
+            "section-0322",
+            "section-0323",
+            "section-0324",
+            "section-0325",
+            "section-0326",
+            "section-0327",
+            "section-0328",
+            "section-0329",
+            "section-0330",
+            "section-0331",
+            "section-0332",
+            "section-0333",
+            "section-0334",
+            "section-0335",
+            "section-0336",
+            "section-0337",
+            "section-0338",
+            "section-0339",
+            "section-0340",
+            "section-0341",
+            "section-0342",
+            "section-0343",
+            "section-0344",
+            "section-0345",
+            "section-0346",
+            "section-0347",
+            "section-0348",
+            "section-0349",
+            "section-0350",
+            "section-0351",
+            "section-0352",
+            "section-0353",
+            "section-0354",
+            "section-0355",
+            "section-0356",
+            "section-0357",
+            "section-0358",
+            "section-0359",
+            "section-0360",
+            "section-0361",
+            "section-0362",
+            "section-0363",
+            "section-0364",
+            "section-0365",
+            "section-0366",
+            "section-0367",
+            "section-0368",
+            "section-0369",
+            "section-0370",
+            "section-0371",
+            "section-0372",
+            "section-0373",
+            "section-0374",
+            "section-0375",
+            "section-0376",
+            "section-0377",
+            "section-0378",
+            "section-0379",
+            "section-0380",
+            "section-0381",
+            "section-0382",
+            "section-0383",
+            "section-0384",
+            "section-0385",
+            "section-0386",
+            "section-0387",
+            "section-0388",
+            "section-0389",
+            "section-0390",
+            "section-0391",
+            "section-0392",
+            "section-0393",
+            "section-0394",
+            "section-0395",
+            "section-0396",
+            "section-0397",
+            "section-0398",
+            "section-0399",
+            "section-0400",
+            "section-0401",
+            "section-0402",
+            "section-0403",
+            "section-0404",
+            "section-0405",
+            "section-0406",
+            "section-0407",
+            "section-0408",
+            "section-0409",
+            "section-0410",
+            "section-0411",
+            "section-0412",
+            "section-0413",
+            "section-0414",
+            "section-0415",
+            "section-0416",
+            "section-0417",
+            "section-0418",
+            "section-0419",
+            "section-0420",
+            "section-0421",
+            "section-0422",
+            "section-0423",
+            "section-0424",
+            "section-0425",
+            "section-0426",
+            "section-0427",
+            "section-0428",
+            "section-0429",
+            "section-0430",
+            "section-0431",
+            "section-0432",
+            "section-0433",
+            "section-0434",
+            "section-0435",
+            "section-0436",
+            "section-0437",
+            "section-0438",
+            "section-0439",
+            "section-0440",
+            "section-0441",
+            "section-0442",
+            "section-0443",
+            "section-0444",
+            "section-0445",
+            "section-0446",
+            "section-0447",
+            "section-0448",
+            "section-0449",
+            "section-0450",
+            "section-0451",
+            "section-0452",
+            "section-0453",
+            "section-0454",
+            "section-0455",
+            "section-0456",
+            "section-0457",
+            "section-0458",
+            "section-0459",
+            "section-0460",
+            "section-0461",
+            "section-0462",
+            "section-0463",
+            "section-0464",
+            "section-0465",
+            "section-0466",
+            "section-0467",
+            "section-0468",
+            "section-0469",
+            "section-0470",
+            "section-0471",
+            "section-0472",
+            "section-0473",
+            "section-0480",
+            "section-0481",
+            "section-0483",
+            "section-0484",
+            "section-0606",
+            "section-0607",
+            "section-0608",
+            "section-0610",
+            "section-0611",
+            "section-0612",
+            "section-0613",
+            "section-0614",
+            "section-0615",
+            "section-0616",
+            "section-0617",
+            "section-0618",
+            "section-0619",
+            "section-0632",
+            "section-0633",
+            "section-0634",
+            "section-0687",
+            "section-0688",
+            "section-0693",
+            "section-0694",
+            "section-0695",
+            "section-0698",
+            "section-0699"
+          ],
+          "physical_pages": []
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-bac3e51ac4670d06c195e2a8:workpaper:extract",
+          "request_hash": "182f8f440e6a9b30d4b72de87f4282622b590c057bfe915cdb3af53def54a58a",
+          "response_hash": "e70585362144b2a9f7a5d79266376c154fe0c2f861d3f0bfcb5be790aa3b5a8e",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 11951,
+            "output_tokens": 36059,
+            "total_tokens": 48010
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0010",
+            "section-0018",
+            "section-0019",
+            "section-0033",
+            "section-0047",
+            "section-0051",
+            "section-0052"
+          ],
+          "physical_pages": [
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            18,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "review_status": "not_reviewed",
+      "review_follow_up": {
+        "state": "not_needed",
+        "execution_started": false,
+        "next_purpose": null,
+        "resume_mode": null,
+        "retained_stages": [],
+        "candidate_ids": [],
+        "max_new_logical_requests": 0,
+        "original_draft_sha256": "90f26f5fb5484fdad9cbbef7adfef687d49d113680ac0f42347f3c5f7242cf7f",
+        "binding_status": "required_before_execution",
+        "requires": [
+          "original_draft_and_source_binding",
+          "preserve_current_use_restrictions",
+          "explicit_model_and_finite_budget",
+          "publication_write_permission"
+        ],
+        "reason": "superseded_by_review_successor"
+      },
+      "review_calls": [],
+      "evidence": [
+        {
+          "evidence_id": "source-0001",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "六、主要会计数据和财务指标"
+          ],
+          "physical_pages": [
+            9
+          ],
+          "source_spans": [
+            {
+              "page": 9,
+              "start": 969,
+              "end": 2872,
+              "quote": "六、主要会计数据和财务指标\n\n\n公司是否需追溯调整或重述以前年度会计数据\n□是    ☑否\n\n                                    2025  年                    2024  年                 本年比上年增减                         2023  年\n营业收入（元）                           184,063,390,556             164,822,832,863                        11.67%          174,366,657,015\n归属于上市公司股东的                           4,516,783,411              1,564,109,407                       188.78%             2,214,935,302\n净利润（元）\n归属于上市公司股东的\n扣除非经常性损益的净                           2,896,878,481                298,355,801                       870.95%             1,021,080,065\n利润（元）\n经营活动产生的现金流                          44,021,698,580             29,526,569,404                        49.09%           25,314,756,105\n量净额（元）\n基本每股收益（元/股）                                  0.2333                     0.0842                      177.08%                    0.1195\n稀释每股收益（元/股）                                  0.2301                     0.0833                      176.23%                    0.1179\n加权平均净资产收益率                                     7.98                        2.95    同比上升      5.03  个百分点                           4.27\n（%）\n                                   2025 年末                    2024 年末               本年末比上年末增减                         2023  年末\n总资产（元）                            372,738,314,312             378,251,915,923                        -1.46%          382,859,086,727\n归属于上市公司股东的                          61,432,756,524             53,167,609,357                        15.55%           52,921,867,086\n净资产（元）\n\n公司最近三个会计年度扣除非经常性损益前后净利润孰低者均为负值，且最近一年审计报告显示公司持续经营能力存在不\n确定性\n□是    ☑否\n公司报告期内经审计利润总额、净利润、扣除非经常性损益后的净利润三者孰低为负值\n□是    ☑否\n截至披露前一交易日的公司总股本：\n\n截至披露前一交易日的公司总股本（股）                                                                                                    20,800,862,447\n\n用最新股本计算的全面摊薄每股收益：\n\n\n                                                                    9"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0003",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司整体经营情况"
+          ],
+          "physical_pages": [
+            12
+          ],
+          "source_spans": [
+            {
+              "page": 12,
+              "start": 130,
+              "end": 598,
+              "quote": "一、报告期内公司整体经营情况\n\n\n   2025 年，国际地缘政治冲突频发，贸易保护主义显著升温，海外关税政策引发全球供\n应链重构，逆全球化和全球经济区域化、本地化趋势形成，这些改变对中国制造业的发展\n造成较大影响。面对外部环境挑战，公司聚焦半导体显示、新能源光伏和半导体材料三大\n核心业务，持续强化高科技、重资产、长周期的经营壁垒，锚定领先战略，追求可持续的\n高质量发展。\n\n   报告期内，公司实现营收、利润及经营现金流的全面增长，营业收入                                   1840.6 亿元，同\n比增长   11.7%；归属于上市公司股东净利润                45.2 亿元，同比增长        188.8%；实现经营现金流\n440.2亿元，同比增长         49.1%。截至报告期末，公司资产负债率                  64.2%，较上一报告期末下\n降 0.7 个百分点；期末现金和现金等价物                 505.7 亿元。\n\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0004",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "二、报告期内公司主营业务的经营情况"
+          ],
+          "physical_pages": [
+            12
+          ],
+          "source_spans": [
+            {
+              "page": 12,
+              "start": 598,
+              "end": 1226,
+              "quote": "二、报告期内公司主营业务的经营情况\n\n\n   公司深耕高科技、重资产、长周期的先进制造产业，聚焦半导体显示、新能源光伏和半\n导体材料三大核心业务，持续推进技术创新与产业升级，致力实现全球领先的战略目标。\n\n\n（一）半导体显示业务\n\n\n1、TCL 华星\n\n   2025 年，全球半导体显示产业加速完成从规模竞争向价值驱动的转型，行业发展逻辑\n深度调整。需求侧，在消费补贴政策落地及产品大尺寸化趋势推动下，显示面积需求保持\n稳健增长，车载显示、专业显示等新兴应用领域增速显著；供给侧，行业格局持续优化，\n产业链整体坚持按需生产，供需关系趋于平衡，主要产品价格保持韧性，行业盈利修复机\n制逐步建立，产业正式迈入高质量发展新阶段。\n\n\n   报告期内，TCL       华星锚定“全球领先”战略目标，以提升商业价值为核心，推动经营质\n量显著改善。全年实现营业收入                1052.4 亿，同比增长       17.4%；净利润      80.1亿，同比增长\n44.4%；归属    TCL科技股东净利润         53.6 亿，同比增长       54.4%。TCL  华星依托全球化布局、供\n应链韧性、精细化运营能力，以及持续优化的产品结构，成功实现从“规模扩张”向“价\n值创造”的战略转型，整体经营质量和抗周期能力进一步增强。\n\n\n\n                                         12"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0005",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "二、报告期内公司主营业务的经营情况"
+          ],
+          "physical_pages": [
+            13
+          ],
+          "source_spans": [
+            {
+              "page": 13,
+              "start": 0,
+              "end": 1631,
+              "quote": "                                                   TCL科技集团股份有限公司      2025年年度报告全文\n\n   （1）各业务板块多点突破，多元发展格局持续夯实\n\n   报告期内，公司核心业务呈现“大尺寸稳中有进、中小尺寸快速增长、新兴应用全面开\n花”的发展态势，各业务板块竞争力持续提升。在大尺寸显示领域，TV                                  及商显业务保持稳\n健发展，综合竞争力与盈利能力稳居全球领先水平，行业龙头地位进一步巩固。在中小尺\n寸显示领域，各产品品类均实现较快增长，市场份额与核心竞争力同步提升。其中，显示\n器面板出货量同比增长           17%，整体市场份额位居全球第二，电竞显示器市场份额持续稳居全\n球第一；笔电面板出货量同比增长                 64%，增速领跑行业；手机面板出货量同比增长                      29%，市\n场份额提升至全球第三；OLED             高端产品出货量大幅增长，穿戴产品实现规模化量产；平板\n业务实现跨越式增长，市场份额跃升至全球第二。在新兴应用领域，业务发展呈现多元化\n增长态势。车载显示出货面积同比增长                   61%，市场份额提升至         11%；专显业务保持较快增长，\n产品广泛应用于教育、医疗、电子纸、智能投影等多个应用场景。\n\n\n   （2）战略资产深度整合，产业领先地位持续强化\n\n\n   报告期内，TCL      华星精准把握产业整合与产能升级的战略机遇，持续深化核心资产整合\n与产能协同布局，进一步强化产业核心竞争力。公司顺利完成原乐金显示（中国）有限公\n司（t11）相关资产的收购与整合，并快速实现显示器产品规模化量产；广州                                    t9 项目二期\n全面投产，公司在         LCD 大、中尺寸产品的产能布局进一步完善，实现产能结构的协同互补\n与技术融合，有效推动行业供给侧结构性优化；完成                          G11产线（t6、t7）少数股权的战略\n收购，进一步强化核心资产的管控能力与资源配置效率，在优化资产结构、提升归母净利\n润贡献的同时，为公司应对行业周期波动提供更为稳固的经营基础。\n\n   （3）核心技术持续突破，两大战略赛道实现产业化落地\n\n\n   报告期内，TCL      华星深化前沿技术布局，重点推进印刷                    OLED 与 MLED 两大战略赛道的产\n业化进程，强化长期技术竞争优势。在印刷                     OLED 领域，全球首条高世代（G8.6）印刷                OLED\n产线（t8    项目）于广州正式开工建设，标志着公司在下一代显示技术领域迈出关键步伐；\n武汉  G5.5 代产线（t12）积累的量产经验，为                t8 项目后续的量产爬坡奠定坚实基础，同时\n加速推动印刷       OLED 在中高端显示应用的市场化进程。在                  MLED 领域，Mini    LED P1.2 COB 产\n品实现量产下线，打通了从实验室研发到规模化量产的全链条通道；控股福建兆元光电（现\n更名为华兆光电），实现从             LED 外延片、芯片到终端模组的产业链垂直整合，产业协同效\n率和核心技术自控能力进一步提升，打开光电应用领域的创新空间。\n\n\n   （4）数智化转型纵深推进，AI              技术赋能全价值链升级\n\n\n\n\n                                         13"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0006",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "二、报告期内公司主营业务的经营情况"
+          ],
+          "physical_pages": [
+            14
+          ],
+          "source_spans": [
+            {
+              "page": 14,
+              "start": 0,
+              "end": 1523,
+              "quote": "                                                    TCL科技集团股份有限公司      2025年年度报告全文\n\n   TCL 华星全面推进       AI 技术在研发、制造、供应链及运营全链条的深度融合，持续提升\n全链价值创造能力。报告期内，公司发布全球显示领域首个强推理垂域大模型“星智\nX-Intelligence  3.0”，该模型在       2025 年全球工业大模型排名第             11 位、显示领域排名第\n一。目前，该模型已应用于产品开发环节，实现产品问题解析效率提升                                   20%、材料开发效率\n提升  30%。未来，公司将进一步拓展               AI技术的应用边界，构建以“数据驱动+智能决策”为\n核心的先进制造体系，打造行业领先的“AI                     工厂”。\n\n\n   （5）全球化经营持续完善，海外业务与可持续发展协同提升\n\n   TCL 华星持续完善全球产业布局，构建韧性供应链体系，海外业务实现稳步增长。报告\n期内，印度市场受益于当地税制改革及产品大尺寸化趋势，TV                              大尺寸产品销量实现翻倍增\n长；越南新建模组工厂顺利通过关键客户稽核，IT                        产品实现量产出货，海外交付能力与客\n户服务水平进一步提升。在可持续发展方面，TCL                       华星持续推进       ESG 管理体系建设，相关工\n作取得多项国际权威认证：EcoVadis              评级获得“金牌”等级，CDP              气候变化与水安全维度\n获得“A-/A”评级；苏州基地成为中国半导体显示产业首家通过                              AWS 国际可持续水管理标\n准“黄金级”认证的企业。\n\n\n   （6）未来发展展望\n\n   面对全球半导体显示产业周期重塑与显示技术迭代的双重发展机遇，TCL                                   华星将继续锚\n定“全球领先”的战略目标，以提升商业价值为核心，持续贯彻“战略引领、创新驱动、\n先进制造、全球经营”的经营理念，稳步提升经营质量与盈利能力。同时，公司将携手产\n业链上下游合作伙伴，共建安全、高效、共赢的产业生态，夯实长期核心竞争力，为股东\n和投资者创造持续稳定的价值回报。\n\n\n2、茂佳科技\n\n\n    茂佳科技加强和         TCL华星的业务协同，专注于电视机、显示器及商显等智能显示终端\n产品的代工业务，是全球最大的电视机代工企业。2025                         年，茂佳科技实现营收            217.3 亿元，\n同比增长     5.9%；其中    TV 代工业务连续三年保持全球第一，2025                  年市场份额同比提升           0.9\n个百分点至      14.5%，进一步扩大了规模领先优势。显示器代工业务快速成长，出货量同比增\n长 26%，市场份额提升         1.5 个百分点至      7.9%，位列全球第五，构建起第二业务增长曲线；\n积极开拓商用显示业务。\n\n\n（二）新能源光伏业务\n\n\n\n\n                                          14"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0007",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "二、报告期内公司主营业务的经营情况"
+          ],
+          "physical_pages": [
+            15
+          ],
+          "source_spans": [
+            {
+              "page": 15,
+              "start": 0,
+              "end": 1041,
+              "quote": "                                                  TCL科技集团股份有限公司      2025年年度报告全文\n\n   报告期内，光伏行业供需失衡延续，终端市场抢装对行业需求带来阶段性扰动，反内卷\n工作推动硅料及硅片价格在三季度回升，但需求低迷、价格传导不足，新场景和新应用尚\n未实质改善供需关系，四季度经营压力扩大。面对挑战，公司坚持战略定力，补齐业务短\n板，继续推动组织变革，提升运营效率，重塑相对竞争力。2025                             年，TCL   中环新能源光伏\n业务实现营业收入         227.3 亿元。\n\n   公司新能源光伏业务积极把握行业趋势，以市场牵引按需生产，助力供需关系修复，推\n动行业健康发展。报告期内，公司加速适度一体化和全球化战略落地，巩固晶体晶片业务\n的竞争优势，提升电池组件能力，开拓海外市场，改善经营困境。公司坚持技术创新，完\n善 BC、叠瓦领域知识产权保护体系，以产品技术和专利打造高质量产业生态。年初至报告\n期末，光伏材料板块实现营业收入                122.4 亿元；电池组件营收          93.2 亿元，同比增长        60.5%。\n\n\n   公司有信心在产业下行周期中持续提高新能源光伏业务相对竞争力，2026                                  年实现恢复\n性增长，并改善经营业绩。\n\n\n（三）半导体材料业务\n\n\n   报告期内，公司半导体材料业务坚持“国内领先，全球追赶”战略，立足长期，实现出\n货超  1200MSI，实现营业收入         57.1亿元，同比增长         21.7%,业务营收稳居国内第一，效益和\n效率行业领先。2025        年，公司运营效率显著提升，已覆盖国内外重点客户，综合竞争力国\n内行业领先。公司将持续丰富产品和客户结构，以技术、效率、品质为抓手，形成差异化\n竞争优势。\n\n\n（四）其他业务\n\n\n    报告期内，天津普林电路、翰林汇业务保持稳健经营，公司金融和投资业务持续贡献\n收益。\n\n\n   面对严峻复杂的外部环境，公司将秉持“策马扬鞭，再越关山”的精神，以“战略引领，\n创新驱动，先进制造，全球经营”为经营理念，把握先进制造产业升级和全球能源结构转\n型的历史性机遇，实现可持续的高质量发展，迈向全球领先。\n\n\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0008",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            18
+          ],
+          "source_spans": [
+            {
+              "page": 18,
+              "start": 146,
+              "end": 3903,
+              "quote": "四、主营业务分析\n\n1、概述\n\n       2025     年，公司主要财务数据同比变动情况：\n\n                                                                                                                                               单位：元\n                                                    本报告期                        上年同期                    同比增减                     重大变动说明\n营业收入                                               184,063,390,556             164,822,832,863              11.67%                无重大变动\n营业成本                                               159,857,486,840             145,722,435,839                9.70%               无重大变动\n销售费用                                                 2,403,613,794               2,054,073,329              17.02%                无重大变动\n管理费用                                                 4,601,266,320               4,446,293,387                3.49%               无重大变动\n研发费用                                                11,144,741,720               9,433,286,566              18.14%                无重大变动\n财务费用                                                 4,769,705,555               4,179,269,969              14.13%                无重大变动\n所得税费用                                                   220,797,664                 202,337,232               9.12%               无重大变动\n研发投入                                                 9,536,452,206               8,869,739,644                7.52%               无重大变动\n经营活动产生的现金流量净额                                       44,021,698,580              29,526,569,404              49.09%       主要系报告期内业绩上升\n                                                                                                                                       所致\n投资活动产生的现金流量净额                                      -20,254,158,967             -26,682,007,281              24.09%       主要系报告期内新能源光\n                                                                                                                            伏资本开支减少所致\n筹资活动产生的现金流量净额                                      -18,248,079,372               -2,005,942,941           -809.70%       主要系报告期内融资规模\n                                                                                                                                    减少所致\n                                                                                                                         主要系报告期内经营活动\n现金及现金等价物净增加额                                         5,704,548,238                  864,439,716            559.91%       现金流净流入同比增加及\n                                                                                                                         投资现金流净流出同比减\n                                                                                                                                     少所致\n\n       公司主营业务具体经营情况分析参见本报告“第三节                                                      管理层讨论与分析”。\n\n2、收入与成本\n\n（1）       营业收入构成\n\n\n                                                                                                                                               单位：元\n                                              2025  年                                              2024  年                               同比增减\n                                  金额                 占营业收入比重                           金额                 占营业收入比重\n营业收入合计                       184,063,390,556                        100%          164,822,832,863                        100%                    11.67%\n分行业\n半导体显示业务                      120,720,415,020                      65.59%          104,254,496,685                      63.25%                    15.79%\n新能源光伏及半                       29,050,247,640                      15.78%           28,418,504,236                      17.24%                      2.22%\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0010",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "导体材料业务"
+          ],
+          "physical_pages": [
+            21
+          ],
+          "source_spans": [
+            {
+              "page": 21,
+              "start": 0,
+              "end": 1433,
+              "quote": "                                                                                   TCL 科技集团股份有限公司                2025  年年度报告全文\n\n\n                                                                                                                            单位：元\n\n                                                                  2025  年                           2024  年\n    产品分类                          项目                                        占营业成                             占营业成          同比增减\n                                                             金额              本比重               金额             本比重\n\n半导体显示器件              原材料、人工工资、折旧等                       96,461,134,011        60.34%      84,289,589,861       57.84%         14.44%\n新能源光伏及半              原材料、人工工资、折旧等                       30,897,605,870        19.33%      30,999,317,595       21.27%          -0.33%\n导体材料\n电子产品分销               产成品等                               33,467,121,589        20.94%      30,361,957,012       20.84%         10.23%\n\n其他                   原材料、人工工资、折旧等                          -968,374,631        -0.61%         71,571,371        0.05%      -1453.02%\n\n\n（6）    报告期内合并范围是否发生变动\n\n\n☑是    □否\n2025  年新增子公司            41 家，增加原因为：新设立                     36  家，增资控股           1 家，收购        4 家；减少合并子公司                  16 家，减\n少原因为：注销             7 家、处置         9 家。\n\n\n（7）    公司报告期内业务、产品或服务发生重大变化或调整有关情况\n\n\n□适用      ☑不适用\n\n\n（8）    主要销售客户和主要供应商情况\n\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0011",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要销售客户情况"
+          ],
+          "physical_pages": [
+            21
+          ],
+          "source_spans": [
+            {
+              "page": 21,
+              "start": 1433,
+              "end": 2838,
+              "quote": "公司主要销售客户情况\n\n\n前五名客户合计销售金额（元）                                                                                                        62,166,134,813\n前五名客户合计销售金额占年度销售总额比例                                                                                                          33.77%\n前五名客户销售额中关联方销售额占年度销售总额比例                                                                                                      12.55%\n\n公司前     5 大客户资料\n\n\n             序号                             客户名称                            销售额（元）                         占年度销售总额比例\n               1                  客户    A                                           23,090,793,448                            12.55%\n               2                  客户    B                                           16,774,759,488                             9.11%\n               3                  客户    C                                           14,060,070,156                             7.64%\n               4                  客户    D                                            4,698,074,559                             2.55%\n               5                  客户    E                                            3,542,437,163                             1.92%\n             合计                                  --                                 62,166,134,813                            33.77%\n\n主要客户其他情况说明：公司对关联方销售情况详见公司在指定信息披露媒体上发布的临时公告。\n□适用      ☑不适用\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0012",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要供应商情况"
+          ],
+          "physical_pages": [
+            21
+          ],
+          "source_spans": [
+            {
+              "page": 21,
+              "start": 2838,
+              "end": 3454,
+              "quote": "公司主要供应商情况\n前五名供应商合计采购金额（元）                                                                                                       25,172,925,435\n前五名供应商合计采购金额占年度采购总额比例                                                                                                         18.02%\n前五名供应商采购额中关联方采购额占年度采购总额比例                                                                                                            -\n公司前     5 名供应商资料\n             序号                            供应商名称                            采购额（元）                         占年度采购总额比例\n\n\n                                                                   21"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0013",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要供应商情况"
+          ],
+          "physical_pages": [
+            22
+          ],
+          "source_spans": [
+            {
+              "page": 22,
+              "start": 0,
+              "end": 4379,
+              "quote": "                                                                             TCL 科技集团股份有限公司               2025 年年度报告全文\n\n\n              1                 供应商    A                                       8,235,869,506                           5.89%\n              2                 供应商    B                                       6,176,866,697                           4.42%\n              3                 供应商    C                                       5,130,362,797                           3.67%\n              4                 供应商    D                                       2,997,902,025                           2.15%\n              5                 供应商    E                                       2,631,924,410                           1.88%\n            合计                               --                               25,172,925,435                         18.02%\n\n主要供应商其他情况说明\n□适用     ☑不适用\n报告期内公司贸易业务收入占营业收入比例超过                             10%\n□适用     ☑不适用\n\n3、费用\n\n\n                                                                                                                    单位：元\n                                 2025 年                   2024  年                  同比增减                   重大变动说明\n销售费用                              2,403,613,794             2,054,073,329                   17.02%          无重大变动\n管理费用                              4,601,266,320             4,446,293,387                    3.49%          无重大变动\n财务费用                              4,769,705,555             4,179,269,969                   14.13%          无重大变动\n研发费用                             11,144,741,720             9,433,286,566                   18.14%          无重大变动\n\n\n4、研发投入\n\n\n☑适用     □不适用\n\n\n 主要研发项目名称                       项目目的                     项目进展                    拟达到的目标                预计对公司未来发展\n                                                                                                              的影响\n                         AI 项目开发流程中通               平台已在华星各基地                                          提升效率和生产效益，\n星舟   AI 平台               过平台标准化、功能                 落地使用，提升了            AI   降低    AI 应用门槛，提           为公司构建数字化、智\n                         化，提高项目交付效率                项目整体交付效率                 高  AI  应用落地效率             能化的智能制造企业\n                                                                                                      提供助力\n                                                                            实现华星高迁氧化物                 助力    IC驱动架构持续\n高性能氧化物技术开                助力高迁氧化物产品                                          在高规格和低成本量                 精简，开拓较        IGZO  向\n发及产品化                    开案                        已实现产业转化                  产技术突破，填补华星                前继续拓宽       oxide 优势\n                                                                            在高迁     Oxide  量产技        区间\n                                                                            术领域的空白\n                         依托“极致成本”与“极                                        极致架构设计能力构\n                         致能效”构建        IPS 综合                               建，兼容       DLG  功能完       快速建立      IPS 产品和\nIPS 综合竞争力提升              竞争力，推进                    已实现产业转化                  成高刷升规；设计和材                技术竞争力，从而补强\n                         TV/CID/MNT     产品迭                                 料工艺综合优化，实现                TCL  华星在     IPS 领域\n                         代                                                  穿透规格对竟手的赶                 的短板\n                                                                            超\n                         助力华星研发业务流                                          通过多模态大模型参\n星智人工智能在显示                与  AI 深度融合，多智             已实现产业转化                  与研发设计，助力面板                进一步提升研发效率\n领域的应用                    能体协作实现研发提                                          和材料开发                     与品质\n                         效增质\n                         基于工业4.0      制造模式         已完成一键拉晶控制                通过工艺逻辑结合工                 大幅提升生产效率和\n单晶硅生长过程智能                下，生产制造过程逐渐                模型的开发及应用，自               程师经验，建立定式模                产品一致性，促进公司\n控制研发项目                   达到智能化、无人化的                动化水平处于行业领                型，实现全自动一键拉                在智能制造水平保持\n                         自动拉晶模式，把对                 先                        晶,自动化效率达          95%     持续领先\n\n\n                                                              22"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        }
+      ]
+    },
+    {
+      "work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "workpaper_sha256": "214405e0e982fef5650630b56e92727a0dbfb3d06e6d171285420357fdb6a940",
+      "enrichment": null,
+      "origin": "llm_generated",
+      "review_recovery": {
+        "base_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+        "base_workpaper_sha256": "90f26f5fb5484fdad9cbbef7adfef687d49d113680ac0f42347f3c5f7242cf7f",
+        "plan_sha256": "b7600462e3882c384064e84dbe41bfb0fab56aa87f9beb45cc03548773bd72dc",
+        "report": {
+          "document_type": "annual_report",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "instrument_id": "000100.SZ",
+          "published_at": "2026-03-27T16:00:00+00:00",
+          "report_id": "asset_e138b3fe79a6dd40af2f728c886518f1",
+          "report_period": "2025-12-31"
+        },
+        "request_id": "6fn-review-000100-SZ"
+      },
+      "reading_scope": {
+        "sections": [
+          {
+            "section_id": "section-0010",
+            "section_path": [
+              "第二节 公司简介和主要财务指标",
+              "六、主要会计数据和财务指标"
+            ],
+            "start_page": 9,
+            "end_page": 10,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          },
+          {
+            "section_id": "section-0018",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司整体经营情况"
+            ],
+            "start_page": 12,
+            "end_page": 12,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          },
+          {
+            "section_id": "section-0019",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "二、报告期内公司主营业务的经营情况"
+            ],
+            "start_page": 12,
+            "end_page": 15,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          },
+          {
+            "section_id": "section-0033",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "start_page": 18,
+            "end_page": 18,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          },
+          {
+            "section_id": "section-0047",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "导体材料业务"
+            ],
+            "start_page": 20,
+            "end_page": 21,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          },
+          {
+            "section_id": "section-0051",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "公司主要销售客户情况"
+            ],
+            "start_page": 21,
+            "end_page": 21,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          },
+          {
+            "section_id": "section-0052",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "公司主要供应商情况"
+            ],
+            "start_page": 21,
+            "end_page": 23,
+            "rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。"
+          }
+        ],
+        "unread_or_deferred": [
+          "行业背景与竞争格局的泛化描述",
+          "公司治理、董事高管薪酬及员工激励细节",
+          "债券相关情况与募集资金明细",
+          "完整财务报表、会计附注及分部报告细表",
+          "未来展望中的计划性表述"
+        ],
+        "selection_rationale": "选取主要会计数据和财务指标以获取公司当期收入、利润等总量；选取整体经营情况和主营业务经营情况以说明半导体显示、新能源光伏、半导体材料等业务结构、产品用途、经营方式与各板块概况；选取主营业务分析以获取收入与成本、盈利构成及主要业务权重；选取库存变化相关小节以解释本期经营变化；选取主要客户和供应商情况以补充客户集中度、供应链与采购资源。上述小节均为公司层面实质经营讨论，且避开泛化行业背景、治理和详细财报附注。",
+        "stop_reason": "已覆盖公司业务结构、主要产品、收入成本与业务权重、客户/供应商及本期库存变化等核心经营信息，足以支持对公司经营与收入来源的解释；剩余内容多为治理、债券、详细财务附注或计划性信息，无需扩读全文。",
+        "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+      },
+      "limitations": [
+        "本工作底稿仅基于选定章节原文；未读取完整财务报表、附注、分部报告细表及临时公告，未对未披露项目作推算。"
+      ],
+      "generation": {
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-bac3e51ac4670d06c195e2a8:workpaper:sections",
+          "request_hash": "2cfbe663e71205c28a73c0c55b5bbb047b8d5d6ba1ac59935120fbff77b9a504",
+          "response_hash": "756b28591efd723cee29ebad980a4fde0e7b19a19e420b114199bb445e980d51",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 14161,
+            "output_tokens": 7938,
+            "total_tokens": 22099
+          },
+          "scope_kind": "report_heading_index",
+          "heading_count": 465,
+          "section_ids": [
+            "section-0001",
+            "section-0002",
+            "section-0003",
+            "section-0004",
+            "section-0005",
+            "section-0006",
+            "section-0007",
+            "section-0008",
+            "section-0009",
+            "section-0010",
+            "section-0011",
+            "section-0012",
+            "section-0013",
+            "section-0014",
+            "section-0015",
+            "section-0016",
+            "section-0017",
+            "section-0018",
+            "section-0019",
+            "section-0020",
+            "section-0021",
+            "section-0028",
+            "section-0029",
+            "section-0030",
+            "section-0031",
+            "section-0032",
+            "section-0033",
+            "section-0034",
+            "section-0035",
+            "section-0037",
+            "section-0039",
+            "section-0041",
+            "section-0042",
+            "section-0043",
+            "section-0044",
+            "section-0047",
+            "section-0051",
+            "section-0052",
+            "section-0053",
+            "section-0054",
+            "section-0055",
+            "section-0056",
+            "section-0057",
+            "section-0058",
+            "section-0059",
+            "section-0060",
+            "section-0061",
+            "section-0062",
+            "section-0063",
+            "section-0064",
+            "section-0065",
+            "section-0066",
+            "section-0067",
+            "section-0068",
+            "section-0069",
+            "section-0070",
+            "section-0071",
+            "section-0072",
+            "section-0073",
+            "section-0074",
+            "section-0075",
+            "section-0078",
+            "section-0079",
+            "section-0080",
+            "section-0081",
+            "section-0082",
+            "section-0083",
+            "section-0084",
+            "section-0085",
+            "section-0086",
+            "section-0087",
+            "section-0088",
+            "section-0089",
+            "section-0090",
+            "section-0091",
+            "section-0092",
+            "section-0093",
+            "section-0094",
+            "section-0095",
+            "section-0096",
+            "section-0097",
+            "section-0098",
+            "section-0099",
+            "section-0100",
+            "section-0101",
+            "section-0102",
+            "section-0103",
+            "section-0104",
+            "section-0105",
+            "section-0106",
+            "section-0107",
+            "section-0108",
+            "section-0109",
+            "section-0110",
+            "section-0111",
+            "section-0112",
+            "section-0113",
+            "section-0114",
+            "section-0115",
+            "section-0116",
+            "section-0117",
+            "section-0118",
+            "section-0119",
+            "section-0120",
+            "section-0121",
+            "section-0122",
+            "section-0123",
+            "section-0124",
+            "section-0125",
+            "section-0126",
+            "section-0127",
+            "section-0128",
+            "section-0129",
+            "section-0130",
+            "section-0131",
+            "section-0132",
+            "section-0133",
+            "section-0134",
+            "section-0135",
+            "section-0136",
+            "section-0137",
+            "section-0138",
+            "section-0139",
+            "section-0140",
+            "section-0141",
+            "section-0142",
+            "section-0143",
+            "section-0144",
+            "section-0145",
+            "section-0146",
+            "section-0147",
+            "section-0148",
+            "section-0149",
+            "section-0150",
+            "section-0151",
+            "section-0152",
+            "section-0153",
+            "section-0154",
+            "section-0155",
+            "section-0156",
+            "section-0157",
+            "section-0158",
+            "section-0159",
+            "section-0160",
+            "section-0161",
+            "section-0162",
+            "section-0163",
+            "section-0164",
+            "section-0165",
+            "section-0166",
+            "section-0167",
+            "section-0168",
+            "section-0169",
+            "section-0170",
+            "section-0171",
+            "section-0172",
+            "section-0173",
+            "section-0174",
+            "section-0175",
+            "section-0176",
+            "section-0177",
+            "section-0178",
+            "section-0179",
+            "section-0180",
+            "section-0181",
+            "section-0182",
+            "section-0183",
+            "section-0184",
+            "section-0185",
+            "section-0186",
+            "section-0187",
+            "section-0188",
+            "section-0189",
+            "section-0190",
+            "section-0191",
+            "section-0192",
+            "section-0193",
+            "section-0194",
+            "section-0195",
+            "section-0196",
+            "section-0197",
+            "section-0198",
+            "section-0199",
+            "section-0200",
+            "section-0201",
+            "section-0202",
+            "section-0203",
+            "section-0204",
+            "section-0205",
+            "section-0206",
+            "section-0207",
+            "section-0208",
+            "section-0209",
+            "section-0210",
+            "section-0211",
+            "section-0212",
+            "section-0213",
+            "section-0214",
+            "section-0215",
+            "section-0216",
+            "section-0217",
+            "section-0218",
+            "section-0219",
+            "section-0220",
+            "section-0221",
+            "section-0222",
+            "section-0223",
+            "section-0224",
+            "section-0225",
+            "section-0226",
+            "section-0227",
+            "section-0228",
+            "section-0229",
+            "section-0230",
+            "section-0231",
+            "section-0232",
+            "section-0233",
+            "section-0234",
+            "section-0235",
+            "section-0236",
+            "section-0237",
+            "section-0238",
+            "section-0239",
+            "section-0240",
+            "section-0241",
+            "section-0242",
+            "section-0243",
+            "section-0244",
+            "section-0245",
+            "section-0246",
+            "section-0247",
+            "section-0248",
+            "section-0249",
+            "section-0250",
+            "section-0251",
+            "section-0252",
+            "section-0253",
+            "section-0257",
+            "section-0258",
+            "section-0259",
+            "section-0260",
+            "section-0261",
+            "section-0263",
+            "section-0264",
+            "section-0267",
+            "section-0270",
+            "section-0271",
+            "section-0272",
+            "section-0275",
+            "section-0276",
+            "section-0279",
+            "section-0280",
+            "section-0281",
+            "section-0284",
+            "section-0285",
+            "section-0286",
+            "section-0287",
+            "section-0288",
+            "section-0289",
+            "section-0290",
+            "section-0291",
+            "section-0292",
+            "section-0293",
+            "section-0294",
+            "section-0295",
+            "section-0296",
+            "section-0297",
+            "section-0298",
+            "section-0299",
+            "section-0300",
+            "section-0301",
+            "section-0302",
+            "section-0306",
+            "section-0309",
+            "section-0310",
+            "section-0311",
+            "section-0312",
+            "section-0313",
+            "section-0314",
+            "section-0315",
+            "section-0316",
+            "section-0317",
+            "section-0318",
+            "section-0319",
+            "section-0320",
+            "section-0321",
+            "section-0322",
+            "section-0323",
+            "section-0324",
+            "section-0325",
+            "section-0326",
+            "section-0327",
+            "section-0328",
+            "section-0329",
+            "section-0330",
+            "section-0331",
+            "section-0332",
+            "section-0333",
+            "section-0334",
+            "section-0335",
+            "section-0336",
+            "section-0337",
+            "section-0338",
+            "section-0339",
+            "section-0340",
+            "section-0341",
+            "section-0342",
+            "section-0343",
+            "section-0344",
+            "section-0345",
+            "section-0346",
+            "section-0347",
+            "section-0348",
+            "section-0349",
+            "section-0350",
+            "section-0351",
+            "section-0352",
+            "section-0353",
+            "section-0354",
+            "section-0355",
+            "section-0356",
+            "section-0357",
+            "section-0358",
+            "section-0359",
+            "section-0360",
+            "section-0361",
+            "section-0362",
+            "section-0363",
+            "section-0364",
+            "section-0365",
+            "section-0366",
+            "section-0367",
+            "section-0368",
+            "section-0369",
+            "section-0370",
+            "section-0371",
+            "section-0372",
+            "section-0373",
+            "section-0374",
+            "section-0375",
+            "section-0376",
+            "section-0377",
+            "section-0378",
+            "section-0379",
+            "section-0380",
+            "section-0381",
+            "section-0382",
+            "section-0383",
+            "section-0384",
+            "section-0385",
+            "section-0386",
+            "section-0387",
+            "section-0388",
+            "section-0389",
+            "section-0390",
+            "section-0391",
+            "section-0392",
+            "section-0393",
+            "section-0394",
+            "section-0395",
+            "section-0396",
+            "section-0397",
+            "section-0398",
+            "section-0399",
+            "section-0400",
+            "section-0401",
+            "section-0402",
+            "section-0403",
+            "section-0404",
+            "section-0405",
+            "section-0406",
+            "section-0407",
+            "section-0408",
+            "section-0409",
+            "section-0410",
+            "section-0411",
+            "section-0412",
+            "section-0413",
+            "section-0414",
+            "section-0415",
+            "section-0416",
+            "section-0417",
+            "section-0418",
+            "section-0419",
+            "section-0420",
+            "section-0421",
+            "section-0422",
+            "section-0423",
+            "section-0424",
+            "section-0425",
+            "section-0426",
+            "section-0427",
+            "section-0428",
+            "section-0429",
+            "section-0430",
+            "section-0431",
+            "section-0432",
+            "section-0433",
+            "section-0434",
+            "section-0435",
+            "section-0436",
+            "section-0437",
+            "section-0438",
+            "section-0439",
+            "section-0440",
+            "section-0441",
+            "section-0442",
+            "section-0443",
+            "section-0444",
+            "section-0445",
+            "section-0446",
+            "section-0447",
+            "section-0448",
+            "section-0449",
+            "section-0450",
+            "section-0451",
+            "section-0452",
+            "section-0453",
+            "section-0454",
+            "section-0455",
+            "section-0456",
+            "section-0457",
+            "section-0458",
+            "section-0459",
+            "section-0460",
+            "section-0461",
+            "section-0462",
+            "section-0463",
+            "section-0464",
+            "section-0465",
+            "section-0466",
+            "section-0467",
+            "section-0468",
+            "section-0469",
+            "section-0470",
+            "section-0471",
+            "section-0472",
+            "section-0473",
+            "section-0480",
+            "section-0481",
+            "section-0483",
+            "section-0484",
+            "section-0606",
+            "section-0607",
+            "section-0608",
+            "section-0610",
+            "section-0611",
+            "section-0612",
+            "section-0613",
+            "section-0614",
+            "section-0615",
+            "section-0616",
+            "section-0617",
+            "section-0618",
+            "section-0619",
+            "section-0632",
+            "section-0633",
+            "section-0634",
+            "section-0687",
+            "section-0688",
+            "section-0693",
+            "section-0694",
+            "section-0695",
+            "section-0698",
+            "section-0699"
+          ],
+          "physical_pages": []
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-bac3e51ac4670d06c195e2a8:workpaper:extract",
+          "request_hash": "182f8f440e6a9b30d4b72de87f4282622b590c057bfe915cdb3af53def54a58a",
+          "response_hash": "e70585362144b2a9f7a5d79266376c154fe0c2f861d3f0bfcb5be790aa3b5a8e",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 11951,
+            "output_tokens": 36059,
+            "total_tokens": 48010
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0010",
+            "section-0018",
+            "section-0019",
+            "section-0033",
+            "section-0047",
+            "section-0051",
+            "section-0052"
+          ],
+          "physical_pages": [
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            18,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "review_status": "completed_with_open_findings",
+      "review_follow_up": {
+        "state": "not_needed",
+        "execution_started": false,
+        "next_purpose": null,
+        "resume_mode": null,
+        "retained_stages": [],
+        "candidate_ids": [],
+        "max_new_logical_requests": 0,
+        "original_draft_sha256": "90f26f5fb5484fdad9cbbef7adfef687d49d113680ac0f42347f3c5f7242cf7f",
+        "binding_status": "required_before_execution",
+        "requires": [
+          "original_draft_and_source_binding",
+          "preserve_current_use_restrictions",
+          "explicit_model_and_finite_budget",
+          "publication_write_permission"
+        ],
+        "reason": "review_execution_completed"
+      },
+      "review_calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-dbe7cd0ad6a71f3b62449e8d:workpaper:review",
+          "request_hash": "bb42739cda42b0c42e29f364cececf3f0ed29172249c8980b1297c24639deaf7",
+          "response_hash": "05a27e2de3184fe295674c2b96dc4a1d1317b5f5fb20729ce75febd01b5884e8",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "semantic_extraction__scorpio_grok",
+          "logical_profile": "semantic_extraction__scorpio_grok",
+          "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 19423,
+            "output_tokens": 1455,
+            "total_tokens": 62156
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0010",
+            "section-0018",
+            "section-0019",
+            "section-0033",
+            "section-0047",
+            "section-0051",
+            "section-0052"
+          ],
+          "physical_pages": [
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            18,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-dbe7cd0ad6a71f3b62449e8d:workpaper:repair",
+          "request_hash": "2c0daee6571a602bbd2ce802e5f349acf72f5f739b995c148dd7dacfb3a7ef6e",
+          "response_hash": "d0be4679954d0d155fe2e46332a77c7afd97e6a61c5d6357702c50b05ec41691",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 10087,
+            "output_tokens": 13838,
+            "total_tokens": 23925
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0010",
+            "section-0018",
+            "section-0019",
+            "section-0033",
+            "section-0047",
+            "section-0051",
+            "section-0052"
+          ],
+          "physical_pages": [
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            18,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-dbe7cd0ad6a71f3b62449e8d:workpaper:repair-verify",
+          "request_hash": "94eca39fe1477432afc40c8599ced65f38ebf03b39078563a4288439b2ebb516",
+          "response_hash": "b3ad363f5cbbdd7ca6384d2fb8017ca737f30ded131e5665accc4604fea39113",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "semantic_extraction__scorpio_grok",
+          "logical_profile": "semantic_extraction__scorpio_grok",
+          "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 11901,
+            "output_tokens": 562,
+            "total_tokens": 21769
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0010",
+            "section-0018",
+            "section-0019",
+            "section-0033",
+            "section-0047",
+            "section-0051",
+            "section-0052"
+          ],
+          "physical_pages": [
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            18,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "source-0001",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "六、主要会计数据和财务指标"
+          ],
+          "physical_pages": [
+            9
+          ],
+          "source_spans": [
+            {
+              "page": 9,
+              "start": 969,
+              "end": 2872,
+              "quote": "六、主要会计数据和财务指标\n\n\n公司是否需追溯调整或重述以前年度会计数据\n□是    ☑否\n\n                                    2025  年                    2024  年                 本年比上年增减                         2023  年\n营业收入（元）                           184,063,390,556             164,822,832,863                        11.67%          174,366,657,015\n归属于上市公司股东的                           4,516,783,411              1,564,109,407                       188.78%             2,214,935,302\n净利润（元）\n归属于上市公司股东的\n扣除非经常性损益的净                           2,896,878,481                298,355,801                       870.95%             1,021,080,065\n利润（元）\n经营活动产生的现金流                          44,021,698,580             29,526,569,404                        49.09%           25,314,756,105\n量净额（元）\n基本每股收益（元/股）                                  0.2333                     0.0842                      177.08%                    0.1195\n稀释每股收益（元/股）                                  0.2301                     0.0833                      176.23%                    0.1179\n加权平均净资产收益率                                     7.98                        2.95    同比上升      5.03  个百分点                           4.27\n（%）\n                                   2025 年末                    2024 年末               本年末比上年末增减                         2023  年末\n总资产（元）                            372,738,314,312             378,251,915,923                        -1.46%          382,859,086,727\n归属于上市公司股东的                          61,432,756,524             53,167,609,357                        15.55%           52,921,867,086\n净资产（元）\n\n公司最近三个会计年度扣除非经常性损益前后净利润孰低者均为负值，且最近一年审计报告显示公司持续经营能力存在不\n确定性\n□是    ☑否\n公司报告期内经审计利润总额、净利润、扣除非经常性损益后的净利润三者孰低为负值\n□是    ☑否\n截至披露前一交易日的公司总股本：\n\n截至披露前一交易日的公司总股本（股）                                                                                                    20,800,862,447\n\n用最新股本计算的全面摊薄每股收益：\n\n\n                                                                    9"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0003",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司整体经营情况"
+          ],
+          "physical_pages": [
+            12
+          ],
+          "source_spans": [
+            {
+              "page": 12,
+              "start": 130,
+              "end": 598,
+              "quote": "一、报告期内公司整体经营情况\n\n\n   2025 年，国际地缘政治冲突频发，贸易保护主义显著升温，海外关税政策引发全球供\n应链重构，逆全球化和全球经济区域化、本地化趋势形成，这些改变对中国制造业的发展\n造成较大影响。面对外部环境挑战，公司聚焦半导体显示、新能源光伏和半导体材料三大\n核心业务，持续强化高科技、重资产、长周期的经营壁垒，锚定领先战略，追求可持续的\n高质量发展。\n\n   报告期内，公司实现营收、利润及经营现金流的全面增长，营业收入                                   1840.6 亿元，同\n比增长   11.7%；归属于上市公司股东净利润                45.2 亿元，同比增长        188.8%；实现经营现金流\n440.2亿元，同比增长         49.1%。截至报告期末，公司资产负债率                  64.2%，较上一报告期末下\n降 0.7 个百分点；期末现金和现金等价物                 505.7 亿元。\n\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0004",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "二、报告期内公司主营业务的经营情况"
+          ],
+          "physical_pages": [
+            12
+          ],
+          "source_spans": [
+            {
+              "page": 12,
+              "start": 598,
+              "end": 1226,
+              "quote": "二、报告期内公司主营业务的经营情况\n\n\n   公司深耕高科技、重资产、长周期的先进制造产业，聚焦半导体显示、新能源光伏和半\n导体材料三大核心业务，持续推进技术创新与产业升级，致力实现全球领先的战略目标。\n\n\n（一）半导体显示业务\n\n\n1、TCL 华星\n\n   2025 年，全球半导体显示产业加速完成从规模竞争向价值驱动的转型，行业发展逻辑\n深度调整。需求侧，在消费补贴政策落地及产品大尺寸化趋势推动下，显示面积需求保持\n稳健增长，车载显示、专业显示等新兴应用领域增速显著；供给侧，行业格局持续优化，\n产业链整体坚持按需生产，供需关系趋于平衡，主要产品价格保持韧性，行业盈利修复机\n制逐步建立，产业正式迈入高质量发展新阶段。\n\n\n   报告期内，TCL       华星锚定“全球领先”战略目标，以提升商业价值为核心，推动经营质\n量显著改善。全年实现营业收入                1052.4 亿，同比增长       17.4%；净利润      80.1亿，同比增长\n44.4%；归属    TCL科技股东净利润         53.6 亿，同比增长       54.4%。TCL  华星依托全球化布局、供\n应链韧性、精细化运营能力，以及持续优化的产品结构，成功实现从“规模扩张”向“价\n值创造”的战略转型，整体经营质量和抗周期能力进一步增强。\n\n\n\n                                         12"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0005",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "二、报告期内公司主营业务的经营情况"
+          ],
+          "physical_pages": [
+            13
+          ],
+          "source_spans": [
+            {
+              "page": 13,
+              "start": 0,
+              "end": 1631,
+              "quote": "                                                   TCL科技集团股份有限公司      2025年年度报告全文\n\n   （1）各业务板块多点突破，多元发展格局持续夯实\n\n   报告期内，公司核心业务呈现“大尺寸稳中有进、中小尺寸快速增长、新兴应用全面开\n花”的发展态势，各业务板块竞争力持续提升。在大尺寸显示领域，TV                                  及商显业务保持稳\n健发展，综合竞争力与盈利能力稳居全球领先水平，行业龙头地位进一步巩固。在中小尺\n寸显示领域，各产品品类均实现较快增长，市场份额与核心竞争力同步提升。其中，显示\n器面板出货量同比增长           17%，整体市场份额位居全球第二，电竞显示器市场份额持续稳居全\n球第一；笔电面板出货量同比增长                 64%，增速领跑行业；手机面板出货量同比增长                      29%，市\n场份额提升至全球第三；OLED             高端产品出货量大幅增长，穿戴产品实现规模化量产；平板\n业务实现跨越式增长，市场份额跃升至全球第二。在新兴应用领域，业务发展呈现多元化\n增长态势。车载显示出货面积同比增长                   61%，市场份额提升至         11%；专显业务保持较快增长，\n产品广泛应用于教育、医疗、电子纸、智能投影等多个应用场景。\n\n\n   （2）战略资产深度整合，产业领先地位持续强化\n\n\n   报告期内，TCL      华星精准把握产业整合与产能升级的战略机遇，持续深化核心资产整合\n与产能协同布局，进一步强化产业核心竞争力。公司顺利完成原乐金显示（中国）有限公\n司（t11）相关资产的收购与整合，并快速实现显示器产品规模化量产；广州                                    t9 项目二期\n全面投产，公司在         LCD 大、中尺寸产品的产能布局进一步完善，实现产能结构的协同互补\n与技术融合，有效推动行业供给侧结构性优化；完成                          G11产线（t6、t7）少数股权的战略\n收购，进一步强化核心资产的管控能力与资源配置效率，在优化资产结构、提升归母净利\n润贡献的同时，为公司应对行业周期波动提供更为稳固的经营基础。\n\n   （3）核心技术持续突破，两大战略赛道实现产业化落地\n\n\n   报告期内，TCL      华星深化前沿技术布局，重点推进印刷                    OLED 与 MLED 两大战略赛道的产\n业化进程，强化长期技术竞争优势。在印刷                     OLED 领域，全球首条高世代（G8.6）印刷                OLED\n产线（t8    项目）于广州正式开工建设，标志着公司在下一代显示技术领域迈出关键步伐；\n武汉  G5.5 代产线（t12）积累的量产经验，为                t8 项目后续的量产爬坡奠定坚实基础，同时\n加速推动印刷       OLED 在中高端显示应用的市场化进程。在                  MLED 领域，Mini    LED P1.2 COB 产\n品实现量产下线，打通了从实验室研发到规模化量产的全链条通道；控股福建兆元光电（现\n更名为华兆光电），实现从             LED 外延片、芯片到终端模组的产业链垂直整合，产业协同效\n率和核心技术自控能力进一步提升，打开光电应用领域的创新空间。\n\n\n   （4）数智化转型纵深推进，AI              技术赋能全价值链升级\n\n\n\n\n                                         13"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0006",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "二、报告期内公司主营业务的经营情况"
+          ],
+          "physical_pages": [
+            14
+          ],
+          "source_spans": [
+            {
+              "page": 14,
+              "start": 0,
+              "end": 1523,
+              "quote": "                                                    TCL科技集团股份有限公司      2025年年度报告全文\n\n   TCL 华星全面推进       AI 技术在研发、制造、供应链及运营全链条的深度融合，持续提升\n全链价值创造能力。报告期内，公司发布全球显示领域首个强推理垂域大模型“星智\nX-Intelligence  3.0”，该模型在       2025 年全球工业大模型排名第             11 位、显示领域排名第\n一。目前，该模型已应用于产品开发环节，实现产品问题解析效率提升                                   20%、材料开发效率\n提升  30%。未来，公司将进一步拓展               AI技术的应用边界，构建以“数据驱动+智能决策”为\n核心的先进制造体系，打造行业领先的“AI                     工厂”。\n\n\n   （5）全球化经营持续完善，海外业务与可持续发展协同提升\n\n   TCL 华星持续完善全球产业布局，构建韧性供应链体系，海外业务实现稳步增长。报告\n期内，印度市场受益于当地税制改革及产品大尺寸化趋势，TV                              大尺寸产品销量实现翻倍增\n长；越南新建模组工厂顺利通过关键客户稽核，IT                        产品实现量产出货，海外交付能力与客\n户服务水平进一步提升。在可持续发展方面，TCL                       华星持续推进       ESG 管理体系建设，相关工\n作取得多项国际权威认证：EcoVadis              评级获得“金牌”等级，CDP              气候变化与水安全维度\n获得“A-/A”评级；苏州基地成为中国半导体显示产业首家通过                              AWS 国际可持续水管理标\n准“黄金级”认证的企业。\n\n\n   （6）未来发展展望\n\n   面对全球半导体显示产业周期重塑与显示技术迭代的双重发展机遇，TCL                                   华星将继续锚\n定“全球领先”的战略目标，以提升商业价值为核心，持续贯彻“战略引领、创新驱动、\n先进制造、全球经营”的经营理念，稳步提升经营质量与盈利能力。同时，公司将携手产\n业链上下游合作伙伴，共建安全、高效、共赢的产业生态，夯实长期核心竞争力，为股东\n和投资者创造持续稳定的价值回报。\n\n\n2、茂佳科技\n\n\n    茂佳科技加强和         TCL华星的业务协同，专注于电视机、显示器及商显等智能显示终端\n产品的代工业务，是全球最大的电视机代工企业。2025                         年，茂佳科技实现营收            217.3 亿元，\n同比增长     5.9%；其中    TV 代工业务连续三年保持全球第一，2025                  年市场份额同比提升           0.9\n个百分点至      14.5%，进一步扩大了规模领先优势。显示器代工业务快速成长，出货量同比增\n长 26%，市场份额提升         1.5 个百分点至      7.9%，位列全球第五，构建起第二业务增长曲线；\n积极开拓商用显示业务。\n\n\n（二）新能源光伏业务\n\n\n\n\n                                          14"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0007",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "二、报告期内公司主营业务的经营情况"
+          ],
+          "physical_pages": [
+            15
+          ],
+          "source_spans": [
+            {
+              "page": 15,
+              "start": 0,
+              "end": 1041,
+              "quote": "                                                  TCL科技集团股份有限公司      2025年年度报告全文\n\n   报告期内，光伏行业供需失衡延续，终端市场抢装对行业需求带来阶段性扰动，反内卷\n工作推动硅料及硅片价格在三季度回升，但需求低迷、价格传导不足，新场景和新应用尚\n未实质改善供需关系，四季度经营压力扩大。面对挑战，公司坚持战略定力，补齐业务短\n板，继续推动组织变革，提升运营效率，重塑相对竞争力。2025                             年，TCL   中环新能源光伏\n业务实现营业收入         227.3 亿元。\n\n   公司新能源光伏业务积极把握行业趋势，以市场牵引按需生产，助力供需关系修复，推\n动行业健康发展。报告期内，公司加速适度一体化和全球化战略落地，巩固晶体晶片业务\n的竞争优势，提升电池组件能力，开拓海外市场，改善经营困境。公司坚持技术创新，完\n善 BC、叠瓦领域知识产权保护体系，以产品技术和专利打造高质量产业生态。年初至报告\n期末，光伏材料板块实现营业收入                122.4 亿元；电池组件营收          93.2 亿元，同比增长        60.5%。\n\n\n   公司有信心在产业下行周期中持续提高新能源光伏业务相对竞争力，2026                                  年实现恢复\n性增长，并改善经营业绩。\n\n\n（三）半导体材料业务\n\n\n   报告期内，公司半导体材料业务坚持“国内领先，全球追赶”战略，立足长期，实现出\n货超  1200MSI，实现营业收入         57.1亿元，同比增长         21.7%,业务营收稳居国内第一，效益和\n效率行业领先。2025        年，公司运营效率显著提升，已覆盖国内外重点客户，综合竞争力国\n内行业领先。公司将持续丰富产品和客户结构，以技术、效率、品质为抓手，形成差异化\n竞争优势。\n\n\n（四）其他业务\n\n\n    报告期内，天津普林电路、翰林汇业务保持稳健经营，公司金融和投资业务持续贡献\n收益。\n\n\n   面对严峻复杂的外部环境，公司将秉持“策马扬鞭，再越关山”的精神，以“战略引领，\n创新驱动，先进制造，全球经营”为经营理念，把握先进制造产业升级和全球能源结构转\n型的历史性机遇，实现可持续的高质量发展，迈向全球领先。\n\n\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0008",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            18
+          ],
+          "source_spans": [
+            {
+              "page": 18,
+              "start": 146,
+              "end": 3903,
+              "quote": "四、主营业务分析\n\n1、概述\n\n       2025     年，公司主要财务数据同比变动情况：\n\n                                                                                                                                               单位：元\n                                                    本报告期                        上年同期                    同比增减                     重大变动说明\n营业收入                                               184,063,390,556             164,822,832,863              11.67%                无重大变动\n营业成本                                               159,857,486,840             145,722,435,839                9.70%               无重大变动\n销售费用                                                 2,403,613,794               2,054,073,329              17.02%                无重大变动\n管理费用                                                 4,601,266,320               4,446,293,387                3.49%               无重大变动\n研发费用                                                11,144,741,720               9,433,286,566              18.14%                无重大变动\n财务费用                                                 4,769,705,555               4,179,269,969              14.13%                无重大变动\n所得税费用                                                   220,797,664                 202,337,232               9.12%               无重大变动\n研发投入                                                 9,536,452,206               8,869,739,644                7.52%               无重大变动\n经营活动产生的现金流量净额                                       44,021,698,580              29,526,569,404              49.09%       主要系报告期内业绩上升\n                                                                                                                                       所致\n投资活动产生的现金流量净额                                      -20,254,158,967             -26,682,007,281              24.09%       主要系报告期内新能源光\n                                                                                                                            伏资本开支减少所致\n筹资活动产生的现金流量净额                                      -18,248,079,372               -2,005,942,941           -809.70%       主要系报告期内融资规模\n                                                                                                                                    减少所致\n                                                                                                                         主要系报告期内经营活动\n现金及现金等价物净增加额                                         5,704,548,238                  864,439,716            559.91%       现金流净流入同比增加及\n                                                                                                                         投资现金流净流出同比减\n                                                                                                                                     少所致\n\n       公司主营业务具体经营情况分析参见本报告“第三节                                                      管理层讨论与分析”。\n\n2、收入与成本\n\n（1）       营业收入构成\n\n\n                                                                                                                                               单位：元\n                                              2025  年                                              2024  年                               同比增减\n                                  金额                 占营业收入比重                           金额                 占营业收入比重\n营业收入合计                       184,063,390,556                        100%          164,822,832,863                        100%                    11.67%\n分行业\n半导体显示业务                      120,720,415,020                      65.59%          104,254,496,685                      63.25%                    15.79%\n新能源光伏及半                       29,050,247,640                      15.78%           28,418,504,236                      17.24%                      2.22%\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0010",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "导体材料业务"
+          ],
+          "physical_pages": [
+            21
+          ],
+          "source_spans": [
+            {
+              "page": 21,
+              "start": 0,
+              "end": 1433,
+              "quote": "                                                                                   TCL 科技集团股份有限公司                2025  年年度报告全文\n\n\n                                                                                                                            单位：元\n\n                                                                  2025  年                           2024  年\n    产品分类                          项目                                        占营业成                             占营业成          同比增减\n                                                             金额              本比重               金额             本比重\n\n半导体显示器件              原材料、人工工资、折旧等                       96,461,134,011        60.34%      84,289,589,861       57.84%         14.44%\n新能源光伏及半              原材料、人工工资、折旧等                       30,897,605,870        19.33%      30,999,317,595       21.27%          -0.33%\n导体材料\n电子产品分销               产成品等                               33,467,121,589        20.94%      30,361,957,012       20.84%         10.23%\n\n其他                   原材料、人工工资、折旧等                          -968,374,631        -0.61%         71,571,371        0.05%      -1453.02%\n\n\n（6）    报告期内合并范围是否发生变动\n\n\n☑是    □否\n2025  年新增子公司            41 家，增加原因为：新设立                     36  家，增资控股           1 家，收购        4 家；减少合并子公司                  16 家，减\n少原因为：注销             7 家、处置         9 家。\n\n\n（7）    公司报告期内业务、产品或服务发生重大变化或调整有关情况\n\n\n□适用      ☑不适用\n\n\n（8）    主要销售客户和主要供应商情况\n\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0011",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要销售客户情况"
+          ],
+          "physical_pages": [
+            21
+          ],
+          "source_spans": [
+            {
+              "page": 21,
+              "start": 1433,
+              "end": 2838,
+              "quote": "公司主要销售客户情况\n\n\n前五名客户合计销售金额（元）                                                                                                        62,166,134,813\n前五名客户合计销售金额占年度销售总额比例                                                                                                          33.77%\n前五名客户销售额中关联方销售额占年度销售总额比例                                                                                                      12.55%\n\n公司前     5 大客户资料\n\n\n             序号                             客户名称                            销售额（元）                         占年度销售总额比例\n               1                  客户    A                                           23,090,793,448                            12.55%\n               2                  客户    B                                           16,774,759,488                             9.11%\n               3                  客户    C                                           14,060,070,156                             7.64%\n               4                  客户    D                                            4,698,074,559                             2.55%\n               5                  客户    E                                            3,542,437,163                             1.92%\n             合计                                  --                                 62,166,134,813                            33.77%\n\n主要客户其他情况说明：公司对关联方销售情况详见公司在指定信息披露媒体上发布的临时公告。\n□适用      ☑不适用\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0012",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要供应商情况"
+          ],
+          "physical_pages": [
+            21
+          ],
+          "source_spans": [
+            {
+              "page": 21,
+              "start": 2838,
+              "end": 3454,
+              "quote": "公司主要供应商情况\n前五名供应商合计采购金额（元）                                                                                                       25,172,925,435\n前五名供应商合计采购金额占年度采购总额比例                                                                                                         18.02%\n前五名供应商采购额中关联方采购额占年度采购总额比例                                                                                                            -\n公司前     5 名供应商资料\n             序号                            供应商名称                            采购额（元）                         占年度采购总额比例\n\n\n                                                                   21"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0013",
+          "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要供应商情况"
+          ],
+          "physical_pages": [
+            22
+          ],
+          "source_spans": [
+            {
+              "page": 22,
+              "start": 0,
+              "end": 4379,
+              "quote": "                                                                             TCL 科技集团股份有限公司               2025 年年度报告全文\n\n\n              1                 供应商    A                                       8,235,869,506                           5.89%\n              2                 供应商    B                                       6,176,866,697                           4.42%\n              3                 供应商    C                                       5,130,362,797                           3.67%\n              4                 供应商    D                                       2,997,902,025                           2.15%\n              5                 供应商    E                                       2,631,924,410                           1.88%\n            合计                               --                               25,172,925,435                         18.02%\n\n主要供应商其他情况说明\n□适用     ☑不适用\n报告期内公司贸易业务收入占营业收入比例超过                             10%\n□适用     ☑不适用\n\n3、费用\n\n\n                                                                                                                    单位：元\n                                 2025 年                   2024  年                  同比增减                   重大变动说明\n销售费用                              2,403,613,794             2,054,073,329                   17.02%          无重大变动\n管理费用                              4,601,266,320             4,446,293,387                    3.49%          无重大变动\n财务费用                              4,769,705,555             4,179,269,969                   14.13%          无重大变动\n研发费用                             11,144,741,720             9,433,286,566                   18.14%          无重大变动\n\n\n4、研发投入\n\n\n☑适用     □不适用\n\n\n 主要研发项目名称                       项目目的                     项目进展                    拟达到的目标                预计对公司未来发展\n                                                                                                              的影响\n                         AI 项目开发流程中通               平台已在华星各基地                                          提升效率和生产效益，\n星舟   AI 平台               过平台标准化、功能                 落地使用，提升了            AI   降低    AI 应用门槛，提           为公司构建数字化、智\n                         化，提高项目交付效率                项目整体交付效率                 高  AI  应用落地效率             能化的智能制造企业\n                                                                                                      提供助力\n                                                                            实现华星高迁氧化物                 助力    IC驱动架构持续\n高性能氧化物技术开                助力高迁氧化物产品                                          在高规格和低成本量                 精简，开拓较        IGZO  向\n发及产品化                    开案                        已实现产业转化                  产技术突破，填补华星                前继续拓宽       oxide 优势\n                                                                            在高迁     Oxide  量产技        区间\n                                                                            术领域的空白\n                         依托“极致成本”与“极                                        极致架构设计能力构\n                         致能效”构建        IPS 综合                               建，兼容       DLG  功能完       快速建立      IPS 产品和\nIPS 综合竞争力提升              竞争力，推进                    已实现产业转化                  成高刷升规；设计和材                技术竞争力，从而补强\n                         TV/CID/MNT     产品迭                                 料工艺综合优化，实现                TCL  华星在     IPS 领域\n                         代                                                  穿透规格对竟手的赶                 的短板\n                                                                            超\n                         助力华星研发业务流                                          通过多模态大模型参\n星智人工智能在显示                与  AI 深度融合，多智             已实现产业转化                  与研发设计，助力面板                进一步提升研发效率\n领域的应用                    能体协作实现研发提                                          和材料开发                     与品质\n                         效增质\n                         基于工业4.0      制造模式         已完成一键拉晶控制                通过工艺逻辑结合工                 大幅提升生产效率和\n单晶硅生长过程智能                下，生产制造过程逐渐                模型的开发及应用，自               程师经验，建立定式模                产品一致性，促进公司\n控制研发项目                   达到智能化、无人化的                动化水平处于行业领                型，实现全自动一键拉                在智能制造水平保持\n                         自动拉晶模式，把对                 先                        晶,自动化效率达          95%     持续领先\n\n\n                                                              22"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F01",
+      "element": "business_structure",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003",
+        "source-0004",
+        "source-0006",
+        "source-0007"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F02",
+      "element": "products_services",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0004",
+        "source-0005"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F03",
+      "element": "products_services",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F04",
+      "element": "products_services",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F05",
+      "element": "revenue_model",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0004",
+        "source-0006",
+        "source-0007"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F06",
+      "element": "revenue_model",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F07",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001",
+        "source-0003"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F08",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F09",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F10",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F11",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F12",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F13",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F15",
+      "element": "operations_and_inputs",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008",
+        "source-0010"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F16",
+      "element": "operations_and_inputs",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0012",
+        "source-0013"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F17",
+      "element": "customers_channels_markets",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F18",
+      "element": "customers_channels_markets",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F19",
+      "element": "operating_drivers",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F20",
+      "element": "operating_drivers",
+      "state": "superseded",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "该段为光伏行业供需与价格描述，未明确限定为公司自身财务结果。"
+      ],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": null,
+      "prior_state": "limited",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F21",
+      "element": "operating_drivers",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F22",
+      "element": "material_changes",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0005"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F23",
+      "element": "material_changes",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0010"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "fact_id": "F24",
+      "element": "company_features",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d"
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F01",
+      "element": "business_structure",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0003",
+        "source-0004",
+        "source-0006",
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "F01",
+        "text": "公司聚焦半导体显示、新能源光伏和半导体材料三大核心业务，形成以TCL华星、茂佳科技开展半导体显示及显示终端代工、以TCL中环新能源光伏业务开展光伏、并经营半导体材料业务的结构；其他业务包括天津普林电路、翰林汇业务以及金融和投资业务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0003",
+          "source-0004",
+          "source-0006",
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F02",
+      "element": "products_services",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0004",
+        "source-0005"
+      ],
+      "fact": {
+        "fact_id": "F02",
+        "text": "半导体显示业务产品覆盖TV及商显、显示器、笔电、手机、穿戴、平板、车载显示和专显；专显应用于教育、医疗、电子纸、智能投影等场景，并推进印刷OLED、MLED等显示技术产业化。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0004",
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F03",
+      "element": "products_services",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "final",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "F03",
+        "text": "新能源光伏业务产品包括晶体晶片、电池组件等，公司完善BC、叠瓦领域知识产权保护体系，并强调以市场牵引按需生产、提升电池组件能力。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F04",
+      "element": "products_services",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "F04",
+        "text": "茂佳科技专注于电视机、显示器及商显等智能显示终端产品的代工业务。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F05",
+      "element": "revenue_model",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "final",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0004",
+        "source-0006",
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "F05",
+        "text": "公司半导体显示业务方面，TCL华星2025年实现营业收入1052.4亿元；茂佳科技以智能显示终端代工业务形成收入；新能源光伏业务中，光伏材料板块实现营业收入122.4亿元，电池组件营收93.2亿元，同比增长60.5%；半导体材料业务实现营业收入57.1亿元，同比增长21.7%，出货超1200MSI；其他业务包括天津普林电路、翰林汇以及金融和投资业务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0004",
+          "source-0006",
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F06",
+      "element": "revenue_model",
+      "state": "limited",
+      "label": "保真限用／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [
+        "模型源核仅支持原描述及未受限指标；部分原指标已隔离，不能视为完整数值覆盖。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "F06",
+        "text": "茂佳科技2025年实现营业收入217.3亿元，同比增长5.9%；TV代工业务市场份额为14.5%，同比提升0.9个百分点；显示器代工业务市场份额为7.9%，同比提升1.5个百分点，位列全球第五。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [
+          {
+            "name": "茂佳科技营业收入",
+            "raw_value": "217.3",
+            "value": "217.3",
+            "unit": "亿元",
+            "source_unit": "亿元",
+            "currency": "人民币",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "茂佳科技营业收入同比增减",
+            "raw_value": "5.9%",
+            "value": "5.9",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      },
+      "metric_gaps": [
+        {
+          "metric_index": 2,
+          "name": "茂佳科技TV代工业务市场份额",
+          "state": "withheld",
+          "reason": "茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。",
+          "review_basis": "model_source_check",
+          "model_finding_ids": [
+            "F06-LM"
+          ],
+          "model_reasons": [
+            "茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。"
+          ]
+        },
+        {
+          "metric_index": 3,
+          "name": "茂佳科技TV代工业务市场份额同比提升",
+          "state": "withheld",
+          "reason": "茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。",
+          "review_basis": "model_source_check",
+          "model_finding_ids": [
+            "F06-LM"
+          ],
+          "model_reasons": [
+            "茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。"
+          ]
+        },
+        {
+          "metric_index": 4,
+          "name": "茂佳科技显示器代工业务市场份额",
+          "state": "withheld",
+          "reason": "茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。",
+          "review_basis": "model_source_check",
+          "model_finding_ids": [
+            "F06-LM"
+          ],
+          "model_reasons": [
+            "茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。"
+          ]
+        },
+        {
+          "metric_index": 5,
+          "name": "茂佳科技显示器代工业务市场份额同比提升",
+          "state": "withheld",
+          "reason": "茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。",
+          "review_basis": "model_source_check",
+          "model_finding_ids": [
+            "F06-LM"
+          ],
+          "model_reasons": [
+            "茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。"
+          ]
+        }
+      ],
+      "metric_source_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F07",
+      "element": "scale_and_mix",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0001",
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "F07",
+        "text": "2025年公司实现营业收入184,063,390,556元，同比增长11.67%；归属于上市公司股东的净利润4,516,783,411元；经营活动产生的现金流量净额44,021,698,580元。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0001",
+          "source-0003"
+        ],
+        "metrics": [
+          {
+            "name": "营业收入",
+            "raw_value": "184,063,390,556",
+            "value": "184063390556",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "营业收入同比增减",
+            "raw_value": "11.67%",
+            "value": "11.67",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "归属于上市公司股东的净利润",
+            "raw_value": "4,516,783,411",
+            "value": "4516783411",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "经营活动产生的现金流量净额",
+            "raw_value": "44,021,698,580",
+            "value": "44021698580",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F08",
+      "element": "scale_and_mix",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "fact": {
+        "fact_id": "F08",
+        "text": "按行业划分，2025年半导体显示业务营业收入为120,720,415,020元，占营业收入65.59%，同比增长15.79%。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "metrics": [
+          {
+            "name": "半导体显示业务营业收入",
+            "raw_value": "120,720,415,020",
+            "value": "120720415020",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "半导体显示业务营业收入占营业收入比重",
+            "raw_value": "65.59%",
+            "value": "65.59",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "占营业收入",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "半导体显示业务营业收入同比增减",
+            "raw_value": "15.79%",
+            "value": "15.79",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F09",
+      "element": "scale_and_mix",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "fact": {
+        "fact_id": "F09",
+        "text": "按行业划分，2025年新能源光伏及半导体材料合并营业收入为29,050,247,640元，占营业收入15.78%，同比增长2.22%。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "metrics": [
+          {
+            "name": "新能源光伏及半导体材料营业收入",
+            "raw_value": "29,050,247,640",
+            "value": "29050247640",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "新能源光伏及半导体材料营业收入占营业收入比重",
+            "raw_value": "15.78%",
+            "value": "15.78",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "占营业收入",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "新能源光伏及半导体材料营业收入同比增减",
+            "raw_value": "2.22%",
+            "value": "2.22",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F10",
+      "element": "scale_and_mix",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "fact": {
+        "fact_id": "F10",
+        "text": "TCL华星2025年实现营业收入1052.4亿元，同比增长17.4%；净利润80.1亿元，同比增长44.4%。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "metrics": [
+          {
+            "name": "TCL华星营业收入",
+            "raw_value": "1052.4",
+            "value": "1052.4",
+            "unit": "亿元",
+            "source_unit": "亿元",
+            "currency": "人民币",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "TCL华星营业收入同比增减",
+            "raw_value": "17.4%",
+            "value": "17.4",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "TCL华星净利润",
+            "raw_value": "80.1",
+            "value": "80.1",
+            "unit": "亿元",
+            "source_unit": "亿元",
+            "currency": "人民币",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "TCL华星净利润同比增减",
+            "raw_value": "44.4%",
+            "value": "44.4",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F11",
+      "element": "scale_and_mix",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "F11",
+        "text": "TCL中环新能源光伏业务2025年实现营业收入227.3亿元。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [
+          {
+            "name": "TCL中环新能源光伏业务营业收入",
+            "raw_value": "227.3",
+            "value": "227.3",
+            "unit": "亿元",
+            "source_unit": "亿元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F12",
+      "element": "scale_and_mix",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "F12",
+        "text": "光伏材料板块2025年实现营业收入122.4亿元。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [
+          {
+            "name": "光伏材料板块营业收入",
+            "raw_value": "122.4",
+            "value": "122.4",
+            "unit": "亿元",
+            "source_unit": "亿元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F13",
+      "element": "scale_and_mix",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "F13",
+        "text": "电池组件2025年实现营业收入93.2亿元，同比增长60.5%。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [
+          {
+            "name": "电池组件营业收入",
+            "raw_value": "93.2",
+            "value": "93.2",
+            "unit": "亿元",
+            "source_unit": "亿元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "电池组件营业收入同比增减",
+            "raw_value": "60.5%",
+            "value": "60.5",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "review-add:OM-SEMI-MAT",
+      "element": "scale_and_mix",
+      "state": "limited",
+      "label": "保真限用／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "final",
+      "reasons": [
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "review-add:OM-SEMI-MAT",
+        "text": "2025年，公司半导体材料业务实现出货超1200MSI，实现营业收入57.1亿元，同比增长21.7%。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [
+          {
+            "name": "半导体材料业务出货量",
+            "raw_value": "超1200MSI",
+            "value": "1200",
+            "unit": "MSI",
+            "source_unit": "MSI",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "greater_than",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "半导体材料业务营业收入",
+            "raw_value": "57.1亿元",
+            "value": "57.1",
+            "unit": "亿元",
+            "source_unit": "亿元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "半导体材料业务营业收入同比增长率",
+            "raw_value": "21.7%",
+            "value": "21.7",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F15",
+      "element": "operations_and_inputs",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0008",
+        "source-0010"
+      ],
+      "fact": {
+        "fact_id": "F15",
+        "text": "2025年营业成本159,857,486,840元，同比增长9.70%；成本构成中，半导体显示器件占60.34%，新能源光伏及半导体材料占19.33%，电子产品分销占20.94%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0008",
+          "source-0010"
+        ],
+        "metrics": [
+          {
+            "name": "营业成本",
+            "raw_value": "159,857,486,840",
+            "value": "159857486840",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "营业成本同比增减",
+            "raw_value": "9.70%",
+            "value": "9.70",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "半导体显示器件营业成本占营业成本比重",
+            "raw_value": "60.34%",
+            "value": "60.34",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "占营业成本",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "新能源光伏及半导体材料营业成本占营业成本比重",
+            "raw_value": "19.33%",
+            "value": "19.33",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "占营业成本",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "电子产品分销营业成本占营业成本比重",
+            "raw_value": "20.94%",
+            "value": "20.94",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "占营业成本",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F16",
+      "element": "operations_and_inputs",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0012",
+        "source-0013"
+      ],
+      "fact": {
+        "fact_id": "F16",
+        "text": "前五名供应商合计采购金额25,172,925,435元，占年度采购总额18.02%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0012",
+          "source-0013"
+        ],
+        "metrics": [
+          {
+            "name": "前五名供应商合计采购金额",
+            "raw_value": "25,172,925,435",
+            "value": "25172925435",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "前五名供应商合计采购金额占年度采购总额比例",
+            "raw_value": "18.02%",
+            "value": "18.02",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": "占年度采购总额",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F17",
+      "element": "customers_channels_markets",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": {
+        "fact_id": "F17",
+        "text": "前五名客户合计销售金额62,166,134,813元，占年度销售总额33.77%；其中关联方销售额占年度销售总额12.55%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [
+          {
+            "name": "前五名客户合计销售金额",
+            "raw_value": "62,166,134,813",
+            "value": "62166134813",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "前五名客户合计销售金额占年度销售总额比例",
+            "raw_value": "33.77%",
+            "value": "33.77",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": "占年度销售总额",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "前五名客户销售额中关联方销售额占年度销售总额比例",
+            "raw_value": "12.55%",
+            "value": "12.55",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": "占年度销售总额",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F18",
+      "element": "customers_channels_markets",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "F18",
+        "text": "TCL华星持续完善全球产业布局，印度市场TV大尺寸产品销量增长，越南新建模组工厂通过关键客户稽核，IT产品实现量产出货。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F19",
+      "element": "operating_drivers",
+      "state": "limited",
+      "label": "保真限用／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [
+        "叙述中的消费补贴、大尺寸化、显示面积需求、车载与专业显示、按需生产、供需平衡和价格韧性，与source-0004关于2025年全球半导体显示产业需求侧、供给侧的表述一致，期间和引用成立。但subject_scope标成business_segment。原文主体是行业供需与价格状况，不是公司半导体显示业务分部的经营结果，也不是收入构成表中的公司行业行；单一business_segment不能表达这种行业统计关系。应限制该枚举，保留原文行业表述，不得改写成公司分部业绩。",
+        "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。"
+      ],
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "fact": {
+        "fact_id": "F19",
+        "text": "半导体显示行业需求受消费补贴政策落地及产品大尺寸化趋势推动，显示面积需求稳健增长，车载显示、专业显示等新兴应用增速显著；供给侧行业坚持按需生产，供需关系趋于平衡，主要产品价格保持韧性。",
+        "subject_scope": "unclear",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "叙述中的消费补贴、大尺寸化、显示面积需求、车载与专业显示、按需生产、供需平衡和价格韧性，与source-0004关于2025年全球半导体显示产业需求侧、供给侧的表述一致，期间和引用成立。但subject_scope标成business_segment。原文主体是行业供需与价格状况，不是公司半导体显示业务分部的经营结果，也不是收入构成表中的公司行业行；单一business_segment不能表达这种行业统计关系。应限制该枚举，保留原文行业表述，不得改写成公司分部业绩。"
+      },
+      "subject_scope_gap": {
+        "field": "subject_scope",
+        "state": "unclear",
+        "reason": "叙述中的消费补贴、大尺寸化、显示面积需求、车载与专业显示、按需生产、供需平衡和价格韧性，与source-0004关于2025年全球半导体显示产业需求侧、供给侧的表述一致，期间和引用成立。但subject_scope标成business_segment。原文主体是行业供需与价格状况，不是公司半导体显示业务分部的经营结果，也不是收入构成表中的公司行业行；单一business_segment不能表达这种行业统计关系。应限制该枚举，保留原文行业表述，不得改写成公司分部业绩。",
+        "consolidated_aggregation_allowed": false,
+        "usage_restriction": "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。",
+        "review_basis": "model_source_check",
+        "model_finding_ids": [
+          "F19-LS"
+        ],
+        "model_reasons": [
+          "叙述中的消费补贴、大尺寸化、显示面积需求、车载与专业显示、按需生产、供需平衡和价格韧性，与source-0004关于2025年全球半导体显示产业需求侧、供给侧的表述一致，期间和引用成立。但subject_scope标成business_segment。原文主体是行业供需与价格状况，不是公司半导体显示业务分部的经营结果，也不是收入构成表中的公司行业行；单一business_segment不能表达这种行业统计关系。应限制该枚举，保留原文行业表述，不得改写成公司分部业绩。"
+        ]
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F20",
+      "element": "operating_drivers",
+      "state": "limited",
+      "label": "保真限用／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [
+        "该段为光伏行业供需与价格描述，未明确限定为公司自身财务结果。"
+      ],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "F20",
+        "text": "报告期内光伏行业供需失衡延续，终端市场抢装带来阶段性扰动，反内卷工作推动硅料及硅片价格在三季度回升，但需求低迷、价格传导不足，四季度经营压力扩大。",
+        "subject_scope": "unclear",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "该段为光伏行业供需与价格描述，未明确限定为公司自身财务结果。"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F21",
+      "element": "operating_drivers",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "F21",
+        "text": "半导体材料业务运营效率提升，已覆盖国内外重点客户，营收稳居国内第一，效益和效率行业领先。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F22",
+      "element": "material_changes",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "final",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0005"
+      ],
+      "fact": {
+        "fact_id": "F22",
+        "text": "报告期内TCL华星完成原乐金显示（中国）有限公司（t11）相关资产收购与整合，并实现显示器产品规模化量产；广州t9项目二期全面投产；完成G11产线（t6、t7）少数股权战略收购；广州G8.6印刷OLED产线（t8项目）开工建设；控股福建兆元光电（现更名华兆光电），实现LED外延片、芯片到终端模组的垂直整合；Mini LED P1.2 COB产品量产下线。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F23",
+      "element": "material_changes",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0010"
+      ],
+      "fact": {
+        "fact_id": "F23",
+        "text": "报告期内公司合并范围发生变化：新增子公司41家，其中新设立36家、增资控股1家、收购4家；减少合并子公司16家，其中注销7家、处置9家。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "fact_id": "F24",
+      "element": "company_features",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "F24",
+        "text": "TCL华星发布显示领域强推理垂域大模型“星智X-Intelligence 3.0”，该模型在2025年全球工业大模型排名第11位、显示领域排名第一；已应用于产品开发环节，实现产品问题解析效率提升20%、材料开发效率提升30%。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [
+          {
+            "name": "TCL华星产品问题解析效率提升",
+            "raw_value": "20%",
+            "value": "20",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "TCL华星材料开发效率提升",
+            "raw_value": "30%",
+            "value": "30",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    }
+  ],
+  "information_gaps": [
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "element": "business_structure",
+      "status": "observed",
+      "reasons": [
+        "选定片段未完整列示全部子公司及分部层级，未据此推断未披露的业务主体。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "element": "products_services",
+      "status": "observed",
+      "reasons": [
+        "半导体材料具体产品品类未在选定片段展开；各显示产品出货量及份额仅部分披露，未逐项列示。",
+        "选定片段未列示光伏各产品完整产能、产量及收入细分。",
+        "选定片段未披露茂佳科技代工业务的具体客户名单及代工费率。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "element": "revenue_model",
+      "status": "observed",
+      "reasons": [
+        "选定片段未披露各业务具体定价、结算或代工费率机制。",
+        "市场份额为茂佳科技代工业务口径，不等同于公司整体市场份额。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "element": "scale_and_mix",
+      "status": "observed",
+      "reasons": [
+        "营业收入构成表在选定片段中仅完整显示合计、半导体显示业务及新能源光伏及半导体材料合并行业行；其余行业或产品行未完整获取，未列示或推算。",
+        "TCL华星单体收入、半导体显示业务行业行收入及公司营业收入口径不同，未相互等同或相加。",
+        "新能源光伏业务总收入与光伏材料、电池组件收入亦未在片段中给出完整调节关系，未简单相加。",
+        "整体经营情况中的四舍五入表述与主要会计数据表中的精确值一致，本工作底稿采用精确值。",
+        "指标格式隔离：事实F14未作为结论采用；metrics.2: Value error, metric qualifier must match original raw value；原内容保留在模型回执。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "element": "operations_and_inputs",
+      "status": "observed",
+      "reasons": [
+        "成本表中的电子产品分销占比为营业成本比重，不是营业收入占比；选定片段未提供其收入金额。",
+        "成本构成表另有“其他”项目为负值，片段未解释其性质，未纳入常规成本占比解读。",
+        "前五名供应商采购额中关联方采购额占年度采购总额比例在选定片段中为“-”，未获取具体比例；供应商名称以A-E匿名列示。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "element": "customers_channels_markets",
+      "status": "observed",
+      "reasons": [
+        "客户名称以A-E匿名列示；关联方销售明细需查阅临时公告，选定片段未展开。",
+        "选定片段未披露海外收入占比、分地区收入及具体客户名称。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "element": "operating_drivers",
+      "status": "observed",
+      "reasons": [
+        "该段为行业供需与价格趋势描述，不是公司具体出货量或价格承诺。",
+        "行业价格与经营压力描述不构成公司自身收入或利润数据。",
+        "“国内第一”为报告披露的排名表述，选定片段未给出第三方统计口径。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "element": "material_changes",
+      "status": "observed",
+      "reasons": [
+        "上述为TCL华星半导体显示业务内的资产整合与技术产业化进展，不包含光伏业务变化。",
+        "子公司增减为合并范围数量变化，未披露其对应收入、资产或利润影响。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "element": "company_features",
+      "status": "observed",
+      "reasons": [
+        "上述效率提升为TCL华星特定研发环节指标，不是公司整体财务指标。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "business_structure",
+      "status": "observed",
+      "reasons": [
+        "选定片段未完整列示全部子公司及分部层级，未据此推断未披露的业务主体。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "products_services",
+      "status": "observed",
+      "reasons": [
+        "半导体材料具体产品品类未在选定片段展开；各显示产品出货量及份额仅部分披露，未逐项列示。",
+        "选定片段未列示光伏各产品完整产能、产量及收入细分。",
+        "选定片段未披露茂佳科技代工业务的具体客户名单及代工费率。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "revenue_model",
+      "status": "observed",
+      "reasons": [
+        "选定片段未披露各业务具体定价、结算或代工费率机制。",
+        "市场份额为茂佳科技代工业务口径，不等同于公司整体市场份额。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "scale_and_mix",
+      "status": "observed",
+      "reasons": [
+        "营业收入构成表在选定片段中仅完整显示合计、半导体显示业务及新能源光伏及半导体材料合并行业行；其余行业或产品行未完整获取，未列示或推算。",
+        "TCL华星单体收入、半导体显示业务行业行收入及公司营业收入口径不同，未相互等同或相加。",
+        "新能源光伏业务总收入与光伏材料、电池组件收入亦未在片段中给出完整调节关系，未简单相加。",
+        "整体经营情况中的四舍五入表述与主要会计数据表中的精确值一致，本工作底稿采用精确值。",
+        "指标格式隔离：事实F14未作为结论采用；metrics.2: Value error, metric qualifier must match original raw value；原内容保留在模型回执。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "operations_and_inputs",
+      "status": "observed",
+      "reasons": [
+        "成本表中的电子产品分销占比为营业成本比重，不是营业收入占比；选定片段未提供其收入金额。",
+        "成本构成表另有“其他”项目为负值，片段未解释其性质，未纳入常规成本占比解读。",
+        "前五名供应商采购额中关联方采购额占年度采购总额比例在选定片段中为“-”，未获取具体比例；供应商名称以A-E匿名列示。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "customers_channels_markets",
+      "status": "observed",
+      "reasons": [
+        "客户名称以A-E匿名列示；关联方销售明细需查阅临时公告，选定片段未展开。",
+        "选定片段未披露海外收入占比、分地区收入及具体客户名称。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "operating_drivers",
+      "status": "observed",
+      "reasons": [
+        "该段为行业供需与价格趋势描述，不是公司具体出货量或价格承诺。",
+        "行业价格与经营压力描述不构成公司自身收入或利润数据。",
+        "“国内第一”为报告披露的排名表述，选定片段未给出第三方统计口径。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "material_changes",
+      "status": "observed",
+      "reasons": [
+        "上述为TCL华星半导体显示业务内的资产整合与技术产业化进展，不包含光伏业务变化。",
+        "子公司增减为合并范围数量变化，未披露其对应收入、资产或利润影响。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "company_features",
+      "status": "observed",
+      "reasons": [
+        "上述效率提升为TCL华星特定研发环节指标，不是公司整体财务指标。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "revenue_model",
+      "fact_id": "F06",
+      "status": "unclear",
+      "metric_indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "metric_names": [
+        "茂佳科技TV代工业务市场份额",
+        "茂佳科技TV代工业务市场份额同比提升",
+        "茂佳科技显示器代工业务市场份额",
+        "茂佳科技显示器代工业务市场份额同比提升"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "reasons": [
+        "茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。",
+        "茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。",
+        "茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。",
+        "茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。"
+      ],
+      "review_basis": "model_source_check",
+      "model_finding_ids": [
+        "F06-LM"
+      ],
+      "suggested_reading": "建议定向精读该事实的原业务章节，核对指标主体、方向、期间和表头；不推断替代值。",
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "operating_drivers",
+      "fact_id": "F19",
+      "status": "unclear",
+      "field": "subject_scope",
+      "state": "unclear",
+      "reason": "叙述中的消费补贴、大尺寸化、显示面积需求、车载与专业显示、按需生产、供需平衡和价格韧性，与source-0004关于2025年全球半导体显示产业需求侧、供给侧的表述一致，期间和引用成立。但subject_scope标成business_segment。原文主体是行业供需与价格状况，不是公司半导体显示业务分部的经营结果，也不是收入构成表中的公司行业行；单一business_segment不能表达这种行业统计关系。应限制该枚举，保留原文行业表述，不得改写成公司分部业绩。",
+      "consolidated_aggregation_allowed": false,
+      "usage_restriction": "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。",
+      "review_basis": "model_source_check",
+      "model_finding_ids": [
+        "F19-LS"
+      ],
+      "model_reasons": [
+        "叙述中的消费补贴、大尺寸化、显示面积需求、车载与专业显示、按需生产、供需平衡和价格韧性，与source-0004关于2025年全球半导体显示产业需求侧、供给侧的表述一致，期间和引用成立。但subject_scope标成business_segment。原文主体是行业供需与价格状况，不是公司半导体显示业务分部的经营结果，也不是收入构成表中的公司行业行；单一business_segment不能表达这种行业统计关系。应限制该枚举，保留原文行业表述，不得改写成公司分部业绩。"
+      ],
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "reasons": [
+        "叙述中的消费补贴、大尺寸化、显示面积需求、车载与专业显示、按需生产、供需平衡和价格韧性，与source-0004关于2025年全球半导体显示产业需求侧、供给侧的表述一致，期间和引用成立。但subject_scope标成business_segment。原文主体是行业供需与价格状况，不是公司半导体显示业务分部的经营结果，也不是收入构成表中的公司行业行；单一business_segment不能表达这种行业统计关系。应限制该枚举，保留原文行业表述，不得改写成公司分部业绩。",
+        "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    }
+  ],
+  "suggested_acquisitions": [
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "revenue_model",
+      "fact_id": "F06",
+      "metric_indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "metric_names": [
+        "茂佳科技TV代工业务市场份额",
+        "茂佳科技TV代工业务市场份额同比提升",
+        "茂佳科技显示器代工业务市场份额",
+        "茂佳科技显示器代工业务市场份额同比提升"
+      ],
+      "severity": "material",
+      "reason": "建议定向精读该事实的原业务章节，核对指标主体、方向、期间和表头；不推断替代值。 茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。；茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。；茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。；茂佳科技2025年营业收入217.3亿元及同比5.9%属于该命名主体，整段叙述、期间和source-0006引用成立。原始metrics第2至第5项的来源对象分别是TV代工业务市场份额14.5%及其同比提升0.9个百分点、显示器代工业务市场份额7.9%及其同比提升1.5个百分点，不是茂佳科技整体份额；这些位置的subject_scope仍为named_subsidiary，不能忠实表达业务线口径。指标名称、百分点方向和数值本身与原文一致，只限制这些原始位置，不替换数值或改写叙述。",
+      "evidence_ids": [
+        "source-0006"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "active": true,
+      "element": "operating_drivers",
+      "fact_id": "F19",
+      "field": "subject_scope",
+      "severity": "material",
+      "reason": "建议按需定向精读原业务章节，区分经营主体、统计范围与资产所属；不猜替代主体。 叙述中的消费补贴、大尺寸化、显示面积需求、车载与专业显示、按需生产、供需平衡和价格韧性，与source-0004关于2025年全球半导体显示产业需求侧、供给侧的表述一致，期间和引用成立。但subject_scope标成business_segment。原文主体是行业供需与价格状况，不是公司半导体显示业务分部的经营结果，也不是收入构成表中的公司行业行；单一business_segment不能表达这种行业统计关系。应限制该枚举，保留原文行业表述，不得改写成公司分部业绩。；不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。",
+      "evidence_ids": [
+        "source-0004"
+      ]
+    }
+  ],
+  "coverage_assessment": "selected_scope_only",
+  "full_report_completeness": "not_assessed",
+  "cross_reading_reconciliation": "not_assessed",
+  "research_only": true,
+  "production_authorization": "not_authorized"
+}

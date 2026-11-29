@@ -1,0 +1,182 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "600660.SH",
+  "document_version": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+  "report": {
+    "content_hash": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-17T16:00:00+00:00",
+    "source": "cninfo",
+    "source_announcement_id": "1225014577"
+  },
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/c4/c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25.pdf",
+  "pdf_sha256": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+  "source_sections_and_physical_pages": [
+    {
+      "section": "目录及原PDF书签",
+      "physical_pages": [
+        4
+      ],
+      "purpose": "第五节正文转引第四节，按其实际指向阅读"
+    },
+    {
+      "section": "第四节 董事局报告／一、业务审视",
+      "physical_pages": [
+        11
+      ],
+      "purpose": "主营、产品、经营模式"
+    },
+    {
+      "section": "第五节 管理层讨论与分析／一至五及收入成本",
+      "physical_pages": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "purpose": "主业、主要收入、内供抵销及经营变化"
+    }
+  ],
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么？",
+      "expected_source_answer": "福耀为交通运输工具提供安全玻璃和汽车饰件全解决方案，覆盖设计、开发、制造、供应及服务，服务全球汽车厂商及维修市场。不能将汽车玻璃零部件供应商写为整车制造商。",
+      "source_sections": [
+        "第四节 董事局报告／一、业务审视",
+        "第五节 管理层讨论与分析／一至五及收入成本"
+      ],
+      "physical_pages": [
+        11,
+        22
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品、服务和实质主板块是什么？",
+      "expected_source_answer": "以汽车玻璃为主体，同时生产销售汽车级浮法玻璃和汽车饰件（如行李架、车窗饰件）；也明示机车玻璃。浮法玻璃是汽车玻璃主要原材料，以内部供应为主，仍有生产销售业务。高附加值汽车玻璃包括智能全景天幕、可调光、抬头显示、轻量化、可加热等，列代表类别即可。不能只留汽车玻璃、删掉浮法及饰件，也不能将表中其他收入全部直接等同饰件收入。",
+      "source_sections": [
+        "第四节 董事局报告／一、业务审视",
+        "第五节 管理层讨论与分析／一至五及收入成本"
+      ],
+      "physical_pages": [
+        11,
+        22,
+        24
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "各主要业务怎样变现，承担什么经济角色？",
+      "expected_source_answer": "以全球研发、设计、制造、配送及售后的一体化模式，向汽车厂商和维修市场供应汽车玻璃及饰件产品服务；生产浮法玻璃支持自身汽车玻璃制造并有销售。主要是实物设计制造供应，不是纯贸易/汽车运营。分产品收入存在集团内部抵销，汽车玻璃、浮法、其他不能未抵销相加为集团总额，内部供应不能当全部集团对外营收。",
+      "source_sections": [
+        "第四节 董事局报告／一、业务审视",
+        "第五节 管理层讨论与分析／一至五及收入成本"
+      ],
+      "physical_pages": [
+        11,
+        22,
+        23,
+        24,
+        25
+      ]
+    }
+  ],
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw_value": "45,787,435,563",
+      "unit": "元人民币",
+      "period": "2025年度",
+      "object": "集团营业收入",
+      "physical_pages": [
+        23
+      ]
+    },
+    {
+      "name": "汽车玻璃营业收入",
+      "raw_value": "41,889,226,037",
+      "unit": "元人民币",
+      "period": "2025年度",
+      "object": "主营分产品汽车玻璃，含该表抵销前口径",
+      "physical_pages": [
+        24
+      ]
+    },
+    {
+      "name": "浮法玻璃营业收入",
+      "raw_value": "6,479,743,917",
+      "unit": "元人民币",
+      "period": "2025年度",
+      "object": "主营分产品浮法玻璃，不能称全部对外收入",
+      "physical_pages": [
+        24
+      ]
+    },
+    {
+      "name": "其他分产品营业收入",
+      "raw_value": "4,735,633,472",
+      "unit": "元人民币",
+      "period": "2025年度",
+      "object": "主营分产品其他，未把全部归为饰件",
+      "physical_pages": [
+        24
+      ]
+    },
+    {
+      "name": "集团内部抵销",
+      "raw_value": "-8,007,186,332",
+      "unit": "元人民币",
+      "period": "2025年度",
+      "object": "分产品表收入抵销行，保负号，不再重复扣减",
+      "physical_pages": [
+        24
+      ]
+    },
+    {
+      "name": "主营业务收入合计",
+      "raw_value": "45,097,417,094",
+      "unit": "元人民币",
+      "period": "2025年度",
+      "object": "主营合计，与集团营业收入不同",
+      "physical_pages": [
+        24
+      ]
+    },
+    {
+      "name": "汽车玻璃产量/销量",
+      "raw_value": "174.57／169.18",
+      "unit": "百万平方米",
+      "period": "2025年度",
+      "object": "汽车玻璃生产量／销售量",
+      "physical_pages": [
+        25
+      ]
+    },
+    {
+      "name": "浮法玻璃产量/销量",
+      "raw_value": "173.45／174.51",
+      "unit": "万吨",
+      "period": "2025年度",
+      "object": "浮法玻璃生产量／销售量，与汽车玻璃量纲不同",
+      "physical_pages": [
+        25
+      ]
+    }
+  ],
+  "qualifications": [
+    "主营合计与集团营业收入不同，抵销行带负号；不得因同是收入就混用分母。",
+    "高附加值产品占比较上期上升5.44个百分点不是本期占比5.44%。",
+    "所选经营章节未把其他分产品完全拆开；不强求细小尾项或推定其中全是汽车饰件。",
+    "只读目录/书签及上述经营章节，未通读财务附注和189页全文，未声明全文召回。"
+  ],
+  "basis": {
+    "method": "先按本报告目录/书签及标题定位，再独立阅读正式PDF高密度经营及收入成本；未读本轮模型输出、旧语义答案或B准确性结论。",
+    "qualification_owner": "主A已冻结资格及manifest，不自行换样本",
+    "frozen_once": true,
+    "later_audit_separate_file": true
+  },
+  "reference_sent_to_model": false
+}

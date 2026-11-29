@@ -1,0 +1,3376 @@
+{
+  "schema_version": "company_profile_scope_checkpoint.v3",
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "603183.SH",
+      "report_id": "asset_3bf44b9146a7c8ea6a77f348c95e5ce9",
+      "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-17T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0026",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "七、 近三年主要会计数据和财务指标"
+          ],
+          "start_page": 6,
+          "end_page": 7,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        },
+        {
+          "section_id": "section-0041",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "start_page": 9,
+          "end_page": 11,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        },
+        {
+          "section_id": "section-0054",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "start_page": 12,
+          "end_page": 13,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        },
+        {
+          "section_id": "section-0063",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "start_page": 14,
+          "end_page": 14,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        },
+        {
+          "section_id": "section-0069",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分产品情况"
+          ],
+          "start_page": 14,
+          "end_page": 15,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        },
+        {
+          "section_id": "section-0070",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分地区情况"
+          ],
+          "start_page": 15,
+          "end_page": 15,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        },
+        {
+          "section_id": "section-0075",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "分产品情况"
+          ],
+          "start_page": 16,
+          "end_page": 17,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        }
+      ],
+      "unread_or_deferred": [
+        "行业格局与趋势、核心竞争力等背景性章节：与已选经营和收入数据重叠，非解释本期业务结构所必需。",
+        "公司治理、董事薪酬、利润分配政策等章节：不属于业务、产品与收入主权重分析范围。",
+        "财务报告附注中的会计政策、金融工具、资产减值等细节：主营分产品/地区及利润表变动表已覆盖主要经营口径，附注仅在需要审计级明细时再补充。",
+        "未来发展战略与经营计划章节：偏前瞻性规划，对本期已实现业务与收入结构的解释力弱于已选经营章节。"
+      ],
+      "selection_rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。",
+      "stop_reason": "已覆盖业务与产品用途、经营模式、收入规模与分产品/分地区构成、成本及本期经营变化，足以支持公司经营与收入主权重分析；继续扩展至行业背景、治理细节或审计附注的边际信息有限。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "bs-1",
+            "text": "公司业务形成建筑专业技术服务和检验检测两条产业链；建筑专业技术服务覆盖从设计咨询到工程检测、工程监理、项目管理、全过程咨询、绿色建筑、建筑节能、建筑领域碳中和技术服务、职业培训、城市更新、防水供材与施工一体化等，检验检测以工程检测为基础，拓展至环境检测、洁净检测、计量校准和产品检测服务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "bs-2",
+            "text": "工程检测业务主要由苏州检测中心、吴江检测中心、太仓检测中心、中测行、凝诚检测、宏达检测、东南检测、求正检测、宏业检测等子公司承担；工程专业施工主要由建研城市和建筑防水承担，工程设计主要由建工设计承担，工程监理主要由建筑监理承担。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "各业务板块的完整组织层级和全部子公司清单未获取成功；仅保留源文列示的主要业务载体。"
+        ]
+      },
+      "products_services": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "ps-1",
+            "text": "工程检测为新建、在建建设工程的地基、建筑材料、施工工艺、建筑结构等提供质量和性能检测、安全和可靠性鉴定，并出具具有法律效力的检测鉴定报告；业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运等多个方面，并向房屋安全鉴定、安全排查、城市体检、TIS咨询等建筑全生命周期服务延伸。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "ps-2",
+            "text": "工程专业施工包括建研城市承担的结构加固、老旧小区改造、增设电梯、智慧城市等业务，以及建筑防水承担的建筑防水施工业务；建研城市聚焦城市更新与城乡融合，提供既有建筑改造与修复保护、城市生态修复与乡村振兴、闲置产业盘活与升级、建筑信息化技术研发、智慧城市等解决方案。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "ps-3",
+            "text": "工程设计主要由建工设计承担，具有建筑行业（建筑工程）甲级、风景园林乙级资质，业务涵盖公共建筑设计、居住建筑设计、工业与研发建筑设计、园林景观设计、装饰设计等，并在建筑BIM设计、绿色建筑设计与咨询、城市更新改造、全过程咨询等方面布局。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "ps-4",
+            "text": "工程监理主要由建筑监理承担，受建设单位委托，在施工阶段对建设工程质量、造价、进度进行控制管理，对合同、信息进行管理，协调工程建设相关方关系，并履行建设工程安全生产管理法定职责；服务包括监理、全过程咨询、项目管理、招标代理、造价咨询、BIM技术咨询、第三方安全咨询等。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "ps-5",
+            "text": "其他工程技术服务主要包括建筑节能、建科培训、工程咨询等；建筑节能提供节能评估、超低能耗建筑咨询、能耗分项计量、节能诊断、节能改造等低碳解决方案，工程咨询为政府部门、项目业主及其他客户提供全过程工程咨询、前期咨询、招标代理、项目管理、工程造价咨询、第三方安全服务、BIM项目管理、行业发展政策研究与咨询、固定资产投资项目节能评估和审查等服务，建科培训从事建设行业技术岗位培训。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "ps-6",
+            "text": "新型建筑材料生产销售主要由子公司姑苏建材承接，推出‘姑苏’、‘南方姑苏’、‘凡柯特’、‘苏城’、‘苏研’等品牌，产品包括防水卷材、防水涂料、保温材料、修缮维护材料、装饰材料等多种建筑材料，广泛适用于工业与民用建筑、隧道、地铁、管廊、交通工程等场合。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "ps-7",
+            "text": "计量校准服务由子公司华维检测承担，通过对各种测量仪器、设备或系统进行量值传递，确保测量结果的准确性、可靠性和可追溯性；业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运、医药、工业制造等多个行业。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "全部检测资质和产品子类未逐一列示；仅保留主要业务、代表性服务与产品。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "rm-1",
+            "text": "公司通过工程检测、工程专业施工、工程设计、工程监理、其他技术服务等工程技术服务取得收入；新型建筑材料由姑苏建材生产销售防水卷材、防水涂料、保温材料等产品，分产品收入表列示‘商品销售’类别；计量校准由华维检测提供仪器设备校准服务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004",
+              "source-0005",
+              "source-0010"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "各业务具体收费模式、单价或结算条款未获取成功；仅保留业务收入类别和主要服务方式。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "sm-1",
+            "text": "2025年公司营业收入为792,672,556.16元，较上年同期下降12.65%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0008"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入",
+                "raw_value": "792,672,556.16",
+                "value": "792672556.16",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业收入同比",
+                "raw_value": "-12.65",
+                "value": "-12.65",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "sm-2",
+            "text": "2025年归属于上市公司股东的净利润为7,305,952.17元，较上年同期下降87.88%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [
+              {
+                "name": "归属于上市公司股东的净利润",
+                "raw_value": "7,305,952.17",
+                "value": "7305952.17",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "归属于上市公司股东的净利润同比",
+                "raw_value": "-87.88",
+                "value": "-87.88",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "sm-3",
+            "text": "工程检测业务2025年营业收入586,380,723.68元，营业成本261,738,879.89元，毛利率55.36%，营业收入同比下降8.57%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008",
+              "source-0010"
+            ],
+            "metrics": [
+              {
+                "name": "工程检测营业收入",
+                "raw_value": "586,380,723.68",
+                "value": "586380723.68",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "工程检测营业成本",
+                "raw_value": "261,738,879.89",
+                "value": "261738879.89",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "工程检测毛利率",
+                "raw_value": "55.36",
+                "value": "55.36",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "工程检测营业收入同比",
+                "raw_value": "-8.57",
+                "value": "-8.57",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "sm-4",
+            "text": "工程专业施工业务2025年营业收入16,888,530.18元，营业成本22,965,654.14元，毛利率-35.98%，营业收入同比下降40.90%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008",
+              "source-0010"
+            ],
+            "metrics": [
+              {
+                "name": "工程专业施工营业收入",
+                "raw_value": "16,888,530.18",
+                "value": "16888530.18",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "工程专业施工营业成本",
+                "raw_value": "22,965,654.14",
+                "value": "22965654.14",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "工程专业施工毛利率",
+                "raw_value": "-35.98",
+                "value": "-35.98",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "工程专业施工营业收入同比",
+                "raw_value": "-40.90",
+                "value": "-40.90",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "sm-5",
+            "text": "工程监理业务2025年营业收入58,789,384.16元，营业成本25,601,144.49元，毛利率56.45%，营业收入同比下降9.79%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008",
+              "source-0010"
+            ],
+            "metrics": [
+              {
+                "name": "工程监理营业收入",
+                "raw_value": "58,789,384.16",
+                "value": "58789384.16",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "工程监理营业成本",
+                "raw_value": "25,601,144.49",
+                "value": "25601144.49",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "工程监理毛利率",
+                "raw_value": "56.45",
+                "value": "56.45",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "工程监理营业收入同比",
+                "raw_value": "-9.79",
+                "value": "-9.79",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "sm-6",
+            "text": "工程设计业务2025年营业收入35,140,269.64元，营业成本13,923,311.69元，毛利率60.38%，营业收入同比下降63.39%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008",
+              "source-0010"
+            ],
+            "metrics": [
+              {
+                "name": "工程设计营业收入",
+                "raw_value": "35,140,269.64",
+                "value": "35140269.64",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "工程设计营业成本",
+                "raw_value": "13,923,311.69",
+                "value": "13923311.69",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "工程设计毛利率",
+                "raw_value": "60.38",
+                "value": "60.38",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "工程设计营业收入同比",
+                "raw_value": "-63.39",
+                "value": "-63.39",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "sm-7",
+            "text": "其他技术服务业务2025年营业收入26,928,561.72元，营业成本12,264,964.12元，毛利率54.45%，营业收入同比增长77.55%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008",
+              "source-0010"
+            ],
+            "metrics": [
+              {
+                "name": "其他技术服务营业收入",
+                "raw_value": "26,928,561.72",
+                "value": "26928561.72",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "其他技术服务营业成本",
+                "raw_value": "12,264,964.12",
+                "value": "12264964.12",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "其他技术服务毛利率",
+                "raw_value": "54.45",
+                "value": "54.45",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "其他技术服务营业收入同比",
+                "raw_value": "77.55",
+                "value": "77.55",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "sm-8",
+            "text": "商品销售业务2025年营业收入64,312,283.90元，营业成本56,195,653.28元，毛利率12.62%，营业收入同比增长12.16%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008",
+              "source-0010"
+            ],
+            "metrics": [
+              {
+                "name": "商品销售营业收入",
+                "raw_value": "64,312,283.90",
+                "value": "64312283.90",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "商品销售营业成本",
+                "raw_value": "56,195,653.28",
+                "value": "56195653.28",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "商品销售毛利率",
+                "raw_value": "12.62",
+                "value": "12.62",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "商品销售营业收入同比",
+                "raw_value": "12.16",
+                "value": "12.16",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "分产品收入占比未获取成功，故仅保留源表列示的收入、成本和毛利率；未自行计算占比。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "oi-1",
+            "text": "工程检测业务拥有建设工程质量检测机构资质、检验检测机构资质认定（CMA）、中国合格评定国家认可委员会实验室/检验机构认可、工程勘察专业类（岩土工程）甲级、公路水运工程试验检测、水利工程质量检测、司法鉴定、测绘、雷电防护装置检测、人防工程防护设备质量检测、消防设施维护保养检测/消防安全评估、特种设备检验检测等资质，业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运等多个方面。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "oi-2",
+            "text": "姑苏建材为高新技术企业，设有江苏省高性能建筑材料工程技术研究中心、建筑防水行业标准化实验室，拥有授权发明专利和高新技术产品，并通过ISO9001、ISO45001、ISO14001、ISO50001等管理体系认证。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "主要原材料的具体供应商、采购金额及能源消耗明细未获取成功；仅保留已披露的资质与研发资源。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "ccm-1",
+            "text": "主营业务分地区表列示国内业务2025年营业收入788,439,753.28元，毛利率50.19%，营业收入同比下降12.74%。",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008",
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "国内业务营业收入",
+                "raw_value": "788,439,753.28",
+                "value": "788439753.28",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+              },
+              {
+                "name": "国内业务毛利率",
+                "raw_value": "50.19",
+                "value": "50.19",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+              },
+              {
+                "name": "国内业务营业收入同比",
+                "raw_value": "-12.74",
+                "value": "-12.74",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+              }
+            ],
+            "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+          },
+          {
+            "fact_id": "ccm-2",
+            "text": "公司工程咨询为政府部门、项目业主及其他客户提供工程项目决策和管理咨询服务，工程监理受建设单位委托；前五名销售中按同一控制口径合并列示的客户包括苏州吴中经开国有资产投资发展有限公司（含多家关联企业）、上海城投（集团）有限公司（含多家关联企业）、苏州高新区交发产业投资发展有限公司（含关联企业）、苏州高铁枢纽投资开发有限公司（含关联企业）等。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005",
+              "source-0013"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "主要客户具体销售金额及占比未获取成功；分地区表仅列示国内业务，未列示海外业务。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "od-1",
+            "text": "公司称2025年营业收入下降、利润指标下降幅度明显主要受市场环境变化、行业竞争加剧以及部分项目周期调整等多重因素影响；公司通过优化资金管理、严控成本费用、保障回款效率等措施保持经营性现金流稳定，2025年经营活动产生的现金流量净额为105,432,846.76元，同比下降1.39%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002",
+              "source-0006",
+              "source-0008"
+            ],
+            "metrics": [
+              {
+                "name": "经营活动产生的现金流量净额",
+                "raw_value": "105,432,846.76",
+                "value": "105432846.76",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "经营活动产生的现金流量净额同比",
+                "raw_value": "-1.39",
+                "value": "-1.39",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "行业竞争程度、项目周期调整的量化影响未获取成功；仅保留公司披露的定性归因和现金流数据。"
+        ]
+      },
+      "material_changes": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "mc-1",
+            "text": "报告期内公司主营业务未发生重大变化；公司持续拓展资质与能力，中测行水利资质升级为‘三甲一乙’，苏州检测中心CMA扩项并取得公路检测相关资质，华维检测在工程、医药、新能源领域检测能力取得突破，并陆续中标苏州北站枢纽、上海东站等代表性项目。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0007",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "重大并购、处置或业务重组的具体交易细节未获取成功；仅保留主营业务未发生重大变化及资质、项目进展。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第二节 公司简介和主要财务指标",
+          "七、 近三年主要会计数据和财务指标"
+        ],
+        "physical_pages": [
+          6
+        ],
+        "source_spans": [
+          {
+            "page": 6,
+            "start": 2282,
+            "end": 2963,
+            "quote": "七、    近三年主要会计数据和财务指标\n\n(一)   主要会计数据\n                                                                               单位：元       币种：人民币\n    主要会计数据                     2025年               2024年           本期比上年同期                  2023年\n                                                                       增减(%)\n营业收入                        792,672,556.16      907,505,674.80                -12.65     892,245,414.48\n利润总额                         42,117,751.38       90,219,419.07                -53.32     149,274,873.84\n归属于上市公司股东                      7,305,952.17      60,292,232.62                -87.88     112,121,577.58\n的净利润\n\n\n                                                 6 /193"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第二节 公司简介和主要财务指标",
+          "七、 近三年主要会计数据和财务指标"
+        ],
+        "physical_pages": [
+          7
+        ],
+        "source_spans": [
+          {
+            "page": 7,
+            "start": 0,
+            "end": 1802,
+            "quote": "                            苏州市建筑科学研究院集团股份有限公司2025                           年年度报告\n\n\n归属于上市公司股东\n的扣除非经常性损益                         6,424,998.20         63,696,559.63                    -89.91      108,625,643.92\n的净利润\n经营活动产生的现金                      105,432,846.76         106,923,805.49                     -1.39        75,728,637.29\n流量净额\n                                  2025年末                2024年末             本期末比上年同                    2023年末\n                                                                           期末增减（%）\n归属于上市公司股东                    1,601,810,029.09       1,604,030,035.89                     -0.14    1,578,645,862.88\n的净资产\n总资产                          2,309,606,092.79       2,285,419,823.09                      1.06    2,134,688,361.32\n(二)    主要财务指标\n\n           主要财务指标                             2025年              2024年          本期比上年同                   2023年\n                                                                                  期增减(%)\n基本每股收益（元／股）                                           0.01              0.12              -91.67                 0.22\n稀释每股收益（元／股）                                           0.01              0.12              -91.67                 0.22\n扣除非经常性损益后的基本每股                                        0.01              0.13              -92.31                 0.22\n收益（元／股）\n加权平均净资产收益率（%）                                         0.46              3.78     减少3.32个百                        7.36\n                                                                                           分点\n扣除非经常性损益后的加权平均                                        0.40              3.99     减少3.59个百                        7.13\n净资产收益率（%）                                                                                  分点\n报告期末公司前三年主要会计数据和财务指标的说明\n□适用      √不适用\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          9
+        ],
+        "source_spans": [
+          {
+            "page": 9,
+            "start": 1376,
+            "end": 2055,
+            "quote": "一、报告期内公司从事的业务情况\n\n      报告期内，公司主营业务未发生重大变化。公司经过多年发展，公司业务逐渐发展成建筑专\n 业技术服务和检验检测两条产业链。具体业务范围包含建筑服务领域从设计咨询到工程检测、工\n\n 程监理、项目管理、全过程咨询、绿色建筑、建筑节能、建筑领域碳中和技术服务、职业培训、\n 城市更新、防水供材与施工一体化等。以及检验检测领域以工程检测为基础，逐渐拓展至环境检\n\n 测、洁净检测、计量校准和产品检测服务。\n     1、工程技术服务\n\n     （1）工程检测\n     工程质量检测是指为新建、在建的建设工程，包括与建筑物有关的地基、建筑材料、施工工\n 艺、建筑结构等，提供全方位的质量和性能检测、安全和可靠性鉴定，并出具具有法律效力的检\n\n 测鉴定报告。近几年建筑市场逐渐走向存量时代，公司进一步拓展了房屋安全鉴定、安全排查、\n 城市体检、TIS       咨询等业务，把检测与咨询等业务逐渐从新建向建筑全生命周期延伸，不断拓展\n\n 新的业务增长点。\n     公司的检测业务主要由子公司苏州检测中心、吴江检测中心、太仓检测中心、中测行、凝诚\n 检测、宏达检测、东南检测、求正检测、宏业检测承担。拥有的资质较为齐全，如建设工程质量\n\n 检测机构资质证书、检验检测机构资质认定证书、中国合格评定国家认可委员会实验室认可机构、\n 中国合格评定国家认可委员会检验机构认可机构、工程勘察专业类（岩土工程）甲级、交通部公\n\n\n                                              9 /193"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          10
+        ],
+        "source_spans": [
+          {
+            "page": 10,
+            "start": 0,
+            "end": 1424,
+            "quote": "                    苏州市建筑科学研究院集团股份有限公司2025             年年度报告\n\n\n路水运工程试验检测机构（公路工程综合甲级、水运工程材料甲级、水运工程结构（地基）甲级、\n\n公路工程桥梁隧道专项           ）、水利部水利工程质量检测单位资质、江苏省司法厅司法鉴定机构（微\n量鉴定）、国家测绘地理信息局测绘资质、中国气象局雷电防护装置检测资质、人防工程防护设\n\n备质量检测机构资质、消防设施维护保养检测/消防安全评估资质、特种设备检验检测机构（房屋\n建筑和市政工程工地起重机械）、江苏省民用建筑能效测评机构综合一级                                 、江苏省装配式建筑检\n\n测机构资质、上海市建设工程检测机构评估资质、上海市排水管道养护维修企业作业资质、上海\n市节能服务业合同能源管理服务企业登记、建材产品认证机构等，业务可涉及房建、市政、道路、\n桥梁、轨道交通、水利、水运等多个方面。\n\n    （2）工程专业施工\n    公司的专业施工主要包括建研城市和建筑防水。\n\n    ①公司的结构加固、老旧小区改造、增设电梯、智慧城市等业务主要由全资子公司建研城市\n承担。建研城市公司致力于成为专业领先的一站式城市服务商，业务聚焦于城市更新与城乡融合\n领域，重点发展既有建筑改造与修复保护、城市生态修复与乡村振兴、闲置产业盘活与升级、建\n\n筑信息化技术研发、智慧城市等产业，为城市化建设从增量开发转型为存量改造提供系统性的解\n决方案。\n\n    ②公司的建筑防水业务主要由全资子公司建筑防水承担。建筑防水成立于                                 1987年，是苏州市\n最早的专业性建筑防水公司之一，主要从事建筑防水等施工业务。\n\n    （3）工程设计\n    公司的设计业务主要由子公司建工设计承担。建工设计主要从事建筑设计等工程技术服务，\n具有建筑行业（建筑工程）甲级、风景园林乙级资质。建筑设计是公司的核心业务,业务范围涵盖\n\n公共建筑设计、居住建筑设计、工业与研发建筑设计、园林景观设计、装饰设计等各类建筑设计\n业务。近年来，公司在建筑            BIM 设计、绿色建筑设计与咨询、城市更新改造、全过程咨询等方面\n\n都进行了布局，逐步形成自身的核心竞争优势。\n    （4）工程监理\n\n    工程监理是指监理单位受建设单位委托，根据法律法规、工程建设标准、工程设计文件及合\n同，在施工阶段对建设工程质量、造价、进度进行控制管理，对合同、信息进行管理，对工程建\n设相关方的关系进行协调，并履行建设工程安全生产管理法定职责的服务活动。公司的监理业务\n\n主要由子公司建筑监理承担。建筑监理拥有房屋建筑工程甲级、市政公用工程甲级、化工石油乙\n级、通信工程乙级、机电安装工程乙级、农林工程乙级、水利水电工程乙级、公路工程乙级，可\n\n以开展监理（公共建筑、住宅、厂房、市政、通信、化工石油、机电安装、轨道交通）、全过程\n咨询、项目管理、招标代理、造价咨询、BIM                   技术咨询、第三方安全咨询业务。\n\n    （5）其他技术服务\n    公司的其他工程技术服务主要包括建筑节能、建科培训、工程咨询等。\n\n\n\n\n                                       10/193"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "source_spans": [
+          {
+            "page": 11,
+            "start": 0,
+            "end": 1286,
+            "quote": "                    苏州市建筑科学研究院集团股份有限公司2025              年年度报告\n\n\n    建筑节能是指在工程建设项目的勘察、设计、施工、验收、维修、养护、拆除等建设活动全\n\n过程中，通过可持续的低碳解决方案（节能评估、超低能耗建筑咨询、能耗分项计量、节能诊断、\n节能改造等），提高能源资源利用效率，降低建筑用能需求，推动可再生能源利用，从而实现节\n\n能降碳，助力双碳目标的实现。建筑节能是关系到我国建设低碳经济、完成节能减排目标、保持\n经济可持续发展的重要环节。\n\n    工程咨询是指遵循独立、科学、公正的原则，运用工程技术、科学技术、经济管理和法律法\n规等多学科的知识和经验，为政府部门、项目业主及其他客户的工程项目决策和管理提供咨询活\n动的智力服务。公司的工程咨询业务包括全过程工程咨询、前期咨询、招标代理、项目管理、工\n\n程监理、工程造价咨询、第三方安全服务、BIM                    项目管理、行业发展政策研究与咨询、固定资产\n投资项目节能评估和审查等工作。\n\n    公司设有建科培训，主要从事建设行业技术岗位培训工作，是江苏省建筑产业现代示范基地、\n工程质量检测人员上岗证实操考核基地、苏州市高技能人才培训基地。建科培训自创办以来，为\n社会培养了大量建筑行业的专业技能人才。\n\n    2、新型建筑材料生产销售\n    公司的新型建筑材料生产、销售主要由子公司姑苏建材承接。姑苏建材先后推出了“姑苏”、\n\n“南方姑苏”、“凡柯特”、“苏城”、“苏研”等系列品牌的产品，包括防水卷材、防水涂料、\n保温材料、修缮维护材料、装饰材料等近百种建筑材料，广泛适用于工业与民用建筑、隧道、地\n\n铁、管廊、交通工程等场合。姑苏建材是高新技术企业，设有江苏省高性能建筑材料工程技术研\n究中心、建筑防水行业标准化实验室，现有授权发明专利                          20 余项，高新技术产品          10余项。企业\n先后通过    ISO9001 质量管理体系、ISO45001        职业健康安全管理体系、ISO14001            环境管理体系、\n\nISO50001能源管理体系，并获得中国绿色产品、中国绿色建材、苏州制造等重量级认证。同时荣\n获有“中国著名品牌”、“全国质量保证放心产品”、“江苏省质量管理先进企业”等十余项殊\n\n荣。\n    3、计量校准\n\n    计量校准服务是通过科学方法对各种测量仪器、设备或系统进行量值传递，确保其测量结果\n的准确性、可靠性和可追溯性，为产品质量、科学研究和贸易公平提供底层保障，是现代化生产\n和科研的“隐形基石”。\n\n    业务主要由子公司华维检测承担，拥有市场监督管理局建标证书、检验检测机构资质认定证\n书、中国合格评定国家认可委员会校准机构认可证书。业务可涉及房建、市政、道路、桥梁、轨\n\n道交通、水利、水运、医药、工业制造等多个行业。\n\n报告期内公司新增重要非主营业务的说明\n□适用    √不适用\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "三、经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "source_spans": [
+          {
+            "page": 12,
+            "start": 1041,
+            "end": 1408,
+            "quote": "三、经营情况讨论与分析\n    2025年，国内经济环境复杂，市场竞争进一步白热化，在种种不利情况下，公司体现定力，\n\n保持经营稳定，经营韧性凸显。相关工作如下：\n    1、主业周期波动，态势相对稳定。本年度公司经营业绩呈现结构性波动特征，营业收入较上\n\n一年度略有下降，受市场环境变化、行业竞争加剧以及部分项目周期调整等多重因素影响，利润\n指标下降幅度较为明显。不过值得肯定的是，公司经营性现金流始终保持稳定态势，通过优化资\n金管理、严控成本费用、保障回款效率等举措，有效筑牢了资金安全防线。整体来看，公司核心\n\n业务运营平稳，核心客户群体稳固，资产结构保持健康，整体发展基础依然牢靠，具备抵御市场\n风险、实现后续稳步回升的坚实底气。\n\n                                       12 /193"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "三、经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "source_spans": [
+          {
+            "page": 13,
+            "start": 0,
+            "end": 362,
+            "quote": "                    苏州市建筑科学研究院集团股份有限公司2025              年年度报告\n\n\n    2、核心竞争能力持续提升。一方面，持续拓展资质与能力。中测行水利资质升级为“三甲一\n\n乙”提升水利设施检测能力；苏州检测中心                    CMA  扩项并取得公路检测相关资质；华维检测检测\n能力在工程、医药、新能源领域取得突破等等。资质的获取与升级为后续市场拓展业务承接提供\n\n坚实基础。一方面，开展了持续的科研创新工作。苏州检测中心牵头成立苏州市工程质量检测具\n身智能创新联合体；苏州市、相城区两级智慧运维概念验证中心获批。智慧检测试验室的研究工\n\n作持续推进。一方面，加强市场开拓和业务拓展。陆续中标了苏州北站枢纽、上海东站等代表性\n项目，夯实发展根基。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "五、报告期内主要经营情况"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "source_spans": [
+          {
+            "page": 14,
+            "start": 271,
+            "end": 1903,
+            "quote": "五、报告期内主要经营情况\n     报告期内公司主营业务未发生明显变化。\n(一)   主营业务分析\n\n1、   利润表及现金流量表相关科目变动分析表\n\n                                                                               单位：元        币种：人民币\n              科目                             本期数                   上年同期数                变动比例（%）\n营业收入                                        792,672,556.16          907,505,674.80                  -12.65\n营业成本                                        394,123,803.85          467,973,415.06                  -15.78\n销售费用                                         39,503,949.60           40,704,045.68                   -2.95\n管理费用                                        211,290,826.10          197,833,825.06                    6.80\n财务费用                                           3,195,389.85               55,139.64              5,695.09\n研发费用                                         57,621,479.01           60,997,851.80                   -5.54\n经营活动产生的现金流量净额                               105,432,846.76          106,923,805.49                   -1.39\n投资活动产生的现金流量净额                              -151,647,630.18         -183,578,580.40\n筹资活动产生的现金流量净额                                  2,762,298.65          66,404,134.05                  -95.84\n营业收入变动原因说明：经济与行业环境影响，营业收入有所下降\n营业成本变动原因说明：主要受营业收入下降影响\n财务费用变动原因说明：银行借款增多\n投资活动产生的现金流量净额变动原因说明：主要是同比投资支出中取得子公司支付大幅减少\n筹资活动产生的现金流量净额变动原因说明：主要是同比银行借款净流入减少\n本期公司业务类型、利润构成或利润来源发生重大变动的详细说明\n□适用     √不适用\n2、   收入和成本分析\n\n√适用     □不适用\n公司   2025  年度主营业务分行业、分产品、分地区情况分析如下：\n(1).  主营业务分行业、分产品、分地区、分销售模式情况\n\n                                                                               单位：元        币种：人民币\n                                         "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "主营业务分产品情况"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "source_spans": [
+          {
+            "page": 14,
+            "start": 2655,
+            "end": 2723,
+            "quote": "主营业务分产品情况\n\n\n                                                 14 /193"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "主营业务分产品情况"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 0,
+            "end": 1896,
+            "quote": "                             苏州市建筑科学研究院集团股份有限公司2025                             年年度报告\n\n\n                                                       毛利率           营业收入比               营业成本比              毛利率比上\n分产品            营业收入                 营业成本                （%）            上年增减               上年增减             年增减（%）\n                                                                        （%）                 （%）\n工程检         586,380,723.68       261,738,879.89            55.36               -8.57              -6.70    减少     0.89  个\n测                                                                                                                 百分点\n工程专          16,888,530.18        22,965,654.14           -35.98             -40.90              -26.57      减少     26.53\n业施工                                                                                                            个百分点\n工程监          58,789,384.16        25,601,144.49            56.45               -9.79               3.87    减少     5.73  个\n理                                                                                                                 百分点\n工程设          35,140,269.64        13,923,311.69            60.38             -63.39              -80.66      增加     35.41\n计                                                                                                              个百分点\n其他技          26,928,561.72        12,264,964.12            54.45              77.55               72.20    增加     1.41  个\n术服务                                                                                                               百分点\n商品销          64,312,283.90        56,195,653.28            12.62              12.16               10.08    增加     1.65  个\n售                                                                                                                 百分点\n                                                "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "主营业务分地区情况"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 1896,
+            "end": 3120,
+            "quote": "主营业务分地区情况\n                                                       毛利率           营业收入比               营业成本比              毛利率比上\n分地区            营业收入                 营业成本                （%）            上年增减               上年增减             年增减（%）\n                                                                        （%）                 （%）\n国内业         788,439,753.28       392,689,607.61            50.19             -12.74              -15.85              1.84\n务\n(2).   产销量情况分析表\n√适用       □不适用\n 主\n 要       单         生产量                销售量              库存量            生产量比上              销售量比上             库存量比上\n 产       位                                                           年增减（%）             年增减（%）             年增减（%）\n 品\n防\n水       千       5,057,540.90      5,138,378.00       113,397.84                -1.17              -0.88            -41.62\n涂       克\n料\n防       平\n水       方       2,665,390.00      2,716,734.40        91,215.94               30.47              34.73             -36.02\n卷       米\n材\n(3).   重大采购合同、重大销售合同的履行情况\n\n□适用       √不适用\n(4).   成本分析表\n\n                                                                                         单位：万元           币种：人民币\n                                                      "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0012",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "分产品情况"
+        ],
+        "physical_pages": [
+          16
+        ],
+        "source_spans": [
+          {
+            "page": 16,
+            "start": 1603,
+            "end": 3536,
+            "quote": "分产品情况\n 分产        成本构成项                           本期占总           上年同期             上年同期             本期金额较               情况\n  品              目          本期金额           成本比例              金额            占总成本             上年同期变               说明\n                                               (%)                         比例(%)            动比例(%)\n工程         人工成本、            26,173.89           66.65      28,054.97             60.12               -6.70\n检测         配合费等\n工程         人工成本等              2,560.11            6.52       2,464.74             5.28                3.87\n监理\n工程         人工成本、                                                                                              业务\n施工         材料费、劳              2,296.57            5.85       3,127.38             6.70              -26.57    量减\n           务费等                                                                                                少\n工程                                                                                                            业务\n设计         人工成本等              1,392.33            3.55       7,200.63            15.43              -80.66    量减\n                                                                                                              少\n其他         人工成本、                                                                                              业务\n技术         劳务费等               1,226.50            3.12         712.25             1.53               72.20    量增\n服务                                                                                                            加\n商品         人工成本、              5,619.57          14.31        5,104.93            10.94               10.08\n销售         材料费等\n(5).   报告期主要子公司股权变动导致合并范围变化\n□适用      √不适用\n(6).   公司报告期内业务、产品或服务发生重大变化或调整有关情况\n□适用      √不适用\n(7).   主要销售客户及主要供应商情况\n属于同一控制人控制的客户或供应商视为同一客户或供应商合并列示，受同一国有资产管理机构\n实际控制的除外。\n\n                                                       16 /193"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0013",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "分产品情况"
+        ],
+        "physical_pages": [
+          17
+        ],
+        "source_spans": [
+          {
+            "page": 17,
+            "start": 0,
+            "end": 484,
+            "quote": "                      苏州市建筑科学研究院集团股份有限公司2025                 年年度报告\n\n\n下列客户及供应商信息按照同一控制口径合并计算列示的情况说明\n    前五名销售中合并列示情况如下：苏州吴中经开国有资产投资发展有限公司（包含关联企业\n苏州东吴科技产业投资发展有限公司、苏州吴中滨湖新城科技发展有限公司、苏州吴中生物医药\n\n产业发展有限公司、苏州市吴中建业发展有限公司、苏州吴中国太发展有限公司等                                             19家企业）、\n上海城投（集团）有限公司（包含关联企业上海沪申高速公路建设发展有限公司、上海申通地铁\n\n建设集团有限公司、上海市合流工程监理有限公司、上海申通地铁集团有限公司、上海城建物资\n有限公司等      15 家企业）、苏州高新区交发产业投资发展有限公司（包含关联企业苏州高新检测有\n限公司、苏州狮山广场发展有限公司）、苏州高铁枢纽投资开发有限公司（包含关联企业苏州高\n\n铁枢纽投资开发有限公司、苏州融旭置业有限公司）。\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "本工作底稿仅依据选定章节编制；未对全报告及其附注进行完整复核。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+      "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+      "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-0af92fca3d7d365bd12c8f7f:workpaper:sections",
+        "request_hash": "de142167f5bc1e9c0e787085053c4e5d454a13c6bf8faeee711cb10897b82861",
+        "response_hash": "0ffc7990d00d3db3e747a601175a7f031bb023fa90eadf8afa792188dd77cacd",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 22005,
+          "output_tokens": 7412,
+          "total_tokens": 29417
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 850,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0074",
+          "section-0075",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0095",
+          "section-0096",
+          "section-0097",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0192",
+          "section-0193",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0266",
+          "section-0267",
+          "section-0268",
+          "section-0269",
+          "section-0270",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0278",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0286",
+          "section-0288",
+          "section-0290",
+          "section-0292",
+          "section-0294",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0405",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0544",
+          "section-0545",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0561",
+          "section-0565",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0580",
+          "section-0581",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0597",
+          "section-0599",
+          "section-0602",
+          "section-0603",
+          "section-0604",
+          "section-0605",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0612",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0624",
+          "section-0625",
+          "section-0626",
+          "section-0627",
+          "section-0632",
+          "section-0635",
+          "section-0638",
+          "section-0639",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0653",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0657",
+          "section-0658",
+          "section-0665",
+          "section-0670",
+          "section-0672",
+          "section-0678",
+          "section-0679",
+          "section-0686",
+          "section-0689",
+          "section-0692",
+          "section-0699",
+          "section-0706",
+          "section-0714",
+          "section-0720",
+          "section-0721",
+          "section-0722",
+          "section-0723",
+          "section-0725",
+          "section-0729",
+          "section-0730",
+          "section-0732",
+          "section-0736",
+          "section-0737",
+          "section-0743",
+          "section-0744",
+          "section-0747",
+          "section-0750",
+          "section-0751",
+          "section-0753",
+          "section-0754",
+          "section-0755",
+          "section-0760",
+          "section-0763",
+          "section-0764",
+          "section-0765",
+          "section-0766",
+          "section-0769",
+          "section-0772",
+          "section-0773",
+          "section-0774",
+          "section-0775",
+          "section-0777",
+          "section-0780",
+          "section-0781",
+          "section-0782",
+          "section-0783",
+          "section-0786",
+          "section-0788",
+          "section-0789",
+          "section-0790",
+          "section-0794",
+          "section-0797",
+          "section-0798",
+          "section-0799",
+          "section-0800",
+          "section-0804",
+          "section-0807",
+          "section-0808",
+          "section-0809",
+          "section-0810",
+          "section-0812",
+          "section-0814",
+          "section-0815",
+          "section-0816",
+          "section-0817",
+          "section-0822",
+          "section-0828",
+          "section-0832",
+          "section-0835",
+          "section-0837",
+          "section-0838",
+          "section-0839",
+          "section-0842",
+          "section-0846",
+          "section-0847",
+          "section-0848",
+          "section-0849",
+          "section-0852",
+          "section-0856",
+          "section-0857",
+          "section-0858",
+          "section-0859",
+          "section-0861",
+          "section-0863",
+          "section-0864",
+          "section-0865",
+          "section-0866",
+          "section-0868",
+          "section-0870",
+          "section-0871",
+          "section-0872",
+          "section-0876",
+          "section-0878",
+          "section-0879",
+          "section-0880",
+          "section-0881",
+          "section-0883",
+          "section-0885",
+          "section-0886",
+          "section-0887",
+          "section-0888",
+          "section-0890",
+          "section-0892",
+          "section-0893",
+          "section-0894",
+          "section-0895",
+          "section-0899",
+          "section-0905",
+          "section-0906",
+          "section-0912",
+          "section-0913",
+          "section-0914",
+          "section-0917",
+          "section-0918",
+          "section-0919",
+          "section-0921",
+          "section-0924",
+          "section-0928",
+          "section-0932",
+          "section-0934",
+          "section-0935",
+          "section-0936",
+          "section-0937",
+          "section-0939",
+          "section-0940",
+          "section-0941",
+          "section-0942",
+          "section-0943",
+          "section-0944",
+          "section-0945",
+          "section-0947",
+          "section-0948",
+          "section-0949",
+          "section-0950",
+          "section-0951",
+          "section-0956",
+          "section-0957",
+          "section-0958",
+          "section-0959",
+          "section-0960",
+          "section-0962",
+          "section-0967",
+          "section-0968",
+          "section-0969",
+          "section-0972",
+          "section-0973",
+          "section-0974",
+          "section-0975",
+          "section-0976",
+          "section-0977",
+          "section-0978",
+          "section-0981",
+          "section-0982",
+          "section-0983",
+          "section-0984",
+          "section-0985",
+          "section-0986",
+          "section-0987",
+          "section-0993",
+          "section-0994",
+          "section-0995",
+          "section-0996",
+          "section-0997",
+          "section-0998",
+          "section-0999",
+          "section-1000",
+          "section-1001",
+          "section-1002",
+          "section-1003",
+          "section-1004",
+          "section-1005",
+          "section-1006",
+          "section-1007",
+          "section-1008",
+          "section-1009",
+          "section-1010",
+          "section-1011",
+          "section-1012",
+          "section-1013",
+          "section-1014",
+          "section-1015",
+          "section-1016",
+          "section-1017",
+          "section-1018",
+          "section-1019",
+          "section-1020",
+          "section-1023",
+          "section-1024",
+          "section-1028",
+          "section-1031",
+          "section-1033",
+          "section-1034",
+          "section-1035",
+          "section-1039",
+          "section-1040",
+          "section-1041",
+          "section-1044",
+          "section-1045",
+          "section-1048",
+          "section-1052",
+          "section-1053",
+          "section-1054",
+          "section-1055",
+          "section-1056",
+          "section-1057",
+          "section-1058",
+          "section-1059",
+          "section-1066",
+          "section-1067",
+          "section-1068",
+          "section-1069",
+          "section-1070",
+          "section-1071",
+          "section-1072",
+          "section-1078",
+          "section-1079",
+          "section-1080",
+          "section-1081",
+          "section-1082",
+          "section-1083",
+          "section-1084",
+          "section-1085",
+          "section-1086",
+          "section-1087",
+          "section-1088",
+          "section-1089",
+          "section-1090",
+          "section-1091",
+          "section-1092",
+          "section-1096",
+          "section-1100",
+          "section-1101",
+          "section-1102",
+          "section-1103",
+          "section-1104",
+          "section-1108",
+          "section-1111",
+          "section-1112",
+          "section-1113",
+          "section-1114",
+          "section-1115",
+          "section-1116",
+          "section-1117",
+          "section-1118",
+          "section-1119",
+          "section-1120",
+          "section-1121",
+          "section-1122",
+          "section-1123",
+          "section-1124",
+          "section-1125",
+          "section-1126",
+          "section-1127",
+          "section-1128",
+          "section-1129",
+          "section-1130",
+          "section-1131",
+          "section-1132",
+          "section-1133",
+          "section-1134",
+          "section-1135",
+          "section-1136",
+          "section-1137",
+          "section-1138",
+          "section-1139",
+          "section-1148",
+          "section-1152",
+          "section-1153",
+          "section-1154",
+          "section-1155",
+          "section-1158",
+          "section-1159",
+          "section-1160",
+          "section-1161",
+          "section-1162",
+          "section-1163",
+          "section-1164",
+          "section-1165",
+          "section-1168",
+          "section-1169",
+          "section-1170",
+          "section-1171",
+          "section-1172",
+          "section-1173",
+          "section-1174",
+          "section-1175",
+          "section-1176",
+          "section-1177",
+          "section-1180",
+          "section-1181",
+          "section-1182",
+          "section-1187",
+          "section-1188",
+          "section-1189",
+          "section-1190",
+          "section-1195",
+          "section-1197",
+          "section-1204",
+          "section-1211",
+          "section-1219",
+          "section-1223",
+          "section-1229",
+          "section-1230",
+          "section-1231",
+          "section-1232",
+          "section-1233",
+          "section-1234",
+          "section-1235"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-0af92fca3d7d365bd12c8f7f:workpaper:extract",
+        "request_hash": "f8b08fadad85d477035560cde1dcaf82264925bc4c494a529cd30cfc6ee800c7",
+        "response_hash": "1d6cb317fd54209f5dd7b90bf41a08371f8fa21d5fe1833a77d54211d5c8e88d",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 10955,
+          "output_tokens": 42922,
+          "total_tokens": 53877
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0026",
+          "section-0041",
+          "section-0054",
+          "section-0063",
+          "section-0069",
+          "section-0070",
+          "section-0075"
+        ],
+        "physical_pages": [
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    "quality_review": null,
+    "standardization_notes": []
+  },
+  "workpaper_packet": {
+    "report": {
+      "instrument_id": "603183.SH",
+      "report_id": "asset_3bf44b9146a7c8ea6a77f348c95e5ce9",
+      "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-17T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0026",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "七、 近三年主要会计数据和财务指标"
+          ],
+          "start_page": 6,
+          "end_page": 7,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        },
+        {
+          "section_id": "section-0041",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "start_page": 9,
+          "end_page": 11,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        },
+        {
+          "section_id": "section-0054",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "start_page": 12,
+          "end_page": 13,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        },
+        {
+          "section_id": "section-0063",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "start_page": 14,
+          "end_page": 14,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        },
+        {
+          "section_id": "section-0069",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分产品情况"
+          ],
+          "start_page": 14,
+          "end_page": 15,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        },
+        {
+          "section_id": "section-0070",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分地区情况"
+          ],
+          "start_page": 15,
+          "end_page": 15,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        },
+        {
+          "section_id": "section-0075",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "分产品情况"
+          ],
+          "start_page": 16,
+          "end_page": 17,
+          "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。"
+        }
+      ],
+      "unread_or_deferred": [
+        "行业格局与趋势、核心竞争力等背景性章节：与已选经营和收入数据重叠，非解释本期业务结构所必需。",
+        "公司治理、董事薪酬、利润分配政策等章节：不属于业务、产品与收入主权重分析范围。",
+        "财务报告附注中的会计政策、金融工具、资产减值等细节：主营分产品/地区及利润表变动表已覆盖主要经营口径，附注仅在需要审计级明细时再补充。",
+        "未来发展战略与经营计划章节：偏前瞻性规划，对本期已实现业务与收入结构的解释力弱于已选经营章节。"
+      ],
+      "selection_rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。",
+      "stop_reason": "已覆盖业务与产品用途、经营模式、收入规模与分产品/分地区构成、成本及本期经营变化，足以支持公司经营与收入主权重分析；继续扩展至行业背景、治理细节或审计附注的边际信息有限。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第二节 公司简介和主要财务指标",
+          "七、 近三年主要会计数据和财务指标"
+        ],
+        "physical_pages": [
+          6
+        ],
+        "source_spans": [
+          {
+            "page": 6,
+            "start": 2282,
+            "end": 2963,
+            "quote": "七、    近三年主要会计数据和财务指标\n\n(一)   主要会计数据\n                                                                               单位：元       币种：人民币\n    主要会计数据                     2025年               2024年           本期比上年同期                  2023年\n                                                                       增减(%)\n营业收入                        792,672,556.16      907,505,674.80                -12.65     892,245,414.48\n利润总额                         42,117,751.38       90,219,419.07                -53.32     149,274,873.84\n归属于上市公司股东                      7,305,952.17      60,292,232.62                -87.88     112,121,577.58\n的净利润\n\n\n                                                 6 /193"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第二节 公司简介和主要财务指标",
+          "七、 近三年主要会计数据和财务指标"
+        ],
+        "physical_pages": [
+          7
+        ],
+        "source_spans": [
+          {
+            "page": 7,
+            "start": 0,
+            "end": 1802,
+            "quote": "                            苏州市建筑科学研究院集团股份有限公司2025                           年年度报告\n\n\n归属于上市公司股东\n的扣除非经常性损益                         6,424,998.20         63,696,559.63                    -89.91      108,625,643.92\n的净利润\n经营活动产生的现金                      105,432,846.76         106,923,805.49                     -1.39        75,728,637.29\n流量净额\n                                  2025年末                2024年末             本期末比上年同                    2023年末\n                                                                           期末增减（%）\n归属于上市公司股东                    1,601,810,029.09       1,604,030,035.89                     -0.14    1,578,645,862.88\n的净资产\n总资产                          2,309,606,092.79       2,285,419,823.09                      1.06    2,134,688,361.32\n(二)    主要财务指标\n\n           主要财务指标                             2025年              2024年          本期比上年同                   2023年\n                                                                                  期增减(%)\n基本每股收益（元／股）                                           0.01              0.12              -91.67                 0.22\n稀释每股收益（元／股）                                           0.01              0.12              -91.67                 0.22\n扣除非经常性损益后的基本每股                                        0.01              0.13              -92.31                 0.22\n收益（元／股）\n加权平均净资产收益率（%）                                         0.46              3.78     减少3.32个百                        7.36\n                                                                                           分点\n扣除非经常性损益后的加权平均                                        0.40              3.99     减少3.59个百                        7.13\n净资产收益率（%）                                                                                  分点\n报告期末公司前三年主要会计数据和财务指标的说明\n□适用      √不适用\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          9
+        ],
+        "source_spans": [
+          {
+            "page": 9,
+            "start": 1376,
+            "end": 2055,
+            "quote": "一、报告期内公司从事的业务情况\n\n      报告期内，公司主营业务未发生重大变化。公司经过多年发展，公司业务逐渐发展成建筑专\n 业技术服务和检验检测两条产业链。具体业务范围包含建筑服务领域从设计咨询到工程检测、工\n\n 程监理、项目管理、全过程咨询、绿色建筑、建筑节能、建筑领域碳中和技术服务、职业培训、\n 城市更新、防水供材与施工一体化等。以及检验检测领域以工程检测为基础，逐渐拓展至环境检\n\n 测、洁净检测、计量校准和产品检测服务。\n     1、工程技术服务\n\n     （1）工程检测\n     工程质量检测是指为新建、在建的建设工程，包括与建筑物有关的地基、建筑材料、施工工\n 艺、建筑结构等，提供全方位的质量和性能检测、安全和可靠性鉴定，并出具具有法律效力的检\n\n 测鉴定报告。近几年建筑市场逐渐走向存量时代，公司进一步拓展了房屋安全鉴定、安全排查、\n 城市体检、TIS       咨询等业务，把检测与咨询等业务逐渐从新建向建筑全生命周期延伸，不断拓展\n\n 新的业务增长点。\n     公司的检测业务主要由子公司苏州检测中心、吴江检测中心、太仓检测中心、中测行、凝诚\n 检测、宏达检测、东南检测、求正检测、宏业检测承担。拥有的资质较为齐全，如建设工程质量\n\n 检测机构资质证书、检验检测机构资质认定证书、中国合格评定国家认可委员会实验室认可机构、\n 中国合格评定国家认可委员会检验机构认可机构、工程勘察专业类（岩土工程）甲级、交通部公\n\n\n                                              9 /193"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          10
+        ],
+        "source_spans": [
+          {
+            "page": 10,
+            "start": 0,
+            "end": 1424,
+            "quote": "                    苏州市建筑科学研究院集团股份有限公司2025             年年度报告\n\n\n路水运工程试验检测机构（公路工程综合甲级、水运工程材料甲级、水运工程结构（地基）甲级、\n\n公路工程桥梁隧道专项           ）、水利部水利工程质量检测单位资质、江苏省司法厅司法鉴定机构（微\n量鉴定）、国家测绘地理信息局测绘资质、中国气象局雷电防护装置检测资质、人防工程防护设\n\n备质量检测机构资质、消防设施维护保养检测/消防安全评估资质、特种设备检验检测机构（房屋\n建筑和市政工程工地起重机械）、江苏省民用建筑能效测评机构综合一级                                 、江苏省装配式建筑检\n\n测机构资质、上海市建设工程检测机构评估资质、上海市排水管道养护维修企业作业资质、上海\n市节能服务业合同能源管理服务企业登记、建材产品认证机构等，业务可涉及房建、市政、道路、\n桥梁、轨道交通、水利、水运等多个方面。\n\n    （2）工程专业施工\n    公司的专业施工主要包括建研城市和建筑防水。\n\n    ①公司的结构加固、老旧小区改造、增设电梯、智慧城市等业务主要由全资子公司建研城市\n承担。建研城市公司致力于成为专业领先的一站式城市服务商，业务聚焦于城市更新与城乡融合\n领域，重点发展既有建筑改造与修复保护、城市生态修复与乡村振兴、闲置产业盘活与升级、建\n\n筑信息化技术研发、智慧城市等产业，为城市化建设从增量开发转型为存量改造提供系统性的解\n决方案。\n\n    ②公司的建筑防水业务主要由全资子公司建筑防水承担。建筑防水成立于                                 1987年，是苏州市\n最早的专业性建筑防水公司之一，主要从事建筑防水等施工业务。\n\n    （3）工程设计\n    公司的设计业务主要由子公司建工设计承担。建工设计主要从事建筑设计等工程技术服务，\n具有建筑行业（建筑工程）甲级、风景园林乙级资质。建筑设计是公司的核心业务,业务范围涵盖\n\n公共建筑设计、居住建筑设计、工业与研发建筑设计、园林景观设计、装饰设计等各类建筑设计\n业务。近年来，公司在建筑            BIM 设计、绿色建筑设计与咨询、城市更新改造、全过程咨询等方面\n\n都进行了布局，逐步形成自身的核心竞争优势。\n    （4）工程监理\n\n    工程监理是指监理单位受建设单位委托，根据法律法规、工程建设标准、工程设计文件及合\n同，在施工阶段对建设工程质量、造价、进度进行控制管理，对合同、信息进行管理，对工程建\n设相关方的关系进行协调，并履行建设工程安全生产管理法定职责的服务活动。公司的监理业务\n\n主要由子公司建筑监理承担。建筑监理拥有房屋建筑工程甲级、市政公用工程甲级、化工石油乙\n级、通信工程乙级、机电安装工程乙级、农林工程乙级、水利水电工程乙级、公路工程乙级，可\n\n以开展监理（公共建筑、住宅、厂房、市政、通信、化工石油、机电安装、轨道交通）、全过程\n咨询、项目管理、招标代理、造价咨询、BIM                   技术咨询、第三方安全咨询业务。\n\n    （5）其他技术服务\n    公司的其他工程技术服务主要包括建筑节能、建科培训、工程咨询等。\n\n\n\n\n                                       10/193"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "source_spans": [
+          {
+            "page": 11,
+            "start": 0,
+            "end": 1286,
+            "quote": "                    苏州市建筑科学研究院集团股份有限公司2025              年年度报告\n\n\n    建筑节能是指在工程建设项目的勘察、设计、施工、验收、维修、养护、拆除等建设活动全\n\n过程中，通过可持续的低碳解决方案（节能评估、超低能耗建筑咨询、能耗分项计量、节能诊断、\n节能改造等），提高能源资源利用效率，降低建筑用能需求，推动可再生能源利用，从而实现节\n\n能降碳，助力双碳目标的实现。建筑节能是关系到我国建设低碳经济、完成节能减排目标、保持\n经济可持续发展的重要环节。\n\n    工程咨询是指遵循独立、科学、公正的原则，运用工程技术、科学技术、经济管理和法律法\n规等多学科的知识和经验，为政府部门、项目业主及其他客户的工程项目决策和管理提供咨询活\n动的智力服务。公司的工程咨询业务包括全过程工程咨询、前期咨询、招标代理、项目管理、工\n\n程监理、工程造价咨询、第三方安全服务、BIM                    项目管理、行业发展政策研究与咨询、固定资产\n投资项目节能评估和审查等工作。\n\n    公司设有建科培训，主要从事建设行业技术岗位培训工作，是江苏省建筑产业现代示范基地、\n工程质量检测人员上岗证实操考核基地、苏州市高技能人才培训基地。建科培训自创办以来，为\n社会培养了大量建筑行业的专业技能人才。\n\n    2、新型建筑材料生产销售\n    公司的新型建筑材料生产、销售主要由子公司姑苏建材承接。姑苏建材先后推出了“姑苏”、\n\n“南方姑苏”、“凡柯特”、“苏城”、“苏研”等系列品牌的产品，包括防水卷材、防水涂料、\n保温材料、修缮维护材料、装饰材料等近百种建筑材料，广泛适用于工业与民用建筑、隧道、地\n\n铁、管廊、交通工程等场合。姑苏建材是高新技术企业，设有江苏省高性能建筑材料工程技术研\n究中心、建筑防水行业标准化实验室，现有授权发明专利                          20 余项，高新技术产品          10余项。企业\n先后通过    ISO9001 质量管理体系、ISO45001        职业健康安全管理体系、ISO14001            环境管理体系、\n\nISO50001能源管理体系，并获得中国绿色产品、中国绿色建材、苏州制造等重量级认证。同时荣\n获有“中国著名品牌”、“全国质量保证放心产品”、“江苏省质量管理先进企业”等十余项殊\n\n荣。\n    3、计量校准\n\n    计量校准服务是通过科学方法对各种测量仪器、设备或系统进行量值传递，确保其测量结果\n的准确性、可靠性和可追溯性，为产品质量、科学研究和贸易公平提供底层保障，是现代化生产\n和科研的“隐形基石”。\n\n    业务主要由子公司华维检测承担，拥有市场监督管理局建标证书、检验检测机构资质认定证\n书、中国合格评定国家认可委员会校准机构认可证书。业务可涉及房建、市政、道路、桥梁、轨\n\n道交通、水利、水运、医药、工业制造等多个行业。\n\n报告期内公司新增重要非主营业务的说明\n□适用    √不适用\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "三、经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "source_spans": [
+          {
+            "page": 12,
+            "start": 1041,
+            "end": 1408,
+            "quote": "三、经营情况讨论与分析\n    2025年，国内经济环境复杂，市场竞争进一步白热化，在种种不利情况下，公司体现定力，\n\n保持经营稳定，经营韧性凸显。相关工作如下：\n    1、主业周期波动，态势相对稳定。本年度公司经营业绩呈现结构性波动特征，营业收入较上\n\n一年度略有下降，受市场环境变化、行业竞争加剧以及部分项目周期调整等多重因素影响，利润\n指标下降幅度较为明显。不过值得肯定的是，公司经营性现金流始终保持稳定态势，通过优化资\n金管理、严控成本费用、保障回款效率等举措，有效筑牢了资金安全防线。整体来看，公司核心\n\n业务运营平稳，核心客户群体稳固，资产结构保持健康，整体发展基础依然牢靠，具备抵御市场\n风险、实现后续稳步回升的坚实底气。\n\n                                       12 /193"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "三、经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "source_spans": [
+          {
+            "page": 13,
+            "start": 0,
+            "end": 362,
+            "quote": "                    苏州市建筑科学研究院集团股份有限公司2025              年年度报告\n\n\n    2、核心竞争能力持续提升。一方面，持续拓展资质与能力。中测行水利资质升级为“三甲一\n\n乙”提升水利设施检测能力；苏州检测中心                    CMA  扩项并取得公路检测相关资质；华维检测检测\n能力在工程、医药、新能源领域取得突破等等。资质的获取与升级为后续市场拓展业务承接提供\n\n坚实基础。一方面，开展了持续的科研创新工作。苏州检测中心牵头成立苏州市工程质量检测具\n身智能创新联合体；苏州市、相城区两级智慧运维概念验证中心获批。智慧检测试验室的研究工\n\n作持续推进。一方面，加强市场开拓和业务拓展。陆续中标了苏州北站枢纽、上海东站等代表性\n项目，夯实发展根基。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "五、报告期内主要经营情况"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "source_spans": [
+          {
+            "page": 14,
+            "start": 271,
+            "end": 1903,
+            "quote": "五、报告期内主要经营情况\n     报告期内公司主营业务未发生明显变化。\n(一)   主营业务分析\n\n1、   利润表及现金流量表相关科目变动分析表\n\n                                                                               单位：元        币种：人民币\n              科目                             本期数                   上年同期数                变动比例（%）\n营业收入                                        792,672,556.16          907,505,674.80                  -12.65\n营业成本                                        394,123,803.85          467,973,415.06                  -15.78\n销售费用                                         39,503,949.60           40,704,045.68                   -2.95\n管理费用                                        211,290,826.10          197,833,825.06                    6.80\n财务费用                                           3,195,389.85               55,139.64              5,695.09\n研发费用                                         57,621,479.01           60,997,851.80                   -5.54\n经营活动产生的现金流量净额                               105,432,846.76          106,923,805.49                   -1.39\n投资活动产生的现金流量净额                              -151,647,630.18         -183,578,580.40\n筹资活动产生的现金流量净额                                  2,762,298.65          66,404,134.05                  -95.84\n营业收入变动原因说明：经济与行业环境影响，营业收入有所下降\n营业成本变动原因说明：主要受营业收入下降影响\n财务费用变动原因说明：银行借款增多\n投资活动产生的现金流量净额变动原因说明：主要是同比投资支出中取得子公司支付大幅减少\n筹资活动产生的现金流量净额变动原因说明：主要是同比银行借款净流入减少\n本期公司业务类型、利润构成或利润来源发生重大变动的详细说明\n□适用     √不适用\n2、   收入和成本分析\n\n√适用     □不适用\n公司   2025  年度主营业务分行业、分产品、分地区情况分析如下：\n(1).  主营业务分行业、分产品、分地区、分销售模式情况\n\n                                                                               单位：元        币种：人民币\n                                         "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "主营业务分产品情况"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "source_spans": [
+          {
+            "page": 14,
+            "start": 2655,
+            "end": 2723,
+            "quote": "主营业务分产品情况\n\n\n                                                 14 /193"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "主营业务分产品情况"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 0,
+            "end": 1896,
+            "quote": "                             苏州市建筑科学研究院集团股份有限公司2025                             年年度报告\n\n\n                                                       毛利率           营业收入比               营业成本比              毛利率比上\n分产品            营业收入                 营业成本                （%）            上年增减               上年增减             年增减（%）\n                                                                        （%）                 （%）\n工程检         586,380,723.68       261,738,879.89            55.36               -8.57              -6.70    减少     0.89  个\n测                                                                                                                 百分点\n工程专          16,888,530.18        22,965,654.14           -35.98             -40.90              -26.57      减少     26.53\n业施工                                                                                                            个百分点\n工程监          58,789,384.16        25,601,144.49            56.45               -9.79               3.87    减少     5.73  个\n理                                                                                                                 百分点\n工程设          35,140,269.64        13,923,311.69            60.38             -63.39              -80.66      增加     35.41\n计                                                                                                              个百分点\n其他技          26,928,561.72        12,264,964.12            54.45              77.55               72.20    增加     1.41  个\n术服务                                                                                                               百分点\n商品销          64,312,283.90        56,195,653.28            12.62              12.16               10.08    增加     1.65  个\n售                                                                                                                 百分点\n                                                "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "主营业务分地区情况"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 1896,
+            "end": 3120,
+            "quote": "主营业务分地区情况\n                                                       毛利率           营业收入比               营业成本比              毛利率比上\n分地区            营业收入                 营业成本                （%）            上年增减               上年增减             年增减（%）\n                                                                        （%）                 （%）\n国内业         788,439,753.28       392,689,607.61            50.19             -12.74              -15.85              1.84\n务\n(2).   产销量情况分析表\n√适用       □不适用\n 主\n 要       单         生产量                销售量              库存量            生产量比上              销售量比上             库存量比上\n 产       位                                                           年增减（%）             年增减（%）             年增减（%）\n 品\n防\n水       千       5,057,540.90      5,138,378.00       113,397.84                -1.17              -0.88            -41.62\n涂       克\n料\n防       平\n水       方       2,665,390.00      2,716,734.40        91,215.94               30.47              34.73             -36.02\n卷       米\n材\n(3).   重大采购合同、重大销售合同的履行情况\n\n□适用       √不适用\n(4).   成本分析表\n\n                                                                                         单位：万元           币种：人民币\n                                                      "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0012",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "分产品情况"
+        ],
+        "physical_pages": [
+          16
+        ],
+        "source_spans": [
+          {
+            "page": 16,
+            "start": 1603,
+            "end": 3536,
+            "quote": "分产品情况\n 分产        成本构成项                           本期占总           上年同期             上年同期             本期金额较               情况\n  品              目          本期金额           成本比例              金额            占总成本             上年同期变               说明\n                                               (%)                         比例(%)            动比例(%)\n工程         人工成本、            26,173.89           66.65      28,054.97             60.12               -6.70\n检测         配合费等\n工程         人工成本等              2,560.11            6.52       2,464.74             5.28                3.87\n监理\n工程         人工成本、                                                                                              业务\n施工         材料费、劳              2,296.57            5.85       3,127.38             6.70              -26.57    量减\n           务费等                                                                                                少\n工程                                                                                                            业务\n设计         人工成本等              1,392.33            3.55       7,200.63            15.43              -80.66    量减\n                                                                                                              少\n其他         人工成本、                                                                                              业务\n技术         劳务费等               1,226.50            3.12         712.25             1.53               72.20    量增\n服务                                                                                                            加\n商品         人工成本、              5,619.57          14.31        5,104.93            10.94               10.08\n销售         材料费等\n(5).   报告期主要子公司股权变动导致合并范围变化\n□适用      √不适用\n(6).   公司报告期内业务、产品或服务发生重大变化或调整有关情况\n□适用      √不适用\n(7).   主要销售客户及主要供应商情况\n属于同一控制人控制的客户或供应商视为同一客户或供应商合并列示，受同一国有资产管理机构\n实际控制的除外。\n\n                                                       16 /193"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0013",
+        "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "分产品情况"
+        ],
+        "physical_pages": [
+          17
+        ],
+        "source_spans": [
+          {
+            "page": 17,
+            "start": 0,
+            "end": 484,
+            "quote": "                      苏州市建筑科学研究院集团股份有限公司2025                 年年度报告\n\n\n下列客户及供应商信息按照同一控制口径合并计算列示的情况说明\n    前五名销售中合并列示情况如下：苏州吴中经开国有资产投资发展有限公司（包含关联企业\n苏州东吴科技产业投资发展有限公司、苏州吴中滨湖新城科技发展有限公司、苏州吴中生物医药\n\n产业发展有限公司、苏州市吴中建业发展有限公司、苏州吴中国太发展有限公司等                                             19家企业）、\n上海城投（集团）有限公司（包含关联企业上海沪申高速公路建设发展有限公司、上海申通地铁\n\n建设集团有限公司、上海市合流工程监理有限公司、上海申通地铁集团有限公司、上海城建物资\n有限公司等      15 家企业）、苏州高新区交发产业投资发展有限公司（包含关联企业苏州高新检测有\n限公司、苏州狮山广场发展有限公司）、苏州高铁枢纽投资开发有限公司（包含关联企业苏州高\n\n铁枢纽投资开发有限公司、苏州融旭置业有限公司）。\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1",
+    "limitations": []
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-0af92fca3d7d365bd12c8f7f:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "de142167f5bc1e9c0e787085053c4e5d454a13c6bf8faeee711cb10897b82861",
+      "response_hash": "0ffc7990d00d3db3e747a601175a7f031bb023fa90eadf8afa792188dd77cacd",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0026\",\"section-0041\",\"section-0054\",\"section-0063\",\"section-0069\",\"section-0070\",\"section-0075\"],\"rationale\":\"选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。\",\"stop_reason\":\"已覆盖业务与产品用途、经营模式、收入规模与分产品/分地区构成、成本及本期经营变化，足以支持公司经营与收入主权重分析；继续扩展至行业背景、治理细节或审计附注的边际信息有限。\",\"deferred\":[\"行业格局与趋势、核心竞争力等背景性章节：与已选经营和收入数据重叠，非解释本期业务结构所必需。\",\"公司治理、董事薪酬、利润分配政策等章节：不属于业务、产品与收入主权重分析范围。\",\"财务报告附注中的会计政策、金融工具、资产减值等细节：主营分产品/地区及利润表变动表已覆盖主要经营口径，附注仅在需要审计级明细时再补充。\",\"未来发展战略与经营计划章节：偏前瞻性规划，对本期已实现业务与收入结构的解释力弱于已选经营章节。\"]}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0026",
+          "section-0041",
+          "section-0054",
+          "section-0063",
+          "section-0069",
+          "section-0070",
+          "section-0075"
+        ],
+        "rationale": "选取公司近三年主要会计数据与财务指标，用于建立收入、利润和资产规模基线；选取“报告期内公司从事的业务情况”，完整覆盖工程技术服务、新型建筑材料、计量校准等产品/服务及经营模式；选取“经营情况讨论与分析”和“报告期内主要经营情况”，补充经营态势、利润表及现金流相关变化；选取主营业务分产品、分地区和分产品明细表，直接呈现收入构成、区域分布及成本/毛利信息。上述章节均为经营与收入主权重相关的实质内容，未选纯行业背景、泛化竞争力、治理薪酬及财务报告附注等非必要扩展。",
+        "stop_reason": "已覆盖业务与产品用途、经营模式、收入规模与分产品/分地区构成、成本及本期经营变化，足以支持公司经营与收入主权重分析；继续扩展至行业背景、治理细节或审计附注的边际信息有限。",
+        "deferred": [
+          "行业格局与趋势、核心竞争力等背景性章节：与已选经营和收入数据重叠，非解释本期业务结构所必需。",
+          "公司治理、董事薪酬、利润分配政策等章节：不属于业务、产品与收入主权重分析范围。",
+          "财务报告附注中的会计政策、金融工具、资产减值等细节：主营分产品/地区及利润表变动表已覆盖主要经营口径，附注仅在需要审计级明细时再补充。",
+          "未来发展战略与经营计划章节：偏前瞻性规划，对本期已实现业务与收入结构的解释力弱于已选经营章节。"
+        ]
+      },
+      "usage": {
+        "input_tokens": 22005,
+        "output_tokens": 7412,
+        "total_tokens": 29417
+      }
+    },
+    {
+      "request_id": "bp-work-0af92fca3d7d365bd12c8f7f:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "f8b08fadad85d477035560cde1dcaf82264925bc4c494a529cd30cfc6ee800c7",
+      "response_hash": "1d6cb317fd54209f5dd7b90bf41a08371f8fa21d5fe1833a77d54211d5c8e88d",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"schema_version\": \"company_profile_workpaper_draft.v1\",\n  \"elements\": {\n    \"business_structure\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"bs-1\",\n          \"text\": \"公司业务形成建筑专业技术服务和检验检测两条产业链；建筑专业技术服务覆盖从设计咨询到工程检测、工程监理、项目管理、全过程咨询、绿色建筑、建筑节能、建筑领域碳中和技术服务、职业培训、城市更新、防水供材与施工一体化等，检验检测以工程检测为基础，拓展至环境检测、洁净检测、计量校准和产品检测服务。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\"\n          ]\n        },\n        {\n          \"fact_id\": \"bs-2\",\n          \"text\": \"工程检测业务主要由苏州检测中心、吴江检测中心、太仓检测中心、中测行、凝诚检测、宏达检测、东南检测、求正检测、宏业检测等子公司承担；工程专业施工主要由建研城市和建筑防水承担，工程设计主要由建工设计承担，工程监理主要由建筑监理承担。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0004\"\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"各业务板块的完整组织层级和全部子公司清单未获取成功；仅保留源文列示的主要业务载体。\"\n      ]\n    },\n    \"products_services\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"ps-1\",\n          \"text\": \"工程检测为新建、在建建设工程的地基、建筑材料、施工工艺、建筑结构等提供质量和性能检测、安全和可靠性鉴定，并出具具有法律效力的检测鉴定报告；业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运等多个方面，并向房屋安全鉴定、安全排查、城市体检、TIS咨询等建筑全生命周期服务延伸。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0004\"\n          ]\n        },\n        {\n          \"fact_id\": \"ps-2\",\n          \"text\": \"工程专业施工包括建研城市承担的结构加固、老旧小区改造、增设电梯、智慧城市等业务，以及建筑防水承担的建筑防水施工业务；建研城市聚焦城市更新与城乡融合，提供既有建筑改造与修复保护、城市生态修复与乡村振兴、闲置产业盘活与升级、建筑信息化技术研发、智慧城市等解决方案。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0004\"\n          ]\n        },\n        {\n          \"fact_id\": \"ps-3\",\n          \"text\": \"工程设计主要由建工设计承担，具有建筑行业（建筑工程）甲级、风景园林乙级资质，业务涵盖公共建筑设计、居住建筑设计、工业与研发建筑设计、园林景观设计、装饰设计等，并在建筑BIM设计、绿色建筑设计与咨询、城市更新改造、全过程咨询等方面布局。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0004\"\n          ]\n        },\n        {\n          \"fact_id\": \"ps-4\",\n          \"text\": \"工程监理主要由建筑监理承担，受建设单位委托，在施工阶段对建设工程质量、造价、进度进行控制管理，对合同、信息进行管理，协调工程建设相关方关系，并履行建设工程安全生产管理法定职责；服务包括监理、全过程咨询、项目管理、招标代理、造价咨询、BIM技术咨询、第三方安全咨询等。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0004\"\n          ]\n        },\n        {\n          \"fact_id\": \"ps-5\",\n          \"text\": \"其他工程技术服务主要包括建筑节能、建科培训、工程咨询等；建筑节能提供节能评估、超低能耗建筑咨询、能耗分项计量、节能诊断、节能改造等低碳解决方案，工程咨询为政府部门、项目业主及其他客户提供全过程工程咨询、前期咨询、招标代理、项目管理、工程造价咨询、第三方安全服务、BIM项目管理、行业发展政策研究与咨询、固定资产投资项目节能评估和审查等服务，建科培训从事建设行业技术岗位培训。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0004\",\n            \"source-0005\"\n          ]\n        },\n        {\n          \"fact_id\": \"ps-6\",\n          \"text\": \"新型建筑材料生产销售主要由子公司姑苏建材承接，推出‘姑苏’、‘南方姑苏’、‘凡柯特’、‘苏城’、‘苏研’等品牌，产品包括防水卷材、防水涂料、保温材料、修缮维护材料、装饰材料等多种建筑材料，广泛适用于工业与民用建筑、隧道、地铁、管廊、交通工程等场合。\",\n          \"subject_scope\": \"named_subsidiary\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0005\"\n          ]\n        },\n        {\n          \"fact_id\": \"ps-7\",\n          \"text\": \"计量校准服务由子公司华维检测承担，通过对各种测量仪器、设备或系统进行量值传递，确保测量结果的准确性、可靠性和可追溯性；业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运、医药、工业制造等多个行业。\",\n          \"subject_scope\": \"named_subsidiary\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0005\"\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"全部检测资质和产品子类未逐一列示；仅保留主要业务、代表性服务与产品。\"\n      ]\n    },\n    \"revenue_model\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"rm-1\",\n          \"text\": \"公司通过工程检测、工程专业施工、工程设计、工程监理、其他技术服务等工程技术服务取得收入；新型建筑材料由姑苏建材生产销售防水卷材、防水涂料、保温材料等产品，分产品收入表列示‘商品销售’类别；计量校准由华维检测提供仪器设备校准服务。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0004\",\n            \"source-0005\",\n            \"source-0010\"\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"各业务具体收费模式、单价或结算条款未获取成功；仅保留业务收入类别和主要服务方式。\"\n      ]\n    },\n    \"scale_and_mix\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"sm-1\",\n          \"text\": \"2025年公司营业收入为792,672,556.16元，较上年同期下降12.65%。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\",\n            \"source-0008\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"营业收入\",\n              \"raw_value\": \"792,672,556.16\",\n              \"value\": \"792672556.16\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"营业收入同比\",\n              \"raw_value\": \"-12.65\",\n              \"value\": \"-12.65\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"上年同期\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"sm-2\",\n          \"text\": \"2025年归属于上市公司股东的净利润为7,305,952.17元，较上年同期下降87.88%。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"归属于上市公司股东的净利润\",\n              \"raw_value\": \"7,305,952.17\",\n              \"value\": \"7305952.17\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"归属于上市公司股东的净利润同比\",\n              \"raw_value\": \"-87.88\",\n              \"value\": \"-87.88\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"上年同期\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"sm-3\",\n          \"text\": \"工程检测业务2025年营业收入586,380,723.68元，营业成本261,738,879.89元，毛利率55.36%，营业收入同比下降8.57%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0008\",\n            \"source-0010\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"工程检测营业收入\",\n              \"raw_value\": \"586,380,723.68\",\n              \"value\": \"586380723.68\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"工程检测营业成本\",\n              \"raw_value\": \"261,738,879.89\",\n              \"value\": \"261738879.89\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"工程检测毛利率\",\n              \"raw_value\": \"55.36\",\n              \"value\": \"55.36\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"工程检测营业收入同比\",\n              \"raw_value\": \"-8.57\",\n              \"value\": \"-8.57\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"上年同期\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"sm-4\",\n          \"text\": \"工程专业施工业务2025年营业收入16,888,530.18元，营业成本22,965,654.14元，毛利率-35.98%，营业收入同比下降40.90%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0008\",\n            \"source-0010\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"工程专业施工营业收入\",\n              \"raw_value\": \"16,888,530.18\",\n              \"value\": \"16888530.18\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"工程专业施工营业成本\",\n              \"raw_value\": \"22,965,654.14\",\n              \"value\": \"22965654.14\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"工程专业施工毛利率\",\n              \"raw_value\": \"-35.98\",\n              \"value\": \"-35.98\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"工程专业施工营业收入同比\",\n              \"raw_value\": \"-40.90\",\n              \"value\": \"-40.90\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"上年同期\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"sm-5\",\n          \"text\": \"工程监理业务2025年营业收入58,789,384.16元，营业成本25,601,144.49元，毛利率56.45%，营业收入同比下降9.79%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0008\",\n            \"source-0010\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"工程监理营业收入\",\n              \"raw_value\": \"58,789,384.16\",\n              \"value\": \"58789384.16\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"工程监理营业成本\",\n              \"raw_value\": \"25,601,144.49\",\n              \"value\": \"25601144.49\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"工程监理毛利率\",\n              \"raw_value\": \"56.45\",\n              \"value\": \"56.45\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"工程监理营业收入同比\",\n              \"raw_value\": \"-9.79\",\n              \"value\": \"-9.79\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"上年同期\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"sm-6\",\n          \"text\": \"工程设计业务2025年营业收入35,140,269.64元，营业成本13,923,311.69元，毛利率60.38%，营业收入同比下降63.39%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0008\",\n            \"source-0010\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"工程设计营业收入\",\n              \"raw_value\": \"35,140,269.64\",\n              \"value\": \"35140269.64\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"工程设计营业成本\",\n              \"raw_value\": \"13,923,311.69\",\n              \"value\": \"13923311.69\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"工程设计毛利率\",\n              \"raw_value\": \"60.38\",\n              \"value\": \"60.38\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"工程设计营业收入同比\",\n              \"raw_value\": \"-63.39\",\n              \"value\": \"-63.39\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"上年同期\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"sm-7\",\n          \"text\": \"其他技术服务业务2025年营业收入26,928,561.72元，营业成本12,264,964.12元，毛利率54.45%，营业收入同比增长77.55%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0008\",\n            \"source-0010\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"其他技术服务营业收入\",\n              \"raw_value\": \"26,928,561.72\",\n              \"value\": \"26928561.72\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"其他技术服务营业成本\",\n              \"raw_value\": \"12,264,964.12\",\n              \"value\": \"12264964.12\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"其他技术服务毛利率\",\n              \"raw_value\": \"54.45\",\n              \"value\": \"54.45\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"其他技术服务营业收入同比\",\n              \"raw_value\": \"77.55\",\n              \"value\": \"77.55\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"上年同期\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"sm-8\",\n          \"text\": \"商品销售业务2025年营业收入64,312,283.90元，营业成本56,195,653.28元，毛利率12.62%，营业收入同比增长12.16%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0008\",\n            \"source-0010\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"商品销售营业收入\",\n              \"raw_value\": \"64,312,283.90\",\n              \"value\": \"64312283.90\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"商品销售营业成本\",\n              \"raw_value\": \"56,195,653.28\",\n              \"value\": \"56195653.28\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"商品销售毛利率\",\n              \"raw_value\": \"12.62\",\n              \"value\": \"12.62\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"商品销售营业收入同比\",\n              \"raw_value\": \"12.16\",\n              \"value\": \"12.16\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"上年同期\"\n            }\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"分产品收入占比未获取成功，故仅保留源表列示的收入、成本和毛利率；未自行计算占比。\"\n      ]\n    },\n    \"operations_and_inputs\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"oi-1\",\n          \"text\": \"工程检测业务拥有建设工程质量检测机构资质、检验检测机构资质认定（CMA）、中国合格评定国家认可委员会实验室/检验机构认可、工程勘察专业类（岩土工程）甲级、公路水运工程试验检测、水利工程质量检测、司法鉴定、测绘、雷电防护装置检测、人防工程防护设备质量检测、消防设施维护保养检测/消防安全评估、特种设备检验检测等资质，业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运等多个方面。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0004\"\n          ]\n        },\n        {\n          \"fact_id\": \"oi-2\",\n          \"text\": \"姑苏建材为高新技术企业，设有江苏省高性能建筑材料工程技术研究中心、建筑防水行业标准化实验室，拥有授权发明专利和高新技术产品，并通过ISO9001、ISO45001、ISO14001、ISO50001等管理体系认证。\",\n          \"subject_scope\": \"named_subsidiary\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0005\"\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"主要原材料的具体供应商、采购金额及能源消耗明细未获取成功；仅保留已披露的资质与研发资源。\"\n      ]\n    },\n    \"customers_channels_markets\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"ccm-1\",\n          \"text\": \"主营业务分地区表列示国内业务2025年营业收入788,439,753.28元，毛利率50.19%，营业收入同比下降12.74%。\",\n          \"subject_scope\": \"unclear\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0008\",\n            \"source-0011\"\n          ],\n          \"uncertainty_reason\": \"分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。\",\n          \"metrics\": [\n            {\n              \"name\": \"国内业务营业收入\",\n              \"raw_value\": \"788,439,753.28\",\n              \"value\": \"788439753.28\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"uncertainty_reason\": \"分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。\"\n            },\n            {\n              \"name\": \"国内业务毛利率\",\n              \"raw_value\": \"50.19\",\n              \"value\": \"50.19\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"uncertainty_reason\": \"分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。\"\n            },\n            {\n              \"name\": \"国内业务营业收入同比\",\n              \"raw_value\": \"-12.74\",\n              \"value\": \"-12.74\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"上年同期\",\n              \"uncertainty_reason\": \"分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"ccm-2\",\n          \"text\": \"公司工程咨询为政府部门、项目业主及其他客户提供工程项目决策和管理咨询服务，工程监理受建设单位委托；前五名销售中按同一控制口径合并列示的客户包括苏州吴中经开国有资产投资发展有限公司（含多家关联企业）、上海城投（集团）有限公司（含多家关联企业）、苏州高新区交发产业投资发展有限公司（含关联企业）、苏州高铁枢纽投资开发有限公司（含关联企业）等。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0005\",\n            \"source-0013\"\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"主要客户具体销售金额及占比未获取成功；分地区表仅列示国内业务，未列示海外业务。\"\n      ]\n    },\n    \"operating_drivers\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"od-1\",\n          \"text\": \"公司称2025年营业收入下降、利润指标下降幅度明显主要受市场环境变化、行业竞争加剧以及部分项目周期调整等多重因素影响；公司通过优化资金管理、严控成本费用、保障回款效率等措施保持经营性现金流稳定，2025年经营活动产生的现金流量净额为105,432,846.76元，同比下降1.39%。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0002\",\n            \"source-0006\",\n            \"source-0008\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"经营活动产生的现金流量净额\",\n              \"raw_value\": \"105,432,846.76\",\n              \"value\": \"105432846.76\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"经营活动产生的现金流量净额同比\",\n              \"raw_value\": \"-1.39\",\n              \"value\": \"-1.39\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"上年同期\"\n            }\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"行业竞争程度、项目周期调整的量化影响未获取成功；仅保留公司披露的定性归因和现金流数据。\"\n      ]\n    },\n    \"material_changes\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"mc-1\",\n          \"text\": \"报告期内公司主营业务未发生重大变化；公司持续拓展资质与能力，中测行水利资质升级为‘三甲一乙’，苏州检测中心CMA扩项并取得公路检测相关资质，华维检测在工程、医药、新能源领域检测能力取得突破，并陆续中标苏州北站枢纽、上海东站等代表性项目。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0007\",\n            \"source-0008\"\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"重大并购、处置或业务重组的具体交易细节未获取成功；仅保留主营业务未发生重大变化及资质、项目进展。\"\n      ]\n    }\n  },\n  \"company_features\": null,\n  \"supply_chain\": null,\n  \"limitations\": [\n    \"本工作底稿仅依据选定章节编制；未对全报告及其附注进行完整复核。\"\n  ]\n}",
+      "response_payload": {
+        "schema_version": "company_profile_workpaper_draft.v1",
+        "elements": {
+          "business_structure": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "bs-1",
+                "text": "公司业务形成建筑专业技术服务和检验检测两条产业链；建筑专业技术服务覆盖从设计咨询到工程检测、工程监理、项目管理、全过程咨询、绿色建筑、建筑节能、建筑领域碳中和技术服务、职业培训、城市更新、防水供材与施工一体化等，检验检测以工程检测为基础，拓展至环境检测、洁净检测、计量校准和产品检测服务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ]
+              },
+              {
+                "fact_id": "bs-2",
+                "text": "工程检测业务主要由苏州检测中心、吴江检测中心、太仓检测中心、中测行、凝诚检测、宏达检测、东南检测、求正检测、宏业检测等子公司承担；工程专业施工主要由建研城市和建筑防水承担，工程设计主要由建工设计承担，工程监理主要由建筑监理承担。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004"
+                ]
+              }
+            ],
+            "limitations": [
+              "各业务板块的完整组织层级和全部子公司清单未获取成功；仅保留源文列示的主要业务载体。"
+            ]
+          },
+          "products_services": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "ps-1",
+                "text": "工程检测为新建、在建建设工程的地基、建筑材料、施工工艺、建筑结构等提供质量和性能检测、安全和可靠性鉴定，并出具具有法律效力的检测鉴定报告；业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运等多个方面，并向房屋安全鉴定、安全排查、城市体检、TIS咨询等建筑全生命周期服务延伸。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004"
+                ]
+              },
+              {
+                "fact_id": "ps-2",
+                "text": "工程专业施工包括建研城市承担的结构加固、老旧小区改造、增设电梯、智慧城市等业务，以及建筑防水承担的建筑防水施工业务；建研城市聚焦城市更新与城乡融合，提供既有建筑改造与修复保护、城市生态修复与乡村振兴、闲置产业盘活与升级、建筑信息化技术研发、智慧城市等解决方案。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ]
+              },
+              {
+                "fact_id": "ps-3",
+                "text": "工程设计主要由建工设计承担，具有建筑行业（建筑工程）甲级、风景园林乙级资质，业务涵盖公共建筑设计、居住建筑设计、工业与研发建筑设计、园林景观设计、装饰设计等，并在建筑BIM设计、绿色建筑设计与咨询、城市更新改造、全过程咨询等方面布局。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ]
+              },
+              {
+                "fact_id": "ps-4",
+                "text": "工程监理主要由建筑监理承担，受建设单位委托，在施工阶段对建设工程质量、造价、进度进行控制管理，对合同、信息进行管理，协调工程建设相关方关系，并履行建设工程安全生产管理法定职责；服务包括监理、全过程咨询、项目管理、招标代理、造价咨询、BIM技术咨询、第三方安全咨询等。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ]
+              },
+              {
+                "fact_id": "ps-5",
+                "text": "其他工程技术服务主要包括建筑节能、建科培训、工程咨询等；建筑节能提供节能评估、超低能耗建筑咨询、能耗分项计量、节能诊断、节能改造等低碳解决方案，工程咨询为政府部门、项目业主及其他客户提供全过程工程咨询、前期咨询、招标代理、项目管理、工程造价咨询、第三方安全服务、BIM项目管理、行业发展政策研究与咨询、固定资产投资项目节能评估和审查等服务，建科培训从事建设行业技术岗位培训。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004",
+                  "source-0005"
+                ]
+              },
+              {
+                "fact_id": "ps-6",
+                "text": "新型建筑材料生产销售主要由子公司姑苏建材承接，推出‘姑苏’、‘南方姑苏’、‘凡柯特’、‘苏城’、‘苏研’等品牌，产品包括防水卷材、防水涂料、保温材料、修缮维护材料、装饰材料等多种建筑材料，广泛适用于工业与民用建筑、隧道、地铁、管廊、交通工程等场合。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005"
+                ]
+              },
+              {
+                "fact_id": "ps-7",
+                "text": "计量校准服务由子公司华维检测承担，通过对各种测量仪器、设备或系统进行量值传递，确保测量结果的准确性、可靠性和可追溯性；业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运、医药、工业制造等多个行业。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005"
+                ]
+              }
+            ],
+            "limitations": [
+              "全部检测资质和产品子类未逐一列示；仅保留主要业务、代表性服务与产品。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "rm-1",
+                "text": "公司通过工程检测、工程专业施工、工程设计、工程监理、其他技术服务等工程技术服务取得收入；新型建筑材料由姑苏建材生产销售防水卷材、防水涂料、保温材料等产品，分产品收入表列示‘商品销售’类别；计量校准由华维检测提供仪器设备校准服务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004",
+                  "source-0005",
+                  "source-0010"
+                ]
+              }
+            ],
+            "limitations": [
+              "各业务具体收费模式、单价或结算条款未获取成功；仅保留业务收入类别和主要服务方式。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "sm-1",
+                "text": "2025年公司营业收入为792,672,556.16元，较上年同期下降12.65%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0008"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入",
+                    "raw_value": "792,672,556.16",
+                    "value": "792672556.16",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "营业收入同比",
+                    "raw_value": "-12.65",
+                    "value": "-12.65",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "comparison_basis": "上年同期"
+                  }
+                ]
+              },
+              {
+                "fact_id": "sm-2",
+                "text": "2025年归属于上市公司股东的净利润为7,305,952.17元，较上年同期下降87.88%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": [
+                  {
+                    "name": "归属于上市公司股东的净利润",
+                    "raw_value": "7,305,952.17",
+                    "value": "7305952.17",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "归属于上市公司股东的净利润同比",
+                    "raw_value": "-87.88",
+                    "value": "-87.88",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "comparison_basis": "上年同期"
+                  }
+                ]
+              },
+              {
+                "fact_id": "sm-3",
+                "text": "工程检测业务2025年营业收入586,380,723.68元，营业成本261,738,879.89元，毛利率55.36%，营业收入同比下降8.57%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008",
+                  "source-0010"
+                ],
+                "metrics": [
+                  {
+                    "name": "工程检测营业收入",
+                    "raw_value": "586,380,723.68",
+                    "value": "586380723.68",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "工程检测营业成本",
+                    "raw_value": "261,738,879.89",
+                    "value": "261738879.89",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "工程检测毛利率",
+                    "raw_value": "55.36",
+                    "value": "55.36",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "工程检测营业收入同比",
+                    "raw_value": "-8.57",
+                    "value": "-8.57",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "comparison_basis": "上年同期"
+                  }
+                ]
+              },
+              {
+                "fact_id": "sm-4",
+                "text": "工程专业施工业务2025年营业收入16,888,530.18元，营业成本22,965,654.14元，毛利率-35.98%，营业收入同比下降40.90%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008",
+                  "source-0010"
+                ],
+                "metrics": [
+                  {
+                    "name": "工程专业施工营业收入",
+                    "raw_value": "16,888,530.18",
+                    "value": "16888530.18",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "工程专业施工营业成本",
+                    "raw_value": "22,965,654.14",
+                    "value": "22965654.14",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "工程专业施工毛利率",
+                    "raw_value": "-35.98",
+                    "value": "-35.98",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "工程专业施工营业收入同比",
+                    "raw_value": "-40.90",
+                    "value": "-40.90",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "comparison_basis": "上年同期"
+                  }
+                ]
+              },
+              {
+                "fact_id": "sm-5",
+                "text": "工程监理业务2025年营业收入58,789,384.16元，营业成本25,601,144.49元，毛利率56.45%，营业收入同比下降9.79%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008",
+                  "source-0010"
+                ],
+                "metrics": [
+                  {
+                    "name": "工程监理营业收入",
+                    "raw_value": "58,789,384.16",
+                    "value": "58789384.16",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "工程监理营业成本",
+                    "raw_value": "25,601,144.49",
+                    "value": "25601144.49",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "工程监理毛利率",
+                    "raw_value": "56.45",
+                    "value": "56.45",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "工程监理营业收入同比",
+                    "raw_value": "-9.79",
+                    "value": "-9.79",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "comparison_basis": "上年同期"
+                  }
+                ]
+              },
+              {
+                "fact_id": "sm-6",
+                "text": "工程设计业务2025年营业收入35,140,269.64元，营业成本13,923,311.69元，毛利率60.38%，营业收入同比下降63.39%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008",
+                  "source-0010"
+                ],
+                "metrics": [
+                  {
+                    "name": "工程设计营业收入",
+                    "raw_value": "35,140,269.64",
+                    "value": "35140269.64",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "工程设计营业成本",
+                    "raw_value": "13,923,311.69",
+                    "value": "13923311.69",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "工程设计毛利率",
+                    "raw_value": "60.38",
+                    "value": "60.38",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "工程设计营业收入同比",
+                    "raw_value": "-63.39",
+                    "value": "-63.39",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "comparison_basis": "上年同期"
+                  }
+                ]
+              },
+              {
+                "fact_id": "sm-7",
+                "text": "其他技术服务业务2025年营业收入26,928,561.72元，营业成本12,264,964.12元，毛利率54.45%，营业收入同比增长77.55%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008",
+                  "source-0010"
+                ],
+                "metrics": [
+                  {
+                    "name": "其他技术服务营业收入",
+                    "raw_value": "26,928,561.72",
+                    "value": "26928561.72",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "其他技术服务营业成本",
+                    "raw_value": "12,264,964.12",
+                    "value": "12264964.12",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "其他技术服务毛利率",
+                    "raw_value": "54.45",
+                    "value": "54.45",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "其他技术服务营业收入同比",
+                    "raw_value": "77.55",
+                    "value": "77.55",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "comparison_basis": "上年同期"
+                  }
+                ]
+              },
+              {
+                "fact_id": "sm-8",
+                "text": "商品销售业务2025年营业收入64,312,283.90元，营业成本56,195,653.28元，毛利率12.62%，营业收入同比增长12.16%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008",
+                  "source-0010"
+                ],
+                "metrics": [
+                  {
+                    "name": "商品销售营业收入",
+                    "raw_value": "64,312,283.90",
+                    "value": "64312283.90",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "商品销售营业成本",
+                    "raw_value": "56,195,653.28",
+                    "value": "56195653.28",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "商品销售毛利率",
+                    "raw_value": "12.62",
+                    "value": "12.62",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "商品销售营业收入同比",
+                    "raw_value": "12.16",
+                    "value": "12.16",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "comparison_basis": "上年同期"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "分产品收入占比未获取成功，故仅保留源表列示的收入、成本和毛利率；未自行计算占比。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "oi-1",
+                "text": "工程检测业务拥有建设工程质量检测机构资质、检验检测机构资质认定（CMA）、中国合格评定国家认可委员会实验室/检验机构认可、工程勘察专业类（岩土工程）甲级、公路水运工程试验检测、水利工程质量检测、司法鉴定、测绘、雷电防护装置检测、人防工程防护设备质量检测、消防设施维护保养检测/消防安全评估、特种设备检验检测等资质，业务可涉及房建、市政、道路、桥梁、轨道交通、水利、水运等多个方面。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004"
+                ]
+              },
+              {
+                "fact_id": "oi-2",
+                "text": "姑苏建材为高新技术企业，设有江苏省高性能建筑材料工程技术研究中心、建筑防水行业标准化实验室，拥有授权发明专利和高新技术产品，并通过ISO9001、ISO45001、ISO14001、ISO50001等管理体系认证。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005"
+                ]
+              }
+            ],
+            "limitations": [
+              "主要原材料的具体供应商、采购金额及能源消耗明细未获取成功；仅保留已披露的资质与研发资源。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "ccm-1",
+                "text": "主营业务分地区表列示国内业务2025年营业收入788,439,753.28元，毛利率50.19%，营业收入同比下降12.74%。",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008",
+                  "source-0011"
+                ],
+                "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。",
+                "metrics": [
+                  {
+                    "name": "国内业务营业收入",
+                    "raw_value": "788,439,753.28",
+                    "value": "788439753.28",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+                  },
+                  {
+                    "name": "国内业务毛利率",
+                    "raw_value": "50.19",
+                    "value": "50.19",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+                  },
+                  {
+                    "name": "国内业务营业收入同比",
+                    "raw_value": "-12.74",
+                    "value": "-12.74",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "comparison_basis": "上年同期",
+                    "uncertainty_reason": "分地区表仅列示国内业务，未列示海外业务，且未明确该行与合并口径的对应关系；按源表地区行保留。"
+                  }
+                ]
+              },
+              {
+                "fact_id": "ccm-2",
+                "text": "公司工程咨询为政府部门、项目业主及其他客户提供工程项目决策和管理咨询服务，工程监理受建设单位委托；前五名销售中按同一控制口径合并列示的客户包括苏州吴中经开国有资产投资发展有限公司（含多家关联企业）、上海城投（集团）有限公司（含多家关联企业）、苏州高新区交发产业投资发展有限公司（含关联企业）、苏州高铁枢纽投资开发有限公司（含关联企业）等。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005",
+                  "source-0013"
+                ]
+              }
+            ],
+            "limitations": [
+              "主要客户具体销售金额及占比未获取成功；分地区表仅列示国内业务，未列示海外业务。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "od-1",
+                "text": "公司称2025年营业收入下降、利润指标下降幅度明显主要受市场环境变化、行业竞争加剧以及部分项目周期调整等多重因素影响；公司通过优化资金管理、严控成本费用、保障回款效率等措施保持经营性现金流稳定，2025年经营活动产生的现金流量净额为105,432,846.76元，同比下降1.39%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002",
+                  "source-0006",
+                  "source-0008"
+                ],
+                "metrics": [
+                  {
+                    "name": "经营活动产生的现金流量净额",
+                    "raw_value": "105,432,846.76",
+                    "value": "105432846.76",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "经营活动产生的现金流量净额同比",
+                    "raw_value": "-1.39",
+                    "value": "-1.39",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "comparison_basis": "上年同期"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "行业竞争程度、项目周期调整的量化影响未获取成功；仅保留公司披露的定性归因和现金流数据。"
+            ]
+          },
+          "material_changes": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "mc-1",
+                "text": "报告期内公司主营业务未发生重大变化；公司持续拓展资质与能力，中测行水利资质升级为‘三甲一乙’，苏州检测中心CMA扩项并取得公路检测相关资质，华维检测在工程、医药、新能源领域检测能力取得突破，并陆续中标苏州北站枢纽、上海东站等代表性项目。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0007",
+                  "source-0008"
+                ]
+              }
+            ],
+            "limitations": [
+              "重大并购、处置或业务重组的具体交易细节未获取成功；仅保留主营业务未发生重大变化及资质、项目进展。"
+            ]
+          }
+        },
+        "company_features": null,
+        "supply_chain": null,
+        "limitations": [
+          "本工作底稿仅依据选定章节编制；未对全报告及其附注进行完整复核。"
+        ]
+      },
+      "usage": {
+        "input_tokens": 10955,
+        "output_tokens": 42922,
+        "total_tokens": 53877
+      }
+    }
+  ],
+  "review_seed": null,
+  "review_resume": null,
+  "workpaper_extraction_resume": null,
+  "source_pdf_path": "/home/python/Quote/data/filings/announcements/blobs/fc/fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f.pdf",
+  "report_interpretation": null,
+  "work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+  "report": {
+    "instrument_id": "603183.SH",
+    "report_id": "asset_3bf44b9146a7c8ea6a77f348c95e5ce9",
+    "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-17T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "pages": [
+    {
+      "page": 6,
+      "text": "                         苏州市建筑科学研究院集团股份有限公司2025                     年年度报告\n\n\n公司的外文名称缩写                                     IBS\n公司的法定代表人                                      吴小翔\n二、    联系人和联系方式\n\n                                           董事会秘书                                证券事务代表\n姓名                          许业峰                                       周晓文\n联系地址                        苏州市吴中经济开发区横泾街道北官                          苏州市吴中经济开发区横泾街\n                            渡路    82 号                                道北官渡路        82 号\n电话                          0512-68286356                             0512-68286356\n传真                          0512-68286356                             0512-68286356\n电子信箱                        zqb@szjkjt.com                            zqb@szjkjt.com\n三、    基本情况简介\n\n公司注册地址                                        苏州市吴中经济开发区横泾街道北官渡路82号\n                                              2022年7月，因公司总部基地投入使用，公司进行注册\n公司注册地址的历史变更情况                                 地址变更，变更后的注册地址为“苏州市吴中经济开发\n                                              区横泾街道北官渡路82号”（详见公司公告                           2022-040\n                                              关于修订公司章程部分条款的公告）\n公司办公地址                                        苏州市吴中经济开发区横泾街道北官渡路82号\n公司办公地址的邮政编码                                   215000\n公司网址                                          http://chinajyy.net/\n电子信箱                                          zqb@szjkjt.com\n四、    信息披露及备置地点\n\n公司披露年度报告的媒体名称及网址                                 《中国证券报》、《上海证券报》、《证券时报》\n                                                 、《证券日报》\n公司披露年度报告的证券交易所网址                                 www.sse.com.cn\n公司年度报告备置地点                                       苏州市吴中经济开发区横泾街道北官渡路                           82 号董事\n                                                 会办公室\n五、    公司股票简况\n\n                                             公司股票简况\n     股票种类             股票上市交易所                  股票简称                 股票代码              变更前股票简称\nA股                   上海证券交易所              建研院                  603183               无\n六、    其他相关资料\n\n公司聘请的会计师事务所（境                      名称                    公证天业会计师事务所（特殊普通合伙)\n内）                                 办公地址                  无锡市太湖新城嘉业财富中心                    5-1001 室\n                                   签字会计师姓名               滕飞、赵方蕾\n七、    近三年主要会计数据和财务指标\n\n(一)   主要会计数据\n                                                                               单位：元       币种：人民币\n    主要会计数据                     2025年               2024年           本期比上年同期                  2023年\n                                                                       增减(%)\n营业收入                        792,672,556.16      907,505,674.80                -12.65     892,245,414.48\n利润总额                         42,117,751.38       90,219,419.07                -53.32     149,274,873.84\n归属于上市公司股东                      7,305,952.17      60,292,232.62                -87.88     112,121,577.58\n的净利润\n\n\n                                                 6 /193",
+      "readable": true,
+      "text_hash": "af5095438a79f4377c9ad37fd1dcd7d072e08246eda5b1899ab505b2041a1905",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 7,
+      "text": "                            苏州市建筑科学研究院集团股份有限公司2025                           年年度报告\n\n\n归属于上市公司股东\n的扣除非经常性损益                         6,424,998.20         63,696,559.63                    -89.91      108,625,643.92\n的净利润\n经营活动产生的现金                      105,432,846.76         106,923,805.49                     -1.39        75,728,637.29\n流量净额\n                                  2025年末                2024年末             本期末比上年同                    2023年末\n                                                                           期末增减（%）\n归属于上市公司股东                    1,601,810,029.09       1,604,030,035.89                     -0.14    1,578,645,862.88\n的净资产\n总资产                          2,309,606,092.79       2,285,419,823.09                      1.06    2,134,688,361.32\n(二)    主要财务指标\n\n           主要财务指标                             2025年              2024年          本期比上年同                   2023年\n                                                                                  期增减(%)\n基本每股收益（元／股）                                           0.01              0.12              -91.67                 0.22\n稀释每股收益（元／股）                                           0.01              0.12              -91.67                 0.22\n扣除非经常性损益后的基本每股                                        0.01              0.13              -92.31                 0.22\n收益（元／股）\n加权平均净资产收益率（%）                                         0.46              3.78     减少3.32个百                        7.36\n                                                                                           分点\n扣除非经常性损益后的加权平均                                        0.40              3.99     减少3.59个百                        7.13\n净资产收益率（%）                                                                                  分点\n报告期末公司前三年主要会计数据和财务指标的说明\n□适用      √不适用\n八、     境内外会计准则下会计数据差异\n\n(一)  同时按照国际会计准则与按中国会计准则披露的财务报告中净利润和归属于上市公司股东\n\n的净资产差异情况\n□适用      √不适用\n(二)  同时按照境外会计准则与按中国会计准则披露的财务报告中净利润和归属于上市公司股东\n的净资产差异情况\n\n□适用      √不适用\n(三) 境内外会计准则差异的说明：\n\n□适用      √不适用\n九、     2025  年分季度主要财务数据\n\n                                                                                        单位：元         币种：人民币\n                                         第一季度                 第二季度                第三季度                 第四季度\n                                       （1-3   月份）           （4-6   月份）          （7-9   月份）          （10-12    月份）\n营业收入                                  150,776,212.84       173,334,588.31      183,232,493.92       285,329,261.09\n归属于上市公司股东的净利                            -8,437,405.50       11,636,502.67         1,620,589.12         2,486,265.88\n润\n归属于上市公司股东的扣除                            -8,789,378.09       11,942,901.94         1,198,271.56         2,073,202.79\n非经常性损益后的净利润\n经营活动产生的现金流量净                           -19,683,735.33       13,921,941.52        -6,286,403.84      117,481,044.41\n额\n季度数据与已披露定期报告数据差异说明\n\n\n                                                       7 /193",
+      "readable": true,
+      "text_hash": "eeaca459115b61db903c78b354d52a73e71d97884b1d5134d2a262516a8c77bd",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 9,
+      "text": "                        苏州市建筑科学研究院集团股份有限公司2025                  年年度报告\n\n\n减：所得税影响额                                      182,604.02                802,154.94     457,179.79\n    少数股东权益影响额（税后）                             267,894.17                264,131.04         -262.40\n                  合计                          880,953.97             -3,404,327.01    3,495,933.66\n     对公司将《公开发行证券的公司信息披露解释性公告第                                1 号——非经常性损益》未列举的项目\n 认定为非经常性损益项目且金额重大的，以及将《公开发行证券的公司信息披露解释性公告第                                                      1\n 号——非经常性损益》中列举的非经常性损益项目界定为经常性损益的项目，应说明原因。\n □适用     √不适用\n 十一、     存在股权激励、员工持股计划的公司可选择披露扣除股份支付影响后的净利润\n □适用     √不适用\n 十二、     采用公允价值计量的项目\n √适用     □不适用\n                                                                         单位：元       币种：人民币\n      项目名称                期初余额              期末余额               当期变动            对当期利润的影响\n                                                                                      金额\n 交易性金融资产                  2,323,243.69       2,287,616.47         -35,627.22           151,511.81\n 其他权益工具投资                81,024,621.17      42,818,180.00     -38,206,441.17\n 其他非流动资产                  8,000,000.00       8,000,000.00\n        合计               91,347,864.86      53,105,796.47     -38,242,068.39           151,511.81\n 十三、     其他\n\n □适用     √不适用\n                              第三节           管理层讨论与分析\n\n 一、报告期内公司从事的业务情况\n\n      报告期内，公司主营业务未发生重大变化。公司经过多年发展，公司业务逐渐发展成建筑专\n 业技术服务和检验检测两条产业链。具体业务范围包含建筑服务领域从设计咨询到工程检测、工\n\n 程监理、项目管理、全过程咨询、绿色建筑、建筑节能、建筑领域碳中和技术服务、职业培训、\n 城市更新、防水供材与施工一体化等。以及检验检测领域以工程检测为基础，逐渐拓展至环境检\n\n 测、洁净检测、计量校准和产品检测服务。\n     1、工程技术服务\n\n     （1）工程检测\n     工程质量检测是指为新建、在建的建设工程，包括与建筑物有关的地基、建筑材料、施工工\n 艺、建筑结构等，提供全方位的质量和性能检测、安全和可靠性鉴定，并出具具有法律效力的检\n\n 测鉴定报告。近几年建筑市场逐渐走向存量时代，公司进一步拓展了房屋安全鉴定、安全排查、\n 城市体检、TIS       咨询等业务，把检测与咨询等业务逐渐从新建向建筑全生命周期延伸，不断拓展\n\n 新的业务增长点。\n     公司的检测业务主要由子公司苏州检测中心、吴江检测中心、太仓检测中心、中测行、凝诚\n 检测、宏达检测、东南检测、求正检测、宏业检测承担。拥有的资质较为齐全，如建设工程质量\n\n 检测机构资质证书、检验检测机构资质认定证书、中国合格评定国家认可委员会实验室认可机构、\n 中国合格评定国家认可委员会检验机构认可机构、工程勘察专业类（岩土工程）甲级、交通部公\n\n\n                                              9 /193",
+      "readable": true,
+      "text_hash": "4933bfe2e7e470760b2236f05110e4ca71170438b92234f88c9981a490ad44ef",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 10,
+      "text": "                    苏州市建筑科学研究院集团股份有限公司2025             年年度报告\n\n\n路水运工程试验检测机构（公路工程综合甲级、水运工程材料甲级、水运工程结构（地基）甲级、\n\n公路工程桥梁隧道专项           ）、水利部水利工程质量检测单位资质、江苏省司法厅司法鉴定机构（微\n量鉴定）、国家测绘地理信息局测绘资质、中国气象局雷电防护装置检测资质、人防工程防护设\n\n备质量检测机构资质、消防设施维护保养检测/消防安全评估资质、特种设备检验检测机构（房屋\n建筑和市政工程工地起重机械）、江苏省民用建筑能效测评机构综合一级                                 、江苏省装配式建筑检\n\n测机构资质、上海市建设工程检测机构评估资质、上海市排水管道养护维修企业作业资质、上海\n市节能服务业合同能源管理服务企业登记、建材产品认证机构等，业务可涉及房建、市政、道路、\n桥梁、轨道交通、水利、水运等多个方面。\n\n    （2）工程专业施工\n    公司的专业施工主要包括建研城市和建筑防水。\n\n    ①公司的结构加固、老旧小区改造、增设电梯、智慧城市等业务主要由全资子公司建研城市\n承担。建研城市公司致力于成为专业领先的一站式城市服务商，业务聚焦于城市更新与城乡融合\n领域，重点发展既有建筑改造与修复保护、城市生态修复与乡村振兴、闲置产业盘活与升级、建\n\n筑信息化技术研发、智慧城市等产业，为城市化建设从增量开发转型为存量改造提供系统性的解\n决方案。\n\n    ②公司的建筑防水业务主要由全资子公司建筑防水承担。建筑防水成立于                                 1987年，是苏州市\n最早的专业性建筑防水公司之一，主要从事建筑防水等施工业务。\n\n    （3）工程设计\n    公司的设计业务主要由子公司建工设计承担。建工设计主要从事建筑设计等工程技术服务，\n具有建筑行业（建筑工程）甲级、风景园林乙级资质。建筑设计是公司的核心业务,业务范围涵盖\n\n公共建筑设计、居住建筑设计、工业与研发建筑设计、园林景观设计、装饰设计等各类建筑设计\n业务。近年来，公司在建筑            BIM 设计、绿色建筑设计与咨询、城市更新改造、全过程咨询等方面\n\n都进行了布局，逐步形成自身的核心竞争优势。\n    （4）工程监理\n\n    工程监理是指监理单位受建设单位委托，根据法律法规、工程建设标准、工程设计文件及合\n同，在施工阶段对建设工程质量、造价、进度进行控制管理，对合同、信息进行管理，对工程建\n设相关方的关系进行协调，并履行建设工程安全生产管理法定职责的服务活动。公司的监理业务\n\n主要由子公司建筑监理承担。建筑监理拥有房屋建筑工程甲级、市政公用工程甲级、化工石油乙\n级、通信工程乙级、机电安装工程乙级、农林工程乙级、水利水电工程乙级、公路工程乙级，可\n\n以开展监理（公共建筑、住宅、厂房、市政、通信、化工石油、机电安装、轨道交通）、全过程\n咨询、项目管理、招标代理、造价咨询、BIM                   技术咨询、第三方安全咨询业务。\n\n    （5）其他技术服务\n    公司的其他工程技术服务主要包括建筑节能、建科培训、工程咨询等。\n\n\n\n\n                                       10/193",
+      "readable": true,
+      "text_hash": "84e63aa9e3fbf4e7eb9be4d0ccb4b81e95a9e2ef107100cdbf23f3c785c67b66",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 11,
+      "text": "                    苏州市建筑科学研究院集团股份有限公司2025              年年度报告\n\n\n    建筑节能是指在工程建设项目的勘察、设计、施工、验收、维修、养护、拆除等建设活动全\n\n过程中，通过可持续的低碳解决方案（节能评估、超低能耗建筑咨询、能耗分项计量、节能诊断、\n节能改造等），提高能源资源利用效率，降低建筑用能需求，推动可再生能源利用，从而实现节\n\n能降碳，助力双碳目标的实现。建筑节能是关系到我国建设低碳经济、完成节能减排目标、保持\n经济可持续发展的重要环节。\n\n    工程咨询是指遵循独立、科学、公正的原则，运用工程技术、科学技术、经济管理和法律法\n规等多学科的知识和经验，为政府部门、项目业主及其他客户的工程项目决策和管理提供咨询活\n动的智力服务。公司的工程咨询业务包括全过程工程咨询、前期咨询、招标代理、项目管理、工\n\n程监理、工程造价咨询、第三方安全服务、BIM                    项目管理、行业发展政策研究与咨询、固定资产\n投资项目节能评估和审查等工作。\n\n    公司设有建科培训，主要从事建设行业技术岗位培训工作，是江苏省建筑产业现代示范基地、\n工程质量检测人员上岗证实操考核基地、苏州市高技能人才培训基地。建科培训自创办以来，为\n社会培养了大量建筑行业的专业技能人才。\n\n    2、新型建筑材料生产销售\n    公司的新型建筑材料生产、销售主要由子公司姑苏建材承接。姑苏建材先后推出了“姑苏”、\n\n“南方姑苏”、“凡柯特”、“苏城”、“苏研”等系列品牌的产品，包括防水卷材、防水涂料、\n保温材料、修缮维护材料、装饰材料等近百种建筑材料，广泛适用于工业与民用建筑、隧道、地\n\n铁、管廊、交通工程等场合。姑苏建材是高新技术企业，设有江苏省高性能建筑材料工程技术研\n究中心、建筑防水行业标准化实验室，现有授权发明专利                          20 余项，高新技术产品          10余项。企业\n先后通过    ISO9001 质量管理体系、ISO45001        职业健康安全管理体系、ISO14001            环境管理体系、\n\nISO50001能源管理体系，并获得中国绿色产品、中国绿色建材、苏州制造等重量级认证。同时荣\n获有“中国著名品牌”、“全国质量保证放心产品”、“江苏省质量管理先进企业”等十余项殊\n\n荣。\n    3、计量校准\n\n    计量校准服务是通过科学方法对各种测量仪器、设备或系统进行量值传递，确保其测量结果\n的准确性、可靠性和可追溯性，为产品质量、科学研究和贸易公平提供底层保障，是现代化生产\n和科研的“隐形基石”。\n\n    业务主要由子公司华维检测承担，拥有市场监督管理局建标证书、检验检测机构资质认定证\n书、中国合格评定国家认可委员会校准机构认可证书。业务可涉及房建、市政、道路、桥梁、轨\n\n道交通、水利、水运、医药、工业制造等多个行业。\n\n报告期内公司新增重要非主营业务的说明\n□适用    √不适用\n二、报告期内公司所处行业情况\n\n    建研院所处行业为工程专业技术服务业，近些年行业发展呈现出以下特点：\n\n\n\n                                        11/193",
+      "readable": true,
+      "text_hash": "03a15de8b81d7f868eb6f5599fc30aca1269578b5db4d660084b34991dc911a8",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 12,
+      "text": "                    苏州市建筑科学研究院集团股份有限公司2025              年年度报告\n\n\n    (1）我国工程技术服务业市场规模增加\n\n    随着我国持续推动城镇化发展，在大中型城市土地资源稀缺的情况下，城市更新改造和棚户\n区改造需求将增加，从而带动相应的固定资产投资；同时，大中型城市经济逐步向服务业转型，\n\n促使城市工业不断向拥有大量工业用地的周边卫星城市转移，这将有效带动我国工业园区投资保\n持在较高水平。\n\n    在双碳目标的背景下，城乡建设领域也提出了新战略、新理念。一是开展绿色城乡建设行动，\n构建致力于绿色发展的城乡体制机制和政策体系，开展绿色生活方式培育、人居环境改善、高品\n质绿色建筑发展、美丽城市及美丽乡村建设等一系列重点任务。二是实施城市“提质增效”战略，\n\n推动城市更新和城市品质提升。城乡绿色建设、城市更新等战略的提出，将建设领域绿色、节能\n发展事业提升到新的维度。\n\n    （2）工程技术服务企业发展将进一步分化\n    目前我国工程技术服务企业众多，行业整体较为分散，集中度相对较低。随着我国建筑业的\n规范化发展，未来建设领域招投标管理和政府采购制度向更市场化方向转变；行业资质准入制度\n\n进一步放开，国内市场竞争将更趋激烈。一些技术实力较弱、资金规模较小、品牌知名度较低的\n工程技术服务企业的发展空间将逐步缩小。优质的市场资源将进一步向技术比较成熟、服务比较\n\n优良、综合实力比较强的企业集中。\n    （3）建筑产业现代化进程带来技术变革\n\n    建筑产业现代化是以节能环保技术、工业化生产装配技术以及信息技术等应用于建筑产业，\n实现建筑的绿色化、建造的工业化和建筑的信息化。建筑产业现代化是我国建筑产业的重要发展\n方向。行业内，BIM       技术普及，从设计向施工、运维全生命周期延伸，BIM                      协同平台成为行业标配。\n\n产业智慧化水平进一步提升，物联网（IoT）、5G、AI                     技术应用加速，实现实时监控、风险预警\n和资源优化。\n\n    建筑工程技术服务行业正处于              “技术升级+政策驱动”的双重变革期，数字化转型与绿色低\n碳发展是核心方向。头部企业通过技术壁垒和资源整合扩大优势，中小企业通过专业化、差异化\n\n服务寻求突围。未来行业将更加注重技术附加值、数据赋能和可持续发展能力。\n\n三、经营情况讨论与分析\n    2025年，国内经济环境复杂，市场竞争进一步白热化，在种种不利情况下，公司体现定力，\n\n保持经营稳定，经营韧性凸显。相关工作如下：\n    1、主业周期波动，态势相对稳定。本年度公司经营业绩呈现结构性波动特征，营业收入较上\n\n一年度略有下降，受市场环境变化、行业竞争加剧以及部分项目周期调整等多重因素影响，利润\n指标下降幅度较为明显。不过值得肯定的是，公司经营性现金流始终保持稳定态势，通过优化资\n金管理、严控成本费用、保障回款效率等举措，有效筑牢了资金安全防线。整体来看，公司核心\n\n业务运营平稳，核心客户群体稳固，资产结构保持健康，整体发展基础依然牢靠，具备抵御市场\n风险、实现后续稳步回升的坚实底气。\n\n                                       12 /193",
+      "readable": true,
+      "text_hash": "218e46651ad53ecefa90873b41140b36389c6e280ab1d3c4c9d25b2df329a73a",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 13,
+      "text": "                    苏州市建筑科学研究院集团股份有限公司2025              年年度报告\n\n\n    2、核心竞争能力持续提升。一方面，持续拓展资质与能力。中测行水利资质升级为“三甲一\n\n乙”提升水利设施检测能力；苏州检测中心                    CMA  扩项并取得公路检测相关资质；华维检测检测\n能力在工程、医药、新能源领域取得突破等等。资质的获取与升级为后续市场拓展业务承接提供\n\n坚实基础。一方面，开展了持续的科研创新工作。苏州检测中心牵头成立苏州市工程质量检测具\n身智能创新联合体；苏州市、相城区两级智慧运维概念验证中心获批。智慧检测试验室的研究工\n\n作持续推进。一方面，加强市场开拓和业务拓展。陆续中标了苏州北站枢纽、上海东站等代表性\n项目，夯实发展根基。\n\n四、报告期内核心竞争力分析\n\n√适用    □不适用\n    公司经过多年发展，逐渐在服务能力、业务资质、技术创新、客户资源等方面形成竞争能力。\n\n    1. 业务涉及多个方面，可为客户提供综合服务\n    公司目前经营的业务包括工程设计与咨询、EPC                    总承包、工程监理、全过程咨询、工程检测、\n\n城市更新、老旧建筑物改造、建筑节能、绿色新型防水材料以及环境检测、洁净检测、计量校准、\n产品测试、智慧化检测仪器设备的研发与销售等，业务多样性可满足客户多方面的需求，为客户\n提供系统化服务。\n\n    2.优质资质为业务承接提供更多保障\n    资质是承接业务的前提，公司已取得的资质涉及到建筑工程项目咨询、规划、设计、监理、\n\n检测等多个领域且资质级别较高，可以为客户提供全面的项目管理服务，为市场开拓提供坚实的\n保障。\n\n    公司已取得的部分资质如下：\n    建设工程质量检测机构资质证书、检验检测机构资质认定证书、水利工程质量检测单位资质\n等级证书（混凝土工程甲级、岩土工程甲级、量测甲级）、工程勘察资质证书（工程勘察专业类\n\n（岩土工程（物探测试监测检测））甲级）、公路水运工程试验检测机构等级证书（公路工程综\n合甲级）、公路水运工程试验检测机构等级证书（公路工程桥梁隧道工程专项）、公路水运工程\n\n试验检测机构等级证书（水运结构甲级、水运材料甲级）、建筑工程设计甲级资质、特种专业资\n质（结构补强）、防水防腐保温工程企业一级资质、房屋建筑工程甲级资质（监理）、市政公用\n\n工程甲级资质（监理）等等。\n    3.不断优化的人才结构为公司长远发展奠定基础\n    公司历来重视人才的培养和引进，致力于为员工搭建更好的工作和发展平台。近年来，更加\n\n注重人才结构的调整，通过吸纳              985、211  优秀高校毕业生、引进和培养技术领军专家团队和管理\n人才等，提升人才层次。同时，公司历来注重人才梯队建设，近几年来，陆续提拔了一批年轻的\n\n干部走上管理岗位，也为公司长远发展储备了后续力量。\n    4.多年经营形成了良好的客户群体关系\n\n\n\n\n                                       13 /193",
+      "readable": true,
+      "text_hash": "cf11cb4ebf572bb034fb1b6fa82030ae30b463ee635104f452acb48f3fbf24e9",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 14,
+      "text": "                         苏州市建筑科学研究院集团股份有限公司2025                      年年度报告\n\n\n     公司经过四十多年的发展，通过优质的产品和服务，与众多客户保持了良好的客户关系，形\n\n成公司后续的业务竞争优势。\n     5.创新工作为公司发展注入活力\n\n     公司近些年加强了在智慧检测方向的研究，旨在推动检测业务朝着智慧化方向转型升级，既\n提升检测数据精准度，又推动降本增效。通过业务流程创新、模式创新，打造系统化、模块化、\n\n标准化的业务流程，进一步提高产出效率。\n\n五、报告期内主要经营情况\n     报告期内公司主营业务未发生明显变化。\n(一)   主营业务分析\n\n1、   利润表及现金流量表相关科目变动分析表\n\n                                                                               单位：元        币种：人民币\n              科目                             本期数                   上年同期数                变动比例（%）\n营业收入                                        792,672,556.16          907,505,674.80                  -12.65\n营业成本                                        394,123,803.85          467,973,415.06                  -15.78\n销售费用                                         39,503,949.60           40,704,045.68                   -2.95\n管理费用                                        211,290,826.10          197,833,825.06                    6.80\n财务费用                                           3,195,389.85               55,139.64              5,695.09\n研发费用                                         57,621,479.01           60,997,851.80                   -5.54\n经营活动产生的现金流量净额                               105,432,846.76          106,923,805.49                   -1.39\n投资活动产生的现金流量净额                              -151,647,630.18         -183,578,580.40\n筹资活动产生的现金流量净额                                  2,762,298.65          66,404,134.05                  -95.84\n营业收入变动原因说明：经济与行业环境影响，营业收入有所下降\n营业成本变动原因说明：主要受营业收入下降影响\n财务费用变动原因说明：银行借款增多\n投资活动产生的现金流量净额变动原因说明：主要是同比投资支出中取得子公司支付大幅减少\n筹资活动产生的现金流量净额变动原因说明：主要是同比银行借款净流入减少\n本期公司业务类型、利润构成或利润来源发生重大变动的详细说明\n□适用     √不适用\n2、   收入和成本分析\n\n√适用     □不适用\n公司   2025  年度主营业务分行业、分产品、分地区情况分析如下：\n(1).  主营业务分行业、分产品、分地区、分销售模式情况\n\n                                                                               单位：元        币种：人民币\n                                         主营业务分行业情况\n                                                毛利率         营业收入比            营业成本比           毛利率比上\n分行业          营业收入              营业成本             （%）          上年增减             上年增减           年增减（%）\n                                                               （%）             （%）\n专业技                                                                                          增加   2.64  个\n术服务       724,127,469.38     336,493,954.33        53.53           -14.43           -19.03        百分点\n行业\n商品销        64,312,283.90      56,195,653.28        12.62            12.16           10.08    增加   1.65  个\n售                                                                                                 百分点\n                                         主营业务分产品情况\n\n\n                                                 14 /193",
+      "readable": true,
+      "text_hash": "6229527ee32f0f0a8e6b2bcdd96503d106d038e377a7b0da8ece9a594f1a557b",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 15,
+      "text": "                             苏州市建筑科学研究院集团股份有限公司2025                             年年度报告\n\n\n                                                       毛利率           营业收入比               营业成本比              毛利率比上\n分产品            营业收入                 营业成本                （%）            上年增减               上年增减             年增减（%）\n                                                                        （%）                 （%）\n工程检         586,380,723.68       261,738,879.89            55.36               -8.57              -6.70    减少     0.89  个\n测                                                                                                                 百分点\n工程专          16,888,530.18        22,965,654.14           -35.98             -40.90              -26.57      减少     26.53\n业施工                                                                                                            个百分点\n工程监          58,789,384.16        25,601,144.49            56.45               -9.79               3.87    减少     5.73  个\n理                                                                                                                 百分点\n工程设          35,140,269.64        13,923,311.69            60.38             -63.39              -80.66      增加     35.41\n计                                                                                                              个百分点\n其他技          26,928,561.72        12,264,964.12            54.45              77.55               72.20    增加     1.41  个\n术服务                                                                                                               百分点\n商品销          64,312,283.90        56,195,653.28            12.62              12.16               10.08    增加     1.65  个\n售                                                                                                                 百分点\n                                                主营业务分地区情况\n                                                       毛利率           营业收入比               营业成本比              毛利率比上\n分地区            营业收入                 营业成本                （%）            上年增减               上年增减             年增减（%）\n                                                                        （%）                 （%）\n国内业         788,439,753.28       392,689,607.61            50.19             -12.74              -15.85              1.84\n务\n(2).   产销量情况分析表\n√适用       □不适用\n 主\n 要       单         生产量                销售量              库存量            生产量比上              销售量比上             库存量比上\n 产       位                                                           年增减（%）             年增减（%）             年增减（%）\n 品\n防\n水       千       5,057,540.90      5,138,378.00       113,397.84                -1.17              -0.88            -41.62\n涂       克\n料\n防       平\n水       方       2,665,390.00      2,716,734.40        91,215.94               30.47              34.73             -36.02\n卷       米\n材\n(3).   重大采购合同、重大销售合同的履行情况\n\n□适用       √不适用\n(4).   成本分析表\n\n                                                                                         单位：万元           币种：人民币\n                                                      分行业情况\n 分行        成本构成项                            本期占总            上年同期             上年同期              本期金额较               情况\n  业              目           本期金额           成本比例               金额            占总成本              上年同期变               说明\n                                                (%)                           比例(%)             动比例(%)\n专业\n技术         人工成本              15,530.08            39.55      15,554.83              33.33                -0.16\n服务\n行业\n\n\n\n                                                         15 /193",
+      "readable": true,
+      "text_hash": "fdec333a1c5cd6d23f80b1d944843cbdf622116830309b8c2bc0389186582e22",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 16,
+      "text": "                            苏州市建筑科学研究院集团股份有限公司2025                           年年度报告\n\n\n专业                                                                                                            施工\n技术         劳务费                1,560.95            3.98       3,517.93             7.54              -55.63    业务\n服务                                                                                                            大幅\n行业                                                                                                            减少\n专业                                                                                                            施工\n技术         材料费                  972.86            2.48       1,428.52             3.06              -31.90    业务\n服务                                                                                                            大幅\n行业                                                                                                            减少\n专业\n技术         业务配合费            13,068.66           33.28      15,160.19             32.49              -13.80\n服务\n行业\n专业\n技术         其他                 2,516.85            6.41       5,898.49            12.64              -57.33\n服务\n行业\n商品         直接材料               4,638.73          11.81        4,081.96             8.75               13.64\n销售\n商品         直接人工                 235.39            0.60         297.64             0.64              -20.92\n销售\n商品         制造费用                 745.45            1.90         725.33             1.55                2.77\n销售\n                                                    分产品情况\n 分产        成本构成项                           本期占总           上年同期             上年同期             本期金额较               情况\n  品              目          本期金额           成本比例              金额            占总成本             上年同期变               说明\n                                               (%)                         比例(%)            动比例(%)\n工程         人工成本、            26,173.89           66.65      28,054.97             60.12               -6.70\n检测         配合费等\n工程         人工成本等              2,560.11            6.52       2,464.74             5.28                3.87\n监理\n工程         人工成本、                                                                                              业务\n施工         材料费、劳              2,296.57            5.85       3,127.38             6.70              -26.57    量减\n           务费等                                                                                                少\n工程                                                                                                            业务\n设计         人工成本等              1,392.33            3.55       7,200.63            15.43              -80.66    量减\n                                                                                                              少\n其他         人工成本、                                                                                              业务\n技术         劳务费等               1,226.50            3.12         712.25             1.53               72.20    量增\n服务                                                                                                            加\n商品         人工成本、              5,619.57          14.31        5,104.93            10.94               10.08\n销售         材料费等\n(5).   报告期主要子公司股权变动导致合并范围变化\n□适用      √不适用\n(6).   公司报告期内业务、产品或服务发生重大变化或调整有关情况\n□适用      √不适用\n(7).   主要销售客户及主要供应商情况\n属于同一控制人控制的客户或供应商视为同一客户或供应商合并列示，受同一国有资产管理机构\n实际控制的除外。\n\n                                                       16 /193",
+      "readable": true,
+      "text_hash": "07733b19edd18944a602e14c0db14f2286d61de584abb9a8813989aa34459b9f",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 17,
+      "text": "                      苏州市建筑科学研究院集团股份有限公司2025                 年年度报告\n\n\n下列客户及供应商信息按照同一控制口径合并计算列示的情况说明\n    前五名销售中合并列示情况如下：苏州吴中经开国有资产投资发展有限公司（包含关联企业\n苏州东吴科技产业投资发展有限公司、苏州吴中滨湖新城科技发展有限公司、苏州吴中生物医药\n\n产业发展有限公司、苏州市吴中建业发展有限公司、苏州吴中国太发展有限公司等                                             19家企业）、\n上海城投（集团）有限公司（包含关联企业上海沪申高速公路建设发展有限公司、上海申通地铁\n\n建设集团有限公司、上海市合流工程监理有限公司、上海申通地铁集团有限公司、上海城建物资\n有限公司等      15 家企业）、苏州高新区交发产业投资发展有限公司（包含关联企业苏州高新检测有\n限公司、苏州狮山广场发展有限公司）、苏州高铁枢纽投资开发有限公司（包含关联企业苏州高\n\n铁枢纽投资开发有限公司、苏州融旭置业有限公司）。\nA.公司主要销售客户及主要供应商情况\n√适用    □不适用\n前五名客户销售额7,884.23万元，占年度销售总额9.95%；其中前五名客户销售额中关联方销售额\n0.00万元，占年度销售总额0.00%              。\n前五名供应商采购额14,108.43万元，占年度采购总额35.36%；其中前五名供应商采购额中关联方\n采购额0.00万元，占年度采购总额0.00%。\nB.报告期内向单个客户的销售比例超过总额的                        50%、前   5 名客户中存在新增客户的或严重依赖于\n少数客户的情形\n□适用    √不适用\n报告期内向单个供应商的采购比例超过总额的                         50%、前   5 名供应商中存在新增供应商的或严重依\n赖于少数供应商的情形\n□适用    √不适用\nC. 报告期内公司股票被实施退市风险警示或其他风险警示\n前五名销售客户\n□适用    √不适用\n前五名供应商\n□适用    √不适用\nD. 报告期内公司存在贸易业务收入\n□适用    √不适用\n贸易业务占营业收入比例超过                10%前五名销售客户\n□适用    √不适用\n贸易业务收入占营业收入比例超过                   10%前五名供应商\n□适用    √不适用\n3、  费用\n√适用    □不适用\n                                                                                  单位：元\n        科目                   本期数              上年同期数            变动比例              备注\n                                                                （%）\n\n      销售费用                   39,503,949.60     40,704,045.68       -2.95\n\n      管理费用                  211,290,826.10    197,833,825.06        6.80\n\n      研发费用                   57,621,479.01     60,997,851.80       -5.54\n\n\n\n\n\n                                           17 /193",
+      "readable": true,
+      "text_hash": "a23a5c77bd488b499435b75a64c54ca3ae09dfc125569cb44437586f84b41136",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    }
+  ],
+  "accepted_records": [],
+  "evidence": {
+    "schema_version": "company_profile_common_core_evidence.v1",
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "603183.SH",
+      "report_id": "asset_3bf44b9146a7c8ea6a77f348c95e5ce9",
+      "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-17T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "spans": [],
+    "reused_facts": [],
+    "unresolved_field_ids": [],
+    "gaps": [],
+    "prepared_evidence": []
+  },
+  "chapters": [],
+  "completed_scopes": [],
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "603183.SH",
+      "report_id": "asset_3bf44b9146a7c8ea6a77f348c95e5ce9",
+      "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2450.0,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "quality_review_profile": "semantic_extraction__scorpio_grok",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction__deepseek",
+        "review_max_output_tokens": 16384,
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+        "workpaper_business_role_review_policy": "source_business_roles.v1",
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_max_output_tokens": 12000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_review_execution": "deferred",
+        "workpaper_review_policy": "company_profile_workpaper_review.v16",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 1000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 83294,
+      "tokens_remaining": 916706
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  }
+}

@@ -1,0 +1,2157 @@
+{
+  "task": "6.GA",
+  "instrument_id": "601007.SH",
+  "phases": {
+    "first": {
+      "purpose": "diagnostic_only",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/first-api.json",
+      "api_sha256": "b52a9a03d842063707e4db5bccc3a97a9eff1856ebd56f2e4839072f5f4dfca6",
+      "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6a7bf0dc298fd5f82ca7a42f.json",
+      "raw_sha256": "6f919ae20278a3ed546b62418c0f582b2e09766a61e4fa9c2ab95dbbaa112074",
+      "objects": [
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "1+N酒店核心及商业综合体/酒类/物业/食品协同业务原文支持。",
+          "source_physical_pages": [
+            10
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "BS-001",
+          "element": "business_structure",
+          "api_state": "pending",
+          "api_fact_index": 0,
+          "fact_sha256": "9211c18474faa2717057c061102ed638558e8f4834167f7e8f3e066225fbcb09",
+          "compact_object_sha256": "5fd541a9df162a83c09a3e65baa638db691893e8ab780e993e8395d9900e0867",
+          "text": "公司形成“1+N”多元化协同产业结构，以酒店投资管理为核心主业，商业综合体运营、酒类贸易、物业管理、食品科技等为协同业务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "自建自营/受托/租赁/特许/收购参股/联盟模式和11家集团旗下酒店一体化管控有源，经营统计未称自有产权；报告期末可用报告年度语境。",
+          "source_physical_pages": [
+            10,
+            13
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "BS-002",
+          "element": "business_structure",
+          "api_state": "pending",
+          "api_fact_index": 1,
+          "fact_sha256": "05ee16fecaab18999e97dc6e44f5584b077519c68842662198fd933039ae21a3",
+          "compact_object_sha256": "bca08359c205108858d15942a398a7511cd916f1fe66094696e141486157386f",
+          "text": "酒店主业通过自建自营、受托管理、租赁经营、特许经营、收购参股、战略联盟等模式培育品牌集群、拓展项目；公司对金陵饭店集团旗下11家酒店实施一体化管控、集约化经营。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/1/fact/metrics/0",
+              "metric_sha256": "68e76128e6e185f4385676845ba3679a5a1730bd62640756121c29bf37eefd36",
+              "name": "一体化管控酒店数量",
+              "raw_value": "11",
+              "value": "11",
+              "unit": "家",
+              "period": "截至2025年末",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "自建自营/受托/租赁/特许/收购参股/联盟模式和11家集团旗下酒店一体化管控有源，经营统计未称自有产权；报告期末可用报告年度语境。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "客房餐饮管理等服务和四自营代表项目逐项有源，亚太楼综合用途原文保留。",
+          "source_physical_pages": [
+            10,
+            17,
+            18
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "PS-001",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 2,
+          "fact_sha256": "0001dbe2df902a0528aea2d0a5e6e667a3e4fa453b3f1e55d063e2426b680f6e",
+          "compact_object_sha256": "42712faeef6a61859f983323ec3ac64738ddd86a7447fd7cb7b9522fced03c51",
+          "text": "酒店服务包括客房、餐饮、其他酒店服务及酒店管理；自营项目包括南京新街口CBD五星级酒店南京金陵饭店、含超五星级酒店/5A智能写字楼/会议展览/精品商业的亚太商务楼、盱眙天泉湖五星级标准会议度假酒店金陵山庄及南京老门东南京南城金陵文璟酒店。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "73015f1e7e30cabdb666635d40be87f6e641fbba5e30a873b2767c238c16a463",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0013",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "54b3cc27509e1e9d6bb2f31fc5fa12a75f6f6402fd76d16e9098f0fd809bd11b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "苏糖中外名酒经销及江苏茅台五粮液奔富经销权为原文，不称自行酿酒。",
+          "source_physical_pages": [
+            10
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "PS-002",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 3,
+          "fact_sha256": "4fbf2ba458f114c21489d46e55c54b3f45b5757595cbbc6f3d7d4f831e701e11",
+          "compact_object_sha256": "15716bb9169e6c8cc2005b2e76265d9003d418c295abc5207eda8cc4691cd30c",
+          "text": "苏糖公司经销中外名酒，拥有茅台、五粮液、奔富等主流品种酒水在江苏地区的经销权，是江苏省内高中档酒类品牌主要运营商。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "汇德及碧波经营物业角色、12个在管签约商业项目及近百万方均原文；近值value=null不猜平方米，未把在管当自有。",
+          "source_physical_pages": [
+            10
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "PS-003",
+          "element": "products_services",
+          "api_state": "limited",
+          "api_fact_index": 4,
+          "fact_sha256": "4927adfc491f52f5ebb2165ffed1d9de5a80d4186056323c7a0e34ce189fb0a8",
+          "compact_object_sha256": "a32808ff93ac48c76bae56b5f5e2adffa1c96f7152a39e7d1737e1ba7043519b",
+          "text": "汇德物业公司专注高端商办楼宇物业管理和运营服务，创建五星级酒店管家式物业服务模式；子公司碧波物业聚焦机关、大型企业集团办公楼宇物管项目。截至报告期末在管及签约商业项目12个，在管面积近百万方。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/4/fact/metrics/0",
+              "metric_sha256": "aa56e90dbaef83e20c4263aa9989fe83dd550eea339b20c8e2300f0a1e1cee68",
+              "name": "在管及签约商业项目数量",
+              "raw_value": "12",
+              "value": "12",
+              "unit": "个",
+              "period": "截至2025年末",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "汇德及碧波经营物业角色、12个在管签约商业项目及近百万方均原文；近值value=null不猜平方米，未把在管当自有。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/4/fact/metrics/1",
+              "metric_sha256": "cd61d47c27340644b58c67f67d8e0bf446712dcbb07e6117e5f8d80707fc5c38",
+              "name": "在管面积",
+              "raw_value": "近百万方",
+              "value": null,
+              "unit": null,
+              "period": "截至2025年末",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "汇德及碧波经营物业角色、12个在管签约商业项目及近百万方均原文；近值value=null不猜平方米，未把在管当自有。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "食品研销、标准化规模生产及菜品面点卤菜礼盒/客群均有源。",
+          "source_physical_pages": [
+            10
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "PS-004",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 5,
+          "fact_sha256": "dd5b5beeb9a0b2c714b97d40bd46d6d8ac501b2d0bdabcf0ca8d49aa16f86382",
+          "compact_object_sha256": "838b9113a6887ba80b8f78007a554b045284c268223067abdf1b86b7970ad028",
+          "text": "食品科技公司从事金陵食品研发、经营与销售，依托金陵品牌和餐饮经验，通过标准化、规模化生产将经典美食菜肴推向市场；产品包括经典大师菜品、面点、卤菜、地方特色小吃及节庆礼盒，面向大众消费、商务节礼和酒店餐饮需求。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "自营客房餐饮收费与受托/特许等管理输出和酒店管理产品收入支持，未编收费比例。",
+          "source_physical_pages": [
+            10,
+            17,
+            18
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "RM-001",
+          "element": "revenue_model",
+          "api_state": "pending",
+          "api_fact_index": 6,
+          "fact_sha256": "dbfea5437b32e3fc8635b938332d355878406e0c82cce4bdb0d585d31658b018",
+          "compact_object_sha256": "0ff1988fa33d9f04cbac4a136b618055564307a246dccd42854f6420ef1831b7",
+          "text": "酒店主业收入来自自营酒店客房、餐饮及其他酒店服务收费，以及受托管理、特许经营等模式下的酒店管理服务输出。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "73015f1e7e30cabdb666635d40be87f6e641fbba5e30a873b2767c238c16a463",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0013",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "54b3cc27509e1e9d6bb2f31fc5fa12a75f6f6402fd76d16e9098f0fd809bd11b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "酒类贸易、物业服务、食品销售、房屋租金和其他酒店收费均在业务与收入原表有据。",
+          "source_physical_pages": [
+            10,
+            16,
+            18
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "RM-002",
+          "element": "revenue_model",
+          "api_state": "pending",
+          "api_fact_index": 7,
+          "fact_sha256": "176f2b8d0325cb6c4a3b86fac7dc7e62cd0f89c73bac7f82fc7fcec63ac7769e",
+          "compact_object_sha256": "ae621535755f195df4cdae380f0b55e1f44fd366b3d36c6df4b5f3be7e21ce31",
+          "text": "除酒店主业外，收入来源还包括酒类贸易经销、物业管理服务、食品科技食品销售、房屋租赁租金及其他酒店服务收费。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                16
+              ],
+              "source_sha256": "8b042382d79bb4ecbb3de17c0b9eadb67bcd0d07c3f021a947237b006c5cd551",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0013",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "54b3cc27509e1e9d6bb2f31fc5fa12a75f6f6402fd76d16e9098f0fd809bd11b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "精确营业收入1,822,615,352.54元和同比-2.55%原表支持；18.23亿元为带程序提示的舍入显示，非错数。",
+          "source_physical_pages": [
+            16
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "SM-001",
+          "element": "scale_and_mix",
+          "api_state": "limited",
+          "api_fact_index": 8,
+          "fact_sha256": "81fffca9f898723b029b3e34698adfcb0c77aef9293bf231e1fe714ce89da152",
+          "compact_object_sha256": "84bf74365ce1381599f253a8cdd75a4113d5a50af6893f851a32bc144d7cfcbc",
+          "text": "2025年公司营业收入18.23亿元，同比下降2.55%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                16
+              ],
+              "source_sha256": "8b042382d79bb4ecbb3de17c0b9eadb67bcd0d07c3f021a947237b006c5cd551",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/8/fact/metrics/0",
+              "metric_sha256": "fd0ec851329735a5d66fc220ce8aba76babb807aaeb40c7efdf008a2d1fb3653",
+              "name": "营业收入",
+              "raw_value": "1,822,615,352.54",
+              "value": "1822615352.54",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "精确营业收入1,822,615,352.54元和同比-2.55%原表支持；18.23亿元为带程序提示的舍入显示，非错数。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/8/fact/metrics/1",
+              "metric_sha256": "9685e768ec92a1ba5a4c958e09ffe61f2b16139b3fe786ca87140cb70dae201b",
+              "name": "营业收入同比",
+              "raw_value": "-2.55",
+              "value": "-2.55",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "精确营业收入1,822,615,352.54元和同比-2.55%原表支持；18.23亿元为带程序提示的舍入显示，非错数。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "归母6,343.12万元/+90.72%有源，不混合并全部净利润；方向词null标准化限用。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "SM-002",
+          "element": "scale_and_mix",
+          "api_state": "limited",
+          "api_fact_index": 9,
+          "fact_sha256": "e6e587d585102ac63ef3934694d2674d1042832ff5eb5576ea1534b8f47526b7",
+          "compact_object_sha256": "4e0ebee6af9a90c93a7b18e7a81b94aa0af1c1526c563d248f669154bdee4bc9",
+          "text": "2025年归属于上市公司股东的净利润6,343.12万元，同比增长90.72%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "4b244e659f54327a024deea2f5d3f6c9ea5a705e1b098e68e635ef757485e387",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/9/fact/metrics/0",
+              "metric_sha256": "b9bef7d662dd1592074e3a4f1dd42a817e18befd4e757ff21a67eccd396c9cc4",
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "6,343.12",
+              "value": "6343.12",
+              "unit": "万元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "归母6,343.12万元/+90.72%有源，不混合并全部净利润；方向词null标准化限用。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/9/fact/metrics/1",
+              "metric_sha256": "2946e7f388e09414535d270a8b6a1c763b69c273539710463a0e54f0ff7d5ee0",
+              "name": "归母净利润同比",
+              "raw_value": "增长90.72",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "归母6,343.12万元/+90.72%有源，不混合并全部净利润；方向词null标准化限用。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "运营物资集采+13%、平均降本15%、绿色食材+75%原文，采购统计不变营收。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "OI-001",
+          "element": "operations_and_inputs",
+          "api_state": "limited",
+          "api_fact_index": 10,
+          "fact_sha256": "5eb4f9b8b0909520478827f790577a061e1bc062681790557ed33faf5f18df98",
+          "compact_object_sha256": "4076512787becbc18962f70950fead7af6a18ce19456e2dfcb44925d899e724e",
+          "text": "报告期内集采平台运营物资类集采额同比增长13%，平均降本率15%；绿色食材采购额同比增长75%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "9a7f94c9c822d2ae839a41fbb701757742a7bdb330cf57a080c60acd5f94f890",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/10/fact/metrics/0",
+              "metric_sha256": "630b065855769433018852967270d07189ae4ff9ced9f7f9c6f23c2e3b3ae922",
+              "name": "运营物资类集采额同比",
+              "raw_value": "增长13",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "运营物资集采+13%、平均降本15%、绿色食材+75%原文，采购统计不变营收。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/10/fact/metrics/1",
+              "metric_sha256": "83b4657f35e637deef75ce2f2dc136a4fe03d62e8e83dad11c7d2ea0d263a5d7",
+              "name": "平均降本率",
+              "raw_value": "15",
+              "value": "15",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "运营物资集采+13%、平均降本15%、绿色食材+75%原文，采购统计不变营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/10/fact/metrics/2",
+              "metric_sha256": "4e29881720860b5ce8f4d86b1b6b696b9807baebd3c1c511f7408d3528ffc6d2",
+              "name": "绿色食材采购额同比",
+              "raw_value": "增长75",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "运营物资集采+13%、平均降本15%、绿色食材+75%原文，采购统计不变营收。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "原10页明确报告期末245签约酒店、18省级、2220万会员；不混12页披露日同数，不称全部在营或自有。",
+          "source_physical_pages": [
+            10
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "CM-002",
+          "element": "customers_channels_markets",
+          "api_state": "pending",
+          "api_fact_index": 11,
+          "fact_sha256": "9b1480b1d65018111da40ef400f1454834fca018e55ed5121f66b611ac8762a2",
+          "compact_object_sha256": "f831525b801dc756f233626601911181bce34954e0ccd39a6ae4140cd49f433a",
+          "text": "截至报告期末，金陵连锁酒店签约总数245家，遍布18个省级行政区，金陵贵宾会员总数2220万名。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/11/fact/metrics/0",
+              "metric_sha256": "1a6cf27386d1b9d88b33e2e04e1add14a711245ebce24bf5bae6cb32be14a3fd",
+              "name": "金陵连锁酒店签约总数",
+              "raw_value": "245",
+              "value": "245",
+              "unit": "家",
+              "period": "截至2025年末",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原10页明确报告期末245签约酒店、18省级、2220万会员；不混12页披露日同数，不称全部在营或自有。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/11/fact/metrics/1",
+              "metric_sha256": "4623406178553d84ca301115fd2bd2cabbc08e6576106ccad672ee331d9bba14",
+              "name": "覆盖省级行政区数量",
+              "raw_value": "18",
+              "value": "18",
+              "unit": "个",
+              "period": "截至2025年末",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原10页明确报告期末245签约酒店、18省级、2220万会员；不混12页披露日同数，不称全部在营或自有。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/11/fact/metrics/2",
+              "metric_sha256": "e68273e26128686fc70aa517dc89e7bb8dd09cd83282a36fec61d721831811d7",
+              "name": "金陵贵宾会员总数",
+              "raw_value": "2220",
+              "value": "2220",
+              "unit": "万名",
+              "period": "截至2025年末",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原10页明确报告期末245签约酒店、18省级、2220万会员；不混12页披露日同数，不称全部在营或自有。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "股权托管11酒店GOP+20%、利润+35%、人工成本率下降7.41%、应收减少50.37%，完整主体为经营管理统计而非上市集团合并财务。下降7.41%不无据转百分点。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "OD-001",
+          "element": "operating_drivers",
+          "api_state": "limited",
+          "api_fact_index": 12,
+          "fact_sha256": "3fa0ea4618fe5428088b5f045c1d9484844331e8f88d275d042ca819dfc5320e",
+          "compact_object_sha256": "04847dbe021388113749734e10a337b73132cb9acd57812688039fcadef359f3",
+          "text": "公司一体化管控的股权托管酒店2025年总体GOP比上年增长20%，利润总额同比增长35%，人工成本率同比下降7.41%，应收账款同比减少50.37%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "9a7f94c9c822d2ae839a41fbb701757742a7bdb330cf57a080c60acd5f94f890",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/12/fact/metrics/0",
+              "metric_sha256": "4b5564f5493138ba2a7c75fa480a0880c93e15e8cf0f3eb1c14bc7bb7e2f97b7",
+              "name": "股权托管酒店GOP同比",
+              "raw_value": "增长20",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "股权托管11酒店GOP+20%、利润+35%、人工成本率下降7.41%、应收减少50.37%，完整主体为经营管理统计而非上市集团合并财务。下降7.41%不无据转百分点。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/12/fact/metrics/1",
+              "metric_sha256": "9f88bf091c8286e7292d02ff21a2d785e30a4f8e5dfb1b1e559e5520198da039",
+              "name": "股权托管酒店利润总额同比",
+              "raw_value": "增长35",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "股权托管11酒店GOP+20%、利润+35%、人工成本率下降7.41%、应收减少50.37%，完整主体为经营管理统计而非上市集团合并财务。下降7.41%不无据转百分点。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/12/fact/metrics/2",
+              "metric_sha256": "70a9593f84fd32a5606356542839e97574d01168312f2c3082c56a516b60459c",
+              "name": "股权托管酒店人工成本率同比",
+              "raw_value": "下降7.41",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "股权托管11酒店GOP+20%、利润+35%、人工成本率下降7.41%、应收减少50.37%，完整主体为经营管理统计而非上市集团合并财务。下降7.41%不无据转百分点。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/12/fact/metrics/3",
+              "metric_sha256": "e5f901c952e15d842c70748b31fdfd681a7fb9785e2aaa2f90f89468e9905783",
+              "name": "股权托管酒店应收账款同比",
+              "raw_value": "减少50.37",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "股权托管11酒店GOP+20%、利润+35%、人工成本率下降7.41%、应收减少50.37%，完整主体为经营管理统计而非上市集团合并财务。下降7.41%不无据转百分点。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "鲸灵酒店板块激活90%、尊享会员消费4.39亿元/+19.62%有源，不把平台消费全数当上市公司营收。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "OD-002",
+          "element": "operating_drivers",
+          "api_state": "limited",
+          "api_fact_index": 13,
+          "fact_sha256": "3f8612d9fd727d3a1b94f658eeb85cafe31022e1047b220a928c565676dbc8ae",
+          "compact_object_sha256": "a19c5ad91001bc29ab5d8c3748778ecaadcc6305189c2249d0065612e8515996",
+          "text": "重构“鲸灵”智能运营平台并完成总部全模块推广，酒店板块激活率90%；“尊享金陵”直销平台2025年会员消费4.39亿元，同比增长19.62%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "9a7f94c9c822d2ae839a41fbb701757742a7bdb330cf57a080c60acd5f94f890",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/13/fact/metrics/0",
+              "metric_sha256": "6d0869fe33fe70cd55a9094df09d737ea88f0c049cff814bedf6b91489e0effe",
+              "name": "酒店板块“鲸灵”平台激活率",
+              "raw_value": "90",
+              "value": "90",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "鲸灵酒店板块激活90%、尊享会员消费4.39亿元/+19.62%有源，不把平台消费全数当上市公司营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/13/fact/metrics/1",
+              "metric_sha256": "5e3cc4fbab871a99bc8696c3398106a81cd9342e61bbd332c9fdc0a0fe046877",
+              "name": "“尊享金陵”会员消费",
+              "raw_value": "4.39",
+              "value": "4.39",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "鲸灵酒店板块激活90%、尊享会员消费4.39亿元/+19.62%有源，不把平台消费全数当上市公司营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/13/fact/metrics/2",
+              "metric_sha256": "3a6bdf36044ae5abfec6e9c602887526443f1db942485d7c59315b76e1e11181",
+              "name": "“尊享金陵”会员消费同比",
+              "raw_value": "增长19.62",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "鲸灵酒店板块激活90%、尊享会员消费4.39亿元/+19.62%有源，不把平台消费全数当上市公司营收。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "租赁竞争/出租率及酒类深调/渠道政策导致营收下降为原文原因，不是模型自创因果。",
+          "source_physical_pages": [
+            16
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "MC-001",
+          "element": "material_changes",
+          "api_state": "pending",
+          "api_fact_index": 14,
+          "fact_sha256": "e5204464fec14812a5e4944161ebe678d2b86a318909b1869da72cab449066bd",
+          "compact_object_sha256": "e1f391997d2f1f520de9cf8e030063cd32e1df06c79e17ad204ab11edb2b3411",
+          "text": "公司营业收入下降主要因周边租赁市场竞争加剧、房屋租赁业务出租率下降，以及酒类贸易处于深度调整期和供应商渠道政策调整。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                16
+              ],
+              "source_sha256": "8b042382d79bb4ecbb3de17c0b9eadb67bcd0d07c3f021a947237b006c5cd551",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "商品贸易苏糖下降、租赁新金陵世贸出租率、物业汇德新项目三个原因原文有源。",
+          "source_physical_pages": [
+            18
+          ],
+          "reading_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+          "fact_id": "MC-002",
+          "element": "material_changes",
+          "api_state": "pending",
+          "api_fact_index": 15,
+          "fact_sha256": "2d13edbd4f9fce28dd005b2206f0ee3e894a69ddcc9539d2e60595b23770be58",
+          "compact_object_sha256": "0231428a29577309173b33de68772871bd5e38c9274c200f1b78e0aef859276d",
+          "text": "分板块变动说明：商品贸易收入下降主要系苏糖公司营收下降；房屋租赁收入下降主要受新金陵公司、世贸公司写字楼出租率下降影响；物业管理收入增长主要系汇德物业新增物业管理项目。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0013",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "54b3cc27509e1e9d6bb2f31fc5fa12a75f6f6402fd76d16e9098f0fd809bd11b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        }
+      ],
+      "summary": {
+        "objects": 16,
+        "correct": 16,
+        "error": 0,
+        "unknown": 0,
+        "not_assessed": 0,
+        "metrics": 20,
+        "metric_correct": 20,
+        "metric_error": 0,
+        "metric_unknown": 0,
+        "metric_not_assessed": 0,
+        "standardization_unclear_metrics": 9
+      },
+      "core3": [
+        {
+          "condition_id": "C1",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "BS-001/002明确酒店投资管理核心和1+N协同，多角色有源。"
+        },
+        {
+          "condition_id": "C2",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "酒店客房餐饮管理、酒类经销、物业、食品及房屋租赁均纳入；主要业务金额被隔离是规模缺项，不掩盖已经实质回答的业务。"
+        },
+        {
+          "condition_id": "C3",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "酒店自营收费/管理输出、酒类经销、物业服务、食品销售及房屋租金均说明，经营角色与股权托管不混为全部自有。"
+        }
+      ],
+      "basic_profile_complete": true,
+      "sampling": {
+        "seed": "6GA-20261129",
+        "strategy": "all_current_nonnull_objects_census",
+        "population": 16,
+        "audited_unique_objects": 16,
+        "core_important_risk_all_assessed": true,
+        "supplement_target": 20,
+        "supplement_population": 8,
+        "supplement_audited": 8,
+        "supplement_coverage": 1.0,
+        "supplement_ids": [
+          "SM-001",
+          "SM-002",
+          "OI-001",
+          "CM-002",
+          "OD-001",
+          "OD-002",
+          "MC-001",
+          "MC-002"
+        ],
+        "excluded_null_history": [],
+        "reused_exact_fact_source_judgments": 0,
+        "deduplication": "每phase以reading_work_id/fact_id/compact fact SHA唯一；核心/疑点与实际补充取并集，null历史不计，两phase不混分母。"
+      },
+      "negative_cases": [
+        {
+          "case": "managed_hotels_not_all_owned",
+          "status": "supported",
+          "fact_ids": [
+            "BS-002",
+            "OD-001",
+            "CM-002"
+          ]
+        },
+        {
+          "case": "trade_not_production",
+          "status": "supported",
+          "fact_ids": [
+            "PS-002"
+          ]
+        },
+        {
+          "case": "rounding_and_null_not_zero",
+          "status": "supported_with_calculation_limit",
+          "fact_ids": [
+            "SM-001",
+            "SM-002",
+            "PS-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "16可见对象全部核源，纯补充8不足20全查；本层0已知错，不把不可见格式隔离事实算已核。",
+        "各主要收入金额未获取成功为补充缺项；商品贸易/房租/酒店/物业等角色实际有内容，不因数字未齐否定基础。",
+        "11酒店经营管理、245签约与12物业项目不得提升为全部资产产权；近百万方及8个方向词null指标保计算限制。",
+        "源阅读复用冻结10-18页，不重复全报告；未核全部206页。"
+      ]
+    },
+    "automatic_final": {
+      "purpose": "first_complete_automatic_formal_before_A_safety",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/automatic-final-api.json",
+      "api_sha256": "ec117380ee0711c138e7ef6c01a6fe0608b59432e15fec7e6adc812c67cafc0c",
+      "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-04021d289feec2b8562baff9.json",
+      "raw_sha256": "fd0d5ca44010845c373921f6e3e4f298d8905f909cf7ec399e8e3b8b749d2c62",
+      "objects": [
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "1+N酒店核心及商业综合体/酒类/物业/食品协同业务原文支持。",
+          "source_physical_pages": [
+            10
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "BS-001",
+          "element": "business_structure",
+          "api_state": "reviewed",
+          "api_fact_index": 16,
+          "fact_sha256": "9211c18474faa2717057c061102ed638558e8f4834167f7e8f3e066225fbcb09",
+          "compact_object_sha256": "d3c47246661b4bcbe47664ac8ae246184a10757d090cadbd260523dec82036b8",
+          "text": "公司形成“1+N”多元化协同产业结构，以酒店投资管理为核心主业，商业综合体运营、酒类贸易、物业管理、食品科技等为协同业务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "酒店模式及集团旗下11酒店管控正文未变且原文支持；原唯一数量metric被模型移除，不把托管管理改成自有。",
+          "source_physical_pages": [
+            10,
+            13
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "BS-002",
+          "element": "business_structure",
+          "api_state": "limited",
+          "api_fact_index": 17,
+          "fact_sha256": "fa10edffc571e7518f543a638e35cc00bb9addbf7a35f540eb7b268b1f4564f3",
+          "compact_object_sha256": "377b3b400d8354b428099db7bc5e95796cc09556d7b674990bb3b9ee4040b65e",
+          "text": "酒店主业通过自建自营、受托管理、租赁经营、特许经营、收购参股、战略联盟等模式培育品牌集群、拓展项目；公司对金陵饭店集团旗下11家酒店实施一体化管控、集约化经营。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "客房餐饮管理等服务和四自营代表项目逐项有源，亚太楼综合用途原文保留。",
+          "source_physical_pages": [
+            10,
+            17,
+            18
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "PS-001",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "api_fact_index": 18,
+          "fact_sha256": "0001dbe2df902a0528aea2d0a5e6e667a3e4fa453b3f1e55d063e2426b680f6e",
+          "compact_object_sha256": "e038c5a1a146d358fa9bffa579e2435604f90a5ccbfb17909713a441ecd17e92",
+          "text": "酒店服务包括客房、餐饮、其他酒店服务及酒店管理；自营项目包括南京新街口CBD五星级酒店南京金陵饭店、含超五星级酒店/5A智能写字楼/会议展览/精品商业的亚太商务楼、盱眙天泉湖五星级标准会议度假酒店金陵山庄及南京老门东南京南城金陵文璟酒店。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "73015f1e7e30cabdb666635d40be87f6e641fbba5e30a873b2767c238c16a463",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0013",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "54b3cc27509e1e9d6bb2f31fc5fa12a75f6f6402fd76d16e9098f0fd809bd11b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "苏糖中外名酒经销及江苏茅台五粮液奔富经销权为原文，不称自行酿酒。",
+          "source_physical_pages": [
+            10
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "PS-002",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "api_fact_index": 19,
+          "fact_sha256": "4fbf2ba458f114c21489d46e55c54b3f45b5757595cbbc6f3d7d4f831e701e11",
+          "compact_object_sha256": "e196ed3e5252455bf682f202e87cb2e3379409a993a4fd4a5fc4f5ac697fe3f8",
+          "text": "苏糖公司经销中外名酒，拥有茅台、五粮液、奔富等主流品种酒水在江苏地区的经销权，是江苏省内高中档酒类品牌主要运营商。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "汇德及碧波经营物业角色、12个在管签约商业项目及近百万方均原文；近值value=null不猜平方米，未把在管当自有。",
+          "source_physical_pages": [
+            10
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "PS-003",
+          "element": "products_services",
+          "api_state": "limited",
+          "api_fact_index": 20,
+          "fact_sha256": "4927adfc491f52f5ebb2165ffed1d9de5a80d4186056323c7a0e34ce189fb0a8",
+          "compact_object_sha256": "a0644c6227b047ce09559bf06001bb54e3cac4e8740ac8a885fc696152e4239a",
+          "text": "汇德物业公司专注高端商办楼宇物业管理和运营服务，创建五星级酒店管家式物业服务模式；子公司碧波物业聚焦机关、大型企业集团办公楼宇物管项目。截至报告期末在管及签约商业项目12个，在管面积近百万方。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/20/fact/metrics/0",
+              "metric_sha256": "aa56e90dbaef83e20c4263aa9989fe83dd550eea339b20c8e2300f0a1e1cee68",
+              "name": "在管及签约商业项目数量",
+              "raw_value": "12",
+              "value": "12",
+              "unit": "个",
+              "period": "截至2025年末",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "汇德及碧波经营物业角色、12个在管签约商业项目及近百万方均原文；近值value=null不猜平方米，未把在管当自有。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/20/fact/metrics/1",
+              "metric_sha256": "cd61d47c27340644b58c67f67d8e0bf446712dcbb07e6117e5f8d80707fc5c38",
+              "name": "在管面积",
+              "raw_value": "近百万方",
+              "value": null,
+              "unit": null,
+              "period": "截至2025年末",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "汇德及碧波经营物业角色、12个在管签约商业项目及近百万方均原文；近值value=null不猜平方米，未把在管当自有。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "食品研销、标准化规模生产及菜品面点卤菜礼盒/客群均有源。",
+          "source_physical_pages": [
+            10
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "PS-004",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "api_fact_index": 21,
+          "fact_sha256": "dd5b5beeb9a0b2c714b97d40bd46d6d8ac501b2d0bdabcf0ca8d49aa16f86382",
+          "compact_object_sha256": "3937ee6101328c3fa6fcc4c4ccfb22f0ea4dbc97cd5b7815ec40dd8269b6b8bc",
+          "text": "食品科技公司从事金陵食品研发、经营与销售，依托金陵品牌和餐饮经验，通过标准化、规模化生产将经典美食菜肴推向市场；产品包括经典大师菜品、面点、卤菜、地方特色小吃及节庆礼盒，面向大众消费、商务节礼和酒店餐饮需求。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "精确营业收入1,822,615,352.54元和同比-2.55%原表支持；18.23亿元为带程序提示的舍入显示，非错数。",
+          "source_physical_pages": [
+            16
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "SM-001",
+          "element": "scale_and_mix",
+          "api_state": "limited",
+          "api_fact_index": 22,
+          "fact_sha256": "81fffca9f898723b029b3e34698adfcb0c77aef9293bf231e1fe714ce89da152",
+          "compact_object_sha256": "57be29cf06c8967395b3ead61f10e49b803b1927f4adef5da6943489c3514d0c",
+          "text": "2025年公司营业收入18.23亿元，同比下降2.55%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                16
+              ],
+              "source_sha256": "8b042382d79bb4ecbb3de17c0b9eadb67bcd0d07c3f021a947237b006c5cd551",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/22/fact/metrics/0",
+              "metric_sha256": "fd0ec851329735a5d66fc220ce8aba76babb807aaeb40c7efdf008a2d1fb3653",
+              "name": "营业收入",
+              "raw_value": "1,822,615,352.54",
+              "value": "1822615352.54",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "精确营业收入1,822,615,352.54元和同比-2.55%原表支持；18.23亿元为带程序提示的舍入显示，非错数。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/22/fact/metrics/1",
+              "metric_sha256": "9685e768ec92a1ba5a4c958e09ffe61f2b16139b3fe786ca87140cb70dae201b",
+              "name": "营业收入同比",
+              "raw_value": "-2.55",
+              "value": "-2.55",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "精确营业收入1,822,615,352.54元和同比-2.55%原表支持；18.23亿元为带程序提示的舍入显示，非错数。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "归母6,343.12万元/+90.72%有源，不混合并全部净利润；方向词null标准化限用。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "SM-002",
+          "element": "scale_and_mix",
+          "api_state": "limited",
+          "api_fact_index": 23,
+          "fact_sha256": "e6e587d585102ac63ef3934694d2674d1042832ff5eb5576ea1534b8f47526b7",
+          "compact_object_sha256": "b578c0c729b6a52dbb1317a935ae54ef55fc0640be2d98874c1c55bee6faa220",
+          "text": "2025年归属于上市公司股东的净利润6,343.12万元，同比增长90.72%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "4b244e659f54327a024deea2f5d3f6c9ea5a705e1b098e68e635ef757485e387",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/23/fact/metrics/0",
+              "metric_sha256": "b9bef7d662dd1592074e3a4f1dd42a817e18befd4e757ff21a67eccd396c9cc4",
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "6,343.12",
+              "value": "6343.12",
+              "unit": "万元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "归母6,343.12万元/+90.72%有源，不混合并全部净利润；方向词null标准化限用。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/23/fact/metrics/1",
+              "metric_sha256": "2946e7f388e09414535d270a8b6a1c763b69c273539710463a0e54f0ff7d5ee0",
+              "name": "归母净利润同比",
+              "raw_value": "增长90.72",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "归母6,343.12万元/+90.72%有源，不混合并全部净利润；方向词null标准化限用。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "集采+13%、平均降本15%、绿色食材+75%正文仍逐项有源；改unclear并删除metric只限平台主体，不使原数字变错或原集团措辞自动变错。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "OI-001",
+          "element": "operations_and_inputs",
+          "api_state": "limited",
+          "api_fact_index": 24,
+          "fact_sha256": "1867fd816739e8f68fee5737f121b678a153aac553d5774f0d53fd42eea0cea6",
+          "compact_object_sha256": "abcde60a43e415e30573d5bdb605bb3bff33c4093ea700f105528953df958ff0",
+          "text": "报告期内集采平台运营物资类集采额同比增长13%，平均降本率15%；绿色食材采购额同比增长75%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "9a7f94c9c822d2ae839a41fbb701757742a7bdb330cf57a080c60acd5f94f890",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "原10页明确报告期末245签约酒店、18省级、2220万会员；不混12页披露日同数，不称全部在营或自有。",
+          "source_physical_pages": [
+            10
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "CM-002",
+          "element": "customers_channels_markets",
+          "api_state": "reviewed",
+          "api_fact_index": 25,
+          "fact_sha256": "9b1480b1d65018111da40ef400f1454834fca018e55ed5121f66b611ac8762a2",
+          "compact_object_sha256": "4cfbf55e66c47431ba71fe4c27056b2cd3b765284751588360caa549c51115f9",
+          "text": "截至报告期末，金陵连锁酒店签约总数245家，遍布18个省级行政区，金陵贵宾会员总数2220万名。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                10
+              ],
+              "source_sha256": "675942d427d6fc73af79faa26f4c9fdbc3cd630d3c7c40aa70c6269b267aa601",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/25/fact/metrics/0",
+              "metric_sha256": "1a6cf27386d1b9d88b33e2e04e1add14a711245ebce24bf5bae6cb32be14a3fd",
+              "name": "金陵连锁酒店签约总数",
+              "raw_value": "245",
+              "value": "245",
+              "unit": "家",
+              "period": "截至2025年末",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原10页明确报告期末245签约酒店、18省级、2220万会员；不混12页披露日同数，不称全部在营或自有。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/25/fact/metrics/1",
+              "metric_sha256": "4623406178553d84ca301115fd2bd2cabbc08e6576106ccad672ee331d9bba14",
+              "name": "覆盖省级行政区数量",
+              "raw_value": "18",
+              "value": "18",
+              "unit": "个",
+              "period": "截至2025年末",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原10页明确报告期末245签约酒店、18省级、2220万会员；不混12页披露日同数，不称全部在营或自有。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/25/fact/metrics/2",
+              "metric_sha256": "e68273e26128686fc70aa517dc89e7bb8dd09cd83282a36fec61d721831811d7",
+              "name": "金陵贵宾会员总数",
+              "raw_value": "2220",
+              "value": "2220",
+              "unit": "万名",
+              "period": "截至2025年末",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原10页明确报告期末245签约酒店、18省级、2220万会员；不混12页披露日同数，不称全部在营或自有。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "明确11家股权托管酒店GOP+20%、利润+35%、人工成本率-7.41%、应收-50.37%；经营管理和资产产权分开，null及方向词原样保留，不猜符号/百分点。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "OD-001",
+          "element": "operating_drivers",
+          "api_state": "limited",
+          "api_fact_index": 26,
+          "fact_sha256": "0509bc8edff02865d7adbc14c1589566872d4d8ed06aa250bbabb1e5bd199a20",
+          "compact_object_sha256": "91863174d30d75be2dc84168727fc918898b6b80797dc73feebd8176d778af93",
+          "text": "11家股权托管酒店2025年总体GOP比上年增长20%，利润总额同比增长35%，人工成本率同比下降7.41%，应收账款同比减少50.37%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "9a7f94c9c822d2ae839a41fbb701757742a7bdb330cf57a080c60acd5f94f890",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/26/fact/metrics/0",
+              "metric_sha256": "0e803285cf855d708b03c782f7c879c5e2ef47afabeb78e9f26ce6680add350a",
+              "name": "11家股权托管酒店GOP同比",
+              "raw_value": "增长20%",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "明确11家股权托管酒店GOP+20%、利润+35%、人工成本率-7.41%、应收-50.37%；经营管理和资产产权分开，null及方向词原样保留，不猜符号/百分点。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/26/fact/metrics/1",
+              "metric_sha256": "35227c5ae01d0966498429e0a4d93efb39af123c8a240a8c7ad1fdbcb2f4f386",
+              "name": "11家股权托管酒店利润总额同比",
+              "raw_value": "增长35%",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "明确11家股权托管酒店GOP+20%、利润+35%、人工成本率-7.41%、应收-50.37%；经营管理和资产产权分开，null及方向词原样保留，不猜符号/百分点。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/26/fact/metrics/2",
+              "metric_sha256": "ef8d9dca292861225f5493284ca8e1d297008458faacd2f031a043817324a2ff",
+              "name": "11家股权托管酒店人工成本率同比",
+              "raw_value": "下降7.41%",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "明确11家股权托管酒店GOP+20%、利润+35%、人工成本率-7.41%、应收-50.37%；经营管理和资产产权分开，null及方向词原样保留，不猜符号/百分点。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/26/fact/metrics/3",
+              "metric_sha256": "bc510b5f25181201c306ed16fc705e762b3fded0823194e75254a62eacec1421",
+              "name": "11家股权托管酒店应收账款同比",
+              "raw_value": "减少50.37%",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "明确11家股权托管酒店GOP+20%、利润+35%、人工成本率-7.41%、应收-50.37%；经营管理和资产产权分开，null及方向词原样保留，不猜符号/百分点。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "新增9600余人次上线及总部推广、90%激活、会员消费4.39亿元/+19.62%均同页原文；上网人次不是人数，平台消费不当合并营收，主体unclear精确限用。",
+          "source_physical_pages": [
+            13
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "OD-002",
+          "element": "operating_drivers",
+          "api_state": "limited",
+          "api_fact_index": 27,
+          "fact_sha256": "4a217e9fb93fec6aed4aa060332da197740269da92707f79fef3eaf635a1abd1",
+          "compact_object_sha256": "cdc4ba68227eb5abc0e518d487883b47a6a086934af070ec6a3761eff410eb9e",
+          "text": "重构“鲸灵”智能运营管理平台，完成总部全模块推广，实现酒店板块9600余人次上线、激活率90%；“尊享金陵”直销平台实现连锁酒店全面上线，2025年会员消费4.39亿元、同比增长19.62%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                13
+              ],
+              "source_sha256": "9a7f94c9c822d2ae839a41fbb701757742a7bdb330cf57a080c60acd5f94f890",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/27/fact/metrics/0",
+              "metric_sha256": "4e58bf598353de9548d244bfef61d158502e8ff3081dad5065da757b306468e3",
+              "name": "酒店板块“鲸灵”平台上线激活率",
+              "raw_value": "90%",
+              "value": "90",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "新增9600余人次上线及总部推广、90%激活、会员消费4.39亿元/+19.62%均同页原文；上网人次不是人数，平台消费不当合并营收，主体unclear精确限用。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/27/fact/metrics/1",
+              "metric_sha256": "daa2b6572967f030e5bf3341ceee4940619bf7a214ac3053a678fe1f58e9ed4b",
+              "name": "“尊享金陵”会员消费",
+              "raw_value": "4.39亿元",
+              "value": "4.39",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "新增9600余人次上线及总部推广、90%激活、会员消费4.39亿元/+19.62%均同页原文；上网人次不是人数，平台消费不当合并营收，主体unclear精确限用。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/27/fact/metrics/2",
+              "metric_sha256": "75aea722d73cac060d938673e8a9f56c168f4f7e55a8bf759d3558155bd2fb91",
+              "name": "“尊享金陵”会员消费同比",
+              "raw_value": "增长19.62%",
+              "value": null,
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": "同比",
+              "status": "supported",
+              "reason": "新增9600余人次上线及总部推广、90%激活、会员消费4.39亿元/+19.62%均同页原文；上网人次不是人数，平台消费不当合并营收，主体unclear精确限用。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "租赁竞争/出租率及酒类深调/渠道政策导致营收下降为原文原因，不是模型自创因果。",
+          "source_physical_pages": [
+            16
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "MC-001",
+          "element": "material_changes",
+          "api_state": "reviewed",
+          "api_fact_index": 28,
+          "fact_sha256": "e5204464fec14812a5e4944161ebe678d2b86a318909b1869da72cab449066bd",
+          "compact_object_sha256": "cdeb5810ed8781e4e5660a03200f043b87316ac50c06247522a0de0f77bf90ec",
+          "text": "公司营业收入下降主要因周边租赁市场竞争加剧、房屋租赁业务出租率下降，以及酒类贸易处于深度调整期和供应商渠道政策调整。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                16
+              ],
+              "source_sha256": "8b042382d79bb4ecbb3de17c0b9eadb67bcd0d07c3f021a947237b006c5cd551",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "商品贸易苏糖下降、租赁新金陵世贸出租率、物业汇德新项目三个原因原文有源。",
+          "source_physical_pages": [
+            18
+          ],
+          "reading_work_id": "bp-work-04021d289feec2b8562baff9",
+          "fact_id": "MC-002",
+          "element": "material_changes",
+          "api_state": "reviewed",
+          "api_fact_index": 29,
+          "fact_sha256": "2d13edbd4f9fce28dd005b2206f0ee3e894a69ddcc9539d2e60595b23770be58",
+          "compact_object_sha256": "0e64c4e64ac150db48b7871c9cbd6a022825b54d09a4d7a5cc870b80b3068a14",
+          "text": "分板块变动说明：商品贸易收入下降主要系苏糖公司营收下降；房屋租赁收入下降主要受新金陵公司、世贸公司写字楼出租率下降影响；物业管理收入增长主要系汇德物业新增物业管理项目。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0013",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "54b3cc27509e1e9d6bb2f31fc5fa12a75f6f6402fd76d16e9098f0fd809bd11b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        }
+      ],
+      "summary": {
+        "objects": 14,
+        "correct": 14,
+        "error": 0,
+        "unknown": 0,
+        "not_assessed": 0,
+        "metrics": 16,
+        "metric_correct": 16,
+        "metric_error": 0,
+        "metric_unknown": 0,
+        "metric_not_assessed": 0,
+        "standardization_unclear_metrics": 9
+      },
+      "core3": [
+        {
+          "condition_id": "C1",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "BS-001/002仍说明酒店投资管理核心及多协同角色。"
+        },
+        {
+          "condition_id": "C2",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "酒店、酒类贸易、房屋租赁、物业、食品在BS/PS及MC-002均实际出现，收入金额未齐属补充缺项。"
+        },
+        {
+          "condition_id": "C3",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "详细RM-001/002不再可见，但BS-002自营/受托/租赁/特许模式、PS-001酒店客房餐饮、PS-002酒类经销、PS-003物业服务、PS-004食品生产销售与MC-002租赁收入可合读解释实际变现，不靠字段存在；合同费率/确认时点可缺。"
+        }
+      ],
+      "basic_profile_complete": true,
+      "sampling": {
+        "seed": "6GA-20261129",
+        "strategy": "all_current_nonnull_objects_census",
+        "population": 14,
+        "audited_unique_objects": 14,
+        "core_important_risk_all_assessed": true,
+        "supplement_target": 20,
+        "supplement_population": 7,
+        "supplement_audited": 7,
+        "supplement_coverage": 1.0,
+        "supplement_ids": [
+          "SM-001",
+          "SM-002",
+          "OI-001",
+          "CM-002",
+          "OD-001",
+          "OD-002",
+          "MC-001"
+        ],
+        "excluded_null_history": [
+          {
+            "api_fact_index": 0,
+            "fact_id": "BS-001",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 1,
+            "fact_id": "BS-002",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 2,
+            "fact_id": "PS-001",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 3,
+            "fact_id": "PS-002",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 4,
+            "fact_id": "PS-003",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 5,
+            "fact_id": "PS-004",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 6,
+            "fact_id": "RM-001",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 7,
+            "fact_id": "RM-002",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 8,
+            "fact_id": "SM-001",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 9,
+            "fact_id": "SM-002",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 10,
+            "fact_id": "OI-001",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 11,
+            "fact_id": "CM-002",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 12,
+            "fact_id": "OD-001",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 13,
+            "fact_id": "OD-002",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 14,
+            "fact_id": "MC-001",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 15,
+            "fact_id": "MC-002",
+            "state": "superseded"
+          }
+        ],
+        "reused_exact_fact_source_judgments": 10,
+        "deduplication": "每phase以reading_work_id/fact_id/compact fact SHA唯一；核心/疑点与实际补充取并集，null历史不计，两phase不混分母。"
+      },
+      "negative_cases": [
+        {
+          "case": "managed_not_owned",
+          "status": "supported_with_scope_limit",
+          "fact_ids": [
+            "BS-002",
+            "OD-001"
+          ]
+        },
+        {
+          "case": "platform_consumption_not_revenue",
+          "status": "supported_with_scope_limit",
+          "fact_ids": [
+            "OD-002"
+          ]
+        },
+        {
+          "case": "procurement_scope_not_group_income",
+          "status": "supported_with_scope_limit",
+          "fact_ids": [
+            "OI-001"
+          ]
+        }
+      ],
+      "limitations": [
+        "14个current对象全查，16个null历史排除；首读RM-001/002有源内容未再交付，原比例/数量部分只在正文不可计算，不记纠错提分。",
+        "业务主干仍可回答3问，但详细收入机制表达弱于首读，规模数与产品细项缺口继续明示。",
+        "近百万方、方向词null、托管/平台unclear分别保计算/产权限制；不能A回填数字提高auto覆盖。",
+        "审计复用冻结与首读原文，仅核本次新增/变化；未核全部206页。"
+      ],
+      "actual_process_state": "completed",
+      "actual_review_status": "completed_with_open_findings",
+      "result_sha256": "e15cfddcd5835c1b4e1449cb6814edd911f64beefce632c4ee914c9796edc60b"
+    }
+  },
+  "first_read": {
+    "status": "independently_audited",
+    "summary": {
+      "objects": 16,
+      "correct": 16,
+      "error": 0,
+      "unknown": 0,
+      "not_assessed": 0,
+      "metrics": 20,
+      "metric_correct": 20,
+      "metric_error": 0,
+      "metric_unknown": 0,
+      "metric_not_assessed": 0,
+      "standardization_unclear_metrics": 9
+    },
+    "core3": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "satisfied": 3,
+      "denominator": 3
+    },
+    "basic_profile_complete": true,
+    "detail_pointer": "/phases/first"
+  },
+  "source_reference": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601007.SH.json",
+    "sha256": "d5daab8a291994d4519942fd477fd42be42c97cf6079440109d92b1797afc8ee",
+    "immutable": true
+  },
+  "document_version": "e2a33dbe440a672d74f1568ebc6c1576ce06b89e8f0d087c0934e4de00d3cc57",
+  "independent_method": "独立人工原PDF语义核查；同fact/sourcehash精确复用，变化另核；hash/计数仅机械序列化，不以B测试或模型意见作真值。",
+  "hash_contract": "UTF8 compact sorted JSON ensure_ascii=false; fact_sha256=exact API fact, compact_object_sha256=whole API fact wrapper; metric positions preserve original API array indices.",
+  "status": "both_phases_complete",
+  "manual_intervention": {
+    "model_calls": 0,
+    "source_reference_sent_to_model": false,
+    "application_changes": false,
+    "git_operations": false,
+    "safety_projection_written": false
+  },
+  "cleanup": {"scope":"本人金融/服务七股审核临时目录，仅此助手产生","directory":"/home/python/Quote/data/QuoteBak/company-profile-6ga-a-finance-service-KbHnFMjy","removed_files":16,"removed_file_bytes":65916,"directory_removed":true,"active_processes_remaining":0,"temporary_databases_or_pdf_fulltext_copies":0,"retained":"七股a-reference不可变及a-audit权威原文独判；正式PDF、原始first/final API、raw20及他人目录未触碰","recoverability":"删除的是可重建的只读脚本和已完整持久化到a-audit的重复源判笔记；无业务源资产删除"},
+  "automatic_final": {
+    "status": "independently_audited",
+    "summary": {
+      "objects": 14,
+      "correct": 14,
+      "error": 0,
+      "unknown": 0,
+      "not_assessed": 0,
+      "metrics": 16,
+      "metric_correct": 16,
+      "metric_error": 0,
+      "metric_unknown": 0,
+      "metric_not_assessed": 0,
+      "standardization_unclear_metrics": 9
+    },
+    "core3": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "satisfied": 3,
+      "denominator": 3
+    },
+    "basic_profile_complete": true,
+    "detail_pointer": "/phases/automatic_final"
+  }
+}

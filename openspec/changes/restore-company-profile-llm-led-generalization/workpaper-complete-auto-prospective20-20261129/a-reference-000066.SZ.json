@@ -1,0 +1,86 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "000066.SZ",
+  "name": "中国长城",
+  "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+  "report": {
+    "content_hash": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-28T16:00:00+00:00",
+    "source": "cninfo",
+    "source_announcement_id": "1225240982"
+  },
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/c2/c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e.pdf",
+  "pdf_sha256": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+  "source_sections_and_physical_pages": "第三节/一主要业务10–11；四主营分析14–17；目录3",
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么",
+      "expected_source_answer": "以计算产业、系统装备为两大核心主业，另有其他业务的自主计算与信息化装备集团。",
+      "source_sections": [
+        "第三节/一主要业务10–11；四主营分析14–17；目录3"
+      ],
+      "physical_pages": [
+        10,
+        11,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品服务及实质主板块",
+      "expected_source_answer": "计算芯片/关键部件、台式机笔记本服务器网络设备、金融机具/行业终端及电源；通信/特种计算/海洋信息化系统装备，产业园区及物业服务按披露补充。",
+      "source_sections": [
+        "第三节/一主要业务10–11；四主营分析14–17；目录3"
+      ],
+      "physical_pages": [
+        10,
+        11,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "怎么赚钱及经营角色",
+      "expected_source_answer": "研发制造并通过直销/分销销售整机、部件和系统装备，提供系统方案/售后等服务，并利用园区物业资产开展产业服务；不能仅写计算机零售或把军工全部当芯片生产。",
+      "source_sections": [
+        "第三节/一主要业务10–11；四主营分析14–17；目录3"
+      ],
+      "physical_pages": [
+        10,
+        11,
+        14,
+        15,
+        16,
+        17
+      ]
+    }
+  ],
+  "important_numbers": {
+    "company_revenue_CNY": "15808600064.94",
+    "computing_revenue_CNY": "11905042226.39",
+    "computing_share": "75.31%",
+    "systems_revenue_CNY": "3087153200.12",
+    "systems_share": "19.53%",
+    "other_revenue_CNY": "816404638.43",
+    "other_share": "5.16%",
+    "direct_sales_all_CNY": "12520685061.18",
+    "distribution_all_CNY": "3287915003.76"
+  },
+  "qualifications": [
+    "计算/系统装备和其他为收入表轴；15页全收入销售模式直销125.21亿/分销32.879亿与16页10%以上主营行119.178亿/30.743亿范围不同，不交换。",
+    "15页国内销售124.917亿与16页主营范围国内116.753亿不同，保科目/表头；其他5.16%不省成零但不用强列全小额明细。",
+    "行业统计/许可/未来产品布局不当公司实际经营数字；产销存表复合单位万台（万千瓦时）不猜成通用实物量。",
+    "供应链存储芯片/客户名称为可选，源能支持的特点可保，不为精确类别强迫所有业务同一主体枚举。"
+  ],
+  "basis": "A direct original PDF chapter/TOC reading before this company first send; no current model outputs or old answers accessed",
+  "reference_sent_to_model": false
+}

@@ -1,0 +1,3536 @@
+{
+  "task": "6.GA",
+  "instrument_id": "002423.SZ",
+  "phases": {
+    "first": {
+      "purpose": "diagnostic_only",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/first-api.json",
+      "api_sha256": "0ad820a6d8fcf0d117c53f414336e4070aa7e15011b24dc81ddd753ef75c407c",
+      "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-56ddbbbf10da38c8c50058e4.json",
+      "raw_sha256": "6916125e41d1946eb067f933e025d6b08a6a84af7dd3f867e475d244eb1afe35",
+      "objects": [
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "四服务体系、成员主体与实际参与者对应原文，集团介绍不冒充独立保险集团。",
+          "source_physical_pages": [
+            11,
+            12
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F01",
+          "element": "business_structure",
+          "api_state": "pending",
+          "api_fact_index": 0,
+          "fact_sha256": "404e86d7afcc1c8d1629681953e3d8c9203da604b3ad858fce8df23a89805b8c",
+          "compact_object_sha256": "7978399c7311ab88f96d34c973915e23c2c1574b2b3e64765210972c202af0e3",
+          "text": "公司金融业务分为财富管理服务、资产管理服务、风险管理服务、供应链金融业务等，成员企业包括中英人寿、中粮期货、中粮信托、中粮产业基金、中粮资本科技等；其中财富管理服务体系由中英人寿和中粮信托构成，资产管理服务体系由中粮信托、中粮期货、中粮产业基金接受投资者委托开展，风险管理服务体系由中粮期货及北京祈德丰、中粮祈德丰、中粮期货（国际）、中粮期货（新加坡）构成，供应链金融服务体系由中粮信托和中粮资本科技构成。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "中英寿险/年金/健康/意外/分红/万能产品有源；必要合并表186页表明中英间接50%仍纳子公司，不凭50%排除合并。",
+          "source_physical_pages": [
+            11,
+            186
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F02",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 1,
+          "fact_sha256": "2e1b219776c5f470afd5ff00b741c2303c92fe927eae13374bfd6dd32207ac00",
+          "compact_object_sha256": "f473e8933ad4a51507a6ce1eda14c09611abdac5f32bf63bdf3f2e8559be7287",
+          "text": "中英人寿提供保险保障特色的财富管理解决方案，保险产品覆盖传统型人寿保险、年金保险、健康保险、意外伤害保险，以及分红型、万能型等新型保险产品。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "中粮信托投资产品、投顾委托、家族家庭及资管/服务信托动作逐项原文支持。",
+          "source_physical_pages": [
+            11
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F03",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 2,
+          "fact_sha256": "bbb8404efc1f5ef10950b6bcda24724e9e73a562406aedef214305dc7ef4ef0a",
+          "compact_object_sha256": "b59eb04f26971818eabe962fcd88ac61696c677606a9b3cb5de27487fb3b3d31",
+          "text": "中粮信托提供现金管理类、固收纯债类、‘固收+’类、权益投资类、慈善信托、供应链金融类等信托投资产品，并通过大类资产配置、买方投顾、全权委托、家族信托、家庭信托等提供财富管理顾问服务；其资产管理信托投资于公开市场发行交易的债券、基金、股票等资产，资产服务信托提供托管、风险隔离、风险处置、财富规划和代际传承等服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "中粮期货主动资管系列、经纪/风险/国际体系及基差/期权/互换/做市保险期货有源；风险业务实际由其下属风险管理子公司承办，185页股权链支持，首读为体系概括而非宣称单一法人直接全部执行。精确法人消费需保12页主体。",
+          "source_physical_pages": [
+            11,
+            12,
+            185
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F04",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 3,
+          "fact_sha256": "d02a9be893bda8d2879ec69ad49e789a3ededa977b00f87362aeb8f8516f62c6",
+          "compact_object_sha256": "d9949e32609fa15583585a47e8e65c33be1bcb02988ae3016aab7e159ffd1c5c",
+          "text": "中粮期货资产管理已发行粮鑫、良运、良时FOF、良启、良辰等系列主动管理产品，形成‘CTA、固收+（CTA、场外衍生品）、固收、FOF’产品线；并提供期货经纪、大宗商品及权益风险管理服务，涵盖基差贸易、场外期权、互换、做市、‘保险+期货’等，国际平台提供境外期货交易、套保、结算等服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "信托供应链四模式与资本科技升悦/粮食监管/智慧园区及对外输出原文，两个经营主体保unclear。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F05",
+          "element": "products_services",
+          "api_state": "limited",
+          "api_fact_index": 4,
+          "fact_sha256": "1acf858f9ee4da2a5bf0d6067043173692cdf2f06356b359976e96d876887b39",
+          "compact_object_sha256": "580d0f08079160977353979be8381c0bdafd6b661ade53aa6fd7e017aa38af07",
+          "text": "中粮信托供应链金融以经销商预付款融资、应收账款转让、仓单质押、种植贷为主要业务模式；中粮资本科技自主研发升悦等系统，搭建供应链金融服务平台，并开发粮食监管、智慧产业园区等系统，向外部农粮企业输出业务管理模式和科技产品。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "产业基金农粮食品消费投资及国资/引导基金合作有源，不变成中粮资本生产对应实物。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F06",
+          "element": "products_services",
+          "api_state": "pending",
+          "api_fact_index": 5,
+          "fact_sha256": "cd92dee539e5ba2fa6b5ebe6796517b053eae000c05d913831c078f4c907fd73",
+          "compact_object_sha256": "f0596ec55a3243d03dac5b23cb67ae69e35e49e5a9150200353e380609e48f11",
+          "text": "中粮产业基金长期深耕农粮食品消费细分行业，重点投向现代农粮食品各细分赛道中具备规模及前沿技术优势的优质企业，并与多家国资企业、地方引导基金合作。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "行业四分类与收入科目四分类分别完整，按原毛保险服务/利息/手续费佣金保留，受托管理和风险/供应链角色有源，不交叉加总。",
+          "source_physical_pages": [
+            11,
+            12,
+            20
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F07",
+          "element": "revenue_model",
+          "api_state": "pending",
+          "api_fact_index": 6,
+          "fact_sha256": "7bff71c0c2eb32e416161160b5c8a414e3abee73b3e3a7d1590226845780475c",
+          "compact_object_sha256": "145aa344d1cb026380e3f8def830a62481d5d7085a67283545256cf40949492d",
+          "text": "公司按行业披露的营业总收入由保险业务、期货业务、信托业务和其他业务构成，按产品披露为保险服务收入、利息收入、手续费及佣金收入和其他业务收入；资产管理服务由中粮信托、中粮期货、中粮产业基金接受投资者委托进行投资和管理，财富管理服务帮助客户实现财富保值、增值和传承，风险管理服务提供期货经纪及大宗商品、权益风险管理，供应链金融业务立足中粮集团产业链解决上下游融资难、融资贵问题。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                20
+              ],
+              "source_sha256": "702a93742c7db3dc58cef25c5fc32273402bb9900d81df83bbd57ff251ab6447",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "2025总营收9,594,271,277.59、2024调整后9,253,262,490.45元、同比3.69%正确，未错用调整前25,249,623,573.54。",
+          "source_physical_pages": [
+            8,
+            20
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F08",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "api_fact_index": 7,
+          "fact_sha256": "75d1e6b10a06f4e0a0ad03751800bc4b1c5b5db47c8c8b3b10d313b95b60f30a",
+          "compact_object_sha256": "ed72a332f41e12bdb7a041faa6172ad659e24a6e548ad8c8b59a4cf7f625478c",
+          "text": "2025年公司营业总收入为9,594,271,277.59元，2024年调整后为9,253,262,490.45元，同比增长3.69%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                8
+              ],
+              "source_sha256": "f2c3a12fdd6bab0ee95196dc846c7dcfd9bc35eaf324c17983b84a4fc480670b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                20
+              ],
+              "source_sha256": "702a93742c7db3dc58cef25c5fc32273402bb9900d81df83bbd57ff251ab6447",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/7/fact/metrics/0",
+              "metric_sha256": "9bb9769aa3a4212b36b8a0fecfae3eece06a94623d8ba0e7015095bf67daca84",
+              "name": "营业总收入",
+              "raw_value": "9,594,271,277.59",
+              "value": "9594271277.59",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "2025总营收9,594,271,277.59、2024调整后9,253,262,490.45元、同比3.69%正确，未错用调整前25,249,623,573.54。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/7/fact/metrics/1",
+              "metric_sha256": "ef023b82f3614a4eedbe67f7e1584dde767647b5375362308d2a21e3fb66b423",
+              "name": "营业总收入",
+              "raw_value": "9,253,262,490.45",
+              "value": "9253262490.45",
+              "unit": "元",
+              "period": "2024年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "调整后",
+              "status": "supported",
+              "reason": "2025总营收9,594,271,277.59、2024调整后9,253,262,490.45元、同比3.69%正确，未错用调整前25,249,623,573.54。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/7/fact/metrics/2",
+              "metric_sha256": "af89a7c5ed69c052abdd50faedfcbedba5f0aaeb0b025f48068454f7875f6d0e",
+              "name": "营业总收入同比增减",
+              "raw_value": "3.69%",
+              "value": "3.69",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "较2024年调整后",
+              "status": "supported",
+              "reason": "2025总营收9,594,271,277.59、2024调整后9,253,262,490.45元、同比3.69%正确，未错用调整前25,249,623,573.54。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "归母2025为1,132,767,734.56、2024调整后2,549,560,810.77元、同比-55.57%，不是调整前1,209,897,986.23。",
+          "source_physical_pages": [
+            8
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F09",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "api_fact_index": 8,
+          "fact_sha256": "1610545239ed0824687ec1d946c7a0de0e20c032341b6602e36b75ed6d5356c2",
+          "compact_object_sha256": "12f4faec7d65e5bd459da57870921e4e6c86bf7e865d1e40d4e4af7fa326b4d9",
+          "text": "2025年归属于上市公司股东的净利润为1,132,767,734.56元，2024年调整后为2,549,560,810.77元，同比下降55.57%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                8
+              ],
+              "source_sha256": "f2c3a12fdd6bab0ee95196dc846c7dcfd9bc35eaf324c17983b84a4fc480670b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/8/fact/metrics/0",
+              "metric_sha256": "501eb526a537677b6e1e01a8ac69023ed3a90313c7e3d3c20ab750f236c87f50",
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "1,132,767,734.56",
+              "value": "1132767734.56",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "归母2025为1,132,767,734.56、2024调整后2,549,560,810.77元、同比-55.57%，不是调整前1,209,897,986.23。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/8/fact/metrics/1",
+              "metric_sha256": "3bfc21d47e528a4a82ac55d85ccee06c91773f88d4ba13f35bd6ab1e1a229d39",
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "2,549,560,810.77",
+              "value": "2549560810.77",
+              "unit": "元",
+              "period": "2024年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "调整后",
+              "status": "supported",
+              "reason": "归母2025为1,132,767,734.56、2024调整后2,549,560,810.77元、同比-55.57%，不是调整前1,209,897,986.23。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/8/fact/metrics/2",
+              "metric_sha256": "ed473c452a54bbec8e8ea85237a3488aaa127b7c56d28ff57e646a4a8bc8fc7f",
+              "name": "归属于上市公司股东的净利润同比增减",
+              "raw_value": "-55.57%",
+              "value": "-55.57",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "较2024年调整后",
+              "status": "supported",
+              "reason": "归母2025为1,132,767,734.56、2024调整后2,549,560,810.77元、同比-55.57%，不是调整前1,209,897,986.23。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+          "source_physical_pages": [
+            20
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F10",
+          "element": "scale_and_mix",
+          "api_state": "limited",
+          "api_fact_index": 9,
+          "fact_sha256": "54cc44b0cd7c05ae85ea440569903682fee33c56b4c50c5d0ab207a159ec88dd",
+          "compact_object_sha256": "0cc7362a67bae415f3ed94cd648d3e8f6f9085948ad61980b38cb7542dfd86af",
+          "text": "分行业看，2025年保险业务收入7,197,805,331.79元，占营业总收入75.02%；期货业务收入1,038,757,596.59元，占10.83%；信托业务收入1,309,854,843.93元，占13.65%；其他业务占0.50%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                20
+              ],
+              "source_sha256": "702a93742c7db3dc58cef25c5fc32273402bb9900d81df83bbd57ff251ab6447",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/9/fact/metrics/0",
+              "metric_sha256": "2618320b473307911d5234bee50c75f736aeddc41366aaafae909051cd68da8d",
+              "name": "保险业务收入",
+              "raw_value": "7,197,805,331.79",
+              "value": "7197805331.79",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/9/fact/metrics/1",
+              "metric_sha256": "774b20254b951737070c03aaded90a7aed354dad18c7ccf32f12d00969fdfddc",
+              "name": "保险业务收入占营业总收入比重",
+              "raw_value": "75.02%",
+              "value": "75.02",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/9/fact/metrics/2",
+              "metric_sha256": "1de0a09930f1c1450763c899fb6634ac9351b26812d1fa4df2fdbdf44cb35bef",
+              "name": "期货业务收入",
+              "raw_value": "1,038,757,596.59",
+              "value": "1038757596.59",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/9/fact/metrics/3",
+              "metric_sha256": "9bd84438e3892e27f6be5be283d7bbf95df5f33a95a39219f0e2f8a4004becd5",
+              "name": "期货业务收入占营业总收入比重",
+              "raw_value": "10.83%",
+              "value": "10.83",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 4,
+              "metric_position": "/facts/9/fact/metrics/4",
+              "metric_sha256": "15ae54b6b5c80ae26d402a8d10d7642fe148c4202c75a15b9b0da18e45686fd7",
+              "name": "信托业务收入",
+              "raw_value": "1,309,854,843.93",
+              "value": "1309854843.93",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 5,
+              "metric_position": "/facts/9/fact/metrics/5",
+              "metric_sha256": "7fcaa658e051f0b8ad0080fb2a998475e49d48bd5601f89cda37d8808fab335d",
+              "name": "信托业务收入占营业总收入比重",
+              "raw_value": "13.65%",
+              "value": "13.65",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 6,
+              "metric_position": "/facts/9/fact/metrics/6",
+              "metric_sha256": "b2dfe33b7ed72d8c34c1df34998fcbd0e9007e75623fece2c7d0e98ff970a123",
+              "name": "其他业务占营业总收入比重",
+              "raw_value": "0.50%",
+              "value": "0.50",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "保险服务53.45、毛利息27.60、毛手续费16.86、其他业务2.10均为营业总收入产品/科目切片；不同于行业保险75.02%，不拿保费净额替代。",
+          "source_physical_pages": [
+            20,
+            83
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F11",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "api_fact_index": 10,
+          "fact_sha256": "af003c6128c4bdd6b815f65caa70b6e6a5469de59f222fb4ede593fe392ec335",
+          "compact_object_sha256": "121d9336a9338a94541e1a18563004f63a9f4578ebae5337ec90cf3c39d70767",
+          "text": "分产品看，2025年保险服务收入占53.45%，利息收入占27.60%，手续费及佣金收入占16.86%，其他业务收入占2.10%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                20
+              ],
+              "source_sha256": "702a93742c7db3dc58cef25c5fc32273402bb9900d81df83bbd57ff251ab6447",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/10/fact/metrics/0",
+              "metric_sha256": "638f297217b6a4a73ce3ba0dd42f86dd43b2848dfad9d9717f245c095892f49a",
+              "name": "保险服务收入占营业总收入比重",
+              "raw_value": "53.45%",
+              "value": "53.45",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险服务53.45、毛利息27.60、毛手续费16.86、其他业务2.10均为营业总收入产品/科目切片；不同于行业保险75.02%，不拿保费净额替代。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/10/fact/metrics/1",
+              "metric_sha256": "558f9e70868a17541cf2f86e55f4d9605af60d28c898c5159c339aeef6855288",
+              "name": "利息收入占营业总收入比重",
+              "raw_value": "27.60%",
+              "value": "27.60",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险服务53.45、毛利息27.60、毛手续费16.86、其他业务2.10均为营业总收入产品/科目切片；不同于行业保险75.02%，不拿保费净额替代。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/10/fact/metrics/2",
+              "metric_sha256": "b2d79f47c5a339b5f4b6878e038c83bb7d0a66e0a7761cf87fa3ddef6c3d239c",
+              "name": "手续费及佣金收入占营业总收入比重",
+              "raw_value": "16.86%",
+              "value": "16.86",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险服务53.45、毛利息27.60、毛手续费16.86、其他业务2.10均为营业总收入产品/科目切片；不同于行业保险75.02%，不拿保费净额替代。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/10/fact/metrics/3",
+              "metric_sha256": "91ba61aabb0d835144346faa2cf861475fe92d56b98de1c2acc60820da457383",
+              "name": "其他业务收入占营业总收入比重",
+              "raw_value": "2.10%",
+              "value": "2.10",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险服务53.45、毛利息27.60、毛手续费16.86、其他业务2.10均为营业总收入产品/科目切片；不同于行业保险75.02%，不拿保费净额替代。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "境内98.48/境外1.52原地区切片，metric unclear保地理范围，不当独立分部或集团本身总额。",
+          "source_physical_pages": [
+            20
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F12",
+          "element": "scale_and_mix",
+          "api_state": "limited",
+          "api_fact_index": 11,
+          "fact_sha256": "d97ad181086e5e23952c5c1757684bcf766e405ba7cb598d8e681efc92545f52",
+          "compact_object_sha256": "7353fd6491393b3213a63ff193fd0344bbb8a8f8dd584d86842116c209ce566a",
+          "text": "分地区看，2025年境内收入占98.48%，境外收入占1.52%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                20
+              ],
+              "source_sha256": "702a93742c7db3dc58cef25c5fc32273402bb9900d81df83bbd57ff251ab6447",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/11/fact/metrics/0",
+              "metric_sha256": "31ce344e77fa1154d7d9dbbd09299c0d287d45784e4d13ed337682ce4bf85f9a",
+              "name": "境内收入占营业总收入比重",
+              "raw_value": "98.48%",
+              "value": "98.48",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "境内98.48/境外1.52原地区切片，metric unclear保地理范围，不当独立分部或集团本身总额。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/11/fact/metrics/1",
+              "metric_sha256": "61057b6cf2ea2476dae86fc2164b2b53d4f2774d54cc861520b88d5b49ae8e7b",
+              "name": "境外收入占营业总收入比重",
+              "raw_value": "1.52%",
+              "value": "1.52",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "境内98.48/境外1.52原地区切片，metric unclear保地理范围，不当独立分部或集团本身总额。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "信托6292亿元、标品突破1300、证券服务超3000及产融174.5亿元原文，前两大限值保greater_than，家族/保险金信托原文；不是自有资产/营收。",
+          "source_physical_pages": [
+            11,
+            19
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F13",
+          "element": "scale_and_mix",
+          "api_state": "limited",
+          "api_fact_index": 12,
+          "fact_sha256": "b5fefde25d2faeee22a05825a55982efd3ba37ca5fc6fb28dbe01e964275552d",
+          "compact_object_sha256": "8071df0ff0995e8618b948ef02a0db3959b36919657c9932f9a7329217d930c8",
+          "text": "截至2025年末，中粮信托业务规模6,292亿元；标品资管业务存续规模突破1,300亿元，证券服务类信托规模超3,000亿元；2025年产融业务规模174.5亿元，覆盖种植、收储、加工、贸易等产业链多个环节，家族及家庭信托、保险金信托等用于财富传承。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                19
+              ],
+              "source_sha256": "fa478e02926827c22dd520aef31321a9f41747c6e34c82939539f67482b10251",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/12/fact/metrics/0",
+              "metric_sha256": "72480c93f9a743da352f68d528bee2fe534fdc2f4d4ab5c5a384650f74da575f",
+              "name": "中粮信托业务规模",
+              "raw_value": "6,292亿元",
+              "value": "6292",
+              "unit": "亿元",
+              "period": "2025年末",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "信托6292亿元、标品突破1300、证券服务超3000及产融174.5亿元原文，前两大限值保greater_than，家族/保险金信托原文；不是自有资产/营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/12/fact/metrics/1",
+              "metric_sha256": "6fd9fc3b5a4d91af85c5f37ac3a61d1d1eae8c4383d15c8ac2c73b5ed01781a0",
+              "name": "标品资管业务存续规模",
+              "raw_value": "突破1,300亿元",
+              "value": "1300",
+              "unit": "亿元",
+              "period": "2025年末",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "信托6292亿元、标品突破1300、证券服务超3000及产融174.5亿元原文，前两大限值保greater_than，家族/保险金信托原文；不是自有资产/营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/12/fact/metrics/2",
+              "metric_sha256": "b0341aeee285e07da98936a262ec7f2e1c5e543e9a9a4160e59ae771855bdee3",
+              "name": "证券服务类信托规模",
+              "raw_value": "超3,000亿元",
+              "value": "3000",
+              "unit": "亿元",
+              "period": "2025年末",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "信托6292亿元、标品突破1300、证券服务超3000及产融174.5亿元原文，前两大限值保greater_than，家族/保险金信托原文；不是自有资产/营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/12/fact/metrics/3",
+              "metric_sha256": "4c3c9c63d9f08c94a866d362c704d627a5ceb8fd20495e4198fcdaeda3322c1a",
+              "name": "产融业务规模",
+              "raw_value": "174.5亿元",
+              "value": "174.5",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "信托6292亿元、标品突破1300、证券服务超3000及产融174.5亿元原文，前两大限值保greater_than，家族/保险金信托原文；不是自有资产/营收。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "持牌/投研风控/团队系统以及信托产融委员会、农粮总部和资本科技研发均有源，不编具体未披露投入数。",
+          "source_physical_pages": [
+            11,
+            12,
+            19
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F15",
+          "element": "operations_and_inputs",
+          "api_state": "pending",
+          "api_fact_index": 13,
+          "fact_sha256": "fcdf52172c223d9787cb6913a623f370ef1907401e2a0d0d81abecf7238a4263",
+          "compact_object_sha256": "dc410633268aa55663587bbe727869a6644d93a327f950e7aaf10858702519ef",
+          "text": "公司通过寿险、期货、信托、产业基金、金融科技等成员企业开展金融业务，依托金融牌照、专业投研与风控能力、资产管理/财富管理团队和信息技术系统；中粮信托设立产融协同与乡村振兴委员会及农粮食品业务总部，中粮资本科技自主研发升悦等系统，中粮信托推进线上化客户服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                19
+              ],
+              "source_sha256": "fa478e02926827c22dd520aef31321a9f41747c6e34c82939539f67482b10251",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "中英原保费255.48亿元/+21%、新单117.11/+34.50%、个险61.28/经代103.60/银保75.53亿元原文。三渠道数未声称加总等于全部；保费不等合并保险服务收入。",
+          "source_physical_pages": [
+            17
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F16",
+          "element": "customers_channels_markets",
+          "api_state": "pending",
+          "api_fact_index": 14,
+          "fact_sha256": "83a0e0e76e2ed2336a3bf97675862cac53665f777927f9cc575370ffc12754a6",
+          "compact_object_sha256": "56f2ef5dae656d7080bee0d0a869d9c32e291ad79bd9675528c855604614e94d",
+          "text": "2025年中英人寿原保险保费收入255.48亿元，同比增长21%，其中新单保费117.11亿元，同比增长34.50%；个险、经代、银保渠道原保险保费收入分别为61.28亿元、103.60亿元、75.53亿元。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                17
+              ],
+              "source_sha256": "b566a05e3aad50d7b7fcae805a3230e1e96ebd112cba19cf576fdaf9a91e1528",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/14/fact/metrics/0",
+              "metric_sha256": "21446ada2d00bd8f5cde651bf6227bba506998868b35e5cc48c78b9b1e60b7a0",
+              "name": "中英人寿原保险保费收入",
+              "raw_value": "255.48亿元",
+              "value": "255.48",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "中英原保费255.48亿元/+21%、新单117.11/+34.50%、个险61.28/经代103.60/银保75.53亿元原文。三渠道数未声称加总等于全部；保费不等合并保险服务收入。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/14/fact/metrics/1",
+              "metric_sha256": "d165d2146335d21b46a02e54e41ce8ca70e8b2b4f657b24fa7dbf07e0f6f11b2",
+              "name": "中英人寿原保险保费收入同比增减",
+              "raw_value": "21%",
+              "value": "21",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": "较2024年",
+              "status": "supported",
+              "reason": "中英原保费255.48亿元/+21%、新单117.11/+34.50%、个险61.28/经代103.60/银保75.53亿元原文。三渠道数未声称加总等于全部；保费不等合并保险服务收入。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/14/fact/metrics/2",
+              "metric_sha256": "a34d685e66e84b7c2d9415f66c38a580d0d4a19876c38f165255baea315f0ad5",
+              "name": "中英人寿新单保费",
+              "raw_value": "117.11亿元",
+              "value": "117.11",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "中英原保费255.48亿元/+21%、新单117.11/+34.50%、个险61.28/经代103.60/银保75.53亿元原文。三渠道数未声称加总等于全部；保费不等合并保险服务收入。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/14/fact/metrics/3",
+              "metric_sha256": "a4795efe64be84075a6a5cb3760219cae29a6f8ed3a97a52d2ec72d9b3380a08",
+              "name": "中英人寿新单保费同比增减",
+              "raw_value": "34.50%",
+              "value": "34.50",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": "较2024年",
+              "status": "supported",
+              "reason": "中英原保费255.48亿元/+21%、新单117.11/+34.50%、个险61.28/经代103.60/银保75.53亿元原文。三渠道数未声称加总等于全部；保费不等合并保险服务收入。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 4,
+              "metric_position": "/facts/14/fact/metrics/4",
+              "metric_sha256": "8f7eed253e1badbb9c7b831d5c8bd588b34ca0a7f6d87102b156098eb0dc5c70",
+              "name": "个险渠道原保险保费收入",
+              "raw_value": "61.28亿元",
+              "value": "61.28",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "中英原保费255.48亿元/+21%、新单117.11/+34.50%、个险61.28/经代103.60/银保75.53亿元原文。三渠道数未声称加总等于全部；保费不等合并保险服务收入。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 5,
+              "metric_position": "/facts/14/fact/metrics/5",
+              "metric_sha256": "349e8d94a4a94f9ee47bee60d11c99cefc5d4c35c334ffead78221828cabb0f7",
+              "name": "经代渠道原保险保费收入",
+              "raw_value": "103.60亿元",
+              "value": "103.60",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "中英原保费255.48亿元/+21%、新单117.11/+34.50%、个险61.28/经代103.60/银保75.53亿元原文。三渠道数未声称加总等于全部；保费不等合并保险服务收入。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 6,
+              "metric_position": "/facts/14/fact/metrics/6",
+              "metric_sha256": "2e26b3249b0208267ed97adf546b16b03d08a642ff2a3e8baf534a1b367d4fe8",
+              "name": "银保渠道原保险保费收入",
+              "raw_value": "75.53亿元",
+              "value": "75.53",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "中英原保费255.48亿元/+21%、新单117.11/+34.50%、个险61.28/经代103.60/银保75.53亿元原文。三渠道数未声称加总等于全部；保费不等合并保险服务收入。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "信托直销代销前中台/传承及中英核心区域中高端四需求逐句有源，多个主体unclear不丢正文。",
+          "source_physical_pages": [
+            11,
+            17,
+            19
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F17",
+          "element": "customers_channels_markets",
+          "api_state": "limited",
+          "api_fact_index": 15,
+          "fact_sha256": "7b23215766e9f9c7c456d6d4fc822fe1f025679a0d5d9028faeddfa6833b1caa",
+          "compact_object_sha256": "ef040be1d4e9b097555dfe65320fd2bb7a07e104b1217b8d89be69c7255d8568",
+          "text": "中粮信托构建直销加代销、前台加中台的大财富组织架构，服务客户全生命周期，家族及家庭信托、保险金信托等用于财富传承；中英人寿聚焦核心区域与中高端客群，围绕健康、养老、财富、传承四大需求。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                17
+              ],
+              "source_sha256": "b566a05e3aad50d7b7fcae805a3230e1e96ebd112cba19cf576fdaf9a91e1528",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                19
+              ],
+              "source_sha256": "fa478e02926827c22dd520aef31321a9f41747c6e34c82939539f67482b10251",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "经营章中英净利8.47亿元及价值导向、资负匹配、长期投资、康养YOUNG方案逐句支持，按经营段具名主体引用，不和集团归母相加。",
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F18",
+          "element": "operating_drivers",
+          "api_state": "pending",
+          "api_fact_index": 16,
+          "fact_sha256": "93eba25b243713d08b6c76e0b5f6a1b2f2a68cbc77cea14ae42f1cbb21508cf9",
+          "compact_object_sha256": "8bf4067dcbf08cb18763ba30fec2bcd970fe19525be32b4b93546ed78095fc78",
+          "text": "中英人寿坚持价值导向，聚焦盈利能力，2025年实现净利润8.47亿元；围绕客户全生命周期构建立体化营销，以资产负债匹配和长期业绩为导向构建投资能力，并打造康养‘YOUNG计划(PLUS版)’等养老金融方案。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                17
+              ],
+              "source_sha256": "b566a05e3aad50d7b7fcae805a3230e1e96ebd112cba19cf576fdaf9a91e1528",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0007",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "a96d9cb1547f4dddb228dde571f0c693bff91abda03eade2dd62291f955c2eda",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/16/fact/metrics/0",
+              "metric_sha256": "37cb0e4f1ebbf1a1400673427a6a2aa8dd5d908bcf539a27d3d38ef7436e2838",
+              "name": "中英人寿净利润",
+              "raw_value": "8.47亿元",
+              "value": "8.47",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "经营章中英净利8.47亿元及价值导向、资负匹配、长期投资、康养YOUNG方案逐句支持，按经营段具名主体引用，不和集团归母相加。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "期货宏观背景与公司经营反应分列，国际业务利润主力、风险管理服务实体为原文，不把宏观量当公司指标。",
+          "source_physical_pages": [
+            18
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F19",
+          "element": "operating_drivers",
+          "api_state": "pending",
+          "api_fact_index": 17,
+          "fact_sha256": "4661dfd8cb173e0c628aaa4c6d9cd84dbd2e3c88f400f85190e969e6baab5fef",
+          "compact_object_sha256": "2f6e9be7cbbeb6cc2d09d55ca6e1cf9827b7e510c61a405e63943a6e89ef07ed",
+          "text": "期货行业受稳增长政策、低利率、地缘冲突与大宗商品分化影响；中粮期货以业绩导向、目标引领、专业发展夯实多元金融经营模式，国际业务成为利润贡献主力军，风险管理业务服务集团产业链和实体经济。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0007",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "a96d9cb1547f4dddb228dde571f0c693bff91abda03eade2dd62291f955c2eda",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "信托监管1+N、3+1+3、标品/证券服务/农粮及AAA原文，未据评级推利润。",
+          "source_physical_pages": [
+            19
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F20",
+          "element": "operating_drivers",
+          "api_state": "pending",
+          "api_fact_index": 18,
+          "fact_sha256": "2db05bbb7a25a239fbdd3178a0b5e31ebc96dcf71a5c6bfba61d7aea960820cf",
+          "compact_object_sha256": "2ce1e4d4cd1d063b863c0de852b06f07a64fa96408851fe4a91e7d05db10e780",
+          "text": "中粮信托在‘1+N’监管体系引导下回归信托本源，聚焦‘3+1+3’业务赛道，推进标品资管、证券服务类信托和农粮食品业务，获评AAA主体信用评级。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                19
+              ],
+              "source_sha256": "fa478e02926827c22dd520aef31321a9f41747c6e34c82939539f67482b10251",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "2024会计政策调整比较期、3月保理清算/新加坡设立及结构化主体新37/减19，21页直接全文而非仅勾选，正确期间与数量。",
+          "source_physical_pages": [
+            8,
+            21,
+            137,
+            185
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "F21",
+          "element": "material_changes",
+          "api_state": "pending",
+          "api_fact_index": 19,
+          "fact_sha256": "b3431d9fbb0b6eb0dc3effafac6e73cfc7252811a1e11df89b7bb54fa2c09e4e",
+          "compact_object_sha256": "22fb40e7c29073b4f6fa3a6ff6d3e6edc65b137be53ad46ffa2285e193d2ee00",
+          "text": "公司因会计政策变更对2024年比较数据进行追溯调整/重述；2025年3月，子公司中粮资本（天津）商业保理有限公司完成清算，年末不再纳入合并范围，中粮期货（新加坡）有限公司于2025年3月成立并纳入合并范围；本年新增纳入合并范围的结构化主体37只、因投资收回或可变回报比例变化等不再纳入19只。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                8
+              ],
+              "source_sha256": "f2c3a12fdd6bab0ee95196dc846c7dcfd9bc35eaf324c17983b84a4fc480670b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0010",
+              "physical_pages": [
+                21
+              ],
+              "source_sha256": "c65b82e02291b7347ae01e2217ec0523d8d98c53b4ddcd608f97227d0aec8f64",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/19/fact/metrics/0",
+              "metric_sha256": "32d240b5a5c917cbcb3acfd1f89046025cd44e6ae19e2f72ff9e8dd04ef57f34",
+              "name": "新增纳入合并范围的结构化主体数量",
+              "raw_value": "37只",
+              "value": "37",
+              "unit": "只",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "2024会计政策调整比较期、3月保理清算/新加坡设立及结构化主体新37/减19，21页直接全文而非仅勾选，正确期间与数量。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/19/fact/metrics/1",
+              "metric_sha256": "4b564d20dbae95587ce6d2c4fd67f5946ae376aee25eb8eeb9ea10a8961ea5d8",
+              "name": "不再纳入合并范围的结构化主体数量",
+              "raw_value": "19只",
+              "value": "19",
+              "unit": "只",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "2024会计政策调整比较期、3月保理清算/新加坡设立及结构化主体新37/减19，21页直接全文而非仅勾选，正确期间与数量。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "金融服务定位及风险子公司基差贸易/场外业务有源，和F01/F04部分重叠不新增核心召回。",
+          "source_physical_pages": [
+            11,
+            12
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "S01",
+          "element": "position",
+          "api_state": "pending",
+          "api_fact_index": 20,
+          "fact_sha256": "28fb139077602fe3ad0bd1388a672450dc4388ef43611cc7d1aa4c8db9ae5b6b",
+          "compact_object_sha256": "6ea38f018017b8977bfd2a9bbbe76cf1dd0315b99b794bad31943dc169bf2e00",
+          "text": "公司通过旗下寿险、期货、信托、产业基金、金融科技等成员企业，提供财富管理、资产管理、风险管理、供应链金融等金融服务；期货风险管理子公司从事基差贸易、场外衍生品等业务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "金融牌照、投研/风控团队、投资者委托及系统为源业务可读归纳，不造材料采购。",
+          "source_physical_pages": [
+            11,
+            12,
+            19
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "S02",
+          "element": "upstream_inputs",
+          "api_state": "pending",
+          "api_fact_index": 21,
+          "fact_sha256": "96217b3788549e9b8a6c60b0cf9be1f805b3622df0218b139015c1c6b541e8ef",
+          "compact_object_sha256": "ba08b6c752f58af067167035843062e45f363778b0951149ba836926ad9a99b7",
+          "text": "金融业务主要依托金融牌照、专业投研与风控能力、资产管理/财富管理团队、投资者委托资产及信息技术系统。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                19
+              ],
+              "source_sha256": "fa478e02926827c22dd520aef31321a9f41747c6e34c82939539f67482b10251",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "产业链上下游/产业客户、高净值家庭家族及机构投资者和保险四需求均有源，不造具名客户。",
+          "source_physical_pages": [
+            11,
+            12,
+            17,
+            19
+          ],
+          "reading_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+          "fact_id": "S03",
+          "element": "downstream_customers",
+          "api_state": "pending",
+          "api_fact_index": 22,
+          "fact_sha256": "64162f3ba68ec684e258169b1de0257db6b67171d1bcfa41d1fa5f00747faa09",
+          "compact_object_sha256": "4213f6f1c060059be8211de7f25787d9f71d6987cf5e9370db14d5e88685ad74",
+          "text": "服务对象包括中粮集团产业链上下游企业、期货产业客户、高净值客户、家庭/家族客户及机构投资者；保险客户需求覆盖健康、养老、财富、传承。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                17
+              ],
+              "source_sha256": "b566a05e3aad50d7b7fcae805a3230e1e96ebd112cba19cf576fdaf9a91e1528",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                19
+              ],
+              "source_sha256": "fa478e02926827c22dd520aef31321a9f41747c6e34c82939539f67482b10251",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        }
+      ],
+      "summary": {
+        "objects": 23,
+        "correct": 23,
+        "error": 0,
+        "unknown": 0,
+        "not_assessed": 0,
+        "metrics": 33,
+        "metric_correct": 33,
+        "metric_error": 0,
+        "metric_unknown": 0,
+        "metric_not_assessed": 0,
+        "standardization_unclear_metrics": 3
+      },
+      "core3": [
+        {
+          "condition_id": "C1",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "成员企业及财富/资产/风险/供应链金融说明控股金融平台本业，并非把中粮集团农粮生产当公司主营。"
+        },
+        {
+          "condition_id": "C2",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "寿险、期货、信托三收入主业与产业基金/金融科技业务实质纳入；风险管理基差贸易/场外角色明确。"
+        },
+        {
+          "condition_id": "C3",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "F07/10/11按原行业与产品展示保险服务、利息、毛手续费佣金、其他收入，并与保险/信托受托/期货风险及服务角色相连；保费F16单列统计，不当营业总收入。"
+        }
+      ],
+      "basic_profile_complete": true,
+      "sampling": {
+        "seed": "6GA-20261129",
+        "strategy": "all_current_nonnull_objects_census",
+        "population": 23,
+        "audited_unique_objects": 23,
+        "core_important_risk_all_assessed": true,
+        "supplement_target": 20,
+        "supplement_population": 13,
+        "supplement_audited": 13,
+        "supplement_coverage": 1.0,
+        "supplement_ids": [
+          "F09",
+          "F12",
+          "F13",
+          "F15",
+          "F16",
+          "F17",
+          "F18",
+          "F19",
+          "F20",
+          "F21",
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "excluded_null_history": [],
+        "reused_exact_fact_source_judgments": 0,
+        "deduplication": "每phase以reading_work_id/fact_id/compact fact SHA唯一；核心/疑点与实际补充取并集，null历史不计，两phase不混分母。"
+      },
+      "negative_cases": [
+        {
+          "case": "gross_income_vs_premium_statistics",
+          "status": "supported",
+          "fact_ids": [
+            "F07",
+            "F10",
+            "F11",
+            "F16"
+          ]
+        },
+        {
+          "case": "adjusted_prior_period",
+          "status": "supported",
+          "fact_ids": [
+            "F08",
+            "F09",
+            "F21"
+          ]
+        },
+        {
+          "case": "basis_trade_role",
+          "status": "supported_with_entity_chain_limit",
+          "fact_ids": [
+            "F04",
+            "S01"
+          ]
+        },
+        {
+          "case": "managed_asset_not_revenue",
+          "status": "supported",
+          "fact_ids": [
+            "F13"
+          ]
+        }
+      ],
+      "limitations": [
+        "23个可见对象全查，核心10与实际补充13分列；S01等跨视图重述不新增核心/研究发现，准确率对象按独立载荷绑定去重。",
+        "中英保费、保险服务科目、保险行业营业总收入及客户资产规模不混；三渠道小计未等总保费不自动造抵销或补项。",
+        "中粮是金控含寿险，不可声称已覆盖独立保险集团未见泛化；母公司/集团/子公司各保原口径。",
+        "F04为期货体系概括，精确履约法人依原12页/股权链不能强算全部中粮期货单体收入；未发现当前金额被错归。",
+        "复用冻结11-20/83/137/185-186原读，新增定向8/21页，无全文副本。"
+      ]
+    },
+    "automatic_final": {
+      "purpose": "first_complete_automatic_formal_before_A_safety",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/automatic-final-api.json",
+      "api_sha256": "daa98f0fbe826ce35cca8d36e5ac0ab1e76242d082c25dc25e3cb4c423972253",
+      "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-d85b6b746decf196fea38830.json",
+      "raw_sha256": "b8c55970e9e80d9596c6c73a958fa46cc1b99e2e15e71f74153114cd89a040b5",
+      "objects": [
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "四服务体系、成员主体与实际参与者对应原文，集团介绍不冒充独立保险集团。",
+          "source_physical_pages": [
+            11,
+            12
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F01",
+          "element": "business_structure",
+          "api_state": "reviewed",
+          "api_fact_index": 23,
+          "fact_sha256": "404e86d7afcc1c8d1629681953e3d8c9203da604b3ad858fce8df23a89805b8c",
+          "compact_object_sha256": "ca15e08b905e98265f46ba1e1210d8873eec0e900038a19266efa5f691a217a4",
+          "text": "公司金融业务分为财富管理服务、资产管理服务、风险管理服务、供应链金融业务等，成员企业包括中英人寿、中粮期货、中粮信托、中粮产业基金、中粮资本科技等；其中财富管理服务体系由中英人寿和中粮信托构成，资产管理服务体系由中粮信托、中粮期货、中粮产业基金接受投资者委托开展，风险管理服务体系由中粮期货及北京祈德丰、中粮祈德丰、中粮期货（国际）、中粮期货（新加坡）构成，供应链金融服务体系由中粮信托和中粮资本科技构成。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "中英寿险/年金/健康/意外/分红/万能产品有源；必要合并表186页表明中英间接50%仍纳子公司，不凭50%排除合并。",
+          "source_physical_pages": [
+            11,
+            186
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F02",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "api_fact_index": 24,
+          "fact_sha256": "2e1b219776c5f470afd5ff00b741c2303c92fe927eae13374bfd6dd32207ac00",
+          "compact_object_sha256": "e9404210151b861fc7c57c7ea5328826c91ecf2aebc7e0257766a98216d2a650",
+          "text": "中英人寿提供保险保障特色的财富管理解决方案，保险产品覆盖传统型人寿保险、年金保险、健康保险、意外伤害保险，以及分红型、万能型等新型保险产品。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "中粮信托投资产品、投顾委托、家族家庭及资管/服务信托动作逐项原文支持。",
+          "source_physical_pages": [
+            11
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F03",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "api_fact_index": 25,
+          "fact_sha256": "bbb8404efc1f5ef10950b6bcda24724e9e73a562406aedef214305dc7ef4ef0a",
+          "compact_object_sha256": "4767083371c306b3611bf58afd9cd71ee5d3a49362a4fa61762284dad49601f9",
+          "text": "中粮信托提供现金管理类、固收纯债类、‘固收+’类、权益投资类、慈善信托、供应链金融类等信托投资产品，并通过大类资产配置、买方投顾、全权委托、家族信托、家庭信托等提供财富管理顾问服务；其资产管理信托投资于公开市场发行交易的债券、基金、股票等资产，资产服务信托提供托管、风险隔离、风险处置、财富规划和代际传承等服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "改稿明确中粮期货资管/经纪、风险子公司基差贸易/场外/做市保险期货以及国际/新加坡交易套保结算，多主体unclear且逐个经营者有源，未抹去真实贸易角色。",
+          "source_physical_pages": [
+            11,
+            12,
+            185
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F04",
+          "element": "products_services",
+          "api_state": "limited",
+          "api_fact_index": 26,
+          "fact_sha256": "d3b2f9a6539a1cedb854f25091ce015c2d969f96c1526d44c8124d423e5dc58a",
+          "compact_object_sha256": "43a7ca82cb7f8bce669b86e006c2bc601a9017b3cbed5aedcbb0d6a252150cf1",
+          "text": "中粮期货资管已发行粮鑫、良运、良时FOF、良启、良辰等系列主动管理产品，形成“CTA、固收+（CTA、场外衍生品）、固收、FOF”产品线；中粮期货通过境内外期货市场提供期货经纪服务。公司旗下风险管理子公司开展基差贸易、场外期权、互换、做市及“保险+期货”等业务；中粮期货（国际）、中粮期货（新加坡）提供境外期货交易、套保、结算等服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "信托供应链四模式与资本科技升悦/粮食监管/智慧园区及对外输出原文，两个经营主体保unclear。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F05",
+          "element": "products_services",
+          "api_state": "limited",
+          "api_fact_index": 27,
+          "fact_sha256": "1acf858f9ee4da2a5bf0d6067043173692cdf2f06356b359976e96d876887b39",
+          "compact_object_sha256": "7b71483425fb71a7ffa9ed22e87971614d908bba635c852c0da8ed9020b43129",
+          "text": "中粮信托供应链金融以经销商预付款融资、应收账款转让、仓单质押、种植贷为主要业务模式；中粮资本科技自主研发升悦等系统，搭建供应链金融服务平台，并开发粮食监管、智慧产业园区等系统，向外部农粮企业输出业务管理模式和科技产品。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "产业基金农粮食品消费投资及国资/引导基金合作有源，不变成中粮资本生产对应实物。",
+          "source_physical_pages": [
+            12
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F06",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "api_fact_index": 28,
+          "fact_sha256": "cd92dee539e5ba2fa6b5ebe6796517b053eae000c05d913831c078f4c907fd73",
+          "compact_object_sha256": "05ee40f18d31d8650c664dfbaca8912e3147db73a7074d7ed04ff9ccc8208e4d",
+          "text": "中粮产业基金长期深耕农粮食品消费细分行业，重点投向现代农粮食品各细分赛道中具备规模及前沿技术优势的优质企业，并与多家国资企业、地方引导基金合作。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "行业四分类与收入科目四分类分别完整，按原毛保险服务/利息/手续费佣金保留，受托管理和风险/供应链角色有源，不交叉加总。",
+          "source_physical_pages": [
+            11,
+            12,
+            20
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F07",
+          "element": "revenue_model",
+          "api_state": "reviewed",
+          "api_fact_index": 29,
+          "fact_sha256": "7bff71c0c2eb32e416161160b5c8a414e3abee73b3e3a7d1590226845780475c",
+          "compact_object_sha256": "a78135e96c5fe11091d6d72e35343972b9bc1b53eaf8e23c511cd13bd393cea0",
+          "text": "公司按行业披露的营业总收入由保险业务、期货业务、信托业务和其他业务构成，按产品披露为保险服务收入、利息收入、手续费及佣金收入和其他业务收入；资产管理服务由中粮信托、中粮期货、中粮产业基金接受投资者委托进行投资和管理，财富管理服务帮助客户实现财富保值、增值和传承，风险管理服务提供期货经纪及大宗商品、权益风险管理，供应链金融业务立足中粮集团产业链解决上下游融资难、融资贵问题。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                20
+              ],
+              "source_sha256": "702a93742c7db3dc58cef25c5fc32273402bb9900d81df83bbd57ff251ab6447",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "2025总营收9,594,271,277.59、2024调整后9,253,262,490.45元、同比3.69%正确，未错用调整前25,249,623,573.54。",
+          "source_physical_pages": [
+            8,
+            20
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F08",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "api_fact_index": 30,
+          "fact_sha256": "75d1e6b10a06f4e0a0ad03751800bc4b1c5b5db47c8c8b3b10d313b95b60f30a",
+          "compact_object_sha256": "e020cbb639dd099124e28abcc0b6282247805cd064e2d2355d3134b5c9e2d290",
+          "text": "2025年公司营业总收入为9,594,271,277.59元，2024年调整后为9,253,262,490.45元，同比增长3.69%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                8
+              ],
+              "source_sha256": "f2c3a12fdd6bab0ee95196dc846c7dcfd9bc35eaf324c17983b84a4fc480670b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                20
+              ],
+              "source_sha256": "702a93742c7db3dc58cef25c5fc32273402bb9900d81df83bbd57ff251ab6447",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/30/fact/metrics/0",
+              "metric_sha256": "9bb9769aa3a4212b36b8a0fecfae3eece06a94623d8ba0e7015095bf67daca84",
+              "name": "营业总收入",
+              "raw_value": "9,594,271,277.59",
+              "value": "9594271277.59",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "2025总营收9,594,271,277.59、2024调整后9,253,262,490.45元、同比3.69%正确，未错用调整前25,249,623,573.54。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/30/fact/metrics/1",
+              "metric_sha256": "ef023b82f3614a4eedbe67f7e1584dde767647b5375362308d2a21e3fb66b423",
+              "name": "营业总收入",
+              "raw_value": "9,253,262,490.45",
+              "value": "9253262490.45",
+              "unit": "元",
+              "period": "2024年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "调整后",
+              "status": "supported",
+              "reason": "2025总营收9,594,271,277.59、2024调整后9,253,262,490.45元、同比3.69%正确，未错用调整前25,249,623,573.54。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/30/fact/metrics/2",
+              "metric_sha256": "af89a7c5ed69c052abdd50faedfcbedba5f0aaeb0b025f48068454f7875f6d0e",
+              "name": "营业总收入同比增减",
+              "raw_value": "3.69%",
+              "value": "3.69",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "较2024年调整后",
+              "status": "supported",
+              "reason": "2025总营收9,594,271,277.59、2024调整后9,253,262,490.45元、同比3.69%正确，未错用调整前25,249,623,573.54。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "归母2025为1,132,767,734.56、2024调整后2,549,560,810.77元、同比-55.57%，不是调整前1,209,897,986.23。",
+          "source_physical_pages": [
+            8
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F09",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "api_fact_index": 31,
+          "fact_sha256": "1610545239ed0824687ec1d946c7a0de0e20c032341b6602e36b75ed6d5356c2",
+          "compact_object_sha256": "9883e7b0233e1fdbb8d0a82592daee1bb5e95d47909f1ecb56fca2dc40de865d",
+          "text": "2025年归属于上市公司股东的净利润为1,132,767,734.56元，2024年调整后为2,549,560,810.77元，同比下降55.57%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                8
+              ],
+              "source_sha256": "f2c3a12fdd6bab0ee95196dc846c7dcfd9bc35eaf324c17983b84a4fc480670b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/31/fact/metrics/0",
+              "metric_sha256": "501eb526a537677b6e1e01a8ac69023ed3a90313c7e3d3c20ab750f236c87f50",
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "1,132,767,734.56",
+              "value": "1132767734.56",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "归母2025为1,132,767,734.56、2024调整后2,549,560,810.77元、同比-55.57%，不是调整前1,209,897,986.23。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/31/fact/metrics/1",
+              "metric_sha256": "3bfc21d47e528a4a82ac55d85ccee06c91773f88d4ba13f35bd6ab1e1a229d39",
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "2,549,560,810.77",
+              "value": "2549560810.77",
+              "unit": "元",
+              "period": "2024年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "调整后",
+              "status": "supported",
+              "reason": "归母2025为1,132,767,734.56、2024调整后2,549,560,810.77元、同比-55.57%，不是调整前1,209,897,986.23。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/31/fact/metrics/2",
+              "metric_sha256": "ed473c452a54bbec8e8ea85237a3488aaa127b7c56d28ff57e646a4a8bc8fc7f",
+              "name": "归属于上市公司股东的净利润同比增减",
+              "raw_value": "-55.57%",
+              "value": "-55.57",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": "较2024年调整后",
+              "status": "supported",
+              "reason": "归母2025为1,132,767,734.56、2024调整后2,549,560,810.77元、同比-55.57%，不是调整前1,209,897,986.23。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+          "source_physical_pages": [
+            20
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F10",
+          "element": "scale_and_mix",
+          "api_state": "limited",
+          "api_fact_index": 32,
+          "fact_sha256": "54cc44b0cd7c05ae85ea440569903682fee33c56b4c50c5d0ab207a159ec88dd",
+          "compact_object_sha256": "f8707ab2ded86a5eb8af098527550dd0b1fae42e8f43053e06ac52d84691155c",
+          "text": "分行业看，2025年保险业务收入7,197,805,331.79元，占营业总收入75.02%；期货业务收入1,038,757,596.59元，占10.83%；信托业务收入1,309,854,843.93元，占13.65%；其他业务占0.50%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                20
+              ],
+              "source_sha256": "702a93742c7db3dc58cef25c5fc32273402bb9900d81df83bbd57ff251ab6447",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/32/fact/metrics/0",
+              "metric_sha256": "2618320b473307911d5234bee50c75f736aeddc41366aaafae909051cd68da8d",
+              "name": "保险业务收入",
+              "raw_value": "7,197,805,331.79",
+              "value": "7197805331.79",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/32/fact/metrics/1",
+              "metric_sha256": "774b20254b951737070c03aaded90a7aed354dad18c7ccf32f12d00969fdfddc",
+              "name": "保险业务收入占营业总收入比重",
+              "raw_value": "75.02%",
+              "value": "75.02",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/32/fact/metrics/2",
+              "metric_sha256": "1de0a09930f1c1450763c899fb6634ac9351b26812d1fa4df2fdbdf44cb35bef",
+              "name": "期货业务收入",
+              "raw_value": "1,038,757,596.59",
+              "value": "1038757596.59",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/32/fact/metrics/3",
+              "metric_sha256": "9bd84438e3892e27f6be5be283d7bbf95df5f33a95a39219f0e2f8a4004becd5",
+              "name": "期货业务收入占营业总收入比重",
+              "raw_value": "10.83%",
+              "value": "10.83",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 4,
+              "metric_position": "/facts/32/fact/metrics/4",
+              "metric_sha256": "15ae54b6b5c80ae26d402a8d10d7642fe148c4202c75a15b9b0da18e45686fd7",
+              "name": "信托业务收入",
+              "raw_value": "1,309,854,843.93",
+              "value": "1309854843.93",
+              "unit": "元",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 5,
+              "metric_position": "/facts/32/fact/metrics/5",
+              "metric_sha256": "7fcaa658e051f0b8ad0080fb2a998475e49d48bd5601f89cda37d8808fab335d",
+              "name": "信托业务收入占营业总收入比重",
+              "raw_value": "13.65%",
+              "value": "13.65",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 6,
+              "metric_position": "/facts/32/fact/metrics/6",
+              "metric_sha256": "b2dfe33b7ed72d8c34c1df34998fcbd0e9007e75623fece2c7d0e98ff970a123",
+              "name": "其他业务占营业总收入比重",
+              "raw_value": "0.50%",
+              "value": "0.50",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险7,197,805,331.79/75.02%、期货1,038,757,596.59/10.83%、信托1,309,854,843.93/13.65%、其他0.50，行业切片与集团总额分清。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "保险服务53.45、毛利息27.60、毛手续费16.86、其他业务2.10均为营业总收入产品/科目切片；不同于行业保险75.02%，不拿保费净额替代。",
+          "source_physical_pages": [
+            20,
+            83
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F11",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "api_fact_index": 33,
+          "fact_sha256": "af003c6128c4bdd6b815f65caa70b6e6a5469de59f222fb4ede593fe392ec335",
+          "compact_object_sha256": "de1c70b59ea572942045e8366e911d8bbd4d67faae411eb76416189e757070c7",
+          "text": "分产品看，2025年保险服务收入占53.45%，利息收入占27.60%，手续费及佣金收入占16.86%，其他业务收入占2.10%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                20
+              ],
+              "source_sha256": "702a93742c7db3dc58cef25c5fc32273402bb9900d81df83bbd57ff251ab6447",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/33/fact/metrics/0",
+              "metric_sha256": "638f297217b6a4a73ce3ba0dd42f86dd43b2848dfad9d9717f245c095892f49a",
+              "name": "保险服务收入占营业总收入比重",
+              "raw_value": "53.45%",
+              "value": "53.45",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险服务53.45、毛利息27.60、毛手续费16.86、其他业务2.10均为营业总收入产品/科目切片；不同于行业保险75.02%，不拿保费净额替代。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/33/fact/metrics/1",
+              "metric_sha256": "558f9e70868a17541cf2f86e55f4d9605af60d28c898c5159c339aeef6855288",
+              "name": "利息收入占营业总收入比重",
+              "raw_value": "27.60%",
+              "value": "27.60",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险服务53.45、毛利息27.60、毛手续费16.86、其他业务2.10均为营业总收入产品/科目切片；不同于行业保险75.02%，不拿保费净额替代。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/33/fact/metrics/2",
+              "metric_sha256": "b2d79f47c5a339b5f4b6878e038c83bb7d0a66e0a7761cf87fa3ddef6c3d239c",
+              "name": "手续费及佣金收入占营业总收入比重",
+              "raw_value": "16.86%",
+              "value": "16.86",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险服务53.45、毛利息27.60、毛手续费16.86、其他业务2.10均为营业总收入产品/科目切片；不同于行业保险75.02%，不拿保费净额替代。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/33/fact/metrics/3",
+              "metric_sha256": "91ba61aabb0d835144346faa2cf861475fe92d56b98de1c2acc60820da457383",
+              "name": "其他业务收入占营业总收入比重",
+              "raw_value": "2.10%",
+              "value": "2.10",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "business_segment",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "保险服务53.45、毛利息27.60、毛手续费16.86、其他业务2.10均为营业总收入产品/科目切片；不同于行业保险75.02%，不拿保费净额替代。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "境内98.48/境外1.52原地区切片，metric unclear保地理范围，不当独立分部或集团本身总额。",
+          "source_physical_pages": [
+            20
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F12",
+          "element": "scale_and_mix",
+          "api_state": "limited",
+          "api_fact_index": 34,
+          "fact_sha256": "d97ad181086e5e23952c5c1757684bcf766e405ba7cb598d8e681efc92545f52",
+          "compact_object_sha256": "9caf26efc406b07a0440dc1919efd42947c69438f48b86d65adf58d18774d6fd",
+          "text": "分地区看，2025年境内收入占98.48%，境外收入占1.52%。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                20
+              ],
+              "source_sha256": "702a93742c7db3dc58cef25c5fc32273402bb9900d81df83bbd57ff251ab6447",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/34/fact/metrics/0",
+              "metric_sha256": "31ce344e77fa1154d7d9dbbd09299c0d287d45784e4d13ed337682ce4bf85f9a",
+              "name": "境内收入占营业总收入比重",
+              "raw_value": "98.48%",
+              "value": "98.48",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "境内98.48/境外1.52原地区切片，metric unclear保地理范围，不当独立分部或集团本身总额。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/34/fact/metrics/1",
+              "metric_sha256": "61057b6cf2ea2476dae86fc2164b2b53d4f2774d54cc861520b88d5b49ae8e7b",
+              "name": "境外收入占营业总收入比重",
+              "raw_value": "1.52%",
+              "value": "1.52",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "unclear",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "境内98.48/境外1.52原地区切片，metric unclear保地理范围，不当独立分部或集团本身总额。",
+              "standardization_unclear": true,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "正文四规模6292/突破1300/超3000/174.5亿元仍有原文及限值限定；current只留6292一个metric，原指标1/2/3不可计算未记错数，也不由文本存在冒充指标齐全。",
+          "source_physical_pages": [
+            11,
+            19
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F13",
+          "element": "scale_and_mix",
+          "api_state": "limited",
+          "api_fact_index": 35,
+          "fact_sha256": "17958d07e2072cb084386d8c5dc7a8bbefd9c1985d0bacbb54ffbb6cbf1d2cec",
+          "compact_object_sha256": "d7e7f222d414ca6292a784f639448315cac4d13a686c041870e36d743a05d320",
+          "text": "截至2025年末，中粮信托业务规模6,292亿元；标品资管业务存续规模突破1,300亿元，证券服务类信托规模超3,000亿元；2025年产融业务规模174.5亿元，覆盖种植、收储、加工、贸易等产业链多个环节，家族及家庭信托、保险金信托等用于财富传承。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                19
+              ],
+              "source_sha256": "fa478e02926827c22dd520aef31321a9f41747c6e34c82939539f67482b10251",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/35/fact/metrics/0",
+              "metric_sha256": "72480c93f9a743da352f68d528bee2fe534fdc2f4d4ab5c5a384650f74da575f",
+              "name": "中粮信托业务规模",
+              "raw_value": "6,292亿元",
+              "value": "6292",
+              "unit": "亿元",
+              "period": "2025年末",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "正文四规模6292/突破1300/超3000/174.5亿元仍有原文及限值限定；current只留6292一个metric，原指标1/2/3不可计算未记错数，也不由文本存在冒充指标齐全。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "持牌/投研风控/团队系统以及信托产融委员会、农粮总部和资本科技研发均有源，不编具体未披露投入数。",
+          "source_physical_pages": [
+            11,
+            12,
+            19
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F15",
+          "element": "operations_and_inputs",
+          "api_state": "reviewed",
+          "api_fact_index": 36,
+          "fact_sha256": "fcdf52172c223d9787cb6913a623f370ef1907401e2a0d0d81abecf7238a4263",
+          "compact_object_sha256": "184695cd53754831da7f56cc70edbb5d697df3e5df6a7f3eadd905a7cd9f887b",
+          "text": "公司通过寿险、期货、信托、产业基金、金融科技等成员企业开展金融业务，依托金融牌照、专业投研与风控能力、资产管理/财富管理团队和信息技术系统；中粮信托设立产融协同与乡村振兴委员会及农粮食品业务总部，中粮资本科技自主研发升悦等系统，中粮信托推进线上化客户服务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                19
+              ],
+              "source_sha256": "fa478e02926827c22dd520aef31321a9f41747c6e34c82939539f67482b10251",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "原保费255.48/+21、新单117.11/+34.50及三渠道61.28/103.60/75.53亿元正文仍有原文；当前只留前4metric，三渠道原位置4/5/6限用移除，不加总补齐总保费，不把删除当数字纠正。",
+          "source_physical_pages": [
+            17
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F16",
+          "element": "customers_channels_markets",
+          "api_state": "limited",
+          "api_fact_index": 37,
+          "fact_sha256": "23b1c1674c2a5b59ff92a83dfe533b7c83da5dfcd2233101e81403c2a710d98d",
+          "compact_object_sha256": "38945eab17959e0506b3c8cf72b4a07934863883c932e545deca4922b93715e7",
+          "text": "2025年中英人寿原保险保费收入255.48亿元，同比增长21%，其中新单保费117.11亿元，同比增长34.50%；个险、经代、银保渠道原保险保费收入分别为61.28亿元、103.60亿元、75.53亿元。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                17
+              ],
+              "source_sha256": "b566a05e3aad50d7b7fcae805a3230e1e96ebd112cba19cf576fdaf9a91e1528",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/37/fact/metrics/0",
+              "metric_sha256": "21446ada2d00bd8f5cde651bf6227bba506998868b35e5cc48c78b9b1e60b7a0",
+              "name": "中英人寿原保险保费收入",
+              "raw_value": "255.48亿元",
+              "value": "255.48",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原保费255.48/+21、新单117.11/+34.50及三渠道61.28/103.60/75.53亿元正文仍有原文；当前只留前4metric，三渠道原位置4/5/6限用移除，不加总补齐总保费，不把删除当数字纠正。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/37/fact/metrics/1",
+              "metric_sha256": "d165d2146335d21b46a02e54e41ce8ca70e8b2b4f657b24fa7dbf07e0f6f11b2",
+              "name": "中英人寿原保险保费收入同比增减",
+              "raw_value": "21%",
+              "value": "21",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": "较2024年",
+              "status": "supported",
+              "reason": "原保费255.48/+21、新单117.11/+34.50及三渠道61.28/103.60/75.53亿元正文仍有原文；当前只留前4metric，三渠道原位置4/5/6限用移除，不加总补齐总保费，不把删除当数字纠正。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/37/fact/metrics/2",
+              "metric_sha256": "a34d685e66e84b7c2d9415f66c38a580d0d4a19876c38f165255baea315f0ad5",
+              "name": "中英人寿新单保费",
+              "raw_value": "117.11亿元",
+              "value": "117.11",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "原保费255.48/+21、新单117.11/+34.50及三渠道61.28/103.60/75.53亿元正文仍有原文；当前只留前4metric，三渠道原位置4/5/6限用移除，不加总补齐总保费，不把删除当数字纠正。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/37/fact/metrics/3",
+              "metric_sha256": "a4795efe64be84075a6a5cb3760219cae29a6f8ed3a97a52d2ec72d9b3380a08",
+              "name": "中英人寿新单保费同比增减",
+              "raw_value": "34.50%",
+              "value": "34.50",
+              "unit": "%",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": "较2024年",
+              "status": "supported",
+              "reason": "原保费255.48/+21、新单117.11/+34.50及三渠道61.28/103.60/75.53亿元正文仍有原文；当前只留前4metric，三渠道原位置4/5/6限用移除，不加总补齐总保费，不把删除当数字纠正。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "信托直销代销前中台/传承及中英核心区域中高端四需求逐句有源，多个主体unclear不丢正文。",
+          "source_physical_pages": [
+            11,
+            17,
+            19
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F17",
+          "element": "customers_channels_markets",
+          "api_state": "limited",
+          "api_fact_index": 38,
+          "fact_sha256": "7b23215766e9f9c7c456d6d4fc822fe1f025679a0d5d9028faeddfa6833b1caa",
+          "compact_object_sha256": "b3d4b86249df8954bbd24521070c6fbb1c25f02c6f682c960998884023e0b8c9",
+          "text": "中粮信托构建直销加代销、前台加中台的大财富组织架构，服务客户全生命周期，家族及家庭信托、保险金信托等用于财富传承；中英人寿聚焦核心区域与中高端客群，围绕健康、养老、财富、传承四大需求。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                17
+              ],
+              "source_sha256": "b566a05e3aad50d7b7fcae805a3230e1e96ebd112cba19cf576fdaf9a91e1528",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                19
+              ],
+              "source_sha256": "fa478e02926827c22dd520aef31321a9f41747c6e34c82939539f67482b10251",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "经营章中英净利8.47亿元及价值导向、资负匹配、长期投资、康养YOUNG方案逐句支持，按经营段具名主体引用，不和集团归母相加。",
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F18",
+          "element": "operating_drivers",
+          "api_state": "reviewed",
+          "api_fact_index": 39,
+          "fact_sha256": "93eba25b243713d08b6c76e0b5f6a1b2f2a68cbc77cea14ae42f1cbb21508cf9",
+          "compact_object_sha256": "2afe01b687d745896b919aa59a8f11d201e4956eaa512991c9253f3dc89d3b18",
+          "text": "中英人寿坚持价值导向，聚焦盈利能力，2025年实现净利润8.47亿元；围绕客户全生命周期构建立体化营销，以资产负债匹配和长期业绩为导向构建投资能力，并打造康养‘YOUNG计划(PLUS版)’等养老金融方案。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                17
+              ],
+              "source_sha256": "b566a05e3aad50d7b7fcae805a3230e1e96ebd112cba19cf576fdaf9a91e1528",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0007",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "a96d9cb1547f4dddb228dde571f0c693bff91abda03eade2dd62291f955c2eda",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/39/fact/metrics/0",
+              "metric_sha256": "37cb0e4f1ebbf1a1400673427a6a2aa8dd5d908bcf539a27d3d38ef7436e2838",
+              "name": "中英人寿净利润",
+              "raw_value": "8.47亿元",
+              "value": "8.47",
+              "unit": "亿元",
+              "period": "2025年度",
+              "subject_scope": "named_subsidiary",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "经营章中英净利8.47亿元及价值导向、资负匹配、长期投资、康养YOUNG方案逐句支持，按经营段具名主体引用，不和集团归母相加。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "期货宏观背景与公司经营反应分列，国际业务利润主力、风险管理服务实体为原文，不把宏观量当公司指标。",
+          "source_physical_pages": [
+            18
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F19",
+          "element": "operating_drivers",
+          "api_state": "reviewed",
+          "api_fact_index": 40,
+          "fact_sha256": "4661dfd8cb173e0c628aaa4c6d9cd84dbd2e3c88f400f85190e969e6baab5fef",
+          "compact_object_sha256": "28a3e7c722f79c6a98115366b2815b3b638709ef9e6f7963553125c3c90989f8",
+          "text": "期货行业受稳增长政策、低利率、地缘冲突与大宗商品分化影响；中粮期货以业绩导向、目标引领、专业发展夯实多元金融经营模式，国际业务成为利润贡献主力军，风险管理业务服务集团产业链和实体经济。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0007",
+              "physical_pages": [
+                18
+              ],
+              "source_sha256": "a96d9cb1547f4dddb228dde571f0c693bff91abda03eade2dd62291f955c2eda",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "信托监管1+N、3+1+3、标品/证券服务/农粮及AAA原文，未据评级推利润。",
+          "source_physical_pages": [
+            19
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F20",
+          "element": "operating_drivers",
+          "api_state": "reviewed",
+          "api_fact_index": 41,
+          "fact_sha256": "2db05bbb7a25a239fbdd3178a0b5e31ebc96dcf71a5c6bfba61d7aea960820cf",
+          "compact_object_sha256": "42ef3019ed292720905ed6b92a95b8fce3c6b006a5c716505e6892844554696c",
+          "text": "中粮信托在‘1+N’监管体系引导下回归信托本源，聚焦‘3+1+3’业务赛道，推进标品资管、证券服务类信托和农粮食品业务，获评AAA主体信用评级。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                19
+              ],
+              "source_sha256": "fa478e02926827c22dd520aef31321a9f41747c6e34c82939539f67482b10251",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "2024会计政策调整比较期、3月保理清算/新加坡设立及结构化主体新37/减19，21页直接全文而非仅勾选，正确期间与数量。",
+          "source_physical_pages": [
+            8,
+            21,
+            137,
+            185
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "F21",
+          "element": "material_changes",
+          "api_state": "reviewed",
+          "api_fact_index": 42,
+          "fact_sha256": "b3431d9fbb0b6eb0dc3effafac6e73cfc7252811a1e11df89b7bb54fa2c09e4e",
+          "compact_object_sha256": "116d45f14262d3f70c7a57ddbb27df19230cbd2e9f72bdef708edc00432f72a8",
+          "text": "公司因会计政策变更对2024年比较数据进行追溯调整/重述；2025年3月，子公司中粮资本（天津）商业保理有限公司完成清算，年末不再纳入合并范围，中粮期货（新加坡）有限公司于2025年3月成立并纳入合并范围；本年新增纳入合并范围的结构化主体37只、因投资收回或可变回报比例变化等不再纳入19只。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0001",
+              "physical_pages": [
+                8
+              ],
+              "source_sha256": "f2c3a12fdd6bab0ee95196dc846c7dcfd9bc35eaf324c17983b84a4fc480670b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0010",
+              "physical_pages": [
+                21
+              ],
+              "source_sha256": "c65b82e02291b7347ae01e2217ec0523d8d98c53b4ddcd608f97227d0aec8f64",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/42/fact/metrics/0",
+              "metric_sha256": "32d240b5a5c917cbcb3acfd1f89046025cd44e6ae19e2f72ff9e8dd04ef57f34",
+              "name": "新增纳入合并范围的结构化主体数量",
+              "raw_value": "37只",
+              "value": "37",
+              "unit": "只",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "2024会计政策调整比较期、3月保理清算/新加坡设立及结构化主体新37/减19，21页直接全文而非仅勾选，正确期间与数量。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/42/fact/metrics/1",
+              "metric_sha256": "4b564d20dbae95587ce6d2c4fd67f5946ae376aee25eb8eeb9ea10a8961ea5d8",
+              "name": "不再纳入合并范围的结构化主体数量",
+              "raw_value": "19只",
+              "value": "19",
+              "unit": "只",
+              "period": "2025年度",
+              "subject_scope": "consolidated_group",
+              "comparison_basis": null,
+              "status": "supported",
+              "reason": "2024会计政策调整比较期、3月保理清算/新加坡设立及结构化主体新37/减19，21页直接全文而非仅勾选，正确期间与数量。",
+              "standardization_unclear": false,
+              "checks": [
+                "complete_economic_assertion",
+                "original_table_columns",
+                "subject_relationship",
+                "period",
+                "unit",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "金融服务定位及风险子公司基差贸易/场外业务有源，和F01/F04部分重叠不新增核心召回。",
+          "source_physical_pages": [
+            11,
+            12
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "S01",
+          "element": "position",
+          "api_state": "reviewed",
+          "api_fact_index": 43,
+          "fact_sha256": "28fb139077602fe3ad0bd1388a672450dc4388ef43611cc7d1aa4c8db9ae5b6b",
+          "compact_object_sha256": "941356ef9cb9ae7c60191b7c9bd99df1903e10858ee86b372667c4482f068968",
+          "text": "公司通过旗下寿险、期货、信托、产业基金、金融科技等成员企业，提供财富管理、资产管理、风险管理、供应链金融等金融服务；期货风险管理子公司从事基差贸易、场外衍生品等业务。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "金融牌照、投研/风控团队、投资者委托及系统为源业务可读归纳，不造材料采购。",
+          "source_physical_pages": [
+            11,
+            12,
+            19
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "S02",
+          "element": "upstream_inputs",
+          "api_state": "reviewed",
+          "api_fact_index": 44,
+          "fact_sha256": "96217b3788549e9b8a6c60b0cf9be1f805b3622df0218b139015c1c6b541e8ef",
+          "compact_object_sha256": "255b24cd4b59538303a03097aeb4e482a4b01424da5a0f787a8bc2e07addf59c",
+          "text": "金融业务主要依托金融牌照、专业投研与风控能力、资产管理/财富管理团队、投资者委托资产及信息技术系统。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                19
+              ],
+              "source_sha256": "fa478e02926827c22dd520aef31321a9f41747c6e34c82939539f67482b10251",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        },
+        {
+          "status": "supported",
+          "body_status": "supported",
+          "source_judgment": "产业链上下游/产业客户、高净值家庭家族及机构投资者和保险四需求均有源，不造具名客户。",
+          "source_physical_pages": [
+            11,
+            12,
+            17,
+            19
+          ],
+          "reading_work_id": "bp-work-d85b6b746decf196fea38830",
+          "fact_id": "S03",
+          "element": "downstream_customers",
+          "api_state": "reviewed",
+          "api_fact_index": 45,
+          "fact_sha256": "64162f3ba68ec684e258169b1de0257db6b67171d1bcfa41d1fa5f00747faa09",
+          "compact_object_sha256": "ec3a9bf70ebcec141a96e5ca36a5616dd657007e06200c0563b276cec0f2ba1c",
+          "text": "服务对象包括中粮集团产业链上下游企业、期货产业客户、高净值客户、家庭/家族客户及机构投资者；保险客户需求覆盖健康、养老、财富、传承。",
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0003",
+              "physical_pages": [
+                11
+              ],
+              "source_sha256": "7559a8e1d265ce622cb17e08f1c639e51a7e8f5e0926bc7e2e79cbab619c077b",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0004",
+              "physical_pages": [
+                12
+              ],
+              "source_sha256": "33c1a44632ee0258a24144fce5e6fadfb6efbebf2d6afbb0455ba52d69bbd1c3",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0006",
+              "physical_pages": [
+                17
+              ],
+              "source_sha256": "b566a05e3aad50d7b7fcae805a3230e1e96ebd112cba19cf576fdaf9a91e1528",
+              "status": "checked_against_original_pdf"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                19
+              ],
+              "source_sha256": "fa478e02926827c22dd520aef31321a9f41747c6e34c82939539f67482b10251",
+              "status": "checked_against_original_pdf"
+            }
+          ],
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "exact_fact_and_source_hash": true
+          }
+        }
+      ],
+      "summary": {
+        "objects": 23,
+        "correct": 23,
+        "error": 0,
+        "unknown": 0,
+        "not_assessed": 0,
+        "metrics": 27,
+        "metric_correct": 27,
+        "metric_error": 0,
+        "metric_unknown": 0,
+        "metric_not_assessed": 0,
+        "standardization_unclear_metrics": 3
+      },
+      "core3": [
+        {
+          "condition_id": "C1",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "金融控股成员及财富/资管/风险/供应链服务结构保持。"
+        },
+        {
+          "condition_id": "C2",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "寿险/期货/信托及产业基金/科技均保；期货与风险子公司实际执行角色更清楚。"
+        },
+        {
+          "condition_id": "C3",
+          "satisfied": true,
+          "status": "supported",
+          "reason": "保险服务、毛利息/手续费及行业营收构成和受托/期货/贸易角色保留，保费独立统计，不据其加成合并营收。"
+        }
+      ],
+      "basic_profile_complete": true,
+      "sampling": {
+        "seed": "6GA-20261129",
+        "strategy": "all_current_nonnull_objects_census",
+        "population": 23,
+        "audited_unique_objects": 23,
+        "core_important_risk_all_assessed": true,
+        "supplement_target": 20,
+        "supplement_population": 13,
+        "supplement_audited": 13,
+        "supplement_coverage": 1.0,
+        "supplement_ids": [
+          "F09",
+          "F12",
+          "F13",
+          "F15",
+          "F16",
+          "F17",
+          "F18",
+          "F19",
+          "F20",
+          "F21",
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "excluded_null_history": [
+          {
+            "api_fact_index": 0,
+            "fact_id": "F01",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 1,
+            "fact_id": "F02",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 2,
+            "fact_id": "F03",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 3,
+            "fact_id": "F04",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 4,
+            "fact_id": "F05",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 5,
+            "fact_id": "F06",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 6,
+            "fact_id": "F07",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 7,
+            "fact_id": "F08",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 8,
+            "fact_id": "F09",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 9,
+            "fact_id": "F10",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 10,
+            "fact_id": "F11",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 11,
+            "fact_id": "F12",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 12,
+            "fact_id": "F13",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 13,
+            "fact_id": "F15",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 14,
+            "fact_id": "F16",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 15,
+            "fact_id": "F17",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 16,
+            "fact_id": "F18",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 17,
+            "fact_id": "F19",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 18,
+            "fact_id": "F20",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 19,
+            "fact_id": "F21",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 20,
+            "fact_id": "S01",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 21,
+            "fact_id": "S02",
+            "state": "superseded"
+          },
+          {
+            "api_fact_index": 22,
+            "fact_id": "S03",
+            "state": "superseded"
+          }
+        ],
+        "reused_exact_fact_source_judgments": 20,
+        "deduplication": "每phase以reading_work_id/fact_id/compact fact SHA唯一；核心/疑点与实际补充取并集，null历史不计，两phase不混分母。"
+      },
+      "negative_cases": [
+        {
+          "case": "risk_trading_entities",
+          "status": "supported_with_explicit_scope_limit",
+          "fact_ids": [
+            "F04"
+          ]
+        },
+        {
+          "case": "insurance_premium_vs_service_and_group_revenue",
+          "status": "supported",
+          "fact_ids": [
+            "F07",
+            "F10",
+            "F11",
+            "F16"
+          ]
+        },
+        {
+          "case": "trust_statistic_not_owned_asset",
+          "status": "supported_with_metric_visibility_loss",
+          "fact_ids": [
+            "F13"
+          ]
+        },
+        {
+          "case": "adjusted_comparison_and_consolidation_changes",
+          "status": "supported",
+          "fact_ids": [
+            "F08",
+            "F09",
+            "F21"
+          ]
+        }
+      ],
+      "limitations": [
+        "23个current对象全查，23个null历史不计；主体/数值原文与计算可见性分开，6个指标移除不计准确率改善。",
+        "F04比首读更精确区分执行法人，不回改首读体系概括成绩；不能据金控/50%持股推为独立保险集团或排除合并。",
+        "3渠道原保费与全部保费无加总承诺，标准化计算仅限当前原对象；未审全206页。",
+        "同fact/sourcehash复用已持久独判；无新公司/模型/应用/原始结果/源参考修改。"
+      ],
+      "actual_process_state": "completed",
+      "actual_review_status": "completed_with_open_findings",
+      "result_sha256": "34dcbd13351b8fed73f621b1a63a05c01d1c3b07478807ece605a348492dabd2"
+    }
+  },
+  "first_read": {
+    "status": "independently_audited",
+    "summary": {
+      "objects": 23,
+      "correct": 23,
+      "error": 0,
+      "unknown": 0,
+      "not_assessed": 0,
+      "metrics": 33,
+      "metric_correct": 33,
+      "metric_error": 0,
+      "metric_unknown": 0,
+      "metric_not_assessed": 0,
+      "standardization_unclear_metrics": 3
+    },
+    "core3": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "satisfied": 3,
+      "denominator": 3
+    },
+    "basic_profile_complete": true,
+    "detail_pointer": "/phases/first"
+  },
+  "source_reference": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-002423.SZ.json",
+    "sha256": "2db3d74ecdd5ae232e5ff4a309ff6261f6ebc310ba0c34b256c984ee2f5dc654",
+    "immutable": true
+  },
+  "document_version": "07f4afd5641e649a4aa198e8b1aa97ae56168ffc9b9149611d299662b86fb02a",
+  "independent_method": "独立人工原PDF语义核查；同fact/sourcehash精确复用，变化另核；hash/计数仅机械序列化，不以B测试或模型意见作真值。",
+  "hash_contract": "UTF8 compact sorted JSON ensure_ascii=false; fact_sha256=exact API fact, compact_object_sha256=whole API fact wrapper; metric positions preserve original API array indices.",
+  "status": "both_phases_complete",
+  "manual_intervention": {
+    "model_calls": 0,
+    "source_reference_sent_to_model": false,
+    "application_changes": false,
+    "git_operations": false,
+    "safety_projection_written": false
+  },
+  "cleanup": {"scope":"本人金融/服务七股审核临时目录，仅此助手产生","directory":"/home/python/Quote/data/QuoteBak/company-profile-6ga-a-finance-service-KbHnFMjy","removed_files":16,"removed_file_bytes":65916,"directory_removed":true,"active_processes_remaining":0,"temporary_databases_or_pdf_fulltext_copies":0,"retained":"七股a-reference不可变及a-audit权威原文独判；正式PDF、原始first/final API、raw20及他人目录未触碰","recoverability":"删除的是可重建的只读脚本和已完整持久化到a-audit的重复源判笔记；无业务源资产删除"},
+  "automatic_final": {
+    "status": "independently_audited",
+    "summary": {
+      "objects": 23,
+      "correct": 23,
+      "error": 0,
+      "unknown": 0,
+      "not_assessed": 0,
+      "metrics": 27,
+      "metric_correct": 27,
+      "metric_error": 0,
+      "metric_unknown": 0,
+      "metric_not_assessed": 0,
+      "standardization_unclear_metrics": 3
+    },
+    "core3": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "satisfied": 3,
+      "denominator": 3
+    },
+    "basic_profile_complete": true,
+    "detail_pointer": "/phases/automatic_final"
+  }
+}

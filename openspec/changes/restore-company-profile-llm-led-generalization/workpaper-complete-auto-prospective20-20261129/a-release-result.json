@@ -1,0 +1,267 @@
+{
+  "task": "6.GA",
+  "state": "safe_research_release_written",
+  "companies": 79,
+  "new_companies": 20,
+  "releases": [
+    {
+      "instrument_id": "002475.SZ",
+      "base_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+      "source_automatic_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+      "released_work_id": "bp-work-713e79ca92f0395c7a5f557e",
+      "source_checked": 23,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "63a8d18afafb782dd787f7e90d3723665629e246f1ed8f2d35f3c582c5eeb193",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-713e79ca92f0395c7a5f557e.json"
+    },
+    {
+      "instrument_id": "600660.SH",
+      "base_work_id": "bp-work-8ee7494b846260674a418f19",
+      "source_automatic_work_id": "bp-work-e0a54ef96367e92979eadca2",
+      "released_work_id": "bp-work-a8d03de5fa4116d655fe0f08",
+      "source_checked": 23,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "51eed50fb74d852815db141e928aa6f8b0761c98db4fde8a5897d526d1a6feea",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-a8d03de5fa4116d655fe0f08.json"
+    },
+    {
+      "instrument_id": "002241.SZ",
+      "base_work_id": "bp-work-45bd6c01ea115e3a13a99382",
+      "source_automatic_work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+      "released_work_id": "bp-work-db5dc57c0aaf91aa3e73b64d",
+      "source_checked": 23,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "fd650f2607686ab5f6a1f224c41e01e28488dc10c96dc3552165569ea0734988",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-db5dc57c0aaf91aa3e73b64d.json"
+    },
+    {
+      "instrument_id": "920018.BJ",
+      "base_work_id": "bp-work-af6795293a4eff58ed173e83",
+      "source_automatic_work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+      "released_work_id": "bp-work-5d64208ec81debd2b66828ff",
+      "source_checked": 22,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "b35ffcfc0e4e2c5878c19eb2aa14e5fb3ee44a1bebeeed08a34956477b0ba33e",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-5d64208ec81debd2b66828ff.json"
+    },
+    {
+      "instrument_id": "920037.BJ",
+      "base_work_id": "bp-work-0b5257271c3242c6e45fd77f",
+      "source_automatic_work_id": "bp-work-4d6e4710731624fbe1fcf083",
+      "released_work_id": "bp-work-7f85559653e0692250531c86",
+      "source_checked": 24,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "d2c1744390f520f366ab0b3ba066b1345b9c4a0fec9da2dcbb5ec8f96e024e76",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-7f85559653e0692250531c86.json"
+    },
+    {
+      "instrument_id": "600377.SH",
+      "base_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+      "source_automatic_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+      "released_work_id": "bp-work-f56c0fdb0615f84bb3274465",
+      "source_checked": 19,
+      "source_only": 0,
+      "basic_complete": false,
+      "audit_sha256": "4231968aa4bd4793529e755b637a0cda77f6ab01d6260ca8d073e5a4745ea1dc",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-f56c0fdb0615f84bb3274465.json"
+    },
+    {
+      "instrument_id": "603183.SH",
+      "base_work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+      "source_automatic_work_id": "bp-work-dc5a93126182048eac88d657",
+      "released_work_id": "bp-work-8384ce4f20e72142e669b750",
+      "source_checked": 23,
+      "source_only": 1,
+      "basic_complete": true,
+      "audit_sha256": "13a2df86d8475c1ec2150c28f3c4c0ed01e8079ca68ba19b1b869482ba643ef4",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-8384ce4f20e72142e669b750.json"
+    },
+    {
+      "instrument_id": "002120.SZ",
+      "base_work_id": "bp-work-6d4a922348d2f42a006863a6",
+      "source_automatic_work_id": "bp-work-10013224a4b754cedf516168",
+      "released_work_id": "bp-work-c84883f65e60db6f252b4dc4",
+      "source_checked": 20,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "85937aee35de201db8786e19481807fba84472cabd99b94c596644cfa4f4417d",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-c84883f65e60db6f252b4dc4.json"
+    },
+    {
+      "instrument_id": "601007.SH",
+      "base_work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+      "source_automatic_work_id": "bp-work-04021d289feec2b8562baff9",
+      "released_work_id": "bp-work-1203d577585a467cb531a1bb",
+      "source_checked": 14,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "1583f38e50bb02db50d018366870291ae1358de1466d0efcd5cb5e6ae748ce92",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-1203d577585a467cb531a1bb.json"
+    },
+    {
+      "instrument_id": "301073.SZ",
+      "base_work_id": "bp-work-40ff8f0354bd082359be58c1",
+      "source_automatic_work_id": "bp-work-08206781c54f1214b1df4b1b",
+      "released_work_id": "bp-work-daf5f0f12d3e979297dd6dbe",
+      "source_checked": 24,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "62a3917ef435c895712706a422a4ba6999d83f1b95109fee5a9eb07e7bd04e0a",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-daf5f0f12d3e979297dd6dbe.json"
+    },
+    {
+      "instrument_id": "601398.SH",
+      "base_work_id": "bp-work-47b5259ef469de5cda580fee",
+      "source_automatic_work_id": "bp-work-e945342197507b7b96490b47",
+      "released_work_id": "bp-work-11eb39faf8a89536e1a88f41",
+      "source_checked": 20,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "369a19736da2ef842616d58eebab99951013e3f93c2d2a84c2d477fe107e94ac",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-11eb39faf8a89536e1a88f41.json"
+    },
+    {
+      "instrument_id": "601818.SH",
+      "base_work_id": "bp-work-aa711214ea821f7805b89fa8",
+      "source_automatic_work_id": "bp-work-5e1b8377299519a6a1768267",
+      "released_work_id": "bp-work-38d67082b37506590cf38d97",
+      "source_checked": 21,
+      "source_only": 0,
+      "basic_complete": false,
+      "audit_sha256": "2b394cbae2038273f741b9c65d422c6a95469a1afe14ead00e8afb3cf2fc21da",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-38d67082b37506590cf38d97.json"
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "base_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+      "source_automatic_work_id": "bp-work-9d7e9884db318165ce9fb13b",
+      "released_work_id": "bp-work-ac3d0b08bb74b3f14fc0ea1f",
+      "source_checked": 20,
+      "source_only": 0,
+      "basic_complete": false,
+      "audit_sha256": "ff09e7449a1e12de2a13fedbbd261ec7ebe68621f35c5f21410b0021cc11197f",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-ac3d0b08bb74b3f14fc0ea1f.json"
+    },
+    {
+      "instrument_id": "601211.SH",
+      "base_work_id": "bp-work-c178cc2366b04d1cfbb8dd27",
+      "source_automatic_work_id": "bp-work-3a393c3bffe30cbb9812c208",
+      "released_work_id": "bp-work-85f14e2647397bc639b6126e",
+      "source_checked": 22,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "d13eb6d7e013514b8c6dd892e482b5c7ccc63ed487a8179b7827d71fa1546a9d",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-85f14e2647397bc639b6126e.json"
+    },
+    {
+      "instrument_id": "002423.SZ",
+      "base_work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+      "source_automatic_work_id": "bp-work-d85b6b746decf196fea38830",
+      "released_work_id": "bp-work-6244b65cec28593c8725ea09",
+      "source_checked": 23,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "7ef0b9b4d9e2c9e2a1a547e29d51adccf3165035d5398f035360b766d770174d",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-6244b65cec28593c8725ea09.json"
+    },
+    {
+      "instrument_id": "000100.SZ",
+      "base_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "source_automatic_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "released_work_id": "bp-work-3e4e8e932100685b35e35fe9",
+      "source_checked": 24,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "5b83890cfcf04b7207746af36584ee95e261dec2ab02dab49150ded21e6bd9fc",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-3e4e8e932100685b35e35fe9.json"
+    },
+    {
+      "instrument_id": "600256.SH",
+      "base_work_id": "bp-work-486eef46010d7a9418adf069",
+      "source_automatic_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+      "released_work_id": "bp-work-fb0324b36ea13b74d1316d71",
+      "source_checked": 24,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "94a1d1bf95dc2adeda7b74fa3436954bfa19630a4d3dccf58a5d82fa3cab59ae",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-fb0324b36ea13b74d1316d71.json"
+    },
+    {
+      "instrument_id": "000963.SZ",
+      "base_work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+      "source_automatic_work_id": "bp-work-9017c638060b6d9fa1015ae9",
+      "released_work_id": "bp-work-cd0984b0822d469423806922",
+      "source_checked": 23,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "cd764d8988aa219fae4bd6b43f99aa24ecec2b49783f83c3c658852d563b8c25",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-cd0984b0822d469423806922.json"
+    },
+    {
+      "instrument_id": "000066.SZ",
+      "base_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+      "source_automatic_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+      "released_work_id": "bp-work-1d172f20b5a4002ae5a00c5c",
+      "source_checked": 21,
+      "source_only": 2,
+      "basic_complete": true,
+      "audit_sha256": "5a9bd6805230470a4fa6069e1fa7882720fcf1f979a7a02a012e103d422ea542",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-1d172f20b5a4002ae5a00c5c.json"
+    },
+    {
+      "instrument_id": "600884.SH",
+      "base_work_id": "bp-work-804f45d063364c65c5469cc0",
+      "source_automatic_work_id": "bp-work-32b200b6f16c55409046aaf4",
+      "released_work_id": "bp-work-074f4d06991fdcc129dd5b37",
+      "source_checked": 25,
+      "source_only": 0,
+      "basic_complete": true,
+      "audit_sha256": "0b691bb7e4d721eb21c97ab117362e3a54a668ea567916b41d9f72c21ec50755",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-074f4d06991fdcc129dd5b37.json"
+    }
+  ],
+  "current": {
+    "facts": 1966,
+    "metrics": 2957
+  },
+  "new20": {
+    "facts": 438,
+    "metrics": 586
+  },
+  "previous59": {
+    "facts": 1528,
+    "metrics": 2371
+  },
+  "other59_profile_content_hashes_unchanged_after_additive_fix": true,
+  "original459_files_unchanged": true,
+  "original401_run_files_unchanged": true,
+  "known_errors_independently_withheld": [
+    {
+      "instrument_id": "603183.SH",
+      "fact_id": "ccm-2",
+      "reason": "11及17页支持咨询客群及四个同控合并客户；“工程监理受建设单位委托”实际在10页source-0004，本条未绑该引文。正文有据但引用不完整，计一条引用错误。",
+      "disposition": "source_only"
+    },
+    {
+      "instrument_id": "000066.SZ",
+      "fact_id": "OI-001",
+      "reason": "17页8959987991.14元及+12.46%正确，但70.97%的分母为整张所列营业成本合计12624795176.83元，不是句首计算产业营业成本10065744062.11元。当前板块成本语境及指标名未保总分母，产生范围错误；按计算产业自身成本约89.01%，不能把70.97%作为该板块原料比重。",
+      "disposition": "source_only"
+    },
+    {
+      "instrument_id": "000066.SZ",
+      "fact_id": "OI-002",
+      "reason": "17页系统装备原料1875847069.78元/+17.13%正确，但14.86%分母是整张总成本12624795176.83元，不是句首系统装备营业成本2559051114.72元；当前断言未保总分母，按自身板块成本应约73.30%。",
+      "disposition": "source_only"
+    }
+  ],
+  "writer_reader_export_fresh_equal": true,
+  "model_calls_for_publication": 0,
+  "automatic_evaluation": "unchanged, not passed; independent protection not counted as automatic improvement",
+  "disclosure_notes": "Explicit missing/rejected/independent isolation notes materialized as limitations, not new disclosed facts; duplicate structured gaps depend on loaded reader version."
+}

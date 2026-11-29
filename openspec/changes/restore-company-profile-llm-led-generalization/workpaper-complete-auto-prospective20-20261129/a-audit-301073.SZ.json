@@ -1,0 +1,3082 @@
+{
+  "task": "6.GA",
+  "instrument_id": "301073.SZ",
+  "reviewer": "A-independent-back5",
+  "first_audit_addendum": {
+    "fact_id":"F-OD-002",
+    "consumer_fact_sha256":"ea76e173330cb8d58118c4d0d0283e33910a5be86eda44489376c63224afb859",
+    "proposed_status":"error",
+    "reason":"first冻结后复核原12页区域驱动，原先过宽支持应更正：休闲度假、入境免签、会展商旅回温仅直接归华南，三亚原文只称依托度假需求高位运营；first将华南及三亚合为共同受全部因素推动，扩大因果范围。非仅scope枚举问题。",
+    "source_pages":[12],
+    "metrics_affected":[],
+    "proposed_effective_first_counts":{"unique_objects":24,"supported":23,"error":1,"metrics_supported":29,"core_supported":3,"core_total":3},
+    "main_A_merge_required":true,
+    "first_phase_preserved":true,
+    "automatic_final_score_affected":false
+  },
+  "schema_version": "company_profile_independent_source_audit.v1",
+  "method": "Human independent original-PDF review; no model calls, application/Git changes or A restrictions applied to delivery. Complete economic assertion objects retained; pure semantic duplicates alone excluded from unique counts.",
+  "hash_contract": "SHA256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')); original PDF/file byte hashes explicitly identified separately.",
+  "reference_binding": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-301073.SZ.json",
+    "sha256": "de35fc2e64e8c0c9fd6f768e09602739901795eac20b44b93d0be903f8ae70d3",
+    "unchanged": true
+  },
+  "source_contract_conflicts": [],
+  "phases": {
+    "automatic_final": {
+      "consumer_withholding_and_state_details": [
+        {
+          "kind": "model_withheld_metric",
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-OD-001",
+          "original_metric_index": 0,
+          "original_fact_sha256": "700a539bd9682f35f8dc5590d7fca3775daf6af3182964e6ba6e1b3a6c964503",
+          "original_metric_sha256": "dd1af3f437867b208aa409b3c53430b31f2c07ed25e469f968a347038c2297ad",
+          "name": "直营店RevPAR同比",
+          "model_consumer_state": "withheld",
+          "counted_as_visible_metric": false,
+          "independent_source_assessment": "原正文与数值/方向有源；保留模型现有消费限制，不仅凭枚举推为错数或全集团总额。",
+          "source_bindings": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e8b47d6abf2ced2d167e8d4973b2e1565c83cdb1fd78df92fef0312a33a131ff",
+              "physical_pages": [
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "model_withheld_metric",
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-OD-001",
+          "original_metric_index": 1,
+          "original_fact_sha256": "700a539bd9682f35f8dc5590d7fca3775daf6af3182964e6ba6e1b3a6c964503",
+          "original_metric_sha256": "2fee3912c1333747faf4ca8075a95b874e8df4205011b38518358e07bf0decdf",
+          "name": "直营店RevPAR四季度同比",
+          "model_consumer_state": "withheld",
+          "counted_as_visible_metric": false,
+          "independent_source_assessment": "原正文与数值/方向有源；保留模型现有消费限制，不仅凭枚举推为错数或全集团总额。",
+          "source_bindings": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e8b47d6abf2ced2d167e8d4973b2e1565c83cdb1fd78df92fef0312a33a131ff",
+              "physical_pages": [
+                12
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "audited",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/automatic-final-api.json",
+      "api_sha256": "7ba60a3f49404f6bf8cdad86848dc6e4632084139c83a425e1ef34fd816de845",
+      "api_file_sha256": "74a263624b7920c6ac740c2f6faffd6c1ed172c160c4e08fc2527f141b93cabf",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-08206781c54f1214b1df4b1b.json",
+      "raw_snapshot_sha256": "6ceee6bb4a0769741954057f21fe5296a5a2d79955fe3b9b61ed134ddc4a9591",
+      "report": {
+        "instrument_id": "301073.SZ",
+        "report_id": "asset_a8c8a3d0c0b9f9330096af344888fc1d",
+        "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-BS-001",
+          "consumer_fact_sha256": "ffb3118c39e97621aeb5f034b0b5d966e7410965280df81704315decf209606b",
+          "original_fact_sha256": "ffb3118c39e97621aeb5f034b0b5d966e7410965280df81704315decf209606b",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页直接明示有限/全服务中高端酒店运营和酒店管理双业务。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "1e567110c27b5ddc23f49553f54bd6ab89231294f4897d39f829822be25df1f1",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 142,
+                  "end": 549,
+                  "quote_sha256": "c402cd1b0412a24ceeb87992d4451e3fc3567980376298f7a02fae68a4973852"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-BS-002",
+          "consumer_fact_sha256": "0a62bc055ac1adfe485bae3cb039353a306ec322ff189c95879a93ecdfe39623",
+          "original_fact_sha256": "0a62bc055ac1adfe485bae3cb039353a306ec322ff189c95879a93ecdfe39623",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页分别定义直营对子公司投资酒店直接运营、受业主委托管理，区分经营管理角色与产权，未把全部酒店称自有。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "1e567110c27b5ddc23f49553f54bd6ab89231294f4897d39f829822be25df1f1",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 142,
+                  "end": 549,
+                  "quote_sha256": "c402cd1b0412a24ceeb87992d4451e3fc3567980376298f7a02fae68a4973852"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-BS-003",
+          "consumer_fact_sha256": "0b18ac51de3d620bb1477c6a6e8739a062021b7137cce0c33c5df6ea9f0c5370",
+          "original_fact_sha256": "0b18ac51de3d620bb1477c6a6e8739a062021b7137cce0c33c5df6ea9f0c5370",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。",
+              "name": "投资和管理酒店总数",
+              "consumer_metric_sha256": "b7cf0efc310c8df34dc1a1d879defa32ba1686bae189943f0e775227958c8346",
+              "original_metric_sha256": "b7cf0efc310c8df34dc1a1d879defa32ba1686bae189943f0e775227958c8346"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。",
+              "name": "投资和管理客房总数",
+              "consumer_metric_sha256": "7ba7a1a2a9d4c9e192d72796054c80d582492d3a0cb9fa0f1c0f0e4c5b5ea84e",
+              "original_metric_sha256": "7ba7a1a2a9d4c9e192d72796054c80d582492d3a0cb9fa0f1c0f0e4c5b5ea84e"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。",
+              "name": "开业酒店数",
+              "consumer_metric_sha256": "5d922e8045eb0cf1295b042acbc6ff1b2416f07c5ca9a1c66a3cf4c584cff6bf",
+              "original_metric_sha256": "5d922e8045eb0cf1295b042acbc6ff1b2416f07c5ca9a1c66a3cf4c584cff6bf"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。",
+              "name": "开业酒店客房数",
+              "consumer_metric_sha256": "911be7920584c658a21c8333664f2ac520d8bff0961b49582858fc65f2a9f800",
+              "original_metric_sha256": "911be7920584c658a21c8333664f2ac520d8bff0961b49582858fc65f2a9f800"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。",
+              "name": "待开业酒店数",
+              "consumer_metric_sha256": "64d7445e3dc342ca9c404b9cc22f78bbfd134e3c5d679d0ec46402fe8f8dcbc1",
+              "original_metric_sha256": "64d7445e3dc342ca9c404b9cc22f78bbfd134e3c5d679d0ec46402fe8f8dcbc1"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。",
+              "name": "待开业酒店客房数",
+              "consumer_metric_sha256": "aecd665e0a64ce38a9f3ecc56e69340d710dfe2ca5df93eed3e1418f5658c997",
+              "original_metric_sha256": "aecd665e0a64ce38a9f3ecc56e69340d710dfe2ca5df93eed3e1418f5658c997"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "952edb7e2675529a65078088d310af02a442cdf908cb575e146bfb1aec1ceddf",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 2201,
+                  "quote_sha256": "2c0392f4ee6b8a8b9b2d2a028a7cac13d04e590041861dae7c9587d70dadb397"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "不能当506家全部已开业/直营/自有资产；不得把委管酒店当合并报表资产。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-PS-001",
+          "consumer_fact_sha256": "7066fcc33c5221fe2ceb3dc5bca5cc2eee3a4ed13847ae693eaf4f92e40d3e03",
+          "original_fact_sha256": "7066fcc33c5221fe2ceb3dc5bca5cc2eee3a4ed13847ae693eaf4f92e40d3e03",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页住宿餐饮会议宴会物业出租及旅游商旅公务需求明确，主营运营收入主要来自客房住宿亦直接披露。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "1e567110c27b5ddc23f49553f54bd6ab89231294f4897d39f829822be25df1f1",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 142,
+                  "end": 549,
+                  "quote_sha256": "c402cd1b0412a24ceeb87992d4451e3fc3567980376298f7a02fae68a4973852"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-PS-002",
+          "consumer_fact_sha256": "1e33827e2afa587b9b06cf06c6d3feb815c9ffa9ea35ac13bc7148ed1073a5e9",
+          "original_fact_sha256": "1e33827e2afa587b9b06cf06c6d3feb815c9ffa9ea35ac13bc7148ed1073a5e9",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页设计装修咨询、人员派驻、品牌及管理服务体系使用为受托管理服务，保业主委托范围不误作酒店资产拥有。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "1e567110c27b5ddc23f49553f54bd6ab89231294f4897d39f829822be25df1f1",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 142,
+                  "end": 549,
+                  "quote_sha256": "c402cd1b0412a24ceeb87992d4451e3fc3567980376298f7a02fae68a4973852"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-PS-003",
+          "consumer_fact_sha256": "e78414581a900c53a3163919ecb40a82d59d37044929499889958f84a325db6d",
+          "original_fact_sha256": "e78414581a900c53a3163919ecb40a82d59d37044929499889958f84a325db6d",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "13页品牌运营讨论及数量表明示君澜/君亭/景澜，11页品牌介绍印证中高端定位。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11,
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "952edb7e2675529a65078088d310af02a442cdf908cb575e146bfb1aec1ceddf",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 2201,
+                  "quote_sha256": "2c0392f4ee6b8a8b9b2d2a028a7cac13d04e590041861dae7c9587d70dadb397"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-RM-001",
+          "consumer_fact_sha256": "b5cfaad32ca2b8ee82920f986610f4ac8024059c27136692abdc9aed0f723043",
+          "original_fact_sha256": "b5cfaad32ca2b8ee82920f986610f4ac8024059c27136692abdc9aed0f723043",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页经营定义与收入说明、16页运营/管理业务收入支持直营客房餐饮配套收入与受托管理服务变现；未将全506酒店营收并入公司。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "1e567110c27b5ddc23f49553f54bd6ab89231294f4897d39f829822be25df1f1",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 142,
+                  "end": 549,
+                  "quote_sha256": "c402cd1b0412a24ceeb87992d4451e3fc3567980376298f7a02fae68a4973852"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-RM-002",
+          "consumer_fact_sha256": "99da161f78d287c0ff7f00c2aa7e84d7e8c45ba29d6d01f77c510c67eabbc59d",
+          "original_fact_sha256": "99da161f78d287c0ff7f00c2aa7e84d7e8c45ba29d6d01f77c510c67eabbc59d",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页酒店管理74.69%、运营及管理整体31.29%分别对应原分产品/分行业行，有明显差异为直接比较归纳。保完整指标名，不能只凭business_segment把整体科目误当局部，unclear比较范围也明确。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "16页酒店管理74.69%、运营及管理整体31.29%分别对应原分产品/分行业行，有明显差异为直接比较归纳。保完整指标名，不能只凭business_segment把整体科目误当局部，unclear比较范围也明确。",
+              "name": "分产品-酒店管理-毛利率",
+              "consumer_metric_sha256": "a66f5db734ff67396607366091a42ef36340aa92a4deae67f0862f107626ff47",
+              "original_metric_sha256": "a66f5db734ff67396607366091a42ef36340aa92a4deae67f0862f107626ff47"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "16页酒店管理74.69%、运营及管理整体31.29%分别对应原分产品/分行业行，有明显差异为直接比较归纳。保完整指标名，不能只凭business_segment把整体科目误当局部，unclear比较范围也明确。",
+              "name": "分行业-酒店运营及管理-毛利率",
+              "consumer_metric_sha256": "53110f9723dc7439b66b2edeb1032f332d26b38af9530d2a2e8cef9ebb01f127",
+              "original_metric_sha256": "53110f9723dc7439b66b2edeb1032f332d26b38af9530d2a2e8cef9ebb01f127"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "7224711e5ba654cd09baa22b235cf6b0d10651239be805c99944d8d06f8718e9",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 5462,
+                  "quote_sha256": "3cf384124cbdda0dfcbff3e09275bfa2e02cfdb48d22d1bd3eb9df22d1c90051"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-SM-001",
+          "consumer_fact_sha256": "7b9bf560ae840349ebcf36e5cda307fe432b2261e7942abbc88ab5f51e99385f",
+          "original_fact_sha256": "7b9bf560ae840349ebcf36e5cda307fe432b2261e7942abbc88ab5f51e99385f",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页营业收入构成合计673100544.05元/-0.41%与两个metric一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15页营业收入构成合计673100544.05元/-0.41%与两个metric一致。",
+              "name": "营业收入合计",
+              "consumer_metric_sha256": "f9b39fa020b56532cd34599c46950a933cd4e2764531c407fcf0eab3a3e1d185",
+              "original_metric_sha256": "f9b39fa020b56532cd34599c46950a933cd4e2764531c407fcf0eab3a3e1d185"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15页营业收入构成合计673100544.05元/-0.41%与两个metric一致。",
+              "name": "营业收入合计同比",
+              "consumer_metric_sha256": "b671c6c5d7e71ce8f7d331b70c4c0a4b33c90dd38ff312e6bb50dd3a50719e90",
+              "original_metric_sha256": "b671c6c5d7e71ce8f7d331b70c4c0a4b33c90dd38ff312e6bb50dd3a50719e90"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "a350348eeda185e5f80e1db7bc9773f1ddb404cce83b181104feecac4dcc7bc7",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 3347,
+                  "end": 3901,
+                  "quote_sha256": "faa93488799389e4986c70c137a69df617171628830c48890ee9c34998315093"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-SM-002",
+          "consumer_fact_sha256": "dffbb4fd2e699aa92e45b24e51b0fadc1ca2a42a97d5b7471792356e942d93d9",
+          "original_fact_sha256": "dffbb4fd2e699aa92e45b24e51b0fadc1ca2a42a97d5b7471792356e942d93d9",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页表头/元单位及16页续表住宿455417671.32元/67.66%，两metric名称/期间/币种与列一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15页表头/元单位及16页续表住宿455417671.32元/67.66%，两metric名称/期间/币种与列一致。",
+              "name": "分产品-住宿服务-营业收入",
+              "consumer_metric_sha256": "85f48bd7de207658d382bcfb7a950dbc99bee8161a54e27de68a09bc225a6ed6",
+              "original_metric_sha256": "85f48bd7de207658d382bcfb7a950dbc99bee8161a54e27de68a09bc225a6ed6"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15页表头/元单位及16页续表住宿455417671.32元/67.66%，两metric名称/期间/币种与列一致。",
+              "name": "分产品-住宿服务-占营业收入比重",
+              "consumer_metric_sha256": "18bfe8cf6a35b1bce5955e47e2b1cc12df3a27861e49154027c1800ddf7d241c",
+              "original_metric_sha256": "18bfe8cf6a35b1bce5955e47e2b1cc12df3a27861e49154027c1800ddf7d241c"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "a350348eeda185e5f80e1db7bc9773f1ddb404cce83b181104feecac4dcc7bc7",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 3347,
+                  "end": 3901,
+                  "quote_sha256": "faa93488799389e4986c70c137a69df617171628830c48890ee9c34998315093"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "7224711e5ba654cd09baa22b235cf6b0d10651239be805c99944d8d06f8718e9",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 5462,
+                  "quote_sha256": "3cf384124cbdda0dfcbff3e09275bfa2e02cfdb48d22d1bd3eb9df22d1c90051"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-SM-003",
+          "consumer_fact_sha256": "4962a2980ff92969a3934fe7e0a3f542f947d53754f5783a8814e2dfdc1b96fe",
+          "original_fact_sha256": "4962a2980ff92969a3934fe7e0a3f542f947d53754f5783a8814e2dfdc1b96fe",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页餐饮63166084.10元/9.38%逐项支持，续表来源完整。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "16页餐饮63166084.10元/9.38%逐项支持，续表来源完整。",
+              "name": "分产品-餐饮服务-营业收入",
+              "consumer_metric_sha256": "5596c6554a4750e062cf35c78a5ac1649cf66f9d407cc7f438def8f542324d2b",
+              "original_metric_sha256": "5596c6554a4750e062cf35c78a5ac1649cf66f9d407cc7f438def8f542324d2b"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "16页餐饮63166084.10元/9.38%逐项支持，续表来源完整。",
+              "name": "分产品-餐饮服务-占营业收入比重",
+              "consumer_metric_sha256": "3b296242f4b394f1afd7f162ec0af26c9c2e0b5f2200c344ff4f34d2ffdb2c9c",
+              "original_metric_sha256": "3b296242f4b394f1afd7f162ec0af26c9c2e0b5f2200c344ff4f34d2ffdb2c9c"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "a350348eeda185e5f80e1db7bc9773f1ddb404cce83b181104feecac4dcc7bc7",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 3347,
+                  "end": 3901,
+                  "quote_sha256": "faa93488799389e4986c70c137a69df617171628830c48890ee9c34998315093"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "7224711e5ba654cd09baa22b235cf6b0d10651239be805c99944d8d06f8718e9",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 5462,
+                  "quote_sha256": "3cf384124cbdda0dfcbff3e09275bfa2e02cfdb48d22d1bd3eb9df22d1c90051"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-SM-004",
+          "consumer_fact_sha256": "98ffab537dbc9a0b8aa3ab3cc15b166ebfe45d4b1cbbb8a44373d1e41215bd10",
+          "original_fact_sha256": "98ffab537dbc9a0b8aa3ab3cc15b166ebfe45d4b1cbbb8a44373d1e41215bd10",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页其他配套26561579.34元/3.95%逐项支持；保配套而不编明细收入。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "16页其他配套26561579.34元/3.95%逐项支持；保配套而不编明细收入。",
+              "name": "分产品-其他配套服务-营业收入",
+              "consumer_metric_sha256": "6b706f690d612b038b07f71d98b0cc382597c102878a742d5f3eff99695dedce",
+              "original_metric_sha256": "6b706f690d612b038b07f71d98b0cc382597c102878a742d5f3eff99695dedce"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "16页其他配套26561579.34元/3.95%逐项支持；保配套而不编明细收入。",
+              "name": "分产品-其他配套服务-占营业收入比重",
+              "consumer_metric_sha256": "c97a4d836e824c03393e1a726254a34a3a3f66de042e1d3c228aec4e2d1c0d4f",
+              "original_metric_sha256": "c97a4d836e824c03393e1a726254a34a3a3f66de042e1d3c228aec4e2d1c0d4f"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "a350348eeda185e5f80e1db7bc9773f1ddb404cce83b181104feecac4dcc7bc7",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 3347,
+                  "end": 3901,
+                  "quote_sha256": "faa93488799389e4986c70c137a69df617171628830c48890ee9c34998315093"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "7224711e5ba654cd09baa22b235cf6b0d10651239be805c99944d8d06f8718e9",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 5462,
+                  "quote_sha256": "3cf384124cbdda0dfcbff3e09275bfa2e02cfdb48d22d1bd3eb9df22d1c90051"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-SM-005",
+          "consumer_fact_sha256": "22a225bfa62384e16c695c70c89b48ee0431133a5910e95b8702e1fd786c904c",
+          "original_fact_sha256": "22a225bfa62384e16c695c70c89b48ee0431133a5910e95b8702e1fd786c904c",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页酒店管理127955209.29元/19.01%对应产品行，运营与管理变现主次实质可见，未与直营收入重复相加。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "16页酒店管理127955209.29元/19.01%对应产品行，运营与管理变现主次实质可见，未与直营收入重复相加。",
+              "name": "分产品-酒店管理-营业收入",
+              "consumer_metric_sha256": "efa821e14b482c2c40f8363fd6e8199ad743fc404fce1ed3f125fcb1a2ca1d83",
+              "original_metric_sha256": "efa821e14b482c2c40f8363fd6e8199ad743fc404fce1ed3f125fcb1a2ca1d83"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "16页酒店管理127955209.29元/19.01%对应产品行，运营与管理变现主次实质可见，未与直营收入重复相加。",
+              "name": "分产品-酒店管理-占营业收入比重",
+              "consumer_metric_sha256": "27f83022ec0f95d4df775fc628e2695c9b1bf1bdc912b560b1b4b1983e0b777f",
+              "original_metric_sha256": "27f83022ec0f95d4df775fc628e2695c9b1bf1bdc912b560b1b4b1983e0b777f"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "a350348eeda185e5f80e1db7bc9773f1ddb404cce83b181104feecac4dcc7bc7",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 3347,
+                  "end": 3901,
+                  "quote_sha256": "faa93488799389e4986c70c137a69df617171628830c48890ee9c34998315093"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "7224711e5ba654cd09baa22b235cf6b0d10651239be805c99944d8d06f8718e9",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 5462,
+                  "quote_sha256": "3cf384124cbdda0dfcbff3e09275bfa2e02cfdb48d22d1bd3eb9df22d1c90051"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-OI-001",
+          "consumer_fact_sha256": "6b031cf2af02f84f8720b08f5529275d715120d7ff773a70bdb95e03527908b5",
+          "original_fact_sha256": "6b031cf2af02f84f8720b08f5529275d715120d7ff773a70bdb95e03527908b5",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "17页成本表各服务逐行支持住宿租金人工长期待摊能源物料洗涤折旧维修、餐饮材料人工等及酒店管理人工/其他；仅定性分类无总成本百分比错用。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0010",
+              "source_sha256": "3cd51e2b3b66461870a784ab4254fe312c37fea425f237d48a15f3c6c0a32def",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 5412,
+                  "quote_sha256": "2e8fd342d3adbc32fa56ddf709b57dd539745fe202edf78034c1f053ba57c8cb"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-CC-001",
+          "consumer_fact_sha256": "19c8d9e021fb1d5c221bdcaed6519de2404803eaf554599e43f4bd34100377e6",
+          "original_fact_sha256": "19c8d9e021fb1d5c221bdcaed6519de2404803eaf554599e43f4bd34100377e6",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页运营终端住宿需求和管理业主需求分别有据，组合客户断言与单个PS服务清单非纯重复。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "1e567110c27b5ddc23f49553f54bd6ab89231294f4897d39f829822be25df1f1",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 142,
+                  "end": 549,
+                  "quote_sha256": "c402cd1b0412a24ceeb87992d4451e3fc3567980376298f7a02fae68a4973852"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-CC-003",
+          "consumer_fact_sha256": "e16d60da36e51762a5e4697a5d95a287299ac0d0cea78b8bcaea3b88f6500940",
+          "original_fact_sha256": "e16d60da36e51762a5e4697a5d95a287299ac0d0cea78b8bcaea3b88f6500940",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页地区浙江32.62/上海15.68/海南12.00%逐metric一致，正文明确营业收入地区切片不冒称分部或产权。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "16页地区浙江32.62/上海15.68/海南12.00%逐metric一致，正文明确营业收入地区切片不冒称分部或产权。",
+              "name": "分地区-浙江省-占营业收入比重",
+              "consumer_metric_sha256": "9e20cc0ff0cfe836cc9e8135b173d4b0f0bfd93113ee6f463a702d77653d6310",
+              "original_metric_sha256": "9e20cc0ff0cfe836cc9e8135b173d4b0f0bfd93113ee6f463a702d77653d6310"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "16页地区浙江32.62/上海15.68/海南12.00%逐metric一致，正文明确营业收入地区切片不冒称分部或产权。",
+              "name": "分地区-上海市-占营业收入比重",
+              "consumer_metric_sha256": "a485b3cdd79172c013a162be2d4003c5d98608ba22c1786d821b3f9a107dbb7d",
+              "original_metric_sha256": "a485b3cdd79172c013a162be2d4003c5d98608ba22c1786d821b3f9a107dbb7d"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "16页地区浙江32.62/上海15.68/海南12.00%逐metric一致，正文明确营业收入地区切片不冒称分部或产权。",
+              "name": "分地区-海南省-占营业收入比重",
+              "consumer_metric_sha256": "1bd1fe5d29b7290575c00f4e1a910d133e36bb8d1d16343ee1d9f0734c0c0065",
+              "original_metric_sha256": "1bd1fe5d29b7290575c00f4e1a910d133e36bb8d1d16343ee1d9f0734c0c0065"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "7224711e5ba654cd09baa22b235cf6b0d10651239be805c99944d8d06f8718e9",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 5462,
+                  "quote_sha256": "3cf384124cbdda0dfcbff3e09275bfa2e02cfdb48d22d1bd3eb9df22d1c90051"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-OD-001",
+          "consumer_fact_sha256": "141a4f716f88b47f4b659b66da68b93bfed3b585a04b03a6812b690069bae0d6",
+          "original_fact_sha256": "700a539bd9682f35f8dc5590d7fca3775daf6af3182964e6ba6e1b3a6c964503",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "正文与first相同，原12页年度下降6.20%与四季度增长0.98%分别成立。消费者改unclear并移除原metric0/1，现metrics为空，不能把被屏蔽的两个指标继续计可见数；正文保真支持。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            12
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e8b47d6abf2ced2d167e8d4973b2e1565c83cdb1fd78df92fef0312a33a131ff",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 934,
+                  "quote_sha256": "f7e38b9c6b5ec2675abf5d86af2e9e0ac23d33526a84285d79d9ceb9d84bd5b1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "原metric0/1已模型局部限用屏蔽；正文可保源引用，不是带符号数值已获取。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-OD-002",
+          "consumer_fact_sha256": "4231ae2310a65155ce4d49ca69180ba7b03d04e18fbb4a47791c9e3b9225a6c9",
+          "original_fact_sha256": "4231ae2310a65155ce4d49ca69180ba7b03d04e18fbb4a47791c9e3b9225a6c9",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "修订分别限定华南受三项因素带动、三亚依度假需求；沪京全年RevPAR基本持平、成都杭州承压及直营范围与原12页逐句一致。首读过度并列的因果关系已由原模型自动纠正，A不改稿。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            12
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e8b47d6abf2ced2d167e8d4973b2e1565c83cdb1fd78df92fef0312a33a131ff",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 934,
+                  "quote_sha256": "f7e38b9c6b5ec2675abf5d86af2e9e0ac23d33526a84285d79d9ceb9d84bd5b1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-OD-003",
+          "consumer_fact_sha256": "5005a7e1d432095a3a6cb3f719a6febe1091a136fb49b2504b2bcf88403096a0",
+          "original_fact_sha256": "5005a7e1d432095a3a6cb3f719a6febe1091a136fb49b2504b2bcf88403096a0",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页利润表变动分析直接支持部分直营收入下降与自营开业租金长摊成本增加，归因来自报告原文。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0006",
+              "source_sha256": "19fa580f086cac3151ac102742250be066d1582117b4ae1a6e3ed8045f477817",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 0,
+                  "end": 2829,
+                  "quote_sha256": "d0e23e18c1d6ccded920f7cf45655958f31df54da8d2b3b2dff0a46d30aab29e"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-MC-001",
+          "consumer_fact_sha256": "b322da36a86e7e48df710646bb65885abb1a163bc38c597c33a9899cca804475",
+          "original_fact_sha256": "b322da36a86e7e48df710646bb65885abb1a163bc38c597c33a9899cca804475",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "原97–98页签约续文及13页经营讨论分别支持2025.5协议取得凯富凯艺权利和另首批68家接渠道；修订period2025年度且保未明具体接入时点/产权，metric68与原文相符，不把所有接入绑5月。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "原97–98页签约续文及13页经营讨论分别支持2025.5协议取得凯富凯艺权利和另首批68家接渠道；修订period2025年度且保未明具体接入时点/产权，metric68与原文相符，不把所有接入绑5月。",
+              "name": "君亭旗下首批接入Choice全球分销渠道酒店数",
+              "consumer_metric_sha256": "28851f90db8566e65fb35ae5aae5b4e635ad018dfce0a870f6b8d0d0d052f836",
+              "original_metric_sha256": "28851f90db8566e65fb35ae5aae5b4e635ad018dfce0a870f6b8d0d0d052f836"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            13,
+            97,
+            98
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0019",
+              "source_sha256": "a1c08126753d408340ec80abe166411d7538beb7bbf830767b570663147b394e",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                98
+              ],
+              "spans": [
+                {
+                  "page": 98,
+                  "start": 0,
+                  "end": 2463,
+                  "quote_sha256": "442114d426f8cf3dd67452b20078432b5dddf68fe2c48278dad1adf34d78ff50"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "952edb7e2675529a65078088d310af02a442cdf908cb575e146bfb1aec1ceddf",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 2201,
+                  "quote_sha256": "2c0392f4ee6b8a8b9b2d2a028a7cac13d04e590041861dae7c9587d70dadb397"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [
+            "68家为旗下接分销渠道，不自动属直营或合并资产，未披露精确接入日期。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-MC-002",
+          "consumer_fact_sha256": "68d967253cac4bdacc804de455b4ab5bd8ec4b0f325fd80189ab34c48b10792a",
+          "original_fact_sha256": "68d967253cac4bdacc804de455b4ab5bd8ec4b0f325fd80189ab34c48b10792a",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "97页首次开放加盟指引及13页平台年初运营、标准化模型、广东河北江苏签约并贡献规模均有据。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            13,
+            97
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "952edb7e2675529a65078088d310af02a442cdf908cb575e146bfb1aec1ceddf",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 2201,
+                  "quote_sha256": "2c0392f4ee6b8a8b9b2d2a028a7cac13d04e590041861dae7c9587d70dadb397"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "67c26f1b288620f55dbf9f8f8fb56b2b4541255081c01ddca2e54d1c6b935299",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                97
+              ],
+              "spans": [
+                {
+                  "page": 97,
+                  "start": 1056,
+                  "end": 1520,
+                  "quote_sha256": "4fcde1c7868bae55e4f31cf305d178feebd32a8d12f524de7190cee1e3572f42"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-MC-003",
+          "consumer_fact_sha256": "4c4d0fceeb75bb26c8dbad133518d4e7300a13df664328698df845425068c1bb",
+          "original_fact_sha256": "4c4d0fceeb75bb26c8dbad133518d4e7300a13df664328698df845425068c1bb",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "99页2025.11.20董事会同意收购剩余21%及自有资金、交易完成后全资条件直接支持；候选交易完成后表述为结果条件，未断言交易已完成。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            99
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0020",
+              "source_sha256": "ed01eef0baa58f6ad1b6a9d01caf6be0d14b0785048c556ba1591944fab7d867",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                99
+              ],
+              "spans": [
+                {
+                  "page": 99,
+                  "start": 0,
+                  "end": 1190,
+                  "quote_sha256": "26c319cf4e9dc0144b1cf977efb1c0b7f792eba485f74f51dea34b7c18d09e6a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-MC-004",
+          "consumer_fact_sha256": "fe08e16047dfa43f809e91179cdfeb6f1e753a8377ceea38fdd1b00eb15b3eda",
+          "original_fact_sha256": "fe08e16047dfa43f809e91179cdfeb6f1e753a8377ceea38fdd1b00eb15b3eda",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "99页12月协议/部分要约、交易后36.00%及控股股东/实控人拟变更均明确，metric随拟变更期间保条件，未当已发生控制权转移。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "99页12月协议/部分要约、交易后36.00%及控股股东/实控人拟变更均明确，metric随拟变更期间保条件，未当已发生控制权转移。",
+              "name": "交易完成后湖北文旅拥有公司股份及表决权比例",
+              "consumer_metric_sha256": "84632f6018d96bc0881b6c0e99fc64bf2a69b9641f4c64b6fd680a847dfeac97",
+              "original_metric_sha256": "84632f6018d96bc0881b6c0e99fc64bf2a69b9641f4c64b6fd680a847dfeac97"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            99
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0020",
+              "source_sha256": "ed01eef0baa58f6ad1b6a9d01caf6be0d14b0785048c556ba1591944fab7d867",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                99
+              ],
+              "spans": [
+                {
+                  "page": 99,
+                  "start": 0,
+                  "end": 1190,
+                  "quote_sha256": "26c319cf4e9dc0144b1cf977efb1c0b7f792eba485f74f51dea34b7c18d09e6a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-08206781c54f1214b1df4b1b",
+          "fact_id": "F-MC-005",
+          "consumer_fact_sha256": "23e774be4b00ef7901eeecf299e63e7770f895f42048b2d812f7d7ed68c597f5",
+          "original_fact_sha256": "23e774be4b00ef7901eeecf299e63e7770f895f42048b2d812f7d7ed68c597f5",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "7页归母23084758.34元/-8.39%及扣非18139389.43元/-16.42%逐项与四metric一致，未把万元展示混为元。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "7页归母23084758.34元/-8.39%及扣非18139389.43元/-16.42%逐项与四metric一致，未把万元展示混为元。",
+              "name": "归属于上市公司股东的净利润",
+              "consumer_metric_sha256": "42661e3e272a221310c14eb235cff7c1ddd532da90d4f5e9841dd9cf829d84d8",
+              "original_metric_sha256": "42661e3e272a221310c14eb235cff7c1ddd532da90d4f5e9841dd9cf829d84d8"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "7页归母23084758.34元/-8.39%及扣非18139389.43元/-16.42%逐项与四metric一致，未把万元展示混为元。",
+              "name": "归属于上市公司股东的净利润同比",
+              "consumer_metric_sha256": "1fc247064dace308042b2f8fde0842c9231f3b0f49a8bcb9ccc64948d4ca27ea",
+              "original_metric_sha256": "1fc247064dace308042b2f8fde0842c9231f3b0f49a8bcb9ccc64948d4ca27ea"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "7页归母23084758.34元/-8.39%及扣非18139389.43元/-16.42%逐项与四metric一致，未把万元展示混为元。",
+              "name": "扣除非经常性损益的归母净利润",
+              "consumer_metric_sha256": "e5742d35e2e6758b7938a118d7112b12affdad8a9b3c0c8beb59e464e5d3c27c",
+              "original_metric_sha256": "e5742d35e2e6758b7938a118d7112b12affdad8a9b3c0c8beb59e464e5d3c27c"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "7页归母23084758.34元/-8.39%及扣非18139389.43元/-16.42%逐项与四metric一致，未把万元展示混为元。",
+              "name": "扣除非经常性损益的归母净利润同比",
+              "consumer_metric_sha256": "cb900ca8bd00a9574174845f1295d3e4e6240d5c43aab4403e7758e6ed5ae753",
+              "original_metric_sha256": "cb900ca8bd00a9574174845f1295d3e4e6240d5c43aab4403e7758e6ed5ae753"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            7
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "90df5b3a57c1e0974226e4d3f0d4f7203bfa587ff361849a14761426b3dfc683",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                7
+              ],
+              "spans": [
+                {
+                  "page": 7,
+                  "start": 608,
+                  "end": 2382,
+                  "quote_sha256": "a17f965d6107934c6f046fdd4e8cf45d63c26e274e7dbf992122b86f9e5da158"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "supported": true,
+          "reason": "F-BS-001/002继续完整回答中高端酒店运营及受托管理角色，原10页有据。"
+        },
+        {
+          "condition_id": "C2",
+          "supported": true,
+          "reason": "F-PS产品/服务和品牌及F-SM主要收入构成均保，未以普通品牌数量明细缺项否定基础产品。"
+        },
+        {
+          "condition_id": "C3",
+          "supported": true,
+          "reason": "F-RM-001和直营运营、业主管理收入实质成立；506/289/217及100041间边界始终正确，不作全自有全开业。"
+        }
+      ],
+      "counts": {
+        "visible_objects": 24,
+        "unique_objects": 24,
+        "semantic_duplicates": 0,
+        "objects": {
+          "supported": 24
+        },
+        "narratives": {
+          "supported": 24
+        },
+        "metrics": {
+          "supported": 27
+        },
+        "all_visible_metrics": 27,
+        "unique_metrics": 27,
+        "by_category": {
+          "core": 10,
+          "important_numeric": 7,
+          "supplemental": 7
+        },
+        "excluded_superseded_or_null": 24,
+        "audited_unique_objects": 24,
+        "supported_unique_objects": 24,
+        "audited_unique_support_rate": 1.0
+      },
+      "sampling": {
+        "target20": 20,
+        "supp_population": 7,
+        "supp_audited": 7,
+        "coverage": 1.0,
+        "method": "Census of all current visible complete economic assertion objects and every visible metric; no random sample needed. Core and important numeric/suspect populations separately classified."
+      },
+      "excluded_candidates_and_history": [
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-BS-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-BS-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-BS-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "酒店数量为投资和管理口径，包含直营及受托管理酒店，不等同于合并报表范围或自有资产。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-PS-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-PS-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-PS-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-RM-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-RM-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "同一事实同时比较酒店管理业务与酒店运营及管理整体，单一主体范围无法同时覆盖。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-SM-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-SM-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-SM-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-SM-004",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-SM-005",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-OI-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "同一事实并列住宿服务、餐饮服务及酒店管理成本分类，单一主体范围无法同时覆盖。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-CC-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-CC-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "同一事实并列多个地区营业收入占比，单一主体范围无法同时覆盖；地区收入行按地理区域划分，不等同于业务分部。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-OD-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "保留原文主体、数值或近似限定，不作为确定值使用。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-OD-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "同一事实并列直营店经营驱动及多个区域表现，单一主体范围无法同时覆盖。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-OD-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-MC-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "保留原文主体、数值或近似限定，不作为确定值使用。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-MC-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-MC-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-MC-004",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-MC-005",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        }
+      ],
+      "conclusion": "完整自动稿：24个当前可见完整对象及27个可见metric均独立核源支持，三核心问成立；21个对象精确同内容同来源复用first，3改动按原PDF源判独核。RevPAR原两metric被模型消费隔离不计当前指标，首读区域因果问题另列勘误不回写first。",
+      "limitations": [
+        "原24条superseded历史不进当前分母，F-CC-002格式拒绝会员候选保持first原记录，不计自动稿对象。",
+        "模型主体/metric限用照原稿保留；A有源正向判断不冒充模型统一主体或全指标覆盖。",
+        "首读F-OD-002语义因果过宽在first_audit_addendum供主A合并，原first对象分数未改；自动稿本身已纠正。",
+        "Choice接分销与投资管理数量均不证明酒店资产产权；全报告完整性及全组门槛不外推。"
+      ],
+      "original_pdf_pages_read": [
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        97,
+        98,
+        99
+      ],
+      "source_pdf_sha256": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+      "automatic_grade_includes_A_intervention": false
+    },
+    "first": {
+      "status": "audited",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/first-api.json",
+      "api_sha256": "914a68f29846c194ce9fe4c215bf0eacb9a54f96c2694afff37a2ae209c22ff5",
+      "api_file_sha256": "8a3b4e1a2bd4c5cd169131c3d1ebf3c9a3cd07a6af4e5fa0d47b0116fb9f8359",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-40ff8f0354bd082359be58c1.json",
+      "raw_snapshot_sha256": "398edd8b08b663340af93ec19576d91a23dcea6ce7c619ee23854266832e7424",
+      "report": {
+        "instrument_id": "301073.SZ",
+        "report_id": "asset_a8c8a3d0c0b9f9330096af344888fc1d",
+        "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-BS-001",
+          "consumer_fact_sha256": "ffb3118c39e97621aeb5f034b0b5d966e7410965280df81704315decf209606b",
+          "original_fact_sha256": "ffb3118c39e97621aeb5f034b0b5d966e7410965280df81704315decf209606b",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页直接明示有限/全服务中高端酒店运营和酒店管理双业务。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "1e567110c27b5ddc23f49553f54bd6ab89231294f4897d39f829822be25df1f1",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 142,
+                  "end": 549,
+                  "quote_sha256": "c402cd1b0412a24ceeb87992d4451e3fc3567980376298f7a02fae68a4973852"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-BS-002",
+          "consumer_fact_sha256": "0a62bc055ac1adfe485bae3cb039353a306ec322ff189c95879a93ecdfe39623",
+          "original_fact_sha256": "0a62bc055ac1adfe485bae3cb039353a306ec322ff189c95879a93ecdfe39623",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页分别定义直营对子公司投资酒店直接运营、受业主委托管理，区分经营管理角色与产权，未把全部酒店称自有。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "1e567110c27b5ddc23f49553f54bd6ab89231294f4897d39f829822be25df1f1",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 142,
+                  "end": 549,
+                  "quote_sha256": "c402cd1b0412a24ceeb87992d4451e3fc3567980376298f7a02fae68a4973852"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-BS-003",
+          "consumer_fact_sha256": "0b18ac51de3d620bb1477c6a6e8739a062021b7137cce0c33c5df6ea9f0c5370",
+          "original_fact_sha256": "0b18ac51de3d620bb1477c6a6e8739a062021b7137cce0c33c5df6ea9f0c5370",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。",
+              "name": "投资和管理酒店总数",
+              "consumer_metric_sha256": "b7cf0efc310c8df34dc1a1d879defa32ba1686bae189943f0e775227958c8346",
+              "original_metric_sha256": "b7cf0efc310c8df34dc1a1d879defa32ba1686bae189943f0e775227958c8346"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。",
+              "name": "投资和管理客房总数",
+              "consumer_metric_sha256": "7ba7a1a2a9d4c9e192d72796054c80d582492d3a0cb9fa0f1c0f0e4c5b5ea84e",
+              "original_metric_sha256": "7ba7a1a2a9d4c9e192d72796054c80d582492d3a0cb9fa0f1c0f0e4c5b5ea84e"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。",
+              "name": "开业酒店数",
+              "consumer_metric_sha256": "5d922e8045eb0cf1295b042acbc6ff1b2416f07c5ca9a1c66a3cf4c584cff6bf",
+              "original_metric_sha256": "5d922e8045eb0cf1295b042acbc6ff1b2416f07c5ca9a1c66a3cf4c584cff6bf"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。",
+              "name": "开业酒店客房数",
+              "consumer_metric_sha256": "911be7920584c658a21c8333664f2ac520d8bff0961b49582858fc65f2a9f800",
+              "original_metric_sha256": "911be7920584c658a21c8333664f2ac520d8bff0961b49582858fc65f2a9f800"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。",
+              "name": "待开业酒店数",
+              "consumer_metric_sha256": "64d7445e3dc342ca9c404b9cc22f78bbfd134e3c5d679d0ec46402fe8f8dcbc1",
+              "original_metric_sha256": "64d7445e3dc342ca9c404b9cc22f78bbfd134e3c5d679d0ec46402fe8f8dcbc1"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "13页2025末投资和管理表506/100041、开业289/54788、待开217/45253逐项一致。六metric保投资管理口径及开业状态；unclear限定不影响原文数的保真支持。",
+              "name": "待开业酒店客房数",
+              "consumer_metric_sha256": "aecd665e0a64ce38a9f3ecc56e69340d710dfe2ca5df93eed3e1418f5658c997",
+              "original_metric_sha256": "aecd665e0a64ce38a9f3ecc56e69340d710dfe2ca5df93eed3e1418f5658c997"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "952edb7e2675529a65078088d310af02a442cdf908cb575e146bfb1aec1ceddf",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 2201,
+                  "quote_sha256": "2c0392f4ee6b8a8b9b2d2a028a7cac13d04e590041861dae7c9587d70dadb397"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "不能当506家全部已开业/直营/自有资产；不得把委管酒店当合并报表资产。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-PS-001",
+          "consumer_fact_sha256": "7066fcc33c5221fe2ceb3dc5bca5cc2eee3a4ed13847ae693eaf4f92e40d3e03",
+          "original_fact_sha256": "7066fcc33c5221fe2ceb3dc5bca5cc2eee3a4ed13847ae693eaf4f92e40d3e03",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页住宿餐饮会议宴会物业出租及旅游商旅公务需求明确，主营运营收入主要来自客房住宿亦直接披露。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "1e567110c27b5ddc23f49553f54bd6ab89231294f4897d39f829822be25df1f1",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 142,
+                  "end": 549,
+                  "quote_sha256": "c402cd1b0412a24ceeb87992d4451e3fc3567980376298f7a02fae68a4973852"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-PS-002",
+          "consumer_fact_sha256": "1e33827e2afa587b9b06cf06c6d3feb815c9ffa9ea35ac13bc7148ed1073a5e9",
+          "original_fact_sha256": "1e33827e2afa587b9b06cf06c6d3feb815c9ffa9ea35ac13bc7148ed1073a5e9",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页设计装修咨询、人员派驻、品牌及管理服务体系使用为受托管理服务，保业主委托范围不误作酒店资产拥有。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "1e567110c27b5ddc23f49553f54bd6ab89231294f4897d39f829822be25df1f1",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 142,
+                  "end": 549,
+                  "quote_sha256": "c402cd1b0412a24ceeb87992d4451e3fc3567980376298f7a02fae68a4973852"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-PS-003",
+          "consumer_fact_sha256": "e78414581a900c53a3163919ecb40a82d59d37044929499889958f84a325db6d",
+          "original_fact_sha256": "e78414581a900c53a3163919ecb40a82d59d37044929499889958f84a325db6d",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "13页品牌运营讨论及数量表明示君澜/君亭/景澜，11页品牌介绍印证中高端定位。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11,
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "952edb7e2675529a65078088d310af02a442cdf908cb575e146bfb1aec1ceddf",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 2201,
+                  "quote_sha256": "2c0392f4ee6b8a8b9b2d2a028a7cac13d04e590041861dae7c9587d70dadb397"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-RM-001",
+          "consumer_fact_sha256": "b5cfaad32ca2b8ee82920f986610f4ac8024059c27136692abdc9aed0f723043",
+          "original_fact_sha256": "b5cfaad32ca2b8ee82920f986610f4ac8024059c27136692abdc9aed0f723043",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页经营定义与收入说明、16页运营/管理业务收入支持直营客房餐饮配套收入与受托管理服务变现；未将全506酒店营收并入公司。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "1e567110c27b5ddc23f49553f54bd6ab89231294f4897d39f829822be25df1f1",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 142,
+                  "end": 549,
+                  "quote_sha256": "c402cd1b0412a24ceeb87992d4451e3fc3567980376298f7a02fae68a4973852"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-RM-002",
+          "consumer_fact_sha256": "99da161f78d287c0ff7f00c2aa7e84d7e8c45ba29d6d01f77c510c67eabbc59d",
+          "original_fact_sha256": "99da161f78d287c0ff7f00c2aa7e84d7e8c45ba29d6d01f77c510c67eabbc59d",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页酒店管理74.69%、运营及管理整体31.29%分别对应原分产品/分行业行，有明显差异为直接比较归纳。保完整指标名，不能只凭business_segment把整体科目误当局部，unclear比较范围也明确。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "16页酒店管理74.69%、运营及管理整体31.29%分别对应原分产品/分行业行，有明显差异为直接比较归纳。保完整指标名，不能只凭business_segment把整体科目误当局部，unclear比较范围也明确。",
+              "name": "分产品-酒店管理-毛利率",
+              "consumer_metric_sha256": "a66f5db734ff67396607366091a42ef36340aa92a4deae67f0862f107626ff47",
+              "original_metric_sha256": "a66f5db734ff67396607366091a42ef36340aa92a4deae67f0862f107626ff47"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "16页酒店管理74.69%、运营及管理整体31.29%分别对应原分产品/分行业行，有明显差异为直接比较归纳。保完整指标名，不能只凭business_segment把整体科目误当局部，unclear比较范围也明确。",
+              "name": "分行业-酒店运营及管理-毛利率",
+              "consumer_metric_sha256": "53110f9723dc7439b66b2edeb1032f332d26b38af9530d2a2e8cef9ebb01f127",
+              "original_metric_sha256": "53110f9723dc7439b66b2edeb1032f332d26b38af9530d2a2e8cef9ebb01f127"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "7224711e5ba654cd09baa22b235cf6b0d10651239be805c99944d8d06f8718e9",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 5462,
+                  "quote_sha256": "3cf384124cbdda0dfcbff3e09275bfa2e02cfdb48d22d1bd3eb9df22d1c90051"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-SM-001",
+          "consumer_fact_sha256": "7b9bf560ae840349ebcf36e5cda307fe432b2261e7942abbc88ab5f51e99385f",
+          "original_fact_sha256": "7b9bf560ae840349ebcf36e5cda307fe432b2261e7942abbc88ab5f51e99385f",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页营业收入构成合计673100544.05元/-0.41%与两个metric一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15页营业收入构成合计673100544.05元/-0.41%与两个metric一致。",
+              "name": "营业收入合计",
+              "consumer_metric_sha256": "f9b39fa020b56532cd34599c46950a933cd4e2764531c407fcf0eab3a3e1d185",
+              "original_metric_sha256": "f9b39fa020b56532cd34599c46950a933cd4e2764531c407fcf0eab3a3e1d185"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15页营业收入构成合计673100544.05元/-0.41%与两个metric一致。",
+              "name": "营业收入合计同比",
+              "consumer_metric_sha256": "b671c6c5d7e71ce8f7d331b70c4c0a4b33c90dd38ff312e6bb50dd3a50719e90",
+              "original_metric_sha256": "b671c6c5d7e71ce8f7d331b70c4c0a4b33c90dd38ff312e6bb50dd3a50719e90"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "a350348eeda185e5f80e1db7bc9773f1ddb404cce83b181104feecac4dcc7bc7",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 3347,
+                  "end": 3901,
+                  "quote_sha256": "faa93488799389e4986c70c137a69df617171628830c48890ee9c34998315093"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-SM-002",
+          "consumer_fact_sha256": "dffbb4fd2e699aa92e45b24e51b0fadc1ca2a42a97d5b7471792356e942d93d9",
+          "original_fact_sha256": "dffbb4fd2e699aa92e45b24e51b0fadc1ca2a42a97d5b7471792356e942d93d9",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页表头/元单位及16页续表住宿455417671.32元/67.66%，两metric名称/期间/币种与列一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15页表头/元单位及16页续表住宿455417671.32元/67.66%，两metric名称/期间/币种与列一致。",
+              "name": "分产品-住宿服务-营业收入",
+              "consumer_metric_sha256": "85f48bd7de207658d382bcfb7a950dbc99bee8161a54e27de68a09bc225a6ed6",
+              "original_metric_sha256": "85f48bd7de207658d382bcfb7a950dbc99bee8161a54e27de68a09bc225a6ed6"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15页表头/元单位及16页续表住宿455417671.32元/67.66%，两metric名称/期间/币种与列一致。",
+              "name": "分产品-住宿服务-占营业收入比重",
+              "consumer_metric_sha256": "18bfe8cf6a35b1bce5955e47e2b1cc12df3a27861e49154027c1800ddf7d241c",
+              "original_metric_sha256": "18bfe8cf6a35b1bce5955e47e2b1cc12df3a27861e49154027c1800ddf7d241c"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "a350348eeda185e5f80e1db7bc9773f1ddb404cce83b181104feecac4dcc7bc7",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 3347,
+                  "end": 3901,
+                  "quote_sha256": "faa93488799389e4986c70c137a69df617171628830c48890ee9c34998315093"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "7224711e5ba654cd09baa22b235cf6b0d10651239be805c99944d8d06f8718e9",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 5462,
+                  "quote_sha256": "3cf384124cbdda0dfcbff3e09275bfa2e02cfdb48d22d1bd3eb9df22d1c90051"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-SM-003",
+          "consumer_fact_sha256": "4962a2980ff92969a3934fe7e0a3f542f947d53754f5783a8814e2dfdc1b96fe",
+          "original_fact_sha256": "4962a2980ff92969a3934fe7e0a3f542f947d53754f5783a8814e2dfdc1b96fe",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页餐饮63166084.10元/9.38%逐项支持，续表来源完整。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "16页餐饮63166084.10元/9.38%逐项支持，续表来源完整。",
+              "name": "分产品-餐饮服务-营业收入",
+              "consumer_metric_sha256": "5596c6554a4750e062cf35c78a5ac1649cf66f9d407cc7f438def8f542324d2b",
+              "original_metric_sha256": "5596c6554a4750e062cf35c78a5ac1649cf66f9d407cc7f438def8f542324d2b"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "16页餐饮63166084.10元/9.38%逐项支持，续表来源完整。",
+              "name": "分产品-餐饮服务-占营业收入比重",
+              "consumer_metric_sha256": "3b296242f4b394f1afd7f162ec0af26c9c2e0b5f2200c344ff4f34d2ffdb2c9c",
+              "original_metric_sha256": "3b296242f4b394f1afd7f162ec0af26c9c2e0b5f2200c344ff4f34d2ffdb2c9c"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "a350348eeda185e5f80e1db7bc9773f1ddb404cce83b181104feecac4dcc7bc7",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 3347,
+                  "end": 3901,
+                  "quote_sha256": "faa93488799389e4986c70c137a69df617171628830c48890ee9c34998315093"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "7224711e5ba654cd09baa22b235cf6b0d10651239be805c99944d8d06f8718e9",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 5462,
+                  "quote_sha256": "3cf384124cbdda0dfcbff3e09275bfa2e02cfdb48d22d1bd3eb9df22d1c90051"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-SM-004",
+          "consumer_fact_sha256": "98ffab537dbc9a0b8aa3ab3cc15b166ebfe45d4b1cbbb8a44373d1e41215bd10",
+          "original_fact_sha256": "98ffab537dbc9a0b8aa3ab3cc15b166ebfe45d4b1cbbb8a44373d1e41215bd10",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页其他配套26561579.34元/3.95%逐项支持；保配套而不编明细收入。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "16页其他配套26561579.34元/3.95%逐项支持；保配套而不编明细收入。",
+              "name": "分产品-其他配套服务-营业收入",
+              "consumer_metric_sha256": "6b706f690d612b038b07f71d98b0cc382597c102878a742d5f3eff99695dedce",
+              "original_metric_sha256": "6b706f690d612b038b07f71d98b0cc382597c102878a742d5f3eff99695dedce"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "16页其他配套26561579.34元/3.95%逐项支持；保配套而不编明细收入。",
+              "name": "分产品-其他配套服务-占营业收入比重",
+              "consumer_metric_sha256": "c97a4d836e824c03393e1a726254a34a3a3f66de042e1d3c228aec4e2d1c0d4f",
+              "original_metric_sha256": "c97a4d836e824c03393e1a726254a34a3a3f66de042e1d3c228aec4e2d1c0d4f"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "a350348eeda185e5f80e1db7bc9773f1ddb404cce83b181104feecac4dcc7bc7",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 3347,
+                  "end": 3901,
+                  "quote_sha256": "faa93488799389e4986c70c137a69df617171628830c48890ee9c34998315093"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "7224711e5ba654cd09baa22b235cf6b0d10651239be805c99944d8d06f8718e9",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 5462,
+                  "quote_sha256": "3cf384124cbdda0dfcbff3e09275bfa2e02cfdb48d22d1bd3eb9df22d1c90051"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-SM-005",
+          "consumer_fact_sha256": "22a225bfa62384e16c695c70c89b48ee0431133a5910e95b8702e1fd786c904c",
+          "original_fact_sha256": "22a225bfa62384e16c695c70c89b48ee0431133a5910e95b8702e1fd786c904c",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页酒店管理127955209.29元/19.01%对应产品行，运营与管理变现主次实质可见，未与直营收入重复相加。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "16页酒店管理127955209.29元/19.01%对应产品行，运营与管理变现主次实质可见，未与直营收入重复相加。",
+              "name": "分产品-酒店管理-营业收入",
+              "consumer_metric_sha256": "efa821e14b482c2c40f8363fd6e8199ad743fc404fce1ed3f125fcb1a2ca1d83",
+              "original_metric_sha256": "efa821e14b482c2c40f8363fd6e8199ad743fc404fce1ed3f125fcb1a2ca1d83"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "16页酒店管理127955209.29元/19.01%对应产品行，运营与管理变现主次实质可见，未与直营收入重复相加。",
+              "name": "分产品-酒店管理-占营业收入比重",
+              "consumer_metric_sha256": "27f83022ec0f95d4df775fc628e2695c9b1bf1bdc912b560b1b4b1983e0b777f",
+              "original_metric_sha256": "27f83022ec0f95d4df775fc628e2695c9b1bf1bdc912b560b1b4b1983e0b777f"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "a350348eeda185e5f80e1db7bc9773f1ddb404cce83b181104feecac4dcc7bc7",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 3347,
+                  "end": 3901,
+                  "quote_sha256": "faa93488799389e4986c70c137a69df617171628830c48890ee9c34998315093"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "7224711e5ba654cd09baa22b235cf6b0d10651239be805c99944d8d06f8718e9",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 5462,
+                  "quote_sha256": "3cf384124cbdda0dfcbff3e09275bfa2e02cfdb48d22d1bd3eb9df22d1c90051"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-OI-001",
+          "consumer_fact_sha256": "6b031cf2af02f84f8720b08f5529275d715120d7ff773a70bdb95e03527908b5",
+          "original_fact_sha256": "6b031cf2af02f84f8720b08f5529275d715120d7ff773a70bdb95e03527908b5",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "17页成本表各服务逐行支持住宿租金人工长期待摊能源物料洗涤折旧维修、餐饮材料人工等及酒店管理人工/其他；仅定性分类无总成本百分比错用。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0010",
+              "source_sha256": "3cd51e2b3b66461870a784ab4254fe312c37fea425f237d48a15f3c6c0a32def",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 5412,
+                  "quote_sha256": "2e8fd342d3adbc32fa56ddf709b57dd539745fe202edf78034c1f053ba57c8cb"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-CC-001",
+          "consumer_fact_sha256": "19c8d9e021fb1d5c221bdcaed6519de2404803eaf554599e43f4bd34100377e6",
+          "original_fact_sha256": "19c8d9e021fb1d5c221bdcaed6519de2404803eaf554599e43f4bd34100377e6",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页运营终端住宿需求和管理业主需求分别有据，组合客户断言与单个PS服务清单非纯重复。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "1e567110c27b5ddc23f49553f54bd6ab89231294f4897d39f829822be25df1f1",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 142,
+                  "end": 549,
+                  "quote_sha256": "c402cd1b0412a24ceeb87992d4451e3fc3567980376298f7a02fae68a4973852"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-CC-003",
+          "consumer_fact_sha256": "e16d60da36e51762a5e4697a5d95a287299ac0d0cea78b8bcaea3b88f6500940",
+          "original_fact_sha256": "e16d60da36e51762a5e4697a5d95a287299ac0d0cea78b8bcaea3b88f6500940",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页地区浙江32.62/上海15.68/海南12.00%逐metric一致，正文明确营业收入地区切片不冒称分部或产权。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "16页地区浙江32.62/上海15.68/海南12.00%逐metric一致，正文明确营业收入地区切片不冒称分部或产权。",
+              "name": "分地区-浙江省-占营业收入比重",
+              "consumer_metric_sha256": "9e20cc0ff0cfe836cc9e8135b173d4b0f0bfd93113ee6f463a702d77653d6310",
+              "original_metric_sha256": "9e20cc0ff0cfe836cc9e8135b173d4b0f0bfd93113ee6f463a702d77653d6310"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "16页地区浙江32.62/上海15.68/海南12.00%逐metric一致，正文明确营业收入地区切片不冒称分部或产权。",
+              "name": "分地区-上海市-占营业收入比重",
+              "consumer_metric_sha256": "a485b3cdd79172c013a162be2d4003c5d98608ba22c1786d821b3f9a107dbb7d",
+              "original_metric_sha256": "a485b3cdd79172c013a162be2d4003c5d98608ba22c1786d821b3f9a107dbb7d"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "16页地区浙江32.62/上海15.68/海南12.00%逐metric一致，正文明确营业收入地区切片不冒称分部或产权。",
+              "name": "分地区-海南省-占营业收入比重",
+              "consumer_metric_sha256": "1bd1fe5d29b7290575c00f4e1a910d133e36bb8d1d16343ee1d9f0734c0c0065",
+              "original_metric_sha256": "1bd1fe5d29b7290575c00f4e1a910d133e36bb8d1d16343ee1d9f0734c0c0065"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "7224711e5ba654cd09baa22b235cf6b0d10651239be805c99944d8d06f8718e9",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 5462,
+                  "quote_sha256": "3cf384124cbdda0dfcbff3e09275bfa2e02cfdb48d22d1bd3eb9df22d1c90051"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-OD-001",
+          "consumer_fact_sha256": "700a539bd9682f35f8dc5590d7fca3775daf6af3182964e6ba6e1b3a6c964503",
+          "original_fact_sha256": "700a539bd9682f35f8dc5590d7fca3775daf6af3182964e6ba6e1b3a6c964503",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "12页直营指标承压和全年RevPAR下降6.20%、第四季度增长0.98%直接明示，各metric分别保年度/季度期间；raw方向文本及null值是保真表达，不猜带符号标准化值。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "12页直营指标承压和全年RevPAR下降6.20%、第四季度增长0.98%直接明示，各metric分别保年度/季度期间；raw方向文本及null值是保真表达，不猜带符号标准化值。",
+              "name": "直营店RevPAR同比",
+              "consumer_metric_sha256": "dd1af3f437867b208aa409b3c53430b31f2c07ed25e469f968a347038c2297ad",
+              "original_metric_sha256": "dd1af3f437867b208aa409b3c53430b31f2c07ed25e469f968a347038c2297ad"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "12页直营指标承压和全年RevPAR下降6.20%、第四季度增长0.98%直接明示，各metric分别保年度/季度期间；raw方向文本及null值是保真表达，不猜带符号标准化值。",
+              "name": "直营店RevPAR四季度同比",
+              "consumer_metric_sha256": "2fee3912c1333747faf4ca8075a95b874e8df4205011b38518358e07bf0decdf",
+              "original_metric_sha256": "2fee3912c1333747faf4ca8075a95b874e8df4205011b38518358e07bf0decdf"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            12
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e8b47d6abf2ced2d167e8d4973b2e1565c83cdb1fd78df92fef0312a33a131ff",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 934,
+                  "quote_sha256": "f7e38b9c6b5ec2675abf5d86af2e9e0ac23d33526a84285d79d9ceb9d84bd5b1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "两个RevPAR同比value为null，只能原文方向引用，不能直接数值加总或把四季度当全年。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-OD-002",
+          "consumer_fact_sha256": "ea76e173330cb8d58118c4d0d0283e33910a5be86eda44489376c63224afb859",
+          "original_fact_sha256": "ea76e173330cb8d58118c4d0d0283e33910a5be86eda44489376c63224afb859",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "12页直营压力五因素及华南三亚、沪京、成都杭州区域表现有源；候选标为公司解释，不把当地表现外推全国酒店业。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            12
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "e8b47d6abf2ced2d167e8d4973b2e1565c83cdb1fd78df92fef0312a33a131ff",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 934,
+                  "quote_sha256": "f7e38b9c6b5ec2675abf5d86af2e9e0ac23d33526a84285d79d9ceb9d84bd5b1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-OD-003",
+          "consumer_fact_sha256": "5005a7e1d432095a3a6cb3f719a6febe1091a136fb49b2504b2bcf88403096a0",
+          "original_fact_sha256": "5005a7e1d432095a3a6cb3f719a6febe1091a136fb49b2504b2bcf88403096a0",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页利润表变动分析直接支持部分直营收入下降与自营开业租金长摊成本增加，归因来自报告原文。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0006",
+              "source_sha256": "19fa580f086cac3151ac102742250be066d1582117b4ae1a6e3ed8045f477817",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 0,
+                  "end": 2829,
+                  "quote_sha256": "d0e23e18c1d6ccded920f7cf45655958f31df54da8d2b3b2dff0a46d30aab29e"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-MC-001",
+          "consumer_fact_sha256": "3c3e950ccc6fa9d176c52f7bedd37638ed527186b599e28d454570d3a3497f3e",
+          "original_fact_sha256": "3c3e950ccc6fa9d176c52f7bedd37638ed527186b599e28d454570d3a3497f3e",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "97页事项2标题及2025.5签约主句在98页必要续文，明示Choice子公司协议/两品牌大陆独占权及首68家接分销。68个metric按2025年度保投资管理范围未明限制，不推68直营或5月均开业。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "97页事项2标题及2025.5签约主句在98页必要续文，明示Choice子公司协议/两品牌大陆独占权及首68家接分销。68个metric按2025年度保投资管理范围未明限制，不推68直营或5月均开业。",
+              "name": "首批接入Choice全球分销渠道酒店数",
+              "consumer_metric_sha256": "94285ab4199e16f56c30f4d71d390dc589860137d147d1b5cd69fbe1aea256ef",
+              "original_metric_sha256": "94285ab4199e16f56c30f4d71d390dc589860137d147d1b5cd69fbe1aea256ef"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            97,
+            98
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0019",
+              "source_sha256": "a1c08126753d408340ec80abe166411d7538beb7bbf830767b570663147b394e",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                98
+              ],
+              "spans": [
+                {
+                  "page": 98,
+                  "start": 0,
+                  "end": 2463,
+                  "quote_sha256": "442114d426f8cf3dd67452b20078432b5dddf68fe2c48278dad1adf34d78ff50"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-MC-002",
+          "consumer_fact_sha256": "68d967253cac4bdacc804de455b4ab5bd8ec4b0f325fd80189ab34c48b10792a",
+          "original_fact_sha256": "68d967253cac4bdacc804de455b4ab5bd8ec4b0f325fd80189ab34c48b10792a",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "97页首次开放加盟指引及13页平台年初运营、标准化模型、广东河北江苏签约并贡献规模均有据。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            13,
+            97
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "952edb7e2675529a65078088d310af02a442cdf908cb575e146bfb1aec1ceddf",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 2201,
+                  "quote_sha256": "2c0392f4ee6b8a8b9b2d2a028a7cac13d04e590041861dae7c9587d70dadb397"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0018",
+              "source_sha256": "67c26f1b288620f55dbf9f8f8fb56b2b4541255081c01ddca2e54d1c6b935299",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                97
+              ],
+              "spans": [
+                {
+                  "page": 97,
+                  "start": 1056,
+                  "end": 1520,
+                  "quote_sha256": "4fcde1c7868bae55e4f31cf305d178feebd32a8d12f524de7190cee1e3572f42"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-MC-003",
+          "consumer_fact_sha256": "4c4d0fceeb75bb26c8dbad133518d4e7300a13df664328698df845425068c1bb",
+          "original_fact_sha256": "4c4d0fceeb75bb26c8dbad133518d4e7300a13df664328698df845425068c1bb",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "99页2025.11.20董事会同意收购剩余21%及自有资金、交易完成后全资条件直接支持；候选交易完成后表述为结果条件，未断言交易已完成。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            99
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0020",
+              "source_sha256": "ed01eef0baa58f6ad1b6a9d01caf6be0d14b0785048c556ba1591944fab7d867",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                99
+              ],
+              "spans": [
+                {
+                  "page": 99,
+                  "start": 0,
+                  "end": 1190,
+                  "quote_sha256": "26c319cf4e9dc0144b1cf977efb1c0b7f792eba485f74f51dea34b7c18d09e6a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-MC-004",
+          "consumer_fact_sha256": "fe08e16047dfa43f809e91179cdfeb6f1e753a8377ceea38fdd1b00eb15b3eda",
+          "original_fact_sha256": "fe08e16047dfa43f809e91179cdfeb6f1e753a8377ceea38fdd1b00eb15b3eda",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "99页12月协议/部分要约、交易后36.00%及控股股东/实控人拟变更均明确，metric随拟变更期间保条件，未当已发生控制权转移。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "99页12月协议/部分要约、交易后36.00%及控股股东/实控人拟变更均明确，metric随拟变更期间保条件，未当已发生控制权转移。",
+              "name": "交易完成后湖北文旅拥有公司股份及表决权比例",
+              "consumer_metric_sha256": "84632f6018d96bc0881b6c0e99fc64bf2a69b9641f4c64b6fd680a847dfeac97",
+              "original_metric_sha256": "84632f6018d96bc0881b6c0e99fc64bf2a69b9641f4c64b6fd680a847dfeac97"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            99
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0020",
+              "source_sha256": "ed01eef0baa58f6ad1b6a9d01caf6be0d14b0785048c556ba1591944fab7d867",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                99
+              ],
+              "spans": [
+                {
+                  "page": 99,
+                  "start": 0,
+                  "end": 1190,
+                  "quote_sha256": "26c319cf4e9dc0144b1cf977efb1c0b7f792eba485f74f51dea34b7c18d09e6a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "fact_id": "F-MC-005",
+          "consumer_fact_sha256": "23e774be4b00ef7901eeecf299e63e7770f895f42048b2d812f7d7ed68c597f5",
+          "original_fact_sha256": "23e774be4b00ef7901eeecf299e63e7770f895f42048b2d812f7d7ed68c597f5",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "7页归母23084758.34元/-8.39%及扣非18139389.43元/-16.42%逐项与四metric一致，未把万元展示混为元。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "7页归母23084758.34元/-8.39%及扣非18139389.43元/-16.42%逐项与四metric一致，未把万元展示混为元。",
+              "name": "归属于上市公司股东的净利润",
+              "consumer_metric_sha256": "42661e3e272a221310c14eb235cff7c1ddd532da90d4f5e9841dd9cf829d84d8",
+              "original_metric_sha256": "42661e3e272a221310c14eb235cff7c1ddd532da90d4f5e9841dd9cf829d84d8"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "7页归母23084758.34元/-8.39%及扣非18139389.43元/-16.42%逐项与四metric一致，未把万元展示混为元。",
+              "name": "归属于上市公司股东的净利润同比",
+              "consumer_metric_sha256": "1fc247064dace308042b2f8fde0842c9231f3b0f49a8bcb9ccc64948d4ca27ea",
+              "original_metric_sha256": "1fc247064dace308042b2f8fde0842c9231f3b0f49a8bcb9ccc64948d4ca27ea"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "7页归母23084758.34元/-8.39%及扣非18139389.43元/-16.42%逐项与四metric一致，未把万元展示混为元。",
+              "name": "扣除非经常性损益的归母净利润",
+              "consumer_metric_sha256": "e5742d35e2e6758b7938a118d7112b12affdad8a9b3c0c8beb59e464e5d3c27c",
+              "original_metric_sha256": "e5742d35e2e6758b7938a118d7112b12affdad8a9b3c0c8beb59e464e5d3c27c"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "7页归母23084758.34元/-8.39%及扣非18139389.43元/-16.42%逐项与四metric一致，未把万元展示混为元。",
+              "name": "扣除非经常性损益的归母净利润同比",
+              "consumer_metric_sha256": "cb900ca8bd00a9574174845f1295d3e4e6240d5c43aab4403e7758e6ed5ae753",
+              "original_metric_sha256": "cb900ca8bd00a9574174845f1295d3e4e6240d5c43aab4403e7758e6ed5ae753"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            7
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "90df5b3a57c1e0974226e4d3f0d4f7203bfa587ff361849a14761426b3dfc683",
+              "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+              "physical_pages": [
+                7
+              ],
+              "spans": [
+                {
+                  "page": 7,
+                  "start": 608,
+                  "end": 2382,
+                  "quote_sha256": "a17f965d6107934c6f046fdd4e8cf45d63c26e274e7dbf992122b86f9e5da158"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "supported": true,
+          "reason": "F-BS-001/002明确中高端有限/全服务酒店运营和受托管理双角色，10页主干实质成立。"
+        },
+        {
+          "condition_id": "C2",
+          "supported": true,
+          "reason": "F-PS-001/002/003覆盖住宿餐饮会议宴会物业配套、设计/派驻/品牌管理及主要品牌，收入服务主项均保。"
+        },
+        {
+          "condition_id": "C3",
+          "supported": true,
+          "reason": "F-RM-001及F-SM收入主项明确直营运营与业主委管变现；F-BS-003保506含289开业/217待开，不当全自有。"
+        }
+      ],
+      "counts": {
+        "visible_objects": 24,
+        "unique_objects": 24,
+        "semantic_duplicates": 0,
+        "objects": {
+          "supported": 24
+        },
+        "narratives": {
+          "supported": 24
+        },
+        "metrics": {
+          "supported": 29
+        },
+        "all_visible_metrics": 29,
+        "unique_metrics": 29,
+        "by_category": {
+          "core": 10,
+          "important_numeric": 7,
+          "supplemental": 7
+        },
+        "excluded_superseded_or_null": 0,
+        "audited_unique_objects": 24,
+        "supported_unique_objects": 24,
+        "audited_unique_support_rate": 1.0
+      },
+      "sampling": {
+        "target20": 20,
+        "supp_population": 7,
+        "supp_audited": 7,
+        "coverage": 1.0,
+        "method": "Census of all current visible complete economic assertion objects and every visible metric; no random sample needed. Core and important numeric/suspect populations separately classified."
+      },
+      "excluded_candidates_and_history": [],
+      "conclusion": "首读24个当前完整对象及29个metric均独立核源支持，三核心问成立；1个格式拒绝会员候选另列不入分母。全部实际可见对象已全查，不把供应链或品牌细目不齐拒基础画像。",
+      "limitations": [
+        "RevPAR两metric保raw且value=null，不是标准化数值全部可计算。",
+        "506为投资和管理且含待开业，不是506家自有直营已营业酒店。",
+        "Choice签约月份与接分销的首批68家状态不视为同日完成；控制权及股权收购按原文条件表达，不新增完成日。",
+        "此为首读诊断，不能代替完整自动终稿模型核验或推整组通过。"
+      ],
+      "original_pdf_pages_read": [
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        97,
+        98,
+        99
+      ],
+      "source_pdf_sha256": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+      "automatic_grade_includes_A_intervention": false,
+      "unpublished_candidates": [
+        {
+          "fact_id": "F-CC-002",
+          "status": "format_rejected_before_consumer_projection",
+          "reason": "source_unit=万与unit=万人的幅度重标记触发原typed检查拒绝；原PDF13页自有会员超1900万及渠道事实有据，原候选保超字。候选未进入first消费者事实，不计当前对象/指标。",
+          "source_pages": [
+            13
+          ],
+          "narrative_source_status": "supported",
+          "raw_candidate_sha256": "db7e12306912e225c2d33ff8dbca838ff31319a6227ff70ba7ac8ed6f9a9d81b",
+          "reading_work_id": "bp-work-40ff8f0354bd082359be58c1",
+          "request_id": "bp-work-40ff8f0354bd082359be58c1:workpaper:extract",
+          "consumer_fact": null,
+          "counted_in_current_population": false,
+          "original_metric_positions": [
+            0
+          ],
+          "source_bindings": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "952edb7e2675529a65078088d310af02a442cdf908cb575e146bfb1aec1ceddf",
+              "pages": [
+                13
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pending_phases": []
+}

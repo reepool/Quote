@@ -1,0 +1,2493 @@
+{
+  "schema_version": "company_profile_research_api.v1",
+  "instrument_id": "600660.SH",
+  "report": {
+    "instrument_id": "600660.SH",
+    "report_id": "asset_7b4d9dbce1e26ef6557353c33672d89d",
+    "document_version": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-17T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "base_work_id": "bp-work-8ee7494b846260674a418f19",
+  "latest_reading_work_id": "bp-work-8ee7494b846260674a418f19",
+  "readings": [
+    {
+      "work_id": "bp-work-8ee7494b846260674a418f19",
+      "workpaper_sha256": "733376d45c0d173d4e4ad2bb8d11bb7968f32557ad9d0f1169486ea9d5a22240",
+      "enrichment": null,
+      "origin": "llm_generated",
+      "review_execution": "deferred",
+      "reading_scope": {
+        "sections": [
+          {
+            "section_id": "section-0040",
+            "section_path": [
+              "第四节 董事局报告",
+              "一、业务审视"
+            ],
+            "start_page": 11,
+            "end_page": 12,
+            "rationale": "选取逻辑：以“业务审视”和“经营情况讨论与分析”为主线，覆盖公司业务与产品、经营举措及本期变化；再以“报告期内主要经营情况”补充主要经营数据和收入成本分析；以“主营业务分产品情况”“主营业务分地区情况”说明收入与业务/区域结构；以“核心竞争力分析”补充砂矿、浮法、工艺设备等关键资源与垂直一体化能力。该组合能解释公司做什么、如何经营、靠什么赚钱、收入主要来源及本期经营驱动，且避免纯行业背景、治理薪酬、ESG、债券和财务附注等非核心扩读。"
+          },
+          {
+            "section_id": "section-0137",
+            "section_path": [
+              "第五节 管理层讨论与分析",
+              "三、经营情况讨论与分析"
+            ],
+            "start_page": 22,
+            "end_page": 23,
+            "rationale": "选取逻辑：以“业务审视”和“经营情况讨论与分析”为主线，覆盖公司业务与产品、经营举措及本期变化；再以“报告期内主要经营情况”补充主要经营数据和收入成本分析；以“主营业务分产品情况”“主营业务分地区情况”说明收入与业务/区域结构；以“核心竞争力分析”补充砂矿、浮法、工艺设备等关键资源与垂直一体化能力。该组合能解释公司做什么、如何经营、靠什么赚钱、收入主要来源及本期经营驱动，且避免纯行业背景、治理薪酬、ESG、债券和财务附注等非核心扩读。"
+          },
+          {
+            "section_id": "section-0144",
+            "section_path": [
+              "第五节 管理层讨论与分析",
+              "四、报告期内核心竞争力分析"
+            ],
+            "start_page": 23,
+            "end_page": 23,
+            "rationale": "选取逻辑：以“业务审视”和“经营情况讨论与分析”为主线，覆盖公司业务与产品、经营举措及本期变化；再以“报告期内主要经营情况”补充主要经营数据和收入成本分析；以“主营业务分产品情况”“主营业务分地区情况”说明收入与业务/区域结构；以“核心竞争力分析”补充砂矿、浮法、工艺设备等关键资源与垂直一体化能力。该组合能解释公司做什么、如何经营、靠什么赚钱、收入主要来源及本期经营驱动，且避免纯行业背景、治理薪酬、ESG、债券和财务附注等非核心扩读。"
+          },
+          {
+            "section_id": "section-0150",
+            "section_path": [
+              "第五节 管理层讨论与分析",
+              "五、报告期内主要经营情况"
+            ],
+            "start_page": 23,
+            "end_page": 24,
+            "rationale": "选取逻辑：以“业务审视”和“经营情况讨论与分析”为主线，覆盖公司业务与产品、经营举措及本期变化；再以“报告期内主要经营情况”补充主要经营数据和收入成本分析；以“主营业务分产品情况”“主营业务分地区情况”说明收入与业务/区域结构；以“核心竞争力分析”补充砂矿、浮法、工艺设备等关键资源与垂直一体化能力。该组合能解释公司做什么、如何经营、靠什么赚钱、收入主要来源及本期经营驱动，且避免纯行业背景、治理薪酬、ESG、债券和财务附注等非核心扩读。"
+          },
+          {
+            "section_id": "section-0155",
+            "section_path": [
+              "第五节 管理层讨论与分析",
+              "主营业务分产品情况"
+            ],
+            "start_page": 24,
+            "end_page": 24,
+            "rationale": "选取逻辑：以“业务审视”和“经营情况讨论与分析”为主线，覆盖公司业务与产品、经营举措及本期变化；再以“报告期内主要经营情况”补充主要经营数据和收入成本分析；以“主营业务分产品情况”“主营业务分地区情况”说明收入与业务/区域结构；以“核心竞争力分析”补充砂矿、浮法、工艺设备等关键资源与垂直一体化能力。该组合能解释公司做什么、如何经营、靠什么赚钱、收入主要来源及本期经营驱动，且避免纯行业背景、治理薪酬、ESG、债券和财务附注等非核心扩读。"
+          },
+          {
+            "section_id": "section-0156",
+            "section_path": [
+              "第五节 管理层讨论与分析",
+              "主营业务分地区情况"
+            ],
+            "start_page": 24,
+            "end_page": 25,
+            "rationale": "选取逻辑：以“业务审视”和“经营情况讨论与分析”为主线，覆盖公司业务与产品、经营举措及本期变化；再以“报告期内主要经营情况”补充主要经营数据和收入成本分析；以“主营业务分产品情况”“主营业务分地区情况”说明收入与业务/区域结构；以“核心竞争力分析”补充砂矿、浮法、工艺设备等关键资源与垂直一体化能力。该组合能解释公司做什么、如何经营、靠什么赚钱、收入主要来源及本期经营驱动，且避免纯行业背景、治理薪酬、ESG、债券和财务附注等非核心扩读。"
+          }
+        ],
+        "unread_or_deferred": [
+          "行业格局与趋势、未来发展战略及经营计划：偏行业背景和前瞻计划，非本期经营与收入结构核心，暂不展开。",
+          "公司治理、董事及高管薪酬、专门委员会、内部控制、环保与职业健康安全：偏治理或非经营主题，不影响业务与收入解读。",
+          "重要事项、关联交易、债券、股份变动及财务报表附注：仅在需要填补重大收入或分部缺口时定向阅读，本次不扩读。",
+          "客户/供应商集中度及雇员关系：为可选供应链信息，已由经营讨论和分地区结构覆盖主要市场，不再额外展开。"
+        ],
+        "selection_rationale": "选取逻辑：以“业务审视”和“经营情况讨论与分析”为主线，覆盖公司业务与产品、经营举措及本期变化；再以“报告期内主要经营情况”补充主要经营数据和收入成本分析；以“主营业务分产品情况”“主营业务分地区情况”说明收入与业务/区域结构；以“核心竞争力分析”补充砂矿、浮法、工艺设备等关键资源与垂直一体化能力。该组合能解释公司做什么、如何经营、靠什么赚钱、收入主要来源及本期经营驱动，且避免纯行业背景、治理薪酬、ESG、债券和财务附注等非核心扩读。",
+        "stop_reason": "已覆盖业务描述、经营讨论、主要经营数据、分产品/分地区收入结构及关键资源能力，足以回答公司业务、盈利来源和本期变化；剩余内容多为行业背景、治理、前瞻计划或财务附注细节，停止阅读不会损害对公司经营主线的理解。",
+        "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+      },
+      "limitations": [
+        "本工作底稿仅基于选定章节，未覆盖行业趋势、未来计划、治理、债券及财务报表附注；未展开内容不作为事实推断。"
+      ],
+      "generation": {
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-8ee7494b846260674a418f19:workpaper:sections",
+          "request_hash": "69e61c0c55f6cb4708f73af108cee25c2c006df6e3a5a0b98b476522e9ce2eb7",
+          "response_hash": "eaf185397731111484d362ef7abbb0fd5bf6d0c1ef339bfa3a0d0151a2d787bd",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 26092,
+            "output_tokens": 7359,
+            "total_tokens": 33451
+          },
+          "scope_kind": "report_heading_index",
+          "heading_count": 937,
+          "section_ids": [
+            "section-0001",
+            "section-0002",
+            "section-0003",
+            "section-0004",
+            "section-0005",
+            "section-0006",
+            "section-0007",
+            "section-0008",
+            "section-0009",
+            "section-0010",
+            "section-0011",
+            "section-0012",
+            "section-0013",
+            "section-0014",
+            "section-0015",
+            "section-0016",
+            "section-0017",
+            "section-0018",
+            "section-0019",
+            "section-0020",
+            "section-0021",
+            "section-0022",
+            "section-0023",
+            "section-0024",
+            "section-0025",
+            "section-0026",
+            "section-0027",
+            "section-0028",
+            "section-0029",
+            "section-0030",
+            "section-0031",
+            "section-0032",
+            "section-0033",
+            "section-0034",
+            "section-0035",
+            "section-0036",
+            "section-0037",
+            "section-0038",
+            "section-0039",
+            "section-0040",
+            "section-0041",
+            "section-0042",
+            "section-0045",
+            "section-0046",
+            "section-0047",
+            "section-0048",
+            "section-0049",
+            "section-0050",
+            "section-0051",
+            "section-0052",
+            "section-0053",
+            "section-0054",
+            "section-0055",
+            "section-0056",
+            "section-0057",
+            "section-0058",
+            "section-0059",
+            "section-0060",
+            "section-0061",
+            "section-0062",
+            "section-0063",
+            "section-0064",
+            "section-0065",
+            "section-0066",
+            "section-0067",
+            "section-0068",
+            "section-0069",
+            "section-0070",
+            "section-0071",
+            "section-0072",
+            "section-0073",
+            "section-0074",
+            "section-0075",
+            "section-0076",
+            "section-0077",
+            "section-0078",
+            "section-0079",
+            "section-0080",
+            "section-0081",
+            "section-0087",
+            "section-0088",
+            "section-0089",
+            "section-0090",
+            "section-0092",
+            "section-0093",
+            "section-0094",
+            "section-0095",
+            "section-0096",
+            "section-0097",
+            "section-0098",
+            "section-0099",
+            "section-0100",
+            "section-0101",
+            "section-0102",
+            "section-0103",
+            "section-0104",
+            "section-0105",
+            "section-0106",
+            "section-0107",
+            "section-0108",
+            "section-0109",
+            "section-0110",
+            "section-0111",
+            "section-0112",
+            "section-0113",
+            "section-0114",
+            "section-0115",
+            "section-0116",
+            "section-0117",
+            "section-0118",
+            "section-0119",
+            "section-0125",
+            "section-0126",
+            "section-0127",
+            "section-0128",
+            "section-0129",
+            "section-0130",
+            "section-0131",
+            "section-0132",
+            "section-0133",
+            "section-0134",
+            "section-0135",
+            "section-0136",
+            "section-0137",
+            "section-0138",
+            "section-0139",
+            "section-0140",
+            "section-0141",
+            "section-0142",
+            "section-0143",
+            "section-0144",
+            "section-0145",
+            "section-0146",
+            "section-0147",
+            "section-0148",
+            "section-0149",
+            "section-0150",
+            "section-0151",
+            "section-0152",
+            "section-0153",
+            "section-0155",
+            "section-0156",
+            "section-0160",
+            "section-0164",
+            "section-0165",
+            "section-0166",
+            "section-0171",
+            "section-0172",
+            "section-0173",
+            "section-0178",
+            "section-0179",
+            "section-0180",
+            "section-0181",
+            "section-0182",
+            "section-0183",
+            "section-0184",
+            "section-0185",
+            "section-0186",
+            "section-0187",
+            "section-0188",
+            "section-0189",
+            "section-0190",
+            "section-0191",
+            "section-0194",
+            "section-0195",
+            "section-0196",
+            "section-0197",
+            "section-0198",
+            "section-0199",
+            "section-0200",
+            "section-0201",
+            "section-0202",
+            "section-0203",
+            "section-0204",
+            "section-0205",
+            "section-0206",
+            "section-0207",
+            "section-0208",
+            "section-0209",
+            "section-0210",
+            "section-0211",
+            "section-0212",
+            "section-0213",
+            "section-0214",
+            "section-0215",
+            "section-0216",
+            "section-0217",
+            "section-0218",
+            "section-0219",
+            "section-0220",
+            "section-0221",
+            "section-0222",
+            "section-0223",
+            "section-0224",
+            "section-0225",
+            "section-0226",
+            "section-0227",
+            "section-0228",
+            "section-0229",
+            "section-0230",
+            "section-0231",
+            "section-0232",
+            "section-0233",
+            "section-0234",
+            "section-0235",
+            "section-0236",
+            "section-0237",
+            "section-0238",
+            "section-0239",
+            "section-0240",
+            "section-0241",
+            "section-0242",
+            "section-0243",
+            "section-0244",
+            "section-0245",
+            "section-0246",
+            "section-0247",
+            "section-0248",
+            "section-0249",
+            "section-0250",
+            "section-0251",
+            "section-0252",
+            "section-0253",
+            "section-0254",
+            "section-0255",
+            "section-0256",
+            "section-0257",
+            "section-0258",
+            "section-0259",
+            "section-0260",
+            "section-0261",
+            "section-0262",
+            "section-0263",
+            "section-0264",
+            "section-0265",
+            "section-0266",
+            "section-0267",
+            "section-0268",
+            "section-0269",
+            "section-0270",
+            "section-0271",
+            "section-0272",
+            "section-0273",
+            "section-0274",
+            "section-0275",
+            "section-0276",
+            "section-0277",
+            "section-0278",
+            "section-0279",
+            "section-0280",
+            "section-0281",
+            "section-0282",
+            "section-0283",
+            "section-0284",
+            "section-0285",
+            "section-0286",
+            "section-0287",
+            "section-0288",
+            "section-0289",
+            "section-0290",
+            "section-0291",
+            "section-0292",
+            "section-0293",
+            "section-0294",
+            "section-0295",
+            "section-0296",
+            "section-0297",
+            "section-0298",
+            "section-0299",
+            "section-0300",
+            "section-0301",
+            "section-0302",
+            "section-0303",
+            "section-0304",
+            "section-0305",
+            "section-0306",
+            "section-0307",
+            "section-0308",
+            "section-0309",
+            "section-0310",
+            "section-0311",
+            "section-0312",
+            "section-0313",
+            "section-0314",
+            "section-0315",
+            "section-0316",
+            "section-0317",
+            "section-0318",
+            "section-0319",
+            "section-0320",
+            "section-0321",
+            "section-0322",
+            "section-0323",
+            "section-0324",
+            "section-0325",
+            "section-0326",
+            "section-0327",
+            "section-0328",
+            "section-0329",
+            "section-0330",
+            "section-0331",
+            "section-0332",
+            "section-0333",
+            "section-0334",
+            "section-0335",
+            "section-0336",
+            "section-0337",
+            "section-0338",
+            "section-0339",
+            "section-0340",
+            "section-0341",
+            "section-0342",
+            "section-0343",
+            "section-0344",
+            "section-0345",
+            "section-0346",
+            "section-0347",
+            "section-0348",
+            "section-0349",
+            "section-0350",
+            "section-0351",
+            "section-0352",
+            "section-0360",
+            "section-0362",
+            "section-0363",
+            "section-0364",
+            "section-0365",
+            "section-0366",
+            "section-0367",
+            "section-0368",
+            "section-0369",
+            "section-0370",
+            "section-0371",
+            "section-0372",
+            "section-0373",
+            "section-0374",
+            "section-0375",
+            "section-0376",
+            "section-0377",
+            "section-0378",
+            "section-0379",
+            "section-0380",
+            "section-0381",
+            "section-0382",
+            "section-0383",
+            "section-0384",
+            "section-0385",
+            "section-0386",
+            "section-0387",
+            "section-0388",
+            "section-0389",
+            "section-0390",
+            "section-0391",
+            "section-0392",
+            "section-0393",
+            "section-0394",
+            "section-0395",
+            "section-0399",
+            "section-0403",
+            "section-0404",
+            "section-0405",
+            "section-0406",
+            "section-0407",
+            "section-0408",
+            "section-0409",
+            "section-0410",
+            "section-0411",
+            "section-0412",
+            "section-0413",
+            "section-0414",
+            "section-0415",
+            "section-0416",
+            "section-0417",
+            "section-0418",
+            "section-0419",
+            "section-0420",
+            "section-0421",
+            "section-0422",
+            "section-0427",
+            "section-0442",
+            "section-0443",
+            "section-0444",
+            "section-0445",
+            "section-0446",
+            "section-0447",
+            "section-0448",
+            "section-0449",
+            "section-0450",
+            "section-0451",
+            "section-0452",
+            "section-0453",
+            "section-0454",
+            "section-0455",
+            "section-0456",
+            "section-0457",
+            "section-0458",
+            "section-0459",
+            "section-0460",
+            "section-0461",
+            "section-0462",
+            "section-0463",
+            "section-0464",
+            "section-0465",
+            "section-0466",
+            "section-0468",
+            "section-0469",
+            "section-0470",
+            "section-0471",
+            "section-0472",
+            "section-0473",
+            "section-0474",
+            "section-0475",
+            "section-0476",
+            "section-0477",
+            "section-0478",
+            "section-0479",
+            "section-0480",
+            "section-0481",
+            "section-0482",
+            "section-0483",
+            "section-0484",
+            "section-0494",
+            "section-0495",
+            "section-0496",
+            "section-0497",
+            "section-0498",
+            "section-0499",
+            "section-0500",
+            "section-0501",
+            "section-0502",
+            "section-0509",
+            "section-0510",
+            "section-0511",
+            "section-0512",
+            "section-0513",
+            "section-0514",
+            "section-0515",
+            "section-0516",
+            "section-0517",
+            "section-0518",
+            "section-0519",
+            "section-0520",
+            "section-0521",
+            "section-0522",
+            "section-0523",
+            "section-0528",
+            "section-0536",
+            "section-0537",
+            "section-0538",
+            "section-0539",
+            "section-0540",
+            "section-0541",
+            "section-0542",
+            "section-0543",
+            "section-0544",
+            "section-0545",
+            "section-0546",
+            "section-0547",
+            "section-0548",
+            "section-0549",
+            "section-0550",
+            "section-0551",
+            "section-0552",
+            "section-0553",
+            "section-0554",
+            "section-0555",
+            "section-0556",
+            "section-0557",
+            "section-0558",
+            "section-0559",
+            "section-0560",
+            "section-0561",
+            "section-0562",
+            "section-0563",
+            "section-0564",
+            "section-0565",
+            "section-0566",
+            "section-0567",
+            "section-0568",
+            "section-0569",
+            "section-0570",
+            "section-0571",
+            "section-0572",
+            "section-0573",
+            "section-0574",
+            "section-0575",
+            "section-0576",
+            "section-0577",
+            "section-0578",
+            "section-0579",
+            "section-0580",
+            "section-0581",
+            "section-0582",
+            "section-0583",
+            "section-0584",
+            "section-0585",
+            "section-0586",
+            "section-0587",
+            "section-0588",
+            "section-0589",
+            "section-0590",
+            "section-0591",
+            "section-0592",
+            "section-0593",
+            "section-0594",
+            "section-0595",
+            "section-0596",
+            "section-0597",
+            "section-0598",
+            "section-0599",
+            "section-0600",
+            "section-0601",
+            "section-0602",
+            "section-0603",
+            "section-0604",
+            "section-0605",
+            "section-0606",
+            "section-0607",
+            "section-0608",
+            "section-0609",
+            "section-0610",
+            "section-0611",
+            "section-0612",
+            "section-0613",
+            "section-0614",
+            "section-0615",
+            "section-0616",
+            "section-0617",
+            "section-0618",
+            "section-0619",
+            "section-0620",
+            "section-0621",
+            "section-0622",
+            "section-0623",
+            "section-0624",
+            "section-0625",
+            "section-0626",
+            "section-0627",
+            "section-0628",
+            "section-0629",
+            "section-0630",
+            "section-0631",
+            "section-0632",
+            "section-0633",
+            "section-0634",
+            "section-0635",
+            "section-0636",
+            "section-0637",
+            "section-0638",
+            "section-0639",
+            "section-0640",
+            "section-0641",
+            "section-0642",
+            "section-0643",
+            "section-0644",
+            "section-0645",
+            "section-0646",
+            "section-0647",
+            "section-0648",
+            "section-0649",
+            "section-0650",
+            "section-0651",
+            "section-0652",
+            "section-0653",
+            "section-0654",
+            "section-0655",
+            "section-0656",
+            "section-0657",
+            "section-0658",
+            "section-0659",
+            "section-0660",
+            "section-0661",
+            "section-0662",
+            "section-0663",
+            "section-0664",
+            "section-0665",
+            "section-0666",
+            "section-0667",
+            "section-0668",
+            "section-0669",
+            "section-0670",
+            "section-0671",
+            "section-0672",
+            "section-0673",
+            "section-0674",
+            "section-0675",
+            "section-0676",
+            "section-0677",
+            "section-0678",
+            "section-0679",
+            "section-0680",
+            "section-0681",
+            "section-0682",
+            "section-0683",
+            "section-0684",
+            "section-0685",
+            "section-0686",
+            "section-0688",
+            "section-0689",
+            "section-0690",
+            "section-0691",
+            "section-0692",
+            "section-0693",
+            "section-0694",
+            "section-0695",
+            "section-0696",
+            "section-0697",
+            "section-0698",
+            "section-0699",
+            "section-0702",
+            "section-0703",
+            "section-0704",
+            "section-0705",
+            "section-0706",
+            "section-0707",
+            "section-0708",
+            "section-0709",
+            "section-0710",
+            "section-0711",
+            "section-0714",
+            "section-0715",
+            "section-0716",
+            "section-0717",
+            "section-0718",
+            "section-0721",
+            "section-0722",
+            "section-0723",
+            "section-0724",
+            "section-0729",
+            "section-0730",
+            "section-0731",
+            "section-0732",
+            "section-0735",
+            "section-0736",
+            "section-0737",
+            "section-0740",
+            "section-0741",
+            "section-0744",
+            "section-0745",
+            "section-0746",
+            "section-0747",
+            "section-0748",
+            "section-0749",
+            "section-0750",
+            "section-0751",
+            "section-0752",
+            "section-0753",
+            "section-0754",
+            "section-0755",
+            "section-0756",
+            "section-0763",
+            "section-0768",
+            "section-0770",
+            "section-0776",
+            "section-0777",
+            "section-0784",
+            "section-0787",
+            "section-0790",
+            "section-0797",
+            "section-0804",
+            "section-0812",
+            "section-0818",
+            "section-0819",
+            "section-0820",
+            "section-0821",
+            "section-0823",
+            "section-0827",
+            "section-0828",
+            "section-0830",
+            "section-0834",
+            "section-0835",
+            "section-0841",
+            "section-0842",
+            "section-0844",
+            "section-0845",
+            "section-0847",
+            "section-0850",
+            "section-0851",
+            "section-0852",
+            "section-0854",
+            "section-0855",
+            "section-0856",
+            "section-0861",
+            "section-0863",
+            "section-0864",
+            "section-0865",
+            "section-0866",
+            "section-0869",
+            "section-0871",
+            "section-0872",
+            "section-0873",
+            "section-0874",
+            "section-0878",
+            "section-0880",
+            "section-0881",
+            "section-0882",
+            "section-0883",
+            "section-0888",
+            "section-0894",
+            "section-0898",
+            "section-0901",
+            "section-0903",
+            "section-0904",
+            "section-0905",
+            "section-0908",
+            "section-0910",
+            "section-0911",
+            "section-0912",
+            "section-0913",
+            "section-0916",
+            "section-0919",
+            "section-0920",
+            "section-0921",
+            "section-0922",
+            "section-0925",
+            "section-0927",
+            "section-0928",
+            "section-0929",
+            "section-0930",
+            "section-0932",
+            "section-0934",
+            "section-0935",
+            "section-0936",
+            "section-0940",
+            "section-0943",
+            "section-0944",
+            "section-0945",
+            "section-0946",
+            "section-0948",
+            "section-0951",
+            "section-0952",
+            "section-0953",
+            "section-0954",
+            "section-0956",
+            "section-0958",
+            "section-0959",
+            "section-0960",
+            "section-0961",
+            "section-0965",
+            "section-0971",
+            "section-0972",
+            "section-0978",
+            "section-0979",
+            "section-0980",
+            "section-0983",
+            "section-0984",
+            "section-0985",
+            "section-0987",
+            "section-0990",
+            "section-0994",
+            "section-0998",
+            "section-1000",
+            "section-1001",
+            "section-1002",
+            "section-1003",
+            "section-1005",
+            "section-1006",
+            "section-1007",
+            "section-1008",
+            "section-1009",
+            "section-1010",
+            "section-1011",
+            "section-1012",
+            "section-1014",
+            "section-1015",
+            "section-1016",
+            "section-1017",
+            "section-1018",
+            "section-1023",
+            "section-1024",
+            "section-1025",
+            "section-1026",
+            "section-1027",
+            "section-1029",
+            "section-1034",
+            "section-1035",
+            "section-1036",
+            "section-1039",
+            "section-1040",
+            "section-1041",
+            "section-1042",
+            "section-1043",
+            "section-1044",
+            "section-1045",
+            "section-1048",
+            "section-1049",
+            "section-1050",
+            "section-1051",
+            "section-1052",
+            "section-1053",
+            "section-1054",
+            "section-1055",
+            "section-1061",
+            "section-1067",
+            "section-1068",
+            "section-1069",
+            "section-1070",
+            "section-1071",
+            "section-1072",
+            "section-1073",
+            "section-1074",
+            "section-1075",
+            "section-1076",
+            "section-1077",
+            "section-1078",
+            "section-1079",
+            "section-1080",
+            "section-1081",
+            "section-1082",
+            "section-1083",
+            "section-1084",
+            "section-1085",
+            "section-1086",
+            "section-1087",
+            "section-1088",
+            "section-1089",
+            "section-1090",
+            "section-1091",
+            "section-1092",
+            "section-1093",
+            "section-1094",
+            "section-1095",
+            "section-1098",
+            "section-1099",
+            "section-1103",
+            "section-1106",
+            "section-1108",
+            "section-1109",
+            "section-1110",
+            "section-1114",
+            "section-1115",
+            "section-1116",
+            "section-1119",
+            "section-1120",
+            "section-1123",
+            "section-1127",
+            "section-1128",
+            "section-1129",
+            "section-1130",
+            "section-1131",
+            "section-1132",
+            "section-1133",
+            "section-1134",
+            "section-1135",
+            "section-1136",
+            "section-1137",
+            "section-1138",
+            "section-1139",
+            "section-1140",
+            "section-1141",
+            "section-1147",
+            "section-1148",
+            "section-1157",
+            "section-1158",
+            "section-1159",
+            "section-1160",
+            "section-1161",
+            "section-1162",
+            "section-1163",
+            "section-1164",
+            "section-1165",
+            "section-1166",
+            "section-1167",
+            "section-1168",
+            "section-1169",
+            "section-1173",
+            "section-1177",
+            "section-1178",
+            "section-1179",
+            "section-1180",
+            "section-1181",
+            "section-1185",
+            "section-1186",
+            "section-1187",
+            "section-1188",
+            "section-1189",
+            "section-1190",
+            "section-1191",
+            "section-1192",
+            "section-1193",
+            "section-1194",
+            "section-1195",
+            "section-1196",
+            "section-1197",
+            "section-1198",
+            "section-1199",
+            "section-1200",
+            "section-1201",
+            "section-1202",
+            "section-1203",
+            "section-1212",
+            "section-1216",
+            "section-1217",
+            "section-1218",
+            "section-1219",
+            "section-1222",
+            "section-1223",
+            "section-1224",
+            "section-1225",
+            "section-1226",
+            "section-1227",
+            "section-1228",
+            "section-1231",
+            "section-1234",
+            "section-1235",
+            "section-1236",
+            "section-1237",
+            "section-1238",
+            "section-1239",
+            "section-1240",
+            "section-1241",
+            "section-1242",
+            "section-1243",
+            "section-1246",
+            "section-1247",
+            "section-1248",
+            "section-1253",
+            "section-1254",
+            "section-1255",
+            "section-1256",
+            "section-1261",
+            "section-1263",
+            "section-1270",
+            "section-1277",
+            "section-1285",
+            "section-1288",
+            "section-1289",
+            "section-1291",
+            "section-1297",
+            "section-1298",
+            "section-1299",
+            "section-1300",
+            "section-1301",
+            "section-1302",
+            "section-1304",
+            "section-1307",
+            "section-1308"
+          ],
+          "physical_pages": []
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-8ee7494b846260674a418f19:workpaper:extract",
+          "request_hash": "41a8c95b99d29de5b3f27840caaf4cf897290cf3159ce9deba6f427223f7409e",
+          "response_hash": "27fe47b23a3bc64ae2edd4e42eedb55ba3e41dcf0f37601652f67659e083b022",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 9927,
+            "output_tokens": 21127,
+            "total_tokens": 31054
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0040",
+            "section-0137",
+            "section-0144",
+            "section-0150",
+            "section-0155",
+            "section-0156"
+          ],
+          "physical_pages": [
+            11,
+            12,
+            22,
+            23,
+            24,
+            25
+          ]
+        }
+      },
+      "review_status": "not_reviewed",
+      "review_follow_up": {
+        "state": "planned",
+        "execution_started": false,
+        "next_purpose": "review_profile_workpaper",
+        "resume_mode": "review_saved_draft",
+        "retained_stages": [],
+        "candidate_ids": [],
+        "max_new_logical_requests": 3,
+        "original_draft_sha256": "733376d45c0d173d4e4ad2bb8d11bb7968f32557ad9d0f1169486ea9d5a22240",
+        "binding_status": "required_before_execution",
+        "requires": [
+          "original_draft_and_source_binding",
+          "preserve_current_use_restrictions",
+          "explicit_model_and_finite_budget",
+          "publication_write_permission"
+        ],
+        "reason": "review_not_started"
+      },
+      "review_calls": [],
+      "evidence": [
+        {
+          "evidence_id": "source-0001",
+          "document_version": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+          "section_path": [
+            "第四节 董事局报告",
+            "一、业务审视"
+          ],
+          "physical_pages": [
+            11
+          ],
+          "source_spans": [
+            {
+              "page": 11,
+              "start": 124,
+              "end": 2925,
+              "quote": "一、业务审视\n    （一）公司业务的审视\n    公司的主营业务是为各种交通运输工具提供安全玻璃、汽车饰件全解决方案，包括汽车级浮\n法玻璃、汽车玻璃、机车玻璃、行李架、车窗饰件相关的设计、生产、销售及服务，公司的经营\n模式为全球化研发、设计、制造、配送及售后服务，奉行技术领先和快速反应的品牌发展战略，\n与客户一道同步设计、制造、服务、专注于产业生态链的完善，系统地、专业地、快速地响应客\n户日新月异的需求，为客户创造价值。福耀是一家社会责任感强烈、互利共赢、安全环保、科技\n创新的绿色发展型企业。\n    本报告期公司合并实现营业收入人民币                         4,578,743.56   万元，比上年同期增长               16.65%；实现\n利润总额人民币          1,116,168.27   万元，比上年同期增长               24.15%，实现归属于上市公司股东的净利\n润人民币      931,230.42  万元，比上年同期增长               24.20%；实现每股收益人民币               3.57  元，比上年同期\n增长   24.39%。\n    有关公司业务审视的其他具体内容详见本章节及“第五节                                      管理层讨论与分析”之“三、经\n营情况讨论与分析”。\n\n    （二）公司业务的发展、表现或状况\n    公司的大部分收入来自提供优质汽车玻璃设计、供应及服务。公司也生产和销售浮法玻璃（生\n产汽车玻璃所用的主要原材料）、汽车饰件。下表载列所示期间及日期的财务比率概要：\n                  财务指标                                        截至   12 月  31 日止年度\n                                                     2025  年            2024 年          2023 年\n 收入增长（1）                                                   16.65%          18.37%           18.02%\n 净利润增长（2）                                                  24.16%          33.31%           18.44%\n\n        （3）\n 毛利率                                                       37.27%          36.23%           35.39%\n                      （4）\n 利息和税前净利润率                                                 25.08%          23.64%           21.12%\n          （5）\n 净利润率                                                      20.35%          19.12%           16.98%\n 加权平均净资产收益率（6）                                             25.56%          22.72%           18.97%\n 总资产收益率（7）                                                 13.30%          11.86%            9.94%\n 资产负债率（8）                                                  46.40%          43.58%           44.53%\n 应收账款周转天数（9）                                                    66              71               68\n 存货周转天数（10）                                                     81              80               89\n\n\n    注：（1）收入增长＝（期内营业收入÷前期营业收入-1）×100%；（2）净利润增长＝（期内净利润÷前期\n净利润-1）×100%；（3）毛利率＝（期内毛利÷营业收入）×100%；（4）利息和税前净利润率＝（期内利息费\n用和所得税费用前净利润之和÷营业收入）×100%；（5）净利润率＝（期内净利润÷营业收入）×100%；（6）\n加权平均净资产收益率=（期内归属于上市公司股东的净利润÷归属于上市公司股东的加权平均净资产）×100%；\n（7）总资产收益率＝（期内净利润÷期末总资产）×100%；（8）资产负债率＝（负债总额÷资产总额）×100%；\n（9）应收账款周转天数＝[（期初应收账款+期末应收账款）÷2]÷销售收入×360                                天；（10）存货周转天数＝[（期\n初存货余额+期末存货余额）÷2]÷销售成本×360                    天。\n\n    公司从盈利能力、营运能力和偿债能力三者选择有代表性的财务指标来分析公司的成长能力。\n公司   2025 年收入同比增长           16.65%，净利润同比增长            24.16%，盈利能力持续加强；公司                  2025 年应\n收账款周转天数、存货周转天数分别为                        66 天、81   天，保持公司正常周转效率水平；公司                        2025  年\n12月  31 日资产负债率为           46.40%，保持较强的偿债能力。公司不断强化企业运营管理，提升企业\n综合竞争力，为股东持续创造价值。\n    有关其他内容描述详见“第五节                      管理层讨论与分析”。\n\n\n\n\n\n\n                                              11 /189"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0003",
+          "document_version": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+          "section_path": [
+            "第五节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "physical_pages": [
+            22
+          ],
+          "source_spans": [
+            {
+              "page": 22,
+              "start": 345,
+              "end": 1877,
+              "quote": "三、经营情况讨论与分析\n\n    作为全球汽车玻璃和汽车级浮法玻璃设计、开发、制造、供应及服务一体化解决方案的领导\n企业，福耀奉行极致质量、技术领先和快速反应的品牌发展战略。在报告期内，福耀为全球汽车\n厂商和维修市场源源不断地提供凝聚着福耀人智慧和关爱的汽车安全玻璃产品和服务，为全球汽\n车用户提供了智能、安全、舒适、环保且更加时尚的有关汽车安全玻璃、汽车饰件全解决方案，\n同时不断提升驾乘人的幸福体验。\n    2025年，全球经济在多重不确定性中艰难前行，增长势头显著放缓。贸易政策的不确定性，\n地缘政治冲突的持续，为全球供应链带来了严峻压力。在此宏观背景下，全球汽车行业普遍面临\n增长乏力，需求减弱与成本上升等挑战。中国汽车行业在政策协同推动下，虽呈现出新旧动能加\n速迭代的积极态势，但仍面临有效需求不足、行业竞争日趋激烈等问题。根据中国汽车工业协会\n统计，2025   年中国汽车产销分别为            3453.1万辆和    3440 万辆，同比分别增长          10.4%和  9.4%。面对\n全球经济“低增长常态化”的复杂环境，福耀迎难而上，勇闯技术难关，在全员的共同努力下，\n公司业绩再次迈上了新的台阶。\n    本报告期公司合并实现营业收入人民币                   4,578,743.56 万元，比上年同期增长            16.65%；实现\n利润总额人民币        1,116,168.27 万元，比上年同期增长           24.15%，实现归属于上市公司股东的净利\n润人民币    931,230.42 万元，比上年同期增长           24.20%；实现每股收益人民币            3.57 元，比上年同期\n增长  24.39%。\n\n    报告期内，公司围绕集团经营战略，持续以“为客户持续创造价值”为中心，以市场为导向，\n以技术创新为支持，以规范管理为保障，致力于提升公司综合竞争力，主要开展以下工作：\n    1、积极推动全球市场布局：公司始终秉持客户需求导向，依托全球生产基地与商务机构的协\n同优势，深挖新技术、新产品的应用场景，深化与国内外客户的合作黏性，以全方位服务赢得客\n户深度信赖，实现市场份额稳步提升、抗风险能力持续增强。\n    2、持续完善全面质量管理体系：质量是福耀的生命线，公司始终把产品质量放在首位，覆盖\n采购、生产、检测、售后全链条，精益求精，对质量缺陷零容忍。\n    3、夯实主业根基：2025年，公司乘势而上、聚势布局，安徽合肥、福清阳下、本溪浮法、匈\n牙利等重点项目已相继投产，实现产能规模的跨越式提升，进一步强化了全球供应链的保障能力\n与整体竞争力。\n    4、引领技术创新：汽车智能化的发展，汽车玻璃、饰件等从原来的遮风挡雨，变成智能座舱\n的组成部分，成为与外界感知与交互的平台，公司加强市场洞悉和技术洞悉，跨界融合，不断提\n升玻璃制造技术和原材料研究，逐步构建技术护城河。智能全景天幕玻璃、可调光玻璃、抬头显\n示玻璃、超隔绝玻璃、轻量化超薄玻璃、镀膜可加热玻璃、平齐式钢化夹层玻璃等高附加值产品\n占比持续提升，占比较上年同期上升                 5.44 个百分点，价值得以体现。\n    5、精益运营降本增效：公司坚持标准化与数字化双轮驱动，通过智能制造增强生产柔性，以\n全面预算为核心抓手，稳步推进五星管理体系建设，全面落实成本控制措施，将精益理念贯穿每\n个环节，为企业持续稳定发展筑牢根基。\n                                        22/ 189"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0005",
+          "document_version": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+          "section_path": [
+            "第五节 管理层讨论与分析",
+            "四、报告期内核心竞争力分析"
+          ],
+          "physical_pages": [
+            23
+          ],
+          "source_spans": [
+            {
+              "page": 23,
+              "start": 175,
+              "end": 728,
+              "quote": "四、报告期内核心竞争力分析\n√适用     □不适用\n     报告期内，公司在核心竞争力方面继续强化：\n     1、福耀是一家有强烈社会责任和使命感的公司，为世界汽车工业当好配角，为世界贡献一片\n透明、有灵魂的玻璃，赢得了全球汽车厂商、用户、供应商、投资者的信赖。品牌是福耀最核心\n的竞争力。\n     2、福耀培训了一支有激情、热爱玻璃事业、团结进取的在业界有竞争力的经营、管理、技术、\n质量、工艺、设计、IT               团队。\n     3、福耀规范、透明、国际化的财务体系和基于                               ERP 的流程优化系统，为实现数字化、智能化\n的“工业      4.0”打下坚定的基础。\n     4、福耀建成了较完善的产业生态，砂矿资源、优质浮法技术、工艺设备研发制造、多功能集\n成玻璃、延伸到铝饰件产业、全球布局的                            R&D 中心和供应链网络；独特的人才培训、成才机制，\n共同形成系统化的产业优势“护城河”。\n     5、专业、专注、专心的发展战略能快速响应市场变化和为客户提供有关汽车玻璃、汽车饰件\n的全解决方案（Total             Solution）。\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0006",
+          "document_version": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+          "section_path": [
+            "第五节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "physical_pages": [
+            23
+          ],
+          "source_spans": [
+            {
+              "page": 23,
+              "start": 728,
+              "end": 2864,
+              "quote": "五、报告期内主要经营情况\n     截至   2025  年  12 月   31 日，公司总资产人民币                7,006,235.47    万元，比年初上升            10.76%，总负\n债人民币      3,251,019.43    万元，比年初上升            17.92%，归属于母公司所有者权益人民币                        3,755,646.51\n万元，比年初上升            5.22%。\n     本报告期内公司实现营业收入人民币                         4,578,743.56    万元，比上年同期增长                 16.65%；实现利\n润总额人民币          1,116,168.27   万元，比上年同期增长                 24.15%，实现归属于上市公司股东的净利润\n人民币     931,230.42   万元，比上年同期增长                24.20%；实现每股收益人民币                  3.57 元，比上年同期增\n长  24.39%。\n\n(一)   主营业务分析\n\n1、   利润表及现金流量表相关科目变动分析表\n                                                                               单位：元        币种：人民币\n              科目                             本期数                   上年同期数                变动比例（%）\n营业收入                                        45,787,435,563          39,251,657,267                   16.65\n营业成本                                        28,722,452,918          25,030,877,441                   14.75\n销售费用                                         1,327,765,447           1,180,260,909                   12.50\n管理费用                                         3,403,051,533           2,888,289,768                   17.82\n财务费用                                          -830,940,354             -654,720,910                 -26.92\n研发费用                                         1,913,082,175           1,677,751,298                   14.03\n经营活动产生的现金流量净额                               12,055,090,552           8,562,187,329                   40.79\n投资活动产生的现金流量净额                                -6,098,861,133              55,730,923                不适用\n筹资活动产生的现金流量净额                                -5,170,388,848          -3,358,174,364                  53.96\n投资收益                                            -38,169,787             -71,969,855                 -46.96\n资产减值损失                                          -13,790,829            -108,088,278                 -87.24\n营业外支出                                           64,020,014             120,136,061                  -46.71\n     备注：上表中“资产减值损失”发生额为损失时以负数表示。\n\n\n                                                 23 /189"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0007",
+          "document_version": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+          "section_path": [
+            "第五节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "physical_pages": [
+            24
+          ],
+          "source_spans": [
+            {
+              "page": 24,
+              "start": 0,
+              "end": 1034,
+              "quote": "                             福耀玻璃工业集团股份有限公司2025                年年度报告\n\n\n\n营业收入变动原因说明：营业收入增加主要是因为公司加大营销力度及高附加值产品占比提升所\n致。\n营业成本变动原因说明：营业成本增加主要是因为营业收入增加所致。\n销售费用变动原因说明：销售费用增加主要是因为营业收入增加，相应的费用增加所致。\n管理费用变动原因说明：管理费用增加主要是职工薪酬等费用增加所致。\n财务费用变动原因说明：财务费用变动，主要是本报告期汇兑收益人民币                                              2.98  亿元，上年同期汇\n兑损失人民币         0.24 亿元所致。\n研发费用变动原因说明：研发费用增加主要是公司进一步加强研发项目管理，持续研发创新，推\n动公司技术升级及产品附加值占比提升。\n经营活动产生的现金流量净额增加，主要是因为收入及利润增长所致。\n投资活动产生的现金流量净额变动原因说明：投资活动产生的现金流量净额变动主要是因为上年\n同期“持有至到期的定期存款”为净流入人民币                               54.49 亿元。\n筹资活动产生的现金流量净额变动原因说明：筹资活动产生的现金流量流出增加主要为本报告期\n支付的股息同比增加人民币                  35.73 亿元所致。\n投资收益变动原因说明：投资收益变动主要是因为本报告期联合营企业盈利变动所致。\n资产减值损失变动原因说明：资产减值损失减少主要为本年度计提的存货跌价损失减少所致。\n营业外支出变动原因说明：营业外支出减少主要为固定资产处置损失减少所致。\n\n本期公司业务类型、利润构成或利润来源发生重大变动的详细说明\n□适用     √不适用\n\n2、  收入和成本分析\n√适用     □不适用\n    报告期内，公司汽车玻璃销售收入比上年同期增加人民币                                    617,723.31   万元，同比上升         17.30%，\n公司汽车玻璃销售成本比上年同期增加人民币                              382,410.20   万元，同比上升           15.33%。公司生产和\n销售浮法玻璃，主要为汽车玻璃使用，产品以内供为主。"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0008",
+          "document_version": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+          "section_path": [
+            "第五节 管理层讨论与分析",
+            "主营业务分产品情况"
+          ],
+          "physical_pages": [
+            24
+          ],
+          "source_spans": [
+            {
+              "page": 24,
+              "start": 1034,
+              "end": 1886,
+              "quote": "主营业务分产品情况如下：\n\n(1).  主营业务分产品、分地区情况\n                                                                            单位：元        币种：人民币\n                                          主营业务分产品情况\n                                               毛利率       营业收入        营业成本\n 分产品          营业收入              营业成本           （%）       比上年增        比上年增        毛利率比上年增减（%）\n                                                         减（%）        减（%）\n汽车玻璃       41,889,226,037    28,767,636,910     31.32        17.30       15.33     增加   1.17 个百分点\n浮法玻璃        6,479,743,917     3,911,243,826     39.64         8.71        2.60     增加   3.60 个百分点\n其他          4,735,633,472     3,718,471,276\n减:集团       -8,007,186,332     -7,898,856,780\n内部抵销\n  合计       45,097,417,094    28,498,495,232     36.81        16.50       14.35     增加   1.19 个百分点\n                                          "
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0009",
+          "document_version": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+          "section_path": [
+            "第五节 管理层讨论与分析",
+            "主营业务分地区情况"
+          ],
+          "physical_pages": [
+            24
+          ],
+          "source_spans": [
+            {
+              "page": 24,
+              "start": 1886,
+              "end": 2492,
+              "quote": "主营业务分地区情况\n                                               毛利率       营业收入        营业成本\n 分地区          营业收入              营业成本           （%）       比上年增        比上年增        毛利率比上年增减（%）\n                                                         减（%）        减（%）\n国内         24,240,607,684    14,449,843,719     40.39        14.58       12.10     增加   1.32 个百分点\n国外         20,856,809,410    14,048,651,513     32.64        18.81       16.75     增加   1.18 个百分点\n  合计       45,097,417,094    28,498,495,232     36.81        16.50       14.35     增加   1.19 个百分点\n\n\n\n\n\n\n                                                24/ 189"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0010",
+          "document_version": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+          "section_path": [
+            "第五节 管理层讨论与分析",
+            "主营业务分地区情况"
+          ],
+          "physical_pages": [
+            25
+          ],
+          "source_spans": [
+            {
+              "page": 25,
+              "start": 0,
+              "end": 769,
+              "quote": "                                福耀玻璃工业集团股份有限公司2025                    年年度报告\n\n\n(2).   产销量情况分析表\n\n√适用      □不适用\n 主要产品             单位            生产量           销售量            库存量         生产量比上          销售量比上          库存量比上\n                                                                         年增减（%）         年增减（%）         年增减（%）\n汽车玻璃          百万平方米              174.57         169.18          21.10           7.76           8.54           9.66\n浮法玻璃          万吨                 173.45         174.51          25.88           0.32           2.37          -7.37\n\n(3).   重大采购合同、重大销售合同的履行情况\n□适用      √不适用\n\n(4).   成本分析表\n                                                                                    单位：元          币种：人民币\n                                                   "
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F01",
+      "element": "business_structure",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "fact": {
+        "fact_id": "F01",
+        "text": "公司以汽车玻璃为核心，业务覆盖汽车级浮法玻璃、汽车玻璃、机车玻璃、行李架、车窗饰件等，形成汽车玻璃及汽车饰件全解决方案；经营模式为全球化研发、设计、制造、配送及售后服务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F02",
+      "element": "products_services",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "fact": {
+        "fact_id": "F02",
+        "text": "公司为各种交通运输工具提供汽车安全玻璃、汽车饰件全解决方案；具体产品/服务包括汽车级浮法玻璃、汽车玻璃、机车玻璃、行李架、车窗饰件的设计、生产、销售及服务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F03",
+      "element": "products_services",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "F03",
+        "text": "公司持续推出智能全景天幕玻璃、可调光玻璃、抬头显示玻璃、超隔绝玻璃、轻量化超薄玻璃、镀膜可加热玻璃、平齐式钢化夹层玻璃等高附加值产品。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F04",
+      "element": "revenue_model",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "fact": {
+        "fact_id": "F04",
+        "text": "公司的大部分收入来自提供优质汽车玻璃设计、供应及服务；同时生产和销售浮法玻璃（生产汽车玻璃所用的主要原材料）及汽车饰件。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F05",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "F05",
+        "text": "2025年公司合并实现营业收入45,787,435,563元，比上年同期增长16.65%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [
+          {
+            "name": "营业收入",
+            "raw_value": "45,787,435,563",
+            "value": "45787435563",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "营业收入同比增长率",
+            "raw_value": "16.65",
+            "value": "16.65",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F06",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "fact": {
+        "fact_id": "F06",
+        "text": "2025年归属于上市公司股东的净利润931,230.42万元，比上年同期增长24.20%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001"
+        ],
+        "metrics": [
+          {
+            "name": "归属于上市公司股东的净利润",
+            "raw_value": "931,230.42",
+            "value": "931230.42",
+            "unit": "万元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "归属于上市公司股东的净利润同比增长率",
+            "raw_value": "24.20",
+            "value": "24.20",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F07",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "fact": {
+        "fact_id": "F07",
+        "text": "主营业务分产品中，汽车玻璃2025年营业收入41,889,226,037元、营业成本28,767,636,910元，毛利率31.32%；营业收入比上年增减为17.30%，营业成本比上年增减为15.33%，毛利率比上年增加1.17个百分点。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "metrics": [
+          {
+            "name": "汽车玻璃营业收入",
+            "raw_value": "41,889,226,037",
+            "value": "41889226037",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "汽车玻璃营业成本",
+            "raw_value": "28,767,636,910",
+            "value": "28767636910",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "汽车玻璃毛利率",
+            "raw_value": "31.32",
+            "value": "31.32",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "汽车玻璃营业收入比上年增减",
+            "raw_value": "17.30",
+            "value": "17.30",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "汽车玻璃营业成本比上年增减",
+            "raw_value": "15.33",
+            "value": "15.33",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "汽车玻璃毛利率比上年增减",
+            "raw_value": "1.17",
+            "value": "1.17",
+            "unit": "百分点",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F08",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "fact": {
+        "fact_id": "F08",
+        "text": "浮法玻璃2025年营业收入6,479,743,917元、营业成本3,911,243,826元，毛利率39.64%；营业收入比上年增减为8.71%，营业成本比上年增减为2.60%，毛利率比上年增加3.60个百分点。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "metrics": [
+          {
+            "name": "浮法玻璃营业收入",
+            "raw_value": "6,479,743,917",
+            "value": "6479743917",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "浮法玻璃营业成本",
+            "raw_value": "3,911,243,826",
+            "value": "3911243826",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "浮法玻璃毛利率",
+            "raw_value": "39.64",
+            "value": "39.64",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "浮法玻璃营业收入比上年增减",
+            "raw_value": "8.71",
+            "value": "8.71",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "浮法玻璃营业成本比上年增减",
+            "raw_value": "2.60",
+            "value": "2.60",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "浮法玻璃毛利率比上年增减",
+            "raw_value": "3.60",
+            "value": "3.60",
+            "unit": "百分点",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F09",
+      "element": "scale_and_mix",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "来源列为‘其他’，未细分具体业务"
+      ],
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "fact": {
+        "fact_id": "F09",
+        "text": "主营业务分产品中的‘其他’类别2025年营业收入4,735,633,472元、营业成本3,718,471,276元；该表未给出其毛利率及同比数据，也未细分具体业务。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "metrics": [
+          {
+            "name": "其他类别营业收入",
+            "raw_value": "4,735,633,472",
+            "value": "4735633472",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "来源列为‘其他’，未细分具体业务"
+          },
+          {
+            "name": "其他类别营业成本",
+            "raw_value": "3,718,471,276",
+            "value": "3718471276",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "来源列为‘其他’，未细分具体业务"
+          }
+        ],
+        "uncertainty_reason": "来源列为‘其他’，未细分具体业务"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F10",
+      "element": "scale_and_mix",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "集团内部抵销列，口径为抵销调整，枚举无法安全表达"
+      ],
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "fact": {
+        "fact_id": "F10",
+        "text": "主营业务分产品表列示‘减:集团内部抵销’行，营业收入为-8,007,186,332元、营业成本为-7,898,856,780元；该行为抵销列，不是独立业务或公司总收入。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "metrics": [
+          {
+            "name": "集团内部抵销营业收入",
+            "raw_value": "-8,007,186,332",
+            "value": "-8007186332",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "集团内部抵销列，口径为抵销调整，枚举无法安全表达"
+          },
+          {
+            "name": "集团内部抵销营业成本",
+            "raw_value": "-7,898,856,780",
+            "value": "-7898856780",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "集团内部抵销列，口径为抵销调整，枚举无法安全表达"
+          }
+        ],
+        "uncertainty_reason": "集团内部抵销列，口径为抵销调整，枚举无法安全表达"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F11",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008",
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "F11",
+        "text": "主营业务分产品合计（经集团内部抵销后）2025年营业收入45,097,417,094元、营业成本28,498,495,232元，毛利率36.81%；该合计与合并营业收入不同，选定章节未给出差异调节。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008",
+          "source-0006"
+        ],
+        "metrics": [
+          {
+            "name": "主营业务分产品合计营业收入",
+            "raw_value": "45,097,417,094",
+            "value": "45097417094",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "主营业务分产品合计营业成本",
+            "raw_value": "28,498,495,232",
+            "value": "28498495232",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "主营业务分产品合计毛利率",
+            "raw_value": "36.81",
+            "value": "36.81",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F12",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0010"
+      ],
+      "fact": {
+        "fact_id": "F12",
+        "text": "汽车玻璃2025年生产量174.57百万平方米、销售量169.18百万平方米，销售量比上年增减为8.54%。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "metrics": [
+          {
+            "name": "汽车玻璃生产量",
+            "raw_value": "174.57",
+            "value": "174.57",
+            "unit": "百万平方米",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "汽车玻璃销售量",
+            "raw_value": "169.18",
+            "value": "169.18",
+            "unit": "百万平方米",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "汽车玻璃销售量比上年增减",
+            "raw_value": "8.54",
+            "value": "8.54",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F13",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0010"
+      ],
+      "fact": {
+        "fact_id": "F13",
+        "text": "浮法玻璃2025年生产量173.45万吨、销售量174.51万吨，销售量比上年增减为2.37%。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "metrics": [
+          {
+            "name": "浮法玻璃生产量",
+            "raw_value": "173.45",
+            "value": "173.45",
+            "unit": "万吨",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "浮法玻璃销售量",
+            "raw_value": "174.51",
+            "value": "174.51",
+            "unit": "万吨",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "浮法玻璃销售量比上年增减",
+            "raw_value": "2.37",
+            "value": "2.37",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F19",
+      "element": "operations_and_inputs",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0005"
+      ],
+      "fact": {
+        "fact_id": "F19",
+        "text": "公司披露已建成较完善的产业生态，包括砂矿资源、优质浮法技术、工艺设备研发制造、多功能集成玻璃、延伸至铝饰件产业、全球布局的R&D中心和供应链网络，形成系统化产业优势。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F20",
+      "element": "operations_and_inputs",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "F20",
+        "text": "浮法玻璃为生产汽车玻璃所用的主要原材料；公司生产和销售浮法玻璃，主要为汽车玻璃使用，产品以内供为主。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F14",
+      "element": "customers_channels_markets",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "F14",
+        "text": "公司为全球汽车厂商和维修市场提供汽车安全玻璃产品和服务，并面向全球汽车用户提供汽车安全玻璃、汽车饰件全解决方案。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F15",
+      "element": "customers_channels_markets",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "分地区行，枚举无地理区域维度，且地理区域不等同业务分部"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "F15",
+        "text": "主营业务分地区情况显示，国内营业收入24,240,607,684元、毛利率40.39%，收入比上年增减为14.58%；国外营业收入20,856,809,410元、毛利率32.64%，收入比上年增减为18.81%。地区行仅作地理口径，不等同于业务分部。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "主营业务分地区-国内营业收入",
+            "raw_value": "24,240,607,684",
+            "value": "24240607684",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "分地区行，枚举无地理区域维度，且地理区域不等同业务分部"
+          },
+          {
+            "name": "主营业务分地区-国内毛利率",
+            "raw_value": "40.39",
+            "value": "40.39",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "分地区行，枚举无地理区域维度，且地理区域不等同业务分部"
+          },
+          {
+            "name": "主营业务分地区-国内营业收入比上年增减",
+            "raw_value": "14.58",
+            "value": "14.58",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": "分地区行，枚举无地理区域维度，且地理区域不等同业务分部"
+          },
+          {
+            "name": "主营业务分地区-国外营业收入",
+            "raw_value": "20,856,809,410",
+            "value": "20856809410",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "分地区行，枚举无地理区域维度，且地理区域不等同业务分部"
+          },
+          {
+            "name": "主营业务分地区-国外毛利率",
+            "raw_value": "32.64",
+            "value": "32.64",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "分地区行，枚举无地理区域维度，且地理区域不等同业务分部"
+          },
+          {
+            "name": "主营业务分地区-国外营业收入比上年增减",
+            "raw_value": "18.81",
+            "value": "18.81",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": "分地区行，枚举无地理区域维度，且地理区域不等同业务分部"
+          }
+        ],
+        "uncertainty_reason": "分地区行，枚举无地理区域维度，且地理区域不等同业务分部"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F16",
+      "element": "operating_drivers",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003",
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "F16",
+        "text": "公司称2025年营业收入增加主要因加大营销力度及高附加值产品占比提升；高附加值产品占比较上年同期上升5.44个百分点。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003",
+          "source-0007"
+        ],
+        "metrics": [
+          {
+            "name": "高附加值产品占比较上年同期变动",
+            "raw_value": "5.44",
+            "value": "5.44",
+            "unit": "百分点",
+            "source_unit": "百分点",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F17",
+      "element": "operating_drivers",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "F17",
+        "text": "营业成本增加主要因营业收入增加；销售费用增加主要因营业收入增加带来的相应费用增加；管理费用增加主要因职工薪酬等费用增加；研发费用增加主要因加强研发项目管理、持续研发创新、技术升级及产品附加值占比提升；财务费用变动主要因本报告期汇兑收益而上年同期为汇兑损失。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "F18",
+      "element": "material_changes",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "F18",
+        "text": "2025年，安徽合肥、福清阳下、本溪浮法、匈牙利等重点项目已相继投产，公司称实现产能规模跨越式提升，并强化全球供应链保障能力与整体竞争力。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "SP01",
+      "element": "position",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001",
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "SP01",
+        "text": "公司处于汽车玻璃及汽车级浮法玻璃的设计、制造、供应及服务环节，并延伸至汽车饰件；浮法玻璃主要为汽车玻璃内供。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001",
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "SP02",
+      "element": "upstream_inputs",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0005",
+        "source-0007"
+      ],
+      "fact": {
+        "fact_id": "SP02",
+        "text": "披露的关键资源包括砂矿资源、优质浮法技术、工艺设备研发制造、全球R&D中心和供应链网络；浮法玻璃作为生产汽车玻璃所用的主要原材料，由公司生产且以内供为主。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0005",
+          "source-0007"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "fact_id": "SP03",
+      "element": "downstream_customers",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "SP03",
+        "text": "产品和服务面向全球汽车厂商及维修市场，并用于全球汽车用户；选定章节未披露具体客户名称或客户集中度。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    }
+  ],
+  "information_gaps": [
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "element": "business_structure",
+      "status": "observed",
+      "reasons": [
+        "选定章节未展开各法人主体及股权层级。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "element": "products_services",
+      "status": "observed",
+      "reasons": [
+        "未披露各高附加值产品的单独收入、销量或占比。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "element": "revenue_model",
+      "status": "observed",
+      "reasons": [
+        "选定章节未给出汽车玻璃与汽车饰件各自收入拆分，也未说明‘其他’业务构成。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "element": "scale_and_mix",
+      "status": "observed",
+      "reasons": [
+        "主营业务分产品合计与合并营业收入存在差异，选定章节未说明差异构成；‘其他’类别未细分；未计算收入份额。",
+        "事实F05.metrics.0：程序格式规范化：value=45,787,435,563→45787435563；仅去除正确三位千分组，原raw/单位/符号/期间/引用未改，非新的模型源核或语义接受。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "element": "operations_and_inputs",
+      "status": "observed",
+      "reasons": [
+        "未披露砂矿资源的具体储量、自给率或浮法玻璃内供比例。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "element": "customers_channels_markets",
+      "status": "observed",
+      "reasons": [
+        "未披露具体客户名称、客户集中度及维修市场收入占比；分地区行仅为地理口径，不等同业务分部。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "element": "operating_drivers",
+      "status": "observed",
+      "reasons": [
+        "未披露高附加值产品整体收入金额及各类产品单独增速；费用变动原因仅为来源概述。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "element": "material_changes",
+      "status": "observed",
+      "reasons": [
+        "项目投产的具体产能增量、投产时间及对本期收入利润的量化影响未在选定章节披露；适用性勾选不等同于对其他经营变化的事实否定。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "element": "position",
+      "status": "observed",
+      "reasons": [
+        "公司具体基地产能与产品内供比例未在选定章节量化披露。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "element": "upstream_inputs",
+      "status": "observed",
+      "reasons": [
+        "选定章节未披露具体外部原材料/能源供应商、采购比例或价格。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8ee7494b846260674a418f19",
+      "element": "downstream_customers",
+      "status": "observed",
+      "reasons": [
+        "选定章节未披露具体客户名称、客户集中度或维修市场收入占比。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    }
+  ],
+  "suggested_acquisitions": [],
+  "coverage_assessment": "selected_scope_only",
+  "full_report_completeness": "not_assessed",
+  "cross_reading_reconciliation": "not_assessed",
+  "research_only": true,
+  "production_authorization": "not_authorized"
+}

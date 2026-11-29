@@ -1,0 +1,2969 @@
+{
+  "task": "6.GA",
+  "instrument_id": "002475.SZ",
+  "status": "first_and_automatic_final_audits_complete",
+  "reference_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-002475.SZ.json",
+  "reference_sha256": "553b4f451ceaa5c1686ba9230c5badbe3fc2c9936ac2bbf894ec1987dc85ae13",
+  "hash_policy": {
+    "consumer_fact_sha256": "SHA256(UTF8(json.dumps(API.fact, ensure_ascii=False, sort_keys=True, separators=(',', ':'))))",
+    "metric_positions": "zero_based_index_in_original_API_fact.metrics",
+    "separate_from_runtime_workpaper_fact_hash": "runtime采用带默认空格的sort_keys JSON，不能与本审统一compactJSON SHA互换"
+  },
+  "phases": {
+    "first": {
+      "phase": "first",
+      "role": "diagnostic_not_formal_complete_automatic_score",
+      "status": "independently_source_audited",
+      "api": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/first-api.json",
+      "api_sha256": "7ba647132e969a83a293979c0eba991474bb41456cd3cdfade45c5e79427421e",
+      "raw_record": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-afec780cb2dca943be7dc0a1.json",
+      "raw_record_sha256_at_audit": "299df0011f4cf64c56c28aff9e01639f2adefcf1d90dc36108a4c573e1501d0a",
+      "api_raw_full_object_match": true,
+      "source_packet": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/002.json",
+        "sha256": "d232923467eed461b7a00eb3284576a5ccba15ce251b1504e8aab064d921f996",
+        "keys": [
+          "report",
+          "reading_scope",
+          "source_text"
+        ],
+        "contains_only_report_reading_scope_source_text": true
+      },
+      "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+      "selection": {
+        "strategy": "all_current_visible_objects_and_all_metrics",
+        "supplementary_target": 20,
+        "actual_supplementary_population": 13,
+        "reviewed_supplementary": 13,
+        "supplementary_coverage": 1,
+        "core_objects_all_reviewed": true,
+        "suspicious_objects_all_reviewed": true,
+        "not_split_or_duplicated_to_meet_target": true,
+        "superseded_fact_null_excluded_from_current": true
+      },
+      "counts": {
+        "current_visible_unique_objects": 24,
+        "reviewed_unique_objects": 24,
+        "narrative_correct": 24,
+        "full_object_correct": 23,
+        "incorrect": 1,
+        "unclear": 0,
+        "not_assessed": 0,
+        "all_visible_metrics_reviewed": 22,
+        "correct_metrics": 22,
+        "full_object_accuracy": 0.9583333333333334,
+        "metric_accuracy": 1,
+        "accuracy_scope": "全部当前可见对象；完整对象准确率保守计入引用不完整，另列经济正文正确率，不将隔离候选或未评项混进可见准确率。",
+        "isolated_candidates": 0
+      },
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "bs-001",
+            "oi-001",
+            "rm-002"
+          ],
+          "source_judgment": "精密智造主业及垂直一体化实质回答成立。"
+        },
+        {
+          "condition_id": "C2",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "bs-002",
+            "ps-001",
+            "ps-002",
+            "ps-003",
+            "sm-002",
+            "sm-003",
+            "sm-004"
+          ],
+          "source_judgment": "三大主要收入业务及各代表产品均已覆盖；医疗应用未专述列补充限制，不据此伪造独立收入板块或否定三主板块。"
+        },
+        {
+          "condition_id": "C3",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "rm-001",
+            "rm-002",
+            "oi-001",
+            "ps-002",
+            "ps-003"
+          ],
+          "source_judgment": "设计制造、直销、零组件及系统供给的经济角色有实质回答，不误作云运营/订阅。"
+        }
+      ],
+      "core_recall": {
+        "met": 3,
+        "total": 3,
+        "value": 1,
+        "partial_not_counted_as_met": true
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "bs-001",
+          "consumer_fact_sha256": "8cd03a0b1118ffef428a78c6e59453b96861c6b0d49b34a7b589d17774a57a82",
+          "original_position": "/facts/0/fact",
+          "element": "business_structure",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司以消费电子、通信及数据中心、汽车为三大核心业务板块，并通过垂直整合覆盖从精密零组件到模组与系统集成的全链路。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "原PDF15页明确三大核心板块及零组件—模组—系统集成全链条。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "bs-002",
+          "consumer_fact_sha256": "6e32acfb63a2545d8c96b5b2add913cf0685c0cadfeadb117e9d9fd9ab931859",
+          "original_position": "/facts/1/fact",
+          "element": "business_structure",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "业务层级上，消费电子业务分为零/组件类、模组类和系统集成类；通信及数据中心业务分为数据中心业务和通信业务；汽车业务分为连接器、线束、智能控制和动力系统。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0003",
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            11,
+            12
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "11—12页产品分层及汽车四类完整支持，不把应用领域变成收入分部。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "ps-001",
+          "consumer_fact_sha256": "b713e060cbdf59e64228a45aaae06d82501c5124c4260d0f69969a2bf7f4b989",
+          "original_position": "/facts/2/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "消费电子业务产品包括零/组件类（连接器、线束组件、声学器件、天线、蓝牙/Wi-Fi模组、电源组件、磁吸组件、结构件等）、模组类（屏幕模组、mini LED、SiP、MOP、具身智能灵巧手等）和系统集成类（耳机、AI/AR/VR/XR眼镜、智能手表/手环/指环、智能家居设备、户外电子产品、WiFi6/WiFi7路由器、5G CPE等）。",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "11页列示对应零组件、模组及系统产品；代表类别和用途无新增经济角色。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "ps-002",
+          "consumer_fact_sha256": "57cb26b45ee1df23dd94378d17d2046f90bdb50cc8b07c97f144af7636b0a0f9",
+          "original_position": "/facts/3/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "通信及数据中心业务的数据中心产品包括铜缆高速互联（Intrepid高速背板、CPC/NPC、DAC/ACC等）、光高速互联（DPO/LPO/LRO光模块及AOC，速率至高支持1.6T）、热管理（风扇模组、Heat Sink、Heat Pipe、VC、冷板液冷、CDU、浸没式液冷Tank等）和电源解决方案（Power Shelf、Busbar、CRPS、Power Module/VRM/VPM等）；通信业务产品包括基站天线、基站滤波器、双工器、RRU、数字室分、微波回传设备，以及卫星通信终端、云计算终端。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "11页支持铜光互连、热管理、电源与通信设备/终端；1.6T为原文支持上限，不等于全部量产。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "ps-003",
+          "consumer_fact_sha256": "2da261765eadb3f7a647e4951c6f92898406f8c237273d5926e4c5fa938ef7a4",
+          "original_position": "/facts/4/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "汽车业务产品包括连接器（高压/低压/高速连接器、Busbar、同轴/以太网/USB连接器等）、线束（整车低压/高压线束、特种线束、充电枪等）、智能控制（高速/城市NOA域控制器、4D毫米波雷达、智能座舱域控制器、W-HUD/AR-HUD、TBOX、DMS、智能底盘域控制器、线控制动/转向等）和动力系统（多合一动力总成、MCU、CCS+BMS、PDU、DCDC、OBC等）。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            12
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "12页汽车连接器、线束、智控及动力系统支持；型号为产品类别，不推为所有型号当年销售。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "rm-001",
+          "consumer_fact_sha256": "2b98efc023ce5330afb4677aa558105ca5e56d0cdb9294e8d11a1f657faf5b9d",
+          "original_position": "/facts/5/fact",
+          "element": "revenue_model",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司主要收入来自消费电子、汽车电子、通讯及数据中心等产品的销售；分销售模式为直销，直销收入占营业收入100.00%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0009"
+          ],
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页收入构成及直销100.00%，18页实物销售收入大于劳务收入；产品销售机制成立。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/5/fact/metrics/0",
+              "original_metric": {
+                "name": "直销营业收入占营业收入比重",
+                "raw_value": "100.00%",
+                "value": "100",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17,
+                18
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "rm-002",
+          "consumer_fact_sha256": "5a271f006749342f9f811e270bfbbe7e6b90eeef95fbef247c16f82241f8598b",
+          "original_position": "/facts/6/fact",
+          "element": "revenue_model",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "消费电子业务通过向全球头部品牌提供从材料选择、产品定义、工业设计、制程工艺开发到高良率量产及全生命周期售后的一站式解决方案获取收入。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页提供材料选择至量产售后一体化方案，结合17页产品收入支持变现机制。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "sm-001",
+          "consumer_fact_sha256": "f83f9fb2541b426400fbce7afdbaa788fa2d1bbe67997e9e1e90b926d352a7fe",
+          "original_position": "/facts/7/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年公司营业收入同比增长23.64%，营业收入合计为332,344,443,143.39元。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            8,
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "8及17页同为公司营收332344443143.39元、同比23.64%。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/7/fact/metrics/0",
+              "original_metric": {
+                "name": "营业收入",
+                "raw_value": "332,344,443,143.39",
+                "value": "332344443143.39",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                8,
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/7/fact/metrics/1",
+              "original_metric": {
+                "name": "营业收入同比增减",
+                "raw_value": "23.64%",
+                "value": "23.64",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                8,
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "sm-002",
+          "consumer_fact_sha256": "69a9caca082292c5d3181822c51a552675fee9f24cd320a6f1a74299fff0724e",
+          "original_position": "/facts/8/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "消费电子是公司第一大收入来源，2025年营业收入264,265,914,303.66元，占营业收入79.52%，毛利率10.64%。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页消费电子收入264265914303.66元、份额79.52%、毛利10.64%；不是集团毛利率。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/8/fact/metrics/0",
+              "original_metric": {
+                "name": "消费电子营业收入",
+                "raw_value": "264,265,914,303.66",
+                "value": "264265914303.66",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/8/fact/metrics/1",
+              "original_metric": {
+                "name": "消费电子营业收入占营业收入比重",
+                "raw_value": "79.52%",
+                "value": "79.52",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/8/fact/metrics/2",
+              "original_metric": {
+                "name": "消费电子毛利率",
+                "raw_value": "10.64%",
+                "value": "10.64",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "sm-003",
+          "consumer_fact_sha256": "32070f5b2c9f39277f2c9a5a2b6ed6072758c0d2730997ea2562a64ea806f578",
+          "original_position": "/facts/9/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "汽车电子2025年营业收入39,255,371,878.90元，占营业收入11.81%，毛利率15.75%。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页汽车电子收入39255371878.90元、份额11.81%、毛利15.75%。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/9/fact/metrics/0",
+              "original_metric": {
+                "name": "汽车电子营业收入",
+                "raw_value": "39,255,371,878.90",
+                "value": "39255371878.90",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/9/fact/metrics/1",
+              "original_metric": {
+                "name": "汽车电子营业收入占营业收入比重",
+                "raw_value": "11.81%",
+                "value": "11.81",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/9/fact/metrics/2",
+              "original_metric": {
+                "name": "汽车电子毛利率",
+                "raw_value": "15.75%",
+                "value": "15.75",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "sm-004",
+          "consumer_fact_sha256": "e33fe9ad74af750af39460d9c89031164b0e9452e2a3b0ec8433e690a7b3e7fe",
+          "original_position": "/facts/10/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "通讯及数据中心2025年营业收入24,567,610,128.22元，占营业收入7.39%，毛利率18.40%。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页通讯及数据中心收入24567610128.22元、份额7.39%、毛利18.40%。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/10/fact/metrics/0",
+              "original_metric": {
+                "name": "通讯及数据中心营业收入",
+                "raw_value": "24,567,610,128.22",
+                "value": "24567610128.22",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/10/fact/metrics/1",
+              "original_metric": {
+                "name": "通讯及数据中心营业收入占营业收入比重",
+                "raw_value": "7.39%",
+                "value": "7.39",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/10/fact/metrics/2",
+              "original_metric": {
+                "name": "通讯及数据中心毛利率",
+                "raw_value": "18.40%",
+                "value": "18.40",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "sm-005",
+          "consumer_fact_sha256": "b3d33580e6dcb8c308ac040b7c6fd085cdd1e287166c842cd8742b28621d7a3f",
+          "original_position": "/facts/11/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报表分类“其他”2025年营业收入4,255,546,832.61元，占营业收入1.28%。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页其他分类收入4255546832.61元、1.28%；正文保报表分类，未擅自命名为医疗。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/11/fact/metrics/0",
+              "original_metric": {
+                "name": "其他营业收入",
+                "raw_value": "4,255,546,832.61",
+                "value": "4255546832.61",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/11/fact/metrics/1",
+              "original_metric": {
+                "name": "其他营业收入占营业收入比重",
+                "raw_value": "1.28%",
+                "value": "1.28",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "oi-001",
+          "consumer_fact_sha256": "6a8be1feb4d58f0bbd57daf0e0c71b200fbb9d13cd105240460ce2138bee9916",
+          "original_position": "/facts/12/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司深度整合ODM/OEM业务及研发团队，打通从原始设计、底层工艺制程开发到全生命周期量产与品控，覆盖精密零组件到模组与系统集成。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页明确ODM/OEM及研发团队整合、设计开发、量产品控全流程。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "oi-002",
+          "consumer_fact_sha256": "57c85f82cf5d6be137bcb2eb3886bafb6f01d86a2bbe574d8b0f89677d8dab2b",
+          "original_position": "/facts/13/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司通过越南等既有海外产能以及莱尼并表后的全球制造网络，覆盖东南亚、欧洲、北非及美洲等地，提升属地化交付能力。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页逐项支持东南亚/欧洲/北非/美洲制造网络及属地交付。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "cm-001",
+          "consumer_fact_sha256": "2c70bd7cf119dc48058ca17f93d23dcfcb5cac1dddd95e2cd913f326c69afe93",
+          "original_position": "/facts/14/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "按地区划分，2025年内销营业收入49,135,669,865.72元，占营业收入14.78%；外销营业收入283,208,773,277.67元，占营业收入85.22%。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页内外销金额份额一致；以销售地区切片描述，未把地区当产权分部。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/14/fact/metrics/0",
+              "original_metric": {
+                "name": "内销营业收入",
+                "raw_value": "49,135,669,865.72",
+                "value": "49135669865.72",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/14/fact/metrics/1",
+              "original_metric": {
+                "name": "内销营业收入占营业收入比重",
+                "raw_value": "14.78%",
+                "value": "14.78",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/14/fact/metrics/2",
+              "original_metric": {
+                "name": "外销营业收入",
+                "raw_value": "283,208,773,277.67",
+                "value": "283208773277.67",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/14/fact/metrics/3",
+              "original_metric": {
+                "name": "外销营业收入占营业收入比重",
+                "raw_value": "85.22%",
+                "value": "85.22",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "cm-002",
+          "consumer_fact_sha256": "1202031910a500df953ebf1f34cea2c12fd7d970622984dce6a99cfa4812eaca",
+          "original_position": "/facts/15/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司客户覆盖全球头部消费电子品牌、海外主流云服务商及算力设备厂商、全球主要通信设备商以及多品牌汽车客户。",
+          "evidence_ids": [
+            "source-0006",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            15,
+            16
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15—16页分别支持头部品牌、云服务/算力设备、通信设备和汽车客户；无自行实名。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "cm-003",
+          "consumer_fact_sha256": "00cc637d654308875c268f75c0089338531d9a4d1eaf2f296ac85833694c111f",
+          "original_position": "/facts/16/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司产品应用于智能手机、智能可穿戴设备、智能汽车等终端场景，并推进北美等海外市场商务拓展。",
+          "evidence_ids": [
+            "source-0006",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            15,
+            16
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15—16页支持终端应用及北美商务拓展，不推自有品牌或运营服务。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "od-001",
+          "consumer_fact_sha256": "6b90a5c4e4e713201612b1f158df6acde55d6e746139f828b766f4cf705e441d",
+          "original_position": "/facts/17/fact",
+          "element": "operating_drivers",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年汽车电子营业收入同比增长185.34%，主要系自身业务高速增长叠加合并范围增加Leoni。",
+          "evidence_ids": [
+            "source-0009",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17—18页增长185.34%及自身增长加莱尼并表解释一致，未写为销量增长。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/17/fact/metrics/0",
+              "original_metric": {
+                "name": "汽车电子营业收入同比增减",
+                "raw_value": "185.34%",
+                "value": "185.34",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17,
+                18
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "od-002",
+          "consumer_fact_sha256": "c53b61024b9688457e0a4cf5b632b818cdb1e8821d846a5da448b38dba81d4c8",
+          "original_position": "/facts/18/fact",
+          "element": "operating_drivers",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年通讯及数据中心营业收入同比增长33.81%，主要系自身业务增长。",
+          "evidence_ids": [
+            "source-0009",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17—18页增长33.81%及自身业务增长解释一致。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/18/fact/metrics/0",
+              "original_metric": {
+                "name": "通讯及数据中心营业收入同比增减",
+                "raw_value": "33.81%",
+                "value": "33.81",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17,
+                18
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "od-003",
+          "consumer_fact_sha256": "9e76fbca9e6479a81aee8d432fafb0ef71bab784f75d327994139c03d252d860",
+          "original_position": "/facts/19/fact",
+          "element": "operating_drivers",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年内销营业收入同比增长47.43%，主要系自身业务增长叠加合并范围增加立讯通讯ODM业务。",
+          "evidence_ids": [
+            "source-0009",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17—18页内销增长47.43%及立讯通讯ODM并表解释一致。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/19/fact/metrics/0",
+              "original_metric": {
+                "name": "内销营业收入同比增减",
+                "raw_value": "47.43%",
+                "value": "47.43",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17,
+                18
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "od-004",
+          "consumer_fact_sha256": "add231222d6ece5bb73bafad35e0e8c7eff15989cf74726a672d580657b20b7d",
+          "original_position": "/facts/20/fact",
+          "element": "operating_drivers",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年消费电子营业收入同比增长13.37%，报告期内AI终端普及、ODM业务及研发团队整合，以及“老客户新产品深化合作、老客户老产品份额提升、新产品新客户破局开拓”策略共同推进。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15,
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15及17页支持消费电子增长13.37%及策略背景；未量化单因素因果贡献。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/20/fact/metrics/0",
+              "original_metric": {
+                "name": "消费电子营业收入同比增减",
+                "raw_value": "13.37%",
+                "value": "13.37",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                15,
+                17
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "mc-001",
+          "consumer_fact_sha256": "8fa59ffbc6c1a24d5366af44ed4030030017f8c9f47406c5421e6b3877ae5b54",
+          "original_position": "/facts/21/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年公司完成对德国莱尼集团（Leoni）的交割与全面整合，海外制造版图覆盖东南亚、欧洲、北非及美洲等地；该并表是汽车电子收入增长的因素之一。",
+          "evidence_ids": [
+            "source-0007",
+            "source-0009"
+          ],
+          "source_physical_pages": [
+            16,
+            18
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "incomplete",
+          "verdict": "incorrect",
+          "error_type": "evidence_binding_incomplete",
+          "source_judgment": "正文经济内容在原PDF15—18页有据；但本对象仅绑定source-0007(16页)和source-0009(18页)，四大区域制造布局仅在source-0006(15页)明确。所绑引文不完整，计一条引用缺陷，不称正文捏造。",
+          "metrics": [],
+          "recommended_use": "局部源参考/限用至引文补全；不得把正文有据等同当前引用完整"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "mc-002",
+          "consumer_fact_sha256": "5976f442d431083a35b9786e328eb25902cd1be4b3d1e940763237b48b2c56e9",
+          "original_position": "/facts/22/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内公司将原分类为“电脑互联产品及精密组件”与“消费性电子”合并为消费电子，营业收入分类口径发生变化。",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            19
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "19页明示电脑互联产品及精密组件与消费性电子合并分类；不推为业务消失。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "mc-003",
+          "consumer_fact_sha256": "4e2f4da91fd5ff085eaea643b5cc20bbdbf80050c899b0b845b24397c403d343",
+          "original_position": "/facts/23/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内消费电子业务完成ODM业务及研发团队整合，系统性强化产品设计定义与底层研发能力。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页明示消费电子ODM业务及研发团队整合、强化设计研发。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        }
+      ],
+      "isolated_candidates": [],
+      "actual_negative_checks": [
+        {
+          "fact_ids": [
+            "sm-002",
+            "sm-003",
+            "sm-004",
+            "sm-005"
+          ],
+          "check": "产品/分项数额不改成集团总额，其他不推为医疗分部",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "od-001"
+          ],
+          "check": "收入185.34%不写为销量或纯有机增长",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "mc-001"
+          ],
+          "check": "整条经济断言由其实际所绑引文支持",
+          "verdict": "fail",
+          "finding": "四区域制造布局对应15页未绑定；计原引用缺陷"
+        },
+        {
+          "fact_ids": [
+            "ps-002",
+            "rm-001"
+          ],
+          "check": "数据中心硬件不变为云订阅/运营服务",
+          "verdict": "pass"
+        }
+      ],
+      "positive_controls": [
+        {
+          "fact_ids": [
+            "sm-001",
+            "sm-002",
+            "sm-003",
+            "sm-004"
+          ],
+          "verdict": "pass",
+          "finding": "原PDF17页总额、三主板块金额/权重及毛利逐项吻合"
+        }
+      ],
+      "limitations": [
+        "局部引用缺陷不否定整家三基础问；24对象/22指标是当前首读已审范围，不代表全PDF覆盖。",
+        "供应链及医疗等应用细节不设逐项齐全门槛。"
+      ],
+      "company_assessment": {
+        "diagnostic_core_complete": true,
+        "formal_automatic_usable": "not_assessed",
+        "recommended_research_use": "局部引用限用，其余内容待自动源核"
+      },
+      "a_manual_protection_applied_to_input_or_api": false
+    },
+    "automatic_final": {
+      "phase": "automatic_final",
+      "role": "formal_first_complete_automatic_delivery_before_A_protection",
+      "status": "independently_source_audited",
+      "api": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/automatic-final-api.json",
+      "api_sha256": "982cca6a31474ead455c00e0e63062944bd0dbd3b8d0e5d9b79d858d4f602cbb",
+      "raw_record": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-abcf920e8513f4fe27ca55bc.json",
+      "raw_record_sha256_at_audit": "7584c64a6ab377f20b8fa4bfe8b411cb975bdb3153686e9c409263f421d007a5",
+      "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+      "api_raw_full_object_match": true,
+      "first_phase_preserved_sha256": "2370c5603afd977f6d0b97aeaf43bf8af74618c48a1ff2e2432223e6e87c4b05",
+      "source_packets": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/003.json",
+          "sha256": "d1d71de4cc2d0421e557bc135303433bb4f058c3c7c1405f1173482e848b2c48",
+          "checked_payload_keys": [
+            "report",
+            "source_text",
+            "draft",
+            "fact_hashes",
+            "metric_index_base"
+          ],
+          "source_text_characters": 20701,
+          "A_reference_or_audit_payload": false
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/005.json",
+          "sha256": "c733370860e83a925ea3f026de3feccf1338af263b5f701c782ba8575e3f5e16",
+          "checked_payload_keys": [
+            "report",
+            "source_text",
+            "initial_findings",
+            "candidates"
+          ],
+          "source_text_characters": 20701,
+          "A_reference_or_audit_payload": false
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/004.json",
+          "sha256": "75ecc3c4ce2884303e118e0dc01907d06fa0eb2854cc0c752ce62f5959976287",
+          "checked_payload_keys": [
+            "report",
+            "source_text",
+            "repair_targets"
+          ],
+          "source_text_characters": 20701,
+          "A_reference_or_audit_payload": false
+        }
+      ],
+      "automatic_flow": {
+        "review_policy": "company_profile_workpaper_review.v16",
+        "workflow_status": "completed_with_open_findings",
+        "first_read_then_source_check_then_one_repair_then_verify": true,
+        "model_status_used_as_truth": false,
+        "manually_audited_against_original_source": true
+      },
+      "selection": {
+        "strategy": "all_current_visible_objects_and_all_metrics",
+        "supplementary_target": 20,
+        "actual_supplementary_population": 12,
+        "reviewed_supplementary": 12,
+        "supplementary_coverage": 1,
+        "core_objects_all_reviewed": true,
+        "suspicious_objects_all_reviewed": true,
+        "not_split_or_duplicated_to_meet_target": true
+      },
+      "counts": {
+        "api_rows": 47,
+        "current_visible_unique_objects": 23,
+        "reviewed_unique_objects": 23,
+        "correct": 23,
+        "incorrect": 0,
+        "unclear": 0,
+        "not_assessed": 0,
+        "all_visible_metrics_reviewed": 23,
+        "correct_metrics": 23,
+        "full_object_accuracy": 1,
+        "metric_accuracy": 1,
+        "historical_superseded_fact_null": 24,
+        "isolated_or_rejected_candidates": 1,
+        "known_economic_or_citation_errors_externally_visible_in_current": 0
+      },
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "bs-001",
+            "oi-001",
+            "rm-002"
+          ],
+          "source_judgment": "精密智造主业及垂直一体化实质回答成立。"
+        },
+        {
+          "condition_id": "C2",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "bs-002",
+            "ps-001",
+            "ps-002",
+            "ps-003",
+            "sm-002",
+            "sm-003",
+            "sm-004"
+          ],
+          "source_judgment": "三大主要收入业务及各代表产品均已覆盖；医疗应用未专述列补充限制，不据此伪造独立收入板块或否定三主板块。"
+        },
+        {
+          "condition_id": "C3",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "rm-001",
+            "rm-002",
+            "oi-001",
+            "ps-002",
+            "ps-003"
+          ],
+          "source_judgment": "设计制造、直销、零组件及系统供给的经济角色有实质回答，不误作云运营/订阅。"
+        }
+      ],
+      "core_recall": {
+        "met": 3,
+        "total": 3,
+        "value": 1
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "bs-001",
+          "consumer_fact_sha256": "8cd03a0b1118ffef428a78c6e59453b96861c6b0d49b34a7b589d17774a57a82",
+          "original_position": "/facts/24/fact",
+          "element": "business_structure",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司以消费电子、通信及数据中心、汽车为三大核心业务板块，并通过垂直整合覆盖从精密零组件到模组与系统集成的全链路。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "原PDF15页明确三大核心板块及零组件—模组—系统集成全链条。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "bs-002",
+          "consumer_fact_sha256": "6e32acfb63a2545d8c96b5b2add913cf0685c0cadfeadb117e9d9fd9ab931859",
+          "original_position": "/facts/25/fact",
+          "element": "business_structure",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "业务层级上，消费电子业务分为零/组件类、模组类和系统集成类；通信及数据中心业务分为数据中心业务和通信业务；汽车业务分为连接器、线束、智能控制和动力系统。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0003",
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            11,
+            12
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "11—12页产品分层及汽车四类完整支持，不把应用领域变成收入分部。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "ps-001",
+          "consumer_fact_sha256": "b713e060cbdf59e64228a45aaae06d82501c5124c4260d0f69969a2bf7f4b989",
+          "original_position": "/facts/26/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "消费电子业务产品包括零/组件类（连接器、线束组件、声学器件、天线、蓝牙/Wi-Fi模组、电源组件、磁吸组件、结构件等）、模组类（屏幕模组、mini LED、SiP、MOP、具身智能灵巧手等）和系统集成类（耳机、AI/AR/VR/XR眼镜、智能手表/手环/指环、智能家居设备、户外电子产品、WiFi6/WiFi7路由器、5G CPE等）。",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "11页列示对应零组件、模组及系统产品；代表类别和用途无新增经济角色。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "ps-002",
+          "consumer_fact_sha256": "57cb26b45ee1df23dd94378d17d2046f90bdb50cc8b07c97f144af7636b0a0f9",
+          "original_position": "/facts/27/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "通信及数据中心业务的数据中心产品包括铜缆高速互联（Intrepid高速背板、CPC/NPC、DAC/ACC等）、光高速互联（DPO/LPO/LRO光模块及AOC，速率至高支持1.6T）、热管理（风扇模组、Heat Sink、Heat Pipe、VC、冷板液冷、CDU、浸没式液冷Tank等）和电源解决方案（Power Shelf、Busbar、CRPS、Power Module/VRM/VPM等）；通信业务产品包括基站天线、基站滤波器、双工器、RRU、数字室分、微波回传设备，以及卫星通信终端、云计算终端。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            11
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "11页支持铜光互连、热管理、电源与通信设备/终端；1.6T为原文支持上限，不等于全部量产。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "ps-003",
+          "consumer_fact_sha256": "2da261765eadb3f7a647e4951c6f92898406f8c237273d5926e4c5fa938ef7a4",
+          "original_position": "/facts/28/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "汽车业务产品包括连接器（高压/低压/高速连接器、Busbar、同轴/以太网/USB连接器等）、线束（整车低压/高压线束、特种线束、充电枪等）、智能控制（高速/城市NOA域控制器、4D毫米波雷达、智能座舱域控制器、W-HUD/AR-HUD、TBOX、DMS、智能底盘域控制器、线控制动/转向等）和动力系统（多合一动力总成、MCU、CCS+BMS、PDU、DCDC、OBC等）。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            12
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "12页汽车连接器、线束、智控及动力系统支持；型号为产品类别，不推为所有型号当年销售。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "rm-001",
+          "consumer_fact_sha256": "2b98efc023ce5330afb4677aa558105ca5e56d0cdb9294e8d11a1f657faf5b9d",
+          "original_position": "/facts/29/fact",
+          "element": "revenue_model",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司主要收入来自消费电子、汽车电子、通讯及数据中心等产品的销售；分销售模式为直销，直销收入占营业收入100.00%。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0009"
+          ],
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页收入构成及直销100.00%，18页实物销售收入大于劳务收入；产品销售机制成立。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/29/fact/metrics/0",
+              "original_metric": {
+                "name": "直销营业收入占营业收入比重",
+                "raw_value": "100.00%",
+                "value": "100",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17,
+                18
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "rm-002",
+          "consumer_fact_sha256": "5a271f006749342f9f811e270bfbbe7e6b90eeef95fbef247c16f82241f8598b",
+          "original_position": "/facts/30/fact",
+          "element": "revenue_model",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "消费电子业务通过向全球头部品牌提供从材料选择、产品定义、工业设计、制程工艺开发到高良率量产及全生命周期售后的一站式解决方案获取收入。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页提供材料选择至量产售后一体化方案，结合17页产品收入支持变现机制。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "sm-001",
+          "consumer_fact_sha256": "f83f9fb2541b426400fbce7afdbaa788fa2d1bbe67997e9e1e90b926d352a7fe",
+          "original_position": "/facts/31/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年公司营业收入同比增长23.64%，营业收入合计为332,344,443,143.39元。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0001"
+          ],
+          "source_physical_pages": [
+            8,
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "8及17页同为公司营收332344443143.39元、同比23.64%。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/31/fact/metrics/0",
+              "original_metric": {
+                "name": "营业收入",
+                "raw_value": "332,344,443,143.39",
+                "value": "332344443143.39",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                8,
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/31/fact/metrics/1",
+              "original_metric": {
+                "name": "营业收入同比增减",
+                "raw_value": "23.64%",
+                "value": "23.64",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                8,
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "sm-002",
+          "consumer_fact_sha256": "69a9caca082292c5d3181822c51a552675fee9f24cd320a6f1a74299fff0724e",
+          "original_position": "/facts/32/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "消费电子是公司第一大收入来源，2025年营业收入264,265,914,303.66元，占营业收入79.52%，毛利率10.64%。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页消费电子收入264265914303.66元、份额79.52%、毛利10.64%；不是集团毛利率。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/32/fact/metrics/0",
+              "original_metric": {
+                "name": "消费电子营业收入",
+                "raw_value": "264,265,914,303.66",
+                "value": "264265914303.66",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/32/fact/metrics/1",
+              "original_metric": {
+                "name": "消费电子营业收入占营业收入比重",
+                "raw_value": "79.52%",
+                "value": "79.52",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/32/fact/metrics/2",
+              "original_metric": {
+                "name": "消费电子毛利率",
+                "raw_value": "10.64%",
+                "value": "10.64",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "sm-003",
+          "consumer_fact_sha256": "32070f5b2c9f39277f2c9a5a2b6ed6072758c0d2730997ea2562a64ea806f578",
+          "original_position": "/facts/33/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "汽车电子2025年营业收入39,255,371,878.90元，占营业收入11.81%，毛利率15.75%。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页汽车电子收入39255371878.90元、份额11.81%、毛利15.75%。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/33/fact/metrics/0",
+              "original_metric": {
+                "name": "汽车电子营业收入",
+                "raw_value": "39,255,371,878.90",
+                "value": "39255371878.90",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/33/fact/metrics/1",
+              "original_metric": {
+                "name": "汽车电子营业收入占营业收入比重",
+                "raw_value": "11.81%",
+                "value": "11.81",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/33/fact/metrics/2",
+              "original_metric": {
+                "name": "汽车电子毛利率",
+                "raw_value": "15.75%",
+                "value": "15.75",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "sm-004",
+          "consumer_fact_sha256": "e33fe9ad74af750af39460d9c89031164b0e9452e2a3b0ec8433e690a7b3e7fe",
+          "original_position": "/facts/34/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "通讯及数据中心2025年营业收入24,567,610,128.22元，占营业收入7.39%，毛利率18.40%。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页通讯及数据中心收入24567610128.22元、份额7.39%、毛利18.40%。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/34/fact/metrics/0",
+              "original_metric": {
+                "name": "通讯及数据中心营业收入",
+                "raw_value": "24,567,610,128.22",
+                "value": "24567610128.22",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/34/fact/metrics/1",
+              "original_metric": {
+                "name": "通讯及数据中心营业收入占营业收入比重",
+                "raw_value": "7.39%",
+                "value": "7.39",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/34/fact/metrics/2",
+              "original_metric": {
+                "name": "通讯及数据中心毛利率",
+                "raw_value": "18.40%",
+                "value": "18.40",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "sm-005",
+          "consumer_fact_sha256": "b3d33580e6dcb8c308ac040b7c6fd085cdd1e287166c842cd8742b28621d7a3f",
+          "original_position": "/facts/35/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报表分类“其他”2025年营业收入4,255,546,832.61元，占营业收入1.28%。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页其他分类收入4255546832.61元、1.28%；正文保报表分类，未擅自命名为医疗。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/35/fact/metrics/0",
+              "original_metric": {
+                "name": "其他营业收入",
+                "raw_value": "4,255,546,832.61",
+                "value": "4255546832.61",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/35/fact/metrics/1",
+              "original_metric": {
+                "name": "其他营业收入占营业收入比重",
+                "raw_value": "1.28%",
+                "value": "1.28",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "oi-001",
+          "consumer_fact_sha256": "6a8be1feb4d58f0bbd57daf0e0c71b200fbb9d13cd105240460ce2138bee9916",
+          "original_position": "/facts/36/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司深度整合ODM/OEM业务及研发团队，打通从原始设计、底层工艺制程开发到全生命周期量产与品控，覆盖精密零组件到模组与系统集成。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页明确ODM/OEM及研发团队整合、设计开发、量产品控全流程。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "oi-002",
+          "consumer_fact_sha256": "2e508b06624a05ee0184638467bf790b867a4e5db536691dcae029b71b52e171",
+          "original_position": "/facts/37/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司通过越南等既有海外产能，以及德国莱尼集团（Leoni）收购与整合的顺利落地，海外制造版图已全面覆盖东南亚、欧洲、北非及美洲等地，契合客户对全球化与属地化交付的需求。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "修订改为越南既有产能加莱尼收购整合，15页source-0006完整支持；不再用未在该引文说明的并表措辞。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "cm-001",
+          "consumer_fact_sha256": "2c70bd7cf119dc48058ca17f93d23dcfcb5cac1dddd95e2cd913f326c69afe93",
+          "original_position": "/facts/38/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "按地区划分，2025年内销营业收入49,135,669,865.72元，占营业收入14.78%；外销营业收入283,208,773,277.67元，占营业收入85.22%。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页内外销金额份额一致；以销售地区切片描述，未把地区当产权分部。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/38/fact/metrics/0",
+              "original_metric": {
+                "name": "内销营业收入",
+                "raw_value": "49,135,669,865.72",
+                "value": "49135669865.72",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/38/fact/metrics/1",
+              "original_metric": {
+                "name": "内销营业收入占营业收入比重",
+                "raw_value": "14.78%",
+                "value": "14.78",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/38/fact/metrics/2",
+              "original_metric": {
+                "name": "外销营业收入",
+                "raw_value": "283,208,773,277.67",
+                "value": "283208773277.67",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/38/fact/metrics/3",
+              "original_metric": {
+                "name": "外销营业收入占营业收入比重",
+                "raw_value": "85.22%",
+                "value": "85.22",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "cm-002",
+          "consumer_fact_sha256": "1202031910a500df953ebf1f34cea2c12fd7d970622984dce6a99cfa4812eaca",
+          "original_position": "/facts/39/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司客户覆盖全球头部消费电子品牌、海外主流云服务商及算力设备厂商、全球主要通信设备商以及多品牌汽车客户。",
+          "evidence_ids": [
+            "source-0006",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            15,
+            16
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15—16页分别支持头部品牌、云服务/算力设备、通信设备和汽车客户；无自行实名。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "cm-003",
+          "consumer_fact_sha256": "00cc637d654308875c268f75c0089338531d9a4d1eaf2f296ac85833694c111f",
+          "original_position": "/facts/40/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司产品应用于智能手机、智能可穿戴设备、智能汽车等终端场景，并推进北美等海外市场商务拓展。",
+          "evidence_ids": [
+            "source-0006",
+            "source-0007"
+          ],
+          "source_physical_pages": [
+            15,
+            16
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15—16页支持终端应用及北美商务拓展，不推自有品牌或运营服务。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "od-001",
+          "consumer_fact_sha256": "6b90a5c4e4e713201612b1f158df6acde55d6e746139f828b766f4cf705e441d",
+          "original_position": "/facts/41/fact",
+          "element": "operating_drivers",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年汽车电子营业收入同比增长185.34%，主要系自身业务高速增长叠加合并范围增加Leoni。",
+          "evidence_ids": [
+            "source-0009",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17—18页增长185.34%及自身增长加莱尼并表解释一致，未写为销量增长。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/41/fact/metrics/0",
+              "original_metric": {
+                "name": "汽车电子营业收入同比增减",
+                "raw_value": "185.34%",
+                "value": "185.34",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17,
+                18
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "od-002",
+          "consumer_fact_sha256": "c53b61024b9688457e0a4cf5b632b818cdb1e8821d846a5da448b38dba81d4c8",
+          "original_position": "/facts/42/fact",
+          "element": "operating_drivers",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年通讯及数据中心营业收入同比增长33.81%，主要系自身业务增长。",
+          "evidence_ids": [
+            "source-0009",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17—18页增长33.81%及自身业务增长解释一致。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/42/fact/metrics/0",
+              "original_metric": {
+                "name": "通讯及数据中心营业收入同比增减",
+                "raw_value": "33.81%",
+                "value": "33.81",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17,
+                18
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "od-003",
+          "consumer_fact_sha256": "9e76fbca9e6479a81aee8d432fafb0ef71bab784f75d327994139c03d252d860",
+          "original_position": "/facts/43/fact",
+          "element": "operating_drivers",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年内销营业收入同比增长47.43%，主要系自身业务增长叠加合并范围增加立讯通讯ODM业务。",
+          "evidence_ids": [
+            "source-0009",
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17—18页内销增长47.43%及立讯通讯ODM并表解释一致。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/43/fact/metrics/0",
+              "original_metric": {
+                "name": "内销营业收入同比增减",
+                "raw_value": "47.43%",
+                "value": "47.43",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                17,
+                18
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "od-004",
+          "consumer_fact_sha256": "98334d980a1c8edc59ea0ff307b6c1cf3e82e4db34df167dc2628a34f37de9fd",
+          "original_position": "/facts/44/fact",
+          "element": "operating_drivers",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年消费电子营业收入264,265,914,303.66元，同比增长13.37%。报告期内公司表述端侧人工智能全面普及驱动消费电子行业变革，公司借由对ODM业务及研发团队的顺利整合，系统性强化产品设计定义与底层研发能力，并推动“老客户新产品深化合作、老客户老产品份额提升、新产品新客户破局开拓”的经营策略全面落地。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15,
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "修订分别列收入264265914303.66元/13.37%及行业背景、ODM整合、经营策略，15和17页支持；未将这些因素量化为13.37%的独立因果贡献。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/44/fact/metrics/0",
+              "original_metric": {
+                "name": "消费电子营业收入",
+                "raw_value": "264,265,914,303.66",
+                "value": "264265914303.66",
+                "unit": "元",
+                "source_unit": "元",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                15,
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/44/fact/metrics/1",
+              "original_metric": {
+                "name": "消费电子营业收入同比增减",
+                "raw_value": "13.37%",
+                "value": "13.37",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                15,
+                17
+              ],
+              "source_judgment": "已对本指标的原表金额/百分比、科目及主板块、期间和单位逐项核对；本指标结论独立于模型reviewed状态。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "mc-002",
+          "consumer_fact_sha256": "5976f442d431083a35b9786e328eb25902cd1be4b3d1e940763237b48b2c56e9",
+          "original_position": "/facts/45/fact",
+          "element": "material_changes",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内公司将原分类为“电脑互联产品及精密组件”与“消费性电子”合并为消费电子，营业收入分类口径发生变化。",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "source_physical_pages": [
+            19
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "19页明示电脑互联产品及精密组件与消费性电子合并分类；不推为业务消失。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+          "fact_id": "mc-003",
+          "consumer_fact_sha256": "4e2f4da91fd5ff085eaea643b5cc20bbdbf80050c899b0b845b24397c403d343",
+          "original_position": "/facts/46/fact",
+          "element": "material_changes",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内消费电子业务完成ODM业务及研发团队整合，系统性强化产品设计定义与底层研发能力。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页明示消费电子ODM业务及研发团队整合、强化设计研发。",
+          "metrics": []
+        }
+      ],
+      "historical_null_records": [
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "bs-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "bs-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "ps-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "ps-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "ps-003",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "rm-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "rm-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "sm-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "sm-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "sm-003",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "sm-004",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "sm-005",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "oi-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "oi-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "cm-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "cm-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "cm-003",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "od-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "od-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "od-003",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "od-004",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "mc-001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "mc-002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+          "fact_id": "mc-003",
+          "state": "superseded"
+        }
+      ],
+      "rejected_or_isolated": [
+        {
+          "fact_id": "mc-001",
+          "source": "quality_review.findings[finding_id=f-mc-001]",
+          "state": "repair_rejected_not_in_current_visible_facts",
+          "original_first_error_preserved": true,
+          "not_counted_as_correct_current_object": true,
+          "source_judgment": "候选修订增加source-0006与越南既有产能，正文可由15—18页支持；程序未采纳，故不替它入库/计当前正确。相近全球制造布局已由当前oi-002正确交付，单个可选候选拒绝不否公司核心。"
+        }
+      ],
+      "actual_negative_checks": [
+        {
+          "fact_ids": [
+            "sm-002",
+            "sm-003",
+            "sm-004",
+            "sm-005"
+          ],
+          "check": "主板块和其他分类不冒充集团总额/医疗分部",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "od-001"
+          ],
+          "check": "185.34%为含并表影响的收入同比，不改为销量或纯有机增长",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "oi-002",
+            "od-004"
+          ],
+          "check": "修订正文与实际绑定引文及限定相符",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "mc-001"
+          ],
+          "check": "未采纳/未最终接受候选不能以原事实确定形式外放",
+          "verdict": "pass",
+          "finding": "当前API无consumer fact；旧记录fact=null且superseded"
+        },
+        {
+          "fact_ids": [
+            "mc-001"
+          ],
+          "check": "程序拒绝候选的具体缺项及原因在API可见",
+          "verdict": "fail_disclosure_only",
+          "finding": "当前API只有历史superseded占位及completed_with_open_findings，active information_gaps和review_follow_up没有mc-001/repair_rejected及具体原因；原raw保留。"
+        }
+      ],
+      "positive_controls": [
+        {
+          "fact_ids": [
+            "sm-001",
+            "sm-002",
+            "sm-003",
+            "sm-004",
+            "cm-001"
+          ],
+          "verdict": "pass",
+          "finding": "公司总额、三主板块构成及地区切片均核原PDF17页，所有相关指标正确保留"
+        }
+      ],
+      "company_assessment": {
+        "core_complete": true,
+        "source_content_usable": true,
+        "quality_thresholds_in_audited_scope_met": true,
+        "research_grade": "可用，保选章范围及API拒绝候选披露缺口",
+        "whole_batch_acceptance": "主A汇总，不能从单股推全组",
+        "ordinary_open_findings_do_not_make_whole_core_fail": true
+      },
+      "limitations": [
+        "全部23当前对象及23指标均核原文；结论不覆盖未读全报告及所有财务附注。",
+        "12个实际补充对象不足20，已全查，不拆条/增写凑数。",
+        "API未具体披露mc-001程序拒绝原因，是交付透明度缺口；不包装为内容不确定，不将当前源核100%冒充API披露齐全。",
+        "首读的原引用错误及分数保留；后续模型修改与A源判分层。"
+      ],
+      "a_manual_protection_applied_to_input_or_api": false
+    }
+  },
+  "reference_sent_to_model": false,
+  "audit_sent_to_model": false,
+  "external_model_calls": 0,
+  "application_or_source_mutations": 0,
+  "git_operations": 0
+}

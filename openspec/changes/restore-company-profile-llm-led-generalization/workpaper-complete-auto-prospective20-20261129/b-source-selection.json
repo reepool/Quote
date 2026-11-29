@@ -1,0 +1,2584 @@
+{
+  "task": "6.GA",
+  "companies": [
+    {
+      "instrument_id": "002475.SZ",
+      "first": {
+        "work_id": "bp-work-afec780cb2dca943be7dc0a1",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-afec780cb2dca943be7dc0a1.json",
+        "record_sha256": "299df0011f4cf64c56c28aff9e01639f2adefcf1d90dc36108a4c573e1501d0a",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/first-api.json",
+        "API_sha256": "7ba647132e969a83a293979c0eba991474bb41456cd3cdfade45c5e79427421e"
+      },
+      "automatic": {
+        "work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-abcf920e8513f4fe27ca55bc.json",
+        "record_sha256": "7584c64a6ab377f20b8fa4bfe8b411cb975bdb3153686e9c409263f421d007a5",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/automatic-final-api.json",
+        "API_sha256": "982cca6a31474ead455c00e0e63062944bd0dbd3b8d0e5d9b79d858d4f602cbb"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0012",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "六、主要会计数据和财务指标"
+          ],
+          "start_page": 8,
+          "end_page": 8
+        },
+        {
+          "section_id": "section-0022",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、消费电子业务"
+          ],
+          "start_page": 11,
+          "end_page": 11
+        },
+        {
+          "section_id": "section-0026",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "二、通信及数据中心业务"
+          ],
+          "start_page": 11,
+          "end_page": 12
+        },
+        {
+          "section_id": "section-0033",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、汽车业务"
+          ],
+          "start_page": 12,
+          "end_page": 12
+        },
+        {
+          "section_id": "section-0051",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "start_page": 15,
+          "end_page": 19
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-afec780cb2dca943be7dc0a1:workpaper:sections",
+          "request_hash": "115f11c457b3ad67d3081cfc01340a5f9449148819b75665bafa82957bd2cc8e",
+          "response_hash": "5191819503b0f589ff0a4a821bead0ba43de96eacc121fca694ac48438df6f3d",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 25823,
+            "output_tokens": 3596,
+            "total_tokens": 29419
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-afec780cb2dca943be7dc0a1:workpaper:extract",
+          "request_hash": "7b13b78e0a76d9e091e214c7cb4bcc7b738610e9c4f1c0adeeb80d5df2d1d7fa",
+          "response_hash": "b20647541aa72a495799ea8150e76f339ac4427d59409e70b165f8c6f4c20299",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 11813,
+            "output_tokens": 23967,
+            "total_tokens": 35780
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/002.json",
+          "source_characters": 20701,
+          "source_text_sha256": "b9e846f69024987410c91bd9b21074a925a08386206cfabe013d77b2fd03a27b"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/003.json",
+          "source_characters": 20701,
+          "source_text_sha256": "b9e846f69024987410c91bd9b21074a925a08386206cfabe013d77b2fd03a27b"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/004.json",
+          "source_characters": 20701,
+          "source_text_sha256": "b9e846f69024987410c91bd9b21074a925a08386206cfabe013d77b2fd03a27b"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/005.json",
+          "source_characters": 20701,
+          "source_text_sha256": "b9e846f69024987410c91bd9b21074a925a08386206cfabe013d77b2fd03a27b"
+        }
+      ]
+    },
+    {
+      "instrument_id": "600377.SH",
+      "first": {
+        "work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+        "record_sha256": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/first-api.json",
+        "API_sha256": "3fc97f5a59c48a3b0344a595417f64118b7c7fa865fa9f36dc8dfd354ad3cb29"
+      },
+      "automatic": {
+        "work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-17cd4dfc69b340ffde34cff0.json",
+        "record_sha256": "93d4f5db9315436d3073114b68667de9243d28843a565bcc6f82018943f85605",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/automatic-final-api.json",
+        "API_sha256": "25435294d90d9d550098cc0cfda5a03bceb01d20abdc57e355b08bcd936ef9a3"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0021",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "七、 近三年主要会计数据和财务指标"
+          ],
+          "start_page": 8,
+          "end_page": 9
+        },
+        {
+          "section_id": "section-0035",
+          "section_path": [
+            "第三节 管理层讨论与分析"
+          ],
+          "start_page": 12,
+          "end_page": 40
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-dd630fcef5b6ae9159e4e5c4:workpaper:sections",
+          "request_hash": "df5f50110f425a4006d75151472dd8474cd0f6f08ecc995943eae61da6656890",
+          "response_hash": "5565f5fa14f1c3ea1f94e801eb7b049d0bbd3923c038cd5c29e14eff2ecec028",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 17234,
+            "output_tokens": 4522,
+            "total_tokens": 21756
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-dd630fcef5b6ae9159e4e5c4:workpaper:extract",
+          "request_hash": "0279fdb7da2d111e6d22b831f7cff5537640ac9de20c637c4596507f1577d5e0",
+          "response_hash": "7957e2c0c1b5898eadaa82197629d6b92178916208173f681eac8e54b033dea8",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 31604,
+            "output_tokens": 34734,
+            "total_tokens": 66338
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/002.json",
+          "source_characters": 91982,
+          "source_text_sha256": "527eb2e1d3a9f32d24b279b9d1d5f45b6fb807405c6cad18d78c59cc4eb1e6f1"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/003.json",
+          "source_characters": 91982,
+          "source_text_sha256": "527eb2e1d3a9f32d24b279b9d1d5f45b6fb807405c6cad18d78c59cc4eb1e6f1"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/004.json",
+          "source_characters": 91982,
+          "source_text_sha256": "527eb2e1d3a9f32d24b279b9d1d5f45b6fb807405c6cad18d78c59cc4eb1e6f1"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/005.json",
+          "source_characters": 91982,
+          "source_text_sha256": "527eb2e1d3a9f32d24b279b9d1d5f45b6fb807405c6cad18d78c59cc4eb1e6f1"
+        }
+      ]
+    },
+    {
+      "instrument_id": "601398.SH",
+      "first": {
+        "work_id": "bp-work-47b5259ef469de5cda580fee",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-47b5259ef469de5cda580fee.json",
+        "record_sha256": "fbf3367efe3d0a22a57e96ba67ddc91ae77c4d8535572c7a699f6628ea20b8c0",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/first-api.json",
+        "API_sha256": "ec1055d9960dfc6ead3c00336737aa7de5effa19cf85a5e19db49faecd62ed53"
+      },
+      "automatic": {
+        "work_id": "bp-work-e945342197507b7b96490b47",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-e945342197507b7b96490b47.json",
+        "record_sha256": "2297d4a50f2991e2ac8205628bd6847a956175a71918b89f97ab663bf40e8f58",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/automatic-final-api.json",
+        "API_sha256": "a8ba3993b610e7123c20f00fc6a177037eb154979135dcf380039e128f30bc76"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0019",
+          "section_path": [
+            "5. 财务概要"
+          ],
+          "start_page": 13,
+          "end_page": 18
+        },
+        {
+          "section_id": "section-0040",
+          "section_path": [
+            "8.2 财务报表分析",
+            "8.2.1 利润表项目分析"
+          ],
+          "start_page": 26,
+          "end_page": 28
+        },
+        {
+          "section_id": "section-0047",
+          "section_path": [
+            "按产品类型划分的存款平均成本分析",
+            "8.2.2 资产负债表项目分析"
+          ],
+          "start_page": 33,
+          "end_page": 41
+        },
+        {
+          "section_id": "section-0055",
+          "section_path": [
+            "服务“五篇大文章”战略推进情况",
+            "8.3.1 公司金融业务"
+          ],
+          "start_page": 44,
+          "end_page": 47
+        },
+        {
+          "section_id": "section-0060",
+          "section_path": [
+            "票据业务",
+            "8.3.2 个人金融业务"
+          ],
+          "start_page": 50,
+          "end_page": 52
+        },
+        {
+          "section_id": "section-0068",
+          "section_path": [
+            "养老金融业务",
+            "8.3.4 金融市场业务"
+          ],
+          "start_page": 57,
+          "end_page": 58
+        },
+        {
+          "section_id": "section-0078",
+          "section_path": [
+            "员工机构情况",
+            "8.3.10 综合化经营及子公司管理"
+          ],
+          "start_page": 73,
+          "end_page": 78
+        },
+        {
+          "section_id": "section-0205",
+          "section_path": [
+            "主要业务"
+          ],
+          "start_page": 164,
+          "end_page": 165
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-47b5259ef469de5cda580fee:workpaper:sections",
+          "request_hash": "9b79bfe0175a72bf3d43ba06ab453380e7c960b7e7ffdd82a538ae306a608a25",
+          "response_hash": "f0d1d36cd44f4c4ee14a58c7cf602bffe33d48ca383062efb9445a984e9b8d2d",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 18153,
+            "output_tokens": 6083,
+            "total_tokens": 24236
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-47b5259ef469de5cda580fee:workpaper:extract",
+          "request_hash": "da5721762a4ba3792535d9bdc451041ba3c7537d3e91be951be0d73c21490704",
+          "response_hash": "c15c61c51f2d389c1dc45044afeb9f6393ff32fc367cdde67ab8cafd327ccff6",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 22705,
+            "output_tokens": 25429,
+            "total_tokens": 48134
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/002.json",
+          "source_characters": 50927,
+          "source_text_sha256": "cea03cc963a6247d4788ed81c3e156f85b840fdf313cb56f8a5617a01c688c98"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/003.json",
+          "source_characters": 50927,
+          "source_text_sha256": "cea03cc963a6247d4788ed81c3e156f85b840fdf313cb56f8a5617a01c688c98"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/004.json",
+          "source_characters": 50927,
+          "source_text_sha256": "cea03cc963a6247d4788ed81c3e156f85b840fdf313cb56f8a5617a01c688c98"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/005.json",
+          "source_characters": 50927,
+          "source_text_sha256": "cea03cc963a6247d4788ed81c3e156f85b840fdf313cb56f8a5617a01c688c98"
+        }
+      ]
+    },
+    {
+      "instrument_id": "000100.SZ",
+      "first": {
+        "work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-bac3e51ac4670d06c195e2a8.json",
+        "record_sha256": "a7a2cc6cf5869568bcde9ca971bad2ad6d2a050a4ff6090b1f32ca27a9a37cec",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/first-api.json",
+        "API_sha256": "5a623b42a103fed2268b6bbbb8c57933a00c768a3e8bd85264bef80ba95b1712"
+      },
+      "automatic": {
+        "work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dbe7cd0ad6a71f3b62449e8d.json",
+        "record_sha256": "63a403f10f2f542a98ade91e1ea00bbf1fa64e281bedda3ee48b1b22c412abb2",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/automatic-final-api.json",
+        "API_sha256": "8c16b5f0b257892790338c7d3f7b9759a686d86fa603286f33f42071bb9d0220"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0010",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "六、主要会计数据和财务指标"
+          ],
+          "start_page": 9,
+          "end_page": 10
+        },
+        {
+          "section_id": "section-0018",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司整体经营情况"
+          ],
+          "start_page": 12,
+          "end_page": 12
+        },
+        {
+          "section_id": "section-0019",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "二、报告期内公司主营业务的经营情况"
+          ],
+          "start_page": 12,
+          "end_page": 15
+        },
+        {
+          "section_id": "section-0033",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "start_page": 18,
+          "end_page": 18
+        },
+        {
+          "section_id": "section-0047",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "导体材料业务"
+          ],
+          "start_page": 20,
+          "end_page": 21
+        },
+        {
+          "section_id": "section-0051",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要销售客户情况"
+          ],
+          "start_page": 21,
+          "end_page": 21
+        },
+        {
+          "section_id": "section-0052",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要供应商情况"
+          ],
+          "start_page": 21,
+          "end_page": 23
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-bac3e51ac4670d06c195e2a8:workpaper:sections",
+          "request_hash": "2cfbe663e71205c28a73c0c55b5bbb047b8d5d6ba1ac59935120fbff77b9a504",
+          "response_hash": "756b28591efd723cee29ebad980a4fde0e7b19a19e420b114199bb445e980d51",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 14161,
+            "output_tokens": 7938,
+            "total_tokens": 22099
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-bac3e51ac4670d06c195e2a8:workpaper:extract",
+          "request_hash": "182f8f440e6a9b30d4b72de87f4282622b590c057bfe915cdb3af53def54a58a",
+          "response_hash": "e70585362144b2a9f7a5d79266376c154fe0c2f861d3f0bfcb5be790aa3b5a8e",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 11951,
+            "output_tokens": 36059,
+            "total_tokens": 48010
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/002.json",
+          "source_characters": 22221,
+          "source_text_sha256": "94c9bb1ea15f2fc645e362f7e6fff76320e8f8cb8d21213f11a40232ff79e0dd"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/003.json",
+          "source_characters": 22221,
+          "source_text_sha256": "94c9bb1ea15f2fc645e362f7e6fff76320e8f8cb8d21213f11a40232ff79e0dd"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/004.json",
+          "source_characters": 22221,
+          "source_text_sha256": "94c9bb1ea15f2fc645e362f7e6fff76320e8f8cb8d21213f11a40232ff79e0dd"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/005.json",
+          "source_characters": 22221,
+          "source_text_sha256": "94c9bb1ea15f2fc645e362f7e6fff76320e8f8cb8d21213f11a40232ff79e0dd"
+        }
+      ]
+    },
+    {
+      "instrument_id": "600660.SH",
+      "first": {
+        "work_id": "bp-work-8ee7494b846260674a418f19",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-8ee7494b846260674a418f19.json",
+        "record_sha256": "627b45aa566096e4e473c30afa16ebd57b880df6896d5481895b1e564790433a",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/first-api.json",
+        "API_sha256": "bec6d83c13dda2babab30a5a0d3511587d639dafd9382d3a80ad18e8b63bb9dd"
+      },
+      "automatic": {
+        "work_id": "bp-work-e0a54ef96367e92979eadca2",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-e0a54ef96367e92979eadca2.json",
+        "record_sha256": "638fd3bb54995fcedc886819e47356a0079a6ed323cf383cbb691f9206be83ef",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/automatic-final-api.json",
+        "API_sha256": "a2b5b6f57e4bab5d9666d2d6bfe388d6cc7eb952c23f77713df59e43b756e140"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0040",
+          "section_path": [
+            "第四节 董事局报告",
+            "一、业务审视"
+          ],
+          "start_page": 11,
+          "end_page": 12
+        },
+        {
+          "section_id": "section-0137",
+          "section_path": [
+            "第五节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "start_page": 22,
+          "end_page": 23
+        },
+        {
+          "section_id": "section-0144",
+          "section_path": [
+            "第五节 管理层讨论与分析",
+            "四、报告期内核心竞争力分析"
+          ],
+          "start_page": 23,
+          "end_page": 23
+        },
+        {
+          "section_id": "section-0150",
+          "section_path": [
+            "第五节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "start_page": 23,
+          "end_page": 24
+        },
+        {
+          "section_id": "section-0155",
+          "section_path": [
+            "第五节 管理层讨论与分析",
+            "主营业务分产品情况"
+          ],
+          "start_page": 24,
+          "end_page": 24
+        },
+        {
+          "section_id": "section-0156",
+          "section_path": [
+            "第五节 管理层讨论与分析",
+            "主营业务分地区情况"
+          ],
+          "start_page": 24,
+          "end_page": 25
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-8ee7494b846260674a418f19:workpaper:sections",
+          "request_hash": "69e61c0c55f6cb4708f73af108cee25c2c006df6e3a5a0b98b476522e9ce2eb7",
+          "response_hash": "eaf185397731111484d362ef7abbb0fd5bf6d0c1ef339bfa3a0d0151a2d787bd",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 26092,
+            "output_tokens": 7359,
+            "total_tokens": 33451
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-8ee7494b846260674a418f19:workpaper:extract",
+          "request_hash": "41a8c95b99d29de5b3f27840caaf4cf897290cf3159ce9deba6f427223f7409e",
+          "response_hash": "27fe47b23a3bc64ae2edd4e42eedb55ba3e41dcf0f37601652f67659e083b022",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 9927,
+            "output_tokens": 21127,
+            "total_tokens": 31054
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/002.json",
+          "source_characters": 11516,
+          "source_text_sha256": "881f492ecc7cec837948df833422b23eb0c6b5f68f803e1fcccd6338dd63d18b"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/003.json",
+          "source_characters": 11516,
+          "source_text_sha256": "881f492ecc7cec837948df833422b23eb0c6b5f68f803e1fcccd6338dd63d18b"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/004.json",
+          "source_characters": 11516,
+          "source_text_sha256": "881f492ecc7cec837948df833422b23eb0c6b5f68f803e1fcccd6338dd63d18b"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/005.json",
+          "source_characters": 11516,
+          "source_text_sha256": "881f492ecc7cec837948df833422b23eb0c6b5f68f803e1fcccd6338dd63d18b"
+        }
+      ]
+    },
+    {
+      "instrument_id": "603183.SH",
+      "first": {
+        "work_id": "bp-work-0af92fca3d7d365bd12c8f7f",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-0af92fca3d7d365bd12c8f7f.json",
+        "record_sha256": "feeaf57e88e4a6a6972f7153c3e40cc0ae382499ef09004969b88a9e90d0d9a3",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/first-api.json",
+        "API_sha256": "1c51658e9b5bb2e93a008b84feddf42a1d05258d62368711603ae5f21b45bd42"
+      },
+      "automatic": {
+        "work_id": "bp-work-dc5a93126182048eac88d657",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dc5a93126182048eac88d657.json",
+        "record_sha256": "8408d24cd5c5c568222ed75c6d1c0e81f10f3f488b841737baafb910e682d084",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/automatic-final-api.json",
+        "API_sha256": "5c1309a63abf2b72d47ef8421176191e54ca5471eb4bebcc8c02284ef1254cf7"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0026",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "七、 近三年主要会计数据和财务指标"
+          ],
+          "start_page": 6,
+          "end_page": 7
+        },
+        {
+          "section_id": "section-0041",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "start_page": 9,
+          "end_page": 11
+        },
+        {
+          "section_id": "section-0054",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "start_page": 12,
+          "end_page": 13
+        },
+        {
+          "section_id": "section-0063",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "start_page": 14,
+          "end_page": 14
+        },
+        {
+          "section_id": "section-0069",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分产品情况"
+          ],
+          "start_page": 14,
+          "end_page": 15
+        },
+        {
+          "section_id": "section-0070",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分地区情况"
+          ],
+          "start_page": 15,
+          "end_page": 15
+        },
+        {
+          "section_id": "section-0075",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "分产品情况"
+          ],
+          "start_page": 16,
+          "end_page": 17
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-0af92fca3d7d365bd12c8f7f:workpaper:sections",
+          "request_hash": "de142167f5bc1e9c0e787085053c4e5d454a13c6bf8faeee711cb10897b82861",
+          "response_hash": "0ffc7990d00d3db3e747a601175a7f031bb023fa90eadf8afa792188dd77cacd",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 22005,
+            "output_tokens": 7412,
+            "total_tokens": 29417
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-0af92fca3d7d365bd12c8f7f:workpaper:extract",
+          "request_hash": "f8b08fadad85d477035560cde1dcaf82264925bc4c494a529cd30cfc6ee800c7",
+          "response_hash": "1d6cb317fd54209f5dd7b90bf41a08371f8fa21d5fe1833a77d54211d5c8e88d",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 10955,
+            "output_tokens": 42922,
+            "total_tokens": 53877
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/wires/002.json",
+          "source_characters": 15145,
+          "source_text_sha256": "d288c2c3c7b3b731f50a4d925af15b19b3387bc88e0977e43e147eb435769a83"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/wires/003.json",
+          "source_characters": 15145,
+          "source_text_sha256": "d288c2c3c7b3b731f50a4d925af15b19b3387bc88e0977e43e147eb435769a83"
+        }
+      ]
+    },
+    {
+      "instrument_id": "601818.SH",
+      "first": {
+        "work_id": "bp-work-aa711214ea821f7805b89fa8",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-aa711214ea821f7805b89fa8.json",
+        "record_sha256": "66c5847d198316180706ea14321d97eb26d76cf2be118b2025ca9d79c35e6b0d",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/first-api.json",
+        "API_sha256": "12128da1c480ca39047dc81925517a0282374244a84f890747c6129919aa97f9"
+      },
+      "automatic": {
+        "work_id": "bp-work-5e1b8377299519a6a1768267",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-5e1b8377299519a6a1768267.json",
+        "record_sha256": "92d54db4d0bd8981fde7d1d65e8293bb33f4e628cb91af533ac596ce9e59bb80",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/automatic-final-api.json",
+        "API_sha256": "d2136ce6784ead957a3e00ee03cda28250509fcfa395fe70369cd909550da2d1"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0039",
+          "section_path": [
+            "第五节 主要会计数据和财务指标"
+          ],
+          "start_page": 17,
+          "end_page": 22
+        },
+        {
+          "section_id": "section-0073",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "六、整体经营情况"
+          ],
+          "start_page": 29,
+          "end_page": 30
+        },
+        {
+          "section_id": "section-0078",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "七、利润表主要项目分析"
+          ],
+          "start_page": 30,
+          "end_page": 35
+        },
+        {
+          "section_id": "section-0097",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "八、资产负债表主要项目分析"
+          ],
+          "start_page": 35,
+          "end_page": 37
+        },
+        {
+          "section_id": "section-0110",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "十、贷款质量"
+          ],
+          "start_page": 41,
+          "end_page": 46
+        },
+        {
+          "section_id": "section-0127",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "十二、分部经营业绩"
+          ],
+          "start_page": 46,
+          "end_page": 46
+        },
+        {
+          "section_id": "section-0135",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "十四、各业务条线经营业绩"
+          ],
+          "start_page": 48,
+          "end_page": 49
+        },
+        {
+          "section_id": "section-0151",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "三、现金管理：夯实现金管理场景生态建设"
+          ],
+          "start_page": 55,
+          "end_page": 59
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-aa711214ea821f7805b89fa8:workpaper:sections",
+          "request_hash": "d6be42bf430dfd63d32039a68099b63ca270ec2018a30eed450d0876fab8d16f",
+          "response_hash": "01e33f0928cf963b5289cd436897e9785fba1a3f9f11edca31dc06bdcc09aa92",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 16848,
+            "output_tokens": 9949,
+            "total_tokens": 26797
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-aa711214ea821f7805b89fa8:workpaper:extract",
+          "request_hash": "da8181a5ad179e717b0a8f0526564cd8ad62b853bcd8d6f2df4617b4f21769d3",
+          "response_hash": "1a3c29cb5e7a0de6d0690b8ead8874e3cc105a166b09aa42e71034707abe3655",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 22421,
+            "output_tokens": 46961,
+            "total_tokens": 69382
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/002.json",
+          "source_characters": 58892,
+          "source_text_sha256": "2d005e1738550e89062ef73227e278c3abdb239f84755ed94b87ddeedbbdf32e"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/003.json",
+          "source_characters": 58892,
+          "source_text_sha256": "2d005e1738550e89062ef73227e278c3abdb239f84755ed94b87ddeedbbdf32e"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/004.json",
+          "source_characters": 58892,
+          "source_text_sha256": "2d005e1738550e89062ef73227e278c3abdb239f84755ed94b87ddeedbbdf32e"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/005.json",
+          "source_characters": 58892,
+          "source_text_sha256": "2d005e1738550e89062ef73227e278c3abdb239f84755ed94b87ddeedbbdf32e"
+        }
+      ]
+    },
+    {
+      "instrument_id": "600256.SH",
+      "first": {
+        "work_id": "bp-work-486eef46010d7a9418adf069",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-486eef46010d7a9418adf069.json",
+        "record_sha256": "e860102f9991efa8392b3e5ed5fe5254d40a5810f02371ee331711631ba25c8f",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/first-api.json",
+        "API_sha256": "e0c9991dcb2f5aad0d416c02fdf8fc7494da6832df58de85dbb6e6639a65ba05"
+      },
+      "automatic": {
+        "work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-7ad0bc3bf852ecdd7521ea0c.json",
+        "record_sha256": "5a5598b1e6bbe5f2373a1de3a509b76e119dc1f757b19d33cc24ac3539a13e9b",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/automatic-final-api.json",
+        "API_sha256": "a06c55770bc9af00049b5cbcc4264895cfb8af9be747fedd6ea90aeb7a0f7cc4"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0027",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "七、 近三年主要会计数据和财务指标"
+          ],
+          "start_page": 11,
+          "end_page": 12
+        },
+        {
+          "section_id": "section-0042",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "start_page": 15,
+          "end_page": 17
+        },
+        {
+          "section_id": "section-0054",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "start_page": 20,
+          "end_page": 24
+        },
+        {
+          "section_id": "section-0069",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "start_page": 26,
+          "end_page": 27
+        },
+        {
+          "section_id": "section-0074",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分行业情况"
+          ],
+          "start_page": 27,
+          "end_page": 27
+        },
+        {
+          "section_id": "section-0075",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分产品情况"
+          ],
+          "start_page": 27,
+          "end_page": 27
+        },
+        {
+          "section_id": "section-0076",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分地区情况"
+          ],
+          "start_page": 27,
+          "end_page": 27
+        },
+        {
+          "section_id": "section-0081",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "分产品情况"
+          ],
+          "start_page": 28,
+          "end_page": 28
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-486eef46010d7a9418adf069:workpaper:sections",
+          "request_hash": "7b9329dfc8e9544d564145ce560fd98b95f32418482eeebf2d9b7aab1d900b61",
+          "response_hash": "e10912856dd1e641b302d0a9735fb08c028944dcb9ee265ae64f0615a3430089",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 23914,
+            "output_tokens": 13463,
+            "total_tokens": 37377
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-486eef46010d7a9418adf069:workpaper:extract",
+          "request_hash": "0791fecb4b40b14f5a2af4d3ac78290559b64cf563bb9457bea744ebc6366fea",
+          "response_hash": "7551506814dede2a32a0d9a2e16d4a085e8254c93e3f3e058cee6db5389d7759",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 14422,
+            "output_tokens": 25819,
+            "total_tokens": 40241
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/002.json",
+          "source_characters": 25364,
+          "source_text_sha256": "e065257ac2de3a6d44bb684484a9479e493fa51b7bba19a8dcbb276789a8188a"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/003.json",
+          "source_characters": 25364,
+          "source_text_sha256": "e065257ac2de3a6d44bb684484a9479e493fa51b7bba19a8dcbb276789a8188a"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/004.json",
+          "source_characters": 25364,
+          "source_text_sha256": "e065257ac2de3a6d44bb684484a9479e493fa51b7bba19a8dcbb276789a8188a"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/005.json",
+          "source_characters": 25364,
+          "source_text_sha256": "e065257ac2de3a6d44bb684484a9479e493fa51b7bba19a8dcbb276789a8188a"
+        }
+      ]
+    },
+    {
+      "instrument_id": "002241.SZ",
+      "first": {
+        "work_id": "bp-work-45bd6c01ea115e3a13a99382",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-45bd6c01ea115e3a13a99382.json",
+        "record_sha256": "1e258add6c5165aaf40e8ca8e346bf4cbf0dc8f503e833378e341b1f32f61857",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/first-api.json",
+        "API_sha256": "dbdb16f5c3ebc72eb1381c1f0bb7a39a1bc00cf0899d33220bd7faf4620e805d"
+      },
+      "automatic": {
+        "work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-02ed5d89ded99f24df6a1a88.json",
+        "record_sha256": "dbf1a2d581031df1eef4566f011fe888dc500abc7d83cba151b753a4ef9582ea",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/automatic-final-api.json",
+        "API_sha256": "e5e573de8094847b6d0366667e0c66140722d9029f1a98901d0b786ffc602a48"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0019",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "start_page": 11,
+          "end_page": 11
+        },
+        {
+          "section_id": "section-0026",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "start_page": 14,
+          "end_page": 17
+        },
+        {
+          "section_id": "section-0037",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要销售客户情况"
+          ],
+          "start_page": 17,
+          "end_page": 17
+        },
+        {
+          "section_id": "section-0076",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "十一、公司未来发展的展望",
+            "3、报告期内经营情况及下一年度经营计划"
+          ],
+          "start_page": 27,
+          "end_page": 29
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-45bd6c01ea115e3a13a99382:workpaper:sections",
+          "request_hash": "9acf0c098332319b1204bd8a005131e959115bf22c221ab4acb1b31253718ea2",
+          "response_hash": "0410787340113465ef53661e9d2237539f9dfa967e825a84893df2d66481b20c",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 18823,
+            "output_tokens": 5804,
+            "total_tokens": 24627
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-45bd6c01ea115e3a13a99382:workpaper:extract",
+          "request_hash": "00ed5961a3081fe5bde4591aec919bce5a21a2be3f753ece85cdaa6081f8a586",
+          "response_hash": "cfb608470b34ae043a7d13c7d31d05c1bb392bdb8edbeb4772160d2c872a0126",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 10468,
+            "output_tokens": 21988,
+            "total_tokens": 32456
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/002.json",
+          "source_characters": 16356,
+          "source_text_sha256": "0d307522be0fee956598e19167d8343c3a69ac6b3b6f4a14de6d8da615b8d524"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/003.json",
+          "source_characters": 16356,
+          "source_text_sha256": "0d307522be0fee956598e19167d8343c3a69ac6b3b6f4a14de6d8da615b8d524"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/004.json",
+          "source_characters": 16356,
+          "source_text_sha256": "0d307522be0fee956598e19167d8343c3a69ac6b3b6f4a14de6d8da615b8d524"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/005.json",
+          "source_characters": 16356,
+          "source_text_sha256": "0d307522be0fee956598e19167d8343c3a69ac6b3b6f4a14de6d8da615b8d524"
+        }
+      ]
+    },
+    {
+      "instrument_id": "002120.SZ",
+      "first": {
+        "work_id": "bp-work-6d4a922348d2f42a006863a6",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6d4a922348d2f42a006863a6.json",
+        "record_sha256": "afeee1738c5361778f259d58f74071188c6bc2f78c6f0de0896cff1ca68679e0",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/first-api.json",
+        "API_sha256": "9c39885d9dfdc38be639e7a1b42dc11960eb6ce2f5d1e3eb2f9bb2e8117ed0ec"
+      },
+      "automatic": {
+        "work_id": "bp-work-10013224a4b754cedf516168",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-10013224a4b754cedf516168.json",
+        "record_sha256": "fc9481bc19a41da645f85daa34f3006c2c17b9324d630146afc58cef2cefff0e",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/automatic-final-api.json",
+        "API_sha256": "b8adf5c01d7bb87ec28c9590efda3b6cfc2a2330b05956d8d8432290ff5c76c7"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0013",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "六、主要会计数据和财务指标"
+          ],
+          "start_page": 7,
+          "end_page": 8
+        },
+        {
+          "section_id": "section-0020",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "start_page": 10,
+          "end_page": 11
+        },
+        {
+          "section_id": "section-0024",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "转运等相关业务"
+          ],
+          "start_page": 11,
+          "end_page": 17
+        },
+        {
+          "section_id": "section-0057",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "start_page": 24,
+          "end_page": 26
+        },
+        {
+          "section_id": "section-0070",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要销售客户情况"
+          ],
+          "start_page": 26,
+          "end_page": 27
+        },
+        {
+          "section_id": "section-0071",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要供应商情况"
+          ],
+          "start_page": 27,
+          "end_page": 28
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-6d4a922348d2f42a006863a6:workpaper:sections",
+          "request_hash": "5123c41cc49f0cd22d4e426d1844466a2683f03d2d9d3ee0524a436de9b19d95",
+          "response_hash": "c2f009ac28a5d1f505884f91cc1962b89fc25410034262759b9549ceccd96010",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 22526,
+            "output_tokens": 3884,
+            "total_tokens": 26410
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-6d4a922348d2f42a006863a6:workpaper:extract",
+          "request_hash": "d540678522b5a2fdc9820f3f26f5bb6be1e6bfde0835f181383b04778c6ffd6d",
+          "response_hash": "21dc1c7a694055e8b59913109cb3b4cb078fa0e8e721f4b9203ae1cf78dc4d3a",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 17326,
+            "output_tokens": 26398,
+            "total_tokens": 43724
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/002.json",
+          "source_characters": 34502,
+          "source_text_sha256": "1d90bb7b9986c448cdf759bf292f04b9b7878f70a4d784a82ab1964d8b272829"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/003.json",
+          "source_characters": 34502,
+          "source_text_sha256": "1d90bb7b9986c448cdf759bf292f04b9b7878f70a4d784a82ab1964d8b272829"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/004.json",
+          "source_characters": 34502,
+          "source_text_sha256": "1d90bb7b9986c448cdf759bf292f04b9b7878f70a4d784a82ab1964d8b272829"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/005.json",
+          "source_characters": 34502,
+          "source_text_sha256": "1d90bb7b9986c448cdf759bf292f04b9b7878f70a4d784a82ab1964d8b272829"
+        }
+      ]
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "first": {
+        "work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-d2111ddc3137bbe6ea6f8319.json",
+        "record_sha256": "16dd050c55f4d4b30e3d150569a406ae83719b86ff6ea78b102ef34683854b7d",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/first-api.json",
+        "API_sha256": "91ef9ccc4e022923a4a81e582d02bbe70018717fbc780c2a1b06019129616efe"
+      },
+      "automatic": {
+        "work_id": "bp-work-9d7e9884db318165ce9fb13b",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-9d7e9884db318165ce9fb13b.json",
+        "record_sha256": "bf60572482cea4ddd3b2ab3e9552792e30d0e35573c33066ea06cb1d804b0c72",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/automatic-final-api.json",
+        "API_sha256": "9bd07728d60ba801c7ae159a74efb985125e459f0dd11484009b6094560f0793"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0017",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "start_page": 9,
+          "end_page": 9
+        },
+        {
+          "section_id": "section-0035",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "start_page": 11,
+          "end_page": 12
+        },
+        {
+          "section_id": "section-0039",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "营业总收入整体情况"
+          ],
+          "start_page": 12,
+          "end_page": 14
+        },
+        {
+          "section_id": "section-0050",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "公司主要供应商情况",
+            "4、研发投入"
+          ],
+          "start_page": 15,
+          "end_page": 16
+        },
+        {
+          "section_id": "section-0820",
+          "section_path": [
+            "第八节 财务报告",
+            "二、将重分类进损",
+            "54、营业收入和营业成本"
+          ],
+          "start_page": 138,
+          "end_page": 138
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-d2111ddc3137bbe6ea6f8319:workpaper:sections",
+          "request_hash": "b7f880addd90f00457eaf16275bd417a462ef59f1e681eec778b6753f5682dba",
+          "response_hash": "4fd03758dc4c847dfa9b543b80049112d20043ff81c1071222d0a308e370146b",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 19591,
+            "output_tokens": 7323,
+            "total_tokens": 26914
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-d2111ddc3137bbe6ea6f8319:workpaper:extract",
+          "request_hash": "5e46ec5e1eea0cab5524202678cad2f9e45d13ad1c3c0b9f22339c92d01e5d5d",
+          "response_hash": "2dedc1287f60cab3f83c1c52426ac2e7b7b468ce4bd1085e5a45204ef59124e6",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 9703,
+            "output_tokens": 23760,
+            "total_tokens": 33463
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/002.json",
+          "source_characters": 16452,
+          "source_text_sha256": "3b159eb9315fcbb3ae621dfdf42e1690bc91e617b2f588fe24d29ac15f4fecbc"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/003.json",
+          "source_characters": 16452,
+          "source_text_sha256": "3b159eb9315fcbb3ae621dfdf42e1690bc91e617b2f588fe24d29ac15f4fecbc"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/004.json",
+          "source_characters": 16452,
+          "source_text_sha256": "3b159eb9315fcbb3ae621dfdf42e1690bc91e617b2f588fe24d29ac15f4fecbc"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/005.json",
+          "source_characters": 16452,
+          "source_text_sha256": "3b159eb9315fcbb3ae621dfdf42e1690bc91e617b2f588fe24d29ac15f4fecbc"
+        }
+      ]
+    },
+    {
+      "instrument_id": "000963.SZ",
+      "first": {
+        "work_id": "bp-work-ec3e1962a52a092ceb1020a4",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-ec3e1962a52a092ceb1020a4.json",
+        "record_sha256": "af7ed6cfc8aad0b5495394802ae2baad2d6305ee1ed9cd12807eadc0445f90c2",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/first-api.json",
+        "API_sha256": "41debfd38719ced60e43e4b772ea0efc8a29d0f64cd6a4d377707eb71da3fec5"
+      },
+      "automatic": {
+        "work_id": "bp-work-9017c638060b6d9fa1015ae9",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-9017c638060b6d9fa1015ae9.json",
+        "record_sha256": "a7f14894aebc4999b5bb3553b867064c301f4cc234a69d6a5af109031346b4bb",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/automatic-final-api.json",
+        "API_sha256": "24a6167f198a7d6db5dff7cced5b1267fe72cac59acd999643fc007d350ea6b2"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0013",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "六、主要会计数据和财务指标"
+          ],
+          "start_page": 12,
+          "end_page": 13
+        },
+        {
+          "section_id": "section-0021",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "start_page": 15,
+          "end_page": 16
+        },
+        {
+          "section_id": "section-0031",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析",
+            "1、概述"
+          ],
+          "start_page": 22,
+          "end_page": 22
+        },
+        {
+          "section_id": "section-0032",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期公司四大业务板块的经营发展情况"
+          ],
+          "start_page": 22,
+          "end_page": 33
+        },
+        {
+          "section_id": "section-0040",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、报告期公司获奖情况",
+            "2、收入与成本"
+          ],
+          "start_page": 35,
+          "end_page": 36
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-ec3e1962a52a092ceb1020a4:workpaper:sections",
+          "request_hash": "08675c30506268b2d7b5701a3dcdab4299ecf03eeb790be96d757980c1c133f1",
+          "response_hash": "f4b30ff001950916de344fe4e7a60d17a457461555e09df7693e38c7e4d69dbd",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 21580,
+            "output_tokens": 4384,
+            "total_tokens": 25964
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-ec3e1962a52a092ceb1020a4:workpaper:extract",
+          "request_hash": "29fe05e86b06738dfee71829f01e5f2a1b0c8155d6f4c873c81cfad26c37d407",
+          "response_hash": "aead29290331f3da497736c8dea27912b727859244efc512eb2d7942320308f3",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 16579,
+            "output_tokens": 36417,
+            "total_tokens": 52996
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/002.json",
+          "source_characters": 27868,
+          "source_text_sha256": "1580cbac1661c9a86c1f050cb897caf5ffd189546e3ac70059e3e4aa83ffa6e2"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/003.json",
+          "source_characters": 27868,
+          "source_text_sha256": "1580cbac1661c9a86c1f050cb897caf5ffd189546e3ac70059e3e4aa83ffa6e2"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/004.json",
+          "source_characters": 27868,
+          "source_text_sha256": "1580cbac1661c9a86c1f050cb897caf5ffd189546e3ac70059e3e4aa83ffa6e2"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/005.json",
+          "source_characters": 27868,
+          "source_text_sha256": "1580cbac1661c9a86c1f050cb897caf5ffd189546e3ac70059e3e4aa83ffa6e2"
+        }
+      ]
+    },
+    {
+      "instrument_id": "920018.BJ",
+      "first": {
+        "work_id": "bp-work-af6795293a4eff58ed173e83",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-af6795293a4eff58ed173e83.json",
+        "record_sha256": "471877f140f24e7e9c616036fe73067537ad5e1667a98fd87ee1c83b2a499ea0",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/first-api.json",
+        "API_sha256": "8f39dc415b6cdc2ccb98d760bc729b870b6a4d3cc1aa4d7d19c080e30cf02240"
+      },
+      "automatic": {
+        "work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6e98bfb7e9a6858f24ce3fb7.json",
+        "record_sha256": "4d4814d1dd3eabf6a6c339a62138ed09553205c07b415a2c41e3a242fae2020d",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/automatic-final-api.json",
+        "API_sha256": "8f8dddade690575041bc416b011bc4e035360fb087e9b101d293bd676433eb8d"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0013",
+          "section_path": [
+            "第三节 会计数据和财务指标"
+          ],
+          "start_page": 10,
+          "end_page": 14
+        },
+        {
+          "section_id": "section-0026",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "一、 业务概要"
+          ],
+          "start_page": 14,
+          "end_page": 15
+        },
+        {
+          "section_id": "section-0033",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "二、 经营情况回顾"
+          ],
+          "start_page": 15,
+          "end_page": 21
+        },
+        {
+          "section_id": "section-0073",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "境外资产占比较高的情况"
+          ],
+          "start_page": 21,
+          "end_page": 29
+        },
+        {
+          "section_id": "section-0683",
+          "section_path": [
+            "第十一节 财务会计报告",
+            "公司基本情况",
+            "(三) 货币资金",
+            "2．主营业务收入、主营业务成本的分解信息"
+          ],
+          "start_page": 171,
+          "end_page": 175
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-af6795293a4eff58ed173e83:workpaper:sections",
+          "request_hash": "ea821540d929577c7522d2b01bd3a7b192cb19abd17a6e38989b2a9d6768dd1a",
+          "response_hash": "fac496a2f96383c6891fea0ce329c399121c8cf8e1d0f791ab889b6cdee17af6",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 16769,
+            "output_tokens": 6109,
+            "total_tokens": 22878
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-af6795293a4eff58ed173e83:workpaper:extract",
+          "request_hash": "17b6b8e395c38be352f934b0462ccd14ffe61538ae57bdf6e91e6aede389603f",
+          "response_hash": "e9e4cfe3862cffe7a1a623e000205be4a9bf8bd1c2c7df6effc28373b33598e6",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 20512,
+            "output_tokens": 25190,
+            "total_tokens": 45702
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/002.json",
+          "source_characters": 54869,
+          "source_text_sha256": "4b8495e31c2c88da96bdfc158733291228031fac4bf9d07c102aba6afb5f8502"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/003.json",
+          "source_characters": 54869,
+          "source_text_sha256": "4b8495e31c2c88da96bdfc158733291228031fac4bf9d07c102aba6afb5f8502"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/004.json",
+          "source_characters": 54869,
+          "source_text_sha256": "4b8495e31c2c88da96bdfc158733291228031fac4bf9d07c102aba6afb5f8502"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/005.json",
+          "source_characters": 54869,
+          "source_text_sha256": "4b8495e31c2c88da96bdfc158733291228031fac4bf9d07c102aba6afb5f8502"
+        }
+      ]
+    },
+    {
+      "instrument_id": "601007.SH",
+      "first": {
+        "work_id": "bp-work-6a7bf0dc298fd5f82ca7a42f",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6a7bf0dc298fd5f82ca7a42f.json",
+        "record_sha256": "6f919ae20278a3ed546b62418c0f582b2e09766a61e4fa9c2ab95dbbaa112074",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/first-api.json",
+        "API_sha256": "b52a9a03d842063707e4db5bccc3a97a9eff1856ebd56f2e4839072f5f4dfca6"
+      },
+      "automatic": {
+        "work_id": "bp-work-04021d289feec2b8562baff9",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-04021d289feec2b8562baff9.json",
+        "record_sha256": "fd0d5ca44010845c373921f6e3e4f298d8905f909cf7ec399e8e3b8b749d2c62",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/automatic-final-api.json",
+        "API_sha256": "ec117380ee0711c138e7ef6c01a6fe0608b59432e15fec7e6adc812c67cafc0c"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0036",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、 报告期内公司从事的业务情况"
+          ],
+          "start_page": 10,
+          "end_page": 11
+        },
+        {
+          "section_id": "section-0040",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、 经营情况讨论与分析"
+          ],
+          "start_page": 11,
+          "end_page": 12
+        },
+        {
+          "section_id": "section-0042",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "4.74 分，华客评分 94.69 分，实现同比双提升"
+          ],
+          "start_page": 12,
+          "end_page": 14
+        },
+        {
+          "section_id": "section-0054",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "五、 报告期内主要经营情况"
+          ],
+          "start_page": 16,
+          "end_page": 17
+        },
+        {
+          "section_id": "section-0059",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分行业情况"
+          ],
+          "start_page": 17,
+          "end_page": 17
+        },
+        {
+          "section_id": "section-0060",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分产品情况"
+          ],
+          "start_page": 17,
+          "end_page": 18
+        },
+        {
+          "section_id": "section-0061",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分地区情况"
+          ],
+          "start_page": 18,
+          "end_page": 19
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-6a7bf0dc298fd5f82ca7a42f:workpaper:sections",
+          "request_hash": "4c5f8c9718858d702c105f7630cbbee09add7b7b79c6f8bc893bd97028abf434",
+          "response_hash": "85387e4b584cfe883434cbf0922046533b184621392314588d3a1b1920d97da4",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 22190,
+            "output_tokens": 7182,
+            "total_tokens": 29372
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-6a7bf0dc298fd5f82ca7a42f:workpaper:extract",
+          "request_hash": "5ee1c2cbf4d904b2089b14732b995fef9b5979f917aeb931367888e73b76b763",
+          "response_hash": "06d855831f367e91791bdc675e8e8fd2fba739c800ff130e168bd89d80846146",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 11682,
+            "output_tokens": 36939,
+            "total_tokens": 48621
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/002.json",
+          "source_characters": 14730,
+          "source_text_sha256": "c30968ff406fa8d3b4e9c9bcd919eaf4541561de520887780c33b184b0b3a991"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/003.json",
+          "source_characters": 14730,
+          "source_text_sha256": "c30968ff406fa8d3b4e9c9bcd919eaf4541561de520887780c33b184b0b3a991"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/004.json",
+          "source_characters": 14730,
+          "source_text_sha256": "c30968ff406fa8d3b4e9c9bcd919eaf4541561de520887780c33b184b0b3a991"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/005.json",
+          "source_characters": 14730,
+          "source_text_sha256": "c30968ff406fa8d3b4e9c9bcd919eaf4541561de520887780c33b184b0b3a991"
+        }
+      ]
+    },
+    {
+      "instrument_id": "601211.SH",
+      "first": {
+        "work_id": "bp-work-c178cc2366b04d1cfbb8dd27",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-c178cc2366b04d1cfbb8dd27.json",
+        "record_sha256": "ba1d9c4ded74817f2c2d43b9a40da7a16f3de557f879e9601a6bd4c50e4f683d",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/first-api.json",
+        "API_sha256": "f6f09dacb710667eb55eb686bedce4e87412cef38923aa15d8097913bd0476b9"
+      },
+      "automatic": {
+        "work_id": "bp-work-3a393c3bffe30cbb9812c208",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-3a393c3bffe30cbb9812c208.json",
+        "record_sha256": "00ad2776d843eaee802383396089f8c8c785828d9cb83bc51b94c734fe1bb24d",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/automatic-final-api.json",
+        "API_sha256": "5815dba7a3358751750931642796934ed1d9b50a2c6d3959d140a524f6526f66"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0046",
+          "section_path": [
+            "一、报告期内公司从事的业务情况"
+          ],
+          "start_page": 31,
+          "end_page": 32
+        },
+        {
+          "section_id": "section-0050",
+          "section_path": [
+            "管理层讨论与分析",
+            "1、财富管理业务"
+          ],
+          "start_page": 33,
+          "end_page": 37
+        },
+        {
+          "section_id": "section-0053",
+          "section_path": [
+            "管理层讨论与分析",
+            "2、投资银行业务"
+          ],
+          "start_page": 37,
+          "end_page": 38
+        },
+        {
+          "section_id": "section-0056",
+          "section_path": [
+            "管理层讨论与分析",
+            "3、机构与交易业务"
+          ],
+          "start_page": 39,
+          "end_page": 41
+        },
+        {
+          "section_id": "section-0062",
+          "section_path": [
+            "管理层讨论与分析",
+            "4、投资管理业务"
+          ],
+          "start_page": 42,
+          "end_page": 43
+        },
+        {
+          "section_id": "section-0068",
+          "section_path": [
+            "管理层讨论与分析",
+            "5、融资租赁业务"
+          ],
+          "start_page": 46,
+          "end_page": 46
+        },
+        {
+          "section_id": "section-0073",
+          "section_path": [
+            "管理层讨论与分析",
+            "1、利润表及现金流量表相关科目变动分析表"
+          ],
+          "start_page": 49,
+          "end_page": 50
+        },
+        {
+          "section_id": "section-0076",
+          "section_path": [
+            "主营业务分行业情况"
+          ],
+          "start_page": 50,
+          "end_page": 53
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-c178cc2366b04d1cfbb8dd27:workpaper:sections",
+          "request_hash": "ff3fa81de99c7db5638343014f0743912007113b7bb74d77690bf2fd3b5d76f4",
+          "response_hash": "6972810e8829de6e4e3ac1b5f33f95d96a36c496291d9c9cff0480360bb2436f",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 17148,
+            "output_tokens": 7227,
+            "total_tokens": 24375
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-c178cc2366b04d1cfbb8dd27:workpaper:extract",
+          "request_hash": "c0ad4e09b4d6a0771da22176c615b89bdb0727e3a615638cf5009b914daadde6",
+          "response_hash": "992dbcf3cfcc6b5fb9789de8fe14b934aabb60e38fd5a8a19ff9d28a33a3698b",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 12831,
+            "output_tokens": 25190,
+            "total_tokens": 38021
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/002.json",
+          "source_characters": 34792,
+          "source_text_sha256": "9dc96e22e550c9a06d9d9ba91cc80807d62a44345e8be3c4332db3b175485ede"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/003.json",
+          "source_characters": 34792,
+          "source_text_sha256": "9dc96e22e550c9a06d9d9ba91cc80807d62a44345e8be3c4332db3b175485ede"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/004.json",
+          "source_characters": 34792,
+          "source_text_sha256": "9dc96e22e550c9a06d9d9ba91cc80807d62a44345e8be3c4332db3b175485ede"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/005.json",
+          "source_characters": 34792,
+          "source_text_sha256": "9dc96e22e550c9a06d9d9ba91cc80807d62a44345e8be3c4332db3b175485ede"
+        }
+      ]
+    },
+    {
+      "instrument_id": "000066.SZ",
+      "first": {
+        "work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-47c6c56c1a88bab1aae11a3c.json",
+        "record_sha256": "01ee64dc6b44b3006f589bfc6d965b83f5e32da7d264d2b238a5222a870c8b24",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/first-api.json",
+        "API_sha256": "6c068a78b07cb14b7a8a74c8b8d29b7b1c16327536da96da49c5f2fdcb3b8cc0"
+      },
+      "automatic": {
+        "work_id": "bp-work-e77ec53a42124cfb5f321a42",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-e77ec53a42124cfb5f321a42.json",
+        "record_sha256": "69d0ebc1a3070e6717efff99de7a75b94ce9aef2977d9fb2329b47315a27a248",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/automatic-final-api.json",
+        "API_sha256": "cc503a5aea2fc974f1f0f8e1f7b163e29ad7cff0f12deb29946a95141dd86d51"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0017",
+          "section_path": [
+            "第三节管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "start_page": 10,
+          "end_page": 11
+        },
+        {
+          "section_id": "section-0036",
+          "section_path": [
+            "第三节管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "start_page": 14,
+          "end_page": 17
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-47c6c56c1a88bab1aae11a3c:workpaper:sections",
+          "request_hash": "3a109409f23ffcbbe32f6625082a76253c83b9e5a98417f24ab1848439301e94",
+          "response_hash": "88f94aef9200852bdf132fea99390a0b8a0ebfb8a9a02c0ce0a08464a7dc0f98",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 26299,
+            "output_tokens": 3560,
+            "total_tokens": 29859
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-47c6c56c1a88bab1aae11a3c:workpaper:extract",
+          "request_hash": "252bc5af641d8c63d207d698a10a7f45c3c311984a0ee7e5256129cb8fd27d6a",
+          "response_hash": "5e9a220d76a2d3ddf744a85dafbaa8438e127fea891fc6e41302b5dbdb2650bf",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 8508,
+            "output_tokens": 26452,
+            "total_tokens": 34960
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/002.json",
+          "source_characters": 11048,
+          "source_text_sha256": "22f4f9e67b661273f1bf6a4ecd2af2897bfe18571046d329ae6efbfaf37438ba"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/003.json",
+          "source_characters": 11048,
+          "source_text_sha256": "22f4f9e67b661273f1bf6a4ecd2af2897bfe18571046d329ae6efbfaf37438ba"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/004.json",
+          "source_characters": 11048,
+          "source_text_sha256": "22f4f9e67b661273f1bf6a4ecd2af2897bfe18571046d329ae6efbfaf37438ba"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/005.json",
+          "source_characters": 11048,
+          "source_text_sha256": "22f4f9e67b661273f1bf6a4ecd2af2897bfe18571046d329ae6efbfaf37438ba"
+        }
+      ]
+    },
+    {
+      "instrument_id": "920037.BJ",
+      "first": {
+        "work_id": "bp-work-0b5257271c3242c6e45fd77f",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-0b5257271c3242c6e45fd77f.json",
+        "record_sha256": "6fcd52c5f9121eee59d6893283ed8050e0e08af3f5465397b251405703e4ed3c",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/first-api.json",
+        "API_sha256": "ca9ef3264c2989cd8f83e5d04ab29f759536cacec944c9bd7a11ef25e081b736"
+      },
+      "automatic": {
+        "work_id": "bp-work-4d6e4710731624fbe1fcf083",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-4d6e4710731624fbe1fcf083.json",
+        "record_sha256": "7ab08b34e19db1fbc31b84b1ad5643819bcff044ec6b7b4b8a1ba9d48036fccf",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/automatic-final-api.json",
+        "API_sha256": "7121efadde02944bf2a3fcc5d94d2584d29cce5b2eaf12843926ae93c561434d"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0014",
+          "section_path": [
+            "第三节 会计数据和财务指标"
+          ],
+          "start_page": 10,
+          "end_page": 14
+        },
+        {
+          "section_id": "section-0027",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "一、 业务概要"
+          ],
+          "start_page": 14,
+          "end_page": 15
+        },
+        {
+          "section_id": "section-0032",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "二、 经营情况回顾"
+          ],
+          "start_page": 15,
+          "end_page": 18
+        },
+        {
+          "section_id": "section-0065",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "境外资产占比较高的情况"
+          ],
+          "start_page": 18,
+          "end_page": 24
+        },
+        {
+          "section_id": "section-0759",
+          "section_path": [
+            "第十一节 财务会计报告",
+            "五、合并财务报表项目注释",
+            "(二) 合并利润表项目注释",
+            "1. 营业收入/营业成本"
+          ],
+          "start_page": 140,
+          "end_page": 141
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-0b5257271c3242c6e45fd77f:workpaper:sections",
+          "request_hash": "611e378d1277c3428b51a0149171ad79b613c12312ab827eb571b59aa7f54ec8",
+          "response_hash": "b513bf55d10d101e1bb1cb8a0d55d0f94e84b80ca5ed3bceb78d277c219ab6aa",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 16906,
+            "output_tokens": 4654,
+            "total_tokens": 21560
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-0b5257271c3242c6e45fd77f:workpaper:extract",
+          "request_hash": "32e007d2e7b012595f0e396937d832bed6abdf9b0fd2629c817abe2f4924b900",
+          "response_hash": "59980a284b5e0f307537651b8f431def39789f6bd5d27728e6ceb040bbf0e84f",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 15736,
+            "output_tokens": 21480,
+            "total_tokens": 37216
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/002.json",
+          "source_characters": 34389,
+          "source_text_sha256": "7b1b571b6d49f0f578840cda867eedf5deaad6867bd91db36824e52ba9e3424c"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/003.json",
+          "source_characters": 34389,
+          "source_text_sha256": "7b1b571b6d49f0f578840cda867eedf5deaad6867bd91db36824e52ba9e3424c"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/004.json",
+          "source_characters": 34389,
+          "source_text_sha256": "7b1b571b6d49f0f578840cda867eedf5deaad6867bd91db36824e52ba9e3424c"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/005.json",
+          "source_characters": 34389,
+          "source_text_sha256": "7b1b571b6d49f0f578840cda867eedf5deaad6867bd91db36824e52ba9e3424c"
+        }
+      ]
+    },
+    {
+      "instrument_id": "301073.SZ",
+      "first": {
+        "work_id": "bp-work-40ff8f0354bd082359be58c1",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-40ff8f0354bd082359be58c1.json",
+        "record_sha256": "c56d390d841405173b3f6a6b9fbff9767ce9cf012b4047498f80c78f140e6c33",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/first-api.json",
+        "API_sha256": "8a3b4e1a2bd4c5cd169131c3d1ebf3c9a3cd07a6af4e5fa0d47b0116fb9f8359"
+      },
+      "automatic": {
+        "work_id": "bp-work-08206781c54f1214b1df4b1b",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-08206781c54f1214b1df4b1b.json",
+        "record_sha256": "eb2bae07400c679e0a21823c97938b28e8139c0c99e8c8906a211f2b1189d3cb",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/automatic-final-api.json",
+        "API_sha256": "74a263624b7920c6ac740c2f6faffd6c1ed172c160c4e08fc2527f141b93cabf"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0009",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "五、主要会计数据和财务指标"
+          ],
+          "start_page": 7,
+          "end_page": 7
+        },
+        {
+          "section_id": "section-0016",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "start_page": 10,
+          "end_page": 10
+        },
+        {
+          "section_id": "section-0023",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "start_page": 11,
+          "end_page": 15
+        },
+        {
+          "section_id": "section-0032",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "营业收入整体情况"
+          ],
+          "start_page": 15,
+          "end_page": 18
+        },
+        {
+          "section_id": "section-0068",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "九、主要控股参股公司分析"
+          ],
+          "start_page": 22,
+          "end_page": 27
+        },
+        {
+          "section_id": "section-0275",
+          "section_path": [
+            "第五节 重要事项",
+            "十七、其他重大事项的说明"
+          ],
+          "start_page": 97,
+          "end_page": 99
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-40ff8f0354bd082359be58c1:workpaper:sections",
+          "request_hash": "a53a40b6fbe11cb93c4aa5359f46b0e68e10f6cc25048c91766d40d8f9011c69",
+          "response_hash": "a1487e54f6d3110ffc3c76c8d00a090d13e66f0147142382c75694550679a0c5",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 16878,
+            "output_tokens": 5361,
+            "total_tokens": 22239
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-40ff8f0354bd082359be58c1:workpaper:extract",
+          "request_hash": "ed04ad3b823938b8729b32250babda49c953687030530b131818d164517a8abf",
+          "response_hash": "32bab0069fb17a13e70058e064f8c9f7c9318fb13b80ade4e4b7c72f325b8e07",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 17196,
+            "output_tokens": 33687,
+            "total_tokens": 50883
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/002.json",
+          "source_characters": 42774,
+          "source_text_sha256": "fa1a68ac3762ca13ce9a8c905cebd0ec027a775354e928f6daa4ec570f0a6c5c"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/003.json",
+          "source_characters": 42774,
+          "source_text_sha256": "fa1a68ac3762ca13ce9a8c905cebd0ec027a775354e928f6daa4ec570f0a6c5c"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/004.json",
+          "source_characters": 42774,
+          "source_text_sha256": "fa1a68ac3762ca13ce9a8c905cebd0ec027a775354e928f6daa4ec570f0a6c5c"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/005.json",
+          "source_characters": 42774,
+          "source_text_sha256": "fa1a68ac3762ca13ce9a8c905cebd0ec027a775354e928f6daa4ec570f0a6c5c"
+        }
+      ]
+    },
+    {
+      "instrument_id": "002423.SZ",
+      "first": {
+        "work_id": "bp-work-56ddbbbf10da38c8c50058e4",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-56ddbbbf10da38c8c50058e4.json",
+        "record_sha256": "6916125e41d1946eb067f933e025d6b08a6a84af7dd3f867e475d244eb1afe35",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/first-api.json",
+        "API_sha256": "0ad820a6d8fcf0d117c53f414336e4070aa7e15011b24dc81ddd753ef75c407c"
+      },
+      "automatic": {
+        "work_id": "bp-work-d85b6b746decf196fea38830",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-d85b6b746decf196fea38830.json",
+        "record_sha256": "b8c55970e9e80d9596c6c73a958fa46cc1b99e2e15e71f74153114cd89a040b5",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/automatic-final-api.json",
+        "API_sha256": "daa98f0fbe826ce35cca8d36e5ac0ab1e76242d082c25dc25e3cb4c423972253"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0017",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "六、主要会计数据和财务指标"
+          ],
+          "start_page": 8,
+          "end_page": 9
+        },
+        {
+          "section_id": "section-0025",
+          "section_path": [
+            "第三节 经理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "start_page": 11,
+          "end_page": 12
+        },
+        {
+          "section_id": "section-0073",
+          "section_path": [
+            "第三节 经理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "start_page": 16,
+          "end_page": 21
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-56ddbbbf10da38c8c50058e4:workpaper:sections",
+          "request_hash": "828596e560b1e8e430e2706317177a46aa1839b93446c5a645cb6c0a550b9dd0",
+          "response_hash": "90744379ea876e38c1415c831965a1b97b48999fe05f10a98032066831736a2a",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 13347,
+            "output_tokens": 2630,
+            "total_tokens": 15977
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-56ddbbbf10da38c8c50058e4:workpaper:extract",
+          "request_hash": "6136360361463d0b33b18c943ec28dc34d39443316991d0144325985c487c9be",
+          "response_hash": "5d0868bcca1d3a70b2a525310624fa1c4a97d250b3f1612c4ab8dc0c511ca10f",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 12321,
+            "output_tokens": 41764,
+            "total_tokens": 54085
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/002.json",
+          "source_characters": 18732,
+          "source_text_sha256": "ef006359ee7f47d7de63a2025815f16936f02cd8957e5bb4b5ed818199556a25"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/003.json",
+          "source_characters": 18732,
+          "source_text_sha256": "ef006359ee7f47d7de63a2025815f16936f02cd8957e5bb4b5ed818199556a25"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/004.json",
+          "source_characters": 18732,
+          "source_text_sha256": "ef006359ee7f47d7de63a2025815f16936f02cd8957e5bb4b5ed818199556a25"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/005.json",
+          "source_characters": 18732,
+          "source_text_sha256": "ef006359ee7f47d7de63a2025815f16936f02cd8957e5bb4b5ed818199556a25"
+        }
+      ]
+    },
+    {
+      "instrument_id": "600884.SH",
+      "first": {
+        "work_id": "bp-work-804f45d063364c65c5469cc0",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-804f45d063364c65c5469cc0.json",
+        "record_sha256": "433cd560513eb030c237c0ab05757b8c0b2cfed86479eba6866863917ef0d76b",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/first-api.json",
+        "API_sha256": "aab96c207af581ca69f1194e2fa7be574cd1e0cd2ac7f06138b6c407b5a83763"
+      },
+      "automatic": {
+        "work_id": "bp-work-32b200b6f16c55409046aaf4",
+        "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-32b200b6f16c55409046aaf4.json",
+        "record_sha256": "9712f78ef6f85fd9c355c94cce13467450c31184c8c5e82574bd03e25f23e2a5",
+        "API_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/automatic-final-api.json",
+        "API_sha256": "4543bf2d5dde8f28f61e9dafdddae9fa73b5ee82655fa3892ceebac320c0d924"
+      },
+      "selected_sections": [
+        {
+          "section_id": "section-0034",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "start_page": 10,
+          "end_page": 15
+        },
+        {
+          "section_id": "section-0070",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "start_page": 19,
+          "end_page": 22
+        },
+        {
+          "section_id": "section-0100",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "start_page": 26,
+          "end_page": 27
+        },
+        {
+          "section_id": "section-0105",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分行业情况"
+          ],
+          "start_page": 27,
+          "end_page": 27
+        },
+        {
+          "section_id": "section-0106",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分产品情况"
+          ],
+          "start_page": 27,
+          "end_page": 27
+        },
+        {
+          "section_id": "section-0107",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分地区情况"
+          ],
+          "start_page": 27,
+          "end_page": 28
+        },
+        {
+          "section_id": "section-0108",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分销售模式情况"
+          ],
+          "start_page": 28,
+          "end_page": 28
+        }
+      ],
+      "deferred_scope_pointer": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/first-api.json#/readings/0/reading_scope/unread_or_deferred",
+      "actual_selection_and_extraction": {
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-804f45d063364c65c5469cc0:workpaper:sections",
+          "request_hash": "983da5f6fb5c6368d946f726413e4b456365980543c6d5cf533dc943e5075f95",
+          "response_hash": "e0a6d33ad1d41f40e86cbbf33e30ee9e55f98c135e43f5d3411098fb4b096baa",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 20737,
+            "output_tokens": 5840,
+            "total_tokens": 26577
+          },
+          "scope_kind": "report_heading_index"
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-804f45d063364c65c5469cc0:workpaper:extract",
+          "request_hash": "a850ef1f04e9bfab324853e8ea48b715fa48431d5204f7b0b660e2c09bbd3728",
+          "response_hash": "80d15aa010dc5cae77b9ab485d148617f5979902c896728c7c9221d5bd38798b",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "reasoning_effort": "high",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 14136,
+            "output_tokens": 29078,
+            "total_tokens": 43214
+          },
+          "scope_kind": "selected_source_sections"
+        }
+      },
+      "source_characters_by_actual_wire": [
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/002.json",
+          "source_characters": 20275,
+          "source_text_sha256": "dbea1afb813ca0d66b5154f3d3ab019095a88eb451ed3ecdee8de1f6d7a42ab5"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/003.json",
+          "source_characters": 20275,
+          "source_text_sha256": "dbea1afb813ca0d66b5154f3d3ab019095a88eb451ed3ecdee8de1f6d7a42ab5"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/004.json",
+          "source_characters": 20275,
+          "source_text_sha256": "dbea1afb813ca0d66b5154f3d3ab019095a88eb451ed3ecdee8de1f6d7a42ab5"
+        },
+        {
+          "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/005.json",
+          "source_characters": 20275,
+          "source_text_sha256": "dbea1afb813ca0d66b5154f3d3ab019095a88eb451ed3ecdee8de1f6d7a42ab5"
+        }
+      ]
+    }
+  ],
+  "source_text_copies": 0,
+  "scope": "Compact source/model pointers only; actual wire/source is authoritative"
+}

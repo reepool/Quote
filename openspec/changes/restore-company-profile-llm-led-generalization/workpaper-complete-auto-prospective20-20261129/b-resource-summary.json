@@ -1,0 +1,2981 @@
+{
+  "task": "6.GA",
+  "companies": [
+    {
+      "instrument_id": "002475.SZ",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 155775,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/budget.json",
+      "ledger_sha256": "6f1f4175bb429a311c3b5587dd631f6f1e3d8801bb5bbee6def865f22735bdfd",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/001.json",
+          "sha256": "86ac2cf7eb8e70dbbea2d4dfa617195470788f4547055e0f66f521d22ffab4aa",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 22.818618233985035,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 25823,
+            "completion_tokens": 3596,
+            "total_tokens": 29419,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 3256
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 25311
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/002.json",
+          "sha256": "d232923467eed461b7a00eb3284576a5ccba15ce251b1504e8aab064d921f996",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 136.30082132900134,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 11813,
+            "completion_tokens": 23967,
+            "total_tokens": 35780,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 20474
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 7973
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/003.json",
+          "sha256": "d1d71de4cc2d0421e557bc135303433bb4f058c3c7c1405f1173482e848b2c48",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 434.89428637898527,
+          "provider_request_id": "96a084ac-e6f1-4f3c-929d-4168826750de, b447a26b-c8c1-43d4-a72d-8c34f9bf8f02",
+          "supplier_usage": {
+            "prompt_tokens": 18219,
+            "completion_tokens": 697,
+            "total_tokens": 56487,
+            "prompt_tokens_details": {
+              "text_tokens": 18219,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 37571,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 898681200
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/004.json",
+          "sha256": "75ecc3c4ce2884303e118e0dc01907d06fa0eb2854cc0c752ce62f5959976287",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 9.66489872301463,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 10076,
+            "completion_tokens": 1942,
+            "total_tokens": 12018,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1434
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 7900
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/wires/005.json",
+          "sha256": "c733370860e83a925ea3f026de3feccf1338af263b5f701c782ba8575e3f5e16",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 114.77007277001394,
+          "provider_request_id": "62fa238e-09dc-462e-8f44-629401312214, 0892bc84-12db-4e46-8016-d489e0ee1297",
+          "supplier_usage": {
+            "prompt_tokens": 11515,
+            "completion_tokens": 482,
+            "total_tokens": 22071,
+            "prompt_tokens_details": {
+              "text_tokens": 11515,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 10074,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 287769200
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002475.SZ/run/result.json"
+    },
+    {
+      "instrument_id": "600377.SH",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 267820,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/budget.json",
+      "ledger_sha256": "44df652e0bfcf7bb6d54cdfdafa9394676989866e18aca8cf5134b3399b6a9f3",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/001.json",
+          "sha256": "e8bd76d4ccef28c75e4a647c7ef3354ab1420bc8f95f686ae1972684b503324d",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 29.369965657999273,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 17234,
+            "completion_tokens": 4522,
+            "total_tokens": 21756,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 4258
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 16722
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/002.json",
+          "sha256": "873d4b37cf43f8a20f6ac4af4b54be9b5491468d82c69feba08a8750afa9897d",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 189.52946830299334,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 31604,
+            "completion_tokens": 34734,
+            "total_tokens": 66338,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 28674
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 27764
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/003.json",
+          "sha256": "4336d54efe39db8d0faf343fb5f1db6247d6f283e0ef1b9bf0fbfeb3feece34c",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 454.9812864070118,
+          "provider_request_id": "177f4a23-bb22-404a-909d-9830f8d5c9b1, 5592a250-1989-9d52-b121-bed312d4000e",
+          "supplier_usage": {
+            "prompt_tokens": 40631,
+            "completion_tokens": 2914,
+            "total_tokens": 80920,
+            "prompt_tokens_details": {
+              "text_tokens": 40631,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 4864
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 37375,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 1073380000
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/004.json",
+          "sha256": "ef1e4b2d16158ac495375c76979f7b5cbb3979dd4c228798ee728c113fd49839",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 66.84162981199916,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 31898,
+            "completion_tokens": 13635,
+            "total_tokens": 45533,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 11312
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 29722
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/005.json",
+          "sha256": "7af550494d8d0b70d7d097e00f6a9ba7a804ab11b46f2b27d8622f673a079388",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 189.47872506798012,
+          "provider_request_id": "bf52e1ca-3d37-4cdb-a120-209ed5cb1924, b9559cec-d909-4218-a148-a71f39762176",
+          "supplier_usage": {
+            "prompt_tokens": 37297,
+            "completion_tokens": 1080,
+            "total_tokens": 53273,
+            "prompt_tokens_details": {
+              "text_tokens": 37297,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 14896,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 573654800
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/result.json"
+    },
+    {
+      "instrument_id": "601398.SH",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 205288,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/budget.json",
+      "ledger_sha256": "f8db0a881a2eeb36224bab101ac755db040ec198a6189fe982c77ba58174502f",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/001.json",
+          "sha256": "01d8295f8fdeaba986b0e64eae0c21f3538cde406b5d6802abeaa2a168d70e65",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 38.4051540120272,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 18153,
+            "completion_tokens": 6083,
+            "total_tokens": 24236,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 5718
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 17641
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/002.json",
+          "sha256": "96277f610e2adc2aa81f9a035870db38b5ef6f0f90c858d7d465c66bde1e343a",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 145.45473123301053,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 22705,
+            "completion_tokens": 25429,
+            "total_tokens": 48134,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 21518
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 18865
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/003.json",
+          "sha256": "4441e2b6e96c570c0fab3aa7ce3732cf930e22064e419b434cb95ba5df884595",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 412.3960767649987,
+          "provider_request_id": "6642ba5f-92df-41d7-85a8-d031da63bc78, ac2020e1-8029-9dad-bdd5-55a5a451fb1f",
+          "supplier_usage": {
+            "prompt_tokens": 30174,
+            "completion_tokens": 1686,
+            "total_tokens": 65210,
+            "prompt_tokens_details": {
+              "text_tokens": 30174,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 33350,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 914042400
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/004.json",
+          "sha256": "af89e6da4d0f30c85d9950383c2c3ce35bdc0acbab833ed6445a6777833f6d4f",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 51.97839687101077,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 21349,
+            "completion_tokens": 10291,
+            "total_tokens": 31640,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 8864
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 19173
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/wires/005.json",
+          "sha256": "e744a0fb79ea2375e89e8a41d4ec5fa6da37d078270007dd741c21364475569f",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 124.38031383400084,
+          "provider_request_id": "1fb3e99f-beb4-4034-b5e0-96d9ac90b2cb, df03baee-f54a-42ec-9512-d1c3e68d03d8",
+          "supplier_usage": {
+            "prompt_tokens": 25828,
+            "completion_tokens": 869,
+            "total_tokens": 36068,
+            "prompt_tokens_details": {
+              "text_tokens": 25828,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 9371,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 378651200
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/result.json"
+    },
+    {
+      "instrument_id": "000100.SZ",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 177959,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/budget.json",
+      "ledger_sha256": "5a1186cde902eb506a1b2f0a607bb74f878565553cdc69e87f8711b1af297aec",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/001.json",
+          "sha256": "9f9e026a64d41416924ef92b8e7fbe4789a7277fa5987a575c1ba8a65f1c113d",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 49.12211578898132,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 14161,
+            "completion_tokens": 7938,
+            "total_tokens": 22099,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 7661
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 13649
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/002.json",
+          "sha256": "13804d550243c2cb3b0436b883da4741e19de94a73c4e692b45c405e8033a1f0",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 187.66569258499658,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 11951,
+            "completion_tokens": 36059,
+            "total_tokens": 48010,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 29385
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 8111
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/003.json",
+          "sha256": "92a2956f640a74715991691f572b4d484e1a0b2eff56350e36ae67804a7b3219",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 481.4587721689895,
+          "provider_request_id": "8b01bc86-3c7e-422c-8578-18bde5dc8647, d1e386bc-2c70-499b-9eeb-85cc07684707",
+          "supplier_usage": {
+            "prompt_tokens": 19423,
+            "completion_tokens": 1455,
+            "total_tokens": 62156,
+            "prompt_tokens_details": {
+              "text_tokens": 19423,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 4864
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 41278,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 979023200
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/004.json",
+          "sha256": "f66d5f91e3b157e26eb67f4f86672c074b9b428b02c936b54fe72bca24cb5115",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 82.56787651102059,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 10087,
+            "completion_tokens": 13838,
+            "total_tokens": 23925,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13189
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 7911
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/wires/005.json",
+          "sha256": "09e3e0d7c85846c99832de675e1ef8d65c70275742800397aae3407b5e123790",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 118.81276159500703,
+          "provider_request_id": "5a19d0da-4f9d-476f-aee7-0e1caec9bc79, 4e6c1f0d-c9ba-454a-9752-2e8acbdf217a",
+          "supplier_usage": {
+            "prompt_tokens": 11901,
+            "completion_tokens": 562,
+            "total_tokens": 21769,
+            "prompt_tokens_details": {
+              "text_tokens": 11901,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 9306,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 276358800
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/result.json"
+    },
+    {
+      "instrument_id": "600660.SH",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 132467,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/budget.json",
+      "ledger_sha256": "529db2f735c6c4ae0f283764d43f4d412dc6994e7ace576a755f1de6c4019332",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/001.json",
+          "sha256": "f561c3c69624b3d5de355b861c635875e0d8de1a2c0721ccec294c0a3b95895c",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 48.719320109987166,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 26092,
+            "completion_tokens": 7359,
+            "total_tokens": 33451,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 6985
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 25580
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/002.json",
+          "sha256": "ec35cb35b8faeedd858befd042e392d57aa6a107453153f5ed0e3ac4867bec01",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 114.08435227000155,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 9927,
+            "completion_tokens": 21127,
+            "total_tokens": 31054,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 16753
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 6087
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/003.json",
+          "sha256": "9e9e8d5dc95ca903da7dd337562ffa7c8ee66e2f52cfa70e30e033fb8e0be676",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 353.79433285898995,
+          "provider_request_id": "20beff6e-789e-4579-a21e-f88185fa121d, ad91e459-c44e-4b0f-b02c-31162cbb015e",
+          "supplier_usage": {
+            "prompt_tokens": 16944,
+            "completion_tokens": 723,
+            "total_tokens": 45481,
+            "prompt_tokens_details": {
+              "text_tokens": 16944,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 27814,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 691498800
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/004.json",
+          "sha256": "0b8609821fbe212cc856d2841280d43fbd394faeecdbff32cb6d17e4bc7a910f",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 12.446559926989721,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 7815,
+            "completion_tokens": 2976,
+            "total_tokens": 10791,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2592
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 5639
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/wires/005.json",
+          "sha256": "1da64f9df22a357117ae2175eb4b216bcde6191aaad83cc173d1412ba977651a",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 25.418848794011865,
+          "provider_request_id": "e943102a-b26b-47e1-a44b-65b430188fa2, 6e5dca87-c9a8-49da-99aa-85065cbefdf3",
+          "supplier_usage": {
+            "prompt_tokens": 8910,
+            "completion_tokens": 458,
+            "total_tokens": 11690,
+            "prompt_tokens_details": {
+              "text_tokens": 8910,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2322,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 111424800
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600660.SH/run/result.json"
+    },
+    {
+      "instrument_id": "603183.SH",
+      "started": true,
+      "budget": {
+        "physical_requests": 3,
+        "charged_tokens": 117807,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/budget.json",
+      "ledger_sha256": "402fcb824c72ed12b328634d712c3082bcf6c9805996ca3314a407b10792d292",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/wires/001.json",
+          "sha256": "aec168da685e634eabe631b8ac53e2f716dd5d8ffc035b035cfbbeabf23343e4",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 47.34118428098736,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 22005,
+            "completion_tokens": 7412,
+            "total_tokens": 29417,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 7041
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 21493
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/wires/002.json",
+          "sha256": "b93a9ca03787f0bca2cc7dbc526ac868f2a714a74fa673729b95611581d42951",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 194.54263138899114,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 10955,
+            "completion_tokens": 42922,
+            "total_tokens": 53877,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 36293
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 7115
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/wires/003.json",
+          "sha256": "9ce312383a631bb3299afe09556365a33929827705999d710072d79f073978f9",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 179.77285898700939,
+          "provider_request_id": "448042c9-e6a4-4605-9650-2438f4d736dc, 2e805029-87b2-4fe6-8de5-f75d16801aaf",
+          "supplier_usage": {
+            "prompt_tokens": 18177,
+            "completion_tokens": 109,
+            "total_tokens": 34513,
+            "prompt_tokens_details": {
+              "text_tokens": 18177,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 16227,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 450982800
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/603183.SH/run/result.json"
+    },
+    {
+      "instrument_id": "601818.SH",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 190690,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/budget.json",
+      "ledger_sha256": "3c1f6ef888c580fe89ee3f66b84d88ebf2fcbf45814b64dd717a83cb632d0270",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/001.json",
+          "sha256": "61f8f95232d15b1527149f3fafb2a5ccc7278dc14d51e3dc02effa614c23c847",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 54.52820886299014,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 16848,
+            "completion_tokens": 9949,
+            "total_tokens": 26797,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 9487
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 16336
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/002.json",
+          "sha256": "2f05a1067c20919c24c5ac92838c2ad68aaf51b7201c97a8248a9e86acea9499",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 170.7754420400015,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 22421,
+            "completion_tokens": 46961,
+            "total_tokens": 69382,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 40670
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 18581
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/003.json",
+          "sha256": "11f0e534e0bb578c8300a20d0644feae56f0e5fed734bf3f006700fd240491ae",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 196.12960493398714,
+          "provider_request_id": "ca142d7f-4696-4e91-ae62-7b24372d0ab6, 4b03026f-3492-487c-a0dd-50cf3c53ed6d",
+          "supplier_usage": {
+            "prompt_tokens": 30224,
+            "completion_tokens": 360,
+            "total_tokens": 48976,
+            "prompt_tokens_details": {
+              "text_tokens": 30224,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 18392,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 582188800
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/004.json",
+          "sha256": "e161d9fb0d2971c8742ab33fa10b4d43fbcede0385ca5c3756808fb5c9ad9f78",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 5.404820840980392,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 18906,
+            "completion_tokens": 1041,
+            "total_tokens": 19947,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 903
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 16730
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/wires/005.json",
+          "sha256": "390243a3d05c5c326b504d1314eeb4645bce284c393419a5a1c436b75265cc88",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 36.52544091400341,
+          "provider_request_id": "dc86110d-4242-4c24-8e72-5d3f182115ad, 4deca473-26ea-9008-9d0e-5a36504a0c2d",
+          "supplier_usage": {
+            "prompt_tokens": 22259,
+            "completion_tokens": 153,
+            "total_tokens": 25588,
+            "prompt_tokens_details": {
+              "text_tokens": 22259,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 2560
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 3176,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 206216800
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601818.SH/run/result.json"
+    },
+    {
+      "instrument_id": "600256.SH",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 167577,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/budget.json",
+      "ledger_sha256": "8eac0268063c8dae34313eb20394041ef60f5db150bf9c526bc345710cb24237",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/001.json",
+          "sha256": "c93cf3094b63feadebac6bc065a3f09ce79133059b2fb69d193b72b5b16bae7f",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 67.03251192299649,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 23914,
+            "completion_tokens": 13463,
+            "total_tokens": 37377,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13086
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 23402
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/002.json",
+          "sha256": "00e27c8f71f299325c37e0ece56bbbf35c2130d39d99dc5c473ba06f5ada7ee9",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 100.55647407501237,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 14422,
+            "completion_tokens": 25819,
+            "total_tokens": 40241,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 18732
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 10582
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/003.json",
+          "sha256": "832aa9afd74e3b7ddbd27323f35f6864ef5d0d4d166b9cb9c6782af46aabafa0",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 223.72620857399306,
+          "provider_request_id": "09ab4175-7823-4887-9815-9ea2a029a046, cb13ad86-4099-44f5-82e6-4562bd65b946",
+          "supplier_usage": {
+            "prompt_tokens": 21624,
+            "completion_tokens": 909,
+            "total_tokens": 41965,
+            "prompt_tokens_details": {
+              "text_tokens": 21624,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 19432,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 556124400
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/004.json",
+          "sha256": "39604d8ea3f7d5ae9b32bdaa05b0c4deb18eabf549e106818f7605e40e112388",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 53.51800272800028,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 12286,
+            "completion_tokens": 12245,
+            "total_tokens": 24531,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 11356
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 10110
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/wires/005.json",
+          "sha256": "1cf91861171618165f91e439f616e082552488acc482633bbf94088252597427",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 90.70310846800567,
+          "provider_request_id": "251c716d-a5c4-4663-96ec-c66ab3425908, 58e6076c-14b2-9c54-b7a9-0a6184ca6175",
+          "supplier_usage": {
+            "prompt_tokens": 14171,
+            "completion_tokens": 423,
+            "total_tokens": 23463,
+            "prompt_tokens_details": {
+              "text_tokens": 14171,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 2560
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 8869,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 272863600
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/result.json"
+    },
+    {
+      "instrument_id": "002241.SZ",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 119150,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/budget.json",
+      "ledger_sha256": "8e37468889edd3ee479a7928f04a77592bb8bd7e3094453917665f8e89ebfde9",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/001.json",
+          "sha256": "20d6b9fe7b322086b61b2c4959b864003771ef10460728bf6a6711a03880783a",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 27.9878808070207,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 18823,
+            "completion_tokens": 5804,
+            "total_tokens": 24627,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 5446
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 18311
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/002.json",
+          "sha256": "2cdd0d9883027010371b7a123fe1fb883ee24e9dbbc7dd41cdb5ff197137b9fa",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 89.233272493002,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 10468,
+            "completion_tokens": 21988,
+            "total_tokens": 32456,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 17435
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 6628
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/003.json",
+          "sha256": "f8802ad33f0b38dc0a72a5afbbe2f30df1908958b11c938278e2d792ccb6bd55",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 231.6643304080062,
+          "provider_request_id": "ddabdc20-4113-4244-9904-585757e645e1, 08b3e985-6351-422f-8593-cad7c51e7e59",
+          "supplier_usage": {
+            "prompt_tokens": 18197,
+            "completion_tokens": 539,
+            "total_tokens": 40725,
+            "prompt_tokens_details": {
+              "text_tokens": 18197,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 4864
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 21989,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 558504400
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/004.json",
+          "sha256": "c97cc4279e4326fbfd494bb46fc65fa09e6632b8ad14d53e0454b0e1a96b4df6",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 4.477049198001623,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 8488,
+            "completion_tokens": 519,
+            "total_tokens": 9007,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 163
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 6312
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/wires/005.json",
+          "sha256": "99e0018b779e5f1d7ca6053082ee706f5d26b9ca6639255c99925ae6915292e0",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 23.34264375298517,
+          "provider_request_id": "7982f5e5-378d-4f1e-8e38-6299d33f43ee, 3019d673-de7f-9771-a878-3bee6049320b",
+          "supplier_usage": {
+            "prompt_tokens": 9767,
+            "completion_tokens": 285,
+            "total_tokens": 12335,
+            "prompt_tokens_details": {
+              "text_tokens": 9767,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2283,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 112927600
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002241.SZ/run/result.json"
+    },
+    {
+      "instrument_id": "002120.SZ",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 163147,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/budget.json",
+      "ledger_sha256": "05d219d84ea5c3bbdbff6a00262d2b47b23f290c1aff9f8747c35240e79608a8",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/001.json",
+          "sha256": "c856f0f7608bc87078c78c1e3ff9994845fc1de2aec794c2e24b112df2faa193",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 19.551835694001056,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 22526,
+            "completion_tokens": 3884,
+            "total_tokens": 26410,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 3398
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 22014
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/002.json",
+          "sha256": "205c87ba4cac2bb484f5c56154562b81b885a62f1fd317ec8714353b6110e0b6",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 101.92130917799659,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 17326,
+            "completion_tokens": 26398,
+            "total_tokens": 43724,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 21254
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 13486
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/003.json",
+          "sha256": "498bcbcfb00e03dcd3bd6b67ab9a760e6f6071236d8a71ccdb0a86e99f37a120",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 291.32724123998196,
+          "provider_request_id": "eb4851d6-33dc-4dbb-abc6-9ad46a039627, b2af05df-0840-9d89-b461-610ab5d0f608",
+          "supplier_usage": {
+            "prompt_tokens": 24781,
+            "completion_tokens": 834,
+            "total_tokens": 52127,
+            "prompt_tokens_details": {
+              "text_tokens": 24781,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 4864
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 26512,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 701562800
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/004.json",
+          "sha256": "c55bd488a179e2a378f118a77c3498518d80280fb5699b5072e21c3565c39c42",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 11.94162395701278,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 14150,
+            "completion_tokens": 2006,
+            "total_tokens": 16156,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1777
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 11974
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/wires/005.json",
+          "sha256": "6985aad3c22c2a8f40bc2e54fef6c1636cd155e24d193c3fd12ad8cfaea8e25f",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 108.95358006600873,
+          "provider_request_id": "e1e5cb56-4fda-4d31-a822-24fe00eb191d, 1f652f91-aa16-4431-a4f0-b68929a7efb8",
+          "supplier_usage": {
+            "prompt_tokens": 16504,
+            "completion_tokens": 220,
+            "total_tokens": 24730,
+            "prompt_tokens_details": {
+              "text_tokens": 16504,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 2560
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 8006,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 266981600
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002120.SZ/run/result.json"
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 145850,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/budget.json",
+      "ledger_sha256": "17098f5b4080da4fc4e9799f9a9842a714eae20b4492afa37877a62c9fb5ab84",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/001.json",
+          "sha256": "5fb16dbbec8f22d43f10471efc4fa873e81ace1c7d36ad47974d60898b77375f",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 42.859730665019015,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 19591,
+            "completion_tokens": 7323,
+            "total_tokens": 26914,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 6952
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 19079
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/002.json",
+          "sha256": "e4b271a55973c849d96d5bf9ec8ffafd6b08e0a99b7cead110e8ec721a20e27d",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 95.32168791501317,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 9703,
+            "completion_tokens": 23760,
+            "total_tokens": 33463,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 18568,
+              "safety_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 5863
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/003.json",
+          "sha256": "840a611df3a9b0cf60f299d6a95c56cdc3545060e6501a950b2650ea6cc15f1f",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 343.11714069600566,
+          "provider_request_id": "75bdd87b-598b-4f41-bf7b-8040b6f2b31c, 795615f7-76b0-4195-859b-62fc35c81a02",
+          "supplier_usage": {
+            "prompt_tokens": 15370,
+            "completion_tokens": 1656,
+            "total_tokens": 44902,
+            "prompt_tokens_details": {
+              "text_tokens": 15370,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 4864
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 27876,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 682162400
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/004.json",
+          "sha256": "8621367a736bc8d1f80e5dac6b7e73b0b7c6830d26a102549b54e45aab6bd99d",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 41.08183082198957,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 8498,
+            "completion_tokens": 10273,
+            "total_tokens": 18771,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 8821
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 6322
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/wires/005.json",
+          "sha256": "81269f452b7e8e7bd959c1a446a84f4d93bc2784d14d998cfe0e98d85143ea7e",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 122.58256304400857,
+          "provider_request_id": "9c4f8016-6235-4daa-b3b9-97932c96ac74, 59e266ff-f9b4-9791-8cb1-ac2565ea3818",
+          "supplier_usage": {
+            "prompt_tokens": 10129,
+            "completion_tokens": 383,
+            "total_tokens": 21800,
+            "prompt_tokens_details": {
+              "text_tokens": 10129,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 11288,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 301090400
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/300059.SZ/run/result.json"
+    },
+    {
+      "instrument_id": "000963.SZ",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 196944,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/budget.json",
+      "ledger_sha256": "f7902f68f93888753238d18c86a1135e3bce6e299b6c9554d5fa6420159a9693",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/001.json",
+          "sha256": "43affa91aa2d47bdf8a98e67749af434c088d2d7a776816d6a24d407cb37ad69",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 25.080104971013498,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 21580,
+            "completion_tokens": 4384,
+            "total_tokens": 25964,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 4106
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 21068
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/002.json",
+          "sha256": "4d216eaae691c61e9ad47aec80c2d1565dcdb73f07f744f9aac7a22bd62f7804",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 155.4952994719788,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 16579,
+            "completion_tokens": 36417,
+            "total_tokens": 52996,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 31550
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 12739
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/003.json",
+          "sha256": "c23f0578135ef3e2c57dc0276047b51660fd511858c5f28889ed4b166f9e670a",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 456.28158979298314,
+          "provider_request_id": "3580eb2b-282b-4f01-a067-4878ecfd7d70, 23ff2e2f-67ff-93f2-bf11-12b249192803",
+          "supplier_usage": {
+            "prompt_tokens": 25677,
+            "completion_tokens": 1281,
+            "total_tokens": 64680,
+            "prompt_tokens_details": {
+              "text_tokens": 25677,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 37722,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 964389600
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/004.json",
+          "sha256": "c5cd71cbfac1924955d8758f78483b9911de314e93f4e28cf9ef884c3dffe686",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 37.25511414298671,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 15160,
+            "completion_tokens": 5440,
+            "total_tokens": 20600,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 4821
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 12984
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/wires/005.json",
+          "sha256": "142c4ff9eff64cb4b0d94a40bef242b7999317ff588f64e250e8b71d695de653",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 166.4694410439988,
+          "provider_request_id": "49cd0711-a580-49c3-9055-35037db8bd5c, 93c91b15-5ae1-4038-83f9-66ea8c0d3476",
+          "supplier_usage": {
+            "prompt_tokens": 17343,
+            "completion_tokens": 427,
+            "total_tokens": 32704,
+            "prompt_tokens_details": {
+              "text_tokens": 17343,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 2560
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 14934,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 418240800
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000963.SZ/run/result.json"
+    },
+    {
+      "instrument_id": "920018.BJ",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 161595,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/budget.json",
+      "ledger_sha256": "9778a511cef37268fecc86f70f1d3e04b606374bcead3ab6af726f07682e30b3",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/001.json",
+          "sha256": "6497668292edd2ac8c129b2b66e885f7783a5d2f06e1a63dec6bf8be45304bae",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 35.16131414700067,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 16769,
+            "completion_tokens": 6109,
+            "total_tokens": 22878,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 5809
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 16257
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/002.json",
+          "sha256": "af5f3f5722941827bedcca1b4ec28966654e171d6af3689c89332d9e15c4e403",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 100.59512524897582,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 20512,
+            "completion_tokens": 25190,
+            "total_tokens": 45702,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 19815
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 16672
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/003.json",
+          "sha256": "ce508ca917f8ab8173501ded9781696970f2579c64eb8075c0c17f1dc0134aec",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 252.1383145810105,
+          "provider_request_id": "5325ef15-d806-4588-bbbd-5b5d77ef4094, 72b07871-13b6-441b-b2f9-6912325e0e1c",
+          "supplier_usage": {
+            "prompt_tokens": 28435,
+            "completion_tokens": 287,
+            "total_tokens": 50422,
+            "prompt_tokens_details": {
+              "text_tokens": 28435,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 4864
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 21700,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 617086400
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/004.json",
+          "sha256": "20320c1de48d1cff3435545938af28951f28a714fbeaf6033f42bdaf65f1fdd7",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 6.499195957003394,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 17703,
+            "completion_tokens": 621,
+            "total_tokens": 18324,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 522
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 15527
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/wires/005.json",
+          "sha256": "a013be071a51beb404ff0f0257b99b4794ae76b1fe6aa787accae092024a01fb",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 40.686793312983355,
+          "provider_request_id": "c838b9a5-e82d-4325-ac4f-cc59b8ecbca5, 4f36a869-3d04-45b0-82b5-7cf36d33ae35",
+          "supplier_usage": {
+            "prompt_tokens": 20706,
+            "completion_tokens": 191,
+            "total_tokens": 24269,
+            "prompt_tokens_details": {
+              "text_tokens": 20706,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 3372,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 207610800
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920018.BJ/run/result.json"
+    },
+    {
+      "instrument_id": "601007.SH",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 182903,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/budget.json",
+      "ledger_sha256": "7da8ec9600756c26d0aedc8ea43b9b2e053292b5f4f6b86765f7b9b5d3471e1a",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/001.json",
+          "sha256": "3770948220aca4d650239a293413c3c9e30800c70e71b57de6384530fe83012c",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 30.13206814500154,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 22190,
+            "completion_tokens": 7182,
+            "total_tokens": 29372,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 6806
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 21678
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/002.json",
+          "sha256": "4037bdd17c93a1c3f7aee64845cd18b6c32c99d8357729b455351d18ae3ea67b",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 130.431333799992,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 11682,
+            "completion_tokens": 36939,
+            "total_tokens": 48621,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 30601
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 7842
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/003.json",
+          "sha256": "95137649389f4ce955922762d553ebe50525afac1a05895df23f2252d839f05c",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 627.2224445919855,
+          "provider_request_id": "1097593c-ec0f-4532-bd79-41e8e267c726, dc5c82c2-b4be-46e5-9819-2f2f586960ef",
+          "supplier_usage": {
+            "prompt_tokens": 16805,
+            "completion_tokens": 2259,
+            "total_tokens": 63439,
+            "prompt_tokens_details": {
+              "text_tokens": 16805,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 4864
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 44375,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 1040801200
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/004.json",
+          "sha256": "cf7ba4768f4c30045deeabe378337f38338b52cca260f79fd1b4831adc099c09",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 15.418233988981228,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 10571,
+            "completion_tokens": 4596,
+            "total_tokens": 15167,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2458
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 8395
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/wires/005.json",
+          "sha256": "0e2763c58d754421a877f97c4649144470c253d4995934ab60c258fe4e072384",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 181.88555385998916,
+          "provider_request_id": "abb86c35-2dfd-4f63-9b67-b3c8a60f699c, 058e18f6-bec1-44b3-8661-6b93c5f6f781",
+          "supplier_usage": {
+            "prompt_tokens": 12036,
+            "completion_tokens": 656,
+            "total_tokens": 26304,
+            "prompt_tokens_details": {
+              "text_tokens": 12036,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13612,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 367036800
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601007.SH/run/result.json"
+    },
+    {
+      "instrument_id": "601211.SH",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 142875,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/budget.json",
+      "ledger_sha256": "97e0a92c8fc6dbf6bd026e3fc5a99d2ea9ba14ec0e6c8a55bbfea5bb3fb5490b",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/001.json",
+          "sha256": "44d3051aac6c071235ba4adecfa1fc870dcfb72e7790700665861b0875d4b3aa",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 29.44826931800344,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 17148,
+            "completion_tokens": 7227,
+            "total_tokens": 24375,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 6961
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 16636
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/002.json",
+          "sha256": "2cc37be8d66786fe54725c5d65dfa42f74f7aedffc72e8a70dd20e8473f4fca1",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 88.96832978900056,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 12831,
+            "completion_tokens": 25190,
+            "total_tokens": 38021,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 18911
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 8991
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/003.json",
+          "sha256": "76a0611097126b41b6677ce81c400d2ec25e4b1bcfd68987cf0a4ced7ffa847e",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 350.90192890999606,
+          "provider_request_id": "6dfffed4-2a40-4a60-a32a-3d4a2177c088, 6ec62d49-bb7a-942f-9778-c2f32677dd91",
+          "supplier_usage": {
+            "prompt_tokens": 20467,
+            "completion_tokens": 960,
+            "total_tokens": 46812,
+            "prompt_tokens_details": {
+              "text_tokens": 20467,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 25385,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 670738400
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/004.json",
+          "sha256": "d3530f61552066c6e214ff208e8ff621c1547cfef4d6b35bfaddb0f4bbae594d",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 11.943147189012961,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 10464,
+            "completion_tokens": 2965,
+            "total_tokens": 13429,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2482
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 8288
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/wires/005.json",
+          "sha256": "6d526cfe75837cc6448190ce3e97f6431276d22a6ecea3a85ed1828fde00cbd3",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 103.9611798869737,
+          "provider_request_id": "d3127d9b-e668-496a-946d-7cdd977b8d79, f89b3183-f0ac-943b-a5af-130e3dd51b88",
+          "supplier_usage": {
+            "prompt_tokens": 12110,
+            "completion_tokens": 162,
+            "total_tokens": 20238,
+            "prompt_tokens_details": {
+              "text_tokens": 12110,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 2560
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 7966,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 235103200
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601211.SH/run/result.json"
+    },
+    {
+      "instrument_id": "000066.SZ",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 140985,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/budget.json",
+      "ledger_sha256": "eeb2b03f53162908e12fbd618b73662606f6364b379d3016b74d50b455c486d0",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/001.json",
+          "sha256": "f6697616cf542742a345988952d649100ef25d6603d0272c62ec2277d64d3c53",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 15.73772862899932,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 26299,
+            "completion_tokens": 3560,
+            "total_tokens": 29859,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 3307
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 25787
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/002.json",
+          "sha256": "36867d2401e0438f112eb69cc322a9ac0f391f8616323bef953f46eb3c9d3b79",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 92.63282589198207,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 8508,
+            "completion_tokens": 26452,
+            "total_tokens": 34960,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 18687
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 4668
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/003.json",
+          "sha256": "95689ffccb90f95f54914c2fb969cd315bec2c0a217013d58a07d433c83894aa",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 398.88102230001823,
+          "provider_request_id": "219d7e52-42a1-441d-aedd-31a7c84b51ca, e9e615dc-10d3-9ba2-86fa-c4287967207d",
+          "supplier_usage": {
+            "prompt_tokens": 16791,
+            "completion_tokens": 672,
+            "total_tokens": 47000,
+            "prompt_tokens_details": {
+              "text_tokens": 16791,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 4864
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 29537,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 705636000
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/004.json",
+          "sha256": "5df8d8e90a6628db7e782eb452b66cf22e3b45c754b155cd4bf687b4ec16679a",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 12.125449907995062,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 7105,
+            "completion_tokens": 2406,
+            "total_tokens": 9511,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2108
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 4929
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/wires/005.json",
+          "sha256": "cb4fd34c547cc4526ba037e669788aa251c5b37d3da008dde70159ef84da890c",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 137.5707604069903,
+          "provider_request_id": "303b7ba8-0bda-4eeb-bfb0-22ad572753ad, b1232f2b-3434-93f2-b66e-c5d8e9a2343f",
+          "supplier_usage": {
+            "prompt_tokens": 8155,
+            "completion_tokens": 436,
+            "total_tokens": 19655,
+            "prompt_tokens_details": {
+              "text_tokens": 8155,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 11064,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 284178800
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/result.json"
+    },
+    {
+      "instrument_id": "920037.BJ",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 140864,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/budget.json",
+      "ledger_sha256": "da5667657d2d832d02faaee48bc410fb92a5e93299760a8695c87b06ad722269",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/001.json",
+          "sha256": "773875f5901bd96a847bb0ade8ba82e5c87c53ef70843fd60c32b236c3ba7d44",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 20.70829102100106,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 16906,
+            "completion_tokens": 4654,
+            "total_tokens": 21560,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 4409
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 16394
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/002.json",
+          "sha256": "f53a1330be0ac0ba1e714a463f283c36200d16ba08e512b85857d4b03155ef9e",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 78.24264507801854,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 15736,
+            "completion_tokens": 21480,
+            "total_tokens": 37216,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 17251
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 11896
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/003.json",
+          "sha256": "99b83ddaceabb1384a6fc1ed2c72ff2748ecda4e02154b8ddd26b778da2b99e7",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 324.99952742102323,
+          "provider_request_id": "317fd2ed-5e45-42f6-bb12-482315244bf2, 42ab1944-09a9-41d9-917b-ec74f941b8f5",
+          "supplier_usage": {
+            "prompt_tokens": 23754,
+            "completion_tokens": 315,
+            "total_tokens": 47708,
+            "prompt_tokens_details": {
+              "text_tokens": 23754,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 4864
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 23639,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 625382400
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/004.json",
+          "sha256": "d416b74c4a4dd87131eb2d2043d6139e61c877bc1c28d3f421762b18d30cb52b",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 4.459962903987616,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 13336,
+            "completion_tokens": 559,
+            "total_tokens": 13895,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 448
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 11160
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/wires/005.json",
+          "sha256": "34c326a2950fb02abdbd1b1b748b49e8fff19822400c04559e29bfed104acff4",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 58.58802690100856,
+          "provider_request_id": "3c7030cb-adde-46a4-92a9-fa20170e1961, d6b68be6-d68e-478e-b572-2db7cc6e1bfc",
+          "supplier_usage": {
+            "prompt_tokens": 15614,
+            "completion_tokens": 196,
+            "total_tokens": 20485,
+            "prompt_tokens_details": {
+              "text_tokens": 15614,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 2560
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 4675,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 192487600
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/920037.BJ/run/result.json"
+    },
+    {
+      "instrument_id": "301073.SZ",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 187671,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/budget.json",
+      "ledger_sha256": "08811c607d5db1a99ec385b9ecbe36fe45396fca23946a6d627de9aeaf506fc3",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/001.json",
+          "sha256": "72f61782783ece3ae68f8d14349e9ffd6978c15034e4755ee3128b55d6a15706",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 28.3569741990068,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 16878,
+            "completion_tokens": 5361,
+            "total_tokens": 22239,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 4989
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 16366
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/002.json",
+          "sha256": "c70402f45856390930f431abbc92fb820d2a3085e8d9a235128a5786ab940185",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 141.87675314198714,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 17196,
+            "completion_tokens": 33687,
+            "total_tokens": 50883,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 27365
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 13356
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/003.json",
+          "sha256": "f965ec1417b06899e2ebb4c420e9323a3fefca34f0d834c011437914bc4152ef",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 428.3003414910054,
+          "provider_request_id": "47a64220-d1d6-4991-9217-4dcc8a3df78b, a0a8c965-df2b-93ea-a8b5-7d2737230e5e",
+          "supplier_usage": {
+            "prompt_tokens": 25367,
+            "completion_tokens": 1329,
+            "total_tokens": 63390,
+            "prompt_tokens_details": {
+              "text_tokens": 25367,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 4864
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 36694,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 923358400
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/004.json",
+          "sha256": "b99f3f1ee835a95b6e2c44a10254b72c6abaf645db14cc4fadd37b4535d1d61a",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 40.13946056799614,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 14787,
+            "completion_tokens": 8141,
+            "total_tokens": 22928,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 7633
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 12611
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/wires/005.json",
+          "sha256": "83da1289b39549a13b12efa01a0faa0ca3d4223c3d07c72b2cb32e150b320d75",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 101.2585862489941,
+          "provider_request_id": "5a749cee-9dfd-4b47-b277-d47fcf0e4925, 205e825d-af4e-9a3f-8896-3e7be8bcf25f",
+          "supplier_usage": {
+            "prompt_tokens": 17520,
+            "completion_tokens": 379,
+            "total_tokens": 28231,
+            "prompt_tokens_details": {
+              "text_tokens": 17520,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 2560
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 10332,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 324584400
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/301073.SZ/run/result.json"
+    },
+    {
+      "instrument_id": "002423.SZ",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 155792,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/budget.json",
+      "ledger_sha256": "3ccae6a8dc98e1ad42c1d606ac1bccc1de5ba009d5f9784b3e445a3cf6150071",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/001.json",
+          "sha256": "7e47c8a64b001722dfd2d3a44cde2d39601bc630af0c2f2a5ae5e2c4a6327803",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 16.169264216994634,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 13347,
+            "completion_tokens": 2630,
+            "total_tokens": 15977,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2395
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 12835
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/002.json",
+          "sha256": "f019908f5e0ec287aa6e7d43c6387d5eb0d4bdc100a977f6cdae7dfcb6c0b61c",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 184.35531083401293,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 12321,
+            "completion_tokens": 41764,
+            "total_tokens": 54085,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 33713
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 8481
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/003.json",
+          "sha256": "b7a912f795fefd0b93e6bb41bae83f9b371374b59cfcf5bf5cb165def3e93cf3",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 396.2599458019831,
+          "provider_request_id": "1d2fbc54-7869-4c0b-a6e7-acdf9fbeed8f, 5b9e80dc-6af9-9a15-a138-fe50d5efaf77",
+          "supplier_usage": {
+            "prompt_tokens": 20723,
+            "completion_tokens": 1268,
+            "total_tokens": 59317,
+            "prompt_tokens_details": {
+              "text_tokens": 20723,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 37326,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 922358800
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/004.json",
+          "sha256": "7fa30ed7c6578bc8409197397aa7a9fa2d98f8446bd7e07a12dfe58952aaba3a",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 15.394129855005303,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 10328,
+            "completion_tokens": 1215,
+            "total_tokens": 11543,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1009
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 8152
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/wires/005.json",
+          "sha256": "a84dad78412597fb28ee73db45b7a711713fdb6c454c650a5c8d77c455b40fc3",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 24.55663075001212,
+          "provider_request_id": "8d6a5b2d-b444-45d8-a189-fa0af1eb9ea3, 60293bc5-3b5b-9649-ab2e-b91e5698a1d3",
+          "supplier_usage": {
+            "prompt_tokens": 11948,
+            "completion_tokens": 210,
+            "total_tokens": 14870,
+            "prompt_tokens_details": {
+              "text_tokens": 11948,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2712,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 134980000
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/002423.SZ/run/result.json"
+    },
+    {
+      "instrument_id": "600884.SH",
+      "started": true,
+      "budget": {
+        "physical_requests": 5,
+        "charged_tokens": 171939,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "billing_mode": "development_unpriced",
+        "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+        "stopped_reason": null,
+        "denied_request": null
+      },
+      "ledger_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/budget.json",
+      "ledger_sha256": "7e539933983b3da4b32d369e3a4284be1e6ab9041f0b09d870174e284eb28957",
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/001.json",
+          "sha256": "b3b3f6b163927bcd7992738ef81283b3d2e4ad169cd99ec27551e0abe52abf31",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 30.71190572399064,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 20737,
+            "completion_tokens": 5840,
+            "total_tokens": 26577,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 5416
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 20225
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/002.json",
+          "sha256": "562024e20b9c33174d63f9400a5ba63fd4556916b2aeded0c9cba781f76a2e78",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 142.7507770890079,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 14136,
+            "completion_tokens": 29078,
+            "total_tokens": 43214,
+            "prompt_tokens_details": {
+              "cached_tokens": 3840
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 23392
+            },
+            "prompt_cache_hit_tokens": 3840,
+            "prompt_cache_miss_tokens": 10296
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/003.json",
+          "sha256": "610e58cc5fa2a0425a3108d26f35434402a658623b94505c7cbce1a45c1436f8",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 276.0520618779992,
+          "provider_request_id": "411d2236-1017-4073-9ecb-a45e65777299, 3cd30084-433a-91fd-99b0-fd7a75db0f93",
+          "supplier_usage": {
+            "prompt_tokens": 19438,
+            "completion_tokens": 1773,
+            "total_tokens": 46128,
+            "prompt_tokens_details": {
+              "text_tokens": 19438,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 24917,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 670779200
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/004.json",
+          "sha256": "8948fb401567a3cd720b8027a9ce5295920007b01841914bb09e0c28376604f2",
+          "host": "api.deepseek.com",
+          "actual_request_model": "deepseek-flash",
+          "physical_timeout_seconds": 600,
+          "status_code": 200,
+          "elapsed_seconds": 55.99270830000751,
+          "provider_request_id": null,
+          "supplier_usage": {
+            "prompt_tokens": 12570,
+            "completion_tokens": 12326,
+            "total_tokens": 24896,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 10268
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 10394
+          },
+          "error_type": null
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/wires/005.json",
+          "sha256": "d5954594529b9f753c4f0f0bcbc33756f7d334e2450abae5a73cf65c9046f9e5",
+          "host": "scorpio.reepool.com",
+          "actual_request_model": "grok-4.7",
+          "physical_timeout_seconds": 1200,
+          "status_code": 200,
+          "elapsed_seconds": 133.43310142098926,
+          "provider_request_id": "c58d3f91-b9e5-444e-945a-51f6eb091351, f4863390-cd3b-95d6-b88d-61f5d6aff07b",
+          "supplier_usage": {
+            "prompt_tokens": 16059,
+            "completion_tokens": 976,
+            "total_tokens": 31124,
+            "prompt_tokens_details": {
+              "text_tokens": 16059,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 2560
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 14089,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 403471200
+          },
+          "error_type": null
+        }
+      ],
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/result.json"
+    }
+  ],
+  "fixed_denominator": 20,
+  "unstarted": [],
+  "physical_requests": 98,
+  "conservative_ledger": 3325098,
+  "wall_seconds": 4066.1865794479963,
+  "source_idle_wait_seconds": 0.0,
+  "business_seconds": 4066.18658081998,
+  "fees": "unknown unless original per-attempt prices exist",
+  "automatic_quality": "A independent source assessment required; no B semantic scoring"
+}

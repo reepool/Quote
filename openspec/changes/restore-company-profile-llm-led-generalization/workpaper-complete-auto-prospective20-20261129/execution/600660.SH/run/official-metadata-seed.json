@@ -1,0 +1,12 @@
+{
+  "instrument_id": "600660.SH",
+  "asset_id": "asset_7b4d9dbce1e26ef6557353c33672d89d",
+  "document_version": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+  "frontier_status": "pending",
+  "metadata_only": true,
+  "frozen_asset_id": "asset_7b4d9dbce1e26ef6557353c33672d89d",
+  "resolved_asset_id": "asset_7b4d9dbce1e26ef6557353c33672d89d",
+  "same_document_asset_alias": false,
+  "binding_basis": "exact stock/fiscal_year/report_period/announcement/published_at/document_hash",
+  "owner": "register_business_profile_shared_annual_report_asset"
+}

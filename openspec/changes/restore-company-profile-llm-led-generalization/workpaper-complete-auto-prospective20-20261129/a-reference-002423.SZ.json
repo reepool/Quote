@@ -1,0 +1,36 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "002423.SZ",
+  "document_version": "07f4afd5641e649a4aa198e8b1aa97ae56168ffc9b9149611d299662b86fb02a",
+  "report": {"content_hash": "07f4afd5641e649a4aa198e8b1aa97ae56168ffc9b9149611d299662b86fb02a", "report_period": "2025-12-31", "published_at": "2026-04-23T16:00:00+00:00", "source": "cninfo", "source_announcement_id": "1225160821"},
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/07/07f4afd5641e649a4aa198e8b1aa97ae56168ffc9b9149611d299662b86fb02a.pdf",
+  "pdf_sha256": "07f4afd5641e649a4aa198e8b1aa97ae56168ffc9b9149611d299662b86fb02a",
+  "source_sections_and_physical_pages": [
+    {"section": "董事长致辞、重要提示和目录", "physical_pages": [2,3,4,5], "purpose": "目录先行；本PDF物理与印刷页同号。"},
+    {"section": "第三节一主要业务、四主营业务概述和寿险/期货/信托经营、收入成本表", "physical_pages": [11,12,13,16,17,18,19,20], "purpose": "金融控股服务体系与三主业，风险管理含基差贸易，不以保险标签代全部业务。"},
+    {"section": "合并和母公司利润表；重要会计政策变更；合并范围和子公司构成", "physical_pages": [83,84,137,185,186], "purpose": "合并收入/单体/保费统计区分，新保险准则及中英人寿50%间接持股仍纳合并的原文事实。"}
+  ],
+  "core_conditions": [
+    {"condition_id": "C1", "question": "公司做什么？", "expected_source_answer": "中粮资本是立足中粮农粮食品产业链、同时服务更广客户的控股型产业金融平台；通过中英人寿、中粮期货、中粮信托及产业基金/资本科技等提供财富、资产、风险管理和供应链金融服务。不能描述为独立保险集团，也不能把中粮集团粮油生产/贸易全部写成上市公司的主业。", "source_sections": ["第三节一主要业务及二行业情况起始", "四主营业务概述"], "physical_pages": [11,12,16,17]},
+    {"condition_id": "C2", "question": "主要产品服务和全部实质主板块是什么？", "expected_source_answer": "主要收入行业为保险75.02%、期货10.83%、信托13.65%。寿险含传统/年金/健康/意外、分红/万能等保险保障财富服务；期货含境内外经纪交易结算交割、风险管理（基差贸易、场外期权/互换/做市、保险+期货）、资产管理；信托含资产管理和资产服务信托、家族家庭/财富传承、标准化投资及供应链金融。主要业务章还明示农业产业基金和金融科技供应链平台，作为服务体系纳入考虑；无需穷举全部子产品。", "source_sections": ["第三节一主要业务", "四寿险、期货、信托业务", "营业总收入构成"], "physical_pages": [11,12,17,18,19,20]},
+    {"condition_id": "C3", "question": "主要如何变现，承担什么经营角色？", "expected_source_answer": "集团通过保险服务、持有资产的利息、期货/信托等手续费佣金及其他业务收入变现，另有证券/股权投资收益等利润来源。寿险保费是业务统计，2025中英人寿原保险保费255.48亿元不能代替合并保险服务收入51.2801521698亿元或保险板块营业总收入71.9780533179亿元。风险管理存在真实基差贸易/场外服务角色，不能全简化为经纪手续费；客户受托/管理资产不是公司营收。2025集团营业总收入95.9427127759亿元，母公司单体收入另列，不能混同。", "source_sections": ["风险管理服务体系", "寿险/期货/信托业务", "营业总收入构成", "合并及母公司利润表"], "physical_pages": [12,17,18,19,20,83,84]}
+  ],
+  "important_numbers": [
+    {"metric": "营业总收入", "source_value": "9,594,271,277.59", "source_unit": "元", "period": "2025年度", "subject": "集团合并", "physical_pages": [20,83]},
+    {"metric": "保险业务营业总收入", "source_value": "7,197,805,331.79", "source_unit": "元", "period": "2025年度", "subject": "分行业保险业务", "source_share": "75.02%", "physical_pages": [20]},
+    {"metric": "期货业务营业总收入", "source_value": "1,038,757,596.59", "source_unit": "元", "period": "2025年度", "subject": "分行业期货业务", "source_share": "10.83%", "physical_pages": [20]},
+    {"metric": "信托业务营业总收入", "source_value": "1,309,854,843.93", "source_unit": "元", "period": "2025年度", "subject": "分行业信托业务", "source_share": "13.65%", "physical_pages": [20]},
+    {"metric": "其他业务营业总收入（行业分类）", "source_value": "47,853,505.28", "source_unit": "元", "period": "2025年度", "subject": "分行业其他", "source_share": "0.50%", "physical_pages": [20]},
+    {"metric": "保险服务收入", "source_value": "5,128,015,216.98", "source_unit": "元", "period": "2025年度", "subject": "集团合并收入科目", "source_share": "53.45%", "physical_pages": [20,83], "qualification": "非原保费收入；非保险板块全部收入。"},
+    {"metric": "利息收入", "source_value": "2,647,607,273.39", "source_unit": "元", "period": "2025年度", "subject": "集团合并收入科目", "physical_pages": [20,83], "qualification": "原表为毛利息收入，利息支出273,663,257.78另进成本，不标净收入。"},
+    {"metric": "手续费及佣金收入", "source_value": "1,617,222,153.92", "source_unit": "元", "period": "2025年度", "subject": "集团合并收入科目", "physical_pages": [20,83], "qualification": "不是手续费佣金净收入，支出280,796,538.27另列。"},
+    {"metric": "其他业务收入/合并营业收入", "source_value": "201,426,633.30", "source_unit": "元", "period": "2025年度", "subject": "集团合并科目", "physical_pages": [20,83], "qualification": "不同于分行业其他47,853,505.28。"},
+    {"metric": "原保险保费收入", "source_value": "255.48", "source_unit": "亿元", "period": "2025年度", "subject": "中英人寿业务统计", "physical_pages": [17], "qualification": "不是合并保险服务收入，不能与集团其他收入直接加总。"},
+    {"metric": "投资收益", "source_value": "3,275,942,085.40", "source_unit": "元", "period": "2025年度", "subject": "集团合并利润表加项", "physical_pages": [83], "qualification": "营业总收入外列示；公允价值变动收益-509,280,234.01为负。"},
+    {"metric": "中英人寿间接持股比例", "source_value": "50.00", "source_unit": "%", "period": "2025年末", "subject": "通过资本投资持股的中英人寿，子公司合并构成表", "physical_pages": [186], "qualification": "原表纳子公司及合并，不能仅凭50%擅改为未并表合营，也不能称多数股权。"}
+  ],
+  "qualifications": ["本轮金融覆盖为两银行、证券及金融控股含寿险，不能冒称独立保险集团未见验收。", "2025年1月1日起提前执行新保险合同准则并重述比较期（137页）；保费、保险服务收入、保险业务营收和投资收益不同。", "行业/产品收入是同一总收入的不同切片，不可相加；信托6292亿元、客户权益及资产管理规模是业务统计，不是自有资产或营收。", "合并利润表虽列日期型表头，但表名明确2025年度；期间按年度流量，不误当期末存量。", "只读明列原页，未逐页核206页；会计细节、全部小费用、全部客户及可选供应链缺项不拒基础画像。"],
+  "basis": {"method": "独立读本报告目录、主业务、收入原表与必要合并/会计说明；pypdf转录，无外呼及旧语义答案。", "manifest_qualification": "最终manifest eligible=true、prior_semantic_or_attempt=false；未发现已见真实语义处理证据。", "reference_before_candidate": true, "phase_policy": "first诊断/完整automatic-final正式分列，后续a-audit独写，参考交付后不可变。", "sampling": "核心、重要数字和疑点全核；每phase20唯一实际补充为目标，不足全查，去重不双计。"},
+  "reference_sent_to_model": false
+}

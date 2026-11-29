@@ -1,0 +1,37 @@
+{
+  "schema_version": "company_profile_review_recovery_plan.v1",
+  "request_id": "6fn-review-002475-SZ",
+  "state": "planned",
+  "execution_started": false,
+  "instrument_id": "002475.SZ",
+  "report": {
+    "instrument_id": "002475.SZ",
+    "report_id": "asset_2a3166173daa86e3954818a730d8411e",
+    "document_version": "957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-14T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "reading_work_id": "bp-work-afec780cb2dca943be7dc0a1",
+  "workpaper_sha256": "8f7094c023121692e2d553572b5ec910b662700a79b13e8bff3f5e0d19c18886",
+  "review_follow_up": {
+    "state": "planned",
+    "execution_started": false,
+    "next_purpose": "review_profile_workpaper",
+    "resume_mode": "review_saved_draft",
+    "retained_stages": [],
+    "candidate_ids": [],
+    "max_new_logical_requests": 3,
+    "original_draft_sha256": "8f7094c023121692e2d553572b5ec910b662700a79b13e8bff3f5e0d19c18886",
+    "binding_status": "required_before_execution",
+    "requires": [
+      "original_draft_and_source_binding",
+      "preserve_current_use_restrictions",
+      "explicit_model_and_finite_budget",
+      "publication_write_permission"
+    ],
+    "reason": "review_not_started"
+  },
+  "research_only": true,
+  "production_authorization": "not_authorized"
+}

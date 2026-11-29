@@ -1,0 +1,89 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "600884.SH",
+  "name": "杉杉股份",
+  "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+  "report": {
+    "content_hash": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-29T16:00:00+00:00",
+    "source": "cninfo",
+    "source_announcement_id": "1225263241"
+  },
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/b9/b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1.pdf",
+  "pdf_sha256": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+  "source_sections_and_physical_pages": "第三节/一双核心业务10–14；三经营讨论19；五主营收入成本26–28；目录4",
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么",
+      "expected_source_answer": "负极材料与偏光片两大核心业务并行的材料企业，不能只按名称历史服装印象归类。",
+      "source_sections": [
+        "第三节/一双核心业务10–14；三经营讨论19；五主营收入成本26–28；目录4"
+      ],
+      "physical_pages": [
+        10,
+        11,
+        12,
+        13,
+        19,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品服务及实质主板块",
+      "expected_source_answer": "锂/钠电池负极材料（人造/天然石墨、硅基及软硬碳）用于动力/储能/消费电子；LCD/OLED偏光片用于电视/IT/手机/车载等显示，两个主板块均保。",
+      "source_sections": [
+        "第三节/一双核心业务10–14；三经营讨论19；五主营收入成本26–28；目录4"
+      ],
+      "physical_pages": [
+        10,
+        11,
+        12,
+        13,
+        19,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "怎么赚钱及经营角色",
+      "expected_source_answer": "研发生产销售负极材料与偏光片；负极以销定产并一体化/委外组合，偏光片自主核心前端和委托非核心后端、以直接向面板客户销售为主，收入来自材料销售而非只收加工费。",
+      "source_sections": [
+        "第三节/一双核心业务10–14；三经营讨论19；五主营收入成本26–28；目录4"
+      ],
+      "physical_pages": [
+        10,
+        11,
+        12,
+        13,
+        19,
+        26,
+        27,
+        28
+      ]
+    }
+  ],
+  "important_numbers": {
+    "company_revenue_CNY": "21587015199.83",
+    "parent_profit_CNY": "457916266.13",
+    "anode_revenue_CNY": "10102221407.58",
+    "polarizer_revenue_CNY": "11369091404.19",
+    "anode_GM": "19.59%",
+    "polarizer_GM": "14.52%"
+  },
+  "qualifications": [
+    "原26页归母利润4.579亿与两主业合计归母9.33亿不同，母公司费用/权益法亏损/减值等影响不能把主业利润当公司全部。",
+    "28页成本表单位万元，和27页收入成本元表分开；负极原料/石墨化委外及偏光片PVA/TAC/PET等能取则取，不强求全表。",
+    "国内/海外、自产/贸易/加工、产品收入/销量各按原披露，原客户名单不等于新增交易关系。",
+    "控股股东重整与上市公司经营主体不同，不把股东债务/重整状态直接等同公司业务停产。"
+  ],
+  "basis": "A direct original PDF chapter/TOC reading before this company first send; no current model outputs or old answers accessed",
+  "reference_sent_to_model": false
+}

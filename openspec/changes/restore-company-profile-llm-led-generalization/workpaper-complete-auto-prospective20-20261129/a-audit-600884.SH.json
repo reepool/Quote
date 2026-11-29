@@ -1,0 +1,3263 @@
+{
+  "task": "6.GA",
+  "instrument_id": "600884.SH",
+  "reviewer": "A-independent-back5",
+  "schema_version": "company_profile_independent_source_audit.v1",
+  "method": "Human independent original-PDF review; no model calls, application/Git changes or A restrictions applied to delivery. Complete economic assertion objects retained; pure semantic duplicates alone excluded from unique counts.",
+  "hash_contract": "SHA256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')); original PDF/file byte hashes explicitly identified separately.",
+  "reference_binding": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-600884.SH.json",
+    "sha256": "e4b810a4ed6b52215ab9131a6bfe2c3e23ddf119a7420f9be664f7455a82ca0a",
+    "unchanged": true
+  },
+  "source_contract_conflicts": [],
+  "phases": {
+    "automatic_final": {
+      "consumer_withholding_and_state_details": [
+        {
+          "kind": "accepted_receipt_but_pending_consumer",
+          "fact_id": "review-add:OM-ANODE-MAIN",
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "consumer_fact_sha256": "4a05267c121017b23757d17a7964e7358e9d1e82637c4d7e2a8d8855456f6e6b",
+          "consumer_state": "pending",
+          "receipt_request_id": "bp-work-32b200b6f16c55409046aaf4:workpaper:repair-verify",
+          "receipt_response_hash": "8fe907c5e2f5591aa5550a850c451db2d3f3496cf9363c844fc8f0fda19e956d",
+          "saved_final_check_accepted": true,
+          "saved_final_check_sha256": "1f8b9dc0773be8ff7902f1d7074de3983db5a94e25b8402efe5d507ed513d330",
+          "checked_fact_hashes_entry": null,
+          "independent_source_status": "supported",
+          "A_override_applied": false,
+          "main_A_P1_review_required": true
+        },
+        {
+          "kind": "accepted_receipt_but_pending_consumer",
+          "fact_id": "review-add:OM-POL-MAIN",
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "consumer_fact_sha256": "67e8814cff8638daee5a36f4540be685f215cf490c5bb4aa1f8d1868aa528d30",
+          "consumer_state": "pending",
+          "receipt_request_id": "bp-work-32b200b6f16c55409046aaf4:workpaper:repair-verify",
+          "receipt_response_hash": "8fe907c5e2f5591aa5550a850c451db2d3f3496cf9363c844fc8f0fda19e956d",
+          "saved_final_check_accepted": true,
+          "saved_final_check_sha256": "202d9bbb59d2b5136b306b3499028c03c9affff27af320acea1cab74d3d567e6",
+          "checked_fact_hashes_entry": null,
+          "independent_source_status": "supported",
+          "A_override_applied": false,
+          "main_A_P1_review_required": true
+        }
+      ],
+      "status": "audited",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/automatic-final-api.json",
+      "api_sha256": "813b85726611a7051f45b0f46a01069c68eced3425eddc32062870c82257a9e7",
+      "api_file_sha256": "4543bf2d5dde8f28f61e9dafdddae9fa73b5ee82655fa3892ceebac320c0d924",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-32b200b6f16c55409046aaf4.json",
+      "raw_snapshot_sha256": "570aa2bd94b5f5fa3a54095e5f2691a76a94a2592719cf274db743ca6fc7e857",
+      "report": {
+        "instrument_id": "600884.SH",
+        "report_id": "asset_7a03d3963d525ec2215f081a4cd2c95c",
+        "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-29T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "BS-001",
+          "consumer_fact_sha256": "3bfca02d9701f4d3f6efd60029331cb1424eeed836c7e2ed3f6d63a4f0e4bc50",
+          "original_fact_sha256": "3bfca02d9701f4d3f6efd60029331cb1424eeed836c7e2ed3f6d63a4f0e4bc50",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10/12页明确负极及偏光片双主业与研发生产销售，覆盖锂钠电材料及LCD/OLED，并非历史服装印象。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            12
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "55c446b1726d6d96d0f3221b69a0f97e62e2749c1f85186968a9862412d4ebde",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 107,
+                  "end": 1473,
+                  "quote_sha256": "aa5072db5a6d2fcca822541e8121d3aebaf8f464a9b993652debfec39304a210"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "PS-001",
+          "consumer_fact_sha256": "037c83fd7409ecc2bc311657d612281cc9f04ce7b2b315cc97f49596778f28b4",
+          "original_fact_sha256": "037c83fd7409ecc2bc311657d612281cc9f04ce7b2b315cc97f49596778f28b4",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页产品及用途表逐项支持人造/天然石墨、硅基、软硬碳及3C动力储能、工具、钠锂电/超容和船舶ETC用途；保各子产品对应应用。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "55c446b1726d6d96d0f3221b69a0f97e62e2749c1f85186968a9862412d4ebde",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 107,
+                  "end": 1473,
+                  "quote_sha256": "aa5072db5a6d2fcca822541e8121d3aebaf8f464a9b993652debfec39304a210"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "PS-002",
+          "consumer_fact_sha256": "3869e4dfaac4f4f17079b6b4ec3d06e908bd97fd304beb6dcb30266f35f5ce1f",
+          "original_fact_sha256": "3869e4dfaac4f4f17079b6b4ec3d06e908bd97fd304beb6dcb30266f35f5ce1f",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "12页正文及12–13页续表支持LCD/OLED偏光片及所列显示终端，未将终端产品当公司自己生产。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            12,
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "RM-001",
+          "consumer_fact_sha256": "28aa37d4441531c94eb529b683bbd4f16b98a60498532ec666e4dbe242f5a736",
+          "original_fact_sha256": "28aa37d4441531c94eb529b683bbd4f16b98a60498532ec666e4dbe242f5a736",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10–11页采购/生产/销售三模式完整支持负极定价执行、以销定产、一体化与委外、销售研发技术协同；是材料制造销售而非仅加工服务。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "55c446b1726d6d96d0f3221b69a0f97e62e2749c1f85186968a9862412d4ebde",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 107,
+                  "end": 1473,
+                  "quote_sha256": "aa5072db5a6d2fcca822541e8121d3aebaf8f464a9b993652debfec39304a210"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "4ab8c99b7e931840e5a5d35ee2f32b98400cb63bdda094ff80da37965803ec9c",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1328,
+                  "quote_sha256": "a091dc70e3f3ff38defba849fe6b15ce2a66f31bc35f75914c4ad89b411c35fc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "RM-002",
+          "consumer_fact_sha256": "973f5b06038989452066cf1a77a501a469d50c2488b9cd466e7e0d3ba29d6306",
+          "original_fact_sha256": "973f5b06038989452066cf1a77a501a469d50c2488b9cd466e7e0d3ba29d6306",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "13页偏光片以产定购、原料清单、框架/订单、自主前端和非核心委外及直接销售均明确，未误将委外加工商业务当公司单纯代工收费。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            12,
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "SCALE-001",
+          "consumer_fact_sha256": "1d19b4171d2e9e856d6647d1b8223f0fbc2dd112d896782ef9677d3e16cce7cd",
+          "original_fact_sha256": "1d19b4171d2e9e856d6647d1b8223f0fbc2dd112d896782ef9677d3e16cce7cd",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "26页原数21587015199.83元/+15.56%与metric一致，215.87亿元为等价四舍五入，19页有同一展示。程序显示说明已明示非精确展示值，非错数。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "26页原数21587015199.83元/+15.56%与metric一致，215.87亿元为等价四舍五入，19页有同一展示。程序显示说明已明示非精确展示值，非错数。",
+              "name": "营业收入",
+              "consumer_metric_sha256": "f1c1f7e364f3624b9829f17b23070f6ab49f417db7a3124b67ef5c7a60cb325e",
+              "original_metric_sha256": "f1c1f7e364f3624b9829f17b23070f6ab49f417db7a3124b67ef5c7a60cb325e"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "26页原数21587015199.83元/+15.56%与metric一致，215.87亿元为等价四舍五入，19页有同一展示。程序显示说明已明示非精确展示值，非错数。",
+              "name": "营业收入同比增长",
+              "consumer_metric_sha256": "00dd330dbda5079862d527e0165539b01ac01601dd66ecdc963ca1f7a9ff90d3",
+              "original_metric_sha256": "00dd330dbda5079862d527e0165539b01ac01601dd66ecdc963ca1f7a9ff90d3"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            19,
+            26
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "43c241d29c130a751dcc0e6146cef7e4ff54f403b0b71d04758d3b3b39dd8c2c",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 561,
+                  "end": 2734,
+                  "quote_sha256": "57eb4a65c136590ed11954e10bb0a24e7aed895263fec5c8e4321bd222a66b30"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "SCALE-002",
+          "consumer_fact_sha256": "c14a143ad1e6258dd45a8482fbbd838a26c26cb6090d7d209a8d4dfe206e58ac",
+          "original_fact_sha256": "c14a143ad1e6258dd45a8482fbbd838a26c26cb6090d7d209a8d4dfe206e58ac",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "26页归母净利457916266.13元及上期负值支持4.58亿元、由亏转盈，19页亦明确；不将两主业合计9.33亿元当集团净利。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "26页归母净利457916266.13元及上期负值支持4.58亿元、由亏转盈，19页亦明确；不将两主业合计9.33亿元当集团净利。",
+              "name": "归属于上市公司股东的净利润",
+              "consumer_metric_sha256": "a2936b29b5bf8f881e77336bf7c86b06109e8411db8fe45a700a206073e40877",
+              "original_metric_sha256": "a2936b29b5bf8f881e77336bf7c86b06109e8411db8fe45a700a206073e40877"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            19,
+            26
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "43c241d29c130a751dcc0e6146cef7e4ff54f403b0b71d04758d3b3b39dd8c2c",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 561,
+                  "end": 2734,
+                  "quote_sha256": "57eb4a65c136590ed11954e10bb0a24e7aed895263fec5c8e4321bd222a66b30"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "78e4f0d4220f80e99e74339e09259b63b840b8a720f6354bd7147a2501c25a04",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                19
+              ],
+              "spans": [
+                {
+                  "page": 19,
+                  "start": 1034,
+                  "end": 2213,
+                  "quote_sha256": "fba7ce3628bb6c6bf6a2a105c54d2222d87b5607b5b2540a6a39737140ba4911"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "review-add:OM-ANODE-MAIN",
+          "consumer_fact_sha256": "4a05267c121017b23757d17a7964e7358e9d1e82637c4d7e2a8d8855456f6e6b",
+          "original_fact_sha256": "4a05267c121017b23757d17a7964e7358e9d1e82637c4d7e2a8d8855456f6e6b",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "针对自动新增重新核原PDF27页分行业/分产品两表：负极收入10102221407.58、成本8122877926.77元、毛利19.59%、收入增23.25%、成本增21.52%、毛利增1.14个百分点，正文及六metric逐项同源。虽A有源支持，当前consumer仍pending，不据本独判升级模型终核状态。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "针对自动新增重新核原PDF27页分行业/分产品两表：负极收入10102221407.58、成本8122877926.77元、毛利19.59%、收入增23.25%、成本增21.52%、毛利增1.14个百分点，正文及六metric逐项同源。虽A有源支持，当前consumer仍pending，不据本独判升级模型终核状态。",
+              "name": "负极材料营业收入",
+              "consumer_metric_sha256": "e1d85464c5cf9f5bb6c59207eaa34cba54c683a203c89b299feb1f4f6c349f90",
+              "original_metric_sha256": "e1d85464c5cf9f5bb6c59207eaa34cba54c683a203c89b299feb1f4f6c349f90"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "针对自动新增重新核原PDF27页分行业/分产品两表：负极收入10102221407.58、成本8122877926.77元、毛利19.59%、收入增23.25%、成本增21.52%、毛利增1.14个百分点，正文及六metric逐项同源。虽A有源支持，当前consumer仍pending，不据本独判升级模型终核状态。",
+              "name": "负极材料营业成本",
+              "consumer_metric_sha256": "a1ed08d2a94f36e8e3866fa168487c7073d89c47b37f3dd4a4c339044649c0a0",
+              "original_metric_sha256": "a1ed08d2a94f36e8e3866fa168487c7073d89c47b37f3dd4a4c339044649c0a0"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "针对自动新增重新核原PDF27页分行业/分产品两表：负极收入10102221407.58、成本8122877926.77元、毛利19.59%、收入增23.25%、成本增21.52%、毛利增1.14个百分点，正文及六metric逐项同源。虽A有源支持，当前consumer仍pending，不据本独判升级模型终核状态。",
+              "name": "负极材料毛利率",
+              "consumer_metric_sha256": "07424396c593d92a8d094613f1728a44094ce23a801990333a80e57bea6395fe",
+              "original_metric_sha256": "07424396c593d92a8d094613f1728a44094ce23a801990333a80e57bea6395fe"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "针对自动新增重新核原PDF27页分行业/分产品两表：负极收入10102221407.58、成本8122877926.77元、毛利19.59%、收入增23.25%、成本增21.52%、毛利增1.14个百分点，正文及六metric逐项同源。虽A有源支持，当前consumer仍pending，不据本独判升级模型终核状态。",
+              "name": "负极材料营业收入比上年增加",
+              "consumer_metric_sha256": "cae2415490ea4c0259eb761687a37ba5f1cd1cebbf51dd84d87d9c5701079030",
+              "original_metric_sha256": "cae2415490ea4c0259eb761687a37ba5f1cd1cebbf51dd84d87d9c5701079030"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "针对自动新增重新核原PDF27页分行业/分产品两表：负极收入10102221407.58、成本8122877926.77元、毛利19.59%、收入增23.25%、成本增21.52%、毛利增1.14个百分点，正文及六metric逐项同源。虽A有源支持，当前consumer仍pending，不据本独判升级模型终核状态。",
+              "name": "负极材料营业成本比上年增加",
+              "consumer_metric_sha256": "eb46ba344805a1296f52dfc1731d4e7ebd112fd5f2710fbbe4f84fec6d38d9a5",
+              "original_metric_sha256": "eb46ba344805a1296f52dfc1731d4e7ebd112fd5f2710fbbe4f84fec6d38d9a5"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "针对自动新增重新核原PDF27页分行业/分产品两表：负极收入10102221407.58、成本8122877926.77元、毛利19.59%、收入增23.25%、成本增21.52%、毛利增1.14个百分点，正文及六metric逐项同源。虽A有源支持，当前consumer仍pending，不据本独判升级模型终核状态。",
+              "name": "负极材料毛利率比上年增加",
+              "consumer_metric_sha256": "d66f53e4fd3d2db1f1b6f59064145fa2f1192683150253455afde0baae056e65",
+              "original_metric_sha256": "d66f53e4fd3d2db1f1b6f59064145fa2f1192683150253455afde0baae056e65"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0013",
+              "source_sha256": "c9450503da216d2792de6a647dc39a9b31e90542416518ae3f28d402670c2bcb",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 1113,
+                  "end": 1702,
+                  "quote_sha256": "a1699fa376fb905e467af76434a7059e950e3057815367f8589546b3f03f5865"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0014",
+              "source_sha256": "fc77f4d1a29acae324f71992d9b138ff767741def9f63e5b2202feec18ddb194",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 1702,
+                  "end": 2291,
+                  "quote_sha256": "946f446565cf3c687462578d6e90d27b77b53b1603fd2d172a2a41e5095be885"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "review-add:OM-POL-MAIN",
+          "consumer_fact_sha256": "67e8814cff8638daee5a36f4540be685f215cf490c5bb4aa1f8d1868aa528d30",
+          "original_fact_sha256": "67e8814cff8638daee5a36f4540be685f215cf490c5bb4aa1f8d1868aa528d30",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "针对新增重新核27页偏光片行：收入11369091404.19、成本9717884578.52元、毛利14.52%、收入增10.14%、成本增4.67%、毛利增4.46个百分点；六metric主体/单位/列一致。经营叙述9.65%未替换表10.14%。consumer为pending独立报告。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "针对新增重新核27页偏光片行：收入11369091404.19、成本9717884578.52元、毛利14.52%、收入增10.14%、成本增4.67%、毛利增4.46个百分点；六metric主体/单位/列一致。经营叙述9.65%未替换表10.14%。consumer为pending独立报告。",
+              "name": "偏光片营业收入",
+              "consumer_metric_sha256": "99e6d8802e419d7bead139cb37d518c0bccd6204b1a2076d2d29fb42d51ef279",
+              "original_metric_sha256": "99e6d8802e419d7bead139cb37d518c0bccd6204b1a2076d2d29fb42d51ef279"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "针对新增重新核27页偏光片行：收入11369091404.19、成本9717884578.52元、毛利14.52%、收入增10.14%、成本增4.67%、毛利增4.46个百分点；六metric主体/单位/列一致。经营叙述9.65%未替换表10.14%。consumer为pending独立报告。",
+              "name": "偏光片营业成本",
+              "consumer_metric_sha256": "f16d329a824f87f6d26556cea00e3f5e110143d9c2761c67b7f436512196a113",
+              "original_metric_sha256": "f16d329a824f87f6d26556cea00e3f5e110143d9c2761c67b7f436512196a113"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "针对新增重新核27页偏光片行：收入11369091404.19、成本9717884578.52元、毛利14.52%、收入增10.14%、成本增4.67%、毛利增4.46个百分点；六metric主体/单位/列一致。经营叙述9.65%未替换表10.14%。consumer为pending独立报告。",
+              "name": "偏光片毛利率",
+              "consumer_metric_sha256": "d8144a7dc803472585681e62bd9a120ab67bcef73287def00b6db7c6b5230ba0",
+              "original_metric_sha256": "d8144a7dc803472585681e62bd9a120ab67bcef73287def00b6db7c6b5230ba0"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "针对新增重新核27页偏光片行：收入11369091404.19、成本9717884578.52元、毛利14.52%、收入增10.14%、成本增4.67%、毛利增4.46个百分点；六metric主体/单位/列一致。经营叙述9.65%未替换表10.14%。consumer为pending独立报告。",
+              "name": "偏光片营业收入比上年增加",
+              "consumer_metric_sha256": "416d1ccebf858f5be6d1186e6af15b0a101cf8013474d2fe33f681943a95cf19",
+              "original_metric_sha256": "416d1ccebf858f5be6d1186e6af15b0a101cf8013474d2fe33f681943a95cf19"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "针对新增重新核27页偏光片行：收入11369091404.19、成本9717884578.52元、毛利14.52%、收入增10.14%、成本增4.67%、毛利增4.46个百分点；六metric主体/单位/列一致。经营叙述9.65%未替换表10.14%。consumer为pending独立报告。",
+              "name": "偏光片营业成本比上年增加",
+              "consumer_metric_sha256": "92d9eccdeb5baaecf7ad5bf56e2aaf645aec565be3e30bbe69edfce6af38aa0a",
+              "original_metric_sha256": "92d9eccdeb5baaecf7ad5bf56e2aaf645aec565be3e30bbe69edfce6af38aa0a"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "针对新增重新核27页偏光片行：收入11369091404.19、成本9717884578.52元、毛利14.52%、收入增10.14%、成本增4.67%、毛利增4.46个百分点；六metric主体/单位/列一致。经营叙述9.65%未替换表10.14%。consumer为pending独立报告。",
+              "name": "偏光片毛利率比上年增加",
+              "consumer_metric_sha256": "17cbef5d8856dc0f9e4551b561c7d3e638e1da212a7fb2867c6bdf17e9266f07",
+              "original_metric_sha256": "17cbef5d8856dc0f9e4551b561c7d3e638e1da212a7fb2867c6bdf17e9266f07"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0013",
+              "source_sha256": "c9450503da216d2792de6a647dc39a9b31e90542416518ae3f28d402670c2bcb",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 1113,
+                  "end": 1702,
+                  "quote_sha256": "a1699fa376fb905e467af76434a7059e950e3057815367f8589546b3f03f5865"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0014",
+              "source_sha256": "fc77f4d1a29acae324f71992d9b138ff767741def9f63e5b2202feec18ddb194",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 1702,
+                  "end": 2291,
+                  "quote_sha256": "946f446565cf3c687462578d6e90d27b77b53b1603fd2d172a2a41e5095be885"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "review-add:OM-SEG-NP",
+          "consumer_fact_sha256": "a1dbf7eeb08af60303d0d3b45fe2a678026556a636d94a9833257606ffd5574a",
+          "original_fact_sha256": "a1dbf7eeb08af60303d0d3b45fe2a678026556a636d94a9833257606ffd5574a",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "针对新增重核19页两主业合计归母9.33亿元，不能当集团4.58亿元或拆分成单板块，正文和metric保完整合计范围及unclear限制，有源可引用。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "针对新增重核19页两主业合计归母9.33亿元，不能当集团4.58亿元或拆分成单板块，正文和metric保完整合计范围及unclear限制，有源可引用。",
+              "name": "负极材料和偏光片业务合计归属于上市公司股东的净利润",
+              "consumer_metric_sha256": "22000eb79d8bf4db46a2d9ff59e79e4d6d8159272bd0b788037c9837799415cc",
+              "original_metric_sha256": "22000eb79d8bf4db46a2d9ff59e79e4d6d8159272bd0b788037c9837799415cc"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            19
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "78e4f0d4220f80e99e74339e09259b63b840b8a720f6354bd7147a2501c25a04",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                19
+              ],
+              "spans": [
+                {
+                  "page": 19,
+                  "start": 1034,
+                  "end": 2213,
+                  "quote_sha256": "fba7ce3628bb6c6bf6a2a105c54d2222d87b5607b5b2540a6a39737140ba4911"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "两主业合计，不按集团全部或单一分部使用，不与集团归母机械相加。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "OPS-001",
+          "consumer_fact_sha256": "9ca86b8319897dfe465d6339eeb45d70bf51e053caebf0c99515752cf9bed63e",
+          "original_fact_sha256": "9ca86b8319897dfe465d6339eeb45d70bf51e053caebf0c99515752cf9bed63e",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11页采购清单和21页眉山/安宁/包头一体化、石墨化自有率及石油焦针状焦供给协议支持原料/基地角色，未凭行业知识添投入。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11,
+            21
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "4ab8c99b7e931840e5a5d35ee2f32b98400cb63bdda094ff80da37965803ec9c",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1328,
+                  "quote_sha256": "a091dc70e3f3ff38defba849fe6b15ce2a66f31bc35f75914c4ad89b411c35fc"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bcc36b831dca9e676d5be15bd5e424e2ef26a2e75738feec32b258e3ab0edcad",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1627,
+                  "quote_sha256": "004bfac918c5f0a520f55830647d5c651fcc601aea05c0c87dbe99228b8d3d72"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "OPS-002",
+          "consumer_fact_sha256": "cebcfaeaad0e11331b475ec1b66bb76a1ef5c5b5ecc91b601075b77dca479fc6",
+          "original_fact_sha256": "cebcfaeaad0e11331b475ec1b66bb76a1ef5c5b5ecc91b601075b77dca479fc6",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "13页采购生产模式与22页离型膜保护膜化学品国产化、工艺原料利用率逐项支持。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            12,
+            13,
+            22
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0010",
+              "source_sha256": "d4fc19ad81d5b6c9108ca6b4f90314a19f02678827d2a963cf8b4eb2bfa47c90",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                22
+              ],
+              "spans": [
+                {
+                  "page": 22,
+                  "start": 0,
+                  "end": 668,
+                  "quote_sha256": "baac7fe76d546ad659a6a241e3eab4677c77323dbd210f237cec14116f0d45af"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "CUS-001",
+          "consumer_fact_sha256": "6f458c046346682b385de8bb5e772e9f14a02d33152e0461c836cf9e1ef65984",
+          "original_fact_sha256": "6f458c046346682b385de8bb5e772e9f14a02d33152e0461c836cf9e1ef65984",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "20页明示宁德时代/比亚迪/LGES/ATL战略合作、核心客户集中提升及欧洲北美认证送样，未编造合同金额或将认证当已成交。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            20
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "01df89f5350bea457e410a40be4cafaa900dc995bc5eff5663b970506e3e15ba",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                20
+              ],
+              "spans": [
+                {
+                  "page": 20,
+                  "start": 0,
+                  "end": 1404,
+                  "quote_sha256": "4d7e715952574db8bec70c78eacec677809896cd4fceee4816c8c7a451a55633"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "CUS-002",
+          "consumer_fact_sha256": "8fd0684ab77d9b1d83704371a92f70a1685d656c64e26e7ac1bb7b66549d0c5d",
+          "original_fact_sha256": "8fd0684ab77d9b1d83704371a92f70a1685d656c64e26e7ac1bb7b66549d0c5d",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "13页偏光片直销和全部所列面板客户、稳定合作关系直接披露，仅作报告内现有客户引用。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "DRV-001",
+          "consumer_fact_sha256": "6599cec1a4c8695ef782d40ea66380b5e9449811bcc4a935687f583d95311f73",
+          "original_fact_sha256": "6599cec1a4c8695ef782d40ea66380b5e9449811bcc4a935687f583d95311f73",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "19–20页负极需求/产能/降本和销量+26.76%、净利润+29.80%直接明示，两metric及归因作为报告自述成立。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "19–20页负极需求/产能/降本和销量+26.76%、净利润+29.80%直接明示，两metric及归因作为报告自述成立。",
+              "name": "负极材料销量同比",
+              "consumer_metric_sha256": "8eee41b3943e94ef0662692c9a613fd292fc56a9369ef8c9f8f3109bcada01a0",
+              "original_metric_sha256": "8eee41b3943e94ef0662692c9a613fd292fc56a9369ef8c9f8f3109bcada01a0"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "19–20页负极需求/产能/降本和销量+26.76%、净利润+29.80%直接明示，两metric及归因作为报告自述成立。",
+              "name": "负极材料净利润同比",
+              "consumer_metric_sha256": "c8b0b5039bb25789429a3711990e445027744ad6f437d79bd764b3544faca9e1",
+              "original_metric_sha256": "c8b0b5039bb25789429a3711990e445027744ad6f437d79bd764b3544faca9e1"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            19,
+            20
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "78e4f0d4220f80e99e74339e09259b63b840b8a720f6354bd7147a2501c25a04",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                19
+              ],
+              "spans": [
+                {
+                  "page": 19,
+                  "start": 1034,
+                  "end": 2213,
+                  "quote_sha256": "fba7ce3628bb6c6bf6a2a105c54d2222d87b5607b5b2540a6a39737140ba4911"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "01df89f5350bea457e410a40be4cafaa900dc995bc5eff5663b970506e3e15ba",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                20
+              ],
+              "spans": [
+                {
+                  "page": 20,
+                  "start": 0,
+                  "end": 1404,
+                  "quote_sha256": "4d7e715952574db8bec70c78eacec677809896cd4fceee4816c8c7a451a55633"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "DRV-002",
+          "consumer_fact_sha256": "ae0d4e94815263ba1844605ffb6003a66e4ab6f73a89622cfa200ceb452570b5",
+          "original_fact_sha256": "ae0d4e94815263ba1844605ffb6003a66e4ab6f73a89622cfa200ceb452570b5",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "改动仅补source-0007，原PDF19页均价/盈利驱动与21页净利81.75%、14页大尺寸/OLED出货一致；新source完整绑定，重核19页新增引用。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "改动仅补source-0007，原PDF19页均价/盈利驱动与21页净利81.75%、14页大尺寸/OLED出货一致；新source完整绑定，重核19页新增引用。",
+              "name": "偏光片业务净利润同比",
+              "consumer_metric_sha256": "b4c958fbd36e94585af7ada1c380870ce69929b03fafab2a22464a32b962f7de",
+              "original_metric_sha256": "b4c958fbd36e94585af7ada1c380870ce69929b03fafab2a22464a32b962f7de"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14,
+            19,
+            21
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "78e4f0d4220f80e99e74339e09259b63b840b8a720f6354bd7147a2501c25a04",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                19
+              ],
+              "spans": [
+                {
+                  "page": 19,
+                  "start": 1034,
+                  "end": 2213,
+                  "quote_sha256": "fba7ce3628bb6c6bf6a2a105c54d2222d87b5607b5b2540a6a39737140ba4911"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bcc36b831dca9e676d5be15bd5e424e2ef26a2e75738feec32b258e3ab0edcad",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1627,
+                  "quote_sha256": "004bfac918c5f0a520f55830647d5c651fcc601aea05c0c87dbe99228b8d3d72"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "287b63868995b0d7a0c90c1cf6936146d13218612ea47ca98e556052a0b636b4",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 0,
+                  "end": 1486,
+                  "quote_sha256": "6a2d65411fa8bf21a1bd869a582544a1a1df8f7d12466169cbb2bfe23fffe7e1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "review-add:OM-BRIDGE",
+          "consumer_fact_sha256": "cdf472c054752c52000e70920445ec5479799e87a3ca2dedd3dec817216b7a28",
+          "original_fact_sha256": "cdf472c054752c52000e70920445ec5479799e87a3ca2dedd3dec817216b7a28",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "重核19页母公司三项费用/权益法参股损益/资产减值等约-4.67亿元及收窄，raw保约/负号、限定和组合对象，未猜各项目分拆。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "重核19页母公司三项费用/权益法参股损益/资产减值等约-4.67亿元及收窄，raw保约/负号、限定和组合对象，未猜各项目分拆。",
+              "name": "母公司三项费用、参股企业损益及资产减值准备等合计影响当期损益",
+              "consumer_metric_sha256": "a51fc878f51b4d5f391a0679f65295a320b5fdc16df4c26590fecf22dcebd596",
+              "original_metric_sha256": "a51fc878f51b4d5f391a0679f65295a320b5fdc16df4c26590fecf22dcebd596"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            19
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "78e4f0d4220f80e99e74339e09259b63b840b8a720f6354bd7147a2501c25a04",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                19
+              ],
+              "spans": [
+                {
+                  "page": 19,
+                  "start": 1034,
+                  "end": 2213,
+                  "quote_sha256": "fba7ce3628bb6c6bf6a2a105c54d2222d87b5607b5b2540a6a39737140ba4911"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "混合桥接影响约数，不当净利或单个费用/减值金额。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "CHG-001",
+          "consumer_fact_sha256": "7f4bf1cc162881a2340a98080f01b12e0340c1e9a15c7837e3102780a1d83050",
+          "original_fact_sha256": "7f4bf1cc162881a2340a98080f01b12e0340c1e9a15c7837e3102780a1d83050",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "原20页宁波一期已投产/硬碳线建成供货未给具体完成日，修订不再称全部报告期内完成；芬兰10万吨项目报告期取环评具开工条件保持原意，不把项目当投产。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            20
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "01df89f5350bea457e410a40be4cafaa900dc995bc5eff5663b970506e3e15ba",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                20
+              ],
+              "spans": [
+                {
+                  "page": 20,
+                  "start": 0,
+                  "end": 1404,
+                  "quote_sha256": "4d7e715952574db8bec70c78eacec677809896cd4fceee4816c8c7a451a55633"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "CHG-002",
+          "consumer_fact_sha256": "fd360582e12c7b8d07a16369dde7e97dc6419fb7f132ee0d90c7e37fa7a3dbe1",
+          "original_fact_sha256": "fd360582e12c7b8d07a16369dde7e97dc6419fb7f132ee0d90c7e37fa7a3dbe1",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页SP收购提高竞争力，21页OLED TV全尺寸及手机多客户多型号量产，22页车载偏光片收购业务稳定出货，均直接支持；未新增收购完成日期。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14,
+            21,
+            22
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "287b63868995b0d7a0c90c1cf6936146d13218612ea47ca98e556052a0b636b4",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 0,
+                  "end": 1486,
+                  "quote_sha256": "6a2d65411fa8bf21a1bd869a582544a1a1df8f7d12466169cbb2bfe23fffe7e1"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bcc36b831dca9e676d5be15bd5e424e2ef26a2e75738feec32b258e3ab0edcad",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1627,
+                  "quote_sha256": "004bfac918c5f0a520f55830647d5c651fcc601aea05c0c87dbe99228b8d3d72"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0010",
+              "source_sha256": "d4fc19ad81d5b6c9108ca6b4f90314a19f02678827d2a963cf8b4eb2bfa47c90",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                22
+              ],
+              "spans": [
+                {
+                  "page": 22,
+                  "start": 0,
+                  "end": 668,
+                  "quote_sha256": "baac7fe76d546ad659a6a241e3eab4677c77323dbd210f237cec14116f0d45af"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "CHG-003",
+          "consumer_fact_sha256": "f294c56d477530da85d14682457fac6ea8bcb73d0d4d9a6c5541a8cd97ad5e19",
+          "original_fact_sha256": "f294c56d477530da85d14682457fac6ea8bcb73d0d4d9a6c5541a8cd97ad5e19",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "20–21页同段战略合作及瑞士Imerys第一炉石墨化送电、量产筹备直接支持。未把筹备升级为已规模量产。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            20,
+            21
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bcc36b831dca9e676d5be15bd5e424e2ef26a2e75738feec32b258e3ab0edcad",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1627,
+                  "quote_sha256": "004bfac918c5f0a520f55830647d5c651fcc601aea05c0c87dbe99228b8d3d72"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "SUP-POS-001",
+          "consumer_fact_sha256": "425c27de16456f6546d2c0397d990d122f25ec9fc8996f883fb5d80cf7631512",
+          "original_fact_sha256": "685289a2600a976e440a23ed1f0f896036e967bdc844522ad9b94a106e2c1328",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "正文与first相同，修改subject_scope和限制后重新按10/12/13页核角色：两主业研发制造销售，偏光片前端自主后端非核心委外，文字实质有据。多主体枚举unclear不等于正文错误。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            12,
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "55c446b1726d6d96d0f3221b69a0f97e62e2749c1f85186968a9862412d4ebde",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 107,
+                  "end": 1473,
+                  "quote_sha256": "aa5072db5a6d2fcca822541e8121d3aebaf8f464a9b993652debfec39304a210"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [
+            "不将仅偏光片的委外关系当集团全部或资产产权。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "SUP-UP-001",
+          "consumer_fact_sha256": "4dd43028aeb36345f38b6533ed2c03c26258f35dd49d4111449ce4afba9d6af0",
+          "original_fact_sha256": "4dd43028aeb36345f38b6533ed2c03c26258f35dd49d4111449ce4afba9d6af0",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "source由12页起页修正为实际13页原料清单，11页负极采购/21页石油焦针状焦与13页偏光片原料分别支持，跨主业限制未解除；不与first源hash不同者直接复用。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11,
+            13,
+            21
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "4ab8c99b7e931840e5a5d35ee2f32b98400cb63bdda094ff80da37965803ec9c",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1328,
+                  "quote_sha256": "a091dc70e3f3ff38defba849fe6b15ce2a66f31bc35f75914c4ad89b411c35fc"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bcc36b831dca9e676d5be15bd5e424e2ef26a2e75738feec32b258e3ab0edcad",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1627,
+                  "quote_sha256": "004bfac918c5f0a520f55830647d5c651fcc601aea05c0c87dbe99228b8d3d72"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "SUP-DOWN-001",
+          "consumer_fact_sha256": "9405a272df9ace6861a783d44f860c67919811420aeba90c3174760c47dc5e32",
+          "original_fact_sha256": "9405a272df9ace6861a783d44f860c67919811420aeba90c3174760c47dc5e32",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页负极下游与12–13页偏光片显示终端逐项支持，保两业务对应，不把产品用途当已签名客户；组合经济断言不等于PS-001或PS-002单条纯重复。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            12,
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "55c446b1726d6d96d0f3221b69a0f97e62e2749c1f85186968a9862412d4ebde",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 107,
+                  "end": 1473,
+                  "quote_sha256": "aa5072db5a6d2fcca822541e8121d3aebaf8f464a9b993652debfec39304a210"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [
+            "仅用途/客户类型，非同一业务收入切片。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "FEAT-001",
+          "consumer_fact_sha256": "d6dd967fb426e32b3cb22fa4fdaafa7b08b30ff35327b895738274afc01c8825",
+          "original_fact_sha256": "d6dd967fb426e32b3cb22fa4fdaafa7b08b30ff35327b895738274afc01c8825",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11页明确根据鑫椤资讯的人造负极榜首、快充份额与硅基批供；候选保第三方/报告披露来源，不冒称A独立市场真值。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "4ab8c99b7e931840e5a5d35ee2f32b98400cb63bdda094ff80da37965803ec9c",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1328,
+                  "quote_sha256": "a091dc70e3f3ff38defba849fe6b15ce2a66f31bc35f75914c4ad89b411c35fc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-32b200b6f16c55409046aaf4",
+          "fact_id": "FEAT-002",
+          "consumer_fact_sha256": "e90b965b7d98bbbc1760ee6dea199a7f3426dfdc6e237ab651b8b4d280184392",
+          "original_fact_sha256": "e90b965b7d98bbbc1760ee6dea199a7f3426dfdc6e237ab651b8b4d280184392",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页CINNO口径大尺寸LCD出货面积份额约34%及LCD电视/显示器第一明确；metric qualifier approximate保约，不能当精确份额。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "14页CINNO口径大尺寸LCD出货面积份额约34%及LCD电视/显示器第一明确；metric qualifier approximate保约，不能当精确份额。",
+              "name": "大尺寸LCD偏光片出货面积份额",
+              "consumer_metric_sha256": "2815468b3972c3ea45055d7e8e50535d7a6be9805eefac1cd990f37314e0435d",
+              "original_metric_sha256": "2815468b3972c3ea45055d7e8e50535d7a6be9805eefac1cd990f37314e0435d"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "287b63868995b0d7a0c90c1cf6936146d13218612ea47ca98e556052a0b636b4",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 0,
+                  "end": 1486,
+                  "quote_sha256": "6a2d65411fa8bf21a1bd869a582544a1a1df8f7d12466169cbb2bfe23fffe7e1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "supported": true,
+          "reason": "BS-001与PS-001/002保持双主业定位，不受新增指标pending状态改变事实内容支持。"
+        },
+        {
+          "condition_id": "C2",
+          "supported": true,
+          "reason": "主要负极/偏光片产品及用途实质说明继续成立，自动新增两主业收入成本文字原27页支持但程序终核状态需另列。"
+        },
+        {
+          "condition_id": "C3",
+          "supported": true,
+          "reason": "RM-001/002明确材料研发生产销售、自主及委外/直销，变现角色成立，不把9.33亿元合计利润误当集团全部。"
+        }
+      ],
+      "counts": {
+        "visible_objects": 25,
+        "unique_objects": 25,
+        "semantic_duplicates": 0,
+        "objects": {
+          "supported": 25
+        },
+        "narratives": {
+          "supported": 25
+        },
+        "metrics": {
+          "supported": 21
+        },
+        "all_visible_metrics": 21,
+        "unique_metrics": 21,
+        "by_category": {
+          "core": 8,
+          "important_numeric": 6,
+          "supplemental": 11
+        },
+        "excluded_superseded_or_null": 21,
+        "audited_unique_objects": 25,
+        "supported_unique_objects": 25,
+        "audited_unique_support_rate": 1.0
+      },
+      "sampling": {
+        "target20": 20,
+        "supp_population": 11,
+        "supp_audited": 11,
+        "coverage": 1.0,
+        "method": "Census of all current visible complete economic assertion objects and every visible metric; no random sample needed. Core and important numeric/suspect populations separately classified."
+      },
+      "excluded_candidates_and_history": [
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "BS-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "PS-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "PS-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "RM-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "RM-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "SCALE-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "程序显示说明：SCALE-001正文215.87亿元为营业收入21,587,015,199.83元的舍入展示，非精确值；结构化原值及来源未改，不据展示值精确加总。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "SCALE-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "程序显示说明：SCALE-002正文4.58亿元为归属于上市公司股东的净利润457,916,266.13元的舍入展示，非精确值；结构化原值及来源未改，不据展示值精确加总。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "OPS-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "OPS-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "CUS-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "CUS-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "DRV-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "DRV-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "CHG-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "CHG-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "CHG-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "SUP-POS-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "SUP-UP-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "该事实跨负极材料和偏光片两个业务汇总，无法归为单一业务或单一主体口径。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "SUP-DOWN-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "该事实跨两个业务汇总，下游客户类型不能归为单一业务口径。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "FEAT-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "FEAT-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "保留原文主体、数值或近似限定，不作为确定值使用。"
+          ],
+          "consumer_fact_null": true
+        }
+      ],
+      "conclusion": "自动层内容独审：25个当前对象及21个metric均有源支持，17个未变对象精确复用first，8个新增/改动按原PDF重核。须另列重要消费状态P1：两主业收入成本新对象虽保存终核回执checks accepted=true，但API仍pending且quality_review.checked_fact_hashes未含这两个ID；A独判不能把它们改成模型已核。",
+      "limitations": [
+        "review-add:OM-ANODE-MAIN及OM-POL-MAIN各6metric为当前可见pending，不从准确性总体删除，也不作为模型已核可用而抬分。",
+        "saved verify_profile_workpaper_repair实际回执已检查7ID并accept两主业；程序当前hash绑定/投影不一致原因交主A核共性P1，助手不修源码/重跑。",
+        "SUP-POS单主体限用、约-4.67及两主业9.33各保统计范围；全报告完整性及标准化可计算全覆盖不宣称。",
+        "原21 superseded不入当前分母；SCALE-003/004及CUS-003原首读拒绝候选保持历史，不拿新对象回算first。",
+        "内容三核心支持与正式自动可用状态分列，主A最终裁决是否已满足复核和安全交付条件。"
+      ],
+      "original_pdf_pages_read": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        19,
+        20,
+        21,
+        22,
+        26,
+        27,
+        28
+      ],
+      "source_pdf_sha256": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+      "automatic_grade_includes_A_intervention": false
+    },
+    "first": {
+      "status": "audited",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600884.SH/run/first-api.json",
+      "api_sha256": "baab4134c9e495f6cf8b399d00b93823cf47fa5711bf33fd2b6f642b2d39b6fc",
+      "api_file_sha256": "aab96c207af581ca69f1194e2fa7be574cd1e0cd2ac7f06138b6c407b5a83763",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-804f45d063364c65c5469cc0.json",
+      "raw_snapshot_sha256": "03d2d000ca2629d7b77921a2c93cad6c84000d1af9d1d107ddfa32d9ebdc8444",
+      "report": {
+        "instrument_id": "600884.SH",
+        "report_id": "asset_7a03d3963d525ec2215f081a4cd2c95c",
+        "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-29T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "BS-001",
+          "consumer_fact_sha256": "3bfca02d9701f4d3f6efd60029331cb1424eeed836c7e2ed3f6d63a4f0e4bc50",
+          "original_fact_sha256": "3bfca02d9701f4d3f6efd60029331cb1424eeed836c7e2ed3f6d63a4f0e4bc50",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10/12页明确负极及偏光片双主业与研发生产销售，覆盖锂钠电材料及LCD/OLED，并非历史服装印象。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            12
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "55c446b1726d6d96d0f3221b69a0f97e62e2749c1f85186968a9862412d4ebde",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 107,
+                  "end": 1473,
+                  "quote_sha256": "aa5072db5a6d2fcca822541e8121d3aebaf8f464a9b993652debfec39304a210"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "PS-001",
+          "consumer_fact_sha256": "037c83fd7409ecc2bc311657d612281cc9f04ce7b2b315cc97f49596778f28b4",
+          "original_fact_sha256": "037c83fd7409ecc2bc311657d612281cc9f04ce7b2b315cc97f49596778f28b4",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页产品及用途表逐项支持人造/天然石墨、硅基、软硬碳及3C动力储能、工具、钠锂电/超容和船舶ETC用途；保各子产品对应应用。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "55c446b1726d6d96d0f3221b69a0f97e62e2749c1f85186968a9862412d4ebde",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 107,
+                  "end": 1473,
+                  "quote_sha256": "aa5072db5a6d2fcca822541e8121d3aebaf8f464a9b993652debfec39304a210"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "PS-002",
+          "consumer_fact_sha256": "3869e4dfaac4f4f17079b6b4ec3d06e908bd97fd304beb6dcb30266f35f5ce1f",
+          "original_fact_sha256": "3869e4dfaac4f4f17079b6b4ec3d06e908bd97fd304beb6dcb30266f35f5ce1f",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "12页正文及12–13页续表支持LCD/OLED偏光片及所列显示终端，未将终端产品当公司自己生产。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            12,
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "RM-001",
+          "consumer_fact_sha256": "28aa37d4441531c94eb529b683bbd4f16b98a60498532ec666e4dbe242f5a736",
+          "original_fact_sha256": "28aa37d4441531c94eb529b683bbd4f16b98a60498532ec666e4dbe242f5a736",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10–11页采购/生产/销售三模式完整支持负极定价执行、以销定产、一体化与委外、销售研发技术协同；是材料制造销售而非仅加工服务。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "55c446b1726d6d96d0f3221b69a0f97e62e2749c1f85186968a9862412d4ebde",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 107,
+                  "end": 1473,
+                  "quote_sha256": "aa5072db5a6d2fcca822541e8121d3aebaf8f464a9b993652debfec39304a210"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "4ab8c99b7e931840e5a5d35ee2f32b98400cb63bdda094ff80da37965803ec9c",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1328,
+                  "quote_sha256": "a091dc70e3f3ff38defba849fe6b15ce2a66f31bc35f75914c4ad89b411c35fc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "RM-002",
+          "consumer_fact_sha256": "973f5b06038989452066cf1a77a501a469d50c2488b9cd466e7e0d3ba29d6306",
+          "original_fact_sha256": "973f5b06038989452066cf1a77a501a469d50c2488b9cd466e7e0d3ba29d6306",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "13页偏光片以产定购、原料清单、框架/订单、自主前端和非核心委外及直接销售均明确，未误将委外加工商业务当公司单纯代工收费。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            12,
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "SCALE-001",
+          "consumer_fact_sha256": "1d19b4171d2e9e856d6647d1b8223f0fbc2dd112d896782ef9677d3e16cce7cd",
+          "original_fact_sha256": "1d19b4171d2e9e856d6647d1b8223f0fbc2dd112d896782ef9677d3e16cce7cd",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "26页原数21587015199.83元/+15.56%与metric一致，215.87亿元为等价四舍五入，19页有同一展示。程序显示说明已明示非精确展示值，非错数。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "26页原数21587015199.83元/+15.56%与metric一致，215.87亿元为等价四舍五入，19页有同一展示。程序显示说明已明示非精确展示值，非错数。",
+              "name": "营业收入",
+              "consumer_metric_sha256": "f1c1f7e364f3624b9829f17b23070f6ab49f417db7a3124b67ef5c7a60cb325e",
+              "original_metric_sha256": "f1c1f7e364f3624b9829f17b23070f6ab49f417db7a3124b67ef5c7a60cb325e"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "26页原数21587015199.83元/+15.56%与metric一致，215.87亿元为等价四舍五入，19页有同一展示。程序显示说明已明示非精确展示值，非错数。",
+              "name": "营业收入同比增长",
+              "consumer_metric_sha256": "00dd330dbda5079862d527e0165539b01ac01601dd66ecdc963ca1f7a9ff90d3",
+              "original_metric_sha256": "00dd330dbda5079862d527e0165539b01ac01601dd66ecdc963ca1f7a9ff90d3"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            19,
+            26
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "43c241d29c130a751dcc0e6146cef7e4ff54f403b0b71d04758d3b3b39dd8c2c",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 561,
+                  "end": 2734,
+                  "quote_sha256": "57eb4a65c136590ed11954e10bb0a24e7aed895263fec5c8e4321bd222a66b30"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "SCALE-002",
+          "consumer_fact_sha256": "c14a143ad1e6258dd45a8482fbbd838a26c26cb6090d7d209a8d4dfe206e58ac",
+          "original_fact_sha256": "c14a143ad1e6258dd45a8482fbbd838a26c26cb6090d7d209a8d4dfe206e58ac",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "26页归母净利457916266.13元及上期负值支持4.58亿元、由亏转盈，19页亦明确；不将两主业合计9.33亿元当集团净利。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "26页归母净利457916266.13元及上期负值支持4.58亿元、由亏转盈，19页亦明确；不将两主业合计9.33亿元当集团净利。",
+              "name": "归属于上市公司股东的净利润",
+              "consumer_metric_sha256": "a2936b29b5bf8f881e77336bf7c86b06109e8411db8fe45a700a206073e40877",
+              "original_metric_sha256": "a2936b29b5bf8f881e77336bf7c86b06109e8411db8fe45a700a206073e40877"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            19,
+            26
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "43c241d29c130a751dcc0e6146cef7e4ff54f403b0b71d04758d3b3b39dd8c2c",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 561,
+                  "end": 2734,
+                  "quote_sha256": "57eb4a65c136590ed11954e10bb0a24e7aed895263fec5c8e4321bd222a66b30"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "78e4f0d4220f80e99e74339e09259b63b840b8a720f6354bd7147a2501c25a04",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                19
+              ],
+              "spans": [
+                {
+                  "page": 19,
+                  "start": 1034,
+                  "end": 2213,
+                  "quote_sha256": "fba7ce3628bb6c6bf6a2a105c54d2222d87b5607b5b2540a6a39737140ba4911"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "OPS-001",
+          "consumer_fact_sha256": "9ca86b8319897dfe465d6339eeb45d70bf51e053caebf0c99515752cf9bed63e",
+          "original_fact_sha256": "9ca86b8319897dfe465d6339eeb45d70bf51e053caebf0c99515752cf9bed63e",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11页采购清单和21页眉山/安宁/包头一体化、石墨化自有率及石油焦针状焦供给协议支持原料/基地角色，未凭行业知识添投入。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11,
+            21
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "4ab8c99b7e931840e5a5d35ee2f32b98400cb63bdda094ff80da37965803ec9c",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1328,
+                  "quote_sha256": "a091dc70e3f3ff38defba849fe6b15ce2a66f31bc35f75914c4ad89b411c35fc"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bcc36b831dca9e676d5be15bd5e424e2ef26a2e75738feec32b258e3ab0edcad",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1627,
+                  "quote_sha256": "004bfac918c5f0a520f55830647d5c651fcc601aea05c0c87dbe99228b8d3d72"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "OPS-002",
+          "consumer_fact_sha256": "cebcfaeaad0e11331b475ec1b66bb76a1ef5c5b5ecc91b601075b77dca479fc6",
+          "original_fact_sha256": "cebcfaeaad0e11331b475ec1b66bb76a1ef5c5b5ecc91b601075b77dca479fc6",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "13页采购生产模式与22页离型膜保护膜化学品国产化、工艺原料利用率逐项支持。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            12,
+            13,
+            22
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0010",
+              "source_sha256": "d4fc19ad81d5b6c9108ca6b4f90314a19f02678827d2a963cf8b4eb2bfa47c90",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                22
+              ],
+              "spans": [
+                {
+                  "page": 22,
+                  "start": 0,
+                  "end": 668,
+                  "quote_sha256": "baac7fe76d546ad659a6a241e3eab4677c77323dbd210f237cec14116f0d45af"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "CUS-001",
+          "consumer_fact_sha256": "6f458c046346682b385de8bb5e772e9f14a02d33152e0461c836cf9e1ef65984",
+          "original_fact_sha256": "6f458c046346682b385de8bb5e772e9f14a02d33152e0461c836cf9e1ef65984",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "20页明示宁德时代/比亚迪/LGES/ATL战略合作、核心客户集中提升及欧洲北美认证送样，未编造合同金额或将认证当已成交。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            20
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "01df89f5350bea457e410a40be4cafaa900dc995bc5eff5663b970506e3e15ba",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                20
+              ],
+              "spans": [
+                {
+                  "page": 20,
+                  "start": 0,
+                  "end": 1404,
+                  "quote_sha256": "4d7e715952574db8bec70c78eacec677809896cd4fceee4816c8c7a451a55633"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "CUS-002",
+          "consumer_fact_sha256": "8fd0684ab77d9b1d83704371a92f70a1685d656c64e26e7ac1bb7b66549d0c5d",
+          "original_fact_sha256": "8fd0684ab77d9b1d83704371a92f70a1685d656c64e26e7ac1bb7b66549d0c5d",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "13页偏光片直销和全部所列面板客户、稳定合作关系直接披露，仅作报告内现有客户引用。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "DRV-001",
+          "consumer_fact_sha256": "6599cec1a4c8695ef782d40ea66380b5e9449811bcc4a935687f583d95311f73",
+          "original_fact_sha256": "6599cec1a4c8695ef782d40ea66380b5e9449811bcc4a935687f583d95311f73",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "19–20页负极需求/产能/降本和销量+26.76%、净利润+29.80%直接明示，两metric及归因作为报告自述成立。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "19–20页负极需求/产能/降本和销量+26.76%、净利润+29.80%直接明示，两metric及归因作为报告自述成立。",
+              "name": "负极材料销量同比",
+              "consumer_metric_sha256": "8eee41b3943e94ef0662692c9a613fd292fc56a9369ef8c9f8f3109bcada01a0",
+              "original_metric_sha256": "8eee41b3943e94ef0662692c9a613fd292fc56a9369ef8c9f8f3109bcada01a0"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "19–20页负极需求/产能/降本和销量+26.76%、净利润+29.80%直接明示，两metric及归因作为报告自述成立。",
+              "name": "负极材料净利润同比",
+              "consumer_metric_sha256": "c8b0b5039bb25789429a3711990e445027744ad6f437d79bd764b3544faca9e1",
+              "original_metric_sha256": "c8b0b5039bb25789429a3711990e445027744ad6f437d79bd764b3544faca9e1"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            19,
+            20
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "78e4f0d4220f80e99e74339e09259b63b840b8a720f6354bd7147a2501c25a04",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                19
+              ],
+              "spans": [
+                {
+                  "page": 19,
+                  "start": 1034,
+                  "end": 2213,
+                  "quote_sha256": "fba7ce3628bb6c6bf6a2a105c54d2222d87b5607b5b2540a6a39737140ba4911"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "01df89f5350bea457e410a40be4cafaa900dc995bc5eff5663b970506e3e15ba",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                20
+              ],
+              "spans": [
+                {
+                  "page": 20,
+                  "start": 0,
+                  "end": 1404,
+                  "quote_sha256": "4d7e715952574db8bec70c78eacec677809896cd4fceee4816c8c7a451a55633"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "DRV-002",
+          "consumer_fact_sha256": "bc7ac0034b8f7cd5e51744d1a6f4cdca7489cf9fa51d98d246c1144878ea772e",
+          "original_fact_sha256": "bc7ac0034b8f7cd5e51744d1a6f4cdca7489cf9fa51d98d246c1144878ea772e",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "21页偏光片净利+81.75%、14页75寸以上出货及OLED全尺寸稳定出货支持；高价值产品、销量及均价盈利改善在19页同一经营讨论上文明确，作为必要原章上下文，不编市场独立因果。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "21页偏光片净利+81.75%、14页75寸以上出货及OLED全尺寸稳定出货支持；高价值产品、销量及均价盈利改善在19页同一经营讨论上文明确，作为必要原章上下文，不编市场独立因果。",
+              "name": "偏光片业务净利润同比",
+              "consumer_metric_sha256": "b4c958fbd36e94585af7ada1c380870ce69929b03fafab2a22464a32b962f7de",
+              "original_metric_sha256": "b4c958fbd36e94585af7ada1c380870ce69929b03fafab2a22464a32b962f7de"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14,
+            19,
+            21
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bcc36b831dca9e676d5be15bd5e424e2ef26a2e75738feec32b258e3ab0edcad",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1627,
+                  "quote_sha256": "004bfac918c5f0a520f55830647d5c651fcc601aea05c0c87dbe99228b8d3d72"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "287b63868995b0d7a0c90c1cf6936146d13218612ea47ca98e556052a0b636b4",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 0,
+                  "end": 1486,
+                  "quote_sha256": "6a2d65411fa8bf21a1bd869a582544a1a1df8f7d12466169cbb2bfe23fffe7e1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "CHG-001",
+          "consumer_fact_sha256": "e304c880c6bdb4168c7401fd0bd0d5d40f9b2915dddf1e83f2becbe82aab670e",
+          "original_fact_sha256": "e304c880c6bdb4168c7401fd0bd0d5d40f9b2915dddf1e83f2becbe82aab670e",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "20页宁波一期投产批供、千吨硬碳线小批供货及芬兰环评具开工条件；21页为芬兰项目续文。计划/具备条件未改成投产。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            20,
+            21
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "01df89f5350bea457e410a40be4cafaa900dc995bc5eff5663b970506e3e15ba",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                20
+              ],
+              "spans": [
+                {
+                  "page": 20,
+                  "start": 0,
+                  "end": 1404,
+                  "quote_sha256": "4d7e715952574db8bec70c78eacec677809896cd4fceee4816c8c7a451a55633"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bcc36b831dca9e676d5be15bd5e424e2ef26a2e75738feec32b258e3ab0edcad",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1627,
+                  "quote_sha256": "004bfac918c5f0a520f55830647d5c651fcc601aea05c0c87dbe99228b8d3d72"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "CHG-002",
+          "consumer_fact_sha256": "fd360582e12c7b8d07a16369dde7e97dc6419fb7f132ee0d90c7e37fa7a3dbe1",
+          "original_fact_sha256": "fd360582e12c7b8d07a16369dde7e97dc6419fb7f132ee0d90c7e37fa7a3dbe1",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页SP收购提高竞争力，21页OLED TV全尺寸及手机多客户多型号量产，22页车载偏光片收购业务稳定出货，均直接支持；未新增收购完成日期。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14,
+            21,
+            22
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "287b63868995b0d7a0c90c1cf6936146d13218612ea47ca98e556052a0b636b4",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 0,
+                  "end": 1486,
+                  "quote_sha256": "6a2d65411fa8bf21a1bd869a582544a1a1df8f7d12466169cbb2bfe23fffe7e1"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bcc36b831dca9e676d5be15bd5e424e2ef26a2e75738feec32b258e3ab0edcad",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1627,
+                  "quote_sha256": "004bfac918c5f0a520f55830647d5c651fcc601aea05c0c87dbe99228b8d3d72"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0010",
+              "source_sha256": "d4fc19ad81d5b6c9108ca6b4f90314a19f02678827d2a963cf8b4eb2bfa47c90",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                22
+              ],
+              "spans": [
+                {
+                  "page": 22,
+                  "start": 0,
+                  "end": 668,
+                  "quote_sha256": "baac7fe76d546ad659a6a241e3eab4677c77323dbd210f237cec14116f0d45af"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "CHG-003",
+          "consumer_fact_sha256": "f294c56d477530da85d14682457fac6ea8bcb73d0d4d9a6c5541a8cd97ad5e19",
+          "original_fact_sha256": "f294c56d477530da85d14682457fac6ea8bcb73d0d4d9a6c5541a8cd97ad5e19",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "20–21页同段战略合作及瑞士Imerys第一炉石墨化送电、量产筹备直接支持。未把筹备升级为已规模量产。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            20,
+            21
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bcc36b831dca9e676d5be15bd5e424e2ef26a2e75738feec32b258e3ab0edcad",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1627,
+                  "quote_sha256": "004bfac918c5f0a520f55830647d5c651fcc601aea05c0c87dbe99228b8d3d72"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "SUP-POS-001",
+          "consumer_fact_sha256": "685289a2600a976e440a23ed1f0f896036e967bdc844522ad9b94a106e2c1328",
+          "original_fact_sha256": "685289a2600a976e440a23ed1f0f896036e967bdc844522ad9b94a106e2c1328",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "两主业研发制造销售及偏光片自主/委外工序来自10/12/13页，组合经营角色有据，与单一主业详细模式并非完整断言纯重复。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            12,
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "55c446b1726d6d96d0f3221b69a0f97e62e2749c1f85186968a9862412d4ebde",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 107,
+                  "end": 1473,
+                  "quote_sha256": "aa5072db5a6d2fcca822541e8121d3aebaf8f464a9b993652debfec39304a210"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "SUP-UP-001",
+          "consumer_fact_sha256": "53b7b8b98101c9af31f80dbffff4d2439cb18125473b819e247a93ebde5e8146",
+          "original_fact_sha256": "53b7b8b98101c9af31f80dbffff4d2439cb18125473b819e247a93ebde5e8146",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "21页石油焦针状焦、11页采购及13页偏光片膜材料支持；source-0003所在12页是偏光片同章起页，必要13续页已有实际原文锚点。unclear仅组合主体限制，投入文字分别明示。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11,
+            12,
+            13,
+            21
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "4ab8c99b7e931840e5a5d35ee2f32b98400cb63bdda094ff80da37965803ec9c",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1328,
+                  "quote_sha256": "a091dc70e3f3ff38defba849fe6b15ce2a66f31bc35f75914c4ad89b411c35fc"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "bcc36b831dca9e676d5be15bd5e424e2ef26a2e75738feec32b258e3ab0edcad",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1627,
+                  "quote_sha256": "004bfac918c5f0a520f55830647d5c651fcc601aea05c0c87dbe99228b8d3d72"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [
+            "跨两业务输入不能按一个分部主体加总。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "SUP-DOWN-001",
+          "consumer_fact_sha256": "9405a272df9ace6861a783d44f860c67919811420aeba90c3174760c47dc5e32",
+          "original_fact_sha256": "9405a272df9ace6861a783d44f860c67919811420aeba90c3174760c47dc5e32",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页负极下游与12–13页偏光片显示终端逐项支持，保两业务对应，不把产品用途当已签名客户；组合经济断言不等于PS-001或PS-002单条纯重复。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            12,
+            13
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "55c446b1726d6d96d0f3221b69a0f97e62e2749c1f85186968a9862412d4ebde",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 107,
+                  "end": 1473,
+                  "quote_sha256": "aa5072db5a6d2fcca822541e8121d3aebaf8f464a9b993652debfec39304a210"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "534050a489b6282071e3d952c1e5e9c2cf87c84d298a4086ac49a836509ca11a",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                12
+              ],
+              "spans": [
+                {
+                  "page": 12,
+                  "start": 0,
+                  "end": 1204,
+                  "quote_sha256": "c8bc396f917a743b3fd235872e1a20c74cccb5ddde774098ca33267e126b38ab"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "98b3624b6b661d7a5c57718f85baa10140e782460e0aebaf5b3ed1844c1082db",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                13
+              ],
+              "spans": [
+                {
+                  "page": 13,
+                  "start": 0,
+                  "end": 1189,
+                  "quote_sha256": "7e840e37c196180f31407fe692ac39157e1916e3e939d3f577bda70a6a1c6234"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [
+            "仅用途/客户类型，非同一业务收入切片。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "FEAT-001",
+          "consumer_fact_sha256": "d6dd967fb426e32b3cb22fa4fdaafa7b08b30ff35327b895738274afc01c8825",
+          "original_fact_sha256": "d6dd967fb426e32b3cb22fa4fdaafa7b08b30ff35327b895738274afc01c8825",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11页明确根据鑫椤资讯的人造负极榜首、快充份额与硅基批供；候选保第三方/报告披露来源，不冒称A独立市场真值。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "4ab8c99b7e931840e5a5d35ee2f32b98400cb63bdda094ff80da37965803ec9c",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1328,
+                  "quote_sha256": "a091dc70e3f3ff38defba849fe6b15ce2a66f31bc35f75914c4ad89b411c35fc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "fact_id": "FEAT-002",
+          "consumer_fact_sha256": "e90b965b7d98bbbc1760ee6dea199a7f3426dfdc6e237ab651b8b4d280184392",
+          "original_fact_sha256": "e90b965b7d98bbbc1760ee6dea199a7f3426dfdc6e237ab651b8b4d280184392",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页CINNO口径大尺寸LCD出货面积份额约34%及LCD电视/显示器第一明确；metric qualifier approximate保约，不能当精确份额。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "14页CINNO口径大尺寸LCD出货面积份额约34%及LCD电视/显示器第一明确；metric qualifier approximate保约，不能当精确份额。",
+              "name": "大尺寸LCD偏光片出货面积份额",
+              "consumer_metric_sha256": "2815468b3972c3ea45055d7e8e50535d7a6be9805eefac1cd990f37314e0435d",
+              "original_metric_sha256": "2815468b3972c3ea45055d7e8e50535d7a6be9805eefac1cd990f37314e0435d"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "287b63868995b0d7a0c90c1cf6936146d13218612ea47ca98e556052a0b636b4",
+              "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 0,
+                  "end": 1486,
+                  "quote_sha256": "6a2d65411fa8bf21a1bd869a582544a1a1df8f7d12466169cbb2bfe23fffe7e1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "supported": true,
+          "reason": "BS-001明确负极和偏光片两主业材料企业，未以名称/股东事件误判经营。"
+        },
+        {
+          "condition_id": "C2",
+          "supported": true,
+          "reason": "PS-001/002覆盖锂钠电负极材料各主要产品和LCD/OLED偏光片及用途，两个实质主板块都在。"
+        },
+        {
+          "condition_id": "C3",
+          "supported": true,
+          "reason": "RM-001/002及SUP-POS-001实质说明材料研发生产销售、负极以销定产/一体化委外、偏光片自主核心/委外非核心与直销；缺分板块金额不使变现角色失真。"
+        }
+      ],
+      "counts": {
+        "visible_objects": 21,
+        "unique_objects": 21,
+        "semantic_duplicates": 0,
+        "objects": {
+          "supported": 21
+        },
+        "narratives": {
+          "supported": 21
+        },
+        "metrics": {
+          "supported": 7
+        },
+        "all_visible_metrics": 7,
+        "unique_metrics": 7,
+        "by_category": {
+          "core": 6,
+          "important_numeric": 4,
+          "supplemental": 11
+        },
+        "excluded_superseded_or_null": 0,
+        "audited_unique_objects": 21,
+        "supported_unique_objects": 21,
+        "audited_unique_support_rate": 1.0
+      },
+      "sampling": {
+        "target20": 20,
+        "supp_population": 11,
+        "supp_audited": 11,
+        "coverage": 1.0,
+        "method": "Census of all current visible complete economic assertion objects and every visible metric; no random sample needed. Core and important numeric/suspect populations separately classified."
+      },
+      "excluded_candidates_and_history": [],
+      "conclusion": "首读诊断：21个当前可见完整对象及7个metric有源支持，三核心问成立。两主业收入金额/毛利与一地区对象在原程序被源写法检查隔离，已独立核源另列，不把候选混入first分母；重要缺项仍须可见。",
+      "limitations": [
+        "首读三条重要财务构成候选未消费，不能声称收入构成数字已齐；不因此将已实质成立基础画像判无效。",
+        "约34%与亿元舍入均保原限定，不补精确值，不更改原程序输出。",
+        "报告披露排名有来源不等于独立市场认证，未发现母股东重整误写上市公司停产。",
+        "当前全查实际对象，不凑400或完整全报告声明。"
+      ],
+      "original_pdf_pages_read": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        19,
+        20,
+        21,
+        22,
+        26,
+        27,
+        28
+      ],
+      "source_pdf_sha256": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+      "automatic_grade_includes_A_intervention": false,
+      "unpublished_candidates": [
+        {
+          "fact_id": "SCALE-003",
+          "status": "source_literal_rejected_before_consumer_projection",
+          "reason": "程序因101.02亿元不在实际引用数值原写法中隔离；原27页10102221407.58元及19.59%/+23.25%/+1.14个百分点支持等价舍入原候选。未进first消费者对象，不计本phase支持分母。",
+          "source_pages": [
+            27
+          ],
+          "narrative_source_status": "supported",
+          "raw_candidate_sha256": "07defd4f322295ab005150142626d084c4f57908ab0a8082c91cb4f7fd6a0911",
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "request_id": "bp-work-804f45d063364c65c5469cc0:workpaper:extract",
+          "consumer_fact": null,
+          "counted_in_current_population": false,
+          "original_metric_positions": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "source_bindings": [
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "64acd12c24b03ad103f1ca5525f8d995d7801d01319395428c0db59f9a1cb53d",
+              "pages": [
+                27
+              ]
+            },
+            {
+              "evidence_id": "source-0013",
+              "source_sha256": "c9450503da216d2792de6a647dc39a9b31e90542416518ae3f28d402670c2bcb",
+              "pages": [
+                27
+              ]
+            }
+          ]
+        },
+        {
+          "fact_id": "SCALE-004",
+          "status": "source_literal_rejected_before_consumer_projection",
+          "reason": "程序因113.69亿元舍入写法隔离；原27页11369091404.19元/14.52%/+10.14%/+4.46个百分点均支持，经营叙述另有9.65%已明确不统一。未进当前对象。",
+          "source_pages": [
+            27
+          ],
+          "narrative_source_status": "supported",
+          "raw_candidate_sha256": "2c5376e8e48006658a67e86444e70b96b0c4690d6a83c289063a3e9ec206560f",
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "request_id": "bp-work-804f45d063364c65c5469cc0:workpaper:extract",
+          "consumer_fact": null,
+          "counted_in_current_population": false,
+          "original_metric_positions": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "source_bindings": [
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "64acd12c24b03ad103f1ca5525f8d995d7801d01319395428c0db59f9a1cb53d",
+              "pages": [
+                27
+              ]
+            },
+            {
+              "evidence_id": "source-0013",
+              "source_sha256": "c9450503da216d2792de6a647dc39a9b31e90542416518ae3f28d402670c2bcb",
+              "pages": [
+                27
+              ]
+            }
+          ]
+        },
+        {
+          "fact_id": "CUS-003",
+          "status": "source_literal_rejected_before_consumer_projection",
+          "reason": "程序因201.60亿元舍入表达隔离；原28页中国内地20160336734.46/台湾153641318.27/国外1157334759.04元支持原地域明示，不因group枚举推全公司总额。未进入消费者稿。",
+          "source_pages": [
+            28
+          ],
+          "narrative_source_status": "supported",
+          "raw_candidate_sha256": "76b36d2295f9c4c641ee5e21752d3a7dc879f79c015dcf04474f924343dbc668",
+          "reading_work_id": "bp-work-804f45d063364c65c5469cc0",
+          "request_id": "bp-work-804f45d063364c65c5469cc0:workpaper:extract",
+          "consumer_fact": null,
+          "counted_in_current_population": false,
+          "original_metric_positions": [
+            0,
+            1,
+            2
+          ],
+          "source_bindings": [
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "64acd12c24b03ad103f1ca5525f8d995d7801d01319395428c0db59f9a1cb53d",
+              "pages": [
+                27
+              ]
+            },
+            {
+              "evidence_id": "source-0016",
+              "source_sha256": "54b5b9bc5903e827c0cf20458fe2bcedc9da87046d686a35714526fabafb82b7",
+              "pages": [
+                28
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pending_phases": []
+}

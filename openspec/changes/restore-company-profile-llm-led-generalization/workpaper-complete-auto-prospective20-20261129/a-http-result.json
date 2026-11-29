@@ -1,0 +1,57 @@
+{
+  "task": "6.GA",
+  "state": "actual79_catalog_and_safe20_content_verified",
+  "HTTP_requests": 2,
+  "statuses": [
+    200,
+    200
+  ],
+  "catalog_companies": 79,
+  "visible_facts": 1966,
+  "visible_metrics": 2957,
+  "all20_current_reading_ids_match": true,
+  "all20_fact_metric_source_author_review_content_equal_persisted": true,
+  "known3_bad_records_not_visible": true,
+  "core_missing3_explicit_API_reasons_visible": true,
+  "current_missing_information_visible": true,
+  "full_profile_equal_persisted": false,
+  "structured_gap_projection_reload_pending": true,
+  "gap_only_differences": [
+    {
+      "instrument_id": "002475.SZ",
+      "fields": [
+        "information_gaps"
+      ]
+    },
+    {
+      "instrument_id": "600377.SH",
+      "fields": [
+        "information_gaps"
+      ]
+    },
+    {
+      "instrument_id": "002120.SZ",
+      "fields": [
+        "information_gaps"
+      ]
+    },
+    {
+      "instrument_id": "601007.SH",
+      "fields": [
+        "information_gaps"
+      ]
+    },
+    {
+      "instrument_id": "000963.SZ",
+      "fields": [
+        "information_gaps"
+      ]
+    }
+  ],
+  "limitation": "Old loaded projection still lacks some new per-finding structured gap entries; explicit persisted notes already expose all material known gaps. Reload only needed for the additive per-finding projection, not new model execution.",
+  "service_restart_by_agent": false,
+  "new_model_calls": 0,
+  "new_research_tasks": 0,
+  "elapsed_seconds": 8.981187639001291,
+  "automatic_quality": "Unchanged not_passed; API deployment proof is not a semantic score"
+}

@@ -1,0 +1,3063 @@
+{
+  "task": "6.GA",
+  "instrument_id": "600377.SH",
+  "status": "first_and_automatic_final_audits_complete",
+  "reference_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-600377.SH.json",
+  "reference_sha256": "5e1392a75330a32594559b0a9043596e8ca8bf2531bb6a1dedbbd94e8b30e07c",
+  "hash_policy": {
+    "consumer_fact_sha256": "SHA256(UTF8(json.dumps(API.fact, ensure_ascii=False, sort_keys=True, separators=(',', ':'))))",
+    "metric_positions": "zero_based_index_in_original_API_fact.metrics",
+    "separate_from_runtime_workpaper_fact_hash": "runtime采用带默认空格的sort_keys JSON，不能与本审统一compactJSON SHA互换"
+  },
+  "phases": {
+    "first": {
+      "phase": "first",
+      "role": "diagnostic_not_formal_complete_automatic_score",
+      "status": "independently_source_audited",
+      "api": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/first-api.json",
+      "api_sha256": "3fc97f5a59c48a3b0344a595417f64118b7c7fa865fa9f36dc8dfd354ad3cb29",
+      "raw_record": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+      "raw_record_sha256_at_audit": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293",
+      "api_raw_full_object_match": true,
+      "source_packet": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/wires/002.json",
+        "sha256": "873d4b37cf43f8a20f6ac4af4b54be9b5491468d82c69feba08a8750afa9897d",
+        "keys": [
+          "report",
+          "reading_scope",
+          "source_text"
+        ],
+        "contains_only_report_reading_scope_source_text": true
+      },
+      "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+      "selection": {
+        "strategy": "all_current_visible_objects_and_all_metrics",
+        "supplementary_target": 20,
+        "actual_supplementary_population": 9,
+        "reviewed_supplementary": 9,
+        "supplementary_coverage": 1,
+        "core_objects_all_reviewed": true,
+        "suspicious_objects_all_reviewed": true,
+        "not_split_or_duplicated_to_meet_target": true,
+        "superseded_fact_null_excluded_from_current": true
+      },
+      "counts": {
+        "current_visible_unique_objects": 16,
+        "reviewed_unique_objects": 16,
+        "narrative_correct": 16,
+        "full_object_correct": 14,
+        "incorrect": 2,
+        "unclear": 0,
+        "not_assessed": 0,
+        "all_visible_metrics_reviewed": 18,
+        "correct_metrics": 18,
+        "full_object_accuracy": 0.875,
+        "metric_accuracy": 1,
+        "accuracy_scope": "全部当前可见对象；完整对象准确率保守计入引用不完整，另列经济正文正确率，不将隔离候选或未评项混进可见准确率。",
+        "isolated_candidates": 8
+      },
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "F001",
+            "F002",
+            "F003"
+          ],
+          "source_judgment": "江苏路桥投资建设运营管理与配套、清洁能源主干成立。"
+        },
+        {
+          "condition_id": "C2",
+          "verdict": "partial_not_met",
+          "supporting_fact_ids": [
+            "F002",
+            "F003",
+            "F007"
+          ],
+          "missing": "大额建造期业务未在当前可见事实中交付；F010被程序隔离，不能以原候选存在当召回。"
+        },
+        {
+          "condition_id": "C3",
+          "verdict": "partial_not_met",
+          "supporting_fact_ids": [
+            "F002",
+            "F020",
+            "F024"
+          ],
+          "missing": "主要路桥和油品等角色可辨，但当前可见稿缺建造期确认及与收费经营收入的区别；不得把已隔离F010当已交付。"
+        }
+      ],
+      "core_recall": {
+        "met": 1,
+        "total": 3,
+        "value": 0.3333333333333333,
+        "partial_not_counted_as_met": true
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F001",
+          "consumer_fact_sha256": "607b7c9be19210a2b77b9c3b10604d04516b78ea1967286dc35afe71116048df",
+          "original_position": "/facts/0/fact",
+          "element": "business_structure",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司是江苏省唯一的上市路桥投资运营公司，主营江苏省境内收费路桥的投资、建设、经营及管理，并开发高速公路沿线服务区配套业务；同时探索交通+、清洁能源等业务。公司披露了控股已开通、控股新建、直接投资参股路桥项目数量及总里程，核心资产沪宁高速江苏段连接上海、苏州、无锡、常州、镇江、南京。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            12
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "12页支持路桥主业、12个开通/3个新建/4个直接参股项目及约1000公里总里程；总里程不限定为控股自有里程，approximate保留。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/0/fact/metrics/0",
+              "original_metric": {
+                "name": "控股已开通路桥项目",
+                "raw_value": "12",
+                "value": "12",
+                "unit": "个",
+                "source_unit": "个",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                12
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/0/fact/metrics/1",
+              "original_metric": {
+                "name": "控股的新建路桥项目",
+                "raw_value": "3",
+                "value": "3",
+                "unit": "个",
+                "source_unit": "个",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                12
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/0/fact/metrics/2",
+              "original_metric": {
+                "name": "直接投资的参股路桥项目",
+                "raw_value": "4",
+                "value": "4",
+                "unit": "个",
+                "source_unit": "个",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                12
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/0/fact/metrics/3",
+              "original_metric": {
+                "name": "总里程",
+                "raw_value": "约1,000",
+                "value": "1000",
+                "unit": "公里",
+                "source_unit": "公里",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "approximate"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                12
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F002",
+          "consumer_fact_sha256": "b63b76437739beee906c59d91da65317a8da14b39b4b14ed3c5a723e37dc7dbd",
+          "original_position": "/facts/1/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司提供收费公路通行服务，并通过服务区提供油品销售、充电、租赁等配套服务；收费路桥权益覆盖沪宁、宁常、镇溧、广靖、锡澄、锡宜、镇丹、常宜、宜长、五峰山大桥、宁扬长江大桥及沿江、江阴大桥、苏嘉杭、常嘉等路桥。",
+          "evidence_ids": [
+            "source-0003",
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            12,
+            15
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "12及15页支持路桥权益清单、通行及油品/充电/租赁服务，不声称全部路产全资。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F003",
+          "consumer_fact_sha256": "e6fa4d5f785e84b009836bfe65494fb682fda557659a95c6812db0c8c4cd4d50",
+          "original_position": "/facts/2/fact",
+          "element": "products_services",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "清洁能源业务由云杉清能公司经营，涉及光伏、风力发电投资开发运营；地产业务由宁沪置业、瀚威公司经营；另有清障救援、受托管理、广告经营、酒店经营等业务。",
+          "evidence_ids": [
+            "source-0006",
+            "source-0025"
+          ],
+          "source_physical_pages": [
+            15,
+            34
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "incomplete",
+          "verdict": "incorrect",
+          "error_type": "evidence_binding_incomplete",
+          "source_judgment": "正文的云杉清能风光开发运营在原PDF18及35页有据；所绑source-0006(15页)与source-0025(34页)未完整支持光伏和投资开发运营，需source-0009(18页)及下一页公司表。引用不完整，非事实主体捏造。",
+          "metrics": [],
+          "recommended_use": "局部源参考/限用至引文补全；不得把正文有据等同当前引用完整"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F007",
+          "consumer_fact_sha256": "400c702c6092eb4ffd3511eeb7c7596038bc0d2df92031ef05d77527c925e8b7",
+          "original_position": "/facts/3/fact",
+          "element": "revenue_model",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "电力销售收入同比下降，主要受风资源波动及行业调控等因素影响。",
+          "evidence_ids": [
+            "source-0012",
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15,
+            21
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15及21页支持电力销售685134055.48元、同比-4.81%及风资源/调控因素。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/3/fact/metrics/0",
+              "original_metric": {
+                "name": "电力销售收入",
+                "raw_value": "685,134,055.48",
+                "value": "685134055.48",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                15,
+                21
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/3/fact/metrics/1",
+              "original_metric": {
+                "name": "电力销售收入同比",
+                "raw_value": "-4.81",
+                "value": "-4.81",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                15,
+                21
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F009",
+          "consumer_fact_sha256": "a6293d1af2dd75258e85035b123fff30cd2ab783fe66c959c6dd8101879b7aaa",
+          "original_position": "/facts/4/fact",
+          "element": "revenue_model",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "清障业务收入同比下降。",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "source_physical_pages": [
+            21
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "21页清障收入6444014.25元且同比下降；未写为全年收入为零。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/4/fact/metrics/0",
+              "original_metric": {
+                "name": "清障业务收入",
+                "raw_value": "6,444,014.25",
+                "value": "6444014.25",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                21
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F014",
+          "consumer_fact_sha256": "b3b27825ea55b3ee60bb8e8a08145f7594cdb0eb87b87768473304f8a30b2793",
+          "original_position": "/facts/5/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "云杉清能公司并网项目总装机容量和全年发电量形成清洁能源运营规模；如东风电与光伏电站可利用率保持高位。",
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "18页清洁能源子公司段落支持并网容量653MW、全年10.2亿千瓦时，主体为云杉清能不升为全集团发电规模。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/5/fact/metrics/0",
+              "original_metric": {
+                "name": "并网项目总装机容量",
+                "raw_value": "653",
+                "value": "653",
+                "unit": "MW",
+                "source_unit": "MW",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                18
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/5/fact/metrics/1",
+              "original_metric": {
+                "name": "全年发电量",
+                "raw_value": "10.2",
+                "value": "10.2",
+                "unit": "亿千瓦时",
+                "source_unit": "亿千瓦时",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                18
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F015",
+          "consumer_fact_sha256": "745d21a93214dc26f15d1fbc30a089d76cfdec51c02c3d608ab1028eca8d6130",
+          "original_position": "/facts/6/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司2025年投资支出同比下降，主要由于对路桥项目建设投资同比减少。",
+          "evidence_ids": [
+            "source-0020"
+          ],
+          "source_physical_pages": [
+            29
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "29页集团实施投资支出约8964782千元，减少及原因有据；保约数。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/6/fact/metrics/0",
+              "original_metric": {
+                "name": "已实施投资支出",
+                "raw_value": "约8,964,782",
+                "value": "8964782",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "approximate"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                29
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F016",
+          "consumer_fact_sha256": "08cac409708acef35cadbc21eee0cb19cf8640abcae7d292a9080cd01448f8b9",
+          "original_position": "/facts/7/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "前五名供应商采购额及占年度采购总额比例见指标，供应商采购集中度较高。",
+          "evidence_ids": [
+            "source-0015"
+          ],
+          "source_physical_pages": [
+            24
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "24页前五供应商135399万元、42.56%一致；集中度较高为基于该披露的概述，无额外供应商身份断言。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/7/fact/metrics/0",
+              "original_metric": {
+                "name": "前五名供应商采购额",
+                "raw_value": "135,399",
+                "value": "135399",
+                "unit": "万元",
+                "source_unit": "万元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                24
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/7/fact/metrics/1",
+              "original_metric": {
+                "name": "前五名供应商采购额占年度采购总额",
+                "raw_value": "42.56",
+                "value": "42.56",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "年度采购总额",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                24
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F017",
+          "consumer_fact_sha256": "f0d609c632f336e97963ae2c0b977d561ddbf15f0ba9b1b305114f1d3bdcd33b",
+          "original_position": "/facts/8/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "主营业务分布于江苏省内，经营区域位于长三角；前五名客户销售额占年度销售总额比例较低。",
+          "evidence_ids": [
+            "source-0015",
+            "source-0013"
+          ],
+          "source_physical_pages": [
+            22,
+            24
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "incomplete",
+          "verdict": "incorrect",
+          "error_type": "evidence_binding_incomplete",
+          "source_judgment": "24及22页支持客户3.93%和主营江苏；所绑source-0015/0013未含长三角区位句(12页source-0003)，局部引用不完整。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/8/fact/metrics/0",
+              "original_metric": {
+                "name": "前五名客户销售额占年度销售总额",
+                "raw_value": "3.93",
+                "value": "3.93",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "年度销售总额",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                22,
+                24
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "局部源参考/限用至引文补全；不得把正文有据等同当前引用完整"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F018",
+          "consumer_fact_sha256": "51d4312ae17534be8885bf1e4fcfc9b6cc71470c482f5799c0026c3019facb56",
+          "original_position": "/facts/9/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司控股路网加权平均流量同比下降，沪宁高速日均通行费收入同比增长。",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            13
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "13页明确控股路网加权平均67983辆/日、沪宁日均15082千元/日；集团路网与单路收入指标分别命名，不相互当成总额。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/9/fact/metrics/0",
+              "original_metric": {
+                "name": "控股路网加权平均流量合计",
+                "raw_value": "67,983",
+                "value": "67983",
+                "unit": "辆/日",
+                "source_unit": "辆/日",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                13
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/9/fact/metrics/1",
+              "original_metric": {
+                "name": "沪宁高速日均通行费收入",
+                "raw_value": "15,082",
+                "value": "15082",
+                "unit": "千元/日",
+                "source_unit": "千元/日",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                13
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F019",
+          "consumer_fact_sha256": "193990f8e4643284d25d333ec6e664d598d0fcb07020d4499e70acef3b8c41d4",
+          "original_position": "/facts/10/fact",
+          "element": "operating_drivers",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "利润总额下降受江苏银行分红周期变化影响；2025年确认分红较2024年减少。",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "source_physical_pages": [
+            9
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "9页支持2025确认分红1.68亿元与2024的6.08亿元及影响，期间分别保留。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/10/fact/metrics/0",
+              "original_metric": {
+                "name": "江苏银行分红确认",
+                "raw_value": "1.68",
+                "value": "1.68",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                9
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/10/fact/metrics/1",
+              "original_metric": {
+                "name": "江苏银行分红确认",
+                "raw_value": "6.08",
+                "value": "6.08",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2024年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                9
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F020",
+          "consumer_fact_sha256": "2ae750be0e73c33f9966bd390b0bbd497ab7ffdbbf7a67e0fc78b25f4d4665f7",
+          "original_position": "/facts/11/fact",
+          "element": "operating_drivers",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "油品销量同比增长，但进销差价收缩导致油品销售毛利率下降。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "15页支持油品销量同比2.74%及差价收缩/毛利下降；销量增不推营收增。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/11/fact/metrics/0",
+              "original_metric": {
+                "name": "油品总销售量同比",
+                "raw_value": "2.74",
+                "value": "2.74",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "checked": [
+                "number",
+                "unit",
+                "object",
+                "period",
+                "comparison",
+                "qualifier"
+              ],
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "按所列原PDF位置核对本指标，数字、量纲、对象、期间及比较限定有据；不由整条事实主体自动继承指标主体。"
+            }
+          ],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F021",
+          "consumer_fact_sha256": "4e0976c012dedc0b521a3cf0d5e64ddcc0c62620e6a3c9f6480d03300c1d1949",
+          "original_position": "/facts/12/fact",
+          "element": "operating_drivers",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "部分路段改扩建封闭施工影响通行费：沿江高速施工使宁常高速收入下降、沪宁高速增长；镇溧高速施工使镇溧高速下降、五峰山大桥增长；沪宜、京沪等扩建也影响相关路段。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            14
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "14页表注支持各改扩建对不同路段的正负影响，不改变施工项目和路段主体。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F022",
+          "consumer_fact_sha256": "e70d10be431358725d23639983fb4e176cc3b176631cfdc4166b3244aa05e8aa",
+          "original_position": "/facts/13/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "报告期末起，原配套服务中清障业务调整为独立业态；非服务区租赁业务并入其他业务；地产公司租赁业务并入地产业务；上年同期数据追溯调整，不影响合并营业收入、成本、利润总额。",
+          "evidence_ids": [
+            "source-0004",
+            "source-0012"
+          ],
+          "source_physical_pages": [
+            13,
+            21
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "13及21—22页支持列报调整与上期追溯，不推为新创业务或真实经济规模变更。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F023",
+          "consumer_fact_sha256": "530dfe7a49e059b11129ec66a64cf42ed21d51c5d684bf0eb3b8d9c9a6185e71",
+          "original_position": "/facts/14/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内锡宜高速公路南段扩建项目建成通车；宁扬长江大桥北接线项目于2026年1月1日正式通车运营；锡太、丹金、广靖北段等项目继续建设。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "17页支持锡宜当期通车、北接线2026-01-01通车和在建项目；正文明确2026事件时点，不当2025既成通车。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F024",
+          "consumer_fact_sha256": "6742af4c24ea9088861153eef1d9f0e4be6d3835c677962b73e2b80d1fea06c3",
+          "original_position": "/facts/15/fact",
+          "element": "material_changes",
+          "consumer_state": "pending",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "自2025年9月1日起，江苏免收高速公路车辆救援服务拖车、吊车费用，救援车辆由各高速公路运营单位负责，公司清障业务列报和收入受到影响。",
+          "evidence_ids": [
+            "source-0004",
+            "source-0013"
+          ],
+          "source_physical_pages": [
+            13,
+            22
+          ],
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "verdict": "correct",
+          "error_type": null,
+          "source_judgment": "13及22页支持2025-09-01起拖吊免收费和列报/收入影响，不推全年救援收入为零。",
+          "metrics": [],
+          "recommended_use": "有源待核诊断内容；独立核源不替代自动流程完成"
+        }
+      ],
+      "isolated_candidates": [
+        {
+          "fact_id": "F004",
+          "consumer_fact_sha256": null,
+          "binding": "原首读extract_profile_workpaper回执raw_content中的原候选；当前API无consumer fact，不伪造消费hash。",
+          "raw_candidate": {
+            "fact_id": "F004",
+            "text": "2025年度公司营业收入同比下降，剔除建造收入后的营业收入也下降；收入下降与建造期收入减少及配套服务、地产收入减少有关。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011",
+              "source-0012"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入",
+                "raw_value": "20,289,199,757.75",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "20289199757.75",
+                "source_unit": "元"
+              },
+              {
+                "name": "营业收入同比",
+                "raw_value": "-12.54",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "-12.54",
+                "source_unit": "%",
+                "comparison_basis": "同比"
+              },
+              {
+                "name": "剔除建造收入后营业收入",
+                "raw_value": "12,133,603",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "千元",
+                "value": "12133603",
+                "source_unit": "千元",
+                "comparison_basis": "剔除建造收入"
+              },
+              {
+                "name": "剔除建造收入后营业收入同比",
+                "raw_value": "-1.61",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "-1.61",
+                "source_unit": "%",
+                "comparison_basis": "同比（剔除建造收入）"
+              }
+            ]
+          },
+          "visibility": "isolated_not_current_visible",
+          "narrative_verdict": "correct",
+          "metric_verdict": "incorrect_qualifier",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "20—21页支持正文及金额方向，但剔除建造后约12133603千元和约下降1.61%的两个metric未保约数限定；其中大额数字另有断行。不能将程序拒绝全部当模型数值错误。",
+          "metric_checks": [
+            {
+              "metric_index": 0,
+              "original_metric": {
+                "name": "营业收入",
+                "raw_value": "20,289,199,757.75",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "20289199757.75",
+                "source_unit": "元"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 1,
+              "original_metric": {
+                "name": "营业收入同比",
+                "raw_value": "-12.54",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "-12.54",
+                "source_unit": "%",
+                "comparison_basis": "同比"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 2,
+              "original_metric": {
+                "name": "剔除建造收入后营业收入",
+                "raw_value": "12,133,603",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "千元",
+                "value": "12133603",
+                "source_unit": "千元",
+                "comparison_basis": "剔除建造收入"
+              },
+              "verdict": "incorrect_qualifier_approximate_not_preserved"
+            },
+            {
+              "metric_index": 3,
+              "original_metric": {
+                "name": "剔除建造收入后营业收入同比",
+                "raw_value": "-1.61",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "-1.61",
+                "source_unit": "%",
+                "comparison_basis": "同比（剔除建造收入）"
+              },
+              "verdict": "incorrect_qualifier_approximate_not_preserved"
+            }
+          ]
+        },
+        {
+          "fact_id": "F005",
+          "consumer_fact_sha256": null,
+          "binding": "原首读extract_profile_workpaper回执raw_content中的原候选；当前API无consumer fact，不伪造消费hash。",
+          "raw_candidate": {
+            "fact_id": "F005",
+            "text": "收费公路是核心收入来源，通行费收入占比较高，通行费收入同比增长，剔除建造收入后的占比更高。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0012",
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "收费公路营业收入",
+                "raw_value": "9,555,300,530.70",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "9555300530.70",
+                "source_unit": "元"
+              },
+              {
+                "name": "收费公路营业收入同比",
+                "raw_value": "0.29",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "0.29",
+                "source_unit": "%",
+                "comparison_basis": "同比"
+              },
+              {
+                "name": "通行费收入占集团总营业收入",
+                "raw_value": "约47.10",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "47.10",
+                "qualifier": "approximate",
+                "source_unit": "%",
+                "comparison_basis": "集团总营业收入"
+              },
+              {
+                "name": "剔除建造收入后通行费收入占比",
+                "raw_value": "约78.75",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "78.75",
+                "qualifier": "approximate",
+                "source_unit": "%",
+                "comparison_basis": "剔除建造收入后的集团总营业收入"
+              }
+            ]
+          },
+          "visibility": "isolated_not_current_visible",
+          "narrative_verdict": "correct",
+          "metric_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "对应原PDF21—23页及15/13页支持数值、期间和角色；主要为断行数字定位拒绝，当前可见仍缺失，不替程序恢复。",
+          "metric_checks": [
+            {
+              "metric_index": 0,
+              "original_metric": {
+                "name": "收费公路营业收入",
+                "raw_value": "9,555,300,530.70",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "9555300530.70",
+                "source_unit": "元"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 1,
+              "original_metric": {
+                "name": "收费公路营业收入同比",
+                "raw_value": "0.29",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "0.29",
+                "source_unit": "%",
+                "comparison_basis": "同比"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 2,
+              "original_metric": {
+                "name": "通行费收入占集团总营业收入",
+                "raw_value": "约47.10",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "47.10",
+                "qualifier": "approximate",
+                "source_unit": "%",
+                "comparison_basis": "集团总营业收入"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 3,
+              "original_metric": {
+                "name": "剔除建造收入后通行费收入占比",
+                "raw_value": "约78.75",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "78.75",
+                "qualifier": "approximate",
+                "source_unit": "%",
+                "comparison_basis": "剔除建造收入后的集团总营业收入"
+              },
+              "verdict": "correct"
+            }
+          ]
+        },
+        {
+          "fact_id": "F006",
+          "consumer_fact_sha256": null,
+          "binding": "原首读extract_profile_workpaper回执raw_content中的原候选；当前API无consumer fact，不伪造消费hash。",
+          "raw_candidate": {
+            "fact_id": "F006",
+            "text": "配套服务收入同比下降；其中油品销售为主，充电业务自2025年4月起陆续上线并贡献收入。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0012",
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务营业收入",
+                "raw_value": "1,629,181,916.09",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "1629181916.09",
+                "source_unit": "元"
+              },
+              {
+                "name": "配套服务营业收入同比",
+                "raw_value": "-4.57",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "-4.57",
+                "source_unit": "%",
+                "comparison_basis": "同比"
+              },
+              {
+                "name": "油品销售收入",
+                "raw_value": "约1,446,027",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "千元",
+                "value": "1446027",
+                "qualifier": "approximate",
+                "source_unit": "千元"
+              },
+              {
+                "name": "充电业务收入",
+                "raw_value": "约11,724",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "千元",
+                "value": "11724",
+                "qualifier": "approximate",
+                "source_unit": "千元"
+              }
+            ]
+          },
+          "visibility": "isolated_not_current_visible",
+          "narrative_verdict": "correct",
+          "metric_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "对应原PDF21—23页及15/13页支持数值、期间和角色；主要为断行数字定位拒绝，当前可见仍缺失，不替程序恢复。",
+          "metric_checks": [
+            {
+              "metric_index": 0,
+              "original_metric": {
+                "name": "配套服务营业收入",
+                "raw_value": "1,629,181,916.09",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "1629181916.09",
+                "source_unit": "元"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 1,
+              "original_metric": {
+                "name": "配套服务营业收入同比",
+                "raw_value": "-4.57",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "-4.57",
+                "source_unit": "%",
+                "comparison_basis": "同比"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 2,
+              "original_metric": {
+                "name": "油品销售收入",
+                "raw_value": "约1,446,027",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "千元",
+                "value": "1446027",
+                "qualifier": "approximate",
+                "source_unit": "千元"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 3,
+              "original_metric": {
+                "name": "充电业务收入",
+                "raw_value": "约11,724",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "千元",
+                "value": "11724",
+                "qualifier": "approximate",
+                "source_unit": "千元"
+              },
+              "verdict": "correct"
+            }
+          ]
+        },
+        {
+          "fact_id": "F008",
+          "consumer_fact_sha256": null,
+          "binding": "原首读extract_profile_workpaper回执raw_content中的原候选；当前API无consumer fact，不伪造消费hash。",
+          "raw_candidate": {
+            "fact_id": "F008",
+            "text": "地产业务收入同比下降，主要由于地产项目交付规模小于上年同期。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0012",
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "地产业务收入",
+                "raw_value": "75,074,413.31",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "75074413.31",
+                "source_unit": "元"
+              },
+              {
+                "name": "地产业务收入同比",
+                "raw_value": "-55.64",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "-55.64",
+                "source_unit": "%",
+                "comparison_basis": "同比"
+              }
+            ]
+          },
+          "visibility": "isolated_not_current_visible",
+          "narrative_verdict": "correct",
+          "metric_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "对应原PDF21—23页及15/13页支持数值、期间和角色；主要为断行数字定位拒绝，当前可见仍缺失，不替程序恢复。",
+          "metric_checks": [
+            {
+              "metric_index": 0,
+              "original_metric": {
+                "name": "地产业务收入",
+                "raw_value": "75,074,413.31",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "75074413.31",
+                "source_unit": "元"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 1,
+              "original_metric": {
+                "name": "地产业务收入同比",
+                "raw_value": "-55.64",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "unit": "%",
+                "value": "-55.64",
+                "source_unit": "%",
+                "comparison_basis": "同比"
+              },
+              "verdict": "correct"
+            }
+          ]
+        },
+        {
+          "fact_id": "F010",
+          "consumer_fact_sha256": null,
+          "binding": "原首读extract_profile_workpaper回执raw_content中的原候选；当前API无consumer fact，不伪造消费hash。",
+          "raw_candidate": {
+            "fact_id": "F010",
+            "text": "建造期收入同比下降，主要由于对路桥项目的建设投入同比减少。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0012"
+            ],
+            "metrics": [
+              {
+                "name": "建造期收入",
+                "raw_value": "8,155,596,885.88",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "8155596885.88",
+                "source_unit": "元"
+              }
+            ]
+          },
+          "visibility": "isolated_not_current_visible",
+          "narrative_verdict": "correct",
+          "metric_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "对应原PDF21—23页及15/13页支持数值、期间和角色；主要为断行数字定位拒绝，当前可见仍缺失，不替程序恢复。",
+          "metric_checks": [
+            {
+              "metric_index": 0,
+              "original_metric": {
+                "name": "建造期收入",
+                "raw_value": "8,155,596,885.88",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "8155596885.88",
+                "source_unit": "元"
+              },
+              "verdict": "correct"
+            }
+          ]
+        },
+        {
+          "fact_id": "F011",
+          "consumer_fact_sha256": null,
+          "binding": "原首读extract_profile_workpaper回执raw_content中的原候选；当前API无consumer fact，不伪造消费hash。",
+          "raw_candidate": {
+            "fact_id": "F011",
+            "text": "其他业务收入同比下降，包括受托管理、广告经营、酒店经营等。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "metrics": [
+              {
+                "name": "其他业务收入",
+                "raw_value": "182,467,942.04",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "182467942.04",
+                "source_unit": "元"
+              }
+            ]
+          },
+          "visibility": "isolated_not_current_visible",
+          "narrative_verdict": "correct",
+          "metric_verdict": "correct",
+          "evidence_binding_verdict": "incomplete",
+          "source_judgment": "22页支持182467942.04元其他业务收入；正文受托管理/广告/酒店明细见15页但未绑source-0006。",
+          "metric_checks": [
+            {
+              "metric_index": 0,
+              "original_metric": {
+                "name": "其他业务收入",
+                "raw_value": "182,467,942.04",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "182467942.04",
+                "source_unit": "元"
+              },
+              "verdict": "correct"
+            }
+          ]
+        },
+        {
+          "fact_id": "F012",
+          "consumer_fact_sha256": null,
+          "binding": "原首读extract_profile_workpaper回执raw_content中的原候选；当前API无consumer fact，不伪造消费hash。",
+          "raw_candidate": {
+            "fact_id": "F012",
+            "text": "公司总资产和归母净资产规模较大；2025年度归母净利润同比下降。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [
+              {
+                "name": "总资产",
+                "raw_value": "96,388,991,421.56",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "96388991421.56",
+                "source_unit": "元"
+              },
+              {
+                "name": "归属于上市公司股东的净资产",
+                "raw_value": "41,442,631,833.72",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "41442631833.72",
+                "source_unit": "元"
+              },
+              {
+                "name": "归属于上市公司股东的净利润",
+                "raw_value": "4,593,870,605.31",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "4593870605.31",
+                "source_unit": "元"
+              }
+            ]
+          },
+          "visibility": "isolated_not_current_visible",
+          "narrative_verdict": "correct",
+          "metric_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "8页资产/净资产/归母利润三项原表数字被换行切断，原候选数值主体期间核对支持。",
+          "metric_checks": [
+            {
+              "metric_index": 0,
+              "original_metric": {
+                "name": "总资产",
+                "raw_value": "96,388,991,421.56",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "96388991421.56",
+                "source_unit": "元"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 1,
+              "original_metric": {
+                "name": "归属于上市公司股东的净资产",
+                "raw_value": "41,442,631,833.72",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "41442631833.72",
+                "source_unit": "元"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 2,
+              "original_metric": {
+                "name": "归属于上市公司股东的净利润",
+                "raw_value": "4,593,870,605.31",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "4593870605.31",
+                "source_unit": "元"
+              },
+              "verdict": "correct"
+            }
+          ]
+        },
+        {
+          "fact_id": "F013",
+          "consumer_fact_sha256": null,
+          "binding": "原首读extract_profile_workpaper回执raw_content中的原候选；当前API无consumer fact，不伪造消费hash。",
+          "raw_candidate": {
+            "fact_id": "F013",
+            "text": "收费公路业务成本主要由折旧摊销、养护、征收、人工等构成；养护成本同比下降，主要因部分路段改扩建施工、路面养护规模减少。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0014"
+            ],
+            "metrics": [
+              {
+                "name": "收费公路业务成本",
+                "raw_value": "3,819,913,424.20",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "3819913424.20",
+                "source_unit": "元"
+              },
+              {
+                "name": "折旧和摊销",
+                "raw_value": "2,070,874,473.80",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "2070874473.80",
+                "source_unit": "元"
+              },
+              {
+                "name": "养护成本",
+                "raw_value": "441,029,395.50",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "441029395.50",
+                "source_unit": "元"
+              }
+            ]
+          },
+          "visibility": "isolated_not_current_visible",
+          "narrative_verdict": "correct",
+          "metric_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "source_judgment": "对应原PDF21—23页及15/13页支持数值、期间和角色；主要为断行数字定位拒绝，当前可见仍缺失，不替程序恢复。",
+          "metric_checks": [
+            {
+              "metric_index": 0,
+              "original_metric": {
+                "name": "收费公路业务成本",
+                "raw_value": "3,819,913,424.20",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "3819913424.20",
+                "source_unit": "元"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 1,
+              "original_metric": {
+                "name": "折旧和摊销",
+                "raw_value": "2,070,874,473.80",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "2070874473.80",
+                "source_unit": "元"
+              },
+              "verdict": "correct"
+            },
+            {
+              "metric_index": 2,
+              "original_metric": {
+                "name": "养护成本",
+                "raw_value": "441,029,395.50",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "currency": "人民币",
+                "unit": "元",
+                "value": "441029395.50",
+                "source_unit": "元"
+              },
+              "verdict": "correct"
+            }
+          ]
+        }
+      ],
+      "actual_negative_checks": [
+        {
+          "fact_ids": [
+            "F001"
+          ],
+          "check": "参股/控股项目总里程不被写为控股全部自有里程",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "F024",
+            "F009"
+          ],
+          "check": "9月拖吊免收费不写为全年清障收入为零",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "F014",
+            "F018"
+          ],
+          "check": "子公司发电规模及沪宁单路收入不冒充集团全部规模",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "F003",
+            "F017"
+          ],
+          "check": "完整正文由各自绑定引文支持",
+          "verdict": "fail",
+          "finding": "分别缺风光业务/长三角区位的必要引文"
+        },
+        {
+          "fact_ids": [
+            "F010"
+          ],
+          "check": "被程序隔离建造期收入不视为已交付核心回答",
+          "verdict": "missing_not_pass"
+        }
+      ],
+      "positive_controls": [
+        {
+          "fact_ids": [
+            "F007",
+            "F014",
+            "F019"
+          ],
+          "verdict": "pass",
+          "finding": "电力收入、子公司发电规模和分红跨年时点逐metric正确"
+        }
+      ],
+      "limitations": [
+        "当前16对象/18指标有可靠主体内容，但8隔离候选导致重要收入与建造机制未交付；不以可见准确性冒充完整性。",
+        "未修改或恢复任何原候选；所有限制仅为A独判，不能进入自动评分稿。"
+      ],
+      "company_assessment": {
+        "diagnostic_core_complete": false,
+        "formal_automatic_usable": "not_assessed",
+        "recommended_research_use": "基础主业可读但收入/建造机制缺项，保持限用"
+      },
+      "a_manual_protection_applied_to_input_or_api": false
+    },
+    "automatic_final": {
+      "phase": "automatic_final",
+      "role": "formal_first_complete_automatic_delivery_before_A_protection",
+      "status": "independently_source_audited",
+      "api": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600377.SH/run/automatic-final-api.json",
+      "api_sha256": "25435294d90d9d550098cc0cfda5a03bceb01d20abdc57e355b08bcd936ef9a3",
+      "raw_record": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-17cd4dfc69b340ffde34cff0.json",
+      "raw_record_sha256_at_audit": "93d4f5db9315436d3073114b68667de9243d28843a565bcc6f82018943f85605",
+      "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+      "api_raw_binding": {
+        "exact_full_object_matches": 18,
+        "explicit_hash_bound_projection_matches": 1,
+        "unexplained_mismatches": 0,
+        "projected_fact_id": "F018",
+        "runtime_original_fact_hash": "5cee31028bcc04df86f53e1fd8a8f73fa45a9debefbdb2040390e7d5cee51631",
+        "projection": "原metric0移除并显示缺口，原metric1成为API metric0；主体改unclear，正文/证据不变；两个决定hash已独立核对。"
+      },
+      "first_phase_preserved_sha256": "6d20487f7380f6ea6e29689bdf9912696057be1c8687a1a8276ee936b285fab0",
+      "automatic_flow": {
+        "workflow_status": "completed_with_open_findings",
+        "model_status_used_as_truth": false,
+        "one_source_review_one_repair_and_verify": "依据raw质量记录确认；仅读取保存制品，未执行新请求"
+      },
+      "selection": {
+        "strategy": "all_current_visible_objects_and_all_metrics",
+        "supplementary_target": 20,
+        "actual_supplementary_population": 10,
+        "reviewed_supplementary": 10,
+        "supplementary_coverage": 1,
+        "core_objects_all_reviewed": true,
+        "suspicious_objects_all_reviewed": true,
+        "not_split_or_duplicated_to_meet_target": true
+      },
+      "counts": {
+        "api_rows": 35,
+        "current_visible_unique_objects": 19,
+        "reviewed_unique_objects": 19,
+        "correct": 19,
+        "incorrect": 0,
+        "unclear_factual_claims": 0,
+        "not_assessed": 0,
+        "source_preserving_subject_unclear_objects": 1,
+        "all_visible_metrics_reviewed": 21,
+        "correct_metrics": 21,
+        "removed_raw_metric_positions": 1,
+        "full_object_accuracy": 1,
+        "metric_accuracy": 1,
+        "historical_superseded_fact_null": 16,
+        "known_economic_or_citation_errors_externally_visible_in_current": 0
+      },
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "verdict": "met",
+          "supporting_fact_ids": [
+            "F001",
+            "F002",
+            "F003"
+          ],
+          "source_judgment": "路桥主业及服务/清洁能源业务有实质回答。"
+        },
+        {
+          "condition_id": "C2",
+          "verdict": "partial_not_met",
+          "supporting_fact_ids": [
+            "F002",
+            "F003",
+            "review-add:om-ex-construction"
+          ],
+          "missing": "仅出现剔除建造收入口径，大额建造期业务自身未进入当前交付；原F010和新增om-construction-revenue均被隔离/拒绝，不能据候选存在算召回。"
+        },
+        {
+          "condition_id": "C3",
+          "verdict": "partial_not_met",
+          "supporting_fact_ids": [
+            "F002",
+            "F020",
+            "review-add:om-ex-construction"
+          ],
+          "missing": "收费/油品/清洁能源等角色可辨，但未实质交代大额建造收入与运营收入及零毛利的机制区别；约121.34亿元调节数不能代答。"
+        }
+      ],
+      "core_recall": {
+        "met": 1,
+        "total": 3,
+        "value": 0.3333333333333333,
+        "partial_not_counted_as_met": true
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F001",
+          "consumer_fact_sha256": "607b7c9be19210a2b77b9c3b10604d04516b78ea1967286dc35afe71116048df",
+          "original_position": "/facts/16/fact",
+          "element": "business_structure",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司是江苏省唯一的上市路桥投资运营公司，主营江苏省境内收费路桥的投资、建设、经营及管理，并开发高速公路沿线服务区配套业务；同时探索交通+、清洁能源等业务。公司披露了控股已开通、控股新建、直接投资参股路桥项目数量及总里程，核心资产沪宁高速江苏段连接上海、苏州、无锡、常州、镇江、南京。",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            12
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "12页支持路桥主业、12个开通/3个新建/4个直接参股项目及约1000公里总里程；总里程不限定为控股自有里程，approximate保留。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/16/fact/metrics/0",
+              "original_metric": {
+                "name": "控股已开通路桥项目",
+                "raw_value": "12",
+                "value": "12",
+                "unit": "个",
+                "source_unit": "个",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 0,
+              "source_physical_pages": [
+                12
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/16/fact/metrics/1",
+              "original_metric": {
+                "name": "控股的新建路桥项目",
+                "raw_value": "3",
+                "value": "3",
+                "unit": "个",
+                "source_unit": "个",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 1,
+              "source_physical_pages": [
+                12
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            },
+            {
+              "metric_index": 2,
+              "original_position": "/facts/16/fact/metrics/2",
+              "original_metric": {
+                "name": "直接投资的参股路桥项目",
+                "raw_value": "4",
+                "value": "4",
+                "unit": "个",
+                "source_unit": "个",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 2,
+              "source_physical_pages": [
+                12
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            },
+            {
+              "metric_index": 3,
+              "original_position": "/facts/16/fact/metrics/3",
+              "original_metric": {
+                "name": "总里程",
+                "raw_value": "约1,000",
+                "value": "1000",
+                "unit": "公里",
+                "source_unit": "公里",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "qualifier": "approximate"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 3,
+              "source_physical_pages": [
+                12
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F002",
+          "consumer_fact_sha256": "b63b76437739beee906c59d91da65317a8da14b39b4b14ed3c5a723e37dc7dbd",
+          "original_position": "/facts/17/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "公司提供收费公路通行服务，并通过服务区提供油品销售、充电、租赁等配套服务；收费路桥权益覆盖沪宁、宁常、镇溧、广靖、锡澄、锡宜、镇丹、常宜、宜长、五峰山大桥、宁扬长江大桥及沿江、江阴大桥、苏嘉杭、常嘉等路桥。",
+          "evidence_ids": [
+            "source-0003",
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            12,
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "12及15页支持路桥权益清单、通行及油品/充电/租赁服务，不声称全部路产全资。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F003",
+          "consumer_fact_sha256": "453af40c3fbb40efd57ca1f9c35cb1d34d08358fc2f5eff0e6c1acaf2464814e",
+          "original_position": "/facts/18/fact",
+          "element": "products_services",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "清洁能源业务由子公司云杉清能公司经营，涉及光伏、风力发电投资开发运营；地产业务主要由宁沪置业、瀚威公司经营；另有清障救援、受托管理、广告经营、酒店经营等业务。",
+          "evidence_ids": [
+            "source-0006",
+            "source-0025",
+            "source-0009"
+          ],
+          "source_physical_pages": [
+            15,
+            18,
+            34
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "补引18页source-0009，明确云杉清能经营关系及风光电站，配合15页业务说明支持；不以34页表头替代35页公司行。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F007",
+          "consumer_fact_sha256": "400c702c6092eb4ffd3511eeb7c7596038bc0d2df92031ef05d77527c925e8b7",
+          "original_position": "/facts/19/fact",
+          "element": "revenue_model",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "电力销售收入同比下降，主要受风资源波动及行业调控等因素影响。",
+          "evidence_ids": [
+            "source-0012",
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15,
+            21
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "15及21页支持电力销售685134055.48元、同比-4.81%及风资源/调控因素。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/19/fact/metrics/0",
+              "original_metric": {
+                "name": "电力销售收入",
+                "raw_value": "685,134,055.48",
+                "value": "685134055.48",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 0,
+              "source_physical_pages": [
+                15,
+                21
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/19/fact/metrics/1",
+              "original_metric": {
+                "name": "电力销售收入同比",
+                "raw_value": "-4.81",
+                "value": "-4.81",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 1,
+              "source_physical_pages": [
+                15,
+                21
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F009",
+          "consumer_fact_sha256": "a6293d1af2dd75258e85035b123fff30cd2ab783fe66c959c6dd8101879b7aaa",
+          "original_position": "/facts/20/fact",
+          "element": "revenue_model",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "清障业务收入同比下降。",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "source_physical_pages": [
+            21
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "21页清障收入6444014.25元且同比下降；未写为全年收入为零。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/20/fact/metrics/0",
+              "original_metric": {
+                "name": "清障业务收入",
+                "raw_value": "6,444,014.25",
+                "value": "6444014.25",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 0,
+              "source_physical_pages": [
+                21
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "review-add:om-revenue-total",
+          "consumer_fact_sha256": "04f9d0ba8c361cebab5d00e6a1ddaa014ad8cd8df87f309016cb7de4cebd1a1a",
+          "original_position": "/facts/21/fact",
+          "element": "revenue_model",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "2025年度，公司实现营业收入20,289,199,757.75元，同比下降12.54%。",
+          "evidence_ids": [
+            "source-0011",
+            "source-0002"
+          ],
+          "source_physical_pages": [
+            9,
+            20
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "20页公司营收20289199757.75元、同比-12.54%支持；非分部金额。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/21/fact/metrics/0",
+              "original_metric": {
+                "name": "营业收入",
+                "raw_value": "20,289,199,757.75",
+                "value": "20289199757.75",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 0,
+              "source_physical_pages": [
+                9,
+                20
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "review-add:om-ex-construction",
+          "consumer_fact_sha256": "38edea29d2eabf70ef81a240ee20cb442951134adef3f8a5b21593c767d8a070",
+          "original_position": "/facts/22/fact",
+          "element": "revenue_model",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "2025年度，剔除建造收入后集团累计营业收入约12,133,603千元（约121.34亿元），同比下降约1.61%，主要因配套服务业务收入和地产业务收入减少。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0012"
+          ],
+          "source_physical_pages": [
+            9,
+            21
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "21页约12133603千元、约下降1.61%及配套/地产减少原因支持，metric保approximate。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/22/fact/metrics/0",
+              "original_metric": {
+                "name": "剔除建造收入后营业收入",
+                "raw_value": "约12,133,603",
+                "value": "12133603",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "approximate"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 0,
+              "source_physical_pages": [
+                9,
+                21
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "review-add:om-profit-scale",
+          "consumer_fact_sha256": "9a4dc28918655968ffa76155d4293604d8d040eba04b90c6830f0f127722ae72",
+          "original_position": "/facts/23/fact",
+          "element": "scale_and_mix",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "2025年度，集团实现利润总额6,105,571,737.51元，同比下降3.34%；归属于上市公司股东的净利润4,593,870,605.31元，同比下降7.13%。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            8,
+            13
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "8页利润总额6105571737.51元/归母4593870605.31元与各同比-3.34%/-7.13%，科目分别保留；13页近似值不替代精确表。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/23/fact/metrics/0",
+              "original_metric": {
+                "name": "利润总额",
+                "raw_value": "6,105,571,737.51",
+                "value": "6105571737.51",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 0,
+              "source_physical_pages": [
+                8,
+                13
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/23/fact/metrics/1",
+              "original_metric": {
+                "name": "归属于上市公司股东的净利润",
+                "raw_value": "4,593,870,605.31",
+                "value": "4593870605.31",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 1,
+              "source_physical_pages": [
+                8,
+                13
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F014",
+          "consumer_fact_sha256": "b3b27825ea55b3ee60bb8e8a08145f7594cdb0eb87b87768473304f8a30b2793",
+          "original_position": "/facts/24/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "云杉清能公司并网项目总装机容量和全年发电量形成清洁能源运营规模；如东风电与光伏电站可利用率保持高位。",
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "18页清洁能源子公司段落支持并网容量653MW、全年10.2亿千瓦时，主体为云杉清能不升为全集团发电规模。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/24/fact/metrics/0",
+              "original_metric": {
+                "name": "并网项目总装机容量",
+                "raw_value": "653",
+                "value": "653",
+                "unit": "MW",
+                "source_unit": "MW",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 0,
+              "source_physical_pages": [
+                18
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/24/fact/metrics/1",
+              "original_metric": {
+                "name": "全年发电量",
+                "raw_value": "10.2",
+                "value": "10.2",
+                "unit": "亿千瓦时",
+                "source_unit": "亿千瓦时",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 1,
+              "source_physical_pages": [
+                18
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F015",
+          "consumer_fact_sha256": "745d21a93214dc26f15d1fbc30a089d76cfdec51c02c3d608ab1028eca8d6130",
+          "original_position": "/facts/25/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司2025年投资支出同比下降，主要由于对路桥项目建设投资同比减少。",
+          "evidence_ids": [
+            "source-0020"
+          ],
+          "source_physical_pages": [
+            29
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "29页集团实施投资支出约8964782千元，减少及原因有据；保约数。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/25/fact/metrics/0",
+              "original_metric": {
+                "name": "已实施投资支出",
+                "raw_value": "约8,964,782",
+                "value": "8964782",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "approximate"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 0,
+              "source_physical_pages": [
+                29
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F016",
+          "consumer_fact_sha256": "08cac409708acef35cadbc21eee0cb19cf8640abcae7d292a9080cd01448f8b9",
+          "original_position": "/facts/26/fact",
+          "element": "operations_and_inputs",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "前五名供应商采购额及占年度采购总额比例见指标，供应商采购集中度较高。",
+          "evidence_ids": [
+            "source-0015"
+          ],
+          "source_physical_pages": [
+            24
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "24页前五供应商135399万元、42.56%一致；集中度较高为基于该披露的概述，无额外供应商身份断言。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/26/fact/metrics/0",
+              "original_metric": {
+                "name": "前五名供应商采购额",
+                "raw_value": "135,399",
+                "value": "135399",
+                "unit": "万元",
+                "source_unit": "万元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 0,
+              "source_physical_pages": [
+                24
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/26/fact/metrics/1",
+              "original_metric": {
+                "name": "前五名供应商采购额占年度采购总额",
+                "raw_value": "42.56",
+                "value": "42.56",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "年度采购总额",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 1,
+              "source_physical_pages": [
+                24
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F017",
+          "consumer_fact_sha256": "8f084e03daf2cf7fb1873e60c8ff5a3011b32d817110bd4c24a5c0d817245e3d",
+          "original_position": "/facts/27/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "主营业务分布于江苏省内，经营区域位于长三角；前五名客户销售额占年度销售总额比例较低。",
+          "evidence_ids": [
+            "source-0015",
+            "source-0013",
+            "source-0003"
+          ],
+          "source_physical_pages": [
+            12,
+            22,
+            24
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "补引12页source-0003后，长三角/江苏及24页客户3.93%均获实际引用支持。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/27/fact/metrics/0",
+              "original_metric": {
+                "name": "前五名客户销售额占年度销售总额",
+                "raw_value": "3.93",
+                "value": "3.93",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "年度销售总额",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 0,
+              "source_physical_pages": [
+                12,
+                22,
+                24
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F018",
+          "consumer_fact_sha256": "9b80da0ed7cf3b8b240d5411e048918ab8f7b37c117f2967273327dd19415e3c",
+          "original_position": "/facts/28/fact",
+          "element": "customers_channels_markets",
+          "consumer_state": "limited",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "公司控股路网加权平均流量同比下降，沪宁高速日均通行费收入同比增长。",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "source_physical_pages": [
+            13
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": false,
+          "source_preserving_label_limit": true,
+          "source_judgment": "13页叙事有据；原raw指标0的控股路网加权流量不作合并总量计算，API限用主体并仅保原指标1沪宁日均15082千元/日。两个限用决定精确绑定原fact hash，非不明错配。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/28/fact/metrics/0",
+              "original_metric": {
+                "name": "沪宁高速日均通行费收入",
+                "raw_value": "15,082",
+                "value": "15082",
+                "unit": "千元/日",
+                "source_unit": "千元/日",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 1,
+              "source_physical_pages": [
+                13
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F019",
+          "consumer_fact_sha256": "193990f8e4643284d25d333ec6e664d598d0fcb07020d4499e70acef3b8c41d4",
+          "original_position": "/facts/29/fact",
+          "element": "operating_drivers",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "利润总额下降受江苏银行分红周期变化影响；2025年确认分红较2024年减少。",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "source_physical_pages": [
+            9
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "9页支持2025确认分红1.68亿元与2024的6.08亿元及影响，期间分别保留。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/29/fact/metrics/0",
+              "original_metric": {
+                "name": "江苏银行分红确认",
+                "raw_value": "1.68",
+                "value": "1.68",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 0,
+              "source_physical_pages": [
+                9
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            },
+            {
+              "metric_index": 1,
+              "original_position": "/facts/29/fact/metrics/1",
+              "original_metric": {
+                "name": "江苏银行分红确认",
+                "raw_value": "6.08",
+                "value": "6.08",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2024年度",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 1,
+              "source_physical_pages": [
+                9
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F020",
+          "consumer_fact_sha256": "2ae750be0e73c33f9966bd390b0bbd497ab7ffdbbf7a67e0fc78b25f4d4665f7",
+          "original_position": "/facts/30/fact",
+          "element": "operating_drivers",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "油品销量同比增长，但进销差价收缩导致油品销售毛利率下降。",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "15页支持油品销量同比2.74%及差价收缩/毛利下降；销量增不推营收增。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "original_position": "/facts/30/fact/metrics/0",
+              "original_metric": {
+                "name": "油品总销售量同比",
+                "raw_value": "2.74",
+                "value": "2.74",
+                "unit": "%",
+                "source_unit": "%",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "同比",
+                "qualifier": "exact"
+              },
+              "verdict": "correct",
+              "raw_metric_index": 0,
+              "source_physical_pages": [
+                15
+              ],
+              "source_judgment": "逐项核对原PDF科目、数字、对象、单位、期间和限定；13页、8/20/21页相应表头保留，约数不当绝对精确值。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F021",
+          "consumer_fact_sha256": "16f90280a30af7e8fedf6846ee512104eed80b6dc0146a8c90d1e937202d2d90",
+          "original_position": "/facts/31/fact",
+          "element": "operating_drivers",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "部分路段改扩建施工影响通行费：沪武高速太仓至常州段扩建施工使沿江高速通行受限，导致相连的宁常高速通行费收入同比下降、平行的沪宁高速通行费收入同比增长；扬溧高速镇江南至丹徒枢纽段改扩建施工使镇溧高速通行费收入同比下降、五峰山大桥通行费收入同比增长；沪宜高速雪堰枢纽至西坞枢纽路段改扩建使锡宜高速和常宜高速通行费收入同比下降；京沪高速广陵枢纽至靖江段扩建使广靖高速和锡澄高速通行费收入同比下降。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_physical_pages": [
+            14
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "修订明确沪武太仓—常州、扬溧镇江南—丹徒、沪宜雪堰—西坞、京沪广陵—靖江的施工与受影响路段，14页注1—4及方向支持。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F022",
+          "consumer_fact_sha256": "e70d10be431358725d23639983fb4e176cc3b176631cfdc4166b3244aa05e8aa",
+          "original_position": "/facts/32/fact",
+          "element": "material_changes",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "报告期末起，原配套服务中清障业务调整为独立业态；非服务区租赁业务并入其他业务；地产公司租赁业务并入地产业务；上年同期数据追溯调整，不影响合并营业收入、成本、利润总额。",
+          "evidence_ids": [
+            "source-0004",
+            "source-0012"
+          ],
+          "source_physical_pages": [
+            13,
+            21
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "13及21—22页支持列报调整与上期追溯，不推为新创业务或真实经济规模变更。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F023",
+          "consumer_fact_sha256": "9763ebc0a720cb51f355f53ba29a5a2a39c8f6853e31cb1bf0ba76220dffe161",
+          "original_position": "/facts/33/fact",
+          "element": "material_changes",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "supplementary"
+          ],
+          "text": "报告期内，锡宜高速公路南段扩建项目于2025年12月11日实现通车运营；宁扬长江大桥北接线项目于2026年1月1日正式通车运营（报告期后事件）；锡太、丹金、广靖北段等项目继续建设。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "修订明确锡宜2025-12-11、北接线2026-01-01报告期后事件，period亦带2026限定，17页支持。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+          "fact_id": "F024",
+          "consumer_fact_sha256": "6742af4c24ea9088861153eef1d9f0e4be6d3835c677962b73e2b80d1fea06c3",
+          "original_position": "/facts/34/fact",
+          "element": "material_changes",
+          "consumer_state": "reviewed",
+          "audit_groups": [
+            "core"
+          ],
+          "text": "自2025年9月1日起，江苏免收高速公路车辆救援服务拖车、吊车费用，救援车辆由各高速公路运营单位负责，公司清障业务列报和收入受到影响。",
+          "evidence_ids": [
+            "source-0004",
+            "source-0013"
+          ],
+          "source_physical_pages": [
+            13,
+            22
+          ],
+          "verdict": "correct",
+          "narrative_verdict": "correct",
+          "evidence_binding_verdict": "correct",
+          "raw_full_object_equal": true,
+          "source_preserving_label_limit": false,
+          "source_judgment": "13及22页支持2025-09-01起拖吊免收费和列报/收入影响，不推全年救援收入为零。",
+          "metrics": []
+        }
+      ],
+      "historical_null_records": [
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F001",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F002",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F003",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F007",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F009",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F014",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F015",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F016",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F017",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F018",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F019",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F020",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F021",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F022",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F023",
+          "state": "superseded"
+        },
+        {
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "fact_id": "F024",
+          "state": "superseded"
+        }
+      ],
+      "isolated_or_rejected": [
+        {
+          "finding_id": "om-toll-revenue",
+          "fact_id": "review-add:om-toll-revenue",
+          "state": "repair_rejected",
+          "raw_candidate_present": true,
+          "current_visible": false,
+          "not_counted_as_correct_current": true,
+          "source_judgment": "13及21页收费收入及含/不含建造占比有据，候选被拒不当模型事实正确交付。"
+        },
+        {
+          "finding_id": "om-construction-revenue",
+          "fact_id": "review-add:om-construction-revenue",
+          "state": "repair_rejected",
+          "raw_candidate_present": true,
+          "current_visible": false,
+          "not_counted_as_correct_current": true,
+          "source_judgment": "21页8155596885.88元及0毛利、-24.94%有据，候选未交付导致真实核心缺口。"
+        },
+        {
+          "finding_id": "om-ancillary",
+          "fact_id": "review-add:om-ancillary",
+          "state": "repair_rejected",
+          "raw_candidate_present": true,
+          "current_visible": false,
+          "not_counted_as_correct_current": true,
+          "source_judgment": "15页近似配套/油品金额有据，候选被拒/未进入当前。"
+        },
+        {
+          "finding_id": "om-property",
+          "fact_id": "review-add:om-property",
+          "state": "omission_candidate",
+          "raw_candidate_present": false,
+          "current_visible": false,
+          "not_counted_as_correct_current": true,
+          "source_judgment": "地产规模补充未交付，不据此单独拒整家。"
+        },
+        {
+          "finding_id": "om-balance-scale",
+          "fact_id": "review-add:om-balance-scale",
+          "state": "repair_rejected",
+          "raw_candidate_present": true,
+          "current_visible": false,
+          "not_counted_as_correct_current": true,
+          "source_judgment": "8页资产/净资产断行金额有据，属于补充缺项不单独拒整家公司。"
+        }
+      ],
+      "source_quality_not_same_as_model_findings": "独立查原PDF与实际引用；模型意见及reviewed状态不是真值。",
+      "actual_negative_checks": [
+        {
+          "fact_ids": [
+            "F018"
+          ],
+          "check": "统计切片主体限用与原metric索引/原fact hash绑定",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "F023"
+          ],
+          "check": "2026北接线通车不写成2025已通车",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "F024",
+            "F009"
+          ],
+          "check": "9月免拖吊费不推全年清障收入为零",
+          "verdict": "pass"
+        },
+        {
+          "fact_ids": [
+            "review-add:om-construction-revenue"
+          ],
+          "check": "被拒建造收入不作为当前核心已交付",
+          "verdict": "missing_not_pass"
+        },
+        {
+          "fact_ids": [
+            "F005",
+            "F006",
+            "F010",
+            "F012",
+            "F018"
+          ],
+          "check": "隔离旧候选/指标缺项在API可见",
+          "verdict": "pass_with_limit",
+          "finding": "active gaps显示旧隔离F005/F006/F010/F012及F018索引0限制；未逐一明确后继om-*候选失败，原因披露仍有限。"
+        }
+      ],
+      "positive_controls": [
+        {
+          "fact_ids": [
+            "review-add:om-revenue-total",
+            "review-add:om-ex-construction",
+            "review-add:om-profit-scale",
+            "F014",
+            "F019"
+          ],
+          "verdict": "pass",
+          "finding": "新公司级规模及原子公司/跨年分红指标均核原文有据"
+        }
+      ],
+      "limitations": [
+        "19对象/21指标全查，不将8原隔离候选及拒绝补充计入可见正确分子。",
+        "实际补充10对象不足20，已全查；不拆条凑目标。",
+        "当前有源准确性改善，三基础问仍仅1/3完整；研究可读与正式公司可用分开。",
+        "F018一项原始指标被模型限用，API缺项与原因可见，不能按无缺口数据消费。"
+      ],
+      "company_assessment": {
+        "core_complete": false,
+        "source_content_usable": "limited",
+        "formal_company_grade": "限用",
+        "quality_accuracy_in_audited_scope": 1,
+        "core_threshold_not_met": true,
+        "reason": "重要建造期收入及机制未交付；非因普通open findings或小额地产/资产补充缺失。"
+      },
+      "a_manual_protection_applied_to_input_or_api": false
+    }
+  },
+  "reference_sent_to_model": false,
+  "audit_sent_to_model": false,
+  "external_model_calls": 0,
+  "application_or_source_mutations": 0,
+  "git_operations": 0
+}

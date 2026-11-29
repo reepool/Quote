@@ -1,0 +1,1252 @@
+{
+  "task": "6.GA",
+  "state": "fixed_metadata_before_first_send",
+  "companies": [
+    {
+      "instrument_id": "002475.SZ",
+      "asset_id": "asset_2a3166173daa86e3954818a730d8411e",
+      "content_hash": "957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225104908",
+      "published_at": "2026-04-14T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-04-15/1225104908.PDF",
+      "industry_name": "消费电子零部件及组装",
+      "sw_l1_name": "电子",
+      "company_names": [
+        "立讯精密"
+      ],
+      "official_symbols": [
+        "002475"
+      ],
+      "official_organization_ids": [
+        "9900014448"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/95/957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46.pdf",
+      "pdf_sha256": "957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46",
+      "cache_paths": [],
+      "page_count": 309,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/95/957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "manufacturing",
+      "document_version": "957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46",
+      "name": "立讯精密",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      }
+    },
+    {
+      "instrument_id": "600660.SH",
+      "asset_id": "asset_7b4d9dbce1e26ef6557353c33672d89d",
+      "content_hash": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225014577",
+      "published_at": "2026-03-17T16:00:00+00:00",
+      "title": "福耀玻璃2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-03-18/1225014577.PDF",
+      "industry_name": "车身附件及饰件",
+      "sw_l1_name": "汽车",
+      "company_names": [
+        "福耀玻璃"
+      ],
+      "official_symbols": [
+        "600660"
+      ],
+      "official_organization_ids": [
+        "gssh0600660"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/c4/c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25.pdf",
+      "pdf_sha256": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+      "cache_paths": [],
+      "page_count": 189,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/c4/c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "manufacturing",
+      "document_version": "c4e8428c7af7f16cc81f8980ae5562baf7ab9cc44b91165203eaa88ae0c05b25",
+      "name": "福耀玻璃",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      },
+      "outline_metadata_omitted": "Recover directly from this original PDF when needed; never an extracted semantic answer or model input."
+    },
+    {
+      "instrument_id": "002241.SZ",
+      "asset_id": "asset_e515ed07c0eef0a2f06720d5a63a4c9a",
+      "content_hash": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225160177",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-04-24/1225160177.PDF",
+      "industry_name": "消费电子零部件及组装",
+      "sw_l1_name": "电子",
+      "company_names": [
+        "歌尔股份"
+      ],
+      "official_symbols": [
+        "002241"
+      ],
+      "official_organization_ids": [
+        "9900004688"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/a2/a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d.pdf",
+      "pdf_sha256": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+      "cache_paths": [],
+      "page_count": 219,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/a2/a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "manufacturing",
+      "document_version": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+      "name": "歌尔股份",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      }
+    },
+    {
+      "instrument_id": "920018.BJ",
+      "asset_id": "asset_8c91664c6c863a1f18cd6dcb8f888e15",
+      "content_hash": "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225114255",
+      "published_at": "2026-04-15T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-04-16/1225114255.PDF",
+      "industry_name": "线缆部件及其他",
+      "sw_l1_name": "电力设备",
+      "company_names": [
+        "宏远股份"
+      ],
+      "official_symbols": [
+        "920018"
+      ],
+      "official_organization_ids": [
+        "9900048068"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/4a/4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8.pdf",
+      "pdf_sha256": "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8",
+      "cache_paths": [
+        "/home/python/Quote/data/filings/announcements/blobs/4a/derived/business_profile_pdfium_recovery.v4/4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8_16983673f72fcc94.json.gz"
+      ],
+      "cache_sha256": "06f8f8d226885ba86e211d8e93415425671e369990e50081ff52ab493190232c",
+      "page_count": 200,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/4a/derived/business_profile_pdfium_recovery.v4/4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8_16983673f72fcc94.json.gz",
+      "title_directory_kind": "existing_native_cache_first_10_pages",
+      "group": "manufacturing",
+      "document_version": "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8",
+      "name": "宏远股份",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/920018.BJ/2026-08-07/2655af1878e5549a5067c614fc11054ab10509d10289acf2b130a0e3887901bb.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/920018.BJ/2026-08-07/c3d6e04b2d13790794d6289861828bc73a185daff77bceca58427f360b7230ea.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/stages/select/b9bf57ce858366e9f101d6fb30f519fd5176fe63680232784c43db6213278156.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "openspec/changes/archive/2026-10-15-deliver-company-profile-m4-v54-unseen-small-batch/v57-executed-code-snapshot.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "openspec/changes/archive/2026-09-13-repair-company-profile-scale-blockers-and-validate-expanded-cohort/expanded-cohort-manifest.v1.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "openspec/changes/archive/2026-09-13-repair-company-profile-scale-blockers-and-validate-expanded-cohort/expanded-cohort-preparation-freeze-audit.v1.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "openspec/changes/archive/2026-10-15-deliver-company-profile-m4-v54-unseen-small-batch/v56-executed-code-snapshot.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/stages/plan/b28097622e6735890ede990db97ea389896dd836f904435fb49fd1ff109b9f3f.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "openspec/changes/archive/2026-10-15-deliver-company-profile-m4-v54-unseen-small-batch/v55-executed-code-snapshot.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "openspec/changes/archive/2026-10-15-deliver-company-profile-m4-v54-unseen-small-batch/first-executed-code-snapshot.json",
+            "kind": "metadata_or_reference_only"
+          }
+        ],
+        "model_answer_used": false,
+        "eligible": true
+      }
+    },
+    {
+      "instrument_id": "920037.BJ",
+      "asset_id": "asset_405a2bdc5b57e67b28a52020ed6a5b84",
+      "content_hash": "aa598ba71846c51365b3169934717d41727d607b6e0526ce6e21b6f262a93624",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225061743",
+      "published_at": "2026-03-29T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-03-30/1225061743.PDF",
+      "industry_name": "线缆部件及其他",
+      "sw_l1_name": "电力设备",
+      "company_names": [
+        "广信科技"
+      ],
+      "official_symbols": [
+        "920037"
+      ],
+      "official_organization_ids": [
+        "gfbj0430447"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/aa/aa598ba71846c51365b3169934717d41727d607b6e0526ce6e21b6f262a93624.pdf",
+      "pdf_sha256": "aa598ba71846c51365b3169934717d41727d607b6e0526ce6e21b6f262a93624",
+      "cache_paths": [],
+      "page_count": 165,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/aa/aa598ba71846c51365b3169934717d41727d607b6e0526ce6e21b6f262a93624.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "manufacturing",
+      "document_version": "aa598ba71846c51365b3169934717d41727d607b6e0526ce6e21b6f262a93624",
+      "name": "广信科技",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      },
+      "outline_metadata_omitted": "Recover directly from this original PDF when needed; never an extracted semantic answer or model input."
+    },
+    {
+      "instrument_id": "600377.SH",
+      "asset_id": "asset_804135e0363d81baa51990efc9beba0d",
+      "content_hash": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225049417",
+      "published_at": "2026-03-29T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-03-30/1225049417.PDF",
+      "industry_name": "高速公路",
+      "sw_l1_name": "交通运输",
+      "company_names": [
+        "宁沪高速"
+      ],
+      "official_symbols": [
+        "600377"
+      ],
+      "official_organization_ids": [
+        "gssh0600377"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/a1/a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411.pdf",
+      "pdf_sha256": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+      "cache_paths": [],
+      "page_count": 279,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/a1/a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "services",
+      "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+      "name": "宁沪高速",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [
+          {
+            "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-8bd0f6671c0c8b146b49d0c4.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-3257efd2e19d96015bb8114a.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-c3638b59717df4116fb46f14.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-98628b77f79529a5ff3d35c0.json",
+            "kind": "metadata_or_reference_only"
+          }
+        ],
+        "model_answer_used": false,
+        "eligible": true
+      }
+    },
+    {
+      "instrument_id": "603183.SH",
+      "asset_id": "asset_30d0c616273ae7d637ff787dab923b23",
+      "content_hash": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225121666",
+      "published_at": "2026-04-17T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-04-18/1225121666.PDF",
+      "industry_name": "检测服务",
+      "sw_l1_name": "社会服务",
+      "company_names": [
+        "建研院"
+      ],
+      "official_symbols": [
+        "603183"
+      ],
+      "official_organization_ids": [
+        "9900033006"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/fc/fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f.pdf",
+      "pdf_sha256": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+      "cache_paths": [],
+      "page_count": 193,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/fc/fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "services",
+      "document_version": "fc8c51e345c6b8fd78e9829f8ab6b6655975fe580842a5e6ef6b0f34d16e0f4f",
+      "name": "建研院",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/603183.SH/2026-08-07/80dffd3ffcc89d44cb0c0d60a7e397e204e943c6e9c9661b9787a1a53649dec9.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/603183.SH/2026-08-07/737087279869edaedbc01e82b95d1a897d5d36a74c7ca7979d0063b958efe0e0.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/stages/select/c6bb4224afda8c12cd44b099d79ba3c67021ad9ba042ff82985469fecf70114c.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/stages/plan/078d6ea611d261d9792a29a85277b255535e8fe7138e1eb6f9f3691bc1cee56c.json",
+            "kind": "metadata_or_reference_only"
+          }
+        ],
+        "model_answer_used": false,
+        "eligible": true
+      },
+      "outline_metadata_omitted": "Recover directly from this original PDF when needed; never an extracted semantic answer or model input."
+    },
+    {
+      "instrument_id": "002120.SZ",
+      "asset_id": "asset_253c630d2c8d3cc1a0a07fca9a62cee5",
+      "content_hash": "b154e485de681d6b6fe18f9e0687e32c6a73bd522328e62070649d8c9fdcfab5",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225187119",
+      "published_at": "2026-04-24T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-04-25/1225187119.PDF",
+      "industry_name": "快递",
+      "sw_l1_name": "交通运输",
+      "company_names": [
+        "韵达股份"
+      ],
+      "official_symbols": [
+        "002120"
+      ],
+      "official_organization_ids": [
+        "9900002261"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/b1/b154e485de681d6b6fe18f9e0687e32c6a73bd522328e62070649d8c9fdcfab5.pdf",
+      "pdf_sha256": "b154e485de681d6b6fe18f9e0687e32c6a73bd522328e62070649d8c9fdcfab5",
+      "cache_paths": [],
+      "page_count": 249,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/b1/b154e485de681d6b6fe18f9e0687e32c6a73bd522328e62070649d8c9fdcfab5.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "services",
+      "document_version": "b154e485de681d6b6fe18f9e0687e32c6a73bd522328e62070649d8c9fdcfab5",
+      "name": "韵达股份",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      }
+    },
+    {
+      "instrument_id": "601007.SH",
+      "asset_id": "asset_412e514718ba8b537f27e57ac4e7f5b3",
+      "content_hash": "e2a33dbe440a672d74f1568ebc6c1576ce06b89e8f0d087c0934e4de00d3cc57",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225054079",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "title": "金陵饭店股份有限公司2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-03-31/1225054079.PDF",
+      "industry_name": "酒店",
+      "sw_l1_name": "社会服务",
+      "company_names": [
+        "金陵饭店"
+      ],
+      "official_symbols": [
+        "601007"
+      ],
+      "official_organization_ids": [
+        "9900002481"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/e2/e2a33dbe440a672d74f1568ebc6c1576ce06b89e8f0d087c0934e4de00d3cc57.pdf",
+      "pdf_sha256": "e2a33dbe440a672d74f1568ebc6c1576ce06b89e8f0d087c0934e4de00d3cc57",
+      "cache_paths": [],
+      "page_count": 206,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/e2/e2a33dbe440a672d74f1568ebc6c1576ce06b89e8f0d087c0934e4de00d3cc57.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "services",
+      "document_version": "e2a33dbe440a672d74f1568ebc6c1576ce06b89e8f0d087c0934e4de00d3cc57",
+      "name": "金陵饭店",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      },
+      "outline_metadata_omitted": "Recover directly from this original PDF when needed; never an extracted semantic answer or model input."
+    },
+    {
+      "instrument_id": "301073.SZ",
+      "asset_id": "asset_a8c8a3d0c0b9f9330096af344888fc1d",
+      "content_hash": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225225535",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-04-29/1225225535.PDF",
+      "industry_name": "酒店",
+      "sw_l1_name": "社会服务",
+      "company_names": [
+        "君亭酒店"
+      ],
+      "official_symbols": [
+        "301073"
+      ],
+      "official_organization_ids": [
+        "gfbj0835939"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/c6/c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a.pdf",
+      "pdf_sha256": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+      "cache_paths": [],
+      "page_count": 245,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/c6/c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "services",
+      "document_version": "c662fd86dd1d654c5de377a37b4359dda1dc54dd9eebaabde0ee04af2a6bb32a",
+      "name": "君亭酒店",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      },
+      "outline_metadata_omitted": "Recover directly from this original PDF when needed; never an extracted semantic answer or model input."
+    },
+    {
+      "instrument_id": "601398.SH",
+      "asset_id": "asset_7f30876c44525c04f93eade3a6f3b9d5",
+      "content_hash": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225047240",
+      "published_at": "2026-03-27T16:00:00+00:00",
+      "title": "工商银行2025年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-03-28/1225047240.PDF",
+      "industry_name": "国有大型银行Ⅲ",
+      "sw_l1_name": "银行",
+      "company_names": [
+        "工商银行"
+      ],
+      "official_symbols": [
+        "601398"
+      ],
+      "official_organization_ids": [
+        "jjxt0000019"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/e2/e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b.pdf",
+      "pdf_sha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+      "cache_paths": [],
+      "page_count": 408,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/e2/e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "financial",
+      "document_version": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+      "name": "工商银行",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      }
+    },
+    {
+      "instrument_id": "601818.SH",
+      "asset_id": "asset_29e0aa22cec285cd5cc6c6d2ebfcdd92",
+      "content_hash": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225068417",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "title": "中国光大银行股份有限公司2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-03-31/1225068417.PDF",
+      "industry_name": "股份制银行Ⅲ",
+      "sw_l1_name": "银行",
+      "company_names": [
+        "光大银行"
+      ],
+      "official_symbols": [
+        "601818"
+      ],
+      "official_organization_ids": [
+        "9900006246"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/00/004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc.pdf",
+      "pdf_sha256": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+      "cache_paths": [],
+      "page_count": 354,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/00/004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "financial",
+      "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+      "name": "光大银行",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      }
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "asset_id": "asset_3f69bd54b9a4444838ccf5e87537aed8",
+      "content_hash": "a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225019509",
+      "published_at": "2026-03-19T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-03-20/1225019509.PDF",
+      "industry_name": "证券Ⅲ",
+      "sw_l1_name": "非银金融",
+      "company_names": [
+        "东方财富"
+      ],
+      "official_symbols": [
+        "300059"
+      ],
+      "official_organization_ids": [
+        "9900010488"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/a5/a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737.pdf",
+      "pdf_sha256": "a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737",
+      "cache_paths": [],
+      "page_count": 181,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/a5/a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "financial",
+      "document_version": "a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737",
+      "name": "东方财富",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [
+          {
+            "path": "openspec/changes/archive/2026-09-09-validate-manufacturing-materials-company-profile-shadow-batch/selection-receipt.v1.json",
+            "kind": "metadata_or_reference_only"
+          }
+        ],
+        "model_answer_used": false,
+        "eligible": true
+      }
+    },
+    {
+      "instrument_id": "601211.SH",
+      "asset_id": "asset_633525c97a1fa22d51e8100c0f515c27",
+      "content_hash": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225047952",
+      "published_at": "2026-03-27T16:00:00+00:00",
+      "title": "国泰海通证券股份有限公司2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-03-28/1225047952.PDF",
+      "industry_name": "证券Ⅲ",
+      "sw_l1_name": "非银金融",
+      "company_names": [
+        "国泰海通"
+      ],
+      "official_symbols": [
+        "601211"
+      ],
+      "official_organization_ids": [
+        "qsgn0000116"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/32/32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc.pdf",
+      "pdf_sha256": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+      "cache_paths": [],
+      "page_count": 396,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/32/32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "financial",
+      "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+      "name": "国泰海通",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [
+          {
+            "path": "openspec/changes/archive/2026-09-09-validate-manufacturing-materials-company-profile-shadow-batch/selection-receipt.v1.json",
+            "kind": "metadata_or_reference_only"
+          }
+        ],
+        "model_answer_used": false,
+        "eligible": true
+      }
+    },
+    {
+      "instrument_id": "002423.SZ",
+      "asset_id": "asset_8a6a95e5f667380886220fb2d36608e4",
+      "content_hash": "07f4afd5641e649a4aa198e8b1aa97ae56168ffc9b9149611d299662b86fb02a",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225160821",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-04-24/1225160821.PDF",
+      "industry_name": "金融控股",
+      "sw_l1_name": "非银金融",
+      "company_names": [
+        "中粮资本"
+      ],
+      "official_symbols": [
+        "002423"
+      ],
+      "official_organization_ids": [
+        "9900012789"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/07/07f4afd5641e649a4aa198e8b1aa97ae56168ffc9b9149611d299662b86fb02a.pdf",
+      "pdf_sha256": "07f4afd5641e649a4aa198e8b1aa97ae56168ffc9b9149611d299662b86fb02a",
+      "cache_paths": [],
+      "page_count": 206,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/07/07f4afd5641e649a4aa198e8b1aa97ae56168ffc9b9149611d299662b86fb02a.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "financial",
+      "document_version": "07f4afd5641e649a4aa198e8b1aa97ae56168ffc9b9149611d299662b86fb02a",
+      "name": "中粮资本",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      },
+      "outline_metadata_omitted": "Recover directly from this original PDF when needed; never an extracted semantic answer or model input."
+    },
+    {
+      "instrument_id": "000100.SZ",
+      "asset_id": "asset_e138b3fe79a6dd40af2f728c886518f1",
+      "content_hash": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225045623",
+      "published_at": "2026-03-27T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-03-28/1225045623.PDF",
+      "industry_name": "面板",
+      "sw_l1_name": "电子",
+      "company_names": [
+        "TCL科技"
+      ],
+      "official_symbols": [
+        "000100"
+      ],
+      "official_organization_ids": [
+        "gssz0000100"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/d2/d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1.pdf",
+      "pdf_sha256": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+      "cache_paths": [],
+      "page_count": 267,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/d2/d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "multiple_businesses",
+      "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+      "name": "TCL科技",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      },
+      "outline_metadata_omitted": "Recover directly from this original PDF when needed; never an extracted semantic answer or model input."
+    },
+    {
+      "instrument_id": "600256.SH",
+      "asset_id": "asset_68d59c9f3e68695654637db841d28d07",
+      "content_hash": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225170913",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "title": "广汇能源股份有限公司2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-04-24/1225170913.PDF",
+      "industry_name": "油品石化贸易",
+      "sw_l1_name": "石油石化",
+      "company_names": [
+        "广汇能源"
+      ],
+      "official_symbols": [
+        "600256"
+      ],
+      "official_organization_ids": [
+        "gssh0600256"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/1f/1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271.pdf",
+      "pdf_sha256": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+      "cache_paths": [
+        "/home/python/Quote/data/filings/announcements/blobs/1f/derived/business_profile_pdfium_recovery.v4/1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271_16983673f72fcc94.json.gz"
+      ],
+      "cache_sha256": "aff227222755ebb7edf368e4bee62ac27fd657bc8323abac379e27b12ae8315d",
+      "page_count": 310,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/1f/derived/business_profile_pdfium_recovery.v4/1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271_16983673f72fcc94.json.gz",
+      "title_directory_kind": "existing_native_cache_first_10_pages",
+      "group": "multiple_businesses",
+      "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+      "name": "广汇能源",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [
+          {
+            "path": "openspec/changes/archive/2026-09-09-validate-manufacturing-materials-company-profile-shadow-batch/shadow-manifest.v1.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "openspec/changes/archive/2026-09-09-validate-manufacturing-materials-company-profile-shadow-batch/selection-receipt.v1.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "openspec/changes/archive/2026-09-13-validate-company-profile-common-fixes-on-fresh-cohort/fresh-cohort-manifest.v1.json",
+            "kind": "metadata_or_reference_only"
+          }
+        ],
+        "model_answer_used": false,
+        "eligible": true
+      }
+    },
+    {
+      "instrument_id": "000963.SZ",
+      "asset_id": "asset_d1766e5521663fa0465eeb1ec7542916",
+      "content_hash": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225168701",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-04-24/1225168701.PDF",
+      "industry_name": "化学制剂",
+      "sw_l1_name": "医药生物",
+      "company_names": [
+        "华东医药"
+      ],
+      "official_symbols": [
+        "000963"
+      ],
+      "official_organization_ids": [
+        "gssz0000963"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/e2/e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8.pdf",
+      "pdf_sha256": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+      "cache_paths": [],
+      "page_count": 325,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/e2/e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "multiple_businesses",
+      "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+      "name": "华东医药",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      }
+    },
+    {
+      "instrument_id": "000066.SZ",
+      "asset_id": "asset_d675ec9b9887e95f5f20a5d70b54e262",
+      "content_hash": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225240982",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-04-29/1225240982.PDF",
+      "industry_name": "其他计算机设备",
+      "sw_l1_name": "计算机",
+      "company_names": [
+        "中国长城"
+      ],
+      "official_symbols": [
+        "000066"
+      ],
+      "official_organization_ids": [
+        "gssz0000066"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/c2/c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e.pdf",
+      "pdf_sha256": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+      "cache_paths": [],
+      "page_count": 242,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/c2/c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "multiple_businesses",
+      "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+      "name": "中国长城",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/000066.SZ/2026-08-10/718711bd5d80aee023e4ee377b255057515557481a83f53f9a8e10ef127ab926.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/disclosure_plans/000066.SZ/2026-08-10/c3e58af7b63dba6cb6c6542d7d1160e3fe918118d0fa0c89700b10100820cd6b.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/stages/extract/dcbb878b50641df1cb4814917d24011518efeb30230b7a0e51a1bc0d9d9b4f73.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/stages/select/f6633bf383133a45979bd7cb479d740fdefcb079610e2b8b12a4237d13155216.json",
+            "kind": "metadata_or_reference_only"
+          },
+          {
+            "path": "data/checkpoints/business_profile_semantic/artifacts/stages/plan/3a37dced7c3513e149e0eb6953f7f9daba7b458e698eac6c6de6df123beafc71.json",
+            "kind": "metadata_or_reference_only"
+          }
+        ],
+        "model_answer_used": false,
+        "eligible": true
+      },
+      "outline_metadata_omitted": "Recover directly from this original PDF when needed; never an extracted semantic answer or model input."
+    },
+    {
+      "instrument_id": "600884.SH",
+      "asset_id": "asset_7a03d3963d525ec2215f081a4cd2c95c",
+      "content_hash": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225263241",
+      "published_at": "2026-04-29T16:00:00+00:00",
+      "title": "杉杉股份2025年年度报告",
+      "variant": "original",
+      "source_url": "finalpage/2026-04-30/1225263241.PDF",
+      "industry_name": "电池化学品",
+      "sw_l1_name": "电力设备",
+      "company_names": [
+        "杉杉股份"
+      ],
+      "official_symbols": [
+        "600884"
+      ],
+      "official_organization_ids": [
+        "gssh0600884"
+      ],
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/b9/b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1.pdf",
+      "pdf_sha256": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+      "cache_paths": [],
+      "page_count": 189,
+      "title_directory_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "title_directory_path": "/home/python/Quote/data/filings/announcements/blobs/b9/b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1.pdf",
+      "title_directory_kind": "original_pdf_first_10_pages",
+      "group": "multiple_businesses",
+      "document_version": "b9b84b2b2d05fc8be0103d7239eb685b9e255f48c165aa04e9266d41993310d1",
+      "name": "杉杉股份",
+      "qualification": {
+        "inherited_exclusion": false,
+        "main_database_execution_seen": false,
+        "prior_semantic_or_attempt": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "eligible": true
+      }
+    }
+  ],
+  "count": 20,
+  "groups": {
+    "manufacturing": 5,
+    "services": 5,
+    "financial": 5,
+    "multiple_businesses": 5
+  },
+  "exchanges": {
+    "SZ": 9,
+    "SH": 9,
+    "BJ": 2
+  },
+  "knowledge_cutoff": "2026-11-25",
+  "execution_date": "2026-11-29",
+  "model_sends_before_freeze": 0,
+  "history_method": "Old303 + main DB125 exclusion, actual saved artifacts and attempt-path primary identity checked; metadata or reserve-only witnesses remain listed. No prior output supplied to models.",
+  "insurance_scope": "Financial sample includes2 banks,2 securities and1 financial holding company with insurance/other subsidiaries to be independently verified; not an unseen standalone-insurance-group claim.",
+  "source_reference_method": "Each company original TOC/high-density business and revenue/cost source independently read and frozen before its first model send; no answers/references to provider.",
+  "candidate_rejections": [
+    {
+      "instrument_id": "300012.SZ",
+      "reason": "FN checkpoint execution/result already exists even though main DB and original303 omit it; exclude before any new send"
+    },
+    {
+      "instrument_id": "601628.SH",
+      "reason": "Real FN runtime and audited profile already exist, not unseen"
+    },
+    {
+      "instrument_id": "601319.SH",
+      "reason": "Real EU first/final/API exist even though main semantic-runs count is0"
+    },
+    {
+      "instrument_id": "000627.SZ",
+      "reason": "No effective local2025 full report"
+    },
+    {
+      "instrument_id": "600291.SH",
+      "reason": "No effective local2025 full report"
+    },
+    {
+      "instrument_id": "600177.SH",
+      "reason": "Previously reviewed in private runtime; DB-only lookup insufficient"
+    },
+    {
+      "instrument_id": "600704.SH",
+      "reason": "Previously reviewed in private runtime; DB-only lookup insufficient"
+    }
+  ],
+  "metadata_compaction": {
+    "omitted_bookmark_rows": 9154,
+    "source_versions_and_roster_unchanged": true,
+    "model_sends": 0
+  }
+}

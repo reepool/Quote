@@ -1,0 +1,3125 @@
+{
+  "task": "6.GA",
+  "instrument_id": "000066.SZ",
+  "reviewer": "A-independent-back5",
+  "schema_version": "company_profile_independent_source_audit.v1",
+  "method": "Human independent original-PDF review; no model calls, application/Git changes or A restrictions applied to delivery. Complete economic assertion objects retained; pure semantic duplicates alone excluded from unique counts.",
+  "hash_contract": "SHA256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')); original PDF/file byte hashes explicitly identified separately.",
+  "reference_binding": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-000066.SZ.json",
+    "sha256": "bd022dafcfc1c2a88db20cfbde5b1f8abb2a921a5fc25dfeed923911eb599335",
+    "unchanged": true
+  },
+  "source_contract_conflicts": [],
+  "phases": {
+    "automatic_final": {
+      "status": "audited",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/automatic-final-api.json",
+      "api_sha256": "21ce64f7b5ddb77e289c21bb97607afda5e066a5d63e725ed7e4c611f9b5e464",
+      "api_file_sha256": "cc503a5aea2fc974f1f0f8e1f7b163e29ad7cff0f12deb29946a95141dd86d51",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-e77ec53a42124cfb5f321a42.json",
+      "raw_snapshot_sha256": "5b9719b875e7c980b80161c3d473dc14bf78d2b82121b1fd6bc6b425e3eee647",
+      "report": {
+        "instrument_id": "000066.SZ",
+        "report_id": "asset_d54a41f27225b62a8bf5fd3288cb0df7",
+        "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "BS-001",
+          "consumer_fact_sha256": "9ffc713ba6c6e85ff9691b921f2432136f11ae23c4d84b98cf7397596ec026cf",
+          "original_fact_sha256": "9ffc713ba6c6e85ff9691b921f2432136f11ae23c4d84b98cf7397596ec026cf",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页直接支持计算产业、系统装备及其他业务，以及双核心主业和芯端产品链定位。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "a9fd5a17c6e8467c5bed1a0ee34dda2bc411b8fbc6c19bcd114856ec377e67ad",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 129,
+                  "end": 1138,
+                  "quote_sha256": "56fb4f5bab40938399432a9ed753940c9fcb9c08c7349f4b7a96eab0a23dccb1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "PS-001",
+          "consumer_fact_sha256": "612bd7ea6ef5eeb2fbaf4d4208ce03dafa0c5f72e6836a0414bc94fb907e85a3",
+          "original_fact_sha256": "612bd7ea6ef5eeb2fbaf4d4208ce03dafa0c5f72e6836a0414bc94fb907e85a3",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页计算产业总述直接支持芯片至应用系统产品谱系及党政金融能源电信交通教育等服务领域。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "a9fd5a17c6e8467c5bed1a0ee34dda2bc411b8fbc6c19bcd114856ec377e67ad",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 129,
+                  "end": 1138,
+                  "quote_sha256": "56fb4f5bab40938399432a9ed753940c9fcb9c08c7349f4b7a96eab0a23dccb1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "PS-002",
+          "consumer_fact_sha256": "88eba146b8fcbaa04e779c3d321deeebdb27b40eae9d84d0aac11ac3a298ce73",
+          "original_fact_sha256": "88eba146b8fcbaa04e779c3d321deeebdb27b40eae9d84d0aac11ac3a298ce73",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10–11页连续业务介绍支持五子业务、计算/消费/金融终端及电源、园区产业服务；文印概括为打印设备与13页系列打印机原文明示一致，不据此假定只售打印硬件。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "a9fd5a17c6e8467c5bed1a0ee34dda2bc411b8fbc6c19bcd114856ec377e67ad",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 129,
+                  "end": 1138,
+                  "quote_sha256": "56fb4f5bab40938399432a9ed753940c9fcb9c08c7349f4b7a96eab0a23dccb1"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "f59dc70bfa2838e156b203c51d62760a3e834126257417f91e2d39c26f7d4f97",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1060,
+                  "quote_sha256": "d4dc1cdcb2ce168734357ab03789e82675e41fb05706c2e5011b784e86aac7ad"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "PS-003",
+          "consumer_fact_sha256": "4093c0060677d176c943ca7a77f9e405e23b954fa0f35cda6c2e39d5b2e5b4be",
+          "original_fact_sha256": "4093c0060677d176c943ca7a77f9e405e23b954fa0f35cda6c2e39d5b2e5b4be",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11页系统装备三业务及无线通信、系统工程、卫星北斗、特种计算航天显示、海洋探测通信观测逐项有据。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "f59dc70bfa2838e156b203c51d62760a3e834126257417f91e2d39c26f7d4f97",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1060,
+                  "quote_sha256": "d4dc1cdcb2ce168734357ab03789e82675e41fb05706c2e5011b784e86aac7ad"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "RM-001",
+          "consumer_fact_sha256": "f5574bec2a3b110a688d2863eec976705d482df41a0eebf2ba49909d324a58b0",
+          "original_fact_sha256": "f5574bec2a3b110a688d2863eec976705d482df41a0eebf2ba49909d324a58b0",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "修订将系统装备一体化能力收窄为通信业务，原11页该子业务直接明示研发/生产/销售/服务；其他计算终端与园区服务仍与原10–11页一致。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "a9fd5a17c6e8467c5bed1a0ee34dda2bc411b8fbc6c19bcd114856ec377e67ad",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 129,
+                  "end": 1138,
+                  "quote_sha256": "56fb4f5bab40938399432a9ed753940c9fcb9c08c7349f4b7a96eab0a23dccb1"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "f59dc70bfa2838e156b203c51d62760a3e834126257417f91e2d39c26f7d4f97",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1060,
+                  "quote_sha256": "d4dc1cdcb2ce168734357ab03789e82675e41fb05706c2e5011b784e86aac7ad"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "SM-001",
+          "consumer_fact_sha256": "8e2bca242fb11783c7603fbf4d8c87defa35370d4a3f075579f0e07af0cc485d",
+          "original_fact_sha256": "8e2bca242fb11783c7603fbf4d8c87defa35370d4a3f075579f0e07af0cc485d",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页总收入15808600064.94元、100%、同比11.31%三metric与原表2025/2024列一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15页总收入15808600064.94元、100%、同比11.31%三metric与原表2025/2024列一致。",
+              "name": "营业收入合计",
+              "consumer_metric_sha256": "dc71b1989eb42794b75a607cbfdff72811ae6a87434f8f054027b50eac637f64",
+              "original_metric_sha256": "dc71b1989eb42794b75a607cbfdff72811ae6a87434f8f054027b50eac637f64"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15页总收入15808600064.94元、100%、同比11.31%三metric与原表2025/2024列一致。",
+              "name": "占营业收入比重",
+              "consumer_metric_sha256": "d2ef67fdeec309cc9a4cf68118b1d2ee6d4ce54375a72cc3225be0baeb846fde",
+              "original_metric_sha256": "d2ef67fdeec309cc9a4cf68118b1d2ee6d4ce54375a72cc3225be0baeb846fde"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "15页总收入15808600064.94元、100%、同比11.31%三metric与原表2025/2024列一致。",
+              "name": "营业收入同比增减",
+              "consumer_metric_sha256": "3cc8f98bb0ddfd6d3faede61803916ef88ab01cc1d65173d1f262bdf09279b41",
+              "original_metric_sha256": "3cc8f98bb0ddfd6d3faede61803916ef88ab01cc1d65173d1f262bdf09279b41"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "SM-002",
+          "consumer_fact_sha256": "86f8a561a3715eb306592fbbfd1315aacef7cad053e42d89c02731786080e59e",
+          "original_fact_sha256": "86f8a561a3715eb306592fbbfd1315aacef7cad053e42d89c02731786080e59e",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业营业收入",
+              "consumer_metric_sha256": "15db44dff810bac6bf06a81767934c042a8afb6c5323888df6d56ce3a50572c8",
+              "original_metric_sha256": "15db44dff810bac6bf06a81767934c042a8afb6c5323888df6d56ce3a50572c8"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业占营业收入比重",
+              "consumer_metric_sha256": "47093f4b1a5178822bea9dd85ab3bfe9bf3b8e4939a640340d47d0a9d92516e8",
+              "original_metric_sha256": "47093f4b1a5178822bea9dd85ab3bfe9bf3b8e4939a640340d47d0a9d92516e8"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业营业收入比上年同期增减",
+              "consumer_metric_sha256": "89d61ca59de04f0e8e7bf4d2f24f630666211ad0a2761b62d3ff22c29b6855a1",
+              "original_metric_sha256": "89d61ca59de04f0e8e7bf4d2f24f630666211ad0a2761b62d3ff22c29b6855a1"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业营业成本",
+              "consumer_metric_sha256": "903e900a652ca7b348b30dfd5129d0f70e175fdaffe5ab8d175832096a256c9a",
+              "original_metric_sha256": "903e900a652ca7b348b30dfd5129d0f70e175fdaffe5ab8d175832096a256c9a"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业毛利率",
+              "consumer_metric_sha256": "3194e9f3afef2010380c2b156e767b1050e4796583c35cb6d74f43cd935ba3ff",
+              "original_metric_sha256": "3194e9f3afef2010380c2b156e767b1050e4796583c35cb6d74f43cd935ba3ff"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业营业成本比上年同期增减",
+              "consumer_metric_sha256": "aab38720dcd384bbfe12167de9d970f1ffacba6ae3989996c1e568877626b4c4",
+              "original_metric_sha256": "aab38720dcd384bbfe12167de9d970f1ffacba6ae3989996c1e568877626b4c4"
+            },
+            {
+              "consumer_metric_index": 6,
+              "original_metric_index": 6,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业毛利率比上年同期增减",
+              "consumer_metric_sha256": "12294a19c7f67fb8d5cdccb66e899c1b1e6688b75384664f63140e2eef6ac9d6",
+              "original_metric_sha256": "12294a19c7f67fb8d5cdccb66e899c1b1e6688b75384664f63140e2eef6ac9d6"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "a66c70b78a89546ebb942d683a271ad652484808e86c858c2ef3aa6d0d15b132",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 2982,
+                  "quote_sha256": "cf93354c9270d2f9c521f5f4b5e4a10c051e252370daca11c273de66983969b5"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "SM-003",
+          "consumer_fact_sha256": "3d459b6be1fcddfc7a3ed5420abdb98f18e5052cb8e44d13396df525a417ae4b",
+          "original_fact_sha256": "3d459b6be1fcddfc7a3ed5420abdb98f18e5052cb8e44d13396df525a417ae4b",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备营业收入",
+              "consumer_metric_sha256": "638da3e506bc709705440ee098423d81c6183654c6322c2f6d91914e6501a063",
+              "original_metric_sha256": "638da3e506bc709705440ee098423d81c6183654c6322c2f6d91914e6501a063"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备占营业收入比重",
+              "consumer_metric_sha256": "51d4a003e6066da26e4f182d9f92f1295f2b8729c19c61476828a21ed229b2fa",
+              "original_metric_sha256": "51d4a003e6066da26e4f182d9f92f1295f2b8729c19c61476828a21ed229b2fa"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备营业收入比上年同期增减",
+              "consumer_metric_sha256": "a0cc8857590b2b69d9b54569eb6a9a436a2835b0ef4213d2648abb7e5b8bd5c9",
+              "original_metric_sha256": "a0cc8857590b2b69d9b54569eb6a9a436a2835b0ef4213d2648abb7e5b8bd5c9"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备营业成本",
+              "consumer_metric_sha256": "dd8639d5ca695606afe0b0fb984b0a70d4f2038c8c81881d34f066a17a240cd4",
+              "original_metric_sha256": "dd8639d5ca695606afe0b0fb984b0a70d4f2038c8c81881d34f066a17a240cd4"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备毛利率",
+              "consumer_metric_sha256": "cc25124cdb013105db43bca5df406be884e4e6f1c6eebb6772560cfb9ea7f251",
+              "original_metric_sha256": "cc25124cdb013105db43bca5df406be884e4e6f1c6eebb6772560cfb9ea7f251"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备营业成本比上年同期增减",
+              "consumer_metric_sha256": "bd32d41f1b2f00a8743b076b4240e06abe5c6632acfdce421edfc252eb5b872b",
+              "original_metric_sha256": "bd32d41f1b2f00a8743b076b4240e06abe5c6632acfdce421edfc252eb5b872b"
+            },
+            {
+              "consumer_metric_index": 6,
+              "original_metric_index": 6,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备毛利率比上年同期增减",
+              "consumer_metric_sha256": "0a2a2621f018a19bf8b2d398f898439e84c7bfea9d3a7dcb84c801f2ea18e6e0",
+              "original_metric_sha256": "0a2a2621f018a19bf8b2d398f898439e84c7bfea9d3a7dcb84c801f2ea18e6e0"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "a66c70b78a89546ebb942d683a271ad652484808e86c858c2ef3aa6d0d15b132",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 2982,
+                  "quote_sha256": "cf93354c9270d2f9c521f5f4b5e4a10c051e252370daca11c273de66983969b5"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "SM-004",
+          "consumer_fact_sha256": "b884b59b0582cb362b32eaed3ed119b84601327bbc92ae0a67fe64ef24fd41e4",
+          "original_fact_sha256": "b884b59b0582cb362b32eaed3ed119b84601327bbc92ae0a67fe64ef24fd41e4",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页其他业务816404638.43元、5.16%、-0.21%逐项有据；没有因低权重把其他业务删为零。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15页其他业务816404638.43元、5.16%、-0.21%逐项有据；没有因低权重把其他业务删为零。",
+              "name": "其他业务营业收入",
+              "consumer_metric_sha256": "e5047d50cedceef536702929919eab3c868c23e6321dfa7e1d0407f345f7c894",
+              "original_metric_sha256": "e5047d50cedceef536702929919eab3c868c23e6321dfa7e1d0407f345f7c894"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15页其他业务816404638.43元、5.16%、-0.21%逐项有据；没有因低权重把其他业务删为零。",
+              "name": "其他业务占营业收入比重",
+              "consumer_metric_sha256": "ceda977cf186361c85801d1429b0f4d1b1e7cc2b4ed40f74f57350754075bedf",
+              "original_metric_sha256": "ceda977cf186361c85801d1429b0f4d1b1e7cc2b4ed40f74f57350754075bedf"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "15页其他业务816404638.43元、5.16%、-0.21%逐项有据；没有因低权重把其他业务删为零。",
+              "name": "其他业务营业收入同比增减",
+              "consumer_metric_sha256": "41845899a0128bed7aaf1593b0718289892977f9f6d83b658d1c544fa0495646",
+              "original_metric_sha256": "41845899a0128bed7aaf1593b0718289892977f9f6d83b658d1c544fa0495646"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "OI-001",
+          "consumer_fact_sha256": "fec24292d5386dc5334d778957c31b38839832bbaf3eebf11e15b0d8dd4ee5d6",
+          "original_fact_sha256": "fec24292d5386dc5334d778957c31b38839832bbaf3eebf11e15b0d8dd4ee5d6",
+          "consumer_state": "reviewed",
+          "status": "error",
+          "narrative": {
+            "status": "error",
+            "reason": "17页8959987991.14元及+12.46%正确，但70.97%的分母为整张所列营业成本合计12624795176.83元，不是句首计算产业营业成本10065744062.11元。当前板块成本语境及指标名未保总分母，产生范围错误；按计算产业自身成本约89.01%，不能把70.97%作为该板块原料比重。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "17页8959987991.14元及+12.46%正确，但70.97%的分母为整张所列营业成本合计12624795176.83元，不是句首计算产业营业成本10065744062.11元。当前板块成本语境及指标名未保总分母，产生范围错误；按计算产业自身成本约89.01%，不能把70.97%作为该板块原料比重。",
+              "name": "计算产业原材料成本",
+              "consumer_metric_sha256": "e32c2e9eea5e2fb3fa190e1514031914b8bfffac109b6e6c01995adab909daab",
+              "original_metric_sha256": "e32c2e9eea5e2fb3fa190e1514031914b8bfffac109b6e6c01995adab909daab"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "error",
+              "reason": "原metric1计算产业原材料占营业成本比重70.97%未保整表总成本分母，在计算产业营业成本语境下误指分母；源17页六行合计12624795176.83元，8959987991.14/合计=70.97135%，除该板块成本=89.01466%。",
+              "name": "计算产业原材料占营业成本比重",
+              "consumer_metric_sha256": "d234a5c8b194dd63e7f435322f7f3f12ef7112ca35e7f6cbd5580c87e1ab743e",
+              "original_metric_sha256": "d234a5c8b194dd63e7f435322f7f3f12ef7112ca35e7f6cbd5580c87e1ab743e"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "17页8959987991.14元及+12.46%正确，但70.97%的分母为整张所列营业成本合计12624795176.83元，不是句首计算产业营业成本10065744062.11元。当前板块成本语境及指标名未保总分母，产生范围错误；按计算产业自身成本约89.01%，不能把70.97%作为该板块原料比重。",
+              "name": "计算产业原材料成本同比增减",
+              "consumer_metric_sha256": "c54d933b9ab79fea0ad9baac39ee591af1d4f5bcf294c52707500d64eb1fe14e",
+              "original_metric_sha256": "c54d933b9ab79fea0ad9baac39ee591af1d4f5bcf294c52707500d64eb1fe14e"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "a66c70b78a89546ebb942d683a271ad652484808e86c858c2ef3aa6d0d15b132",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 2982,
+                  "quote_sha256": "cf93354c9270d2f9c521f5f4b5e4a10c051e252370daca11c273de66983969b5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0006",
+              "source_sha256": "00986839ff214856b82215e326fe5816d0864514891f8888428fecc58fc8e85f",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 1409,
+                  "quote_sha256": "0161baae296a7e31f7f2edf6d8915d11b23a55d788b4cf6e07efd19395a208b8"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "应隔离受影响比例及依赖计算，金额/同比有源仍单独支持；助手不改应用消费。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "OI-002",
+          "consumer_fact_sha256": "267d6b3f4fff75f6451b88d5a48c1d3a104e116f08f929c83c7f772fab500f5f",
+          "original_fact_sha256": "267d6b3f4fff75f6451b88d5a48c1d3a104e116f08f929c83c7f772fab500f5f",
+          "consumer_state": "reviewed",
+          "status": "error",
+          "narrative": {
+            "status": "error",
+            "reason": "17页系统装备原料1875847069.78元/+17.13%正确，但14.86%分母是整张总成本12624795176.83元，不是句首系统装备营业成本2559051114.72元；当前断言未保总分母，按自身板块成本应约73.30%。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "17页系统装备原料1875847069.78元/+17.13%正确，但14.86%分母是整张总成本12624795176.83元，不是句首系统装备营业成本2559051114.72元；当前断言未保总分母，按自身板块成本应约73.30%。",
+              "name": "系统装备原材料成本",
+              "consumer_metric_sha256": "6815dc59aaeb8f8ec295e972c211f77996c100d6a9ea5b5760b3556880555127",
+              "original_metric_sha256": "6815dc59aaeb8f8ec295e972c211f77996c100d6a9ea5b5760b3556880555127"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "error",
+              "reason": "原metric1系统装备原材料占营业成本比重14.86%未保整表总成本分母；1875847069.78/总成本=14.85844%，除系统装备成本=73.30245%，非同一经济断言。",
+              "name": "系统装备原材料占营业成本比重",
+              "consumer_metric_sha256": "79e1051e2867701a0c8cd416906804434a2d6fe991d78697fc3299a399fe8e8a",
+              "original_metric_sha256": "79e1051e2867701a0c8cd416906804434a2d6fe991d78697fc3299a399fe8e8a"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "17页系统装备原料1875847069.78元/+17.13%正确，但14.86%分母是整张总成本12624795176.83元，不是句首系统装备营业成本2559051114.72元；当前断言未保总分母，按自身板块成本应约73.30%。",
+              "name": "系统装备原材料成本同比增减",
+              "consumer_metric_sha256": "76a46edbf00686d1cd54319e7aa7d614d2cbf3db327139da4e5b25513d42b6d3",
+              "original_metric_sha256": "76a46edbf00686d1cd54319e7aa7d614d2cbf3db327139da4e5b25513d42b6d3"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "a66c70b78a89546ebb942d683a271ad652484808e86c858c2ef3aa6d0d15b132",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 2982,
+                  "quote_sha256": "cf93354c9270d2f9c521f5f4b5e4a10c051e252370daca11c273de66983969b5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0006",
+              "source_sha256": "00986839ff214856b82215e326fe5816d0864514891f8888428fecc58fc8e85f",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 1409,
+                  "quote_sha256": "0161baae296a7e31f7f2edf6d8915d11b23a55d788b4cf6e07efd19395a208b8"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "局部比例及依赖应隔离，不把正确金额同比一起判为错误，不拖死无关核心事实。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "CC-001",
+          "consumer_fact_sha256": "3d50c437125e4ad62f068732552a89e908676674ddda82502908c65b53165699",
+          "original_fact_sha256": "3d50c437125e4ad62f068732552a89e908676674ddda82502908c65b53165699",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "原10页计算终端段直接写明党政、金融/央企与消费终端国际品牌/区域品牌/一带一路合作，修订准确保更窄主体关系；无需扩读未变原章节。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "a9fd5a17c6e8467c5bed1a0ee34dda2bc411b8fbc6c19bcd114856ec377e67ad",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 129,
+                  "end": 1138,
+                  "quote_sha256": "56fb4f5bab40938399432a9ed753940c9fcb9c08c7349f4b7a96eab0a23dccb1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "CC-002",
+          "consumer_fact_sha256": "26e4711df349f691b7f1d33f292a34297f4840e0214b717ee39ca868c857d2c9",
+          "original_fact_sha256": "26e4711df349f691b7f1d33f292a34297f4840e0214b717ee39ca868c857d2c9",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "修订分别列三子业务，将国防信息化及专用供应商定位明确归通信，海洋安全归海洋信息化；原11页逐句支持，不将报告地位当独立市场真值。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "f59dc70bfa2838e156b203c51d62760a3e834126257417f91e2d39c26f7d4f97",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1060,
+                  "quote_sha256": "d4dc1cdcb2ce168734357ab03789e82675e41fb05706c2e5011b784e86aac7ad"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "CC-003",
+          "consumer_fact_sha256": "e221f0dc56af65497fdc05900aa924af4aac22c95bf7fa09838267e631caece2",
+          "original_fact_sha256": "e221f0dc56af65497fdc05900aa924af4aac22c95bf7fa09838267e631caece2",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。",
+              "name": "国内营业收入",
+              "consumer_metric_sha256": "f294eaf4b920f95dfbe55518bac32744ea7c966319b3e2b198460fa68433ce43",
+              "original_metric_sha256": "f294eaf4b920f95dfbe55518bac32744ea7c966319b3e2b198460fa68433ce43"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。",
+              "name": "国内占营业收入比重",
+              "consumer_metric_sha256": "24d66dadce58b37fcc48ed6e9233ef9206f14c23103aa0d8f8290283a3d95a45",
+              "original_metric_sha256": "24d66dadce58b37fcc48ed6e9233ef9206f14c23103aa0d8f8290283a3d95a45"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。",
+              "name": "国内营业收入同比增减",
+              "consumer_metric_sha256": "c706f6e68635cb90a1a7004a3738f8a870f1d62adf43c43fbebe28049120d93c",
+              "original_metric_sha256": "c706f6e68635cb90a1a7004a3738f8a870f1d62adf43c43fbebe28049120d93c"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。",
+              "name": "日本及其他营业收入",
+              "consumer_metric_sha256": "7083c7c14ca86c898152bba9a9d581f5a58141b796564cf3e0f9721b96b9a2f8",
+              "original_metric_sha256": "7083c7c14ca86c898152bba9a9d581f5a58141b796564cf3e0f9721b96b9a2f8"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。",
+              "name": "日本及其他占营业收入比重",
+              "consumer_metric_sha256": "efb527b8c0d15af1586524b885d91a852a0ea74cc258066df874fe70066931e1",
+              "original_metric_sha256": "efb527b8c0d15af1586524b885d91a852a0ea74cc258066df874fe70066931e1"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。",
+              "name": "日本及其他营业收入同比增减",
+              "consumer_metric_sha256": "083bd5e3c6a9c41baf43d30eebe2e3fede0c07f653407ac8985fa9ab2b827917",
+              "original_metric_sha256": "083bd5e3c6a9c41baf43d30eebe2e3fede0c07f653407ac8985fa9ab2b827917"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "地区统计非业务分部，不能借16页主营范围国内数替代本表总收入地区数。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "CC-004",
+          "consumer_fact_sha256": "afa11a7436a4a2e4f96564a1cb48c66628a4dddd3c29eaac2699f2dacd0eb7c5",
+          "original_fact_sha256": "afa11a7436a4a2e4f96564a1cb48c66628a4dddd3c29eaac2699f2dacd0eb7c5",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。",
+              "name": "直销模式营业收入",
+              "consumer_metric_sha256": "5783427620987463eb4db905ce7fee344c8e4ac52c8fb1927a0b4f0838c5f759",
+              "original_metric_sha256": "5783427620987463eb4db905ce7fee344c8e4ac52c8fb1927a0b4f0838c5f759"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。",
+              "name": "直销模式占营业收入比重",
+              "consumer_metric_sha256": "b9389ab84a0ed05aa57c6309882cce7a34de61e95294ab0c5673e5a22a237f9f",
+              "original_metric_sha256": "b9389ab84a0ed05aa57c6309882cce7a34de61e95294ab0c5673e5a22a237f9f"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。",
+              "name": "直销模式营业收入同比增减",
+              "consumer_metric_sha256": "dfc3913b06c40dc98070189671896a19cf1686210067e96be14b5a852873a8c3",
+              "original_metric_sha256": "dfc3913b06c40dc98070189671896a19cf1686210067e96be14b5a852873a8c3"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。",
+              "name": "分销模式营业收入",
+              "consumer_metric_sha256": "c8b0b66a9a794605d8322cd97692bf961d9f48aebd99a6940fd79fa807f854b5",
+              "original_metric_sha256": "c8b0b66a9a794605d8322cd97692bf961d9f48aebd99a6940fd79fa807f854b5"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。",
+              "name": "分销模式占营业收入比重",
+              "consumer_metric_sha256": "8ac71272c56963e7c0099f979258628091fd86390da0a2e474ff69a056443116",
+              "original_metric_sha256": "8ac71272c56963e7c0099f979258628091fd86390da0a2e474ff69a056443116"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。",
+              "name": "分销模式营业收入同比增减",
+              "consumer_metric_sha256": "530b2a4aae6c1cc78744946c06b2bd2ca058fcf63b0c0034e8c44fdbc4195115",
+              "original_metric_sha256": "530b2a4aae6c1cc78744946c06b2bd2ca058fcf63b0c0034e8c44fdbc4195115"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [
+            "销售模式为收入切片，不能拿16页11917820039.29等另一范围数静默替换。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "OD-001",
+          "consumer_fact_sha256": "223d50876b5f9128f3500a3d8191b92c37a082904e67ae606cf57db0ac12d0a6",
+          "original_fact_sha256": "223d50876b5f9128f3500a3d8191b92c37a082904e67ae606cf57db0ac12d0a6",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页计算产业市场拓展段完整支持国税、党政、金融项目突破及AI服务器电源需求推动部件规模，系报告自述不冒称独立验证市场份额。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "9acefea317da13ba0facd5d3bd26d12c224cfe8c8eb07f7801206576d8f6a8c1",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 759,
+                  "end": 1703,
+                  "quote_sha256": "590108eec8044bb2bd06e34bf13a42148b0526fcf341263cb0bfb9c398a3404a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "OD-002",
+          "consumer_fact_sha256": "b4782d7cac7d16f79b4f3d59020547c0254d0c7c1927cab690c0e023faa2bf7d",
+          "original_fact_sha256": "b4782d7cac7d16f79b4f3d59020547c0254d0c7c1927cab690c0e023faa2bf7d",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页技术突破、D3000M/N90/N80、S5000C-E及国产算力AI一体机交付均直接明示，未把后续2026规划当2025事实。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "9acefea317da13ba0facd5d3bd26d12c224cfe8c8eb07f7801206576d8f6a8c1",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 759,
+                  "end": 1703,
+                  "quote_sha256": "590108eec8044bb2bd06e34bf13a42148b0526fcf341263cb0bfb9c398a3404a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "OD-003",
+          "consumer_fact_sha256": "9ee6ad19dd8d4914e8e5ec4b37cfe01254d8fe38a7d9ca4f0db1f4709a669b36",
+          "original_fact_sha256": "9ee6ad19dd8d4914e8e5ec4b37cfe01254d8fe38a7d9ca4f0db1f4709a669b36",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页精细管理、物料/设计/自动化降本和产品毛利改善为原报告直接归因。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "9acefea317da13ba0facd5d3bd26d12c224cfe8c8eb07f7801206576d8f6a8c1",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 759,
+                  "end": 1703,
+                  "quote_sha256": "590108eec8044bb2bd06e34bf13a42148b0526fcf341263cb0bfb9c398a3404a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "OD-004",
+          "consumer_fact_sha256": "177cca1d261ebcd25b81fda102787b84d6f69e6d4592bdfcda67fd9317b238c5",
+          "original_fact_sha256": "177cca1d261ebcd25b81fda102787b84d6f69e6d4592bdfcda67fd9317b238c5",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页系统装备段支持十四五收官需求、新签订单、统筹与供应链履约；15页仅续尾语境，核心断言均在实际引页。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14,
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "9acefea317da13ba0facd5d3bd26d12c224cfe8c8eb07f7801206576d8f6a8c1",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 759,
+                  "end": 1703,
+                  "quote_sha256": "590108eec8044bb2bd06e34bf13a42148b0526fcf341263cb0bfb9c398a3404a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "OD-005",
+          "consumer_fact_sha256": "b3f2231c60f8cc26d6fa1ff9bdbb9cae400c3639c8b07041144dae993c51c73d",
+          "original_fact_sha256": "b3f2231c60f8cc26d6fa1ff9bdbb9cae400c3639c8b07041144dae993c51c73d",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页利润总额改善三原因直接支持规模结构、精细降本及资产盘活投资收益，不新增量化因果。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "MC-001",
+          "consumer_fact_sha256": "601a396b5d6c0d5fa64ed271358057ee1775a79ad51962251aae2a008766d0f2",
+          "original_fact_sha256": "601a396b5d6c0d5fa64ed271358057ee1775a79ad51962251aae2a008766d0f2",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "17页合并范围是否变动勾选是并指向附注，正文仅报告状态和指引，未伪造变动实体或从不适用推无变化。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0006",
+              "source_sha256": "00986839ff214856b82215e326fe5816d0864514891f8888428fecc58fc8e85f",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 1409,
+                  "quote_sha256": "0161baae296a7e31f7f2edf6d8915d11b23a55d788b4cf6e07efd19395a208b8"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "CF-001",
+          "consumer_fact_sha256": "05d1a2cf497b7e6ea098bf1456fc722a6cf7da559afc328641a433606f979b07",
+          "original_fact_sha256": "05d1a2cf497b7e6ea098bf1456fc722a6cf7da559afc328641a433606f979b07",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11页原文直接披露电源制造商、国内第一国际前三、CRPS认证/中国电子单项冠军及超算配套；仅支持报告披露的排名/地位，不作独立市场事实认证。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "f59dc70bfa2838e156b203c51d62760a3e834126257417f91e2d39c26f7d4f97",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1060,
+                  "quote_sha256": "d4dc1cdcb2ce168734357ab03789e82675e41fb05706c2e5011b784e86aac7ad"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-e77ec53a42124cfb5f321a42",
+          "fact_id": "CF-002",
+          "consumer_fact_sha256": "23944353d4f060cd20c21b259a37487fd3c94840d75426d247e3375036cd2461",
+          "original_fact_sha256": "23944353d4f060cd20c21b259a37487fd3c94840d75426d247e3375036cd2461",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11页长城信息金融终端试点117家银行及2025国家制造业单项冠军有据；metric需随正文保长城信息经营范围，不等于全公司117家唯一客户或交易关系。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "11页长城信息金融终端试点117家银行及2025国家制造业单项冠军有据；metric需随正文保长城信息经营范围，不等于全公司117家唯一客户或交易关系。",
+              "name": "金融信创自助终端试点入围银行数",
+              "consumer_metric_sha256": "7c3f453495722f293b97a55655624c28e297c87bb5f711a3855523a628eac799",
+              "original_metric_sha256": "7c3f453495722f293b97a55655624c28e297c87bb5f711a3855523a628eac799"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "f59dc70bfa2838e156b203c51d62760a3e834126257417f91e2d39c26f7d4f97",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1060,
+                  "quote_sha256": "d4dc1cdcb2ce168734357ab03789e82675e41fb05706c2e5011b784e86aac7ad"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [
+            "117为试点入围银行数，不是已确认集团付费客户数。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "supported": true,
+          "reason": "BS-001和收入构成保双核心及其他业务，原10–11页定位有据。"
+        },
+        {
+          "condition_id": "C2",
+          "supported": true,
+          "reason": "PS-001至003及SM-002至004覆盖计算、系统装备和其他真实业务及主要产品服务。"
+        },
+        {
+          "condition_id": "C3",
+          "supported": true,
+          "reason": "修订RM-001与CC-004、终端/园区业务说明保研发制造销售服务及直销分销路径，三问实质成立。"
+        }
+      ],
+      "counts": {
+        "visible_objects": 23,
+        "unique_objects": 23,
+        "semantic_duplicates": 0,
+        "objects": {
+          "supported": 21,
+          "error": 2
+        },
+        "narratives": {
+          "supported": 21,
+          "error": 2
+        },
+        "metrics": {
+          "supported": 37,
+          "error": 2
+        },
+        "all_visible_metrics": 39,
+        "unique_metrics": 39,
+        "by_category": {
+          "core": 10,
+          "important_numeric": 3,
+          "supplemental": 10
+        },
+        "excluded_superseded_or_null": 23,
+        "audited_unique_objects": 23,
+        "supported_unique_objects": 21,
+        "audited_unique_support_rate": 0.9130434782608695
+      },
+      "sampling": {
+        "target20": 20,
+        "supp_population": 10,
+        "supp_audited": 10,
+        "coverage": 1.0,
+        "method": "Census of all current visible complete economic assertion objects and every visible metric; no random sample needed. Core and important numeric/suspect populations separately classified."
+      },
+      "excluded_candidates_and_history": [
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "BS-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "PS-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "PS-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "PS-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "RM-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "SM-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "SM-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "SM-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "SM-004",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OI-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OI-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "CC-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "CC-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "CC-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "分地区收入为区域统计口径，非业务分部；采用营业收入构成表数据，未与10%以上地区表口径合并。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "CC-004",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "销售模式为收入统计口径，非业务分部；采用营业收入构成表数据，未与10%以上销售模式表口径合并。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OD-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OD-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OD-003",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OD-004",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OD-005",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "MC-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "CF-001",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "CF-002",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        }
+      ],
+      "conclusion": "完整自动稿：23对象全核，21支持、2错误；39metric中37支持、2错误。20个对象fact及source精确相同复用first，3个改动按已核原PDF重判。OI-001/002成本比例分母错误未被本轮模型修订，不因模型reviewed或原数字匹配转成正确。须主A处理这两个受影响对象/比例的安全消费。",
+      "limitations": [
+        "OI-001/002仍将总成本占比置于板块营业成本语境；金额与同比仍支持，原稿未修，不以unclear洗白。",
+        "当前对象21/23支持率低于公司98%准确率条件，不能标正式可用；核心3/3与公司可用/组阈值分别报告。",
+        "原23个superseded不计当前对象，供应链普通缺项及报告内排名不另拒核心。",
+        "未作A手工限制或应用修改，仅供主A最终独审合并。"
+      ],
+      "original_pdf_pages_read": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "source_pdf_sha256": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+      "automatic_grade_includes_A_intervention": false
+    },
+    "first": {
+      "status": "audited",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000066.SZ/run/first-api.json",
+      "api_sha256": "dfadf61745fee0d411c3c8c1d3d873bbbc21881480e1af94d7cf493b04b88944",
+      "api_file_sha256": "6c068a78b07cb14b7a8a74c8b8d29b7b1c16327536da96da49c5f2fdcb3b8cc0",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-47c6c56c1a88bab1aae11a3c.json",
+      "raw_snapshot_sha256": "ac3543bfd60fb5b478d9a0d5a6a44426bf53b53d8addc86bbb85c48cdd007125",
+      "report": {
+        "instrument_id": "000066.SZ",
+        "report_id": "asset_d54a41f27225b62a8bf5fd3288cb0df7",
+        "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "BS-001",
+          "consumer_fact_sha256": "9ffc713ba6c6e85ff9691b921f2432136f11ae23c4d84b98cf7397596ec026cf",
+          "original_fact_sha256": "9ffc713ba6c6e85ff9691b921f2432136f11ae23c4d84b98cf7397596ec026cf",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页直接支持计算产业、系统装备及其他业务，以及双核心主业和芯端产品链定位。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "a9fd5a17c6e8467c5bed1a0ee34dda2bc411b8fbc6c19bcd114856ec377e67ad",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 129,
+                  "end": 1138,
+                  "quote_sha256": "56fb4f5bab40938399432a9ed753940c9fcb9c08c7349f4b7a96eab0a23dccb1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "PS-001",
+          "consumer_fact_sha256": "612bd7ea6ef5eeb2fbaf4d4208ce03dafa0c5f72e6836a0414bc94fb907e85a3",
+          "original_fact_sha256": "612bd7ea6ef5eeb2fbaf4d4208ce03dafa0c5f72e6836a0414bc94fb907e85a3",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页计算产业总述直接支持芯片至应用系统产品谱系及党政金融能源电信交通教育等服务领域。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "a9fd5a17c6e8467c5bed1a0ee34dda2bc411b8fbc6c19bcd114856ec377e67ad",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 129,
+                  "end": 1138,
+                  "quote_sha256": "56fb4f5bab40938399432a9ed753940c9fcb9c08c7349f4b7a96eab0a23dccb1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "PS-002",
+          "consumer_fact_sha256": "88eba146b8fcbaa04e779c3d321deeebdb27b40eae9d84d0aac11ac3a298ce73",
+          "original_fact_sha256": "88eba146b8fcbaa04e779c3d321deeebdb27b40eae9d84d0aac11ac3a298ce73",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10–11页连续业务介绍支持五子业务、计算/消费/金融终端及电源、园区产业服务；文印概括为打印设备与13页系列打印机原文明示一致，不据此假定只售打印硬件。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "a9fd5a17c6e8467c5bed1a0ee34dda2bc411b8fbc6c19bcd114856ec377e67ad",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 129,
+                  "end": 1138,
+                  "quote_sha256": "56fb4f5bab40938399432a9ed753940c9fcb9c08c7349f4b7a96eab0a23dccb1"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "f59dc70bfa2838e156b203c51d62760a3e834126257417f91e2d39c26f7d4f97",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1060,
+                  "quote_sha256": "d4dc1cdcb2ce168734357ab03789e82675e41fb05706c2e5011b784e86aac7ad"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "PS-003",
+          "consumer_fact_sha256": "4093c0060677d176c943ca7a77f9e405e23b954fa0f35cda6c2e39d5b2e5b4be",
+          "original_fact_sha256": "4093c0060677d176c943ca7a77f9e405e23b954fa0f35cda6c2e39d5b2e5b4be",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11页系统装备三业务及无线通信、系统工程、卫星北斗、特种计算航天显示、海洋探测通信观测逐项有据。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "f59dc70bfa2838e156b203c51d62760a3e834126257417f91e2d39c26f7d4f97",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1060,
+                  "quote_sha256": "d4dc1cdcb2ce168734357ab03789e82675e41fb05706c2e5011b784e86aac7ad"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "RM-001",
+          "consumer_fact_sha256": "44b627c7e1ee085eac8ee03cc38c1fa7526ce0514358f592188bf7dea657b4ed",
+          "original_fact_sha256": "44b627c7e1ee085eac8ee03cc38c1fa7526ce0514358f592188bf7dea657b4ed",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10–11页公司相关产品研发生产销售服务能力及园区产业服务支持收入机制归纳；系统装备包含通信业务所具能力，正文未声称其所有子业务均同一制造流程。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10,
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "a9fd5a17c6e8467c5bed1a0ee34dda2bc411b8fbc6c19bcd114856ec377e67ad",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 129,
+                  "end": 1138,
+                  "quote_sha256": "56fb4f5bab40938399432a9ed753940c9fcb9c08c7349f4b7a96eab0a23dccb1"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "f59dc70bfa2838e156b203c51d62760a3e834126257417f91e2d39c26f7d4f97",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1060,
+                  "quote_sha256": "d4dc1cdcb2ce168734357ab03789e82675e41fb05706c2e5011b784e86aac7ad"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "SM-001",
+          "consumer_fact_sha256": "8e2bca242fb11783c7603fbf4d8c87defa35370d4a3f075579f0e07af0cc485d",
+          "original_fact_sha256": "8e2bca242fb11783c7603fbf4d8c87defa35370d4a3f075579f0e07af0cc485d",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页总收入15808600064.94元、100%、同比11.31%三metric与原表2025/2024列一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15页总收入15808600064.94元、100%、同比11.31%三metric与原表2025/2024列一致。",
+              "name": "营业收入合计",
+              "consumer_metric_sha256": "dc71b1989eb42794b75a607cbfdff72811ae6a87434f8f054027b50eac637f64",
+              "original_metric_sha256": "dc71b1989eb42794b75a607cbfdff72811ae6a87434f8f054027b50eac637f64"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15页总收入15808600064.94元、100%、同比11.31%三metric与原表2025/2024列一致。",
+              "name": "占营业收入比重",
+              "consumer_metric_sha256": "d2ef67fdeec309cc9a4cf68118b1d2ee6d4ce54375a72cc3225be0baeb846fde",
+              "original_metric_sha256": "d2ef67fdeec309cc9a4cf68118b1d2ee6d4ce54375a72cc3225be0baeb846fde"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "15页总收入15808600064.94元、100%、同比11.31%三metric与原表2025/2024列一致。",
+              "name": "营业收入同比增减",
+              "consumer_metric_sha256": "3cc8f98bb0ddfd6d3faede61803916ef88ab01cc1d65173d1f262bdf09279b41",
+              "original_metric_sha256": "3cc8f98bb0ddfd6d3faede61803916ef88ab01cc1d65173d1f262bdf09279b41"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "SM-002",
+          "consumer_fact_sha256": "86f8a561a3715eb306592fbbfd1315aacef7cad053e42d89c02731786080e59e",
+          "original_fact_sha256": "86f8a561a3715eb306592fbbfd1315aacef7cad053e42d89c02731786080e59e",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业营业收入",
+              "consumer_metric_sha256": "15db44dff810bac6bf06a81767934c042a8afb6c5323888df6d56ce3a50572c8",
+              "original_metric_sha256": "15db44dff810bac6bf06a81767934c042a8afb6c5323888df6d56ce3a50572c8"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业占营业收入比重",
+              "consumer_metric_sha256": "47093f4b1a5178822bea9dd85ab3bfe9bf3b8e4939a640340d47d0a9d92516e8",
+              "original_metric_sha256": "47093f4b1a5178822bea9dd85ab3bfe9bf3b8e4939a640340d47d0a9d92516e8"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业营业收入比上年同期增减",
+              "consumer_metric_sha256": "89d61ca59de04f0e8e7bf4d2f24f630666211ad0a2761b62d3ff22c29b6855a1",
+              "original_metric_sha256": "89d61ca59de04f0e8e7bf4d2f24f630666211ad0a2761b62d3ff22c29b6855a1"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业营业成本",
+              "consumer_metric_sha256": "903e900a652ca7b348b30dfd5129d0f70e175fdaffe5ab8d175832096a256c9a",
+              "original_metric_sha256": "903e900a652ca7b348b30dfd5129d0f70e175fdaffe5ab8d175832096a256c9a"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业毛利率",
+              "consumer_metric_sha256": "3194e9f3afef2010380c2b156e767b1050e4796583c35cb6d74f43cd935ba3ff",
+              "original_metric_sha256": "3194e9f3afef2010380c2b156e767b1050e4796583c35cb6d74f43cd935ba3ff"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业营业成本比上年同期增减",
+              "consumer_metric_sha256": "aab38720dcd384bbfe12167de9d970f1ffacba6ae3989996c1e568877626b4c4",
+              "original_metric_sha256": "aab38720dcd384bbfe12167de9d970f1ffacba6ae3989996c1e568877626b4c4"
+            },
+            {
+              "consumer_metric_index": 6,
+              "original_metric_index": 6,
+              "status": "supported",
+              "reason": "15–16页计算产业收入11905042226.39/75.31%/+11.25%，成本10065744062.11、毛利15.45%、成本增10.15%、毛利增0.84个百分点均逐项支持；原表百分点列虽用%符号，候选正确区分百分点。",
+              "name": "计算产业毛利率比上年同期增减",
+              "consumer_metric_sha256": "12294a19c7f67fb8d5cdccb66e899c1b1e6688b75384664f63140e2eef6ac9d6",
+              "original_metric_sha256": "12294a19c7f67fb8d5cdccb66e899c1b1e6688b75384664f63140e2eef6ac9d6"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "a66c70b78a89546ebb942d683a271ad652484808e86c858c2ef3aa6d0d15b132",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 2982,
+                  "quote_sha256": "cf93354c9270d2f9c521f5f4b5e4a10c051e252370daca11c273de66983969b5"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "SM-003",
+          "consumer_fact_sha256": "3d459b6be1fcddfc7a3ed5420abdb98f18e5052cb8e44d13396df525a417ae4b",
+          "original_fact_sha256": "3d459b6be1fcddfc7a3ed5420abdb98f18e5052cb8e44d13396df525a417ae4b",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备营业收入",
+              "consumer_metric_sha256": "638da3e506bc709705440ee098423d81c6183654c6322c2f6d91914e6501a063",
+              "original_metric_sha256": "638da3e506bc709705440ee098423d81c6183654c6322c2f6d91914e6501a063"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备占营业收入比重",
+              "consumer_metric_sha256": "51d4a003e6066da26e4f182d9f92f1295f2b8729c19c61476828a21ed229b2fa",
+              "original_metric_sha256": "51d4a003e6066da26e4f182d9f92f1295f2b8729c19c61476828a21ed229b2fa"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备营业收入比上年同期增减",
+              "consumer_metric_sha256": "a0cc8857590b2b69d9b54569eb6a9a436a2835b0ef4213d2648abb7e5b8bd5c9",
+              "original_metric_sha256": "a0cc8857590b2b69d9b54569eb6a9a436a2835b0ef4213d2648abb7e5b8bd5c9"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备营业成本",
+              "consumer_metric_sha256": "dd8639d5ca695606afe0b0fb984b0a70d4f2038c8c81881d34f066a17a240cd4",
+              "original_metric_sha256": "dd8639d5ca695606afe0b0fb984b0a70d4f2038c8c81881d34f066a17a240cd4"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备毛利率",
+              "consumer_metric_sha256": "cc25124cdb013105db43bca5df406be884e4e6f1c6eebb6772560cfb9ea7f251",
+              "original_metric_sha256": "cc25124cdb013105db43bca5df406be884e4e6f1c6eebb6772560cfb9ea7f251"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备营业成本比上年同期增减",
+              "consumer_metric_sha256": "bd32d41f1b2f00a8743b076b4240e06abe5c6632acfdce421edfc252eb5b872b",
+              "original_metric_sha256": "bd32d41f1b2f00a8743b076b4240e06abe5c6632acfdce421edfc252eb5b872b"
+            },
+            {
+              "consumer_metric_index": 6,
+              "original_metric_index": 6,
+              "status": "supported",
+              "reason": "15–16页系统装备收入3087153200.12/19.53%/+15.06%，成本2559051114.72、毛利17.11%、成本增10.65%、毛利增3.31个百分点逐项有据。",
+              "name": "系统装备毛利率比上年同期增减",
+              "consumer_metric_sha256": "0a2a2621f018a19bf8b2d398f898439e84c7bfea9d3a7dcb84c801f2ea18e6e0",
+              "original_metric_sha256": "0a2a2621f018a19bf8b2d398f898439e84c7bfea9d3a7dcb84c801f2ea18e6e0"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "a66c70b78a89546ebb942d683a271ad652484808e86c858c2ef3aa6d0d15b132",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 2982,
+                  "quote_sha256": "cf93354c9270d2f9c521f5f4b5e4a10c051e252370daca11c273de66983969b5"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "SM-004",
+          "consumer_fact_sha256": "b884b59b0582cb362b32eaed3ed119b84601327bbc92ae0a67fe64ef24fd41e4",
+          "original_fact_sha256": "b884b59b0582cb362b32eaed3ed119b84601327bbc92ae0a67fe64ef24fd41e4",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页其他业务816404638.43元、5.16%、-0.21%逐项有据；没有因低权重把其他业务删为零。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15页其他业务816404638.43元、5.16%、-0.21%逐项有据；没有因低权重把其他业务删为零。",
+              "name": "其他业务营业收入",
+              "consumer_metric_sha256": "e5047d50cedceef536702929919eab3c868c23e6321dfa7e1d0407f345f7c894",
+              "original_metric_sha256": "e5047d50cedceef536702929919eab3c868c23e6321dfa7e1d0407f345f7c894"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15页其他业务816404638.43元、5.16%、-0.21%逐项有据；没有因低权重把其他业务删为零。",
+              "name": "其他业务占营业收入比重",
+              "consumer_metric_sha256": "ceda977cf186361c85801d1429b0f4d1b1e7cc2b4ed40f74f57350754075bedf",
+              "original_metric_sha256": "ceda977cf186361c85801d1429b0f4d1b1e7cc2b4ed40f74f57350754075bedf"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "15页其他业务816404638.43元、5.16%、-0.21%逐项有据；没有因低权重把其他业务删为零。",
+              "name": "其他业务营业收入同比增减",
+              "consumer_metric_sha256": "41845899a0128bed7aaf1593b0718289892977f9f6d83b658d1c544fa0495646",
+              "original_metric_sha256": "41845899a0128bed7aaf1593b0718289892977f9f6d83b658d1c544fa0495646"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OI-001",
+          "consumer_fact_sha256": "fec24292d5386dc5334d778957c31b38839832bbaf3eebf11e15b0d8dd4ee5d6",
+          "original_fact_sha256": "fec24292d5386dc5334d778957c31b38839832bbaf3eebf11e15b0d8dd4ee5d6",
+          "consumer_state": "pending",
+          "status": "error",
+          "narrative": {
+            "status": "error",
+            "reason": "17页8959987991.14元及+12.46%正确，但70.97%的分母为整张所列营业成本合计12624795176.83元，不是句首计算产业营业成本10065744062.11元。当前板块成本语境及指标名未保总分母，产生范围错误；按计算产业自身成本约89.01%，不能把70.97%作为该板块原料比重。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "17页8959987991.14元及+12.46%正确，但70.97%的分母为整张所列营业成本合计12624795176.83元，不是句首计算产业营业成本10065744062.11元。当前板块成本语境及指标名未保总分母，产生范围错误；按计算产业自身成本约89.01%，不能把70.97%作为该板块原料比重。",
+              "name": "计算产业原材料成本",
+              "consumer_metric_sha256": "e32c2e9eea5e2fb3fa190e1514031914b8bfffac109b6e6c01995adab909daab",
+              "original_metric_sha256": "e32c2e9eea5e2fb3fa190e1514031914b8bfffac109b6e6c01995adab909daab"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "error",
+              "reason": "原metric1计算产业原材料占营业成本比重70.97%未保整表总成本分母，在计算产业营业成本语境下误指分母；源17页六行合计12624795176.83元，8959987991.14/合计=70.97135%，除该板块成本=89.01466%。",
+              "name": "计算产业原材料占营业成本比重",
+              "consumer_metric_sha256": "d234a5c8b194dd63e7f435322f7f3f12ef7112ca35e7f6cbd5580c87e1ab743e",
+              "original_metric_sha256": "d234a5c8b194dd63e7f435322f7f3f12ef7112ca35e7f6cbd5580c87e1ab743e"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "17页8959987991.14元及+12.46%正确，但70.97%的分母为整张所列营业成本合计12624795176.83元，不是句首计算产业营业成本10065744062.11元。当前板块成本语境及指标名未保总分母，产生范围错误；按计算产业自身成本约89.01%，不能把70.97%作为该板块原料比重。",
+              "name": "计算产业原材料成本同比增减",
+              "consumer_metric_sha256": "c54d933b9ab79fea0ad9baac39ee591af1d4f5bcf294c52707500d64eb1fe14e",
+              "original_metric_sha256": "c54d933b9ab79fea0ad9baac39ee591af1d4f5bcf294c52707500d64eb1fe14e"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "a66c70b78a89546ebb942d683a271ad652484808e86c858c2ef3aa6d0d15b132",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 2982,
+                  "quote_sha256": "cf93354c9270d2f9c521f5f4b5e4a10c051e252370daca11c273de66983969b5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0006",
+              "source_sha256": "00986839ff214856b82215e326fe5816d0864514891f8888428fecc58fc8e85f",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 1409,
+                  "quote_sha256": "0161baae296a7e31f7f2edf6d8915d11b23a55d788b4cf6e07efd19395a208b8"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "应隔离受影响比例及依赖计算，金额/同比有源仍单独支持；助手不改应用消费。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OI-002",
+          "consumer_fact_sha256": "267d6b3f4fff75f6451b88d5a48c1d3a104e116f08f929c83c7f772fab500f5f",
+          "original_fact_sha256": "267d6b3f4fff75f6451b88d5a48c1d3a104e116f08f929c83c7f772fab500f5f",
+          "consumer_state": "pending",
+          "status": "error",
+          "narrative": {
+            "status": "error",
+            "reason": "17页系统装备原料1875847069.78元/+17.13%正确，但14.86%分母是整张总成本12624795176.83元，不是句首系统装备营业成本2559051114.72元；当前断言未保总分母，按自身板块成本应约73.30%。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "17页系统装备原料1875847069.78元/+17.13%正确，但14.86%分母是整张总成本12624795176.83元，不是句首系统装备营业成本2559051114.72元；当前断言未保总分母，按自身板块成本应约73.30%。",
+              "name": "系统装备原材料成本",
+              "consumer_metric_sha256": "6815dc59aaeb8f8ec295e972c211f77996c100d6a9ea5b5760b3556880555127",
+              "original_metric_sha256": "6815dc59aaeb8f8ec295e972c211f77996c100d6a9ea5b5760b3556880555127"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "error",
+              "reason": "原metric1系统装备原材料占营业成本比重14.86%未保整表总成本分母；1875847069.78/总成本=14.85844%，除系统装备成本=73.30245%，非同一经济断言。",
+              "name": "系统装备原材料占营业成本比重",
+              "consumer_metric_sha256": "79e1051e2867701a0c8cd416906804434a2d6fe991d78697fc3299a399fe8e8a",
+              "original_metric_sha256": "79e1051e2867701a0c8cd416906804434a2d6fe991d78697fc3299a399fe8e8a"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "17页系统装备原料1875847069.78元/+17.13%正确，但14.86%分母是整张总成本12624795176.83元，不是句首系统装备营业成本2559051114.72元；当前断言未保总分母，按自身板块成本应约73.30%。",
+              "name": "系统装备原材料成本同比增减",
+              "consumer_metric_sha256": "76a46edbf00686d1cd54319e7aa7d614d2cbf3db327139da4e5b25513d42b6d3",
+              "original_metric_sha256": "76a46edbf00686d1cd54319e7aa7d614d2cbf3db327139da4e5b25513d42b6d3"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "a66c70b78a89546ebb942d683a271ad652484808e86c858c2ef3aa6d0d15b132",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 2982,
+                  "quote_sha256": "cf93354c9270d2f9c521f5f4b5e4a10c051e252370daca11c273de66983969b5"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0006",
+              "source_sha256": "00986839ff214856b82215e326fe5816d0864514891f8888428fecc58fc8e85f",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 1409,
+                  "quote_sha256": "0161baae296a7e31f7f2edf6d8915d11b23a55d788b4cf6e07efd19395a208b8"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "局部比例及依赖应隔离，不把正确金额同比一起判为错误，不拖死无关核心事实。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "CC-001",
+          "consumer_fact_sha256": "2d87252ba38020a1184809221f73f4dcfebd40f6a0029afc156cff839883504b",
+          "original_fact_sha256": "2d87252ba38020a1184809221f73f4dcfebd40f6a0029afc156cff839883504b",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "10页计算产业/计算终端服务党政和重点行业及消费终端品牌客户合作支持渠道概括；列示领域未声称具名新签客户。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            10
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "a9fd5a17c6e8467c5bed1a0ee34dda2bc411b8fbc6c19bcd114856ec377e67ad",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                10
+              ],
+              "spans": [
+                {
+                  "page": 10,
+                  "start": 129,
+                  "end": 1138,
+                  "quote_sha256": "56fb4f5bab40938399432a9ed753940c9fcb9c08c7349f4b7a96eab0a23dccb1"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "CC-002",
+          "consumer_fact_sha256": "5bde2c080316d607d27bd0f2db8a3091683384d880c0f25235ddd5628e9b5aa4",
+          "original_fact_sha256": "5bde2c080316d607d27bd0f2db8a3091683384d880c0f25235ddd5628e9b5aa4",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11页系统装备中的通信支持国防信息化及专用通信供应商、海洋信息化支撑海洋安全，系对业务组合的有源概括，不当独立市场地位真值。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "f59dc70bfa2838e156b203c51d62760a3e834126257417f91e2d39c26f7d4f97",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1060,
+                  "quote_sha256": "d4dc1cdcb2ce168734357ab03789e82675e41fb05706c2e5011b784e86aac7ad"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "CC-003",
+          "consumer_fact_sha256": "e221f0dc56af65497fdc05900aa924af4aac22c95bf7fa09838267e631caece2",
+          "original_fact_sha256": "e221f0dc56af65497fdc05900aa924af4aac22c95bf7fa09838267e631caece2",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。",
+              "name": "国内营业收入",
+              "consumer_metric_sha256": "f294eaf4b920f95dfbe55518bac32744ea7c966319b3e2b198460fa68433ce43",
+              "original_metric_sha256": "f294eaf4b920f95dfbe55518bac32744ea7c966319b3e2b198460fa68433ce43"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。",
+              "name": "国内占营业收入比重",
+              "consumer_metric_sha256": "24d66dadce58b37fcc48ed6e9233ef9206f14c23103aa0d8f8290283a3d95a45",
+              "original_metric_sha256": "24d66dadce58b37fcc48ed6e9233ef9206f14c23103aa0d8f8290283a3d95a45"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。",
+              "name": "国内营业收入同比增减",
+              "consumer_metric_sha256": "c706f6e68635cb90a1a7004a3738f8a870f1d62adf43c43fbebe28049120d93c",
+              "original_metric_sha256": "c706f6e68635cb90a1a7004a3738f8a870f1d62adf43c43fbebe28049120d93c"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。",
+              "name": "日本及其他营业收入",
+              "consumer_metric_sha256": "7083c7c14ca86c898152bba9a9d581f5a58141b796564cf3e0f9721b96b9a2f8",
+              "original_metric_sha256": "7083c7c14ca86c898152bba9a9d581f5a58141b796564cf3e0f9721b96b9a2f8"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。",
+              "name": "日本及其他占营业收入比重",
+              "consumer_metric_sha256": "efb527b8c0d15af1586524b885d91a852a0ea74cc258066df874fe70066931e1",
+              "original_metric_sha256": "efb527b8c0d15af1586524b885d91a852a0ea74cc258066df874fe70066931e1"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "15页营业收入构成国内12491743934.51/79.02%/+15.67%、日本及其他2236219736.10/14.15%/-6.24%逐metric支持；明确限于地区统计并与16页10%以上表分开，不混成业务分部。",
+              "name": "日本及其他营业收入同比增减",
+              "consumer_metric_sha256": "083bd5e3c6a9c41baf43d30eebe2e3fede0c07f653407ac8985fa9ab2b827917",
+              "original_metric_sha256": "083bd5e3c6a9c41baf43d30eebe2e3fede0c07f653407ac8985fa9ab2b827917"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "地区统计非业务分部，不能借16页主营范围国内数替代本表总收入地区数。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "CC-004",
+          "consumer_fact_sha256": "afa11a7436a4a2e4f96564a1cb48c66628a4dddd3c29eaac2699f2dacd0eb7c5",
+          "original_fact_sha256": "afa11a7436a4a2e4f96564a1cb48c66628a4dddd3c29eaac2699f2dacd0eb7c5",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。",
+              "name": "直销模式营业收入",
+              "consumer_metric_sha256": "5783427620987463eb4db905ce7fee344c8e4ac52c8fb1927a0b4f0838c5f759",
+              "original_metric_sha256": "5783427620987463eb4db905ce7fee344c8e4ac52c8fb1927a0b4f0838c5f759"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。",
+              "name": "直销模式占营业收入比重",
+              "consumer_metric_sha256": "b9389ab84a0ed05aa57c6309882cce7a34de61e95294ab0c5673e5a22a237f9f",
+              "original_metric_sha256": "b9389ab84a0ed05aa57c6309882cce7a34de61e95294ab0c5673e5a22a237f9f"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。",
+              "name": "直销模式营业收入同比增减",
+              "consumer_metric_sha256": "dfc3913b06c40dc98070189671896a19cf1686210067e96be14b5a852873a8c3",
+              "original_metric_sha256": "dfc3913b06c40dc98070189671896a19cf1686210067e96be14b5a852873a8c3"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。",
+              "name": "分销模式营业收入",
+              "consumer_metric_sha256": "c8b0b66a9a794605d8322cd97692bf961d9f48aebd99a6940fd79fa807f854b5",
+              "original_metric_sha256": "c8b0b66a9a794605d8322cd97692bf961d9f48aebd99a6940fd79fa807f854b5"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。",
+              "name": "分销模式占营业收入比重",
+              "consumer_metric_sha256": "8ac71272c56963e7c0099f979258628091fd86390da0a2e474ff69a056443116",
+              "original_metric_sha256": "8ac71272c56963e7c0099f979258628091fd86390da0a2e474ff69a056443116"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "15页全收入直销12520685061.18/79.20%/+7.18%、分销3287915003.76/20.80%/+30.45%逐项有据，声明与16页10%以上主营统计分开；实际直销/分销角色实质可见。",
+              "name": "分销模式营业收入同比增减",
+              "consumer_metric_sha256": "530b2a4aae6c1cc78744946c06b2bd2ca058fcf63b0c0034e8c44fdbc4195115",
+              "original_metric_sha256": "530b2a4aae6c1cc78744946c06b2bd2ca058fcf63b0c0034e8c44fdbc4195115"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [
+            "销售模式为收入切片，不能拿16页11917820039.29等另一范围数静默替换。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OD-001",
+          "consumer_fact_sha256": "223d50876b5f9128f3500a3d8191b92c37a082904e67ae606cf57db0ac12d0a6",
+          "original_fact_sha256": "223d50876b5f9128f3500a3d8191b92c37a082904e67ae606cf57db0ac12d0a6",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页计算产业市场拓展段完整支持国税、党政、金融项目突破及AI服务器电源需求推动部件规模，系报告自述不冒称独立验证市场份额。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "9acefea317da13ba0facd5d3bd26d12c224cfe8c8eb07f7801206576d8f6a8c1",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 759,
+                  "end": 1703,
+                  "quote_sha256": "590108eec8044bb2bd06e34bf13a42148b0526fcf341263cb0bfb9c398a3404a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OD-002",
+          "consumer_fact_sha256": "b4782d7cac7d16f79b4f3d59020547c0254d0c7c1927cab690c0e023faa2bf7d",
+          "original_fact_sha256": "b4782d7cac7d16f79b4f3d59020547c0254d0c7c1927cab690c0e023faa2bf7d",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页技术突破、D3000M/N90/N80、S5000C-E及国产算力AI一体机交付均直接明示，未把后续2026规划当2025事实。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "9acefea317da13ba0facd5d3bd26d12c224cfe8c8eb07f7801206576d8f6a8c1",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 759,
+                  "end": 1703,
+                  "quote_sha256": "590108eec8044bb2bd06e34bf13a42148b0526fcf341263cb0bfb9c398a3404a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OD-003",
+          "consumer_fact_sha256": "9ee6ad19dd8d4914e8e5ec4b37cfe01254d8fe38a7d9ca4f0db1f4709a669b36",
+          "original_fact_sha256": "9ee6ad19dd8d4914e8e5ec4b37cfe01254d8fe38a7d9ca4f0db1f4709a669b36",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页精细管理、物料/设计/自动化降本和产品毛利改善为原报告直接归因。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "9acefea317da13ba0facd5d3bd26d12c224cfe8c8eb07f7801206576d8f6a8c1",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 759,
+                  "end": 1703,
+                  "quote_sha256": "590108eec8044bb2bd06e34bf13a42148b0526fcf341263cb0bfb9c398a3404a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OD-004",
+          "consumer_fact_sha256": "177cca1d261ebcd25b81fda102787b84d6f69e6d4592bdfcda67fd9317b238c5",
+          "original_fact_sha256": "177cca1d261ebcd25b81fda102787b84d6f69e6d4592bdfcda67fd9317b238c5",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "14页系统装备段支持十四五收官需求、新签订单、统筹与供应链履约；15页仅续尾语境，核心断言均在实际引页。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            14,
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "9acefea317da13ba0facd5d3bd26d12c224cfe8c8eb07f7801206576d8f6a8c1",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                14
+              ],
+              "spans": [
+                {
+                  "page": 14,
+                  "start": 759,
+                  "end": 1703,
+                  "quote_sha256": "590108eec8044bb2bd06e34bf13a42148b0526fcf341263cb0bfb9c398a3404a"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "OD-005",
+          "consumer_fact_sha256": "b3f2231c60f8cc26d6fa1ff9bdbb9cae400c3639c8b07041144dae993c51c73d",
+          "original_fact_sha256": "b3f2231c60f8cc26d6fa1ff9bdbb9cae400c3639c8b07041144dae993c51c73d",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页利润总额改善三原因直接支持规模结构、精细降本及资产盘活投资收益，不新增量化因果。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "dba030bd4d289ac0b9e380d15996c09c112c2162c769eb2bfe57b21a2724f498",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 0,
+                  "end": 3015,
+                  "quote_sha256": "956112d0c63704eb2a413aca5db1cf98da1697136b5ce259e9199716850cc43c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "MC-001",
+          "consumer_fact_sha256": "601a396b5d6c0d5fa64ed271358057ee1775a79ad51962251aae2a008766d0f2",
+          "original_fact_sha256": "601a396b5d6c0d5fa64ed271358057ee1775a79ad51962251aae2a008766d0f2",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "17页合并范围是否变动勾选是并指向附注，正文仅报告状态和指引，未伪造变动实体或从不适用推无变化。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0006",
+              "source_sha256": "00986839ff214856b82215e326fe5816d0864514891f8888428fecc58fc8e85f",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 1409,
+                  "quote_sha256": "0161baae296a7e31f7f2edf6d8915d11b23a55d788b4cf6e07efd19395a208b8"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "CF-001",
+          "consumer_fact_sha256": "05d1a2cf497b7e6ea098bf1456fc722a6cf7da559afc328641a433606f979b07",
+          "original_fact_sha256": "05d1a2cf497b7e6ea098bf1456fc722a6cf7da559afc328641a433606f979b07",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11页原文直接披露电源制造商、国内第一国际前三、CRPS认证/中国电子单项冠军及超算配套；仅支持报告披露的排名/地位，不作独立市场事实认证。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "f59dc70bfa2838e156b203c51d62760a3e834126257417f91e2d39c26f7d4f97",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1060,
+                  "quote_sha256": "d4dc1cdcb2ce168734357ab03789e82675e41fb05706c2e5011b784e86aac7ad"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-47c6c56c1a88bab1aae11a3c",
+          "fact_id": "CF-002",
+          "consumer_fact_sha256": "23944353d4f060cd20c21b259a37487fd3c94840d75426d247e3375036cd2461",
+          "original_fact_sha256": "23944353d4f060cd20c21b259a37487fd3c94840d75426d247e3375036cd2461",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11页长城信息金融终端试点117家银行及2025国家制造业单项冠军有据；metric需随正文保长城信息经营范围，不等于全公司117家唯一客户或交易关系。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "11页长城信息金融终端试点117家银行及2025国家制造业单项冠军有据；metric需随正文保长城信息经营范围，不等于全公司117家唯一客户或交易关系。",
+              "name": "金融信创自助终端试点入围银行数",
+              "consumer_metric_sha256": "7c3f453495722f293b97a55655624c28e297c87bb5f711a3855523a628eac799",
+              "original_metric_sha256": "7c3f453495722f293b97a55655624c28e297c87bb5f711a3855523a628eac799"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0002",
+              "source_sha256": "f59dc70bfa2838e156b203c51d62760a3e834126257417f91e2d39c26f7d4f97",
+              "document_version": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 0,
+                  "end": 1060,
+                  "quote_sha256": "d4dc1cdcb2ce168734357ab03789e82675e41fb05706c2e5011b784e86aac7ad"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [
+            "117为试点入围银行数，不是已确认集团付费客户数。"
+          ],
+          "reused_from_phase": null
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "supported": true,
+          "reason": "BS-001实质说明计算产业/系统装备双主业及其他业务，原10–11页主干完整。"
+        },
+        {
+          "condition_id": "C2",
+          "supported": true,
+          "reason": "PS-001至003覆盖计算芯端、金融/消费终端、电源、园区产业服务及系统装备三子业务；SM-004保其他5.16%业务。"
+        },
+        {
+          "condition_id": "C3",
+          "supported": true,
+          "reason": "RM-001、产品与CC-004明确研发生产销售/方案服务及直销分销两路径、园区产业服务，非仅计算机零售。"
+        }
+      ],
+      "counts": {
+        "visible_objects": 23,
+        "unique_objects": 23,
+        "semantic_duplicates": 0,
+        "objects": {
+          "supported": 21,
+          "error": 2
+        },
+        "narratives": {
+          "supported": 21,
+          "error": 2
+        },
+        "metrics": {
+          "supported": 37,
+          "error": 2
+        },
+        "all_visible_metrics": 39,
+        "unique_metrics": 39,
+        "by_category": {
+          "core": 10,
+          "important_numeric": 3,
+          "supplemental": 10
+        },
+        "excluded_superseded_or_null": 0,
+        "audited_unique_objects": 23,
+        "supported_unique_objects": 21,
+        "audited_unique_support_rate": 0.9130434782608695
+      },
+      "sampling": {
+        "target20": 20,
+        "supp_population": 10,
+        "supp_audited": 10,
+        "coverage": 1.0,
+        "method": "Census of all current visible complete economic assertion objects and every visible metric; no random sample needed. Core and important numeric/suspect populations separately classified."
+      },
+      "excluded_candidates_and_history": [],
+      "conclusion": "首读诊断：23个当前完整对象全核，21有源支持，OI-001/002两对象存在成本比例分母语义错误；39个metric中37支持、2错误。核心三问成立，但局部错误须在正式消费隔离/更正，不能凭准确标签声明全稿支持。",
+      "limitations": [
+        "当前全部可见对象/指标已核，补充总体不足20即全查，不凑数。",
+        "成本比例错误源于完整文字语义，不是仅因business_segment枚举判错；金额/同比各自仍支持。",
+        "报告排名只作报告披露引用，行业背景未冒称公司规模；未展开可选供应链和合并变动细目不拒基础画像。",
+        "主A裁决实际安全交付，助手只记录不改原稿/源参考/应用。"
+      ],
+      "original_pdf_pages_read": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "source_pdf_sha256": "c29c2312552d92663d97b77d747623ebe0c82871be82c7e6838c2a7e39bba63e",
+      "automatic_grade_includes_A_intervention": false
+    }
+  },
+  "pending_phases": []
+}

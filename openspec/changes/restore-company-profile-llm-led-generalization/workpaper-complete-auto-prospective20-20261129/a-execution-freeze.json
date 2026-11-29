@@ -1,0 +1,61 @@
+{
+  "task": "6.GA",
+  "authorized": true,
+  "approval_reference": "User2026-11-29: 同意你的建议，授权实施; one complete-auto new20 cohort following the reviewed plan/card, fixed sources/model/resource scope, no100/production.",
+  "plan_sha256": "73c5e6c526e62dd06fefb460ee8db0c669eda9e538de342bfb42242761c851c3",
+  "method": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/company-profile-complete-auto-prospective20-card.md",
+    "sha256": "c5b0fc5fe9c78ccc3c7499e39885f41a0bd22323bf9862de98e589c34710cd39"
+  },
+  "runtime_stop_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-stop.json",
+  "sample_manifest_sha256": "ef9d7df09add131c1f8f7a087eaaee2ff5a661c2af079e14722b0b3473b2bf34",
+  "initial_frozen_references": {
+    "002475.SZ": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-002475.SZ.json",
+      "sha256": "553b4f451ceaa5c1686ba9230c5badbe3fc2c9936ac2bbf894ec1987dc85ae13"
+    },
+    "600377.SH": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-600377.SH.json",
+      "sha256": "5e1392a75330a32594559b0a9043596e8ca8bf2531bb6a1dedbbd94e8b30e07c"
+    },
+    "601398.SH": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601398.SH.json",
+      "sha256": "4ac5a5072a7d3b8f0eb1628f01f2b08c1168203f94b5d0eaddf61bf37c42251a"
+    },
+    "000100.SZ": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-000100.SZ.json",
+      "sha256": "d7897275135938768fb289d6aad965c79a53c0e86ef7f5b13622f3e35585c67d"
+    }
+  },
+  "source_reference_policy": "All company refs independently read/frozen before each first send; first ready hash saved in exclusive company marker and checked on every physical send; not model input",
+  "formal_quality_phase": "first_complete_automatic_delivery_before_A_intervention",
+  "source_conditions": 60,
+  "fixed_company_denominator": 20,
+  "quality": {
+    "initial_usable": 18,
+    "final_usable": 19,
+    "audited_accuracy": 0.99,
+    "core_macro_recall": 0.95,
+    "known_error_external": 0
+  },
+  "first_read_diagnostic_only": true,
+  "manual_safety_separate": true,
+  "resources": {
+    "company_seconds": 6000,
+    "company_tokens": 1000000,
+    "company_physical": 10,
+    "company_recoveries": 3,
+    "per_logical_recovery": 1,
+    "company_priced_cny": "10",
+    "group_seconds": 30600,
+    "group_tokens": 20000000,
+    "group_physical": 200,
+    "group_priced_cny": "200",
+    "concurrency": 4
+  },
+  "old_scores_changed": false,
+  "new100_or_production_authorized": false,
+  "group_calls_before_freeze": 0,
+  "prior_test_reuse": "Exact102+7/FZ5/published-reader9 hashes checked;3 new bounded dispatch checks pass",
+  "source_limit": "601211 cache overall ocr_required recorded; real selected-source availability remains actual outcome, not substituted or silently excluded"
+}

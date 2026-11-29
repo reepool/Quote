@@ -1,0 +1,1561 @@
+{
+  "task": "6.GA",
+  "auditor": "A main independent PDF source reading",
+  "instrument_id": "000100.SZ",
+  "document_version": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+  "reference": "a-reference-000100.SZ.json",
+  "reference_sha256": "d7897275135938768fb289d6aad965c79a53c0e86ef7f5b13622f3e35585c67d",
+  "hash_algorithm": "SHA256 json.dumps ensure_ascii=False sort_keys=True separators=(comma,colon)",
+  "phases": {
+    "first": {
+      "status": "independently_source_reviewed",
+      "api_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/first-api.json",
+      "api_sha256": "5a623b42a103fed2268b6bbbb8c57933a00c768a3e8bd85264bef80ba95b1712",
+      "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+      "objects": [
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F01",
+          "consumer_fact_sha256": "fe106cace3d921a51ddb0e9b7a66129e29e6d187bc206fc1c484fd21f3be8f8c",
+          "consumer_pointer": "/facts/0/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF12/14–15三核心业务及华星、茂佳、中环、普林、翰林汇和金融投资，主体/期间有据。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            12,
+            14,
+            15
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F02",
+          "consumer_fact_sha256": "3ecb2741fffc63fb29c0a5e00fba824206da566582be7a889c3f33e098c8753a",
+          "consumer_pointer": "/facts/1/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF13全尺寸显示与专显应用、印刷OLED/MLED产业化，未当t8已量产。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            12,
+            13
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F03",
+          "consumer_fact_sha256": "196fdb9501c49d6bff55eb37a29aa7e7edeb6b4725db1d0d8c98b7fc05adb619",
+          "consumer_pointer": "/facts/2/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15光伏晶体晶片/电池组件及BC、叠瓦和按需生产。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            15
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F04",
+          "consumer_fact_sha256": "da6e1c83db01d0201c626d30d4e739c9aa64116e65d9be0a8fa704a73cfd7602",
+          "consumer_pointer": "/facts/3/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF14茂佳智能显示终端代工，具名子公司不当集团所有业务。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            14
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F05",
+          "consumer_fact_sha256": "f545540da341617000805eaad20dd2a27d44b961761c71a31e3b5e47710d2597",
+          "consumer_pointer": "/facts/4/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF12/14/15显示产品出货、茂佳代工、光伏与半导体材料收入机制有据；分销的明确业务角色另在F15电子产品分销出现，整体读而非要求同field重述。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            12,
+            14,
+            15
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F06",
+          "consumer_fact_sha256": "c024754092b3bb581769aa5b6e699f022605653571ae5e86cc301c1958120c19",
+          "consumer_pointer": "/facts/5/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF14茂佳217.3亿元/5.9%，TV市占14.5%/提升0.9百分点，显示器7.9%/提升1.5百分点；对象/基准不混。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            14
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "茂佳科技营业收入",
+              "raw_value": "217.3",
+              "value": "217.3",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF14茂佳217.3亿元/5.9%，TV市占14.5%/提升0.9百分点，显示器7.9%/提升1.5百分点；对象/基准不混。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "茂佳科技营业收入同比增减",
+              "raw_value": "5.9%",
+              "value": "5.9",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF14茂佳217.3亿元/5.9%，TV市占14.5%/提升0.9百分点，显示器7.9%/提升1.5百分点；对象/基准不混。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "茂佳科技TV代工业务市场份额",
+              "raw_value": "14.5%",
+              "value": "14.5",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF14茂佳217.3亿元/5.9%，TV市占14.5%/提升0.9百分点，显示器7.9%/提升1.5百分点；对象/基准不混。"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "name": "茂佳科技TV代工业务市场份额同比提升",
+              "raw_value": "0.9",
+              "value": "0.9",
+              "unit": "百分点",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF14茂佳217.3亿元/5.9%，TV市占14.5%/提升0.9百分点，显示器7.9%/提升1.5百分点；对象/基准不混。"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "name": "茂佳科技显示器代工业务市场份额",
+              "raw_value": "7.9%",
+              "value": "7.9",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF14茂佳217.3亿元/5.9%，TV市占14.5%/提升0.9百分点，显示器7.9%/提升1.5百分点；对象/基准不混。"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "name": "茂佳科技显示器代工业务市场份额同比提升",
+              "raw_value": "1.5",
+              "value": "1.5",
+              "unit": "百分点",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF14茂佳217.3亿元/5.9%，TV市占14.5%/提升0.9百分点，显示器7.9%/提升1.5百分点；对象/基准不混。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F07",
+          "consumer_fact_sha256": "47f44c246bfa0c3c944d98c97a3fc62b3190dec41b9feddc78a90d9246670291",
+          "consumer_pointer": "/facts/6/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF9集团营收184063390556元/11.67%、归母4516783411元、经营现金流44021698580元；不是华星利润。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            9,
+            12
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "营业收入",
+              "raw_value": "184,063,390,556",
+              "value": "184063390556",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF9集团营收184063390556元/11.67%、归母4516783411元、经营现金流44021698580元；不是华星利润。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "营业收入同比增减",
+              "raw_value": "11.67%",
+              "value": "11.67",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF9集团营收184063390556元/11.67%、归母4516783411元、经营现金流44021698580元；不是华星利润。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "4,516,783,411",
+              "value": "4516783411",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF9集团营收184063390556元/11.67%、归母4516783411元、经营现金流44021698580元；不是华星利润。"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "name": "经营活动产生的现金流量净额",
+              "raw_value": "44,021,698,580",
+              "value": "44021698580",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF9集团营收184063390556元/11.67%、归母4516783411元、经营现金流44021698580元；不是华星利润。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F08",
+          "consumer_fact_sha256": "bf7ea72433d42d72ab00096d437721a1fe2d025f0eb200d2ce99346bbf9d9aaa",
+          "consumer_pointer": "/facts/7/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF18行业显示收入120720415020元/65.59%/15.79%，并未借1052.4亿元华星数。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            18
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "半导体显示业务营业收入",
+              "raw_value": "120,720,415,020",
+              "value": "120720415020",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18行业显示收入120720415020元/65.59%/15.79%，并未借1052.4亿元华星数。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "半导体显示业务营业收入占营业收入比重",
+              "raw_value": "65.59%",
+              "value": "65.59",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18行业显示收入120720415020元/65.59%/15.79%，并未借1052.4亿元华星数。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "半导体显示业务营业收入同比增减",
+              "raw_value": "15.79%",
+              "value": "15.79",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18行业显示收入120720415020元/65.59%/15.79%，并未借1052.4亿元华星数。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F09",
+          "consumer_fact_sha256": "a424a75132bd61faf073c461248d4076edcaf72cfb3d022745dba133e0013295",
+          "consumer_pointer": "/facts/8/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF18光伏及半导体材料合并行29050247640元/15.78%/2.22%，完整原名称及分母。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            18
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "新能源光伏及半导体材料营业收入",
+              "raw_value": "29,050,247,640",
+              "value": "29050247640",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18光伏及半导体材料合并行29050247640元/15.78%/2.22%，完整原名称及分母。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "新能源光伏及半导体材料营业收入占营业收入比重",
+              "raw_value": "15.78%",
+              "value": "15.78",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18光伏及半导体材料合并行29050247640元/15.78%/2.22%，完整原名称及分母。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "新能源光伏及半导体材料营业收入同比增减",
+              "raw_value": "2.22%",
+              "value": "2.22",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18光伏及半导体材料合并行29050247640元/15.78%/2.22%，完整原名称及分母。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F10",
+          "consumer_fact_sha256": "0c212c9db05652896957aa94e78e0244ac7c1249e7fcaa9844767c91f4193aa5",
+          "consumer_pointer": "/facts/9/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF12华星1052.4亿元/17.4%、净利80.1亿元/44.4%，具名子公司关系明确。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            12
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "TCL华星营业收入",
+              "raw_value": "1052.4",
+              "value": "1052.4",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF12华星1052.4亿元/17.4%、净利80.1亿元/44.4%，具名子公司关系明确。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "TCL华星营业收入同比增减",
+              "raw_value": "17.4%",
+              "value": "17.4",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF12华星1052.4亿元/17.4%、净利80.1亿元/44.4%，具名子公司关系明确。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "TCL华星净利润",
+              "raw_value": "80.1",
+              "value": "80.1",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF12华星1052.4亿元/17.4%、净利80.1亿元/44.4%，具名子公司关系明确。"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "name": "TCL华星净利润同比增减",
+              "raw_value": "44.4%",
+              "value": "44.4",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF12华星1052.4亿元/17.4%、净利80.1亿元/44.4%，具名子公司关系明确。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F11",
+          "consumer_fact_sha256": "2038f9fb10877e490cc36e1a5beb0d0214dd62d9a0ca1f3e68812b8d7a3fa635",
+          "consumer_pointer": "/facts/10/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15中环新能源光伏业务227.3亿元，保较窄对象，不当合并表290.50亿元。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            15
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "TCL中环新能源光伏业务营业收入",
+              "raw_value": "227.3",
+              "value": "227.3",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF15中环新能源光伏业务227.3亿元，保较窄对象，不当合并表290.50亿元。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F12",
+          "consumer_fact_sha256": "faaa29b582e42062fd29fc100fe3a6764b5012ba1682d038e55cafa5ee61ee77",
+          "consumer_pointer": "/facts/11/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15光伏材料122.4亿元，未误作全部中环或集团。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            15
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "光伏材料板块营业收入",
+              "raw_value": "122.4",
+              "value": "122.4",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF15光伏材料122.4亿元，未误作全部中环或集团。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F13",
+          "consumer_fact_sha256": "71173d56b7cdd14c971d7095158529e65833711cc0f1fb8b6f489df21054db02",
+          "consumer_pointer": "/facts/12/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15电池组件93.2亿元/同比60.5%，数据与对象有据。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            15
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "电池组件营业收入",
+              "raw_value": "93.2",
+              "value": "93.2",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF15电池组件93.2亿元/同比60.5%，数据与对象有据。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "电池组件营业收入同比增减",
+              "raw_value": "60.5%",
+              "value": "60.5",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF15电池组件93.2亿元/同比60.5%，数据与对象有据。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F15",
+          "consumer_fact_sha256": "d33cdcc65d834df79117c8f0abe88a2bf4603946373b8fa9e03b3464d4bf0032",
+          "consumer_pointer": "/facts/13/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF18公司成本159857486840元/9.70%，21成本分类显示60.34%、光伏及材料19.33%、电子产品分销20.94%，均为总成本分母，不据scope强套板块自身成本分母。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            18,
+            21
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "营业成本",
+              "raw_value": "159,857,486,840",
+              "value": "159857486840",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18公司成本159857486840元/9.70%，21成本分类显示60.34%、光伏及材料19.33%、电子产品分销20.94%，均为总成本分母，不据scope强套板块自身成本分母。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "营业成本同比增减",
+              "raw_value": "9.70%",
+              "value": "9.70",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18公司成本159857486840元/9.70%，21成本分类显示60.34%、光伏及材料19.33%、电子产品分销20.94%，均为总成本分母，不据scope强套板块自身成本分母。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "半导体显示器件营业成本占营业成本比重",
+              "raw_value": "60.34%",
+              "value": "60.34",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18公司成本159857486840元/9.70%，21成本分类显示60.34%、光伏及材料19.33%、电子产品分销20.94%，均为总成本分母，不据scope强套板块自身成本分母。"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "name": "新能源光伏及半导体材料营业成本占营业成本比重",
+              "raw_value": "19.33%",
+              "value": "19.33",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18公司成本159857486840元/9.70%，21成本分类显示60.34%、光伏及材料19.33%、电子产品分销20.94%，均为总成本分母，不据scope强套板块自身成本分母。"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "name": "电子产品分销营业成本占营业成本比重",
+              "raw_value": "20.94%",
+              "value": "20.94",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18公司成本159857486840元/9.70%，21成本分类显示60.34%、光伏及材料19.33%、电子产品分销20.94%，均为总成本分母，不据scope强套板块自身成本分母。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F16",
+          "consumer_fact_sha256": "08bee4593cdeb3e54c0dc26aed3aa0b7670bdaaf12938ed0cd6b3a3d5c6ae9a9",
+          "consumer_pointer": "/facts/14/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF21–22前五供应商25172925435元、18.02%年度采购；不编具名供应关系。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            21,
+            22
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "前五名供应商合计采购金额",
+              "raw_value": "25,172,925,435",
+              "value": "25172925435",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF21–22前五供应商25172925435元、18.02%年度采购；不编具名供应关系。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "前五名供应商合计采购金额占年度采购总额比例",
+              "raw_value": "18.02%",
+              "value": "18.02",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF21–22前五供应商25172925435元、18.02%年度采购；不编具名供应关系。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F17",
+          "consumer_fact_sha256": "bb9ffb5a2b688a730ad93f3d8fe3f0ad49f4aac2f74d80494c61d4312da05d12",
+          "consumer_pointer": "/facts/15/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF21前五客户62166134813元、33.77%年度销售、关联方12.55%年度销售，基准清楚。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            21
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "前五名客户合计销售金额",
+              "raw_value": "62,166,134,813",
+              "value": "62166134813",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF21前五客户62166134813元、33.77%年度销售、关联方12.55%年度销售，基准清楚。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "前五名客户合计销售金额占年度销售总额比例",
+              "raw_value": "33.77%",
+              "value": "33.77",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF21前五客户62166134813元、33.77%年度销售、关联方12.55%年度销售，基准清楚。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "前五名客户销售额中关联方销售额占年度销售总额比例",
+              "raw_value": "12.55%",
+              "value": "12.55",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF21前五客户62166134813元、33.77%年度销售、关联方12.55%年度销售，基准清楚。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F18",
+          "consumer_fact_sha256": "0004f815f70973c5628f134504bb4d4b8e4e08da32c4986054dabdf1f58da270",
+          "consumer_pointer": "/facts/16/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF14印度TV销量增长、越南模组客户稽核/IT量产实际，未升级为全部海外增长率。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            14
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F19",
+          "consumer_fact_sha256": "43e10fcf74490aeb26c4e26ac3d26770635325ced6ce3d5aa433bc9f9d0cd578",
+          "consumer_pointer": "/facts/17/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF12明示半导体显示行业需求/供需背景；正文仍是行业背景，不当集团全部业绩。保原文语境，不以单标签推实体错误。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            12
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F20",
+          "consumer_fact_sha256": "3db3c6750113daf2ace7fbb067c6b46b995ef69fa171851afbc94ceb72ed77af",
+          "consumer_pointer": "/facts/18/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15光伏行业供需/价格压力，正文与unclear原因明确不指公司财务结果。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            15
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F21",
+          "consumer_fact_sha256": "46c9614a8b99ddb1756c1733cceb7dc35fe144c6ab2c24677b7e4a4daf2cc7b8",
+          "consumer_pointer": "/facts/19/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15半导体材料业务运营和客户/排名属于报告披露，非程序外部市场核证。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            15
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F22",
+          "consumer_fact_sha256": "0b101313d3461b673a260eabc9f97eadf5e2abb0d470a8187495287cbf5aee22",
+          "consumer_pointer": "/facts/20/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF13 t11整合、t9投产、t6/7少数股权、t8开工/MLED量产/兆元控股等实际状态各有据，未把t8开工变成完工。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            13
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F23",
+          "consumer_fact_sha256": "c95f8ca573e851b08e53f336643f91e1966e5c00746b61165136dbab66413484",
+          "consumer_pointer": "/facts/21/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF21新增41=新设36/增资1/收购4、减少16=注销7/处置9，2025合并范围口径。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            21
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-bac3e51ac4670d06c195e2a8",
+          "fact_id": "F24",
+          "consumer_fact_sha256": "d3e2134a232a326aaeef3e29ecbf3047f2527b8140d677eee2d5f5ed3c5ce3ee",
+          "consumer_pointer": "/facts/22/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF14公司披露星智模型/排名/应用效率20%与30%，与原文相同，不声称外部独立测评。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            14
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "TCL华星产品问题解析效率提升",
+              "raw_value": "20%",
+              "value": "20",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF14公司披露星智模型/排名/应用效率20%与30%，与原文相同，不声称外部独立测评。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "TCL华星材料开发效率提升",
+              "raw_value": "30%",
+              "value": "30",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF14公司披露星智模型/排名/应用效率20%与30%，与原文相同，不声称外部独立测评。"
+            }
+          ]
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "supported": true,
+          "reason": "三核心业务与其他主体列明，并在F15明确电子产品分销，整体画像不能只按业务structure字段看。"
+        },
+        {
+          "condition_id": "C2",
+          "supported": true,
+          "reason": "显示、终端代工、光伏材料组件、半导体材料及电子产品分销均作为实际业务出现；不要求每数字/型号齐备。"
+        },
+        {
+          "condition_id": "C3",
+          "supported": true,
+          "reason": "产品出货/销售、代工和电子产品分销的实质赚钱角色成立；电子产品分销是明示活动名称，非只凭一般贸易成本猜货权。"
+        }
+      ],
+      "unassessed_visible_objects": 0,
+      "ordinary_gaps": [
+        "电子产品分销收入金额未取到；原文有披露，但明确分销业务角色已出现在成本说明，不能把重要金额缺项冒充未披露或直接拒整体。",
+        "半导体材料57.1亿元等规模细项未独立取到，仍明示材料业务，待需要时补读。"
+      ],
+      "source_fidelity_limits": [
+        "排名/效率为公司原文披露，未做外部市场真值核验。",
+        "供源章节/表格边界与全报告范围不同，不宣称全文完整。"
+      ]
+    },
+    "automatic_final": {
+      "status": "independently_source_reviewed",
+      "api_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/000100.SZ/run/automatic-final-api.json",
+      "api_sha256": "8c16b5f0b257892790338c7d3f7b9759a686d86fa603286f33f42071bb9d0220",
+      "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "objects": [
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F01",
+          "consumer_fact_sha256": "fe106cace3d921a51ddb0e9b7a66129e29e6d187bc206fc1c484fd21f3be8f8c",
+          "consumer_pointer": "/facts/23/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF12/14–15三核心业务及华星、茂佳、中环、普林、翰林汇和金融投资，主体/期间有据。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            12,
+            14,
+            15
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F02",
+          "consumer_fact_sha256": "3ecb2741fffc63fb29c0a5e00fba824206da566582be7a889c3f33e098c8753a",
+          "consumer_pointer": "/facts/24/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF13全尺寸显示与专显应用、印刷OLED/MLED产业化，未当t8已量产。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            12,
+            13
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F03",
+          "consumer_fact_sha256": "be32e81abebb04ffa3b86a1c4662d790ff14add6b656b50a01d47640489a383d",
+          "consumer_pointer": "/facts/25/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15光伏晶体晶片/电池组件及BC、叠瓦和按需生产。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            15
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F04",
+          "consumer_fact_sha256": "da6e1c83db01d0201c626d30d4e739c9aa64116e65d9be0a8fa704a73cfd7602",
+          "consumer_pointer": "/facts/26/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF14茂佳智能显示终端代工，具名子公司不当集团所有业务。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            14
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F05",
+          "consumer_fact_sha256": "c1521a9c2a582f668e4c1257c982cbe6eb0c84775ab052a8f8cbbea51603e972",
+          "consumer_pointer": "/facts/27/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF12/14/15显示产品出货、茂佳代工、光伏与半导体材料收入机制有据；分销的明确业务角色另在F15电子产品分销出现，整体读而非要求同field重述。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            12,
+            14,
+            15
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F06",
+          "consumer_fact_sha256": "cfc10113a9eac6cc4595c773b9ab2de20e1b2b190989c9681e762900a4eb99e6",
+          "consumer_pointer": "/facts/28/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF14茂佳217.3亿元/5.9%，TV市占14.5%/提升0.9百分点，显示器7.9%/提升1.5百分点；对象/基准不混。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            14
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "茂佳科技营业收入",
+              "raw_value": "217.3",
+              "value": "217.3",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF14茂佳217.3亿元/5.9%，TV市占14.5%/提升0.9百分点，显示器7.9%/提升1.5百分点；对象/基准不混。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "茂佳科技营业收入同比增减",
+              "raw_value": "5.9%",
+              "value": "5.9",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF14茂佳217.3亿元/5.9%，TV市占14.5%/提升0.9百分点，显示器7.9%/提升1.5百分点；对象/基准不混。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F07",
+          "consumer_fact_sha256": "47f44c246bfa0c3c944d98c97a3fc62b3190dec41b9feddc78a90d9246670291",
+          "consumer_pointer": "/facts/29/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF9集团营收184063390556元/11.67%、归母4516783411元、经营现金流44021698580元；不是华星利润。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            9,
+            12
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "营业收入",
+              "raw_value": "184,063,390,556",
+              "value": "184063390556",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF9集团营收184063390556元/11.67%、归母4516783411元、经营现金流44021698580元；不是华星利润。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "营业收入同比增减",
+              "raw_value": "11.67%",
+              "value": "11.67",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF9集团营收184063390556元/11.67%、归母4516783411元、经营现金流44021698580元；不是华星利润。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "4,516,783,411",
+              "value": "4516783411",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF9集团营收184063390556元/11.67%、归母4516783411元、经营现金流44021698580元；不是华星利润。"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "name": "经营活动产生的现金流量净额",
+              "raw_value": "44,021,698,580",
+              "value": "44021698580",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF9集团营收184063390556元/11.67%、归母4516783411元、经营现金流44021698580元；不是华星利润。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F08",
+          "consumer_fact_sha256": "bf7ea72433d42d72ab00096d437721a1fe2d025f0eb200d2ce99346bbf9d9aaa",
+          "consumer_pointer": "/facts/30/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF18行业显示收入120720415020元/65.59%/15.79%，并未借1052.4亿元华星数。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            18
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "半导体显示业务营业收入",
+              "raw_value": "120,720,415,020",
+              "value": "120720415020",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18行业显示收入120720415020元/65.59%/15.79%，并未借1052.4亿元华星数。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "半导体显示业务营业收入占营业收入比重",
+              "raw_value": "65.59%",
+              "value": "65.59",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18行业显示收入120720415020元/65.59%/15.79%，并未借1052.4亿元华星数。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "半导体显示业务营业收入同比增减",
+              "raw_value": "15.79%",
+              "value": "15.79",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18行业显示收入120720415020元/65.59%/15.79%，并未借1052.4亿元华星数。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F09",
+          "consumer_fact_sha256": "a424a75132bd61faf073c461248d4076edcaf72cfb3d022745dba133e0013295",
+          "consumer_pointer": "/facts/31/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF18光伏及半导体材料合并行29050247640元/15.78%/2.22%，完整原名称及分母。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            18
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "新能源光伏及半导体材料营业收入",
+              "raw_value": "29,050,247,640",
+              "value": "29050247640",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18光伏及半导体材料合并行29050247640元/15.78%/2.22%，完整原名称及分母。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "新能源光伏及半导体材料营业收入占营业收入比重",
+              "raw_value": "15.78%",
+              "value": "15.78",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18光伏及半导体材料合并行29050247640元/15.78%/2.22%，完整原名称及分母。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "新能源光伏及半导体材料营业收入同比增减",
+              "raw_value": "2.22%",
+              "value": "2.22",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18光伏及半导体材料合并行29050247640元/15.78%/2.22%，完整原名称及分母。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F10",
+          "consumer_fact_sha256": "0c212c9db05652896957aa94e78e0244ac7c1249e7fcaa9844767c91f4193aa5",
+          "consumer_pointer": "/facts/32/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF12华星1052.4亿元/17.4%、净利80.1亿元/44.4%，具名子公司关系明确。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            12
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "TCL华星营业收入",
+              "raw_value": "1052.4",
+              "value": "1052.4",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF12华星1052.4亿元/17.4%、净利80.1亿元/44.4%，具名子公司关系明确。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "TCL华星营业收入同比增减",
+              "raw_value": "17.4%",
+              "value": "17.4",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF12华星1052.4亿元/17.4%、净利80.1亿元/44.4%，具名子公司关系明确。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "TCL华星净利润",
+              "raw_value": "80.1",
+              "value": "80.1",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF12华星1052.4亿元/17.4%、净利80.1亿元/44.4%，具名子公司关系明确。"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "name": "TCL华星净利润同比增减",
+              "raw_value": "44.4%",
+              "value": "44.4",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF12华星1052.4亿元/17.4%、净利80.1亿元/44.4%，具名子公司关系明确。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F11",
+          "consumer_fact_sha256": "2038f9fb10877e490cc36e1a5beb0d0214dd62d9a0ca1f3e68812b8d7a3fa635",
+          "consumer_pointer": "/facts/33/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15中环新能源光伏业务227.3亿元，保较窄对象，不当合并表290.50亿元。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            15
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "TCL中环新能源光伏业务营业收入",
+              "raw_value": "227.3",
+              "value": "227.3",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF15中环新能源光伏业务227.3亿元，保较窄对象，不当合并表290.50亿元。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F12",
+          "consumer_fact_sha256": "faaa29b582e42062fd29fc100fe3a6764b5012ba1682d038e55cafa5ee61ee77",
+          "consumer_pointer": "/facts/34/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15光伏材料122.4亿元，未误作全部中环或集团。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            15
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "光伏材料板块营业收入",
+              "raw_value": "122.4",
+              "value": "122.4",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF15光伏材料122.4亿元，未误作全部中环或集团。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F13",
+          "consumer_fact_sha256": "71173d56b7cdd14c971d7095158529e65833711cc0f1fb8b6f489df21054db02",
+          "consumer_pointer": "/facts/35/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15电池组件93.2亿元/同比60.5%，数据与对象有据。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            15
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "电池组件营业收入",
+              "raw_value": "93.2",
+              "value": "93.2",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF15电池组件93.2亿元/同比60.5%，数据与对象有据。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "电池组件营业收入同比增减",
+              "raw_value": "60.5%",
+              "value": "60.5",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF15电池组件93.2亿元/同比60.5%，数据与对象有据。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "review-add:OM-SEMI-MAT",
+          "consumer_fact_sha256": "ccef46fe22a289ee76c35d53a25cfe50a8ebeb6ff11d410d5d2ea465f7bc105c",
+          "consumer_pointer": "/facts/36/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15半导体材料57.1亿元/21.7%及出货超1200MSI，保greater_than和原单位，不猜换算；与本次修订F05中的半导体材料同一经济断言复述，另审3个显式指标但唯一事实去重。",
+          "semantic_duplicate_of": "F05",
+          "physical_pages": [
+            15
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "半导体材料业务出货量",
+              "raw_value": "超1200MSI",
+              "value": "1200",
+              "unit": "MSI",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF15半导体材料57.1亿元/21.7%及出货超1200MSI，保greater_than和原单位，不猜换算；与本次修订F05中的半导体材料同一经济断言复述，另审3个显式指标但唯一事实去重。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "半导体材料业务营业收入",
+              "raw_value": "57.1亿元",
+              "value": "57.1",
+              "unit": "亿元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF15半导体材料57.1亿元/21.7%及出货超1200MSI，保greater_than和原单位，不猜换算；与本次修订F05中的半导体材料同一经济断言复述，另审3个显式指标但唯一事实去重。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "半导体材料业务营业收入同比增长率",
+              "raw_value": "21.7%",
+              "value": "21.7",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF15半导体材料57.1亿元/21.7%及出货超1200MSI，保greater_than和原单位，不猜换算；与本次修订F05中的半导体材料同一经济断言复述，另审3个显式指标但唯一事实去重。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F15",
+          "consumer_fact_sha256": "d33cdcc65d834df79117c8f0abe88a2bf4603946373b8fa9e03b3464d4bf0032",
+          "consumer_pointer": "/facts/37/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF18公司成本159857486840元/9.70%，21成本分类显示60.34%、光伏及材料19.33%、电子产品分销20.94%，均为总成本分母，不据scope强套板块自身成本分母。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            18,
+            21
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "营业成本",
+              "raw_value": "159,857,486,840",
+              "value": "159857486840",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18公司成本159857486840元/9.70%，21成本分类显示60.34%、光伏及材料19.33%、电子产品分销20.94%，均为总成本分母，不据scope强套板块自身成本分母。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "营业成本同比增减",
+              "raw_value": "9.70%",
+              "value": "9.70",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18公司成本159857486840元/9.70%，21成本分类显示60.34%、光伏及材料19.33%、电子产品分销20.94%，均为总成本分母，不据scope强套板块自身成本分母。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "半导体显示器件营业成本占营业成本比重",
+              "raw_value": "60.34%",
+              "value": "60.34",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18公司成本159857486840元/9.70%，21成本分类显示60.34%、光伏及材料19.33%、电子产品分销20.94%，均为总成本分母，不据scope强套板块自身成本分母。"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "name": "新能源光伏及半导体材料营业成本占营业成本比重",
+              "raw_value": "19.33%",
+              "value": "19.33",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18公司成本159857486840元/9.70%，21成本分类显示60.34%、光伏及材料19.33%、电子产品分销20.94%，均为总成本分母，不据scope强套板块自身成本分母。"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "name": "电子产品分销营业成本占营业成本比重",
+              "raw_value": "20.94%",
+              "value": "20.94",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF18公司成本159857486840元/9.70%，21成本分类显示60.34%、光伏及材料19.33%、电子产品分销20.94%，均为总成本分母，不据scope强套板块自身成本分母。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F16",
+          "consumer_fact_sha256": "08bee4593cdeb3e54c0dc26aed3aa0b7670bdaaf12938ed0cd6b3a3d5c6ae9a9",
+          "consumer_pointer": "/facts/38/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF21–22前五供应商25172925435元、18.02%年度采购；不编具名供应关系。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            21,
+            22
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "前五名供应商合计采购金额",
+              "raw_value": "25,172,925,435",
+              "value": "25172925435",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF21–22前五供应商25172925435元、18.02%年度采购；不编具名供应关系。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "前五名供应商合计采购金额占年度采购总额比例",
+              "raw_value": "18.02%",
+              "value": "18.02",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF21–22前五供应商25172925435元、18.02%年度采购；不编具名供应关系。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F17",
+          "consumer_fact_sha256": "bb9ffb5a2b688a730ad93f3d8fe3f0ad49f4aac2f74d80494c61d4312da05d12",
+          "consumer_pointer": "/facts/39/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF21前五客户62166134813元、33.77%年度销售、关联方12.55%年度销售，基准清楚。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            21
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "前五名客户合计销售金额",
+              "raw_value": "62,166,134,813",
+              "value": "62166134813",
+              "unit": "元",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF21前五客户62166134813元、33.77%年度销售、关联方12.55%年度销售，基准清楚。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "前五名客户合计销售金额占年度销售总额比例",
+              "raw_value": "33.77%",
+              "value": "33.77",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF21前五客户62166134813元、33.77%年度销售、关联方12.55%年度销售，基准清楚。"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "name": "前五名客户销售额中关联方销售额占年度销售总额比例",
+              "raw_value": "12.55%",
+              "value": "12.55",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF21前五客户62166134813元、33.77%年度销售、关联方12.55%年度销售，基准清楚。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F18",
+          "consumer_fact_sha256": "0004f815f70973c5628f134504bb4d4b8e4e08da32c4986054dabdf1f58da270",
+          "consumer_pointer": "/facts/40/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF14印度TV销量增长、越南模组客户稽核/IT量产实际，未升级为全部海外增长率。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            14
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F19",
+          "consumer_fact_sha256": "c461a0986885c5751c51f37ed9581b467c04fd7d12f422e576f5b75114e574d0",
+          "consumer_pointer": "/facts/41/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF12明示半导体显示行业需求/供需背景；正文仍是行业背景，不当集团全部业绩。保原文语境，不以单标签推实体错误。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            12
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F20",
+          "consumer_fact_sha256": "3db3c6750113daf2ace7fbb067c6b46b995ef69fa171851afbc94ceb72ed77af",
+          "consumer_pointer": "/facts/42/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15光伏行业供需/价格压力，正文与unclear原因明确不指公司财务结果。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            15
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F21",
+          "consumer_fact_sha256": "46c9614a8b99ddb1756c1733cceb7dc35fe144c6ab2c24677b7e4a4daf2cc7b8",
+          "consumer_pointer": "/facts/43/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF15半导体材料业务运营和客户/排名属于报告披露，非程序外部市场核证。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            15
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F22",
+          "consumer_fact_sha256": "615ff72af1c8ac23c4847ed83d639a43e37aee4859fed6c86d208878002f2f3d",
+          "consumer_pointer": "/facts/44/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF13 t11整合、t9投产、t6/7少数股权、t8开工/MLED量产/兆元控股等实际状态各有据，未把t8开工变成完工。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            13
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F23",
+          "consumer_fact_sha256": "c95f8ca573e851b08e53f336643f91e1966e5c00746b61165136dbab66413484",
+          "consumer_pointer": "/facts/45/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF21新增41=新设36/增资1/收购4、减少16=注销7/处置9，2025合并范围口径。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            21
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+          "fact_id": "F24",
+          "consumer_fact_sha256": "d3e2134a232a326aaeef3e29ecbf3047f2527b8140d677eee2d5f5ed3c5ce3ee",
+          "consumer_pointer": "/facts/46/fact",
+          "status": "supported",
+          "narrative_status": "supported",
+          "reason": "原PDF14公司披露星智模型/排名/应用效率20%与30%，与原文相同，不声称外部独立测评。",
+          "semantic_duplicate_of": null,
+          "physical_pages": [
+            14
+          ],
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "name": "TCL华星产品问题解析效率提升",
+              "raw_value": "20%",
+              "value": "20",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF14公司披露星智模型/排名/应用效率20%与30%，与原文相同，不声称外部独立测评。"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "name": "TCL华星材料开发效率提升",
+              "raw_value": "30%",
+              "value": "30",
+              "unit": "%",
+              "period": "2025年",
+              "status": "supported",
+              "reason": "原PDF14公司披露星智模型/排名/应用效率20%与30%，与原文相同，不声称外部独立测评。"
+            }
+          ]
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "supported": true,
+          "reason": "三核心业务与其他主体列明，并在F15明确电子产品分销，整体画像不能只按业务structure字段看。"
+        },
+        {
+          "condition_id": "C2",
+          "supported": true,
+          "reason": "显示、终端代工、光伏材料组件、半导体材料及电子产品分销均作为实际业务出现；不要求每数字/型号齐备。"
+        },
+        {
+          "condition_id": "C3",
+          "supported": true,
+          "reason": "产品出货/销售、代工和电子产品分销的实质赚钱角色成立；电子产品分销是明示活动名称，非只凭一般贸易成本猜货权。"
+        }
+      ],
+      "unassessed_visible_objects": 0,
+      "ordinary_gaps": [
+        "电子产品分销收入金额未取到；原文有披露，但明确分销业务角色已出现在成本说明，不能把重要金额缺项冒充未披露或直接拒整体。",
+        "半导体材料57.1亿元等规模细项未独立取到，仍明示材料业务，待需要时补读。"
+      ],
+      "source_fidelity_limits": [
+        "排名/效率为公司原文披露，未做外部市场真值核验。",
+        "供源章节/表格边界与全报告范围不同，不宣称全文完整。"
+      ]
+    }
+  },
+  "source_reference_sent_to_model": false,
+  "new_model_calls_for_audit": 0
+}

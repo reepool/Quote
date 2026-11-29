@@ -1,0 +1,382 @@
+{
+  "task": "6.GA",
+  "assessment_complete": true,
+  "formal_acceptance": "not_passed",
+  "quality_object": "First complete automatic output before independent safety restrictions, under the prospectively frozen2026-11-29 contract",
+  "version": {
+    "base_git": "8d19b5d0",
+    "runtime_plan_sha256": "73c5e6c526e62dd06fefb460ee8db0c669eda9e538de342bfb42242761c851c3",
+    "prompt": "v22",
+    "source_review": "v16",
+    "explicit_policies": [
+      "source_metric_unparsed_value_null.v3.grouped-decimal",
+      "source_business_roles.v1"
+    ]
+  },
+  "phases": {
+    "first_diagnostic": {
+      "objects": 436,
+      "supported": 428,
+      "error": 8,
+      "unknown": 0,
+      "visible_objects": 436,
+      "semantic_duplicates": 0,
+      "metrics": 590,
+      "supported_metrics": 585,
+      "error_metrics": 5,
+      "assessed_companies": 20,
+      "core_supported": 55,
+      "core_denominator": 60,
+      "core_macro_known_lower_bound": 0.9166666666666664,
+      "core_macro_recall": 0.9166666666666664,
+      "basic_complete_confirmed": 16,
+      "formal_usable_upper_bound": 16,
+      "company_denominator": 20,
+      "reviewed_accuracy": 0.981651376146789,
+      "accuracy_scope": "Actual explicitly reviewed source-bound unique objects in this phase; pending companies not assumed correct",
+      "groups": {
+        "manufacturing": {
+          "assessed": 5,
+          "denominator": 5,
+          "core_supported": 15,
+          "core_denominator": 15,
+          "basic_usable": 5,
+          "objects": 116,
+          "supported": 114,
+          "errors": 2
+        },
+        "services": {
+          "assessed": 5,
+          "denominator": 5,
+          "core_supported": 13,
+          "core_denominator": 15,
+          "basic_usable": 4,
+          "objects": 101,
+          "supported": 98,
+          "errors": 3
+        },
+        "financial": {
+          "assessed": 5,
+          "denominator": 5,
+          "core_supported": 12,
+          "core_denominator": 15,
+          "basic_usable": 2,
+          "objects": 104,
+          "supported": 103,
+          "errors": 1
+        },
+        "multiple_businesses": {
+          "assessed": 5,
+          "denominator": 5,
+          "core_supported": 15,
+          "core_denominator": 15,
+          "basic_usable": 5,
+          "objects": 115,
+          "supported": 113,
+          "errors": 2
+        }
+      }
+    },
+    "first_complete_automatic": {
+      "objects": 440,
+      "supported": 437,
+      "error": 3,
+      "unknown": 0,
+      "visible_objects": 441,
+      "semantic_duplicates": 1,
+      "metrics": 592,
+      "supported_metrics": 590,
+      "error_metrics": 2,
+      "assessed_companies": 20,
+      "core_supported": 56,
+      "core_denominator": 60,
+      "core_macro_known_lower_bound": 0.9333333333333332,
+      "core_macro_recall": 0.9333333333333332,
+      "basic_complete_confirmed": 17,
+      "formal_usable_upper_bound": 17,
+      "company_denominator": 20,
+      "reviewed_accuracy": 0.9931818181818182,
+      "accuracy_scope": "Actual explicitly reviewed source-bound unique objects in this phase; pending companies not assumed correct",
+      "groups": {
+        "manufacturing": {
+          "assessed": 5,
+          "denominator": 5,
+          "core_supported": 15,
+          "core_denominator": 15,
+          "basic_usable": 5,
+          "objects": 115,
+          "supported": 115,
+          "errors": 0
+        },
+        "services": {
+          "assessed": 5,
+          "denominator": 5,
+          "core_supported": 13,
+          "core_denominator": 15,
+          "basic_usable": 4,
+          "objects": 101,
+          "supported": 100,
+          "errors": 1
+        },
+        "financial": {
+          "assessed": 5,
+          "denominator": 5,
+          "core_supported": 13,
+          "core_denominator": 15,
+          "basic_usable": 3,
+          "objects": 106,
+          "supported": 106,
+          "errors": 0
+        },
+        "multiple_businesses": {
+          "assessed": 5,
+          "denominator": 5,
+          "core_supported": 15,
+          "core_denominator": 15,
+          "basic_usable": 5,
+          "objects": 118,
+          "supported": 116,
+          "errors": 2
+        }
+      }
+    }
+  },
+  "sampling": {
+    "first": {
+      "target": 400,
+      "actual_supplementary_population": 220,
+      "assessed_supplements": 220,
+      "available_population_fully_assessed": true,
+      "all_unique_objects": 436,
+      "note": "All actual visible objects audited, including core/important/risk; these are not all pure supplements. No padding, split facts, unassessed defaults or extra company."
+    },
+    "automatic_final": {
+      "target": 400,
+      "actual_supplementary_population": 219,
+      "assessed_supplements": 219,
+      "available_population_fully_assessed": true,
+      "all_unique_objects": 440,
+      "note": "All actual visible objects audited, including core/important/risk; these are not all pure supplements. No padding, split facts, unassessed defaults or extra company."
+    }
+  },
+  "thresholds": {
+    "initial_usable": 18,
+    "final_usable": 19,
+    "core_macro_recall": 0.95,
+    "audited_unique_accuracy": 0.99,
+    "known_wrong_external": 0
+  },
+  "gaps": {
+    "audited_accuracy": {
+      "actual": "437/440=99.31818%",
+      "required": "99%",
+      "passed": true
+    },
+    "core": {
+      "actual": "56/60=93.33333%",
+      "required": "95%",
+      "gap_percentage_points": 1.66666666666667,
+      "missing_to_threshold_conditions": 1,
+      "passed": false
+    },
+    "availability": {
+      "basic_complete": 17,
+      "formal_usable_upper_bound": 17,
+      "initial_required": 18,
+      "final_required": 19,
+      "initial_shortfall_at_least": 1,
+      "final_shortfall_at_least": 2,
+      "passed": false,
+      "note": "17/20 reports answer all basic questions; this is not17 automatically trusted/fully correct companies. A restrictions do not repair the formal count."
+    },
+    "known_wrong": {
+      "objects": 3,
+      "metric_positions": 2,
+      "required": 0,
+      "passed": false,
+      "independent_safety_publication": "all3 source_only, no raw/value repair or score recalculation"
+    }
+  },
+  "missing_core": [
+    {
+      "instrument_id": "600377.SH",
+      "conditions": [
+        "C2",
+        "C3"
+      ],
+      "reason": "Frozen source conditions require the large PPP construction-income scope and its distinction from operating revenue. Existing investment/construction/toll description remains useful, but rejected sourced candidates were not delivered."
+    },
+    {
+      "instrument_id": "601818.SH",
+      "conditions": [
+        "C2"
+      ],
+      "reason": "Financial-markets business line/services omitted; material disclosed line, not ordinary fee detail."
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "conditions": [
+        "C3"
+      ],
+      "reason": "Dominant securities-service fee/financing-interest mechanism missing; fund/data charging alone does not answer it."
+    }
+  ],
+  "actual_known_errors": [
+    {
+      "instrument_id": "603183.SH",
+      "fact_id": "ccm-2",
+      "kind": "compound_citation",
+      "reason": "Supervision-entrustment clause lacks its original page10 citation; other clauses cited11/17."
+    },
+    {
+      "instrument_id": "000066.SZ",
+      "fact_id": "OI-001",
+      "kind": "denominator_meaning",
+      "metric_index": 1
+    },
+    {
+      "instrument_id": "000066.SZ",
+      "fact_id": "OI-002",
+      "kind": "denominator_meaning",
+      "metric_index": 1
+    }
+  ],
+  "main_causes": [
+    {
+      "kind": "source_consumption_rejection",
+      "effect": "Valid source candidates/number fragments can fail local cited-number checks and remove an otherwise useful description or core scope; remaining candidates cannot borrow final verification.",
+      "action": "Preserve first failure/raw and explicit API gaps; no expanding company-specific numeric regex or replaying old final."
+    },
+    {
+      "kind": "semantic_omission_or_review_miss",
+      "effect": "Financial main business and earning mechanisms remain incomplete; source review leaves one compound-citation and two denominator assertions unchecked.",
+      "action": "Evidence-based shared strategy/input improvement needed before any new real validation; no automatic second cohort."
+    },
+    {
+      "kind": "rejected_candidate_gap_not_visible",
+      "effect": "Rejected existing facts hidden behind superseded rows have no specific active API gap.",
+      "action": "Post-seal original projection21-line fix plus13 new/35 relevant tests; content/scoring remains unchanged."
+    }
+  ],
+  "source_contract_issue": {
+    "instrument_id": "600377.SH",
+    "policy": "Original frozen core and scores retained",
+    "note": "Public-road PPP construction is connected to concession accounting, not ordinary independent contracting. Whether detailed accounting explanation should be a basic requirement is a prospective product-choice issue; not changed after observing outputs to reach19/20."
+  },
+  "judgments": [
+    {
+      "instrument_id": "002475.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-002475.SZ.json",
+      "sha256": "63a8d18afafb782dd787f7e90d3723665629e246f1ed8f2d35f3c582c5eeb193"
+    },
+    {
+      "instrument_id": "600660.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-600660.SH.json",
+      "sha256": "51eed50fb74d852815db141e928aa6f8b0761c98db4fde8a5897d526d1a6feea"
+    },
+    {
+      "instrument_id": "002241.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-002241.SZ.json",
+      "sha256": "fd650f2607686ab5f6a1f224c41e01e28488dc10c96dc3552165569ea0734988"
+    },
+    {
+      "instrument_id": "920018.BJ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-920018.BJ.json",
+      "sha256": "b35ffcfc0e4e2c5878c19eb2aa14e5fb3ee44a1bebeeed08a34956477b0ba33e"
+    },
+    {
+      "instrument_id": "920037.BJ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-920037.BJ.json",
+      "sha256": "d2c1744390f520f366ab0b3ba066b1345b9c4a0fec9da2dcbb5ec8f96e024e76"
+    },
+    {
+      "instrument_id": "600377.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-600377.SH.json",
+      "sha256": "4231968aa4bd4793529e755b637a0cda77f6ab01d6260ca8d073e5a4745ea1dc"
+    },
+    {
+      "instrument_id": "603183.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-603183.SH.json",
+      "sha256": "13a2df86d8475c1ec2150c28f3c4c0ed01e8079ca68ba19b1b869482ba643ef4"
+    },
+    {
+      "instrument_id": "002120.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-002120.SZ.json",
+      "sha256": "85937aee35de201db8786e19481807fba84472cabd99b94c596644cfa4f4417d"
+    },
+    {
+      "instrument_id": "601007.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-601007.SH.json",
+      "sha256": "1583f38e50bb02db50d018366870291ae1358de1466d0efcd5cb5e6ae748ce92"
+    },
+    {
+      "instrument_id": "301073.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-301073.SZ.json",
+      "sha256": "62a3917ef435c895712706a422a4ba6999d83f1b95109fee5a9eb07e7bd04e0a"
+    },
+    {
+      "instrument_id": "601398.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-601398.SH.json",
+      "sha256": "369a19736da2ef842616d58eebab99951013e3f93c2d2a84c2d477fe107e94ac"
+    },
+    {
+      "instrument_id": "601818.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-601818.SH.json",
+      "sha256": "2b394cbae2038273f741b9c65d422c6a95469a1afe14ead00e8afb3cf2fc21da"
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-300059.SZ.json",
+      "sha256": "ff09e7449a1e12de2a13fedbbd261ec7ebe68621f35c5f21410b0021cc11197f"
+    },
+    {
+      "instrument_id": "601211.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-601211.SH.json",
+      "sha256": "d13eb6d7e013514b8c6dd892e482b5c7ccc63ed487a8179b7827d71fa1546a9d"
+    },
+    {
+      "instrument_id": "002423.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-002423.SZ.json",
+      "sha256": "7ef0b9b4d9e2c9e2a1a547e29d51adccf3165035d5398f035360b766d770174d"
+    },
+    {
+      "instrument_id": "000100.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-000100.SZ.json",
+      "sha256": "5b83890cfcf04b7207746af36584ee95e261dec2ab02dab49150ded21e6bd9fc"
+    },
+    {
+      "instrument_id": "600256.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-600256.SH.json",
+      "sha256": "94a1d1bf95dc2adeda7b74fa3436954bfa19630a4d3dccf58a5d82fa3cab59ae"
+    },
+    {
+      "instrument_id": "000963.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-000963.SZ.json",
+      "sha256": "cd764d8988aa219fae4bd6b43f99aa24ecec2b49783f83c3c658852d563b8c25"
+    },
+    {
+      "instrument_id": "000066.SZ",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-000066.SZ.json",
+      "sha256": "5a9bd6805230470a4fa6069e1fa7882720fcf1f979a7a02a012e103d422ea542"
+    },
+    {
+      "instrument_id": "600884.SH",
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-audit-600884.SH.json",
+      "sha256": "0b691bb7e4d721eb21c97ab117362e3a54a668ea567916b41d9f72c21ec50755"
+    }
+  ],
+  "resources": {
+    "physical_requests": 98,
+    "conservative_ledger": 3325098,
+    "business_seconds": 4066.18658081998,
+    "mean_company_seconds": 770.8888639860961,
+    "nearest_rank_p90_company_seconds": 1043.3890604820044,
+    "recoveries": 0,
+    "fee": "unknown",
+    "new_calls_after_run": 0,
+    "author_audit_time": "not precisely measured"
+  },
+  "historical_scores_changed": false,
+  "current_population_accuracy_claimed": false,
+  "next": "Stop expanding: no100 or another20. Deliver bounded safe research results, preserve actual gaps and investigate the shared consumption/semantic causes before any new authorized validation."
+}

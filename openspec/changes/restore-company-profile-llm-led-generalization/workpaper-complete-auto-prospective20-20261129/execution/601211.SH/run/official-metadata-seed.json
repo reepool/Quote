@@ -1,0 +1,12 @@
+{
+  "instrument_id": "601211.SH",
+  "asset_id": "asset_c4f1cece77fa790d8e383cfd36a2855e",
+  "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+  "frontier_status": "pending",
+  "metadata_only": true,
+  "frozen_asset_id": "asset_633525c97a1fa22d51e8100c0f515c27",
+  "resolved_asset_id": "asset_c4f1cece77fa790d8e383cfd36a2855e",
+  "same_document_asset_alias": true,
+  "binding_basis": "exact stock/fiscal_year/report_period/announcement/published_at/document_hash",
+  "owner": "register_business_profile_shared_annual_report_asset"
+}

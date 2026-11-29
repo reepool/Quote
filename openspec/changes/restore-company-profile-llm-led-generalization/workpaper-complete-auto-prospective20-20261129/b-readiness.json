@@ -1,0 +1,94 @@
+{
+  "task": "6.GA",
+  "state": "ready_waiting_A_execution_freeze",
+  "plan_sha256": "73c5e6c526e62dd06fefb460ee8db0c669eda9e538de342bfb42242761c851c3",
+  "operator_sha256": "e862fd37505f9d6f7b03a006622f31649d1ec32150536f93ed95ed9b898c9d5c",
+  "test_sha256": "216793c909e151c2f8182ab8c5c365929187557e455ce77fc6aca556496665e7",
+  "manifest_sha256": "ef9d7df09add131c1f8f7a087eaaee2ff5a661c2af079e14722b0b3473b2bf34",
+  "card_sha256": "c5b0fc5fe9c78ccc3c7499e39885f41a0bd22323bf9862de98e589c34710cd39",
+  "actual_offline_prepare": "20 official metadata/PDF/current native caches verified; model client/DNS/TLS patched to reject throughout prepare",
+  "new_direct_tests": "3 passed,1 existing RequestsDependencyWarning,7.19s; earlier cache-plugin config error produced0 tests then corrected",
+  "reuse": {
+    "FY_102_plus_7": {
+      "receipt": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/b1-grouped-metric-self-check.json",
+      "receipt_sha256": "555f222657acb1716770a6e91728746dceff32031ebc5d5463d10a8b478fcc05",
+      "exact_source_hashes": {
+        "research/company_profile/workpaper_metric_format.py": "cbec8943722bfa05c4bf88a770f1cddba64225fbf2d894471be896a93d755df4",
+        "tests/unit/test_research/test_company_profile_grouped_metric_format.py": "28a47e8f22667f055eae465cf80d613e54c129ec808fe2323e0f3642dad8f33a",
+        "research/company_profile/workpaper.py": "1fbf42d2239b1b6155001e48a5da76745419880d207484d9365950d70d0004f2",
+        "research/company_profile/workpaper_llm.py": "10f36927cc84aafb85083eb82baf55ed4b392d08002d65f4353f8420e46fc1ab",
+        "research/company_profile/workpaper_review.py": "56b37e7c4334fe2d99fe5d7e2654b56fb00ae546f183d61c8d80d794db0f92c3",
+        "research/company_profile/runtime.py": "079f398bb0b635e6f927d54be819532653696b330d721162156d9790d69c50c4",
+        "tests/unit/test_research/test_company_profile_business_role_review_policy.py": "d016027aa5ba96657f436ed4966f1e14d32f1a4316e3a78d7ca8415002d2035f"
+      },
+      "reused_distinct_cases": "102 grouped-format + 7 final source-alignment",
+      "semantic_effect": "not measured by offline engineering checks",
+      "previous_roots": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fy-b1-diagnosis-ozuQxOVj",
+          "absent": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fy-b1-roles-3oA78pI9",
+          "absent": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fy-b1-alignment-JWL1KhwI",
+          "absent": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fy-b-exec-ARl4OKL5",
+          "absent": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fy-a-vDlEzPeX",
+          "absent": true
+        }
+      ],
+      "predevelopment_deleted_bytes": 0
+    },
+    "FZ_5_receipt_sha256": "597a56f904c66b0dff93bac7812122d8cb639d1966a353ed0cfaee74cb150f89",
+    "FZ_9_receipt_sha256": "54e5c55ef5fa3a63a9e382b31c88090d2afb3306bbc12d79c724c73c27c9a59a",
+    "FZ_9_source_sha256": {
+      "research/company_profile/reads.py": "245a6cab3d784c242263db5757512fb9b1218bfae771eef29bfe810465b68135",
+      "tests/unit/test_research/test_company_profile_explicit_research_release.py": "bf7515748b848a45112037cb108655d9c06716821fc35aad741e070aea7788e9"
+    },
+    "FZ_root_absent": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW",
+    "FZ_tested_chain_files": 326,
+    "FZ_tested_chain_sha256": "112ce14a6217730e41d0d1755712f7150f80f1a67d6aefce78fecf5c04805432",
+    "repeated_old_tests": 0,
+    "predevelopment_deleted_bytes": 0
+  },
+  "guard": "passed with offline-only synthetic metadata freeze; no A freeze created",
+  "reference_metadata_ready_at_check": [
+    "002475.SZ",
+    "600377.SH",
+    "601398.SH",
+    "000100.SZ",
+    "600660.SH",
+    "603183.SH",
+    "601818.SH",
+    "002241.SZ",
+    "300059.SZ",
+    "920018.BJ",
+    "920037.BJ"
+  ],
+  "model_client_constructions": 0,
+  "business_network_calls": 0,
+  "model_sends": 0,
+  "git_commands": 0,
+  "protection": {
+    "main_files": 459,
+    "main_original59_same": true,
+    "FY393_same": true,
+    "FZ79_same": true,
+    "main_writes": 0,
+    "git_commands": 0,
+    "existing_dirty_files": 20
+  },
+  "source_limitation": "601211 cache overall ocr_required; native selected-section quality/unknown scope remains explicit",
+  "temporary_root": "/home/python/Quote/data/QuoteBak/company-profile-6ga-b-zXBzPXe5",
+  "cleanup": "Prior FY5/FZ ended roots absent; own offline-tests21852 apparent bytes ready for removal after receipt; retain run DB root until final collection/A evidence audit",
+  "review": "No known blocking preparation defect; final A freeze and approved-network invocation remain required; no application/semantic changes",
+  "OpenSpec_telemetry": "One CLI invocation attempted automatic edge.openspec.dev DNS and failed EAI_AGAIN before any business/model network; CLI not used again"
+}

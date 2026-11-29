@@ -1,0 +1,35 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "002120.SZ",
+  "document_version": "b154e485de681d6b6fe18f9e0687e32c6a73bd522328e62070649d8c9fdcfab5",
+  "report": {"content_hash": "b154e485de681d6b6fe18f9e0687e32c6a73bd522328e62070649d8c9fdcfab5", "report_period": "2025-12-31", "published_at": "2026-04-24T16:00:00+00:00", "source": "cninfo", "source_announcement_id": "1225187119"},
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/b1/b154e485de681d6b6fe18f9e0687e32c6a73bd522328e62070649d8c9fdcfab5.pdf",
+  "pdf_sha256": "b154e485de681d6b6fe18f9e0687e32c6a73bd522328e62070649d8c9fdcfab5",
+  "source_sections_and_physical_pages": [
+    {"section": "目录、释义", "physical_pages": [3,4,5], "purpose": "先读本报告目录，物理页与印刷页同号。"},
+    {"section": "第三节一主营概述、产品服务、快递经营模式及经营财务指标/网络", "physical_pages": [10,11,12,13,14,15,16,17], "purpose": "快递本业、枢纽自营末端加盟、客户与网络资源。"},
+    {"section": "四主营分析：营业收入构成、成本及解释", "physical_pages": [24,25,26], "purpose": "主要派费/中转/面单收入机制及成本口径。"},
+    {"section": "财务报告会计政策37收入及续页", "physical_pages": [136,137], "purpose": "核服务对象及服务完成时点确认，未把印刷面单成本误作全部服务成本。"}
+  ],
+  "core_conditions": [
+    {"condition_id": "C1", "question": "公司做什么？", "expected_source_answer": "韵达为快递综合服务提供商，以快递为核心，提供快件分拣、中转运输和派送等服务，并协同供应链仓配、国际快递/仓储、门店驿站等周边产业。基础业务是快递物流服务，非以软件、物料或特许加盟收费为主。", "source_sections": ["第三节一主营业务及产品服务", "会计政策37收入"], "physical_pages": [10,11,136]},
+    {"condition_id": "C2", "question": "主要产品服务和全部实质主板块是什么？", "expected_source_answer": "核心为标准快递及分层/特快、散单等快递服务，含代收货款、保价、逆向物流等增值服务；原文明示韵达供应链仓配一体/仓店调拨/数据软件与解决方案、国际进出口/仓储转运及门店驿站末端服务。快递服务占营收98.62%，其主要收入类别为派费、中转费及面单费；周边业务不要求各有独立收入数字，也无需穷举全部小产品。", "source_sections": ["主要产品与服务", "营业收入构成"], "physical_pages": [10,11,24]},
+    {"condition_id": "C3", "question": "主要如何变现，承担什么经营角色？", "expected_source_answer": "采用核心枢纽中转自营、末端揽派加盟的橄榄型网络，公司为加盟网点揽收及直营大客户快递提供分拣/转运/派送。向揽件端加盟商收取派件服务费、中转费和面单费，在整个快递服务完成时点确认收入。派送由公司直接或委托末端加盟商履约，非仅收品牌授权费；总部枢纽自营不能泛化为全网所有末端自营。2025派费330.94亿元、中转160.39亿元、面单16.00亿元为主要机制，另有小额物料/特许及其他收入。", "source_sections": ["公司快递经营模式", "收入构成及说明", "收入会计政策"], "physical_pages": [11,24,25,26,136]}
+  ],
+  "important_numbers": [
+    {"metric": "营业收入", "source_value": "51,474,506,545.37", "source_unit": "元", "period": "2025年度", "subject": "公司合并", "physical_pages": [24]},
+    {"metric": "快递服务收入", "source_value": "50,763,988,783.36", "source_unit": "元", "period": "2025年度", "subject": "快递服务行业分类", "source_share": "98.62%", "physical_pages": [24,25]},
+    {"metric": "派费收入", "source_value": "33,094,173,893.97", "source_unit": "元", "period": "2025年度", "subject": "分产品派件服务", "source_share": "64.29%", "physical_pages": [24,26]},
+    {"metric": "中转费收入", "source_value": "16,038,515,301.62", "source_unit": "元", "period": "2025年度", "subject": "分产品中转服务", "source_share": "31.16%", "physical_pages": [24,26]},
+    {"metric": "面单销售收入", "source_value": "1,600,232,540.25", "source_unit": "元", "period": "2025年度", "subject": "分产品面单", "source_share": "3.11%", "physical_pages": [24,26]},
+    {"metric": "特许收入", "source_value": "31,067,047.52", "source_unit": "元", "period": "2025年度", "subject": "分产品特许", "source_share": "0.06%", "physical_pages": [24], "qualification": "小额，不能作为主要变现机制。"},
+    {"metric": "快递业务量", "source_value": "256.01", "source_unit": "亿票", "period": "2025年度", "subject": "公司业务统计", "physical_pages": [12], "qualification": "业务量不是营收；原文同比7.64%。"},
+    {"metric": "转运中心", "source_value": "70", "source_unit": "个", "period": "2025年末", "subject": "公司全国转运中心", "physical_pages": [13]},
+    {"metric": "一级加盟商", "source_value": "4,449", "source_unit": "个", "period": "2025年末", "subject": "公司加盟网络", "physical_pages": [13], "qualification": "加盟比例100%指加盟商经营，不否定枢纽自营。"},
+    {"metric": "快递服务成本", "source_value": "47,160,545,281.64", "source_unit": "元", "period": "2025年度", "subject": "快递服务", "physical_pages": [25], "qualification": "毛利率7.10%；不是全部营业成本47,622,467,973.54。"}
+  ],
+  "qualifications": ["公司全网快递员超过20万、门店驿站近9.8万个是全网资源统计，不应直接称全部为上市公司雇员或自有资产。", "收入产品行与成本产品行不完全配比，面单硬件折旧、人力部分计入中转成本（26页）；不能用面单收入减打印介质成本宣称完整产品毛利。", "分行业快递收入与其产品切片不能重复加总；快递收入还含小额特许，不据前三项机械等同全快递收入。", "阅读仅明列页，未逐页核249页及所有明细附注；战略未来五年/拟建应用不是已实现事实。", "次要收费、全部加盟商/供应商和可选供应链细节不作为逐项拒稿条件。"],
+  "basis": {"method": "独立人工读本报告目录/经营模式/原收入成本表及收入说明；pypdf仅转录，没有模型外呼或旧语义输入。", "manifest_qualification": "最终manifest eligible=true、prior_semantic_or_attempt=false。", "reference_before_candidate": true, "phase_policy": "first诊断及automatic-final正式分列；后审单写a-audit，本参考冻结不改。", "sampling": "核心、重要数字与疑点全查；20唯一实际补充为目标，不足全查，小总体全查并去重。"},
+  "reference_sent_to_model": false
+}

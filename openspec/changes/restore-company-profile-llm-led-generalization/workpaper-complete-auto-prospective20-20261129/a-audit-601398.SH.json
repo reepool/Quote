@@ -1,0 +1,2555 @@
+{
+  "task": "6.GA",
+  "instrument_id": "601398.SH",
+  "status": "first_and_automatic_final_independent_source_audit_complete",
+  "source_reference": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-601398.SH.json",
+    "sha256": "4ac5a5072a7d3b8f0eb1628f01f2b08c1168203f94b5d0eaddf61bf37c42251a",
+    "immutable": true
+  },
+  "document_version": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+  "hash_contract": "UTF-8 json.dumps(ensure_ascii=False,sort_keys=True,separators=(comma,colon)); fact_sha256 hashes exact API fact payload; compact_object_sha256 hashes complete API fact wrapper.",
+  "independent_source_method": "A独立阅读原PDF；复核时定向补读13-14、33-41、164-165页。引用从新稿实际evidence映射回同PDF，并按各原表主体/期间/单位/净毛额核查；不以模型意见或B测试替代。",
+  "phases": {
+    "first": {
+      "purpose": "diagnostic_only",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/first-api.json",
+      "api_sha256": "ec1055d9960dfc6ead3c00336737aa7de5effa19cf85a5e19db49faecd62ed53",
+      "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+      "objects": [
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "bs-001",
+          "element": "business_structure",
+          "api_state": "pending",
+          "fact_sha256": "d8d0f6161fb92f2b28c70334d784a9fecb77bbeea8abfeca7f3cbd0fa98c0ae3",
+          "compact_object_sha256": "5ceecd96cd495d1c0d0f1af9af97f266ee66b153a99a31eb6a18dd7b361304dd",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            73,
+            164
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0033",
+              "physical_pages": [
+                164
+              ],
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0027",
+              "physical_pages": [
+                73
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "银行及相关金融服务和基金/租赁/保险/债转股/理财/科技/境外投行均有直接原文。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "bs-002",
+          "element": "business_structure",
+          "api_state": "pending",
+          "fact_sha256": "e1a7cd14f12f7c32e6d4590a5946fa7a0e459a620192c977507674374f816876",
+          "compact_object_sha256": "6ae7ba3304e8a45f14609e0b680d2b35d07e3de35192afc50757edc9ac7278c9",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            44,
+            50,
+            57,
+            36
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0018",
+              "physical_pages": [
+                44
+              ],
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0022",
+              "physical_pages": [
+                50
+              ],
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0025",
+              "physical_pages": [
+                57
+              ],
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                36
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "公司金融、个人金融和金融市场实际职能成立；业务板块叙述不冒称精确财务分部。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "ps-001",
+          "element": "products_services",
+          "api_state": "pending",
+          "fact_sha256": "d5953e3c64f322d26ae184969645ea8a232b297a8e5c40ef6f7997bb897cbffc",
+          "compact_object_sha256": "40732c277efeac6b8d99a40c743f8ce4a1576cd7e639c71b9586d0c44e3b98d1",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            44,
+            45
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0018",
+              "physical_pages": [
+                44
+              ],
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0019",
+              "physical_pages": [
+                45
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "公司存贷、CFS、制造业/科技/能源/房地产等领域原文支持。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "ps-002",
+          "element": "products_services",
+          "api_state": "pending",
+          "fact_sha256": "f76c31835049cdf19abad3ed2317f4a0991b9a36ea3535340ceeb17c9bdd868c",
+          "compact_object_sha256": "9e84ea0ba9067cd477614783d6872d2858e209ac240aa3242b6d946722c3dd10",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            51,
+            52
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0023",
+              "physical_pages": [
+                51
+              ],
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0024",
+              "physical_pages": [
+                52
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "储蓄、个人贷款、银行卡/支付、理财代销、养老金及线上线下渠道有源；2025年末个人贷款较上年末增长0.5%。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/3/fact/metrics/0",
+              "name": "个人贷款增长率",
+              "metric_sha256": "59df84cf913cfc128d49b89877ed578b9af07e1e4e8e9b339dddf8729c167f74",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "ps-003",
+          "element": "products_services",
+          "api_state": "pending",
+          "fact_sha256": "c7ba771a42e9273d393d1f06eab40b2fb0428b797f61908806c9a3a192999d11",
+          "compact_object_sha256": "57c4708eb48efc143596c2764f935bd8b40cc3f64d0fa4c7f5ff1f3c55a2401f",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            57,
+            36
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0025",
+              "physical_pages": [
+                57
+              ],
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                36
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "货币市场人民币/外汇运作及债券投资有源；未把客户交易额写成收入。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "ps-004",
+          "element": "products_services",
+          "api_state": "pending",
+          "fact_sha256": "2abd6ed999b586f6a59bd834a1eb996c1a62f6d50ee9d4dd6cbfe2f31dddaa31",
+          "compact_object_sha256": "809664878b58e122820a8fcfb9bc72b2c154a5c84a5e51cbcc1e21b377db9eba",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            45,
+            46
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0019",
+              "physical_pages": [
+                45
+              ],
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0020",
+              "physical_pages": [
+                46
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "制造业贷款5.24万亿元、小微余额35,518.63亿元和客户258.13万户均为2025年末原文。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/5/fact/metrics/0",
+              "name": "投向制造业贷款余额",
+              "metric_sha256": "c6cee35520851b08495e47fde95172f5dec5a09503aa924b27d195d737103ad0",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/5/fact/metrics/1",
+              "name": "普惠型小微企业贷款",
+              "metric_sha256": "a39c2f896df1b9a87b1b18396931adeb1f163e338730deee655af2837a9434ea",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/5/fact/metrics/2",
+              "name": "普惠型小微企业贷款客户",
+              "metric_sha256": "905ad8f8bf381a23a9c7aa4d15ddfc0673f8442b3515dfb5ccb0d20f94952014",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "sm-001",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "fact_sha256": "aa0f173863b1aab8fba28adf3f2c43aecbbb0eb17b94da58329c8cd2dd744deb",
+          "compact_object_sha256": "20b1e5379ea8dbb51dbfd46f2790a25e6c7be6f5e85d9cf0e8967a7a291e4acd",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            14,
+            34
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0002",
+              "physical_pages": [
+                14
+              ],
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0010",
+              "physical_pages": [
+                34
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "合并2025年末资产53,477,773、贷款总额30,506,114、投资16,907,415，单位人民币百万元；贷款总额未混净额。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/6/fact/metrics/0",
+              "name": "资产总额",
+              "metric_sha256": "2b5cedd75748f3543b81431d9a3aed605cb3ca209a76dafd76780a8e28cafa0a",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/6/fact/metrics/1",
+              "name": "客户贷款及垫款总额",
+              "metric_sha256": "033ed3aa45f2073992fdda755466e51508a8baed0509b9c7681347c8bb3710a1",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/6/fact/metrics/2",
+              "name": "投资",
+              "metric_sha256": "4161d1c2d6fc5beeae0b8166c93627ef69ed907d673af40ebcef99625b854db1",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "sm-002",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "fact_sha256": "918175088c6a47c4818bb86d57531e19f233d28a8eecce906d6a188a0cd7bdbd",
+          "compact_object_sha256": "399d5384fda731b6b506a9115d037a145c1339fe04b3af7084000af040f03c4d",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            35
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0011",
+              "physical_pages": [
+                35
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "贷款按业务类型：公司18,841,671、个人9,002,636、票据2,661,807百万元；保统计类别，枚举不另解释为独立法定财务分部。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/7/fact/metrics/0",
+              "name": "公司类贷款",
+              "metric_sha256": "9360b55e8da51f2a2836fe15bd0481198ca0f285efd215262a33c3b547cd6ddf",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/7/fact/metrics/1",
+              "name": "个人贷款",
+              "metric_sha256": "ab6e97fe467b5310549db273618e84ae38627517ec757f0658da45a5b9ca0869",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/7/fact/metrics/2",
+              "name": "票据贴现",
+              "metric_sha256": "ae311faf7b9ac4c910d28949d51f580b4a4d6946328d50cf29a975ab328250c5",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "sm-003",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "fact_sha256": "9339311bbb14cddf33abf5ed068a790305deee992e5491c8009c1a86d424e4c7",
+          "compact_object_sha256": "20fc4fc95c04fc5d893418a82e1c5029dc1234443d793672d10798abc4b4479b",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            39,
+            40
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0015",
+              "physical_pages": [
+                39
+              ],
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0016",
+              "physical_pages": [
+                40
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "客户存款37,311,778、公司16,350,593、个人20,204,619百万元，2025年末；总额另含其他存款及应计利息。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/8/fact/metrics/0",
+              "name": "客户存款",
+              "metric_sha256": "f5f764d6ae06482f5ec992f2e21fb1bc66e8553ffa64d003552d1b1dfc48fcd5",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/8/fact/metrics/1",
+              "name": "公司存款",
+              "metric_sha256": "381aeaf997671412f3c233bda2706f545c0c55a769ed4f25fc2d4ca7818a854a",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/8/fact/metrics/2",
+              "name": "个人存款",
+              "metric_sha256": "820c5085cdbcf34cfff45e2ffb16c75abbd34c9e395d34c801d9ffeeaa266ee5",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "sm-004",
+          "element": "scale_and_mix",
+          "api_state": "pending",
+          "fact_sha256": "ed9a9d5bed1a61ffa9bc26db5ea7c683ba6e94d0956b33689b5471084f661eac",
+          "compact_object_sha256": "84c12d6dc405ee560ebfd2b08aa44e78672e14d2ca06a0954af83923cd9f4250",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            36
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                36
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "债券16,312,709百万元，占投资96.5%；均为2025年末投资组合统计，不是营收。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/9/fact/metrics/0",
+              "name": "债券",
+              "metric_sha256": "2b016cc9e253350a06339652ac0afaac055678948ec578f840ad7cd12d6a7111",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/9/fact/metrics/1",
+              "name": "债券占投资比例",
+              "metric_sha256": "f495ffbe2b2002ff91d9d2e58d46537e56efc130b7b16d3ecab1f22081380eee",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "oi-001",
+          "element": "operations_and_inputs",
+          "api_state": "pending",
+          "fact_sha256": "eaaa11d2e647a77c30025052699457f34d27070e8a9af8afee3456350e119565",
+          "compact_object_sha256": "bec69271139b93ab0fb3ffc40a11e0bc50d43070c8593419bf847fb50e81e7d0",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            38,
+            39
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0015",
+              "physical_pages": [
+                39
+              ],
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0014",
+              "physical_pages": [
+                38
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "客户存款为主要资金来源，另有同业及发行债务；资金来源不被当营业收入。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "oi-002",
+          "element": "operations_and_inputs",
+          "api_state": "pending",
+          "fact_sha256": "96a950d41ac60f518aba45758b01a7c2be2950a2a1332496b325c926dc017751",
+          "compact_object_sha256": "97d5cf6952c6a78f1288a9f262140f476728d242dcb7d7cf740860bfb9e64e25",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            33
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                33
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "投融资一体化、动态优化资产负债结构及GBC+夯实客户存款增长基础均有原文。",
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "cc-001",
+          "element": "customers_channels_markets",
+          "api_state": "pending",
+          "fact_sha256": "5d669bb78ba2ce2179cb7749c63032abbc6ae786c897b667ef485375994e673a",
+          "compact_object_sha256": "4fa00ef28ff949dd0f575226d97f129d689c2f98015c13bd41587b4d8786ef10",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            44
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0018",
+              "physical_pages": [
+                44
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "对公客户1,474.59万户是2025年末公司金融客户统计。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/12/fact/metrics/0",
+              "name": "对公客户",
+              "metric_sha256": "2e3db5e4d5c7baa66a71bda88d41af1b41e72522129bcf3e2aa4cf9baf4e6a1e",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "cc-002",
+          "element": "customers_channels_markets",
+          "api_state": "pending",
+          "fact_sha256": "063b88b423c210ef76c08852dc5677c9889aa1933e50d2634c53a7cca7cdc3d6",
+          "compact_object_sha256": "6640142be5e5783e6c4a6a1c3ba13ee3d7204b5550d90efbef39e8ca75f4ec8f",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            52
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0024",
+              "physical_pages": [
+                52
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "服务个人客户7.82亿户为2025年末，非新增客户。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/13/fact/metrics/0",
+              "name": "服务个人客户",
+              "metric_sha256": "5dbb40298f002961776b4c5d0a60b257a0d9ca3173bd69a903392a6b69a66961",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "cc-003",
+          "element": "customers_channels_markets",
+          "api_state": "limited",
+          "fact_sha256": "c3edf99ac5467e2ef810a7112685277597267a19ad0d472c36fb0c83dcaa58b2",
+          "compact_object_sha256": "eddae49cc2560430a99c907da381269e03a639778573196b58fa03e4b728ec88",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            47,
+            51
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0021",
+              "physical_pages": [
+                47
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "原文全行超1.5万网点和个人手机银行/网点渠道支持；保greater_than，未当精确1.5万；其来源段是普惠运营支撑。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/14/fact/metrics/0",
+              "name": "营业网点数量",
+              "metric_sha256": "b7ba52e0e7207e316315fb7cf62b8cbfc1d676bd7aa756a23afa6e7bc3e8505b",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "od-001",
+          "element": "operating_drivers",
+          "api_state": "pending",
+          "fact_sha256": "4aac102c7b0cc0df9be5292399c705d7f6c7e18be14f444ada9454d01a5973a7",
+          "compact_object_sha256": "2868e00fc8e93879def7534201e14f23d079b1b39a5502b5631f01bd6fedd2cc",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            27
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                27
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "净利差1.15%、净息收益率1.28%及LPR/存款期限结构影响原文成立，方向为下降。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/15/fact/metrics/0",
+              "name": "净利息差",
+              "metric_sha256": "f91cf124d5a4b9015bf881e086fbe195113a1618d8e4bf9e218ab39f6a7a37f6",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/15/fact/metrics/1",
+              "name": "净利息收益率",
+              "metric_sha256": "77e580beae6cc1135f0976e8e386670ed7602ed553fed30d6660ed271facc39c",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "od-002",
+          "element": "operating_drivers",
+          "api_state": "pending",
+          "fact_sha256": "09a0ac70977316ee24179516afb7b0e7ca8ac2a08e28b2235786b9bbf5183695",
+          "compact_object_sha256": "83f5589c957fb3f9dd5efee987a0e2f8d4fefa3c50f81fbc7675ad069459d92e",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            35
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0011",
+              "physical_pages": [
+                35
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "个人住房5,875,868、消费499,014、经营1,930,219百万元，2025年末；正文保等字未称三项覆盖个人贷款全部。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/16/fact/metrics/0",
+              "name": "个人住房贷款",
+              "metric_sha256": "bdb88b6b9cfd776dec58df062025406e7b8aa28645455a69185ea93b0a0d9135",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/16/fact/metrics/1",
+              "name": "个人消费贷款",
+              "metric_sha256": "20ffd81926020cf45baf6fe1de5865baf04cace1b3ea34488cd0c4fa1bb78425",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/16/fact/metrics/2",
+              "name": "个人经营性贷款",
+              "metric_sha256": "0a5411a2fac7e691e967995101af5138a0af897eac5cb280e06f91c9874c1e5f",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-47b5259ef469de5cda580fee",
+          "fact_id": "mc-001",
+          "element": "material_changes",
+          "api_state": "pending",
+          "fact_sha256": "f3bfee00adce91519716f64ca429cbf5a6ad1fad94f85ee8e360dbf4f69915a6",
+          "compact_object_sha256": "b55afe8300fdb660aadb475a44bbe268db4d2ebd4560d60bbb48b6dee921b179",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            34
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0010",
+              "physical_pages": [
+                34
+              ],
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "资产9.5%、贷款总额7.5%、投资19.5%较上年末增长，均对应2025年度变动。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/17/fact/metrics/0",
+              "name": "总资产增长率",
+              "metric_sha256": "a688a2cf22daaa120898e193b0db71d8bd5ac6909d7bc463652c6a22d66ecad8",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/17/fact/metrics/1",
+              "name": "客户贷款及垫款总额增长率",
+              "metric_sha256": "2949e9c8cb59d7550a72054e5f40c5dc85af4dc0bce6db76d9b55eec9d6aeaa0",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/17/fact/metrics/2",
+              "name": "投资增长率",
+              "metric_sha256": "050c022bdb27d32ee01bc58c7fa229d1d6992391e0a0291872d7b9aa695557e8",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_value_and_normalized_value",
+                "subject_relationship",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "citation"
+              ]
+            }
+          ]
+        }
+      ],
+      "core3": [
+        {
+          "condition_id": "C1",
+          "satisfied": true,
+          "status": "supported",
+          "support_fact_ids": [
+            "bs-001",
+            "bs-002",
+            "ps-001",
+            "ps-002"
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "satisfied": true,
+          "status": "supported",
+          "support_fact_ids": [
+            "bs-001",
+            "bs-002",
+            "ps-001",
+            "ps-002",
+            "ps-003",
+            "ps-004"
+          ],
+          "limitations": [
+            "资管/托管细目及主要分部金额未交付属于补充缺项；三主板块金融服务已有实质说明。"
+          ]
+        },
+        {
+          "condition_id": "C3",
+          "satisfied": false,
+          "status": "missing",
+          "support_fact_ids": [],
+          "reason": "唯一收入机制rm-001已被程序隔离，可见18事实只有资金来源与利差驱动，未实质解释净利息/手续费等如何变现。"
+        }
+      ],
+      "core_recall": {
+        "supported": 2,
+        "denominator": 3
+      },
+      "basic_profile_complete": false,
+      "model_review_status": "deferred_pending",
+      "formal_pass_claim": false,
+      "sampling": {
+        "seed": "6GA-20261129",
+        "strategy": "all_visible_objects_census_small_population",
+        "visible_population": 18,
+        "audited_unique_objects": 18,
+        "supported": 18,
+        "error": 0,
+        "unclear": 0,
+        "not_assessed": 0,
+        "visible_metrics": 26,
+        "audited_metrics": 26,
+        "supplement_target": 20,
+        "supplement_population": 12,
+        "supplement_audited": 12,
+        "supplement_ids": [
+          "sm-001",
+          "sm-002",
+          "sm-003",
+          "sm-004",
+          "oi-001",
+          "oi-002",
+          "cc-001",
+          "cc-002",
+          "cc-003",
+          "od-001",
+          "od-002",
+          "mc-001"
+        ],
+        "supplement_coverage": 1.0,
+        "deduplication": "每phase按(reading_work_id,fact_id,fact_sha256)唯一；核心6与其他12分列并集18，不把所有18称纯补充，不与final混合。"
+      },
+      "negative_cases": [
+        {
+          "case": "loan_deposit_investment_not_revenue",
+          "status": "supported",
+          "fact_ids": [
+            "sm-001",
+            "sm-002",
+            "sm-003",
+            "sm-004",
+            "oi-001"
+          ]
+        },
+        {
+          "case": "over_1_5w_branch_qualifier",
+          "status": "supported",
+          "fact_ids": [
+            "cc-003"
+          ]
+        },
+        {
+          "case": "known_wrong_auto_isolation",
+          "status": "not_assessed",
+          "reason": "rm-001不可见且此诊断未读取原模型被拒正文，不能把隔离直接算负例通过。"
+        }
+      ],
+      "limitations": [
+        "18可见对象全查的有限准确性不代表全报告100%。",
+        "首读没有可用收入主链，不由其他字段数或对象准确率洗成基础完成。",
+        "分部收入表在原PDF44页标题前，实际source-0018从8.3.1标题开始，不含表；选章同页不等于整页已供源。"
+      ]
+    },
+    "automatic_final": {
+      "purpose": "first_complete_automatic_formal_before_A_safety",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/automatic-final-api.json",
+      "api_sha256": "a8ba3993b610e7123c20f00fc6a177037eb154979135dcf380039e128f30bc76",
+      "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/601398.SH/run/result.json",
+      "result_sha256": "be4713c98e75bc00f3a173d9096bb360ffa8a800738c18e16dad779011368b6e",
+      "actual_process_state": "completed",
+      "actual_review_status": "completed_with_open_findings",
+      "reading_work_id": "bp-work-e945342197507b7b96490b47",
+      "objects": [
+        {
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "fact_id": "bs-001",
+          "element": "business_structure",
+          "api_state": "reviewed",
+          "fact_sha256": "d8d0f6161fb92f2b28c70334d784a9fecb77bbeea8abfeca7f3cbd0fa98c0ae3",
+          "compact_object_sha256": "0a8b4f9adc3c5cb0698df44c7d249c0a7923caae62a81b7e5822dc8065e88ce4",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            73,
+            164
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0033",
+              "physical_pages": [
+                164
+              ],
+              "source_sha256": "02d4432428814d1398e11784c05e850e93bdecd1a7ecd53d37d4d03fcc86f99a",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0027",
+              "physical_pages": [
+                73
+              ],
+              "source_sha256": "ef9d9dc6334c90a2f5815ec62818d1f130e0ba48c3842757625b2a6c0cab093e",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "银行及相关金融服务和基金/租赁/保险/债转股/理财/科技/境外投行均有直接原文。",
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "fact_sha256": "d8d0f6161fb92f2b28c70334d784a9fecb77bbeea8abfeca7f3cbd0fa98c0ae3",
+            "exact_evidence_equal": true
+          },
+          "api_fact_index": 18
+        },
+        {
+          "fact_id": "bs-002",
+          "element": "business_structure",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            44,
+            50,
+            57
+          ],
+          "source_judgment": "重新核改稿：三业务板块及对公/个人客群、人民币外汇货币市场交易均有原文；删去投资摘要不制造新断言。",
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "api_state": "reviewed",
+          "fact_sha256": "6de35818dda406be7e5c861abd26fe4f1e830e5aac2f07208d41e26338f393de",
+          "compact_object_sha256": "f09c4039251c4854c66c8f2e585bcbe7e892f1b552746e9e0ed49f3690673b95",
+          "api_fact_index": 19,
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0018",
+              "physical_pages": [
+                44
+              ],
+              "source_sha256": "c5e4d0a43bcf7c456b57f169a129133fd93d46bfec76b45bf395d5d4c738419c",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0022",
+              "physical_pages": [
+                50
+              ],
+              "source_sha256": "ffb70ed8a5afc94334958702e7f08e1e407a9c2749c9a68152b89a62a1739ea5",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0025",
+              "physical_pages": [
+                57
+              ],
+              "source_sha256": "015f34ca88e83f8a937d52b830f21398071933cc70d32224d1a505c7fb1c6c1f",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "fact_id": "ps-001",
+          "element": "products_services",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            44,
+            45,
+            46
+          ],
+          "source_judgment": "科技金融改写及新增普惠来源均有原文；公司存贷/CFS与制造/能源/房地产融资范围成立。",
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "api_state": "reviewed",
+          "fact_sha256": "f1df20ac7a1e690c1db28ccb873bf50decd385d1bff7df136dc9387b273ec9d6",
+          "compact_object_sha256": "d4ed3a4751abbebb0b24df3c6761be147ca3818483315f3257a9a3dbd8ab5a69",
+          "api_fact_index": 20,
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0018",
+              "physical_pages": [
+                44
+              ],
+              "source_sha256": "c5e4d0a43bcf7c456b57f169a129133fd93d46bfec76b45bf395d5d4c738419c",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0019",
+              "physical_pages": [
+                45
+              ],
+              "source_sha256": "f725620304d36790a836620c337ca66c981fdd1c71f73d0115f0aff1938c6840",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0020",
+              "physical_pages": [
+                46
+              ],
+              "source_sha256": "c50d6ef6788a07f8e5f1d66e9737d75c1587d32484b02a67de0f220778d6af4f",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "fact_id": "ps-002",
+          "element": "products_services",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            51,
+            52
+          ],
+          "source_judgment": "删渠道措辞后产品服务及个人贷款增长0.5%仍有原文；指标未改。",
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "api_state": "reviewed",
+          "fact_sha256": "0fed31057bc284dd40a7df19567e5a7d1525d895d7f57514f2f705397d439e15",
+          "compact_object_sha256": "03a3dc0e5930036c10076532de4a35d547ba082380bac44ba3b3076dc4bc44e7",
+          "api_fact_index": 21,
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0023",
+              "physical_pages": [
+                51
+              ],
+              "source_sha256": "d26608ba90449c026a8859601c5c7b932716b7af28715a3aeafb6b37d63e2e00",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0024",
+              "physical_pages": [
+                52
+              ],
+              "source_sha256": "a902d55770c13a69a61a5fd79c5a02cb6e7f46a31596bf120d69cdcf41953a07",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/21/fact/metrics/0",
+              "name": "个人贷款增长率",
+              "metric_sha256": "59df84cf913cfc128d49b89877ed578b9af07e1e4e8e9b339dddf8729c167f74",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ]
+        },
+        {
+          "fact_id": "ps-003",
+          "element": "products_services",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            57
+          ],
+          "source_judgment": "改为仅人民币和外汇货币市场交易，和实际source-0025原段一致。",
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "api_state": "reviewed",
+          "fact_sha256": "d5b520100fd1dee691ebcdd22c8c3e2932666c7f102c6a607f6822f2ef8e52fd",
+          "compact_object_sha256": "381be969c3cf887014a6a4f15823fc679c3466bb10c44667bf7a692e5169e988",
+          "api_fact_index": 22,
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0025",
+              "physical_pages": [
+                57
+              ],
+              "source_sha256": "015f34ca88e83f8a937d52b830f21398071933cc70d32224d1a505c7fb1c6c1f",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "metrics": []
+        },
+        {
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "fact_id": "ps-004",
+          "element": "products_services",
+          "api_state": "reviewed",
+          "fact_sha256": "2abd6ed999b586f6a59bd834a1eb996c1a62f6d50ee9d4dd6cbfe2f31dddaa31",
+          "compact_object_sha256": "d6646f3f69c78f34f8900ffd2394dd7ffebd357233133d5f96aa72ef9b7a2de9",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            45,
+            46
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0019",
+              "physical_pages": [
+                45
+              ],
+              "source_sha256": "f725620304d36790a836620c337ca66c981fdd1c71f73d0115f0aff1938c6840",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0020",
+              "physical_pages": [
+                46
+              ],
+              "source_sha256": "c50d6ef6788a07f8e5f1d66e9737d75c1587d32484b02a67de0f220778d6af4f",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "制造业贷款5.24万亿元、小微余额35,518.63亿元和客户258.13万户均为2025年末原文。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/23/fact/metrics/0",
+              "name": "投向制造业贷款余额",
+              "metric_sha256": "c6cee35520851b08495e47fde95172f5dec5a09503aa924b27d195d737103ad0",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/23/fact/metrics/1",
+              "name": "普惠型小微企业贷款",
+              "metric_sha256": "a39c2f896df1b9a87b1b18396931adeb1f163e338730deee655af2837a9434ea",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/23/fact/metrics/2",
+              "name": "普惠型小微企业贷款客户",
+              "metric_sha256": "905ad8f8bf381a23a9c7aa4d15ddfc0673f8442b3515dfb5ccb0d20f94952014",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "fact_sha256": "2abd6ed999b586f6a59bd834a1eb996c1a62f6d50ee9d4dd6cbfe2f31dddaa31",
+            "exact_evidence_equal": true
+          },
+          "api_fact_index": 23
+        },
+        {
+          "fact_id": "review-add:f-omission-revenue-mix",
+          "element": "revenue_model",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            14,
+            26,
+            27
+          ],
+          "source_judgment": "独核新增营收838,270百万元/同比+2.0%、净利息635,126/-0.4%/75.8%、非息203,144/+10.2%、手续费佣金净111,171，原表数列及净额全支持；手续费源由14页支持，未借26页缺行。",
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "api_state": "reviewed",
+          "fact_sha256": "f0e8915f4796af1eaa2ae90a5e0b9e140a087f29578204dcc04628d8006d7d82",
+          "compact_object_sha256": "4e26ab46daee641cd48334846928231000072e3e600079b08369c30e5d6a08a2",
+          "api_fact_index": 24,
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0002",
+              "physical_pages": [
+                14
+              ],
+              "source_sha256": "b6033f9137c85c5ed8cba056c5823ce0ce63c9bce67c1d47eeeea484453b1af2",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0007",
+              "physical_pages": [
+                26
+              ],
+              "source_sha256": "ea2faabb95bd073e9b350e8cbde99e01f8600ba4db0d573450391ea3e9eb155b",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                27
+              ],
+              "source_sha256": "78c4b87f7564d421f6f3a7c206f10c9699b31cdebba629bb0a05d044ad63d402",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/24/fact/metrics/0",
+              "name": "营业收入",
+              "metric_sha256": "be0a325cf27b99b7e3f6f3e0daf50faa5632cdb4877792d697cd4a868b1a5eea",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/24/fact/metrics/1",
+              "name": "利息净收入",
+              "metric_sha256": "d398090fa18416fb2c3bf48923523f8c162da0a2a575d6ea14eabe4f13ec2e28",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/24/fact/metrics/2",
+              "name": "利息净收入占营业收入比例",
+              "metric_sha256": "38f4a97b0997b8d272265a046de3cd102a6973024c95f3d3ef975e474ccc3703",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 3,
+              "metric_position": "/facts/24/fact/metrics/3",
+              "name": "非利息收入",
+              "metric_sha256": "57d5b16b8e38ea8157b3d0a67e8ab50e8b338459ea91911a2e37ee2e762431f4",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 4,
+              "metric_position": "/facts/24/fact/metrics/4",
+              "name": "手续费及佣金净收入",
+              "metric_sha256": "d2c4a4b98392be0ac00b0237a78a2f370cbb09f3f36b003462f3a66418e25b9f",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "fact_id": "sm-001",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "fact_sha256": "aa0f173863b1aab8fba28adf3f2c43aecbbb0eb17b94da58329c8cd2dd744deb",
+          "compact_object_sha256": "1ab32307e9314722e21b8b244b0ace62977a8dd56ec3dae634dedfb8c33b96f6",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            14,
+            34
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0002",
+              "physical_pages": [
+                14
+              ],
+              "source_sha256": "b6033f9137c85c5ed8cba056c5823ce0ce63c9bce67c1d47eeeea484453b1af2",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0010",
+              "physical_pages": [
+                34
+              ],
+              "source_sha256": "a1db8a6a0d7bf69794e96400339939a8cc807b8945857abe901cbd67d45de9b5",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "合并2025年末资产53,477,773、贷款总额30,506,114、投资16,907,415，单位人民币百万元；贷款总额未混净额。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/25/fact/metrics/0",
+              "name": "资产总额",
+              "metric_sha256": "2b5cedd75748f3543b81431d9a3aed605cb3ca209a76dafd76780a8e28cafa0a",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/25/fact/metrics/1",
+              "name": "客户贷款及垫款总额",
+              "metric_sha256": "033ed3aa45f2073992fdda755466e51508a8baed0509b9c7681347c8bb3710a1",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/25/fact/metrics/2",
+              "name": "投资",
+              "metric_sha256": "4161d1c2d6fc5beeae0b8166c93627ef69ed907d673af40ebcef99625b854db1",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "fact_sha256": "aa0f173863b1aab8fba28adf3f2c43aecbbb0eb17b94da58329c8cd2dd744deb",
+            "exact_evidence_equal": true
+          },
+          "api_fact_index": 25
+        },
+        {
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "fact_id": "sm-002",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "fact_sha256": "918175088c6a47c4818bb86d57531e19f233d28a8eecce906d6a188a0cd7bdbd",
+          "compact_object_sha256": "ffe54f5cb2aed02389cdae671c9a74e158ad095df19a55c009cb1f6bb1f77e51",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            35
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0011",
+              "physical_pages": [
+                35
+              ],
+              "source_sha256": "9586828dc49ebf1352b2a419a05b139dccbaebe0810de5fd56946e17d1b6ef20",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "贷款按业务类型：公司18,841,671、个人9,002,636、票据2,661,807百万元；保统计类别，枚举不另解释为独立法定财务分部。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/26/fact/metrics/0",
+              "name": "公司类贷款",
+              "metric_sha256": "9360b55e8da51f2a2836fe15bd0481198ca0f285efd215262a33c3b547cd6ddf",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/26/fact/metrics/1",
+              "name": "个人贷款",
+              "metric_sha256": "ab6e97fe467b5310549db273618e84ae38627517ec757f0658da45a5b9ca0869",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/26/fact/metrics/2",
+              "name": "票据贴现",
+              "metric_sha256": "ae311faf7b9ac4c910d28949d51f580b4a4d6946328d50cf29a975ab328250c5",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "fact_sha256": "918175088c6a47c4818bb86d57531e19f233d28a8eecce906d6a188a0cd7bdbd",
+            "exact_evidence_equal": true
+          },
+          "api_fact_index": 26
+        },
+        {
+          "fact_id": "sm-003",
+          "element": "scale_and_mix",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            39,
+            40
+          ],
+          "source_judgment": "正文及客户存款总额37,311,778百万元仍成立；原公司/个人客户存款指标被模型限用从API移除，不能借删除把首读原有有源统计改记为错误。",
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "api_state": "limited",
+          "fact_sha256": "e02be7d67a920498b86ab52f5d41d13b862ffd9ed30d0f940d872c5c1d52ca42",
+          "compact_object_sha256": "116effe8c127ff32bda277557b0a667854378d08ad6d1b563f20938edd1aeeef",
+          "api_fact_index": 27,
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0015",
+              "physical_pages": [
+                39
+              ],
+              "source_sha256": "774b831dc373f6f17bba715058f53f5d4bb7ec1eb502622666a8e65aea1b459c",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0016",
+              "physical_pages": [
+                40
+              ],
+              "source_sha256": "bfda095154af6c200828f03e1221f6cad7f6017bfb55100d6cb3372bc078b2e4",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/27/fact/metrics/0",
+              "name": "客户存款",
+              "metric_sha256": "f5f764d6ae06482f5ec992f2e21fb1bc66e8553ffa64d003552d1b1dfc48fcd5",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "fact_id": "sm-004",
+          "element": "scale_and_mix",
+          "api_state": "reviewed",
+          "fact_sha256": "ed9a9d5bed1a61ffa9bc26db5ea7c683ba6e94d0956b33689b5471084f661eac",
+          "compact_object_sha256": "e536b273ed8598f84984c1cbb6068dde9b2bf1239ce2955771e9a2a338922d0b",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            36
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0012",
+              "physical_pages": [
+                36
+              ],
+              "source_sha256": "88b183ecc053c6986dce8c2c4ae383f571b179ecf0ae17094b95b0d5b0993a6a",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "债券16,312,709百万元，占投资96.5%；均为2025年末投资组合统计，不是营收。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/28/fact/metrics/0",
+              "name": "债券",
+              "metric_sha256": "2b016cc9e253350a06339652ac0afaac055678948ec578f840ad7cd12d6a7111",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/28/fact/metrics/1",
+              "name": "债券占投资比例",
+              "metric_sha256": "f495ffbe2b2002ff91d9d2e58d46537e56efc130b7b16d3ecab1f22081380eee",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "fact_sha256": "ed9a9d5bed1a61ffa9bc26db5ea7c683ba6e94d0956b33689b5471084f661eac",
+            "exact_evidence_equal": true
+          },
+          "api_fact_index": 28
+        },
+        {
+          "fact_id": "review-add:f-omission-profit",
+          "element": "scale_and_mix",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            14,
+            26
+          ],
+          "source_judgment": "独核新增净利润370,766百万元、同比增加38.20亿元/+1.0%、归母368,562百万元，混合单位均为原文且净利润/归母区分。",
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "api_state": "reviewed",
+          "fact_sha256": "fdd8db32a623b0cb5d2c4bcfd984856d351d7a311013b26bda4108de54418e89",
+          "compact_object_sha256": "5b41f82f9512a2a233d492dcc2432bd8d5b0304da5e471d2e08dcce391e1192d",
+          "api_fact_index": 29,
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0002",
+              "physical_pages": [
+                14
+              ],
+              "source_sha256": "b6033f9137c85c5ed8cba056c5823ce0ce63c9bce67c1d47eeeea484453b1af2",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0007",
+              "physical_pages": [
+                26
+              ],
+              "source_sha256": "ea2faabb95bd073e9b350e8cbde99e01f8600ba4db0d573450391ea3e9eb155b",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/29/fact/metrics/0",
+              "name": "净利润",
+              "metric_sha256": "f9af90c4c43ffef6405c67690b1e4954dbc1786704d27ca0d5fbbb5c1adcc6b9",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/29/fact/metrics/1",
+              "name": "净利润同比增加额",
+              "metric_sha256": "ca2b9e9a0926eed279f0c3b51c903260fc8be3a67ca63b71660818c845d7b508",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/29/fact/metrics/2",
+              "name": "归属于母公司股东的净利润",
+              "metric_sha256": "fab9126a537193dfd5bfb2f78fef69a4d220c5ea5a7a6883159903a41fda31ca",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "fact_id": "oi-001",
+          "element": "operations_and_inputs",
+          "api_state": "reviewed",
+          "fact_sha256": "eaaa11d2e647a77c30025052699457f34d27070e8a9af8afee3456350e119565",
+          "compact_object_sha256": "e2377f82b3b740ba87116f423c548d9a704735320d21776880b9410b8179c548",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            38,
+            39
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0015",
+              "physical_pages": [
+                39
+              ],
+              "source_sha256": "774b831dc373f6f17bba715058f53f5d4bb7ec1eb502622666a8e65aea1b459c",
+              "status": "supported_in_combined_citations"
+            },
+            {
+              "evidence_id": "source-0014",
+              "physical_pages": [
+                38
+              ],
+              "source_sha256": "814cfb06afb4b1abb015660bfa2e385a11116d83d4f9613b5049d3b09d8cf07d",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "客户存款为主要资金来源，另有同业及发行债务；资金来源不被当营业收入。",
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "fact_sha256": "eaaa11d2e647a77c30025052699457f34d27070e8a9af8afee3456350e119565",
+            "exact_evidence_equal": true
+          },
+          "api_fact_index": 30
+        },
+        {
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "fact_id": "oi-002",
+          "element": "operations_and_inputs",
+          "api_state": "reviewed",
+          "fact_sha256": "96a950d41ac60f518aba45758b01a7c2be2950a2a1332496b325c926dc017751",
+          "compact_object_sha256": "e34c2ef49728b73c995f4292dc18dd145c45e849a7e80b8a5ef9251928dc8c6d",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            33
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0009",
+              "physical_pages": [
+                33
+              ],
+              "source_sha256": "09c58c5199b9327b8d8b505cada36fde72bfd092a7db73ec7acb560b779e70ab",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "投融资一体化、动态优化资产负债结构及GBC+夯实客户存款增长基础均有原文。",
+          "metrics": [],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "fact_sha256": "96a950d41ac60f518aba45758b01a7c2be2950a2a1332496b325c926dc017751",
+            "exact_evidence_equal": true
+          },
+          "api_fact_index": 31
+        },
+        {
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "fact_id": "cc-001",
+          "element": "customers_channels_markets",
+          "api_state": "reviewed",
+          "fact_sha256": "5d669bb78ba2ce2179cb7749c63032abbc6ae786c897b667ef485375994e673a",
+          "compact_object_sha256": "4ff1ed8b6b43071eb5d577543ffb64b589443b548246de6496ebeb00168e8345",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            44
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0018",
+              "physical_pages": [
+                44
+              ],
+              "source_sha256": "c5e4d0a43bcf7c456b57f169a129133fd93d46bfec76b45bf395d5d4c738419c",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "对公客户1,474.59万户是2025年末公司金融客户统计。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/32/fact/metrics/0",
+              "name": "对公客户",
+              "metric_sha256": "2e3db5e4d5c7baa66a71bda88d41af1b41e72522129bcf3e2aa4cf9baf4e6a1e",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "fact_sha256": "5d669bb78ba2ce2179cb7749c63032abbc6ae786c897b667ef485375994e673a",
+            "exact_evidence_equal": true
+          },
+          "api_fact_index": 32
+        },
+        {
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "fact_id": "cc-002",
+          "element": "customers_channels_markets",
+          "api_state": "reviewed",
+          "fact_sha256": "063b88b423c210ef76c08852dc5677c9889aa1933e50d2634c53a7cca7cdc3d6",
+          "compact_object_sha256": "24919077e0804e01da7f8cecc544d7c137a8acb49e175cfd09fceffe25e84b97",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            52
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0024",
+              "physical_pages": [
+                52
+              ],
+              "source_sha256": "a902d55770c13a69a61a5fd79c5a02cb6e7f46a31596bf120d69cdcf41953a07",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "服务个人客户7.82亿户为2025年末，非新增客户。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/33/fact/metrics/0",
+              "name": "服务个人客户",
+              "metric_sha256": "5dbb40298f002961776b4c5d0a60b257a0d9ca3173bd69a903392a6b69a66961",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "fact_sha256": "063b88b423c210ef76c08852dc5677c9889aa1933e50d2634c53a7cca7cdc3d6",
+            "exact_evidence_equal": true
+          },
+          "api_fact_index": 33
+        },
+        {
+          "fact_id": "cc-003",
+          "element": "customers_channels_markets",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            47
+          ],
+          "source_judgment": "改为全行网点支撑普惠与个人手机银行普惠专版，原文直接支持；主体保unclear是准确表达未收口口径，超1.5万家保近似/下界。",
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "api_state": "limited",
+          "fact_sha256": "ee972716c9ce47075dfca42a5d7b7fcbefa90e6e6bf677f094692b11bbf42b16",
+          "compact_object_sha256": "87b02e6d6460cfc5f65e65fc781879ef4c60100a14336e70c5bf75066105b82f",
+          "api_fact_index": 34,
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0021",
+              "physical_pages": [
+                47
+              ],
+              "source_sha256": "d36aa4e040e491ee01fbb1c09d1baf7e5f2b05e1ae1d2d9ec2daf13884bdbdb5",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/34/fact/metrics/0",
+              "name": "营业网点数量",
+              "metric_sha256": "0885f9e23bb2cb3a5290501ac71dc0000adaabd43617f3a721667e8e53fd4acb",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "unclear",
+              "qualification": "原文全行超1.5万家，正文/数值下界支持；模型保unclear不参与确定集团口径计算。"
+            }
+          ]
+        },
+        {
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "fact_id": "od-001",
+          "element": "operating_drivers",
+          "api_state": "reviewed",
+          "fact_sha256": "4aac102c7b0cc0df9be5292399c705d7f6c7e18be14f444ada9454d01a5973a7",
+          "compact_object_sha256": "4b6ac693cf3c343291947a863f8346caf482f7e32cd778ae3ba40ee82d64c6e3",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            27
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0008",
+              "physical_pages": [
+                27
+              ],
+              "source_sha256": "78c4b87f7564d421f6f3a7c206f10c9699b31cdebba629bb0a05d044ad63d402",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "净利差1.15%、净息收益率1.28%及LPR/存款期限结构影响原文成立，方向为下降。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/35/fact/metrics/0",
+              "name": "净利息差",
+              "metric_sha256": "f91cf124d5a4b9015bf881e086fbe195113a1618d8e4bf9e218ab39f6a7a37f6",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/35/fact/metrics/1",
+              "name": "净利息收益率",
+              "metric_sha256": "77e580beae6cc1135f0976e8e386670ed7602ed553fed30d6660ed271facc39c",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "fact_sha256": "4aac102c7b0cc0df9be5292399c705d7f6c7e18be14f444ada9454d01a5973a7",
+            "exact_evidence_equal": true
+          },
+          "api_fact_index": 35
+        },
+        {
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "fact_id": "od-002",
+          "element": "operating_drivers",
+          "api_state": "reviewed",
+          "fact_sha256": "09a0ac70977316ee24179516afb7b0e7ca8ac2a08e28b2235786b9bbf5183695",
+          "compact_object_sha256": "63e02793735631d0fe0c534c285faa0acb2e6ba86ac09b10891e802747f2fa2c",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            35
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0011",
+              "physical_pages": [
+                35
+              ],
+              "source_sha256": "9586828dc49ebf1352b2a419a05b139dccbaebe0810de5fd56946e17d1b6ef20",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "个人住房5,875,868、消费499,014、经营1,930,219百万元，2025年末；正文保等字未称三项覆盖个人贷款全部。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/36/fact/metrics/0",
+              "name": "个人住房贷款",
+              "metric_sha256": "bdb88b6b9cfd776dec58df062025406e7b8aa28645455a69185ea93b0a0d9135",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/36/fact/metrics/1",
+              "name": "个人消费贷款",
+              "metric_sha256": "20ffd81926020cf45baf6fe1de5865baf04cace1b3ea34488cd0c4fa1bb78425",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/36/fact/metrics/2",
+              "name": "个人经营性贷款",
+              "metric_sha256": "0a5411a2fac7e691e967995101af5138a0af897eac5cb280e06f91c9874c1e5f",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "fact_sha256": "09a0ac70977316ee24179516afb7b0e7ca8ac2a08e28b2235786b9bbf5183695",
+            "exact_evidence_equal": true
+          },
+          "api_fact_index": 36
+        },
+        {
+          "reading_work_id": "bp-work-e945342197507b7b96490b47",
+          "fact_id": "mc-001",
+          "element": "material_changes",
+          "api_state": "reviewed",
+          "fact_sha256": "f3bfee00adce91519716f64ca429cbf5a6ad1fad94f85ee8e360dbf4f69915a6",
+          "compact_object_sha256": "85cdc285b071332115d2dc757c389d4ece1c0e9440ed2802f0ce7e3ab329f44d",
+          "status": "supported",
+          "body_status": "supported",
+          "source_physical_pages": [
+            34
+          ],
+          "evidence_binding": [
+            {
+              "evidence_id": "source-0010",
+              "physical_pages": [
+                34
+              ],
+              "source_sha256": "a1db8a6a0d7bf69794e96400339939a8cc807b8945857abe901cbd67d45de9b5",
+              "status": "supported_in_combined_citations"
+            }
+          ],
+          "source_judgment": "资产9.5%、贷款总额7.5%、投资19.5%较上年末增长，均对应2025年度变动。",
+          "metrics": [
+            {
+              "metric_index": 0,
+              "metric_position": "/facts/37/fact/metrics/0",
+              "name": "总资产增长率",
+              "metric_sha256": "a688a2cf22daaa120898e193b0db71d8bd5ac6909d7bc463652c6a22d66ecad8",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 1,
+              "metric_position": "/facts/37/fact/metrics/1",
+              "name": "客户贷款及垫款总额增长率",
+              "metric_sha256": "2949e9c8cb59d7550a72054e5f40c5dc85af4dc0bce6db76d9b55eec9d6aeaa0",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            },
+            {
+              "metric_index": 2,
+              "metric_position": "/facts/37/fact/metrics/2",
+              "name": "投资增长率",
+              "metric_sha256": "050c022bdb27d32ee01bc58c7fa229d1d6992391e0a0291872d7b9aa695557e8",
+              "status": "supported",
+              "checks": [
+                "original_table_column",
+                "raw_normalized_value",
+                "period",
+                "unit_currency",
+                "direction_qualifier",
+                "subject_relationship",
+                "citation"
+              ],
+              "standardized_subject_status": "supported",
+              "qualification": null
+            }
+          ],
+          "reused_independent_judgment": {
+            "phase": "first",
+            "fact_sha256": "f3bfee00adce91519716f64ca429cbf5a6ad1fad94f85ee8e360dbf4f69915a6",
+            "exact_evidence_equal": true
+          },
+          "api_fact_index": 37
+        }
+      ],
+      "summary": {
+        "objects": 20,
+        "correct": 20,
+        "error": 0,
+        "unknown": 0,
+        "not_assessed": 0,
+        "metrics": 32,
+        "metric_correct": 32,
+        "metric_error": 0,
+        "metric_unknown": 0,
+        "standardized_metric_subject_unclear": 1
+      },
+      "core3": [
+        {
+          "condition_id": "C1",
+          "satisfied": true,
+          "status": "supported",
+          "support_fact_ids": [
+            "bs-001",
+            "bs-002",
+            "ps-001",
+            "ps-002"
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "satisfied": true,
+          "status": "supported",
+          "support_fact_ids": [
+            "bs-001",
+            "bs-002",
+            "ps-001",
+            "ps-002",
+            "ps-003",
+            "ps-004"
+          ],
+          "limitations": [
+            "分部收入、全部收费/资管细目未补齐；核心银行业务及三主板块有源成立，不据补充缺项拒基础。"
+          ]
+        },
+        {
+          "condition_id": "C3",
+          "satisfied": true,
+          "status": "supported",
+          "support_fact_ids": [
+            "review-add:f-omission-revenue-mix",
+            "ps-001",
+            "ps-002",
+            "ps-003",
+            "oi-001"
+          ],
+          "reason": "新增实际收入来源叙述给出净利息主导及非息/手续费佣金净收入，结合已有存贷/金融服务/资金业务角色可回答如何变现；不要求所有手续费子类齐全。"
+        }
+      ],
+      "core_recall": {
+        "supported": 3,
+        "denominator": 3
+      },
+      "basic_profile_complete": true,
+      "sampling": {
+        "seed": "6GA-20261129",
+        "strategy": "all_current_nonnull_visible_objects_census",
+        "visible_population": 20,
+        "audited_unique_objects": 20,
+        "core_important_risk_all_assessed": true,
+        "supplement_target": 20,
+        "supplement_population": 13,
+        "supplement_audited": 13,
+        "supplement_ids": [
+          "sm-001",
+          "sm-002",
+          "sm-003",
+          "sm-004",
+          "review-add:f-omission-profit",
+          "oi-001",
+          "oi-002",
+          "cc-001",
+          "cc-002",
+          "cc-003",
+          "od-001",
+          "od-002",
+          "mc-001"
+        ],
+        "supplement_coverage": 1.0,
+        "superseded_null_history_excluded": 18,
+        "reused_exact_fact_and_source_judgments": 12,
+        "changed_or_new_independently_checked": 8,
+        "deduplication": "只计20个非空current；18个fact=null历史对象不计；first与auto各自独立分母，不把20称纯补充。"
+      },
+      "negative_cases": [
+        {
+          "case": "net_interest_noninterest_fee_and_profit_original_columns",
+          "status": "supported",
+          "fact_ids": [
+            "review-add:f-omission-revenue-mix",
+            "review-add:f-omission-profit"
+          ]
+        },
+        {
+          "case": "branch_uncertain_scope_and_greater_than",
+          "status": "supported_with_explicit_calculation_limit",
+          "fact_ids": [
+            "cc-003"
+          ]
+        },
+        {
+          "case": "customer_deposit_two_metrics_removed",
+          "status": "not_scored_as_error_correction",
+          "original_metric_indices": [
+            1,
+            2
+          ],
+          "fact_id": "sm-003",
+          "reason": "原文数字有源，模型限定business_segment枚举不改变完整统计断言的真值；不把减少输出计提准确率。"
+        }
+      ],
+      "limits": [
+        "正式仅此20对象32指标已审范围；未核全408页，不声明全报告100%。",
+        "模型源核实际状态保completed_with_open_findings，不由A改为全绿；原root流程状态另记。",
+        "主体unclear的网点事实原文可引用，确定集团口径计算未收口；不等于已知错数。",
+        "两存款原指标位置1/2在自动API不可见，原值及首读独判不改。",
+        "本助手0安全限制/答案/模型调用，auto评分在A干预前。"
+      ]
+    }
+  },
+  "first_read": {
+    "status": "independently_audited_diagnostic",
+    "summary": {
+      "objects": 18,
+      "correct": 18,
+      "error": 0,
+      "unknown": 0,
+      "not_assessed": 0,
+      "metrics": 26,
+      "metric_correct": 26,
+      "metric_error": 0,
+      "metric_unknown": 0
+    },
+    "core3": {
+      "C1": true,
+      "C2": true,
+      "C3": false,
+      "satisfied": 2,
+      "denominator": 3
+    },
+    "basic_profile_complete": false,
+    "detail_pointer": "/phases/first"
+  },
+  "automatic_final": {
+    "status": "independently_audited_actual_automatic_final",
+    "summary": {
+      "objects": 20,
+      "correct": 20,
+      "error": 0,
+      "unknown": 0,
+      "not_assessed": 0,
+      "metrics": 32,
+      "metric_correct": 32,
+      "metric_error": 0,
+      "metric_unknown": 0,
+      "standardized_metric_subject_unclear": 1
+    },
+    "core3": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "satisfied": 3,
+      "denominator": 3
+    },
+    "basic_profile_complete": true,
+    "detail_pointer": "/phases/automatic_final",
+    "actual_process_state": "completed",
+    "actual_review_status": "completed_with_open_findings"
+  },
+  "manual_intervention": {
+    "model_calls": 0,
+    "reference_sent_to_model": false,
+    "application_changes": false,
+    "git_operations": false,
+    "safety_projection_written": false
+  },
+  "cleanup": {"scope":"本人金融/服务七股审核临时目录，仅此助手产生","directory":"/home/python/Quote/data/QuoteBak/company-profile-6ga-a-finance-service-KbHnFMjy","removed_files":16,"removed_file_bytes":65916,"directory_removed":true,"active_processes_remaining":0,"temporary_databases_or_pdf_fulltext_copies":0,"retained":"七股a-reference不可变及a-audit权威原文独判；正式PDF、原始first/final API、raw20及他人目录未触碰","recoverability":"删除的是可重建的只读脚本和已完整持久化到a-audit的重复源判笔记；无业务源资产删除"}
+}

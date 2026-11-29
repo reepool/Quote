@@ -1,0 +1,821 @@
+{
+  "task": "6.GA",
+  "phase": "original frozen automatic output, read-only observation",
+  "actual_rejected_candidates": 10,
+  "companies": [
+    {
+      "instrument_id": "002475.SZ",
+      "work_id": "bp-work-abcf920e8513f4fe27ca55bc",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-abcf920e8513f4fe27ca55bc.json",
+      "raw_record_sha256": "7584c64a6ab377f20b8fa4bfe8b411cb975bdb3153686e9c409263f421d007a5",
+      "rejected_candidates": 1,
+      "candidates": [
+        {
+          "fact_id": "mc-001",
+          "finding_id": "f-mc-001",
+          "element": "material_changes",
+          "resolution": "repair_rejected",
+          "finding_json_pointer": "/workpaper/quality_review/findings/1",
+          "original_finding_explanation_sha256": "cf13a24eb7d79d7a2a6b07ea75a67a859e92de034cfb6daa89d022bf3fafa5f9",
+          "final_rejection": {
+            "request_id": "bp-work-abcf920e8513f4fe27ca55bc:workpaper:repair-verify",
+            "fact_id": "mc-001",
+            "evidence_ids": [
+              "source-0006",
+              "source-0007",
+              "source-0009"
+            ]
+          },
+          "active_gap_exact_binding": false,
+          "active_suggestion_exact_binding": false,
+          "follow_up_candidate_id_present": false,
+          "same_element_active_gap_count": 1,
+          "final_visible_fact_present": false,
+          "superseded_placeholder_present": true
+        }
+      ],
+      "final_false_check_ids": [
+        "mc-001"
+      ],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "8f7094c023121692e2d553572b5ec910b662700a79b13e8bff3f5e0d19c18886",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "600377.SH",
+      "work_id": "bp-work-17cd4dfc69b340ffde34cff0",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-17cd4dfc69b340ffde34cff0.json",
+      "raw_record_sha256": "93d4f5db9315436d3073114b68667de9243d28843a565bcc6f82018943f85605",
+      "rejected_candidates": 4,
+      "candidates": [
+        {
+          "fact_id": "review-add:om-toll-revenue",
+          "finding_id": "om-toll-revenue",
+          "element": "revenue_model",
+          "resolution": "repair_rejected",
+          "finding_json_pointer": "/workpaper/quality_review/findings/7",
+          "original_finding_explanation_sha256": "9c9688dd1b3a2849ac59d3ac26df81b9243ada96afcd3bdb4f97d3307fa4cf0f",
+          "final_rejection": {},
+          "active_gap_exact_binding": false,
+          "active_suggestion_exact_binding": true,
+          "follow_up_candidate_id_present": false,
+          "same_element_active_gap_count": 1,
+          "final_visible_fact_present": false,
+          "superseded_placeholder_present": false
+        },
+        {
+          "fact_id": "review-add:om-construction-revenue",
+          "finding_id": "om-construction-revenue",
+          "element": "revenue_model",
+          "resolution": "repair_rejected",
+          "finding_json_pointer": "/workpaper/quality_review/findings/8",
+          "original_finding_explanation_sha256": "ba189640a1cbf91b88210e01d22ec603ce53b594ee66d084d2174622a5a47588",
+          "final_rejection": {},
+          "active_gap_exact_binding": false,
+          "active_suggestion_exact_binding": true,
+          "follow_up_candidate_id_present": false,
+          "same_element_active_gap_count": 1,
+          "final_visible_fact_present": false,
+          "superseded_placeholder_present": false
+        },
+        {
+          "fact_id": "review-add:om-ancillary",
+          "finding_id": "om-ancillary",
+          "element": "revenue_model",
+          "resolution": "repair_rejected",
+          "finding_json_pointer": "/workpaper/quality_review/findings/10",
+          "original_finding_explanation_sha256": "29d8438b10f170b7575060c5fb89504403b29864b99c4f472fd8f3d106c07686",
+          "final_rejection": {
+            "request_id": "bp-work-17cd4dfc69b340ffde34cff0:workpaper:repair-verify",
+            "fact_id": "review-add:om-ancillary",
+            "evidence_ids": [
+              "source-0006",
+              "source-0012"
+            ]
+          },
+          "active_gap_exact_binding": false,
+          "active_suggestion_exact_binding": true,
+          "follow_up_candidate_id_present": false,
+          "same_element_active_gap_count": 1,
+          "final_visible_fact_present": false,
+          "superseded_placeholder_present": false
+        },
+        {
+          "fact_id": "review-add:om-balance-scale",
+          "finding_id": "om-balance-scale",
+          "element": "scale_and_mix",
+          "resolution": "repair_rejected",
+          "finding_json_pointer": "/workpaper/quality_review/findings/12",
+          "original_finding_explanation_sha256": "6c0fe1b7d238c4e8931d9445b5ab8b52d078e3ee2e69dc387b22cc19ea05b515",
+          "final_rejection": {},
+          "active_gap_exact_binding": false,
+          "active_suggestion_exact_binding": true,
+          "follow_up_candidate_id_present": false,
+          "same_element_active_gap_count": 1,
+          "final_visible_fact_present": false,
+          "superseded_placeholder_present": false
+        }
+      ],
+      "final_false_check_ids": [
+        "review-add:om-ancillary"
+      ],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "c9d30d352fae7629d5d4653eec1a8cbff904ed08e87fdf06b59ca27d8dca4eff",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "601398.SH",
+      "work_id": "bp-work-e945342197507b7b96490b47",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-e945342197507b7b96490b47.json",
+      "raw_record_sha256": "2297d4a50f2991e2ac8205628bd6847a956175a71918b89f97ab663bf40e8f58",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "cae4da2883462934aff485754e78e409866f26b261a021dc1b41c18ed6735665",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "000100.SZ",
+      "work_id": "bp-work-dbe7cd0ad6a71f3b62449e8d",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dbe7cd0ad6a71f3b62449e8d.json",
+      "raw_record_sha256": "63a403f10f2f542a98ade91e1ea00bbf1fa64e281bedda3ee48b1b22c412abb2",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "90f26f5fb5484fdad9cbbef7adfef687d49d113680ac0f42347f3c5f7242cf7f",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "600660.SH",
+      "work_id": "bp-work-e0a54ef96367e92979eadca2",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-e0a54ef96367e92979eadca2.json",
+      "raw_record_sha256": "638fd3bb54995fcedc886819e47356a0079a6ed323cf383cbb691f9206be83ef",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "733376d45c0d173d4e4ad2bb8d11bb7968f32557ad9d0f1169486ea9d5a22240",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "603183.SH",
+      "work_id": "bp-work-dc5a93126182048eac88d657",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dc5a93126182048eac88d657.json",
+      "raw_record_sha256": "8408d24cd5c5c568222ed75c6d1c0e81f10f3f488b841737baafb910e682d084",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "6bee72c637ae6ddfe0b42adf7218252a18483240a7d3a462c3897badc629584d",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "601818.SH",
+      "work_id": "bp-work-5e1b8377299519a6a1768267",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-5e1b8377299519a6a1768267.json",
+      "raw_record_sha256": "92d54db4d0bd8981fde7d1d65e8293bb33f4e628cb91af533ac596ce9e59bb80",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "4caf5d7b45dca4563d0e23422071f1ceee67d061a25e6418850ee09b0e249052",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "600256.SH",
+      "work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-7ad0bc3bf852ecdd7521ea0c.json",
+      "raw_record_sha256": "5a5598b1e6bbe5f2373a1de3a509b76e119dc1f757b19d33cc24ac3539a13e9b",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "e0cb25885ccff4b204f4bedf9638320f867295e1760078f6e61a479848eafbb5",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "002241.SZ",
+      "work_id": "bp-work-02ed5d89ded99f24df6a1a88",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-02ed5d89ded99f24df6a1a88.json",
+      "raw_record_sha256": "dbf1a2d581031df1eef4566f011fe888dc500abc7d83cba151b753a4ef9582ea",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "b86bcc04a8d0e922a891a4827331a47c6bff30f11bfe2769fde504c949a6301f",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "002120.SZ",
+      "work_id": "bp-work-10013224a4b754cedf516168",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-10013224a4b754cedf516168.json",
+      "raw_record_sha256": "fc9481bc19a41da645f85daa34f3006c2c17b9324d630146afc58cef2cefff0e",
+      "rejected_candidates": 1,
+      "candidates": [
+        {
+          "fact_id": "F-RM-01",
+          "finding_id": "WR-RM-01-ACTOR",
+          "element": "revenue_model",
+          "resolution": "repair_rejected",
+          "finding_json_pointer": "/workpaper/quality_review/findings/0",
+          "original_finding_explanation_sha256": "dd2d85f3ceee0de853c2b258806999b2b00056c14b9c61f38aa5eaf7c20617c5",
+          "final_rejection": {
+            "request_id": "bp-work-10013224a4b754cedf516168:workpaper:repair-verify",
+            "fact_id": "F-RM-01",
+            "evidence_ids": [
+              "source-0014"
+            ]
+          },
+          "active_gap_exact_binding": false,
+          "active_suggestion_exact_binding": false,
+          "follow_up_candidate_id_present": false,
+          "same_element_active_gap_count": 2,
+          "final_visible_fact_present": false,
+          "superseded_placeholder_present": true
+        }
+      ],
+      "final_false_check_ids": [
+        "F-RM-01"
+      ],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "cf5bb1db7759da9c07e6b6b7062749a7e43aff4b4d85f2cf6d08e1d1dd9fc044",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "work_id": "bp-work-9d7e9884db318165ce9fb13b",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-9d7e9884db318165ce9fb13b.json",
+      "raw_record_sha256": "bf60572482cea4ddd3b2ab3e9552792e30d0e35573c33066ea06cb1d804b0c72",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "d456b0f81057683e43f87c9de3aa0bce4dede4a99f37757202c0486b9e51d7b5",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "000963.SZ",
+      "work_id": "bp-work-9017c638060b6d9fa1015ae9",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-9017c638060b6d9fa1015ae9.json",
+      "raw_record_sha256": "a7f14894aebc4999b5bb3553b867064c301f4cc234a69d6a5af109031346b4bb",
+      "rejected_candidates": 1,
+      "candidates": [
+        {
+          "fact_id": "CM-003",
+          "finding_id": "F-CM-003",
+          "element": "customers_channels_markets",
+          "resolution": "repair_rejected",
+          "finding_json_pointer": "/workpaper/quality_review/findings/2",
+          "original_finding_explanation_sha256": "b0d447a6152783251a07b0ac366872e2ac6f07d80d4cea84dde36fee1aaf9db7",
+          "final_rejection": {
+            "request_id": "bp-work-9017c638060b6d9fa1015ae9:workpaper:repair-verify",
+            "fact_id": "CM-003",
+            "evidence_ids": [
+              "source-0011",
+              "source-0012"
+            ]
+          },
+          "active_gap_exact_binding": false,
+          "active_suggestion_exact_binding": false,
+          "follow_up_candidate_id_present": false,
+          "same_element_active_gap_count": 1,
+          "final_visible_fact_present": false,
+          "superseded_placeholder_present": true
+        }
+      ],
+      "final_false_check_ids": [
+        "CM-003"
+      ],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "ca9e48d3a7141b5e0069c8e0c404633ce76d199829514f16f80675e0a15f6b1f",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "920018.BJ",
+      "work_id": "bp-work-6e98bfb7e9a6858f24ce3fb7",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6e98bfb7e9a6858f24ce3fb7.json",
+      "raw_record_sha256": "4d4814d1dd3eabf6a6c339a62138ed09553205c07b415a2c41e3a242fae2020d",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "5399bc6ebfc22e31f300a009b5e58c61cece858b0d0df99ecb306cbc107748ce",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "601007.SH",
+      "work_id": "bp-work-04021d289feec2b8562baff9",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-04021d289feec2b8562baff9.json",
+      "raw_record_sha256": "fd0d5ca44010845c373921f6e3e4f298d8905f909cf7ec399e8e3b8b749d2c62",
+      "rejected_candidates": 3,
+      "candidates": [
+        {
+          "fact_id": "RM-001",
+          "finding_id": "F-RM001",
+          "element": "revenue_model",
+          "resolution": "repair_rejected",
+          "finding_json_pointer": "/workpaper/quality_review/findings/1",
+          "original_finding_explanation_sha256": "6456b4e98c435b5156c90002e41ab941c79bef8b029433dae208a87ddc99287c",
+          "final_rejection": {
+            "request_id": "bp-work-04021d289feec2b8562baff9:workpaper:repair-verify",
+            "fact_id": "RM-001",
+            "evidence_ids": [
+              "source-0001",
+              "source-0012",
+              "source-0013"
+            ]
+          },
+          "active_gap_exact_binding": false,
+          "active_suggestion_exact_binding": false,
+          "follow_up_candidate_id_present": false,
+          "same_element_active_gap_count": 1,
+          "final_visible_fact_present": false,
+          "superseded_placeholder_present": true
+        },
+        {
+          "fact_id": "RM-002",
+          "finding_id": "F-RM002",
+          "element": "revenue_model",
+          "resolution": "repair_rejected",
+          "finding_json_pointer": "/workpaper/quality_review/findings/2",
+          "original_finding_explanation_sha256": "15ed7d386d1a728980e7de7979ad2f85f0dd1b8efdff1ad42ed5ba7dd4a2c907",
+          "final_rejection": {
+            "request_id": "bp-work-04021d289feec2b8562baff9:workpaper:repair-verify",
+            "fact_id": "RM-002",
+            "evidence_ids": [
+              "source-0001",
+              "source-0010",
+              "source-0012",
+              "source-0013"
+            ]
+          },
+          "active_gap_exact_binding": false,
+          "active_suggestion_exact_binding": false,
+          "follow_up_candidate_id_present": false,
+          "same_element_active_gap_count": 1,
+          "final_visible_fact_present": false,
+          "superseded_placeholder_present": true
+        },
+        {
+          "fact_id": "review-add:F-OMIT-INDUSTRY",
+          "finding_id": "F-OMIT-INDUSTRY",
+          "element": "scale_and_mix",
+          "resolution": "repair_rejected",
+          "finding_json_pointer": "/workpaper/quality_review/findings/7",
+          "original_finding_explanation_sha256": "e9ba4c2707c70ff968e839ec70eef687afb51562a3a8ec8428f9bdf40be89052",
+          "final_rejection": {},
+          "active_gap_exact_binding": false,
+          "active_suggestion_exact_binding": true,
+          "follow_up_candidate_id_present": false,
+          "same_element_active_gap_count": 1,
+          "final_visible_fact_present": false,
+          "superseded_placeholder_present": false
+        }
+      ],
+      "final_false_check_ids": [
+        "RM-001",
+        "RM-002"
+      ],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "5547a376ac71685961d08caac6d7300c646b720536e3f1367cf5736df065dd77",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "601211.SH",
+      "work_id": "bp-work-3a393c3bffe30cbb9812c208",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-3a393c3bffe30cbb9812c208.json",
+      "raw_record_sha256": "00ad2776d843eaee802383396089f8c8c785828d9cb83bc51b94c734fe1bb24d",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "0f54f0c35737732e98e175ba56a7b716a9fbf74f365eca127f794d931994dfec",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "000066.SZ",
+      "work_id": "bp-work-e77ec53a42124cfb5f321a42",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-e77ec53a42124cfb5f321a42.json",
+      "raw_record_sha256": "69d0ebc1a3070e6717efff99de7a75b94ce9aef2977d9fb2329b47315a27a248",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "95a422e48168809a7d03960b2ee7d56d2f2e6992a6237948a7b0f6ad583944ce",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "920037.BJ",
+      "work_id": "bp-work-4d6e4710731624fbe1fcf083",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-4d6e4710731624fbe1fcf083.json",
+      "raw_record_sha256": "7ab08b34e19db1fbc31b84b1ad5643819bcff044ec6b7b4b8a1ba9d48036fccf",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "5732c869ac938ce49e4b62d01d337e2cbb7e179bf7f286b6c87049172a40d131",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "301073.SZ",
+      "work_id": "bp-work-08206781c54f1214b1df4b1b",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-08206781c54f1214b1df4b1b.json",
+      "raw_record_sha256": "eb2bae07400c679e0a21823c97938b28e8139c0c99e8c8906a211f2b1189d3cb",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "b8d5aa3385341b04b35f6d5dd96bf81668b7f37c2582fa3cfc0ab220e469d58c",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "002423.SZ",
+      "work_id": "bp-work-d85b6b746decf196fea38830",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-d85b6b746decf196fea38830.json",
+      "raw_record_sha256": "b8c55970e9e80d9596c6c73a958fa46cc1b99e2e15e71f74153114cd89a040b5",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "014ca93f4a9f1d34cd94d0bce2d59df3103325bfef8c2e34a6b28431305bbf7d",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    },
+    {
+      "instrument_id": "600884.SH",
+      "work_id": "bp-work-32b200b6f16c55409046aaf4",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-32b200b6f16c55409046aaf4.json",
+      "raw_record_sha256": "9712f78ef6f85fd9c355c94cce13467450c31184c8c5e82574bd03e25f23e2a5",
+      "rejected_candidates": 0,
+      "candidates": [],
+      "final_false_check_ids": [],
+      "mapping_limit": "Exact fact/finding/reason identity only; a generic same-element limitation is not judged equivalent",
+      "review_follow_up": [
+        {
+          "state": "not_needed",
+          "execution_started": false,
+          "next_purpose": null,
+          "resume_mode": null,
+          "retained_stages": [],
+          "candidate_ids": [],
+          "max_new_logical_requests": 0,
+          "original_draft_sha256": "625dcb8a1139cb96d9e72f3da3c530ca297e73115886eeb6e768b0ed6f285ae0",
+          "binding_status": "required_before_execution",
+          "requires": [
+            "original_draft_and_source_binding",
+            "preserve_current_use_restrictions",
+            "explicit_model_and_finite_budget",
+            "publication_write_permission"
+          ],
+          "reason": "review_execution_completed"
+        }
+      ]
+    }
+  ],
+  "application_changed": false,
+  "new_model_sends": 0,
+  "semantic_quality": "Independent A audit separate; precise API visibility gap, not a model truth score"
+}

@@ -1,0 +1,187 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "002241.SZ",
+  "document_version": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+  "report": {
+    "content_hash": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-23T16:00:00+00:00",
+    "source": "cninfo",
+    "source_announcement_id": "1225160177"
+  },
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/a2/a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d.pdf",
+  "pdf_sha256": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+  "source_sections_and_physical_pages": [
+    {
+      "section": "本报告目录，无PDF书签",
+      "physical_pages": [
+        2,
+        3,
+        4
+      ],
+      "purpose": "第三节入口与正式身份"
+    },
+    {
+      "section": "第三节 一、主要业务及二、三行业和竞争力",
+      "physical_pages": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "purpose": "三大业务、ODM/JDM及自身与行业区分"
+    },
+    {
+      "section": "第三节 四、主营业务分析及收入成本",
+      "physical_pages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "purpose": "业务权重、销售渠道、合并变化"
+    }
+  ],
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么？",
+      "expected_source_answer": "歌尔服务全球科技和消费电子领先客户，提供精密零组件及智能硬件整机的垂直整合产品解决方案和设计研发、生产制造服务，制造企业角色是核心。",
+      "source_sections": [
+        "第三节 一、主要业务及二、三行业和竞争力",
+        "第三节 四、主营业务分析及收入成本"
+      ],
+      "physical_pages": [
+        11,
+        14
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品、服务和实质主板块是什么？",
+      "expected_source_answer": "须覆盖精密零组件、智能声学整机、智能硬件三大业务，三项收入均超过5%。精密零组件涵盖声学/光学/微电子/结构件，如微型扬声器、MEMS传感器、光学模组；智能声学整机主要智能无线耳机、智能音箱；智能硬件主要AI眼镜、MR/AR、可穿戴、智能游戏主机及配件、智能家居。不能将全部归为耳机或将汽车电子应用擅列为第四个独立收入分部。",
+      "source_sections": [
+        "第三节 一、主要业务及二、三行业和竞争力",
+        "第三节 四、主营业务分析及收入成本"
+      ],
+      "physical_pages": [
+        11,
+        14,
+        15
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "各主要业务怎样变现，承担什么经济角色？",
+      "expected_source_answer": "通过设计研发、制造并销售精密零组件和整机产品向品牌客户变现，整机主要以ODM、JDM模式合作；直销为主、少量经销。产品应用于AI/游戏场景并不表示公司运营AI订阅或游戏内容业务。光学整合后歌尔光学是重要联营企业，不能把报告期后所有光学经营量一律当集团控制业务。",
+      "source_sections": [
+        "第三节 一、主要业务及二、三行业和竞争力",
+        "第三节 四、主营业务分析及收入成本"
+      ],
+      "physical_pages": [
+        11,
+        14,
+        15,
+        16,
+        17
+      ]
+    }
+  ],
+  "important_numbers": [
+    {
+      "name": "营业收入合计",
+      "raw_value": "96,550,169,615.26",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "公司营业收入",
+      "physical_pages": [
+        15
+      ]
+    },
+    {
+      "name": "精密零组件收入",
+      "raw_value": "17,977,957,315.09",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "分产品精密零组件，占18.62%",
+      "physical_pages": [
+        15
+      ]
+    },
+    {
+      "name": "智能声学整机收入",
+      "raw_value": "22,978,234,115.31",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "分产品智能声学整机，占23.80%",
+      "physical_pages": [
+        15
+      ]
+    },
+    {
+      "name": "智能硬件收入",
+      "raw_value": "53,768,552,978.94",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "分产品智能硬件，占55.69%",
+      "physical_pages": [
+        15
+      ]
+    },
+    {
+      "name": "其他业务收入",
+      "raw_value": "1,825,425,205.92",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "其他业务收入，占1.89%",
+      "physical_pages": [
+        15
+      ]
+    },
+    {
+      "name": "直销收入",
+      "raw_value": "95,813,015,442.88",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "营业收入构成表直销，占99.24%；不是下表仅主营口径93,988,185,689.11",
+      "physical_pages": [
+        15,
+        16
+      ]
+    },
+    {
+      "name": "经销收入",
+      "raw_value": "737,154,172.38",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "营业收入构成表经销，占0.76%",
+      "physical_pages": [
+        15
+      ]
+    },
+    {
+      "name": "境外营业收入",
+      "raw_value": "84,696,040,071.76",
+      "unit": "元",
+      "period": "2025年度",
+      "object": "营业收入构成表境外，占87.72%，不同于下表主营境外",
+      "physical_pages": [
+        15
+      ]
+    }
+  ],
+  "qualifications": [
+    "同页全部营业收入构成与随后主要行业/主营表有不同地区、销售模式金额，指标各自保持原表范围。",
+    "2025年营收同比-4.36%，不能用精密零组件增长或AI眼镜增长推整公司营收增长。",
+    "第14及17页明确光学整合及合并范围变动，第一大股东不等于仍并表控制。",
+    "仅阅读目录与上述经营章节，未通读219页及所有附注，不声明全文覆盖。"
+  ],
+  "basis": {
+    "method": "先按本报告目录/书签及标题定位，再独立阅读正式PDF高密度经营及收入成本；未读本轮模型输出、旧语义答案或B准确性结论。",
+    "qualification_owner": "主A已冻结资格及manifest，不自行换样本",
+    "frozen_once": true,
+    "later_audit_separate_file": true
+  },
+  "reference_sent_to_model": false
+}

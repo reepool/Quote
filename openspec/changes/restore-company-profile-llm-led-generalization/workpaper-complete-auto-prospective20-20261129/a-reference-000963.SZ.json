@@ -1,0 +1,90 @@
+{
+  "task": "6.GA",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "000963.SZ",
+  "name": "华东医药",
+  "document_version": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+  "report": {
+    "content_hash": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-23T16:00:00+00:00",
+    "source": "cninfo",
+    "source_announcement_id": "1225168701"
+  },
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/e2/e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8.pdf",
+  "pdf_sha256": "e20e75514ac940090f8b411c50ff16e600c2d386be23c730da8dd3afc1afcea8",
+  "source_sections_and_physical_pages": "第三节/一主要业务15–16；四/概述22、医药商业27–28、医美28、工业微生物31、收入成本35；目录6",
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么",
+      "expected_source_answer": "综合医药集团，覆盖医药工业、医药商业、医美、工业微生物四板块，研发生产与商业流通并行。",
+      "source_sections": [
+        "第三节/一主要业务15–16；四/概述22、医药商业27–28、医美28、工业微生物31、收入成本35；目录6"
+      ],
+      "physical_pages": [
+        15,
+        16,
+        22,
+        27,
+        28,
+        31,
+        35
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品服务及实质主板块",
+      "expected_source_answer": "专科慢病/创新药，药品器械饮片及综合药事/配送服务，注射填充/肉毒等医美产品与设备，xRNA/原料药中间体/大健康材料/动保等工业微生物产品。原文明示四板块不可因收入小省掉特色业务。",
+      "source_sections": [
+        "第三节/一主要业务15–16；四/概述22、医药商业27–28、医美28、工业微生物31、收入成本35；目录6"
+      ],
+      "physical_pages": [
+        15,
+        16,
+        22,
+        27,
+        28,
+        31,
+        35
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "怎么赚钱及经营角色",
+      "expected_source_answer": "医药工业及工业微生物研发制造销售，医药商业批发/分销/代理/供应链及药事服务，医美产品研发制造及国内外推广销售；不把商业流通写成全部自产或只讲创新药。",
+      "source_sections": [
+        "第三节/一主要业务15–16；四/概述22、医药商业27–28、医美28、工业微生物31、收入成本35；目录6"
+      ],
+      "physical_pages": [
+        15,
+        16,
+        22,
+        27,
+        28,
+        31,
+        35
+      ]
+    }
+  ],
+  "important_numbers": {
+    "company_revenue_CNY": "43612009891.02",
+    "commercial_table_revenue_CNY": "29449035991.19",
+    "manufacturing_table_revenue_CNY": "15846613196.31",
+    "industrial_subrow_CNY": "14783948709.90",
+    "medical_beauty_CNY": "1826005939.49",
+    "inter_segment_elimination_CNY": "-1683639296.48",
+    "commercial_narrative_100million_CNY": "286.97",
+    "microbial_sales_100million_CNY": "7.77",
+    "international_beauty_CNY": "958213356.68",
+    "domestic_beauty_table_CNY": "1057512017.22"
+  },
+  "qualifications": [
+    "表列商业294.49亿元与经营叙述医药商业板块286.97亿元口径不同，分别带科目及章节，不能静默替换或强求相等。",
+    "行业表制造业/其中工业/医美及内部抵消有交叉，工业微生物7.77叙述不能再与表列工业等无依据相加。",
+    "医美18.26亿元注明剔除内部抵消；国内医美表10.575亿注含医药商业代理产品/减肥OTC，与欣可丽中国7.80亿不等同。",
+    "2026管线计划/注册进度/项目计划投产与2025实际分开；医美收入小仍是原文明示板块，但不用补全全部临床/品牌清单。"
+  ],
+  "basis": "A direct original PDF chapter/TOC reading before this company first send; no current model outputs or old answers accessed",
+  "reference_sent_to_model": false
+}

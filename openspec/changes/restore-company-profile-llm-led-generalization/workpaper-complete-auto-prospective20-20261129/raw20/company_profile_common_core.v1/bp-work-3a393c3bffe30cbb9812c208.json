@@ -1,0 +1,3766 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-3a393c3bffe30cbb9812c208",
+  "report": {
+    "instrument_id": "601211.SH",
+    "report_id": "asset_c4f1cece77fa790d8e383cfd36a2855e",
+    "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-27T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "601211.SH",
+      "report_id": "asset_c4f1cece77fa790d8e383cfd36a2855e",
+      "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-27T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper",
+    "review_profile_workpaper",
+    "repair_profile_workpaper",
+    "verify_profile_workpaper_repair"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "601211.SH",
+      "report_id": "asset_c4f1cece77fa790d8e383cfd36a2855e",
+      "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2450.0,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "quality_review_profile": "semantic_extraction__scorpio_grok",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction__deepseek",
+        "review_existing_draft_hash": "0f54f0c35737732e98e175ba56a7b716a9fbf74f365eca127f794d931994dfec",
+        "review_max_output_tokens": 16384,
+        "review_seed_receipts_hash": "fe4a3d41bfbede8873f1eb5043a3f6c78d01d31791e9535675e124aab3797d8d",
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+        "workpaper_business_role_review_policy": "source_business_roles.v1",
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_max_output_tokens": 12000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_review_policy": "company_profile_workpaper_review.v16",
+        "workpaper_review_recovery": {
+          "base_work_id": "bp-work-c178cc2366b04d1cfbb8dd27",
+          "base_workpaper_sha256": "0f54f0c35737732e98e175ba56a7b716a9fbf74f365eca127f794d931994dfec",
+          "plan_sha256": "9d8e68832b1a3179e0db8f72ca7626cfb477fd10078b9f093ffb2621cd6c7b90",
+          "prior_use_review": null,
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+            "instrument_id": "601211.SH",
+            "published_at": "2026-03-27T16:00:00+00:00",
+            "report_id": "asset_c4f1cece77fa790d8e383cfd36a2855e",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "6fn-review-601211-SH"
+        },
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 1000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 142875,
+      "tokens_remaining": 857125
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "601211.SH",
+      "report_id": "asset_c4f1cece77fa790d8e383cfd36a2855e",
+      "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-27T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0046",
+          "section_path": [
+            "一、报告期内公司从事的业务情况"
+          ],
+          "start_page": 31,
+          "end_page": 32,
+          "rationale": "选择公司业务情况、财富管理/投行/机构与交易/投资管理/融资租赁五大板块经营情况，以及利润表及现金流量表相关科目变动分析表和主营业务分行业情况。它们共同覆盖公司业务结构、主要产品/服务及用途、收入来源与板块权重、本期经营变化；比行业背景和泛化竞争力更直接。"
+        },
+        {
+          "section_id": "section-0050",
+          "section_path": [
+            "管理层讨论与分析",
+            "1、财富管理业务"
+          ],
+          "start_page": 33,
+          "end_page": 37,
+          "rationale": "选择公司业务情况、财富管理/投行/机构与交易/投资管理/融资租赁五大板块经营情况，以及利润表及现金流量表相关科目变动分析表和主营业务分行业情况。它们共同覆盖公司业务结构、主要产品/服务及用途、收入来源与板块权重、本期经营变化；比行业背景和泛化竞争力更直接。"
+        },
+        {
+          "section_id": "section-0053",
+          "section_path": [
+            "管理层讨论与分析",
+            "2、投资银行业务"
+          ],
+          "start_page": 37,
+          "end_page": 38,
+          "rationale": "选择公司业务情况、财富管理/投行/机构与交易/投资管理/融资租赁五大板块经营情况，以及利润表及现金流量表相关科目变动分析表和主营业务分行业情况。它们共同覆盖公司业务结构、主要产品/服务及用途、收入来源与板块权重、本期经营变化；比行业背景和泛化竞争力更直接。"
+        },
+        {
+          "section_id": "section-0056",
+          "section_path": [
+            "管理层讨论与分析",
+            "3、机构与交易业务"
+          ],
+          "start_page": 39,
+          "end_page": 41,
+          "rationale": "选择公司业务情况、财富管理/投行/机构与交易/投资管理/融资租赁五大板块经营情况，以及利润表及现金流量表相关科目变动分析表和主营业务分行业情况。它们共同覆盖公司业务结构、主要产品/服务及用途、收入来源与板块权重、本期经营变化；比行业背景和泛化竞争力更直接。"
+        },
+        {
+          "section_id": "section-0062",
+          "section_path": [
+            "管理层讨论与分析",
+            "4、投资管理业务"
+          ],
+          "start_page": 42,
+          "end_page": 43,
+          "rationale": "选择公司业务情况、财富管理/投行/机构与交易/投资管理/融资租赁五大板块经营情况，以及利润表及现金流量表相关科目变动分析表和主营业务分行业情况。它们共同覆盖公司业务结构、主要产品/服务及用途、收入来源与板块权重、本期经营变化；比行业背景和泛化竞争力更直接。"
+        },
+        {
+          "section_id": "section-0068",
+          "section_path": [
+            "管理层讨论与分析",
+            "5、融资租赁业务"
+          ],
+          "start_page": 46,
+          "end_page": 46,
+          "rationale": "选择公司业务情况、财富管理/投行/机构与交易/投资管理/融资租赁五大板块经营情况，以及利润表及现金流量表相关科目变动分析表和主营业务分行业情况。它们共同覆盖公司业务结构、主要产品/服务及用途、收入来源与板块权重、本期经营变化；比行业背景和泛化竞争力更直接。"
+        },
+        {
+          "section_id": "section-0073",
+          "section_path": [
+            "管理层讨论与分析",
+            "1、利润表及现金流量表相关科目变动分析表"
+          ],
+          "start_page": 49,
+          "end_page": 50,
+          "rationale": "选择公司业务情况、财富管理/投行/机构与交易/投资管理/融资租赁五大板块经营情况，以及利润表及现金流量表相关科目变动分析表和主营业务分行业情况。它们共同覆盖公司业务结构、主要产品/服务及用途、收入来源与板块权重、本期经营变化；比行业背景和泛化竞争力更直接。"
+        },
+        {
+          "section_id": "section-0076",
+          "section_path": [
+            "主营业务分行业情况"
+          ],
+          "start_page": 50,
+          "end_page": 53,
+          "rationale": "选择公司业务情况、财富管理/投行/机构与交易/投资管理/融资租赁五大板块经营情况，以及利润表及现金流量表相关科目变动分析表和主营业务分行业情况。它们共同覆盖公司业务结构、主要产品/服务及用途、收入来源与板块权重、本期经营变化；比行业背景和泛化竞争力更直接。"
+        }
+      ],
+      "unread_or_deferred": [
+        "section-0047 行业情况：作为外部背景，不优先于公司自身经营数据",
+        "section-0069 核心竞争力分析：偏泛化竞争力表述，业务板块与经营分析已能解释主要经营特征",
+        "治理、社会责任、董监高薪酬、合规稽核及详细财务报表附注：与业务/收入主问题关联度低，不再扩展",
+        "物理页32布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页35布局未恢复；原生文本也不可读，本页未读，不等于未披露。",
+        "物理页36布局未恢复；原生文本也不可读，本页未读，不等于未披露。",
+        "物理页51布局未恢复；原生文本也不可读，本页未读，不等于未披露。"
+      ],
+      "selection_rationale": "选择公司业务情况、财富管理/投行/机构与交易/投资管理/融资租赁五大板块经营情况，以及利润表及现金流量表相关科目变动分析表和主营业务分行业情况。它们共同覆盖公司业务结构、主要产品/服务及用途、收入来源与板块权重、本期经营变化；比行业背景和泛化竞争力更直接。",
+      "stop_reason": "已覆盖回答业务结构、产品服务、收入来源与主要业务权重及本期变化所需的核心经营章节；剩余事项多为行业背景、治理或明细财务附注，继续扩展收益有限，故在此停止，不声称覆盖全报告。",
+      "transcription_version": "shared-pdf-layout-with-native-fallback.structured-notes.v3"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "fact-bs-001",
+            "text": "本集团以客户需求为驱动，建立零售、机构及企业客户服务体系，业务板块包括财富管理、投资银行、机构与交易、投资管理、融资租赁。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取成功：物理页32未读，业务结构的补充说明可能不完整。"
+        ]
+      },
+      "products_services": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "fact-ps-001",
+            "text": "财富管理业务主要向客户提供证券及期货经纪、金融产品、投资咨询、融资融券、股票质押和约定购回等服务。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-ps-002",
+            "text": "投资银行业务主要向企业和政府客户提供上市保荐、股票承销、债券承销、结构性债务融资、并购财务顾问和企业多样化解决方案等服务。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-ps-003",
+            "text": "机构与交易业务由研究、机构服务、交易投资及另类投资等组成；机构服务向境内外机构客户提供主经纪商、席位租赁、资产配置、托管外包、交易服务等综合金融服务；交易投资负责股票、固定收益、外汇、大宗商品及其衍生金融工具的投资交易，并为客户投融资及风险管理提供综合金融解决方案。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-ps-004",
+            "text": "投资管理业务为机构、企业、个人提供基金管理和资产管理服务。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-ps-005",
+            "text": "融资租赁业务主要向个人、企业和政府提供融资租赁、经营租赁及相关咨询等创新型金融服务解决方案。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取成功：物理页35、36未读，产品服务子类及部分业务细节可能不完整。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "fact-rm-001",
+            "text": "本集团主要盈利模式为通过向客户提供金融产品或服务获取手续费及佣金收入、利息收入，以及通过证券或股权投资等获取投资收益。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-rm-002",
+            "text": "2025年公司收入主要构成项目包括经纪、投行、资管手续费净收入，利息净收入，投资收益及公允价值变动损益，具体金额见指标；其中公允价值变动损益为负值。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "经纪业务手续费净收入",
+                "raw_value": "15,137,966,892",
+                "value": "15137966892",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "投资银行业务手续费净收入",
+                "raw_value": "4,657,250,498",
+                "value": "4657250498",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "资产管理业务手续费净收入",
+                "raw_value": "6,393,499,378",
+                "value": "6393499378",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "利息净收入",
+                "raw_value": "8,277,948,370",
+                "value": "8277948370",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "投资收益",
+                "raw_value": "26,700,096,895",
+                "value": "26700096895",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "公允价值变动损益",
+                "raw_value": "-142,505,997",
+                "value": "-142505997",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取成功：物理页51未读，收入构成的补充明细可能不完整。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "fact-sm-001",
+            "text": "主营业务分行业表的合计行营业收入、营业成本、毛利率及同比变动见指标；该行列为来源表合计，不将其与各分行业行混同。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "metrics": [
+              {
+                "name": "合计-营业收入",
+                "raw_value": "63,107,440,954",
+                "value": "63107440954",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "合计-营业成本",
+                "raw_value": "33,409,147,721",
+                "value": "33409147721",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "合计-毛利率",
+                "raw_value": "47.06",
+                "value": "47.06",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "合计-营业收入比上年增减",
+                "raw_value": "87.40",
+                "value": "87.40",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "合计-营业成本比上年增减",
+                "raw_value": "96.34",
+                "value": "96.34",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "合计-毛利率比上年增减",
+                "raw_value": "下降2.41",
+                "value": null,
+                "unit": "百分点",
+                "source_unit": "个百分点",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": "来源以文字表示下降方向，未给出带符号数值，保留原文方向，不做符号换算。"
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-sm-002",
+            "text": "财富管理分行业营业收入、毛利率及营业收入同比变动见指标；该行为主营业务分行业口径。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "metrics": [
+              {
+                "name": "财富管理-营业收入",
+                "raw_value": "24,949,618,551",
+                "value": "24949618551",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-毛利率",
+                "raw_value": "54.01",
+                "value": "54.01",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-营业收入比上年增减",
+                "raw_value": "114.77",
+                "value": "114.77",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-sm-003",
+            "text": "投资银行分行业营业收入、毛利率及营业收入同比变动见指标；该行为主营业务分行业口径。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "metrics": [
+              {
+                "name": "投资银行-营业收入",
+                "raw_value": "4,746,946,908",
+                "value": "4746946908",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "投资银行-毛利率",
+                "raw_value": "26.14",
+                "value": "26.14",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "投资银行-营业收入比上年增减",
+                "raw_value": "60.21",
+                "value": "60.21",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-sm-004",
+            "text": "机构及交易分行业营业收入、毛利率及营业收入同比变动见指标；该行为主营业务分行业口径。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "metrics": [
+              {
+                "name": "机构及交易-营业收入",
+                "raw_value": "19,594,461,418",
+                "value": "19594461418",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "机构及交易-毛利率",
+                "raw_value": "68.98",
+                "value": "68.98",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "机构及交易-营业收入比上年增减",
+                "raw_value": "43.99",
+                "value": "43.99",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-sm-005",
+            "text": "投资管理分行业营业收入、毛利率及营业收入同比变动见指标；该行为主营业务分行业口径。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "metrics": [
+              {
+                "name": "投资管理-营业收入",
+                "raw_value": "7,615,891,734",
+                "value": "7615891734",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "投资管理-毛利率",
+                "raw_value": "42.95",
+                "value": "42.95",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "投资管理-营业收入比上年增减",
+                "raw_value": "63.18",
+                "value": "63.18",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-sm-006",
+            "text": "融资租赁分行业营业收入和毛利率见指标；来源表内该行营业收入、营业成本、毛利率的同比变动标注不适用，未据此推断无变化。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "metrics": [
+              {
+                "name": "融资租赁-营业收入",
+                "raw_value": "5,490,588,613",
+                "value": "5490588613",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "融资租赁-毛利率",
+                "raw_value": "33.62",
+                "value": "33.62",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-sm-007",
+            "text": "来源表内“其他”行营业收入、毛利率及营业收入同比变动见指标；该行标签为“其他”，具体构成未说明，保留负毛利率和来源标签，不将其解释为正常业务或公司合计。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "metrics": [
+              {
+                "name": "其他-营业收入",
+                "raw_value": "709,933,730",
+                "value": "709933730",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "本期数",
+                "qualifier": "exact",
+                "uncertainty_reason": "来源将“其他”列为主营业务分行业行，未说明具体业务构成；按来源标签保留，不与合计混同。"
+              },
+              {
+                "name": "其他-毛利率",
+                "raw_value": "-514.47",
+                "value": "-514.47",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "来源将“其他”列为主营业务分行业行，未说明具体业务构成；按来源标签保留，不与合计混同。"
+              },
+              {
+                "name": "其他-营业收入比上年增减",
+                "raw_value": "-13.38",
+                "value": "-13.38",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": "来源将“其他”列为主营业务分行业行，未说明具体业务构成；按来源标签保留，不与合计混同。"
+              }
+            ],
+            "uncertainty_reason": "来源将“其他”列为主营业务分行业行，未说明具体业务构成；按来源标签保留，不与合计混同。"
+          }
+        ],
+        "limitations": [
+          "未获取成功：物理页51未读，主营业务分行业表的续表或补充说明未能核实。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "fact-op-001",
+            "text": "公司依托君弘、灵犀等金融科技平台，上线支持交叉互通的交易终端，推进全栈信创核心交易体系和全AI智能APP建设，以数智化能力支持财富管理业务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取成功：物理页35、36未读，科技平台和运营细节的补充信息未能从所选文本取得。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "fact-cc-001",
+            "text": "2025年，本集团财富管理业务在报告期末的境内客户数为3,933万户，买方资产配置规模为794亿元，产品保有规模为6,573亿元；报告期内，君弘APP及通财APP平均月活为1,570万户，股基交易市场份额为8.56%。上述指标均为财富管理业务口径。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "财富管理-境内客户数",
+                "raw_value": "3,933",
+                "value": "3933",
+                "unit": "万户",
+                "source_unit": "万户",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-买方资产配置规模",
+                "raw_value": "794",
+                "value": "794",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-产品保有规模",
+                "raw_value": "6,573",
+                "value": "6573",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-君弘APP及通财APP平均月活",
+                "raw_value": "1,570",
+                "value": "1570",
+                "unit": "万户",
+                "source_unit": "万户",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-股基交易市场份额",
+                "raw_value": "8.56",
+                "value": "8.56",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-cc-002",
+            "text": "2025年前五大客户所贡献收入约占营业总收入的1%，前五大客户均非关联方；来源明确本集团没有主要供应商。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0014"
+            ],
+            "metrics": [
+              {
+                "name": "前五大客户收入占营业总收入比例",
+                "raw_value": "约1",
+                "value": "1",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-cc-003",
+            "text": "境外财富管理强化境内外一体化协同，国泰君安国际完成“平台+产品”综合升级，越南子公司拓展基金分销；机构服务覆盖境内外机构客户并推进QFI及跨境服务；投行发挥境内外联动和双主体发力优势。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0006",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取成功：物理页35、36未读，客户、渠道和市场的细分数据可能不完整。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "fact-od-001",
+            "text": "2025年营业收入同比增长，主要受吸收合并海通证券、股基交易量同比增加、投行和资管规模扩大、融资租赁业务新增、融资融券利息收入增加及交易性金融工具投资收益增加等影响；公允价值变动损益同比下降主要受衍生金融工具公允价值变动影响。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "fact-od-002",
+            "text": "海通恒信期末资产总额、年度收入总额、不良资产率、拨备覆盖率和生息资产平均收益率见指标；这些为海通恒信口径，不等同于融资租赁分行业收入。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metrics": [
+              {
+                "name": "海通恒信-资产总额",
+                "raw_value": "1,077.56",
+                "value": "1077.56",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "海通恒信-收入总额",
+                "raw_value": "68.20",
+                "value": "68.20",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "海通恒信-不良资产率",
+                "raw_value": "1.16",
+                "value": "1.16",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "海通恒信-不良资产拨备覆盖率",
+                "raw_value": "304.71",
+                "value": "304.71",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "海通恒信-生息资产平均收益率",
+                "raw_value": "6.40",
+                "value": "6.40",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取成功：物理页51未读，经营驱动因素的补充明细可能不完整。"
+        ]
+      },
+      "material_changes": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "fact-mc-001",
+            "text": "2025年3月14日完成非同一控制下企业合并，可比期间数据为原国泰君安财务数据；合并使集团规模扩大，并新增融资租赁业务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011",
+              "source-0014"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取成功：物理页32、51未读，不能声称覆盖全部重大变化披露。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          31
+        ],
+        "source_spans": [
+          {
+            "page": 31,
+            "start": 24,
+            "end": 625,
+            "quote": "一、报告期内公司从事的业务情况\n\n\n    本集团以客户需求为驱动，打造了零售、机构及企业客户服务体系，形成包括财富管理业务、投资\n银行业务、机构与交易业务、投资管理业务和融资租赁业务在内的业务板块，主要盈利模式为通过为客\n户提供金融产品或服务获取手续费及佣金收入、利息收入以及通过证券或股权投资等获取投资收益。\n\n    就具体业务来看：\n\n    财富管理业务主要为客户提供证券及期货经纪、金融产品、投资咨询、融资融券、股票质押和约定\n购回等服务；\n\n    投资银行业务主要为企业和政府客户提供上市保荐、股票承销、债券承销、结构性债务融资、并购\n财务顾问和企业多样化解决方案等服务；\n\n    机构与交易业务主要由研究、机构服务、交易投资以及另类投资等组成。其中，机构服务主要为境\n内外机构客户提供包括主经纪商、席位租赁、资产配置、托管外包、交易服务的综合金融服务；交易投\n资主要负责股票、固定收益、外汇、大宗商品及其衍生金融工具的投资交易，以及为客户的投融资及风\n险管理提供综合金融解决方案；\n\n    投资管理业务包括为机构、企业、个人提供基金管理和资产管理服务；\n\n    融资租赁业务主要为向个人、企业和政府提供创新型金融服务解决方案，提供包括融资租赁、经营\n租赁和相关咨询等服务。\n\n    报告期内公司新增重要非主营业务的说明\n\n    □适用 √不适用\n\n\n\n\n\n\n\n\n\n\n\n026"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          32
+        ],
+        "source_spans": [
+          {
+            "page": 32,
+            "start": 0,
+            "end": 30,
+            "quote": "027\r\n年度报告 2025 ANNUAL REPORT\r\n"
+          }
+        ],
+        "table_context": "物理页32布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "管理层讨论与分析",
+          "1、财富管理业务"
+        ],
+        "physical_pages": [
+          33
+        ],
+        "source_spans": [
+          {
+            "page": 33,
+            "start": 951,
+            "end": 1615,
+            "quote": "1、财富管理业务\n\n     （1）零售经纪及财富管理\n\n     市场环境\n\n     2025      年，资本市场投融资协调发展的基础不断巩固，新“国九条”和资本市场“1+N”政策体系\n落地见效，证券市场呈现回暖向好态势，市场交投活跃度大幅提升，韧性和活力显著增强。根据      Wind\n资讯统计，2025      年，沪深两市股票基金日均交易额      20,263      亿元，同比增长      71.1%，股票型及混合型\n基金新发行份额      5,859      亿份，同比增长      83.0%；香港证券市场股票日均交易额      2,489      亿港元，同比增\n长      88.7%。\n\n     经营举措及业绩\n\n     2025      年，本集团财富管理业务立足社会财富“管理者”的功能定位，积极把握市场机遇，依托业\n内领先的客户基础、网点布局、投顾队伍和科技平台，主动对接居民多元化、专业化理财需求，加快释\n放整合融合效能，构建资产配置和交易服务双轮驱动特色优势，打造极致的交易服务和全球买方资产配\n置核心能力，引领财富管理行业业态向专业配置进化、向智慧陪伴转型。境内财富管理业务聚焦客户服\n务需求，强化客群分层定位与价值挖掘，全面升级分类分层的零售客户服务体系，持续丰富策略交易服\n务工具、升级极速交易基础设施，推出买方资配标准化服务流程，深入推进分支机构标准化和投顾队伍\n\n\n\n\n\n     1  为    2025    年上半年数据，下同。\n\n\n\n028"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "管理层讨论与分析",
+          "1、财富管理业务"
+        ],
+        "physical_pages": [
+          34
+        ],
+        "source_spans": [
+          {
+            "page": 34,
+            "start": 0,
+            "end": 1498,
+            "quote": "体系化建设，完善全场景金融产品体系，构建君享、君赢系列买方资配服务模式，强化私人订制和企业\n家办公室综合服务，富裕及高净值客户资产规模显著增长，传统经纪业务行业领先优势进一步扩大，代\n销产品保有规模和买方资产配置规模持续高速增长。\n\n     境外财富管理业务强化境内外一体化协同联动，扩大优质产品和服务供给，提高全球股票交易与资\n产配置能力，经纪业务收入显著增长。国泰君安国际财富管理业务顺利完成“平台      +      产品”的综合升级，\n打造个性化配置优势，高端家族办公室服务取得突破性进展，产品规模大幅跃升；全面升级“君弘全球\n通”APP，客户粘性与服务效能大幅增强，托管客户资产规模稳步增长。越南子公司完成系统升级并拓\n展基金分销业务，优化佣金体系和服务模式，有效拓展客户触达的广度和深度，客户体验全面提升。\n\n     本集团充分发挥金融科技优势，依托君弘、灵犀等领航业界的科技平台，以数智化能力重塑财富管\n理业务模式。合并首日正式上线支持交叉互通的交易终端，统一承载客户业务，为客户提供全程流畅、\n无缝衔接的服务体验。平稳完成超      2,000      万客户迁移，构建高承载量全栈信创核心交易体系，客户体系\n重构规模与效率创下国内券商行业整合之最。积极拥抱数智化发展浪潮，引领证券行业智能化应用创新\n突破，发布行业首个新一代全     AI     智能     APP     一一国泰海通灵犀并跨越升级     2.0     版本，完成从“AI     原生应用”\n到“陪伴用户全旅程的    AI    投资伙伴”的关键进化，与“君弘智投”服务体系深度融合，为客户提供贯穿“投\n前、投中、投后”的全流程智慧陪伴，有效提升客户交易和理财服务体验。\n\n                               行业首个新一代全     AI     智能     APP     一一国泰海通灵犀\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n     报告期末，境内客户数      3,933      万户，较上年末                     2      增长      6.6%，排名行业第一，托管账户资产规模较\n\n上年末增长     23.8%，其中，富裕客户及高净值客户数较上年末增长     23.1%；买方资产配置规模     794     亿元，\n较上年末增长      148.4%；产品保有规模      6,573      亿元，较上年末增长      26.7%；公司在证券业协会登记为从\n事证券投资咨询（投资顾问）业务类别的人数为      6,072      人，稳居行业榜首。报告期内，君弘      APP      及通\n财      APP      平均月活      1,570      万户      3，较上年增长      11.8%，股基交易市场份额      8.56%，较上年提升      0.03      个百\n分点，均排名行业第一。\n\n\n\n\n\n\n\n\n     2  因合并重组交易已完成，2024    年末    /2024    年期间数据相应调整为模拟合并海通证券的业务数据。\n\n\n     3  月活数据来自易观千帆（去重）。\n\n\n\n                                                                                                                   029"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "管理层讨论与分析",
+          "2、投资银行业务"
+        ],
+        "physical_pages": [
+          37
+        ],
+        "source_spans": [
+          {
+            "page": 37,
+            "start": 662,
+            "end": 1738,
+            "quote": "2、投资银行业务\n\n     市场环境\n\n     2025      年，资本市场投融资综合改革持续深化，A      股股权融资市场显著回暖，债券融资规模有所上\n升；港股股权市场发行规模大幅增长，IPO      融资规模全球第一，中资离岸债券发行规模稳步提升。根\n据     Wind     资讯统计，2025     年，境内市场方面，证券公司承销证券规模     124,808.37     亿元                                   6，同比增长\n20.5%。具体来看，股权融资规模      9,184.11      亿元，同比增长      270.9%，其中      IPO      发行规模      1,308.35      亿\n元，同比增长      97.4%，再融资发行规模      7,875.76      亿元，同比增长      334.4%；债券融资规模      115,624.26\n亿元，同比增长      14.4%。通过审核的许可类并购重组交易规模      4,833.07      亿元，同比增长      543.4%。香\n港市场方面，股权融资规模      6,444.30      亿港元，同比增长      235.3%，其中      IPO      发行规模      2,858.42      亿港元，\n同比增长      224.9%，配售规模      2,749.79      亿港元，同比增长      422.9%；根据彭博数据统计，中资离岸债券\n发行规模      2,069      亿美元，同比增长      17.8%。\n\n     经营举措及业绩\n\n     2025      年，本集团投资银行业务坚定履行直接融资“服务商”和资本市场“看门人”职责，立足国\n家重大战略，聚焦服务实体经济，深耕重点行业和核心区域，认真做好金融“五篇大文章”，积极服务\n上海“五个中心”建设。积极把握市场机遇，充分发挥合并后品牌效应，强化“股权融资强创新、债券\n发行活血脉、跨境服务链全球”的全链条服务能力，深度挖掘企业客户服务价值链，有力赋能客户价值\n经营和价值增长。积极拥抱技术变革，系统推进投行统一      AI      平台“智鉴”建设，前瞻布局以大模型驱\n动投行业务全流程数智化转型，不断释放投行新质生产力。\n\n\n\n\n\n\n\n     6  承销金额不含国债、央行票据、同业存单、地方政府债。下同。\n\n\n\n\n032"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "管理层讨论与分析",
+          "2、投资银行业务"
+        ],
+        "physical_pages": [
+          38
+        ],
+        "source_spans": [
+          {
+            "page": 38,
+            "start": 0,
+            "end": 1133,
+            "quote": "      境内     IPO     业务深度融入国家创新驱动发展战略，准确研判市场形势，前瞻布局新兴产业和未来产业，\n有效赋能科技创新与产业创新深度融合发展，报告期内      IPO      主承销      19      家，报告期末      IPO      在审      44      家、\n辅导备案      193      家，均排名行业首位；助力      36      家科创类企业股权融资      434.91      亿元，完成科创板第五套\n标准重启后首家过会项目，创业板首家未盈利企业成功过会；自科创板开市以来，累计承销科创板      IPO\n家数      107      家，主承销金额      2,162.48      亿元；自创业板实施注册制以来，累计承销创业板      IPO      家数      60      家，\n主承销金额     512.07     亿元；“两创板”业务持续领跑同业。再融资业务加强优质企业储备开发和陪伴服务，\n多渠道挖掘上市公司业务机会，报告期内再融资主承销金额      1,291.53      亿元，同比增长      706.4%，市场\n份额大幅提升至      16.40%；积极服务国家战略部署，助力交通银行、建设银行、中国银行等国有大行千\n亿级资本金补充圆满落地。债券业务发挥综合服务优势，做深做实客户经营，紧扣产业转型主旋律，以\n多元化工具助力客户拓宽融资渠道，报告期内债券承销金额      13,552.14      亿元，排名行业第二，其中公司\n债、金融债、资产支持证券承销领先优势稳固；绿色金融服务能力持续提升，绿色债承销金额      654      亿元，\n排名升至行业第二。并购重组业务积极把握政策和市场机遇，以专业的资源配置、交易撮合能力，服务\n企业补链强链需求，助力传统产业转型升级，报告期内通过交易所审核的许可类并购重组项目      3.5      单；\n在审许可类并购重组项目      7.5      单，排名行业第二。\n\n      本集团投资银行业务深入贯彻国际化发展战略，充分发挥“境内外联动      +      双主体发力”特色优势，\n推出跨境金融解决方案，服务客户国际资本运作，助力优化产业链供应链全球布局。聚焦新科技、机器人、\n人工智能   、生物医药、新消费等前沿赛道，引导资本要素向重点产业高效集聚，形成主要行业赛道多\n元化发展、长期发展的战略布局。根据      Dealogic      统计，期内完成港股      IPO      保荐项目      13      家，承销金额\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "管理层讨论与分析",
+          "3、机构与交易业务"
+        ],
+        "physical_pages": [
+          39
+        ],
+        "source_spans": [
+          {
+            "page": 39,
+            "start": 10244,
+            "end": 10777,
+            "quote": "3、机构与交易业务\n\n                                   市场环境\n\n                                   2025      年，随着新“国九条”及资本市场“1+N”政策体系的落地见效，我国资本市场实现了从制\n度建设到市场生态的系统性重塑，抗风险能力持续增强，投资者信心和预期明显改善，A      股主要股指均\n实现上涨，总市值首次突破      100      万亿元，境外主要市场美股延续上行势头，港股表现亮眼。FICC      市场\n表现分化，境内债市相对低迷，美债宽幅震荡，黄金等贵金属屡创新高，美元指数有所回落。2025      年\n也是机构投资者生态重塑的关键一年，中长期资金入市明显提速，资本市场加速向机构化、国际化方向\n演进，推动机构业务进入新的战略机遇期。\n\n\n\n\n\n\n\n                                   7  企业债不包含政府支持机构债券。\n\n\n                                   8  其他债券包括非金融企业债务融资工具、资产支持证券、标准化票据、可交换债及政府支持机构债券。\n\n\n\n    034"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "管理层讨论与分析",
+          "3、机构与交易业务"
+        ],
+        "physical_pages": [
+          40
+        ],
+        "source_spans": [
+          {
+            "page": 40,
+            "start": 0,
+            "end": 1585,
+            "quote": "    （1）研究业务\n\n    经营举措及业绩\n\n    2025      年，本集团研究业务立足服务国家战略和金融强国建设大局，打造研究所、政策和产业研究\n院“一所一院”研究体系，夯实卖方研究和高端智库核心专业能力，为推动高质量发展提供坚实的智力\n支撑和战略引领。不断扩大境内外客户覆盖面，加大研究服务力度，聚焦国家战略新兴产业及关键领域，\n着力提升研究品牌影响力，核心客户研究排名创历史新高。优化境内外研究协同机制，聚力提升国际化\n研究能力，积极服务境内外客户跨境资产配置与业务布局。立足高端智库、链接产业前沿，不断完善政策、\n产业与国别三位一体研究体系，逐步打造兼具思想高度、实践深度与市场辨识度的智库研究特色优势。\n有效推动研究成果向业务端转化，全面提升对三大客群的研究服务质效，持续放大研究赋能业务的综合\n价值。探索推出研报      AI      问答通用智能体，全面优化“搜、读、思、写、审”关键环节，显著提升研究\n的智能化水平与决策支持价值。\n\n    未来展望\n\n    2026      年，本集团研究业务将持续锻造卖方研究与高端智库研究的专业能力，加强研究覆盖的广度\n与深度，打造具有国际影响力和本土定价权的一流证券研究品牌以及具有行业引领力的高端智库平台，\n持续提升在重点研究领域的行业影响力。增强对客户服务的牵引力和带动力，深度服务“投资      +      投行      +\n投研”联动机制，持续打造数据驱动的研究新生态，加快构建覆盖全球、协同联动的研究服务体系，助\n力“中国视角”在全球资本配置中发挥更大作用。\n\n    （2）机构服务业务\n\n    经营举措及业绩\n\n    2025     年，本集团机构业务践行以客户为中心的经营理念，深化机构客群经营，夯实核心专业能力，\n加快国际化能力建设，坚定推进数智化转型，升级构建“专业能力      +      数智科技      +      全链服务”业务模式，\n打造开放共享、价值共创的机构业务生态，巩固提升专业化、特色化、综合化竞争优势。全面推进机构\n客户分类分层经营，完善五类机构客户精细化管理，深化“研究      +      综合”服务模式，增强研究服务质效，\n持续加大券结产品布局，加强资方服务体系建设，提升综合服务广度和深度，致力于成为长期资金入市\n的优质合作伙伴，机构客户资产规模和覆盖深度持续提升，公募席位租赁收入市场份额排名行业第一；\n积极引入境外中长期资金，助力海外主权基金投资中国市场，QFI      业务持续高速增长。搭建机构销售联\n盟框架体系，升级“机构      +”协同服务模式，打造覆盖全机构业务链的销售网络，形成横跨业务线、纵\n贯总分营的机构客户协同服务生态。充分把握境内与香港互联互通不断深化的战略机遇，为机构客户打\n造一站式的跨境金融服务体验。海通国际打造专业高效的主经纪商综合服务平台，支持专业客户的多元\n化投资交易需求，机构客户服务稳步发展。资产托管与基金服务以稳健运营为基石、以专业服务为根本、\n以营销拓展为先锋，持续打磨核心竞争力，保持行业领跑地位；强化外溢赋能，发挥流量入口效应，驱\n动全域业务增长。报告期末，托管与基金服务业务规模      45,172      亿元，较上年末增长      26.0%，公募基金\n托管规模、私募证券投资基金托管数量市场份额均排名行业第一。加速数智化转型，持续优化全链路交易，\n推动道合平台建设，扩展丰富平台业务场景，促进业务能力转化输出，全面提升数智化经营质效。\n\n\n\n\n\n\n\n\n                                                                                               035"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "管理层讨论与分析",
+          "4、投资管理业务"
+        ],
+        "physical_pages": [
+          42
+        ],
+        "source_spans": [
+          {
+            "page": 42,
+            "start": 3253,
+            "end": 4102,
+            "quote": "4、投资管理业务\n\n             （1）基金管理\n\n              市场环境\n\n              2025      年，资本市场基础制度不断完善，投资者信心和预期明显改善，为公募基金业务的发展创造\n了良好的市场环境。与此同时，公募基金行业改革深入推进，明确了“以投资者为本”的发展理念，推\n动行业由“重规模”向“重回报”转变，对资产管理机构的展业逻辑提出了更高阶的要求，行业进入到\n高质量发展的关键阶段。根据中国证券投资基金业协会统计，2025      年末，公募基金管理机构管理公募\n基金规模      37.71      万亿元，较上年末增长      14.9%，其中，非货公募基金管理规模      22.68      万亿元，较上年\n末增长      18.0%。\n\n              经营举措及业绩\n\n              2025      年，本集团公募基金管理业务深化“以投资者为本”导向，紧扣高质量发展主线，积极应对\n行业变革，聚焦投研能力建设、产品创新布局和科技赋能等重点任务，加快推进改革创新和提质增效，\n锻造差异化、多元化和特色化核心竞争力，资产管理规模创历史新高，经营业绩持续增长，长期稳健发\n展基础不断夯实。\n\n                                                                                                                                                                                                                                                                                                        037"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "管理层讨论与分析",
+          "5、融资租赁业务"
+        ],
+        "physical_pages": [
+          46
+        ],
+        "source_spans": [
+          {
+            "page": 46,
+            "start": 4,
+            "end": 779,
+            "quote": "5、融资租赁业务\n\n     市场环境\n\n     2025      年，融资租赁行业整体延续从严监管导向，推动回归“融资      +      融物”本源，行业发展总体呈\n现平稳态势。受宏观环境复杂多变、市场利率下行等因素影响      ,      行业竞争日趋激烈，这对行业风险防控\n与资产管理水平提出了更高标准、更严要求。\n\n     经营举措及业绩\n\n     2025      年，海通恒信紧扣服务国家战略和实体经济主线，聚焦金融“五篇大文章”、新质生产力等\n重点领域，强化资产配置导向，精准赋能科技创新与产业升级，主动融入集团发展大局，持续释放协同\n效能，不断强化内部管理，总体经营稳中有进，融资成本不断降低，资产质量持续提升。不断提升客户\n层级，国央企和高评级客户占比持续上升。锚定国家重大区域发展战略，加大在长三角等经济发达地区\n的业务投放。深化产业化转型，加大对先进制造等战略新兴领域的支持力度，新兴行业新增投放占比约\n46%。积极推进跨境租赁项目，支持“中国制造”出海，助力优质企业提升全球竞争力。报告期末，海\n通恒信资产总额      1,077.56      亿元，不良资产率      1.16%，不良资产拨备覆盖率      304.71%，资产质量稳健可\n控。2025      年度，海通恒信收入总额      68.20      亿元，生息资产平均收益率      6.40%，加权平均净资产回报率\n7.54%，盈利能力保持稳健。\n\n     未来展望\n\n     2026      年，海通恒信将锚定“十五五”规划蓝图，坚守租赁本源，深耕实体经济，围绕新能源、科\n技创新等重点赛道加速产业化转型，深化集团协同与区域布局，持续提升资产质量，加速金融科技智能\n化迭代，为服务国家战略注入更强金融动能。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "管理层讨论与分析",
+          "1、利润表及现金流量表相关科目变动分析表"
+        ],
+        "physical_pages": [
+          49
+        ],
+        "source_spans": [
+          {
+            "page": 49,
+            "start": 77,
+            "end": 12030,
+            "quote": "1、利润表及现金流量表相关科目变动分析表\n\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                单位：元  币种：人民币\n\n     科目                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             本期数                                                                                                                                                                                                                                        上年同期数                                                                                                                                                                                       变动比例（%）\n\n     营业收入                                                                                                                                                                                                                                                                                                                                                                    63,107,440,954                                                                                                                                                    33,675,485,600                                                                                                                                                                                                                                                            87.40\n\n     经纪业务手续费净收入                                                                                                                                                                                                                                15,137,966,892                                                                                                                                                                 7,842,952,642                                                                                                                                                                                                                                                            93.01\n\n     投资银行业务手续费净收入                                                                                                                                                                                                 4,657,250,498                                                                                                                                                                 2,921,909,698                                                                                                                                                                                                                                                            59.39\n\n     资产管理业务手续费净收入                                                                                                                                                                                                 6,393,499,378                                                                                                                                                                 3,892,575,033                                                                                                                                                                                                                                                            64.25\n\n     利息净收入                                                                                                                                                                                                                                                                                                                                                           8,277,948,370                                                                                                                                                                 2,357,067,525                                                                                                                                                                                                                                               251.20\n\n     投资收益                                                                                                                                                                                                                                                                                                                                                                    26,700,096,895                                                                                                                                                    13,019,942,193                                                                                                                                                                                                                                               105.07\n\n     公允价值变动损益                                                                                                                                                                                                                                                                                                    -142,505,997                                                                                                                                                                 2,032,639,435                                                                                                                                                                                                                                       -107.01\n\n     营业支出                                                                                                                                                                                                                                                                                                                                                                    33,409,147,721                                                                                                                                                    17,016,124,101                                                                                                                                                                                                                                                            96.34\n\n     业务及管理费                                                                                                                                                                                                                                                                                                                        28,183,130,181                                                                                                                                                    16,462,296,793                                                                                                                                                                                                                                                            71.20\n\n     信用减值损失                                                                                                                                                                                                                                                                                                                                     3,863,344,238                                                                                                                                                                                    249,973,085                                                                                                                                                                                                                            1,445.50\n\n     经营活动产生的现金流量净额                                                                                                                                                              81,138,252,377                                                                                                                                                    56,105,124,362                                                                                                                                                                                                                                                            44.62\n\n     投资活动产生的现金流量净额                                                                                                                                                 123,201,693,913                                                                                                                                    -22,659,014,171                                                                                                                                                                                                                                                     不适用\n\n     筹资活动产生的现金流量净额                                                                                                                                                              63,811,062,133                                                                                                                                                                 7,508,793,978                                                                                                                                                                                                                                               749.82\n\n\n                                     注：本集团于    2025    年    3 月    14    日完成非同一控制下企业合并，可比期间数据为原国泰君安的财务数据。\n\n                                     营业收入变动原因说明：2025      年，本集团实现营业收入      631.07      亿元，同比增加      294.32      亿元，增\n幅      87.40%。其中主要变动为：经纪业务手续费净收入同比增加      72.95      亿元，增幅      93.01%，主要是股\n基交易量同比增加，以及吸收合并海通证券使得代理买卖证券业务规模扩大；投资银行业务手续费净收\n入同比增加      17.35      亿元，增幅      59.39%，主要是吸收合并海通证券使得投行业务规模扩大，以及股票承\n销收入增加；资产管理业务手续费净收入同比增加      25.01      亿元，增幅      64.25%，主要是吸收合并海通证\n券使得资产管理和基金管理规模增长；利息净收入同比增加      59.21      亿元，增幅      251.20%，主要是吸收\n合并海通证券新增融资租赁业务，以及融资融券利息收入增加；投资收益同比增加      136.80      亿元，增幅\n105.07%，主要是交易性金融工具投资收益增加；公允价值变动损益同比减少      21.75      亿元，主要是衍生\n金融工具公允价值变动。\n\n                                     营业支出变动原因说明：2025      年，本集团营业支出      334.09      亿元，同比增加      163.93      亿元，增幅\n96.34%，其中主要变动为：业务及管理费同比增加      117.21      亿元，增幅      71.20%，主要是吸收合并海通\n证券，集团规模扩大所致；信用减值损失增加      36.13      亿元，增幅      1,445.50%，主要是吸收合并海通证\n券新增融资租赁业务，以及按照非同一控制下的企业合并会计准则计提信用减值损失所致。\n\n\n\n\n\n\n\n\n\n    044"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0012",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "管理层讨论与分析",
+          "1、利润表及现金流量表相关科目变动分析表"
+        ],
+        "physical_pages": [
+          50
+        ],
+        "source_spans": [
+          {
+            "page": 50,
+            "start": 0,
+            "end": 884,
+            "quote": "                    经营活动产生的现金流量净额变动原因说明：本年经营活动产生的现金流量净额为      811.38      亿元，\n同比增加      250.33      亿元。现金流入方面：回购业务资金净流入同比增加      1,143.98      亿元，收取利息、手\n续费及佣金的现金流入同比增加      400.66      亿元，代理买卖证券款净流入同比增加      669.92      亿元。现金流\n出方面：取得交易性金融资产净流出同比增加      1,242.20      亿元，融出资金净流出同比增加      527.97      亿元，\n存出保证金净流出增加      199.79      亿元。\n\n                    投资活动产生的现金流量净额变动原因说明：本年投资活动产生的现金流量净额为    1,232.02    亿元，\n同比增加      1,458.61      亿元。主要是非同一控制下吸收合并取得的现金净额增加      1,820.41      亿元，收回投资\n收到的现金流入同比增加      405.46      亿元，而投资支付的现金流出同比增加      782.06      亿元。\n\n                    筹资活动产生的现金流量净额变动原因说明：本年筹资活动产生的现金流量净额为      638.11      亿元，\n同比增加      563.02      亿元。现金流入方面：取得借款收到的现金同比增加      644.52      亿元，发行债券收到的\n现金同比增加      1,489.51      亿元。现金流出方面：偿还债务支付的现金同比增加      1,590.04      亿元。\n\n                    本期公司业务类型、利润构成或利润来源发生重大变动的详细说明\n\n                    □适用 √不适用\n\n                   "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0013",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "主营业务分行业情况"
+        ],
+        "physical_pages": [
+          50
+        ],
+        "source_spans": [
+          {
+            "page": 50,
+            "start": 1994,
+            "end": 7073,
+            "quote": "主营业务分行业情况\n\n  分行业                                                                                                                                                                                                        营业收入                                                                                                       营业成本                    毛利率（%）                           营业收入比上年营业成本比上年毛利率比上年增减\n                                                                                                                                                                                                                                                                     增减（%）                                                       增减（%）                                                                                             （%）\n\n  财富管理                                                                             24,949,618,551              11,473,627,072                                                                                         54.01                                                                                                         114.77                                                                                                              62.29                           上升     14.87     个百分点\n\n  投资银行                                                                                          4,746,946,908                           3,506,154,336                                                                                         26.14                                                                                                                      60.21                                                                                                              92.33                           下降     12.34     个百分点\n\n  机构及交易                                                       19,594,461,418                           6,077,693,137                                                                                         68.98                                                                                                                      43.99                                                                                                 104.26                                         下降     9.16     个百分点\n\n  投资管理                                                                                          7,615,891,734                           4,344,579,610                                                                                         42.95                                                                                                                      63.18                                                                                                              54.84                                         上升     3.07     个百分点\n\n  融资租赁                                                                                          5,490,588,613                           3,644,797,892                                                                                         33.62                                                                                                               不适用                                                                                                       不适用                                                                                                                                                                   不适用\n\n  其他                                                                                                                                                         709,933,730                           4,362,295,674                                                                   -514.47                                                                                                              -13.38                                                                                                              86.24              下降     328.69     个百分点\n\n  合计                                                                                                                         63,107,440,954              33,409,147,721                                                                                         47.06                                                                                                                      87.40                                                                                                              96.34                                         下降     2.41     个百分点\n\n\n\n\n\n\n\n\n\n                                                                                                                                                                                                                                                                                                                                                                                                                                            045"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0014",
+        "document_version": "32a2b8c0f1e845675e46bb8d7020e97825e854a5c129cedc9384ce56f8f1d6bc",
+        "section_path": [
+          "主营业务分行业情况"
+        ],
+        "physical_pages": [
+          52
+        ],
+        "source_spans": [
+          {
+            "page": 52,
+            "start": 0,
+            "end": 6811,
+            "quote": "                    (2)        营业支出分析表\n\n                                                                                                                                                                                                                                                                                                                                                                                                  单位：元  币种：人民币\n\n  构成项目                                                                                                                                                                                                                本年金额                    本年占总支出                                                                           本年金额较上\n                                                                                                                                                              比例      (%)                                                                                                    上年金额                                 上年占总支出比例      (%)年变动比例     (%)                                                                                                    情况说明\n\n  税金及附加                                                                                                                   497,574,471                                                                                                        1.49                                            197,148,749                                                                                             1.16                                                                                           152.39               /\n\n\n  业务及管理费                                                             28,183,130,181                                                                                          84.36           16,462,296,793                                                                                96.75                                                                                                        71.20               主要是吸收合并海通证券，集团规模扩大所致\n\n\n                                                                                                                                                                                                                                                                                                                                                                                      主要是吸收合并海通证\n                                                                                                                                                                                                                                                                                                                                                                                      券新增融资租赁业务，\n  信用减值损失                                                                          3,863,344,238                                                                                          11.56                                            249,973,085                                                                                             1.47                                                                        1,445.50以及按照非同一控制下\n                                                                                                                                                                                                                                                                                                                                                                                      的企业合并会计准则计\n                                                                                                                                                                                                                                                                                                                                                                                      提信用减值损失所致\n\n  其他资产减值损失                                                               74,570,896                                                                                                        0.22                                                         41,602,429                                                                                             0.24                                                                                                        79.25               /\n\n\n  其他业务成本                                                                                              790,527,935                                                                                                        2.37                                                         65,103,045                                                                                             0.38                                                                        1,114.27               主要是投资性房地产处置成本及出租成本\n\n\n  合计                                                                                                                                                     33,409,147,721                                                                             100.00           17,016,124,101                                                                   100.00                                                                                                        96.34\n\n\n                     注：本集团于    2025    年    3 月    14    日完成非同一控制下企业合并，可比期间数据为原国泰君安的财务数据。\n\n                    (3)        主要销售客户及主要供应商情况\n\n                     本集团以客户需求为驱动，打造了零售、机构及企业客户服务体系，为各类客户提供证券产品及综\n合金融服务。2025   年，本集团的前五大客户所贡献的收入约为营业总收入的   1%，前五大客户均非关联方。\n公司董事、监事（任职期间）及其各自联系人及持股    5%    以上的股东未在公司前五大客户中拥有任何权益。\n\n                     由于业务性质的原因，本集团没有主要供应商。\n\n                    (4)        重大采购合同、重大销售合同的履行情况\n\n                     □适用 √不适用\n\n                    (5)        报告期主要子公司股权变动导致合并范围变化\n\n                     请参见本节“五、报告期内主要经营情况（七）主要控股参股公司分析”中的“报告期内取得和处\n置子公司的情况”。\n\n                    (6)        公司报告期内业务、产品或服务发生重大变化或调整有关情况\n\n                     □适用 √不适用\n\n                    3、费用\n\n                     报告期内，本集团的业务及管理费情况请参见本报告“第八节    财务报告    五、合并财务报表主要项\n目注释      54.      业务及管理费”。\n\n\n\n\n\n\n                                                                                                                                                                                                                                                                                                                                                                                                                                                              047"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "仅基于选定章节和已读页面，未读物理页35、36、51等；不声称覆盖全报告。",
+      "部分表格列关系未核定，未据此猜测列、金额或表头对应；本回复只采用来源中可明确归属的表格行。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+      "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+      "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-c178cc2366b04d1cfbb8dd27:workpaper:sections",
+        "request_hash": "ff3fa81de99c7db5638343014f0743912007113b7bb74d77690bf2fd3b5d76f4",
+        "response_hash": "6972810e8829de6e4e3ac1b5f33f95d96a36c496291d9c9cff0480360bb2436f",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 17148,
+          "output_tokens": 7227,
+          "total_tokens": 24375
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 670,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0059",
+          "section-0062",
+          "section-0064",
+          "section-0066",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0076",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0088",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0127",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0270",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0278",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0396",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0425",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0448",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0521",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0547",
+          "section-0548",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0565",
+          "section-0566",
+          "section-0568",
+          "section-0569",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0579",
+          "section-0582",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0592",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0600",
+          "section-0601",
+          "section-0605",
+          "section-0606",
+          "section-0612",
+          "section-0617",
+          "section-0618",
+          "section-0622",
+          "section-0623",
+          "section-0624",
+          "section-0625",
+          "section-0628",
+          "section-0632",
+          "section-0633",
+          "section-0636",
+          "section-0637",
+          "section-0638",
+          "section-0639",
+          "section-0643",
+          "section-0644",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0653",
+          "section-0658",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0662",
+          "section-0663",
+          "section-0664",
+          "section-0665",
+          "section-0666",
+          "section-0667",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0672",
+          "section-0673",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0678",
+          "section-0679",
+          "section-0680",
+          "section-0681",
+          "section-0682",
+          "section-0683",
+          "section-0684",
+          "section-0688",
+          "section-0690",
+          "section-0691",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0702",
+          "section-0705",
+          "section-0706",
+          "section-0707",
+          "section-0708",
+          "section-0709",
+          "section-0710",
+          "section-0711",
+          "section-0712",
+          "section-0713",
+          "section-0714",
+          "section-0715",
+          "section-0716",
+          "section-0717",
+          "section-0718",
+          "section-0719",
+          "section-0720",
+          "section-0721",
+          "section-0722",
+          "section-0723",
+          "section-0724",
+          "section-0725",
+          "section-0726",
+          "section-0727",
+          "section-0728",
+          "section-0729",
+          "section-0730",
+          "section-0731",
+          "section-0732",
+          "section-0733",
+          "section-0734",
+          "section-0735",
+          "section-0736",
+          "section-0737",
+          "section-0738",
+          "section-0739",
+          "section-0740",
+          "section-0743",
+          "section-0749",
+          "section-0750",
+          "section-0751",
+          "section-0756",
+          "section-0757",
+          "section-0758",
+          "section-0765",
+          "section-0766",
+          "section-0767",
+          "section-0768",
+          "section-0772",
+          "section-0773",
+          "section-0777",
+          "section-0780",
+          "section-0781",
+          "section-0782",
+          "section-0783",
+          "section-0784",
+          "section-0787",
+          "section-0789",
+          "section-0790",
+          "section-0791",
+          "section-0792",
+          "section-0793",
+          "section-0798",
+          "section-0799",
+          "section-0800",
+          "section-0803",
+          "section-0804",
+          "section-0805",
+          "section-0806",
+          "section-0807",
+          "section-0808",
+          "section-0815",
+          "section-0826",
+          "section-0827",
+          "section-0828",
+          "section-0829",
+          "section-0832",
+          "section-0833",
+          "section-0834",
+          "section-0835",
+          "section-0836",
+          "section-0838",
+          "section-0842",
+          "section-0843",
+          "section-0844",
+          "section-0845",
+          "section-0846",
+          "section-0847",
+          "section-0851",
+          "section-0852",
+          "section-0853",
+          "section-0854",
+          "section-0855",
+          "section-0856",
+          "section-0857",
+          "section-0858",
+          "section-0859",
+          "section-0860",
+          "section-0861",
+          "section-0862",
+          "section-0863",
+          "section-0864",
+          "section-0865",
+          "section-0866",
+          "section-0867",
+          "section-0868",
+          "section-0869",
+          "section-0870",
+          "section-0871"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-c178cc2366b04d1cfbb8dd27:workpaper:extract",
+        "request_hash": "c0ad4e09b4d6a0771da22176c615b89bdb0727e3a615638cf5009b914daadde6",
+        "response_hash": "992dbcf3cfcc6b5fb9789de8fe14b934aabb60e38fd5a8a19ff9d28a33a3698b",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 12831,
+          "output_tokens": 25190,
+          "total_tokens": 38021
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0046",
+          "section-0050",
+          "section-0053",
+          "section-0056",
+          "section-0062",
+          "section-0068",
+          "section-0073",
+          "section-0076"
+        ],
+        "physical_pages": [
+          31,
+          32,
+          33,
+          34,
+          37,
+          38,
+          39,
+          40,
+          42,
+          46,
+          49,
+          50,
+          52
+        ]
+      }
+    },
+    "quality_review": {
+      "status": "completed_with_open_findings",
+      "policy_version": "company_profile_workpaper_review.v16",
+      "original_draft_hash": "0f54f0c35737732e98e175ba56a7b716a9fbf74f365eca127f794d931994dfec",
+      "findings": [
+        {
+          "finding_id": "cc-001-period",
+          "element": "customers_channels_markets",
+          "severity": "material",
+          "issue_type": "wrong_period",
+          "affected_fact_id": "fact-cc-001",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "explanation": "source-0004将境内客户数、买方资产配置规模、产品保有规模置于报告期末，将君弘及通财APP平均月活和股基交易市场份额置于报告期内。草稿用报告期末统摄全部五项，把期间流量指标写成期末时点；事实期间2025年度也不能替代这一区分。指标金额及指标自身期间可保留，须按来源改写叙述中的时点与期间。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "fact-cc-001",
+            "text": "报告期末财富管理境内客户数、买方资产配置规模、产品保有规模、君弘及通财APP平均月活和股基交易市场份额见指标；这些为财富管理业务口径。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "财富管理-境内客户数",
+                "raw_value": "3,933",
+                "value": "3933",
+                "unit": "万户",
+                "source_unit": "万户",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-买方资产配置规模",
+                "raw_value": "794",
+                "value": "794",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-产品保有规模",
+                "raw_value": "6,573",
+                "value": "6573",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-君弘APP及通财APP平均月活",
+                "raw_value": "1,570",
+                "value": "1570",
+                "unit": "万户",
+                "source_unit": "万户",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-股基交易市场份额",
+                "raw_value": "8.56",
+                "value": "8.56",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "fact-cc-001",
+            "text": "2025年，本集团财富管理业务在报告期末的境内客户数为3,933万户，买方资产配置规模为794亿元，产品保有规模为6,573亿元；报告期内，君弘APP及通财APP平均月活为1,570万户，股基交易市场份额为8.56%。上述指标均为财富管理业务口径。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "财富管理-境内客户数",
+                "raw_value": "3,933",
+                "value": "3933",
+                "unit": "万户",
+                "source_unit": "万户",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-买方资产配置规模",
+                "raw_value": "794",
+                "value": "794",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-产品保有规模",
+                "raw_value": "6,573",
+                "value": "6573",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-君弘APP及通财APP平均月活",
+                "raw_value": "1,570",
+                "value": "1570",
+                "unit": "万户",
+                "source_unit": "万户",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-股基交易市场份额",
+                "raw_value": "8.56",
+                "value": "8.56",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "cc-003-scope",
+          "element": "customers_channels_markets",
+          "severity": "minor",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "fact-cc-003",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004",
+            "source-0006",
+            "source-0008"
+          ],
+          "explanation": "各分句分别对应境外财富管理业务、国泰君安国际、越南子公司、机构服务和投资银行，叙述、2025年度及所引来源均受支持。单一consolidated_group不能同时表达业务分部与被点名境外经营主体或子公司的关系，不得把这些较窄对象提升为集团整体口径。",
+          "resolution": "subject_scope_limited",
+          "original_fact": {
+            "fact_id": "fact-cc-003",
+            "text": "境外财富管理强化境内外一体化协同，国泰君安国际完成“平台+产品”综合升级，越南子公司拓展基金分销；机构服务覆盖境内外机构客户并推进QFI及跨境服务；投行发挥境内外联动和双主体发力优势。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0006",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "subject_scope_limit": {
+            "fact_sha256": "f22bdfd36dce5843820529488b0922aeb35c5d11f5a06ee210e5ff04552eaa2e",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          }
+        },
+        {
+          "finding_id": "od-002-scope",
+          "element": "operating_drivers",
+          "severity": "minor",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "fact-od-002",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "explanation": "海通恒信期末资产总额、年度收入总额、不良资产率、拨备覆盖率、生息资产平均收益率，以及其不同于融资租赁分行业收入的表述，均受source-0010支持，期末与年度区分也与原文一致。所选原文只出现海通恒信名称，未说明控股、合并或子公司关系，named_subsidiary不能忠实表达该主体关系。",
+          "resolution": "subject_scope_limited",
+          "original_fact": {
+            "fact_id": "fact-od-002",
+            "text": "海通恒信期末资产总额、年度收入总额、不良资产率、拨备覆盖率和生息资产平均收益率见指标；这些为海通恒信口径，不等同于融资租赁分行业收入。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metrics": [
+              {
+                "name": "海通恒信-资产总额",
+                "raw_value": "1,077.56",
+                "value": "1077.56",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "海通恒信-收入总额",
+                "raw_value": "68.20",
+                "value": "68.20",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "海通恒信-不良资产率",
+                "raw_value": "1.16",
+                "value": "1.16",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "海通恒信-不良资产拨备覆盖率",
+                "raw_value": "304.71",
+                "value": "304.71",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "海通恒信-生息资产平均收益率",
+                "raw_value": "6.40",
+                "value": "6.40",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "subject_scope_limit": {
+            "fact_sha256": "8aab3c67db5923e5297f014e7dba27694604c17020fae3e34c561f1616f88ad3",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          }
+        },
+        {
+          "finding_id": "od-002-metrics",
+          "element": "operating_drivers",
+          "severity": "minor",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "fact-od-002",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "explanation": "叙述中的海通恒信金额、比率、期末与年度区分及引用受source-0010支持。原metrics下标0至4均将主体标为named_subsidiary，但来源未证明子公司或所有权关系，这些结构化主体口径不可靠；不改写叙述，也不替换数值。",
+          "resolution": "metrics_limited",
+          "original_fact": {
+            "fact_id": "fact-od-002",
+            "text": "海通恒信期末资产总额、年度收入总额、不良资产率、拨备覆盖率和生息资产平均收益率见指标；这些为海通恒信口径，不等同于融资租赁分行业收入。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metrics": [
+              {
+                "name": "海通恒信-资产总额",
+                "raw_value": "1,077.56",
+                "value": "1077.56",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "海通恒信-收入总额",
+                "raw_value": "68.20",
+                "value": "68.20",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "海通恒信-不良资产率",
+                "raw_value": "1.16",
+                "value": "1.16",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "海通恒信-不良资产拨备覆盖率",
+                "raw_value": "304.71",
+                "value": "304.71",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "海通恒信-生息资产平均收益率",
+                "raw_value": "6.40",
+                "value": "6.40",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "metric_limit": {
+            "fact_sha256": "8aab3c67db5923e5297f014e7dba27694604c17020fae3e34c561f1616f88ad3",
+            "narrative_supported": true,
+            "metric_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      ],
+      "checked_fact_ids": [
+        "fact-bs-001",
+        "fact-ps-001",
+        "fact-ps-002",
+        "fact-ps-003",
+        "fact-ps-004",
+        "fact-ps-005",
+        "fact-rm-001",
+        "fact-rm-002",
+        "fact-sm-001",
+        "fact-sm-002",
+        "fact-sm-003",
+        "fact-sm-004",
+        "fact-sm-005",
+        "fact-sm-006",
+        "fact-sm-007",
+        "fact-op-001",
+        "fact-cc-001",
+        "fact-cc-002",
+        "fact-cc-003",
+        "fact-od-001",
+        "fact-od-002",
+        "fact-mc-001"
+      ],
+      "calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-3a393c3bffe30cbb9812c208:workpaper:review",
+          "request_hash": "832d162f8c08ffc482fa3ac31f95082fa80b48aef074d2057f75c083a986086d",
+          "response_hash": "512df5b83ba8480407b56e68e1aa0d0ee754f3313aa420247030a520d7a4c2d8",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "semantic_extraction__scorpio_grok",
+          "logical_profile": "semantic_extraction__scorpio_grok",
+          "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 20467,
+            "output_tokens": 960,
+            "total_tokens": 46812
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0046",
+            "section-0050",
+            "section-0053",
+            "section-0056",
+            "section-0062",
+            "section-0068",
+            "section-0073",
+            "section-0076"
+          ],
+          "physical_pages": [
+            31,
+            32,
+            33,
+            34,
+            37,
+            38,
+            39,
+            40,
+            42,
+            46,
+            49,
+            50,
+            52
+          ]
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-3a393c3bffe30cbb9812c208:workpaper:repair",
+          "request_hash": "2c2f9cdb6523fb90e8538f4a7128165985bb0d4a2f5520df6204dba5b638bd8e",
+          "response_hash": "1c009fd8212a9c9376600a9e94ec27683e755b2cb76f8cc58337df47c99dd649",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 10464,
+            "output_tokens": 2965,
+            "total_tokens": 13429
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0046",
+            "section-0050",
+            "section-0053",
+            "section-0056",
+            "section-0062",
+            "section-0068",
+            "section-0073",
+            "section-0076"
+          ],
+          "physical_pages": [
+            31,
+            32,
+            33,
+            34,
+            37,
+            38,
+            39,
+            40,
+            42,
+            46,
+            49,
+            50,
+            52
+          ]
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-3a393c3bffe30cbb9812c208:workpaper:repair-verify",
+          "request_hash": "09c375ba7995d7ba6bf52ebfa7590a661e589a0a7ec45212cbf48eb254620fe5",
+          "response_hash": "3f539443e9b51055efc225799140e4924b80c190d80ed43657cde3ec6260a2f0",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "semantic_extraction__scorpio_grok",
+          "logical_profile": "semantic_extraction__scorpio_grok",
+          "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 12110,
+            "output_tokens": 162,
+            "total_tokens": 20238
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0046",
+            "section-0050",
+            "section-0053",
+            "section-0056",
+            "section-0062",
+            "section-0068",
+            "section-0073",
+            "section-0076"
+          ],
+          "physical_pages": [
+            31,
+            32,
+            33,
+            34,
+            37,
+            38,
+            39,
+            40,
+            42,
+            46,
+            49,
+            50,
+            52
+          ]
+        }
+      ],
+      "retained_request_ids": [],
+      "locally_revalidated_request_ids": [],
+      "error": null,
+      "checked_fact_hashes": {
+        "fact-bs-001": "16c7856965b2d60378b764433146789c26806f58cc24501fbcd9d365f28e2dbb",
+        "fact-ps-001": "a536e4f98370d5f344426e167a2fbe9714a2c1885247f4b8992d364c934f52c5",
+        "fact-ps-002": "f049d000e768db4f89f6348fb21313c9252913e84a5fcdcbc14a6925f2826528",
+        "fact-ps-003": "37b287b4df604fb3163995a58cc623f61a5d2e2ef99bd3e2d71ccea1c04d31cd",
+        "fact-ps-004": "4403cbfc15238fdc97b8caadb7db3fc7a38e8590fc058c31c48f2cf8223dbc80",
+        "fact-ps-005": "39ad8d14b6c6c9b2b330ae2d4a1b2ad5ee7532b95c6d159f5da6fdff0c2ac354",
+        "fact-rm-001": "aa1bafb4cdd0b789317c260c85e39d41c26252e97505eff0fd9e9a765dc0cc5e",
+        "fact-rm-002": "050abe7a38534ea40d0a5995fb7472d07d8ed0661780182a82e5f314c071e467",
+        "fact-sm-001": "1bb6bfc3db65b4325b567afbfb4d8a53005172a672b2a9111a4b16e97feab3a9",
+        "fact-sm-002": "903df2aa103986f80a64b300c10edaad09c4bf591bb966649fa33c868e397332",
+        "fact-sm-003": "ee6893772c3e70146528ee5bc779a3d8dc09f87291e6bc7f862e84913541f206",
+        "fact-sm-004": "e130f609042221ca4d903aa9ead1141d2cc9c44ae01bcc9649886997a302b75b",
+        "fact-sm-005": "0d4a8e968fcd4cf9e2512259cbb31b5ba74d8c744df582f0a7a14c506de3b5f0",
+        "fact-sm-006": "8cff8376f22e4543960681c529725a1cf9ec1f11964741034681c03d580c488d",
+        "fact-sm-007": "7f8ca03d3ab3a05ce3388792ef6981a95169901d67292685d10f9ab09e0bd85a",
+        "fact-op-001": "3f8f578f7e97e170e7cdbde0b2265b312d332a336a0c10cf60cb9ccb8335166b",
+        "fact-cc-001": "e4c720900556266c784a73f0d2ce45e84d72a412882d395b582a9e1b0e9676b6",
+        "fact-cc-002": "40b1902faaadfbd6484acfb27015a6abe22ee35fed4207286d92d13bcb08f5db",
+        "fact-cc-003": "f22bdfd36dce5843820529488b0922aeb35c5d11f5a06ee210e5ff04552eaa2e",
+        "fact-od-001": "14b519e01de1f3369361862089297da6b14e7dff398d05c968deaa831ebf8bfa",
+        "fact-od-002": "8aab3c67db5923e5297f014e7dba27694604c17020fae3e34c561f1616f88ad3",
+        "fact-mc-001": "c6f93627d80e446f593e69c141b73c0a82e60331dc237d76f7fe81e18569d6b8"
+      },
+      "metric_limit_policy": "source_review_exact_metric_limits.v1",
+      "subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+    },
+    "standardization_notes": []
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-c178cc2366b04d1cfbb8dd27:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "ff3fa81de99c7db5638343014f0743912007113b7bb74d77690bf2fd3b5d76f4",
+      "response_hash": "6972810e8829de6e4e3ac1b5f33f95d96a36c496291d9c9cff0480360bb2436f",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0046\",\"section-0050\",\"section-0053\",\"section-0056\",\"section-0062\",\"section-0068\",\"section-0073\",\"section-0076\"],\"rationale\":\"选择公司业务情况、财富管理/投行/机构与交易/投资管理/融资租赁五大板块经营情况，以及利润表及现金流量表相关科目变动分析表和主营业务分行业情况。它们共同覆盖公司业务结构、主要产品/服务及用途、收入来源与板块权重、本期经营变化；比行业背景和泛化竞争力更直接。\",\"deferred\":[\"section-0047 行业情况：作为外部背景，不优先于公司自身经营数据\",\"section-0069 核心竞争力分析：偏泛化竞争力表述，业务板块与经营分析已能解释主要经营特征\",\"治理、社会责任、董监高薪酬、合规稽核及详细财务报表附注：与业务/收入主问题关联度低，不再扩展\"],\"stop_reason\":\"已覆盖回答业务结构、产品服务、收入来源与主要业务权重及本期变化所需的核心经营章节；剩余事项多为行业背景、治理或明细财务附注，继续扩展收益有限，故在此停止，不声称覆盖全报告。\"}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0046",
+          "section-0050",
+          "section-0053",
+          "section-0056",
+          "section-0062",
+          "section-0068",
+          "section-0073",
+          "section-0076"
+        ],
+        "rationale": "选择公司业务情况、财富管理/投行/机构与交易/投资管理/融资租赁五大板块经营情况，以及利润表及现金流量表相关科目变动分析表和主营业务分行业情况。它们共同覆盖公司业务结构、主要产品/服务及用途、收入来源与板块权重、本期经营变化；比行业背景和泛化竞争力更直接。",
+        "deferred": [
+          "section-0047 行业情况：作为外部背景，不优先于公司自身经营数据",
+          "section-0069 核心竞争力分析：偏泛化竞争力表述，业务板块与经营分析已能解释主要经营特征",
+          "治理、社会责任、董监高薪酬、合规稽核及详细财务报表附注：与业务/收入主问题关联度低，不再扩展"
+        ],
+        "stop_reason": "已覆盖回答业务结构、产品服务、收入来源与主要业务权重及本期变化所需的核心经营章节；剩余事项多为行业背景、治理或明细财务附注，继续扩展收益有限，故在此停止，不声称覆盖全报告。"
+      },
+      "usage": {
+        "input_tokens": 17148,
+        "output_tokens": 7227,
+        "total_tokens": 24375
+      },
+      "receipt_origin": "retained_receipt"
+    },
+    {
+      "request_id": "bp-work-c178cc2366b04d1cfbb8dd27:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "c0ad4e09b4d6a0771da22176c615b89bdb0727e3a615638cf5009b914daadde6",
+      "response_hash": "992dbcf3cfcc6b5fb9789de8fe14b934aabb60e38fd5a8a19ff9d28a33a3698b",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"schema_version\": \"company_profile_workpaper_draft.v1\",\n  \"elements\": {\n    \"business_structure\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"fact-bs-001\",\n          \"text\": \"本集团以客户需求为驱动，建立零售、机构及企业客户服务体系，业务板块包括财富管理、投资银行、机构与交易、投资管理、融资租赁。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"未获取成功：物理页32未读，业务结构的补充说明可能不完整。\"\n      ]\n    },\n    \"products_services\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"fact-ps-001\",\n          \"text\": \"财富管理业务主要向客户提供证券及期货经纪、金融产品、投资咨询、融资融券、股票质押和约定购回等服务。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"fact-ps-002\",\n          \"text\": \"投资银行业务主要向企业和政府客户提供上市保荐、股票承销、债券承销、结构性债务融资、并购财务顾问和企业多样化解决方案等服务。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"fact-ps-003\",\n          \"text\": \"机构与交易业务由研究、机构服务、交易投资及另类投资等组成；机构服务向境内外机构客户提供主经纪商、席位租赁、资产配置、托管外包、交易服务等综合金融服务；交易投资负责股票、固定收益、外汇、大宗商品及其衍生金融工具的投资交易，并为客户投融资及风险管理提供综合金融解决方案。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"fact-ps-004\",\n          \"text\": \"投资管理业务为机构、企业、个人提供基金管理和资产管理服务。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"fact-ps-005\",\n          \"text\": \"融资租赁业务主要向个人、企业和政府提供融资租赁、经营租赁及相关咨询等创新型金融服务解决方案。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"未获取成功：物理页35、36未读，产品服务子类及部分业务细节可能不完整。\"\n      ]\n    },\n    \"revenue_model\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"fact-rm-001\",\n          \"text\": \"本集团主要盈利模式为通过向客户提供金融产品或服务获取手续费及佣金收入、利息收入，以及通过证券或股权投资等获取投资收益。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"fact-rm-002\",\n          \"text\": \"2025年公司收入主要构成项目包括经纪、投行、资管手续费净收入，利息净收入，投资收益及公允价值变动损益，具体金额见指标；其中公允价值变动损益为负值。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0011\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"经纪业务手续费净收入\",\n              \"raw_value\": \"15,137,966,892\",\n              \"value\": \"15137966892\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            },\n            {\n              \"name\": \"投资银行业务手续费净收入\",\n              \"raw_value\": \"4,657,250,498\",\n              \"value\": \"4657250498\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            },\n            {\n              \"name\": \"资产管理业务手续费净收入\",\n              \"raw_value\": \"6,393,499,378\",\n              \"value\": \"6393499378\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            },\n            {\n              \"name\": \"利息净收入\",\n              \"raw_value\": \"8,277,948,370\",\n              \"value\": \"8277948370\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            },\n            {\n              \"name\": \"投资收益\",\n              \"raw_value\": \"26,700,096,895\",\n              \"value\": \"26700096895\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            },\n            {\n              \"name\": \"公允价值变动损益\",\n              \"raw_value\": \"-142,505,997\",\n              \"value\": \"-142505997\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            }\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"未获取成功：物理页51未读，收入构成的补充明细可能不完整。\"\n      ]\n    },\n    \"scale_and_mix\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"fact-sm-001\",\n          \"text\": \"主营业务分行业表的合计行营业收入、营业成本、毛利率及同比变动见指标；该行列为来源表合计，不将其与各分行业行混同。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0013\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"合计-营业收入\",\n              \"raw_value\": \"63,107,440,954\",\n              \"value\": \"63107440954\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            },\n            {\n              \"name\": \"合计-营业成本\",\n              \"raw_value\": \"33,409,147,721\",\n              \"value\": \"33409147721\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            },\n            {\n              \"name\": \"合计-毛利率\",\n              \"raw_value\": \"47.06\",\n              \"value\": \"47.06\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"合计-营业收入比上年增减\",\n              \"raw_value\": \"87.40\",\n              \"value\": \"87.40\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"同比\"\n            },\n            {\n              \"name\": \"合计-营业成本比上年增减\",\n              \"raw_value\": \"96.34\",\n              \"value\": \"96.34\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"同比\"\n            },\n            {\n              \"name\": \"合计-毛利率比上年增减\",\n              \"raw_value\": \"下降2.41\",\n              \"value\": null,\n              \"unit\": \"百分点\",\n              \"currency\": null,\n              \"source_unit\": \"个百分点\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"同比\",\n              \"uncertainty_reason\": \"来源以文字表示下降方向，未给出带符号数值，保留原文方向，不做符号换算。\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"fact-sm-002\",\n          \"text\": \"财富管理分行业营业收入、毛利率及营业收入同比变动见指标；该行为主营业务分行业口径。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0013\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"财富管理-营业收入\",\n              \"raw_value\": \"24,949,618,551\",\n              \"value\": \"24949618551\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            },\n            {\n              \"name\": \"财富管理-毛利率\",\n              \"raw_value\": \"54.01\",\n              \"value\": \"54.01\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"财富管理-营业收入比上年增减\",\n              \"raw_value\": \"114.77\",\n              \"value\": \"114.77\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"同比\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"fact-sm-003\",\n          \"text\": \"投资银行分行业营业收入、毛利率及营业收入同比变动见指标；该行为主营业务分行业口径。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0013\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"投资银行-营业收入\",\n              \"raw_value\": \"4,746,946,908\",\n              \"value\": \"4746946908\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            },\n            {\n              \"name\": \"投资银行-毛利率\",\n              \"raw_value\": \"26.14\",\n              \"value\": \"26.14\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"投资银行-营业收入比上年增减\",\n              \"raw_value\": \"60.21\",\n              \"value\": \"60.21\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"同比\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"fact-sm-004\",\n          \"text\": \"机构及交易分行业营业收入、毛利率及营业收入同比变动见指标；该行为主营业务分行业口径。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0013\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"机构及交易-营业收入\",\n              \"raw_value\": \"19,594,461,418\",\n              \"value\": \"19594461418\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            },\n            {\n              \"name\": \"机构及交易-毛利率\",\n              \"raw_value\": \"68.98\",\n              \"value\": \"68.98\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"机构及交易-营业收入比上年增减\",\n              \"raw_value\": \"43.99\",\n              \"value\": \"43.99\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"同比\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"fact-sm-005\",\n          \"text\": \"投资管理分行业营业收入、毛利率及营业收入同比变动见指标；该行为主营业务分行业口径。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0013\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"投资管理-营业收入\",\n              \"raw_value\": \"7,615,891,734\",\n              \"value\": \"7615891734\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            },\n            {\n              \"name\": \"投资管理-毛利率\",\n              \"raw_value\": \"42.95\",\n              \"value\": \"42.95\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"投资管理-营业收入比上年增减\",\n              \"raw_value\": \"63.18\",\n              \"value\": \"63.18\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"同比\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"fact-sm-006\",\n          \"text\": \"融资租赁分行业营业收入和毛利率见指标；来源表内该行营业收入、营业成本、毛利率的同比变动标注不适用，未据此推断无变化。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0013\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"融资租赁-营业收入\",\n              \"raw_value\": \"5,490,588,613\",\n              \"value\": \"5490588613\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\"\n            },\n            {\n              \"name\": \"融资租赁-毛利率\",\n              \"raw_value\": \"33.62\",\n              \"value\": \"33.62\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"fact-sm-007\",\n          \"text\": \"来源表内“其他”行营业收入、毛利率及营业收入同比变动见指标；该行标签为“其他”，具体构成未说明，保留负毛利率和来源标签，不将其解释为正常业务或公司合计。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0013\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"其他-营业收入\",\n              \"raw_value\": \"709,933,730\",\n              \"value\": \"709933730\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"本期数\",\n              \"uncertainty_reason\": \"来源将“其他”列为主营业务分行业行，未说明具体业务构成；按来源标签保留，不与合计混同。\"\n            },\n            {\n              \"name\": \"其他-毛利率\",\n              \"raw_value\": \"-514.47\",\n              \"value\": \"-514.47\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"uncertainty_reason\": \"来源将“其他”列为主营业务分行业行，未说明具体业务构成；按来源标签保留，不与合计混同。\"\n            },\n            {\n              \"name\": \"其他-营业收入比上年增减\",\n              \"raw_value\": \"-13.38\",\n              \"value\": \"-13.38\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"comparison_basis\": \"同比\",\n              \"uncertainty_reason\": \"来源将“其他”列为主营业务分行业行，未说明具体业务构成；按来源标签保留，不与合计混同。\"\n            }\n          ],\n          \"uncertainty_reason\": \"来源将“其他”列为主营业务分行业行，未说明具体业务构成；按来源标签保留，不与合计混同。\"\n        }\n      ],\n      \"limitations\": [\n        \"未获取成功：物理页51未读，主营业务分行业表的续表或补充说明未能核实。\"\n      ]\n    },\n    \"operations_and_inputs\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"fact-op-001\",\n          \"text\": \"公司依托君弘、灵犀等金融科技平台，上线支持交叉互通的交易终端，推进全栈信创核心交易体系和全AI智能APP建设，以数智化能力支持财富管理业务。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0004\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"未获取成功：物理页35、36未读，科技平台和运营细节的补充信息未能从所选文本取得。\"\n      ]\n    },\n    \"customers_channels_markets\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"fact-cc-001\",\n          \"text\": \"报告期末财富管理境内客户数、买方资产配置规模、产品保有规模、君弘及通财APP平均月活和股基交易市场份额见指标；这些为财富管理业务口径。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0004\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"财富管理-境内客户数\",\n              \"raw_value\": \"3,933\",\n              \"value\": \"3933\",\n              \"unit\": \"万户\",\n              \"currency\": null,\n              \"source_unit\": \"万户\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年末\"\n            },\n            {\n              \"name\": \"财富管理-买方资产配置规模\",\n              \"raw_value\": \"794\",\n              \"value\": \"794\",\n              \"unit\": \"亿元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"亿元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年末\"\n            },\n            {\n              \"name\": \"财富管理-产品保有规模\",\n              \"raw_value\": \"6,573\",\n              \"value\": \"6573\",\n              \"unit\": \"亿元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"亿元\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年末\"\n            },\n            {\n              \"name\": \"财富管理-君弘APP及通财APP平均月活\",\n              \"raw_value\": \"1,570\",\n              \"value\": \"1570\",\n              \"unit\": \"万户\",\n              \"currency\": null,\n              \"source_unit\": \"万户\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"财富管理-股基交易市场份额\",\n              \"raw_value\": \"8.56\",\n              \"value\": \"8.56\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"fact-cc-002\",\n          \"text\": \"2025年前五大客户所贡献收入约占营业总收入的1%，前五大客户均非关联方；来源明确本集团没有主要供应商。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0014\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"前五大客户收入占营业总收入比例\",\n              \"raw_value\": \"约1\",\n              \"value\": \"1\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"qualifier\": \"approximate\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"fact-cc-003\",\n          \"text\": \"境外财富管理强化境内外一体化协同，国泰君安国际完成“平台+产品”综合升级，越南子公司拓展基金分销；机构服务覆盖境内外机构客户并推进QFI及跨境服务；投行发挥境内外联动和双主体发力优势。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0004\",\n            \"source-0006\",\n            \"source-0008\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"未获取成功：物理页35、36未读，客户、渠道和市场的细分数据可能不完整。\"\n      ]\n    },\n    \"operating_drivers\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"fact-od-001\",\n          \"text\": \"2025年营业收入同比增长，主要受吸收合并海通证券、股基交易量同比增加、投行和资管规模扩大、融资租赁业务新增、融资融券利息收入增加及交易性金融工具投资收益增加等影响；公允价值变动损益同比下降主要受衍生金融工具公允价值变动影响。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0011\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"fact-od-002\",\n          \"text\": \"海通恒信期末资产总额、年度收入总额、不良资产率、拨备覆盖率和生息资产平均收益率见指标；这些为海通恒信口径，不等同于融资租赁分行业收入。\",\n          \"subject_scope\": \"named_subsidiary\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0010\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"海通恒信-资产总额\",\n              \"raw_value\": \"1,077.56\",\n              \"value\": \"1077.56\",\n              \"unit\": \"亿元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"亿元\",\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年末\"\n            },\n            {\n              \"name\": \"海通恒信-收入总额\",\n              \"raw_value\": \"68.20\",\n              \"value\": \"68.20\",\n              \"unit\": \"亿元\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"亿元\",\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"海通恒信-不良资产率\",\n              \"raw_value\": \"1.16\",\n              \"value\": \"1.16\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年末\"\n            },\n            {\n              \"name\": \"海通恒信-不良资产拨备覆盖率\",\n              \"raw_value\": \"304.71\",\n              \"value\": \"304.71\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年末\"\n            },\n            {\n              \"name\": \"海通恒信-生息资产平均收益率\",\n              \"raw_value\": \"6.40\",\n              \"value\": \"6.40\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"未获取成功：物理页51未读，经营驱动因素的补充明细可能不完整。\"\n      ]\n    },\n    \"material_changes\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"fact-mc-001\",\n          \"text\": \"2025年3月14日完成非同一控制下企业合并，可比期间数据为原国泰君安财务数据；合并使集团规模扩大，并新增融资租赁业务。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0011\",\n            \"source-0014\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"未获取成功：物理页32、51未读，不能声称覆盖全部重大变化披露。\"\n      ]\n    }\n  },\n  \"company_features\": null,\n  \"supply_chain\": null,\n  \"limitations\": [\n    \"仅基于选定章节和已读页面，未读物理页35、36、51等；不声称覆盖全报告。\",\n    \"部分表格列关系未核定，未据此猜测列、金额或表头对应；本回复只采用来源中可明确归属的表格行。\"\n  ]\n}",
+      "response_payload": {
+        "schema_version": "company_profile_workpaper_draft.v1",
+        "elements": {
+          "business_structure": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "fact-bs-001",
+                "text": "本集团以客户需求为驱动，建立零售、机构及企业客户服务体系，业务板块包括财富管理、投资银行、机构与交易、投资管理、融资租赁。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取成功：物理页32未读，业务结构的补充说明可能不完整。"
+            ]
+          },
+          "products_services": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "fact-ps-001",
+                "text": "财富管理业务主要向客户提供证券及期货经纪、金融产品、投资咨询、融资融券、股票质押和约定购回等服务。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "fact-ps-002",
+                "text": "投资银行业务主要向企业和政府客户提供上市保荐、股票承销、债券承销、结构性债务融资、并购财务顾问和企业多样化解决方案等服务。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "fact-ps-003",
+                "text": "机构与交易业务由研究、机构服务、交易投资及另类投资等组成；机构服务向境内外机构客户提供主经纪商、席位租赁、资产配置、托管外包、交易服务等综合金融服务；交易投资负责股票、固定收益、外汇、大宗商品及其衍生金融工具的投资交易，并为客户投融资及风险管理提供综合金融解决方案。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "fact-ps-004",
+                "text": "投资管理业务为机构、企业、个人提供基金管理和资产管理服务。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "fact-ps-005",
+                "text": "融资租赁业务主要向个人、企业和政府提供融资租赁、经营租赁及相关咨询等创新型金融服务解决方案。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取成功：物理页35、36未读，产品服务子类及部分业务细节可能不完整。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "fact-rm-001",
+                "text": "本集团主要盈利模式为通过向客户提供金融产品或服务获取手续费及佣金收入、利息收入，以及通过证券或股权投资等获取投资收益。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "fact-rm-002",
+                "text": "2025年公司收入主要构成项目包括经纪、投行、资管手续费净收入，利息净收入，投资收益及公允价值变动损益，具体金额见指标；其中公允价值变动损益为负值。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": [
+                  {
+                    "name": "经纪业务手续费净收入",
+                    "raw_value": "15,137,966,892",
+                    "value": "15137966892",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  },
+                  {
+                    "name": "投资银行业务手续费净收入",
+                    "raw_value": "4,657,250,498",
+                    "value": "4657250498",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  },
+                  {
+                    "name": "资产管理业务手续费净收入",
+                    "raw_value": "6,393,499,378",
+                    "value": "6393499378",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  },
+                  {
+                    "name": "利息净收入",
+                    "raw_value": "8,277,948,370",
+                    "value": "8277948370",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  },
+                  {
+                    "name": "投资收益",
+                    "raw_value": "26,700,096,895",
+                    "value": "26700096895",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  },
+                  {
+                    "name": "公允价值变动损益",
+                    "raw_value": "-142,505,997",
+                    "value": "-142505997",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "未获取成功：物理页51未读，收入构成的补充明细可能不完整。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "fact-sm-001",
+                "text": "主营业务分行业表的合计行营业收入、营业成本、毛利率及同比变动见指标；该行列为来源表合计，不将其与各分行业行混同。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0013"
+                ],
+                "metrics": [
+                  {
+                    "name": "合计-营业收入",
+                    "raw_value": "63,107,440,954",
+                    "value": "63107440954",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  },
+                  {
+                    "name": "合计-营业成本",
+                    "raw_value": "33,409,147,721",
+                    "value": "33409147721",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  },
+                  {
+                    "name": "合计-毛利率",
+                    "raw_value": "47.06",
+                    "value": "47.06",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "合计-营业收入比上年增减",
+                    "raw_value": "87.40",
+                    "value": "87.40",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "comparison_basis": "同比"
+                  },
+                  {
+                    "name": "合计-营业成本比上年增减",
+                    "raw_value": "96.34",
+                    "value": "96.34",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "comparison_basis": "同比"
+                  },
+                  {
+                    "name": "合计-毛利率比上年增减",
+                    "raw_value": "下降2.41",
+                    "value": null,
+                    "unit": "百分点",
+                    "currency": null,
+                    "source_unit": "个百分点",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "comparison_basis": "同比",
+                    "uncertainty_reason": "来源以文字表示下降方向，未给出带符号数值，保留原文方向，不做符号换算。"
+                  }
+                ]
+              },
+              {
+                "fact_id": "fact-sm-002",
+                "text": "财富管理分行业营业收入、毛利率及营业收入同比变动见指标；该行为主营业务分行业口径。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0013"
+                ],
+                "metrics": [
+                  {
+                    "name": "财富管理-营业收入",
+                    "raw_value": "24,949,618,551",
+                    "value": "24949618551",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  },
+                  {
+                    "name": "财富管理-毛利率",
+                    "raw_value": "54.01",
+                    "value": "54.01",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "财富管理-营业收入比上年增减",
+                    "raw_value": "114.77",
+                    "value": "114.77",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "comparison_basis": "同比"
+                  }
+                ]
+              },
+              {
+                "fact_id": "fact-sm-003",
+                "text": "投资银行分行业营业收入、毛利率及营业收入同比变动见指标；该行为主营业务分行业口径。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0013"
+                ],
+                "metrics": [
+                  {
+                    "name": "投资银行-营业收入",
+                    "raw_value": "4,746,946,908",
+                    "value": "4746946908",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  },
+                  {
+                    "name": "投资银行-毛利率",
+                    "raw_value": "26.14",
+                    "value": "26.14",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "投资银行-营业收入比上年增减",
+                    "raw_value": "60.21",
+                    "value": "60.21",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "comparison_basis": "同比"
+                  }
+                ]
+              },
+              {
+                "fact_id": "fact-sm-004",
+                "text": "机构及交易分行业营业收入、毛利率及营业收入同比变动见指标；该行为主营业务分行业口径。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0013"
+                ],
+                "metrics": [
+                  {
+                    "name": "机构及交易-营业收入",
+                    "raw_value": "19,594,461,418",
+                    "value": "19594461418",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  },
+                  {
+                    "name": "机构及交易-毛利率",
+                    "raw_value": "68.98",
+                    "value": "68.98",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "机构及交易-营业收入比上年增减",
+                    "raw_value": "43.99",
+                    "value": "43.99",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "comparison_basis": "同比"
+                  }
+                ]
+              },
+              {
+                "fact_id": "fact-sm-005",
+                "text": "投资管理分行业营业收入、毛利率及营业收入同比变动见指标；该行为主营业务分行业口径。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0013"
+                ],
+                "metrics": [
+                  {
+                    "name": "投资管理-营业收入",
+                    "raw_value": "7,615,891,734",
+                    "value": "7615891734",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  },
+                  {
+                    "name": "投资管理-毛利率",
+                    "raw_value": "42.95",
+                    "value": "42.95",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "投资管理-营业收入比上年增减",
+                    "raw_value": "63.18",
+                    "value": "63.18",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "comparison_basis": "同比"
+                  }
+                ]
+              },
+              {
+                "fact_id": "fact-sm-006",
+                "text": "融资租赁分行业营业收入和毛利率见指标；来源表内该行营业收入、营业成本、毛利率的同比变动标注不适用，未据此推断无变化。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0013"
+                ],
+                "metrics": [
+                  {
+                    "name": "融资租赁-营业收入",
+                    "raw_value": "5,490,588,613",
+                    "value": "5490588613",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数"
+                  },
+                  {
+                    "name": "融资租赁-毛利率",
+                    "raw_value": "33.62",
+                    "value": "33.62",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "fact-sm-007",
+                "text": "来源表内“其他”行营业收入、毛利率及营业收入同比变动见指标；该行标签为“其他”，具体构成未说明，保留负毛利率和来源标签，不将其解释为正常业务或公司合计。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0013"
+                ],
+                "metrics": [
+                  {
+                    "name": "其他-营业收入",
+                    "raw_value": "709,933,730",
+                    "value": "709933730",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "comparison_basis": "本期数",
+                    "uncertainty_reason": "来源将“其他”列为主营业务分行业行，未说明具体业务构成；按来源标签保留，不与合计混同。"
+                  },
+                  {
+                    "name": "其他-毛利率",
+                    "raw_value": "-514.47",
+                    "value": "-514.47",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "uncertainty_reason": "来源将“其他”列为主营业务分行业行，未说明具体业务构成；按来源标签保留，不与合计混同。"
+                  },
+                  {
+                    "name": "其他-营业收入比上年增减",
+                    "raw_value": "-13.38",
+                    "value": "-13.38",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "comparison_basis": "同比",
+                    "uncertainty_reason": "来源将“其他”列为主营业务分行业行，未说明具体业务构成；按来源标签保留，不与合计混同。"
+                  }
+                ],
+                "uncertainty_reason": "来源将“其他”列为主营业务分行业行，未说明具体业务构成；按来源标签保留，不与合计混同。"
+              }
+            ],
+            "limitations": [
+              "未获取成功：物理页51未读，主营业务分行业表的续表或补充说明未能核实。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "fact-op-001",
+                "text": "公司依托君弘、灵犀等金融科技平台，上线支持交叉互通的交易终端，推进全栈信创核心交易体系和全AI智能APP建设，以数智化能力支持财富管理业务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取成功：物理页35、36未读，科技平台和运营细节的补充信息未能从所选文本取得。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "fact-cc-001",
+                "text": "报告期末财富管理境内客户数、买方资产配置规模、产品保有规模、君弘及通财APP平均月活和股基交易市场份额见指标；这些为财富管理业务口径。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "财富管理-境内客户数",
+                    "raw_value": "3,933",
+                    "value": "3933",
+                    "unit": "万户",
+                    "currency": null,
+                    "source_unit": "万户",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末"
+                  },
+                  {
+                    "name": "财富管理-买方资产配置规模",
+                    "raw_value": "794",
+                    "value": "794",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "source_unit": "亿元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末"
+                  },
+                  {
+                    "name": "财富管理-产品保有规模",
+                    "raw_value": "6,573",
+                    "value": "6573",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "source_unit": "亿元",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末"
+                  },
+                  {
+                    "name": "财富管理-君弘APP及通财APP平均月活",
+                    "raw_value": "1,570",
+                    "value": "1570",
+                    "unit": "万户",
+                    "currency": null,
+                    "source_unit": "万户",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "财富管理-股基交易市场份额",
+                    "raw_value": "8.56",
+                    "value": "8.56",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "fact-cc-002",
+                "text": "2025年前五大客户所贡献收入约占营业总收入的1%，前五大客户均非关联方；来源明确本集团没有主要供应商。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0014"
+                ],
+                "metrics": [
+                  {
+                    "name": "前五大客户收入占营业总收入比例",
+                    "raw_value": "约1",
+                    "value": "1",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "qualifier": "approximate",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "fact-cc-003",
+                "text": "境外财富管理强化境内外一体化协同，国泰君安国际完成“平台+产品”综合升级，越南子公司拓展基金分销；机构服务覆盖境内外机构客户并推进QFI及跨境服务；投行发挥境内外联动和双主体发力优势。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004",
+                  "source-0006",
+                  "source-0008"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取成功：物理页35、36未读，客户、渠道和市场的细分数据可能不完整。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "fact-od-001",
+                "text": "2025年营业收入同比增长，主要受吸收合并海通证券、股基交易量同比增加、投行和资管规模扩大、融资租赁业务新增、融资融券利息收入增加及交易性金融工具投资收益增加等影响；公允价值变动损益同比下降主要受衍生金融工具公允价值变动影响。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "fact-od-002",
+                "text": "海通恒信期末资产总额、年度收入总额、不良资产率、拨备覆盖率和生息资产平均收益率见指标；这些为海通恒信口径，不等同于融资租赁分行业收入。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0010"
+                ],
+                "metrics": [
+                  {
+                    "name": "海通恒信-资产总额",
+                    "raw_value": "1,077.56",
+                    "value": "1077.56",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "source_unit": "亿元",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年末"
+                  },
+                  {
+                    "name": "海通恒信-收入总额",
+                    "raw_value": "68.20",
+                    "value": "68.20",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "source_unit": "亿元",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "海通恒信-不良资产率",
+                    "raw_value": "1.16",
+                    "value": "1.16",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年末"
+                  },
+                  {
+                    "name": "海通恒信-不良资产拨备覆盖率",
+                    "raw_value": "304.71",
+                    "value": "304.71",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年末"
+                  },
+                  {
+                    "name": "海通恒信-生息资产平均收益率",
+                    "raw_value": "6.40",
+                    "value": "6.40",
+                    "unit": "%",
+                    "currency": null,
+                    "source_unit": "%",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "未获取成功：物理页51未读，经营驱动因素的补充明细可能不完整。"
+            ]
+          },
+          "material_changes": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "fact-mc-001",
+                "text": "2025年3月14日完成非同一控制下企业合并，可比期间数据为原国泰君安财务数据；合并使集团规模扩大，并新增融资租赁业务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011",
+                  "source-0014"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取成功：物理页32、51未读，不能声称覆盖全部重大变化披露。"
+            ]
+          }
+        },
+        "company_features": null,
+        "supply_chain": null,
+        "limitations": [
+          "仅基于选定章节和已读页面，未读物理页35、36、51等；不声称覆盖全报告。",
+          "部分表格列关系未核定，未据此猜测列、金额或表头对应；本回复只采用来源中可明确归属的表格行。"
+        ]
+      },
+      "usage": {
+        "input_tokens": 12831,
+        "output_tokens": 25190,
+        "total_tokens": 38021
+      },
+      "receipt_origin": "retained_receipt"
+    },
+    {
+      "request_id": "bp-work-3a393c3bffe30cbb9812c208:workpaper:review",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "832d162f8c08ffc482fa3ac31f95082fa80b48aef074d2057f75c083a986086d",
+      "response_hash": "512df5b83ba8480407b56e68e1aa0d0ee754f3313aa420247030a520d7a4c2d8",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "semantic_extraction__scorpio_grok",
+      "logical_profile": "semantic_extraction__scorpio_grok",
+      "reasoning_effort": "high",
+      "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+      "contract_status": "accepted",
+      "raw_content": "{\"reviewed_fact_ids\":[\"fact-bs-001\",\"fact-ps-001\",\"fact-ps-002\",\"fact-ps-003\",\"fact-ps-004\",\"fact-ps-005\",\"fact-rm-001\",\"fact-rm-002\",\"fact-sm-001\",\"fact-sm-002\",\"fact-sm-003\",\"fact-sm-004\",\"fact-sm-005\",\"fact-sm-006\",\"fact-sm-007\",\"fact-op-001\",\"fact-cc-001\",\"fact-cc-002\",\"fact-cc-003\",\"fact-od-001\",\"fact-od-002\",\"fact-mc-001\"],\"findings\":[{\"finding_id\":\"cc-001-period\",\"element\":\"customers_channels_markets\",\"severity\":\"material\",\"issue_type\":\"wrong_period\",\"action\":\"correct\",\"affected_fact_id\":\"fact-cc-001\",\"evidence_ids\":[\"source-0004\"],\"explanation\":\"source-0004将境内客户数、买方资产配置规模、产品保有规模置于报告期末，将君弘及通财APP平均月活和股基交易市场份额置于报告期内。草稿用报告期末统摄全部五项，把期间流量指标写成期末时点；事实期间2025年度也不能替代这一区分。指标金额及指标自身期间可保留，须按来源改写叙述中的时点与期间。\"},{\"finding_id\":\"cc-003-scope\",\"element\":\"customers_channels_markets\",\"severity\":\"minor\",\"issue_type\":\"wrong_subject\",\"action\":\"limit_subject_scope\",\"affected_fact_id\":\"fact-cc-003\",\"evidence_ids\":[\"source-0004\",\"source-0006\",\"source-0008\"],\"subject_scope_limit\":{\"fact_sha256\":\"f22bdfd36dce5843820529488b0922aeb35c5d11f5a06ee210e5ff04552eaa2e\",\"narrative_supported\":true,\"period_supported\":true,\"evidence_supported\":true},\"explanation\":\"各分句分别对应境外财富管理业务、国泰君安国际、越南子公司、机构服务和投资银行，叙述、2025年度及所引来源均受支持。单一consolidated_group不能同时表达业务分部与被点名境外经营主体或子公司的关系，不得把这些较窄对象提升为集团整体口径。\"},{\"finding_id\":\"od-002-scope\",\"element\":\"operating_drivers\",\"severity\":\"minor\",\"issue_type\":\"wrong_subject\",\"action\":\"limit_subject_scope\",\"affected_fact_id\":\"fact-od-002\",\"evidence_ids\":[\"source-0010\"],\"subject_scope_limit\":{\"fact_sha256\":\"8aab3c67db5923e5297f014e7dba27694604c17020fae3e34c561f1616f88ad3\",\"narrative_supported\":true,\"period_supported\":true,\"evidence_supported\":true},\"explanation\":\"海通恒信期末资产总额、年度收入总额、不良资产率、拨备覆盖率、生息资产平均收益率，以及其不同于融资租赁分行业收入的表述，均受source-0010支持，期末与年度区分也与原文一致。所选原文只出现海通恒信名称，未说明控股、合并或子公司关系，named_subsidiary不能忠实表达该主体关系。\"},{\"finding_id\":\"od-002-metrics\",\"element\":\"operating_drivers\",\"severity\":\"minor\",\"issue_type\":\"wrong_subject\",\"action\":\"limit_metrics\",\"affected_fact_id\":\"fact-od-002\",\"evidence_ids\":[\"source-0010\"],\"metric_limit\":{\"fact_sha256\":\"8aab3c67db5923e5297f014e7dba27694604c17020fae3e34c561f1616f88ad3\",\"narrative_supported\":true,\"metric_indices\":[0,1,2,3,4]},\"explanation\":\"叙述中的海通恒信金额、比率、期末与年度区分及引用受source-0010支持。原metrics下标0至4均将主体标为named_subsidiary，但来源未证明子公司或所有权关系，这些结构化主体口径不可靠；不改写叙述，也不替换数值。\"}]}",
+      "response_payload": {
+        "reviewed_fact_ids": [
+          "fact-bs-001",
+          "fact-ps-001",
+          "fact-ps-002",
+          "fact-ps-003",
+          "fact-ps-004",
+          "fact-ps-005",
+          "fact-rm-001",
+          "fact-rm-002",
+          "fact-sm-001",
+          "fact-sm-002",
+          "fact-sm-003",
+          "fact-sm-004",
+          "fact-sm-005",
+          "fact-sm-006",
+          "fact-sm-007",
+          "fact-op-001",
+          "fact-cc-001",
+          "fact-cc-002",
+          "fact-cc-003",
+          "fact-od-001",
+          "fact-od-002",
+          "fact-mc-001"
+        ],
+        "findings": [
+          {
+            "finding_id": "cc-001-period",
+            "element": "customers_channels_markets",
+            "severity": "material",
+            "issue_type": "wrong_period",
+            "action": "correct",
+            "affected_fact_id": "fact-cc-001",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "source-0004将境内客户数、买方资产配置规模、产品保有规模置于报告期末，将君弘及通财APP平均月活和股基交易市场份额置于报告期内。草稿用报告期末统摄全部五项，把期间流量指标写成期末时点；事实期间2025年度也不能替代这一区分。指标金额及指标自身期间可保留，须按来源改写叙述中的时点与期间。"
+          },
+          {
+            "finding_id": "cc-003-scope",
+            "element": "customers_channels_markets",
+            "severity": "minor",
+            "issue_type": "wrong_subject",
+            "action": "limit_subject_scope",
+            "affected_fact_id": "fact-cc-003",
+            "evidence_ids": [
+              "source-0004",
+              "source-0006",
+              "source-0008"
+            ],
+            "subject_scope_limit": {
+              "fact_sha256": "f22bdfd36dce5843820529488b0922aeb35c5d11f5a06ee210e5ff04552eaa2e",
+              "narrative_supported": true,
+              "period_supported": true,
+              "evidence_supported": true
+            },
+            "explanation": "各分句分别对应境外财富管理业务、国泰君安国际、越南子公司、机构服务和投资银行，叙述、2025年度及所引来源均受支持。单一consolidated_group不能同时表达业务分部与被点名境外经营主体或子公司的关系，不得把这些较窄对象提升为集团整体口径。"
+          },
+          {
+            "finding_id": "od-002-scope",
+            "element": "operating_drivers",
+            "severity": "minor",
+            "issue_type": "wrong_subject",
+            "action": "limit_subject_scope",
+            "affected_fact_id": "fact-od-002",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "subject_scope_limit": {
+              "fact_sha256": "8aab3c67db5923e5297f014e7dba27694604c17020fae3e34c561f1616f88ad3",
+              "narrative_supported": true,
+              "period_supported": true,
+              "evidence_supported": true
+            },
+            "explanation": "海通恒信期末资产总额、年度收入总额、不良资产率、拨备覆盖率、生息资产平均收益率，以及其不同于融资租赁分行业收入的表述，均受source-0010支持，期末与年度区分也与原文一致。所选原文只出现海通恒信名称，未说明控股、合并或子公司关系，named_subsidiary不能忠实表达该主体关系。"
+          },
+          {
+            "finding_id": "od-002-metrics",
+            "element": "operating_drivers",
+            "severity": "minor",
+            "issue_type": "wrong_subject",
+            "action": "limit_metrics",
+            "affected_fact_id": "fact-od-002",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metric_limit": {
+              "fact_sha256": "8aab3c67db5923e5297f014e7dba27694604c17020fae3e34c561f1616f88ad3",
+              "narrative_supported": true,
+              "metric_indices": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "explanation": "叙述中的海通恒信金额、比率、期末与年度区分及引用受source-0010支持。原metrics下标0至4均将主体标为named_subsidiary，但来源未证明子公司或所有权关系，这些结构化主体口径不可靠；不改写叙述，也不替换数值。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 20467,
+        "output_tokens": 960,
+        "total_tokens": 46812
+      }
+    },
+    {
+      "request_id": "bp-work-3a393c3bffe30cbb9812c208:workpaper:repair",
+      "purpose": "repair_profile_workpaper",
+      "request_hash": "2c2f9cdb6523fb90e8538f4a7128165985bb0d4a2f5520df6204dba5b638bd8e",
+      "response_hash": "1c009fd8212a9c9376600a9e94ec27683e755b2cb76f8cc58337df47c99dd649",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"repaired_facts\":[{\"fact_id\":\"fact-cc-001\",\"text\":\"2025年，本集团财富管理业务在报告期末的境内客户数为3,933万户，买方资产配置规模为794亿元，产品保有规模为6,573亿元；报告期内，君弘APP及通财APP平均月活为1,570万户，股基交易市场份额为8.56%。上述指标均为财富管理业务口径。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[{\"name\":\"财富管理-境内客户数\",\"raw_value\":\"3,933\",\"value\":\"3933\",\"unit\":\"万户\",\"source_unit\":\"万户\",\"currency\":null,\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":null},{\"name\":\"财富管理-买方资产配置规模\",\"raw_value\":\"794\",\"value\":\"794\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"currency\":\"人民币\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":null},{\"name\":\"财富管理-产品保有规模\",\"raw_value\":\"6,573\",\"value\":\"6573\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"currency\":\"人民币\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":null},{\"name\":\"财富管理-君弘APP及通财APP平均月活\",\"raw_value\":\"1,570\",\"value\":\"1570\",\"unit\":\"万户\",\"source_unit\":\"万户\",\"currency\":null,\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":null},{\"name\":\"财富管理-股基交易市场份额\",\"raw_value\":\"8.56\",\"value\":\"8.56\",\"unit\":\"%\",\"source_unit\":\"%\",\"currency\":null,\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":null}],\"uncertainty_reason\":null}]}",
+      "response_payload": {
+        "repaired_facts": [
+          {
+            "fact_id": "fact-cc-001",
+            "text": "2025年，本集团财富管理业务在报告期末的境内客户数为3,933万户，买方资产配置规模为794亿元，产品保有规模为6,573亿元；报告期内，君弘APP及通财APP平均月活为1,570万户，股基交易市场份额为8.56%。上述指标均为财富管理业务口径。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "财富管理-境内客户数",
+                "raw_value": "3,933",
+                "value": "3933",
+                "unit": "万户",
+                "source_unit": "万户",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-买方资产配置规模",
+                "raw_value": "794",
+                "value": "794",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-产品保有规模",
+                "raw_value": "6,573",
+                "value": "6573",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-君弘APP及通财APP平均月活",
+                "raw_value": "1,570",
+                "value": "1570",
+                "unit": "万户",
+                "source_unit": "万户",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "财富管理-股基交易市场份额",
+                "raw_value": "8.56",
+                "value": "8.56",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 10464,
+        "output_tokens": 2965,
+        "total_tokens": 13429
+      }
+    },
+    {
+      "request_id": "bp-work-3a393c3bffe30cbb9812c208:workpaper:repair-verify",
+      "purpose": "verify_profile_workpaper_repair",
+      "request_hash": "09c375ba7995d7ba6bf52ebfa7590a661e589a0a7ec45212cbf48eb254620fe5",
+      "response_hash": "3f539443e9b51055efc225799140e4924b80c190d80ed43657cde3ec6260a2f0",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "semantic_extraction__scorpio_grok",
+      "logical_profile": "semantic_extraction__scorpio_grok",
+      "reasoning_effort": "high",
+      "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+      "contract_status": "accepted",
+      "raw_content": "{\"checked_fact_ids\":[\"fact-cc-001\"],\"checks\":[{\"fact_id\":\"fact-cc-001\",\"accepted\":true,\"evidence_ids\":[\"source-0004\"],\"explanation\":\"source-0004在财富管理业务经营业绩中，将境内客户数3,933万户、买方资产配置规模794亿元、产品保有规模6,573亿元置于报告期末，将君弘APP及通财APP平均月活1,570万户、股基交易市场份额8.56%置于报告期内。修复稿已按来源区分时点与期间，数值、单位及指标各自期间相符，主体为财富管理业务板块而非集团合并口径，未再以单一2025年度统摄全部五项。\"}]}",
+      "response_payload": {
+        "checked_fact_ids": [
+          "fact-cc-001"
+        ],
+        "checks": [
+          {
+            "fact_id": "fact-cc-001",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "source-0004在财富管理业务经营业绩中，将境内客户数3,933万户、买方资产配置规模794亿元、产品保有规模6,573亿元置于报告期末，将君弘APP及通财APP平均月活1,570万户、股基交易市场份额8.56%置于报告期内。修复稿已按来源区分时点与期间，数值、单位及指标各自期间相符，主体为财富管理业务板块而非集团合并口径，未再以单一2025年度统摄全部五项。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 12110,
+        "output_tokens": 162,
+        "total_tokens": 20238
+      }
+    }
+  ]
+}

@@ -1,0 +1,3526 @@
+{
+  "task": "6.GA",
+  "instrument_id": "600256.SH",
+  "reviewer": "A-independent-back5",
+  "first_merge_corrections_final": {
+    "first_phase_preserved":true,
+    "main_A_merge_required":true,
+    "reason":"仅补充审核勘误，不改冻结first/ref/应用；以下有效建议取代先前仅计od-1的23/24建议。模型意见不是真值，依据仍是原PDF16–17、21页。",
+    "objects":[
+      {"fact_id":"od-1","consumer_fact_sha256":"da73e4b6a8e836d4cfe9d5c601bce5e051ca4412a10d44f6545b18beb1db6a39","status":"error","narrative":{"status":"error","reason":"原21页进口倒挂原因只支持外购气缩量，首读句首因果前缀覆盖自产产量及总销量。六数值/方向分别有据。"},"source_pages":[21]},
+      {"fact_id":"rm-1","consumer_fact_sha256":"33898fca2c97175069fb11027c0518cbb992ca87a8b8f244d26f4d13a48c18ec","status":"error","narrative":{"status":"error","reason":"原17页市场需求/成本/产品质量/竞争力定价只明示煤化工，煤炭另为动态价格及差异化定价；首读把煤炭和煤化工并列后共用整组定价因素，扩大原经营机制范围。开采制造销售、自产/贸易等核心角色仍支持，final已自行修正。"},"source_pages":[16,17]}
+    ],
+    "proposed_effective_first_counts":{"unique_objects":24,"supported":22,"error":2,"metrics_supported":35,"core_supported":3,"core_total":3},
+    "automatic_final_score_affected":false
+  },
+  "first_audit_addendum": {
+    "reason": "冻结first不回写；复读原PDF21页后发现原独判对因果范围过宽，向主A补报审核勘误，非模型意见自动采纳。",
+    "fact_id": "od-1",
+    "consumer_fact_sha256": "da73e4b6a8e836d4cfe9d5c601bce5e051ca4412a10d44f6545b18beb1db6a39",
+    "proposed_status": "error",
+    "narrative": {"status":"error","reason":"原21页将进口LNG倒挂和主动缩量明确限定于外购气；首读受该因素影响的句首前缀覆盖自产产量、外购销量和销量合计三项，产生无据因果外延。数值/同比本身仍逐项有据。"},
+    "source_pages": [21],
+    "source_excerpt": "2.外购气方面：……进口LNG市场价格持续倒挂，为规避市场价格风险公司主动缩减业务规模，实现LNG销量216,789.28万方……",
+    "source_excerpt_note": "Excerpt normalized for spaces and abbreviated; source identity remains original PDF and evidence source-0007 hash in first.",
+    "proposed_effective_first_counts": {"unique_objects":24,"supported":23,"error":1,"metrics_supported":35,"core_supported":3,"core_total":3},
+    "main_A_merge_required": true,
+    "first_phase_preserved": true,
+    "automatic_final_score_affected": false
+  },
+  "audit_errata": [{"phase":"first","field":"conclusion","reason":"叙述中的36个metric为手工笔误，权威counts/逐metric实审数均为35；原first对象判定、hash、counts和分母保持不变。","correct_metric_count":35}],
+  "schema_version": "company_profile_independent_source_audit.v1",
+  "method": "Human independent original-PDF review; no model calls, application/Git changes or A restrictions applied to delivery. Complete economic assertion objects retained; pure semantic duplicates alone excluded from unique counts.",
+  "hash_contract": "SHA256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')); original PDF/file byte hashes explicitly identified separately.",
+  "reference_binding": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-reference-600256.SH.json",
+    "sha256": "20949cf6c516991440f6747e8d6f5a0d8b5c02e7d2f8ba2cded7650dc7036959",
+    "unchanged": true
+  },
+  "source_contract_conflicts": [],
+  "phases": {
+    "automatic_final": {
+      "status": "audited",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/automatic-final-api.json",
+      "api_sha256": "9a30dc3c1a15a944c9e849fa043012b35eafe0a62ab128737adddac8d53757f0",
+      "api_file_sha256": "a06c55770bc9af00049b5cbcc4264895cfb8af9be747fedd6ea90aeb7a0f7cc4",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-7ad0bc3bf852ecdd7521ea0c.json",
+      "raw_snapshot_sha256": "06281616d03bcbf519afab145774b9efff044b96f71a192b419eab23c18dc5d4",
+      "report": {
+        "instrument_id": "600256.SH",
+        "report_id": "asset_68d59c9f3e68695654637db841d28d07",
+        "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-23T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "bs-1",
+          "consumer_fact_sha256": "2dd3dec63c30cd24d63545a5466a86654d8813434031a5a85c68ad18e0364d3b",
+          "original_fact_sha256": "2dd3dec63c30cd24d63545a5466a86654d8813434031a5a85c68ad18e0364d3b",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "原PDF15页公司介绍直接支持三种资源、三大基地、煤炭开发转化及能源物流定位和所列主要产品；资源拥有未冒称全部形成当期收入。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "bs-2",
+          "consumer_fact_sha256": "0ed36dfd261a6d73228f5810d023f9dff3f9a8ca20e005194e4fc8b319475fbb",
+          "original_fact_sha256": "0ed36dfd261a6d73228f5810d023f9dff3f9a8ca20e005194e4fc8b319475fbb",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页采购/生产模式及23页煤化工经营表支持自产与外购LNG、煤炭、煤化工及其产品；CCUS/氢能保留示范业务限定。16页是所引15页生产模式的必要续页。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16,
+            23
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "0b949539c6f86bc9cd3e2b9e3bf96c1a53d10232b3a8e1da1442ac7cc884cc69",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1615,
+                  "quote_sha256": "189eb3ec1426f31ed6e772c9aea3f01590ff5721707e6b0bf4e0c11bcc3d37fe"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "ps-1",
+          "consumer_fact_sha256": "68d053982b94e2b40eecb54539094b05e9b92b910ea39b154fe664250f591450",
+          "original_fact_sha256": "68d053982b94e2b40eecb54539094b05e9b92b910ea39b154fe664250f591450",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "重新核原15–17页：新增source-0003明确覆盖原料煤/动力煤，LNG、化工原料及驱油用途分别由连续经营模式支持；正文与源绑定均成立。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16,
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "5081d7caf87c48f92c467894485f38473da557f35f58633ef9b6141bd886508f",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 1919,
+                  "quote_sha256": "94e14c48e45f7303e64e9e4fdfbe2c78449a19d7c178142b9ebcbb1990d5efd9"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "c967fcceec1b6262ac377cae82619309d2111780a5da0232ab049d07468c9ddf",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 718,
+                  "quote_sha256": "fdb09472e9dc97b501178423cecbe3e68e083895a063287d38c873703f94a7dc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "ps-2",
+          "consumer_fact_sha256": "f417e6665474c853e5712b42c8fa402faa44813fea9eff8e04103a5b00c6267b",
+          "original_fact_sha256": "f417e6665474c853e5712b42c8fa402faa44813fea9eff8e04103a5b00c6267b",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。",
+              "name": "煤化工全产品产量",
+              "consumer_metric_sha256": "33b7f5a1914cd5c80200470b173b0a6473fcf00c4eb39d23b26e8826e05c9d0b",
+              "original_metric_sha256": "33b7f5a1914cd5c80200470b173b0a6473fcf00c4eb39d23b26e8826e05c9d0b"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。",
+              "name": "甲醇产量",
+              "consumer_metric_sha256": "13a28a1e93405c3739695ad27c199f0b66cb67176d3c4872e91e5170ef55945c",
+              "original_metric_sha256": "13a28a1e93405c3739695ad27c199f0b66cb67176d3c4872e91e5170ef55945c"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。",
+              "name": "乙二醇产量",
+              "consumer_metric_sha256": "8a5e4bf8a30855d6b0855723ad2e457578e7b3f65e6d1544c7a31f2bedce71b8",
+              "original_metric_sha256": "8a5e4bf8a30855d6b0855723ad2e457578e7b3f65e6d1544c7a31f2bedce71b8"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。",
+              "name": "煤基油品产量",
+              "consumer_metric_sha256": "bf7383323983ba06842115dc4d745a9f9fd87466228de035ea605c79b1b80cf6",
+              "original_metric_sha256": "bf7383323983ba06842115dc4d745a9f9fd87466228de035ea605c79b1b80cf6"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。",
+              "name": "煤化工副产品产量",
+              "consumer_metric_sha256": "1389c06ac97a62c352bb485a0be18651e154e79c1d95a4f4404f6e77f535cac0",
+              "original_metric_sha256": "1389c06ac97a62c352bb485a0be18651e154e79c1d95a4f4404f6e77f535cac0"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。",
+              "name": "二氧化碳产量",
+              "consumer_metric_sha256": "d2c2ebe1f3e017cb97eb5639c524a64d19e59a4b4e23a253e4884266e8867940",
+              "original_metric_sha256": "d2c2ebe1f3e017cb97eb5639c524a64d19e59a4b4e23a253e4884266e8867940"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            23
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "0b949539c6f86bc9cd3e2b9e3bf96c1a53d10232b3a8e1da1442ac7cc884cc69",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1615,
+                  "quote_sha256": "189eb3ec1426f31ed6e772c9aea3f01590ff5721707e6b0bf4e0c11bcc3d37fe"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "rm-1",
+          "consumer_fact_sha256": "6f5273b4df86ab22ee0df6946808b1dfe9cb5fe6b13b206ff6801b5fcc52f23a",
+          "original_fact_sha256": "6f5273b4df86ab22ee0df6946808b1dfe9cb5fe6b13b206ff6801b5fcc52f23a",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "重新核原15–17页：自产煤制LNG、吕四港海外采购贸易价差、煤炭与煤化工直接销售均有实质；修订分别限定煤化工成本/质量定价及煤炭动态差异化定价，不互套。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16,
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "5081d7caf87c48f92c467894485f38473da557f35f58633ef9b6141bd886508f",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 1919,
+                  "quote_sha256": "94e14c48e45f7303e64e9e4fdfbe2c78449a19d7c178142b9ebcbb1990d5efd9"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "c967fcceec1b6262ac377cae82619309d2111780a5da0232ab049d07468c9ddf",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 718,
+                  "quote_sha256": "fdb09472e9dc97b501178423cecbe3e68e083895a063287d38c873703f94a7dc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "sm-1",
+          "consumer_fact_sha256": "a11c91cb15fb22dd2c2c3f7b05ca29c26bc714853716bcdcfb417dd8c9b8a688",
+          "original_fact_sha256": "a11c91cb15fb22dd2c2c3f7b05ca29c26bc714853716bcdcfb417dd8c9b8a688",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11/26页营业收入30440011232.34元及-16.47%，27页合计毛利率19.70%对应2025集团合计；科目、币种、期间及比较列一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "11/26页营业收入30440011232.34元及-16.47%，27页合计毛利率19.70%对应2025集团合计；科目、币种、期间及比较列一致。",
+              "name": "营业收入",
+              "consumer_metric_sha256": "9e12557627059828ac5f0c6bde0d20d317bc7f623511c7973693f4a728ebf201",
+              "original_metric_sha256": "9e12557627059828ac5f0c6bde0d20d317bc7f623511c7973693f4a728ebf201"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "11/26页营业收入30440011232.34元及-16.47%，27页合计毛利率19.70%对应2025集团合计；科目、币种、期间及比较列一致。",
+              "name": "营业收入同比增减",
+              "consumer_metric_sha256": "557df5b624261741ed7aa235d976506e15cf490ece6054bd75097f7b5c0f7d65",
+              "original_metric_sha256": "557df5b624261741ed7aa235d976506e15cf490ece6054bd75097f7b5c0f7d65"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "11/26页营业收入30440011232.34元及-16.47%，27页合计毛利率19.70%对应2025集团合计；科目、币种、期间及比较列一致。",
+              "name": "综合毛利率",
+              "consumer_metric_sha256": "b9c59b78fdaaa7141043afa05a9e6494695183487248658892057e0527df56b4",
+              "original_metric_sha256": "b9c59b78fdaaa7141043afa05a9e6494695183487248658892057e0527df56b4"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11,
+            26,
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "0dc4c06cf40c81d0ef77c7ed0576bebd4934f7430cce91eb2736c3bb35b0406a",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 581,
+                  "end": 2290,
+                  "quote_sha256": "a5435faa348acb536e47c1f467b6570cc700aaca6e28817761b57b4db6f4ff79"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "aea380a83924e6e97ee502f8535eb007f2fff9290d81df74786e56d87c4d08fe",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 445,
+                  "end": 5587,
+                  "quote_sha256": "e2c2ddeed1bbb1a6d3b47e37e962ba39007bcd2ca32266a0726fb3dc337c39c4"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0014",
+              "source_sha256": "b4cabec49a6efa1ab785265b5ecc68a76604408da18b2664b06fe4f47b8fa7d6",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 389,
+                  "end": 827,
+                  "quote_sha256": "f40e79ddf745911866367f0cc2af6c4666b6bd2b29e01cea3c687b66a0c61db4"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "90b7fc7fded337f582b8a4c555322e7de97f3898af38941685606f04126fd1e1",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 97,
+                  "quote_sha256": "650130791838589f7aa5cb269d71ff06d9287dbda76d62e0fe3e73d0b20acbbd"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "sm-2",
+          "consumer_fact_sha256": "193f608fceb5029967fcba38a9c9937fb33ba6ae2443cf504a013dde7210257c",
+          "original_fact_sha256": "193f608fceb5029967fcba38a9c9937fb33ba6ae2443cf504a013dde7210257c",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27页分产品天然气销售收入9561974019.86元及毛利率21.36%逐项一致；保存业务产品口径。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "27页分产品天然气销售收入9561974019.86元及毛利率21.36%逐项一致；保存业务产品口径。",
+              "name": "天然气销售营业收入",
+              "consumer_metric_sha256": "3168cce18ae753eed01158b3e95a2137da6ebac6978fce5afc7222d32a8358bc",
+              "original_metric_sha256": "3168cce18ae753eed01158b3e95a2137da6ebac6978fce5afc7222d32a8358bc"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "27页分产品天然气销售收入9561974019.86元及毛利率21.36%逐项一致；保存业务产品口径。",
+              "name": "天然气销售毛利率",
+              "consumer_metric_sha256": "50b2b89e0dbdcbfaa0b4db07e677d82225f3711431e95f93aab082d03086d9c6",
+              "original_metric_sha256": "50b2b89e0dbdcbfaa0b4db07e677d82225f3711431e95f93aab082d03086d9c6"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0014",
+              "source_sha256": "b4cabec49a6efa1ab785265b5ecc68a76604408da18b2664b06fe4f47b8fa7d6",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 389,
+                  "end": 827,
+                  "quote_sha256": "f40e79ddf745911866367f0cc2af6c4666b6bd2b29e01cea3c687b66a0c61db4"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "90b7fc7fded337f582b8a4c555322e7de97f3898af38941685606f04126fd1e1",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 97,
+                  "quote_sha256": "650130791838589f7aa5cb269d71ff06d9287dbda76d62e0fe3e73d0b20acbbd"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "sm-3",
+          "consumer_fact_sha256": "59be179fb5060aecb4eb7be4f9716c77cad19beaa9f53c6e9d052818a52f58f8",
+          "original_fact_sha256": "59be179fb5060aecb4eb7be4f9716c77cad19beaa9f53c6e9d052818a52f58f8",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27页煤炭分产品行16009936590.50元及15.30%与正文/两个metric逐项一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "27页煤炭分产品行16009936590.50元及15.30%与正文/两个metric逐项一致。",
+              "name": "煤炭营业收入",
+              "consumer_metric_sha256": "960f40826965fd3467fd4dc715d0def67215226b5bd0770e57c53a0c11cdcc6f",
+              "original_metric_sha256": "960f40826965fd3467fd4dc715d0def67215226b5bd0770e57c53a0c11cdcc6f"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "27页煤炭分产品行16009936590.50元及15.30%与正文/两个metric逐项一致。",
+              "name": "煤炭毛利率",
+              "consumer_metric_sha256": "4cbe8c297e46f7ac0b4afdc22d3dac6b3ec6673769664942eaff5cddf54674f0",
+              "original_metric_sha256": "4cbe8c297e46f7ac0b4afdc22d3dac6b3ec6673769664942eaff5cddf54674f0"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0014",
+              "source_sha256": "b4cabec49a6efa1ab785265b5ecc68a76604408da18b2664b06fe4f47b8fa7d6",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 389,
+                  "end": 827,
+                  "quote_sha256": "f40e79ddf745911866367f0cc2af6c4666b6bd2b29e01cea3c687b66a0c61db4"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "90b7fc7fded337f582b8a4c555322e7de97f3898af38941685606f04126fd1e1",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 97,
+                  "quote_sha256": "650130791838589f7aa5cb269d71ff06d9287dbda76d62e0fe3e73d0b20acbbd"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "sm-4",
+          "consumer_fact_sha256": "545804720be57599191c2a2bd642911986e8020777740fff6f7fe5d3441a3085",
+          "original_fact_sha256": "545804720be57599191c2a2bd642911986e8020777740fff6f7fe5d3441a3085",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27页煤化工产品行4322040259.01元及33.19%与正文/两个metric逐项一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "27页煤化工产品行4322040259.01元及33.19%与正文/两个metric逐项一致。",
+              "name": "煤化工产品营业收入",
+              "consumer_metric_sha256": "f5c046279bc66a102ba43c75db54c5ef77e485c4d41439939d294935455e8b6c",
+              "original_metric_sha256": "f5c046279bc66a102ba43c75db54c5ef77e485c4d41439939d294935455e8b6c"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "27页煤化工产品行4322040259.01元及33.19%与正文/两个metric逐项一致。",
+              "name": "煤化工产品毛利率",
+              "consumer_metric_sha256": "d611f6030c0cf2b86bf590f874f0f7dcd185acfda2d0d7f179da0fda50aeba4a",
+              "original_metric_sha256": "d611f6030c0cf2b86bf590f874f0f7dcd185acfda2d0d7f179da0fda50aeba4a"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0014",
+              "source_sha256": "b4cabec49a6efa1ab785265b5ecc68a76604408da18b2664b06fe4f47b8fa7d6",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 389,
+                  "end": 827,
+                  "quote_sha256": "f40e79ddf745911866367f0cc2af6c4666b6bd2b29e01cea3c687b66a0c61db4"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "90b7fc7fded337f582b8a4c555322e7de97f3898af38941685606f04126fd1e1",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 97,
+                  "quote_sha256": "650130791838589f7aa5cb269d71ff06d9287dbda76d62e0fe3e73d0b20acbbd"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "sm-5",
+          "consumer_fact_sha256": "cd16c7828758a7eab9837bf58ef981d503e46feccf65e9317aa2740441b866ae",
+          "original_fact_sha256": "cd16c7828758a7eab9837bf58ef981d503e46feccf65e9317aa2740441b866ae",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27页分产品其他行546060362.97元、12.87%明确，正文保留表列类别；unclear枚举和限制忠实披露未能归属单一业务，未误称LNG贸易或集团总额。源断言有据，不把未知主体当作已标准化范围。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "27页分产品其他行546060362.97元、12.87%明确，正文保留表列类别；unclear枚举和限制忠实披露未能归属单一业务，未误称LNG贸易或集团总额。源断言有据，不把未知主体当作已标准化范围。",
+              "name": "其他类别营业收入",
+              "consumer_metric_sha256": "fa2bda04a79150f57295917814a5003e56725dd7e1abb5259b2f5f074b290670",
+              "original_metric_sha256": "fa2bda04a79150f57295917814a5003e56725dd7e1abb5259b2f5f074b290670"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "27页分产品其他行546060362.97元、12.87%明确，正文保留表列类别；unclear枚举和限制忠实披露未能归属单一业务，未误称LNG贸易或集团总额。源断言有据，不把未知主体当作已标准化范围。",
+              "name": "其他类别毛利率",
+              "consumer_metric_sha256": "a485bd9b8fe5547a1fe65b663e8dd98d117449774ee10474f7f3f7c8ed3660ae",
+              "original_metric_sha256": "a485bd9b8fe5547a1fe65b663e8dd98d117449774ee10474f7f3f7c8ed3660ae"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0014",
+              "source_sha256": "b4cabec49a6efa1ab785265b5ecc68a76604408da18b2664b06fe4f47b8fa7d6",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 389,
+                  "end": 827,
+                  "quote_sha256": "f40e79ddf745911866367f0cc2af6c4666b6bd2b29e01cea3c687b66a0c61db4"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "90b7fc7fded337f582b8a4c555322e7de97f3898af38941685606f04126fd1e1",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 97,
+                  "quote_sha256": "650130791838589f7aa5cb269d71ff06d9287dbda76d62e0fe3e73d0b20acbbd"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "其他类别主体未唯一标准化，不按集团总额或特定业务计算。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "oi-1",
+          "consumer_fact_sha256": "683d9a5a1ff0f2a6d0dbf2b9b19fa36440810bb51fe2c5efc0049449896a0cae",
+          "original_fact_sha256": "683d9a5a1ff0f2a6d0dbf2b9b19fa36440810bb51fe2c5efc0049449896a0cae",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页采购模式完整支持自有装置/外购气源、自产煤原料、内需外供与吕四港LNG贸易。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "oi-2",
+          "consumer_fact_sha256": "283ff3c3ce523b585505f1358e41cde3acdb334ca33355181a597be572ca2159",
+          "original_fact_sha256": "283ff3c3ce523b585505f1358e41cde3acdb334ca33355181a597be572ca2159",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页连续生产模式支持露天半连续工艺、煤化工流程、荒煤气制乙二醇、甲醇/尾气硫化氢原料及CCUS尾气利用；未把规划产能写成实际产量。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "5081d7caf87c48f92c467894485f38473da557f35f58633ef9b6141bd886508f",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 1919,
+                  "quote_sha256": "94e14c48e45f7303e64e9e4fdfbe2c78449a19d7c178142b9ebcbb1990d5efd9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "cc-1",
+          "consumer_fact_sha256": "be0a90d55b7251e2b57c455a125c6ba376bcb2ebbd9ffc65089048b47e414564",
+          "original_fact_sha256": "be0a90d55b7251e2b57c455a125c6ba376bcb2ebbd9ffc65089048b47e414564",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页自产LNG运输和外购液进液出/液进气出，17页续文启通管线至燃气公司/电厂，渠道和管理角色有据。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "5081d7caf87c48f92c467894485f38473da557f35f58633ef9b6141bd886508f",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 1919,
+                  "quote_sha256": "94e14c48e45f7303e64e9e4fdfbe2c78449a19d7c178142b9ebcbb1990d5efd9"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "c967fcceec1b6262ac377cae82619309d2111780a5da0232ab049d07468c9ddf",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 718,
+                  "quote_sha256": "fdb09472e9dc97b501178423cecbe3e68e083895a063287d38c873703f94a7dc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "cc-2",
+          "consumer_fact_sha256": "aea0dcef8763d4a4dd7b17da7c81b0832c620c0fbfa1752b2c9038f1653a373c",
+          "original_fact_sha256": "aea0dcef8763d4a4dd7b17da7c81b0832c620c0fbfa1752b2c9038f1653a373c",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "17页煤炭直接销售、铁路公路、传统市场及宁川渝云贵鲁拓展、喷吹煤/高热值动力煤均明示。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "c967fcceec1b6262ac377cae82619309d2111780a5da0232ab049d07468c9ddf",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 718,
+                  "quote_sha256": "fdb09472e9dc97b501178423cecbe3e68e083895a063287d38c873703f94a7dc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "cc-3",
+          "consumer_fact_sha256": "6931b6aab99d6972b77d8e3406df4e9f0a48e428fd1297b25a7e9cadaac66081",
+          "original_fact_sha256": "6931b6aab99d6972b77d8e3406df4e9f0a48e428fd1297b25a7e9cadaac66081",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "17页煤化工客户/自提物流及CCUS三塘湖驱油为两项独立明确叙述；正文分别陈述，未混成同一客户，scope不确定及限用未伪装产权或统一分部。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "c967fcceec1b6262ac377cae82619309d2111780a5da0232ab049d07468c9ddf",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 718,
+                  "quote_sha256": "fdb09472e9dc97b501178423cecbe3e68e083895a063287d38c873703f94a7dc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [
+            "涵盖两业务，不能作单一业务主体统计。"
+          ],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "od-1",
+          "consumer_fact_sha256": "ac90b576ea1974e1962febabb255cd399e556ea3d1711418d2b14446dea8e87f",
+          "original_fact_sha256": "ac90b576ea1974e1962febabb255cd399e556ea3d1711418d2b14446dea8e87f",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "重新核原21页：自产量65732.46/-3.68%明确归广汇新能源；倒挂原因仅限外购缩量216789.28/-33.18%，合计301565.90/-26.19%注明终端外采。六项metric数值/方向/期间与来源一致；外购同比保源文及null，不冒称数值已标准化。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "重新核原21页：自产量65732.46/-3.68%明确归广汇新能源；倒挂原因仅限外购缩量216789.28/-33.18%，合计301565.90/-26.19%注明终端外采。六项metric数值/方向/期间与来源一致；外购同比保源文及null，不冒称数值已标准化。",
+              "name": "自产LNG产量（广汇新能源公司）",
+              "consumer_metric_sha256": "a78ce5ef00e647ef1449badd99765e879a168ba28e04a1c56d48db28806c5dd3",
+              "original_metric_sha256": "a78ce5ef00e647ef1449badd99765e879a168ba28e04a1c56d48db28806c5dd3"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "重新核原21页：自产量65732.46/-3.68%明确归广汇新能源；倒挂原因仅限外购缩量216789.28/-33.18%，合计301565.90/-26.19%注明终端外采。六项metric数值/方向/期间与来源一致；外购同比保源文及null，不冒称数值已标准化。",
+              "name": "自产LNG产量同比增减（广汇新能源公司）",
+              "consumer_metric_sha256": "e94c60160505365c06fd988b132c42750652ba25c6c2d3efa3392b9808eecb89",
+              "original_metric_sha256": "e94c60160505365c06fd988b132c42750652ba25c6c2d3efa3392b9808eecb89"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "重新核原21页：自产量65732.46/-3.68%明确归广汇新能源；倒挂原因仅限外购缩量216789.28/-33.18%，合计301565.90/-26.19%注明终端外采。六项metric数值/方向/期间与来源一致；外购同比保源文及null，不冒称数值已标准化。",
+              "name": "外购LNG销量",
+              "consumer_metric_sha256": "d2b790d1399c6191af1631438ffa0c4847faf1656324404b39e90c79b6dcb253",
+              "original_metric_sha256": "d2b790d1399c6191af1631438ffa0c4847faf1656324404b39e90c79b6dcb253"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "原文明确同比下降33.18%；消费者保raw方向文本、value=null和原因，有源保真支持，标准化可计算值未取得，不当未知数正确填值。",
+              "name": "外购LNG销量同比增减",
+              "consumer_metric_sha256": "f1d6274e0382d5c229e54ec62ae447b57bbd92005ea1eb235a13984a1d597a89",
+              "original_metric_sha256": "f1d6274e0382d5c229e54ec62ae447b57bbd92005ea1eb235a13984a1d597a89"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "重新核原21页：自产量65732.46/-3.68%明确归广汇新能源；倒挂原因仅限外购缩量216789.28/-33.18%，合计301565.90/-26.19%注明终端外采。六项metric数值/方向/期间与来源一致；外购同比保源文及null，不冒称数值已标准化。",
+              "name": "天然气销量合计（含终端外采销售量）",
+              "consumer_metric_sha256": "373de540f0cf1d1caa2c81a4f8428adaa4f0878dae431cda137173c1d704c2dd",
+              "original_metric_sha256": "373de540f0cf1d1caa2c81a4f8428adaa4f0878dae431cda137173c1d704c2dd"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "重新核原21页：自产量65732.46/-3.68%明确归广汇新能源；倒挂原因仅限外购缩量216789.28/-33.18%，合计301565.90/-26.19%注明终端外采。六项metric数值/方向/期间与来源一致；外购同比保源文及null，不冒称数值已标准化。",
+              "name": "天然气销量合计同比增减",
+              "consumer_metric_sha256": "21f51981545330e4354586156ea185ea1bbb2a37defff783420ab90784d470e2",
+              "original_metric_sha256": "21f51981545330e4354586156ea185ea1bbb2a37defff783420ab90784d470e2"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            21
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "eda64dc504240722c6e2c21551deab5a553c4969c001029eaa737e5a9ad19820",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1155,
+                  "quote_sha256": "9e0fe20fc06c2fc6a9d355181f8c0c97c26d4aa04e69ae67e74a26d092adb39c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "metric3同比只保原文方向，typed value为null，不能直接参与数值计算；自产与外购及合计范围分别使用。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "od-2",
+          "consumer_fact_sha256": "d05fd0dc2d87be57da73c3ad3da832201fc5683e4f9facb449ab237c5d1f596a",
+          "original_fact_sha256": "d05fd0dc2d87be57da73c3ad3da832201fc5683e4f9facb449ab237c5d1f596a",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "22页煤炭经营表产量4890.66万吨/+22.78%、销售总量5300.14万吨/+12.21%逐项有据；原煤与总销售量名称保留不同。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "22页煤炭经营表产量4890.66万吨/+22.78%、销售总量5300.14万吨/+12.21%逐项有据；原煤与总销售量名称保留不同。",
+              "name": "原煤产量",
+              "consumer_metric_sha256": "de18c1696a6e65e964af0ffcce0610bb76e2a9ff1a362dbaf729361a35f7dc20",
+              "original_metric_sha256": "de18c1696a6e65e964af0ffcce0610bb76e2a9ff1a362dbaf729361a35f7dc20"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "22页煤炭经营表产量4890.66万吨/+22.78%、销售总量5300.14万吨/+12.21%逐项有据；原煤与总销售量名称保留不同。",
+              "name": "原煤产量同比增减",
+              "consumer_metric_sha256": "43ae951cfdeaa12c8e5c9fb4f400a88d44b7655a5d920c5a91760e7c2fc2bec1",
+              "original_metric_sha256": "43ae951cfdeaa12c8e5c9fb4f400a88d44b7655a5d920c5a91760e7c2fc2bec1"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "22页煤炭经营表产量4890.66万吨/+22.78%、销售总量5300.14万吨/+12.21%逐项有据；原煤与总销售量名称保留不同。",
+              "name": "煤炭销售总量",
+              "consumer_metric_sha256": "d4211b56163fe23348e73203331a5b0d0781641a1a3032ac67dd33e1234fea74",
+              "original_metric_sha256": "d4211b56163fe23348e73203331a5b0d0781641a1a3032ac67dd33e1234fea74"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "22页煤炭经营表产量4890.66万吨/+22.78%、销售总量5300.14万吨/+12.21%逐项有据；原煤与总销售量名称保留不同。",
+              "name": "煤炭销售总量同比增减",
+              "consumer_metric_sha256": "b47012045c243010f8074e4841e77590527a290e161c199caba9cdc7e8cb42d0",
+              "original_metric_sha256": "b47012045c243010f8074e4841e77590527a290e161c199caba9cdc7e8cb42d0"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            22
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "a0837c7549e394bc8581bf1ac00ddf0f11a14fb70a662852795dc0758fdf085d",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                22
+              ],
+              "spans": [
+                {
+                  "page": 22,
+                  "start": 0,
+                  "end": 1134,
+                  "quote_sha256": "9cbdf5d9fc935ed1fdccb37731a14898c3386ed59a4e2352245d556a762e9b35"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "od-3",
+          "consumer_fact_sha256": "7fe0d500cbb57f1ed21071c556603bd4caab35273ebc1b309b9967775a83688b",
+          "original_fact_sha256": "7fe0d500cbb57f1ed21071c556603bd4caab35273ebc1b309b9967775a83688b",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "23页正文和表格支持全产品1.05%、乙二醇15.31%、煤基油品6.05%、甲醇-1.01%。27页汇总列另写1.06%属报告内精度差异，候选明确引用23页1.05%而非篡改为确定另一口径。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "23页正文和表格支持全产品1.05%、乙二醇15.31%、煤基油品6.05%、甲醇-1.01%。27页汇总列另写1.06%属报告内精度差异，候选明确引用23页1.05%而非篡改为确定另一口径。",
+              "name": "煤化工全产品产量同比增减",
+              "consumer_metric_sha256": "262d8b62ba992a74e886f526c07ea7f38149abc10dfda442a13853ef3c35d94e",
+              "original_metric_sha256": "262d8b62ba992a74e886f526c07ea7f38149abc10dfda442a13853ef3c35d94e"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "23页正文和表格支持全产品1.05%、乙二醇15.31%、煤基油品6.05%、甲醇-1.01%。27页汇总列另写1.06%属报告内精度差异，候选明确引用23页1.05%而非篡改为确定另一口径。",
+              "name": "乙二醇产量同比增减",
+              "consumer_metric_sha256": "6dcd8dddc62439416603e66c511220d4a0415b9b19140d392889ec28ff4442c0",
+              "original_metric_sha256": "6dcd8dddc62439416603e66c511220d4a0415b9b19140d392889ec28ff4442c0"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "23页正文和表格支持全产品1.05%、乙二醇15.31%、煤基油品6.05%、甲醇-1.01%。27页汇总列另写1.06%属报告内精度差异，候选明确引用23页1.05%而非篡改为确定另一口径。",
+              "name": "煤基油品产量同比增减",
+              "consumer_metric_sha256": "c37a42ac65242c85d91503005484aaccb75ea6f50317d044c23037e7661eaf54",
+              "original_metric_sha256": "c37a42ac65242c85d91503005484aaccb75ea6f50317d044c23037e7661eaf54"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "23页正文和表格支持全产品1.05%、乙二醇15.31%、煤基油品6.05%、甲醇-1.01%。27页汇总列另写1.06%属报告内精度差异，候选明确引用23页1.05%而非篡改为确定另一口径。",
+              "name": "甲醇产量同比增减",
+              "consumer_metric_sha256": "aa576597cbed56fd4b045eed918d531f203af250e74af60ddc83543baffb76a6",
+              "original_metric_sha256": "aa576597cbed56fd4b045eed918d531f203af250e74af60ddc83543baffb76a6"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            23,
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "0b949539c6f86bc9cd3e2b9e3bf96c1a53d10232b3a8e1da1442ac7cc884cc69",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1615,
+                  "quote_sha256": "189eb3ec1426f31ed6e772c9aea3f01590ff5721707e6b0bf4e0c11bcc3d37fe"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "od-4",
+          "consumer_fact_sha256": "3ed2c0cd2465315cd447d9c0bf4f43911958f0fd04e7756a255f160e48cae872",
+          "original_fact_sha256": "3ed2c0cd2465315cd447d9c0bf4f43911958f0fd04e7756a255f160e48cae872",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "26页主要经营情况直接说明供需偏宽松、主营价格下滑及当期业绩影响，不作外部独立因果真值。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            26
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "0dc4c06cf40c81d0ef77c7ed0576bebd4934f7430cce91eb2736c3bb35b0406a",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 581,
+                  "end": 2290,
+                  "quote_sha256": "a5435faa348acb536e47c1f467b6570cc700aaca6e28817761b57b4db6f4ff79"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "mc-1",
+          "consumer_fact_sha256": "a5bfdb2868ec26b5d8fab58bee29313c450576478aa8fd513c17197a76715529",
+          "original_fact_sha256": "a5bfdb2868ec26b5d8fab58bee29313c450576478aa8fd513c17197a76715529",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11/26页归母净利润1345266558.42元、同比-54.46%（重述后2024比较）与两个metric一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "11/26页归母净利润1345266558.42元、同比-54.46%（重述后2024比较）与两个metric一致。",
+              "name": "归属于上市公司股东的净利润",
+              "consumer_metric_sha256": "603d6c3be3a87b8a87eb2c7069c630e80fdacbdbe87f005a3f0c2591884b9f09",
+              "original_metric_sha256": "603d6c3be3a87b8a87eb2c7069c630e80fdacbdbe87f005a3f0c2591884b9f09"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "11/26页归母净利润1345266558.42元、同比-54.46%（重述后2024比较）与两个metric一致。",
+              "name": "归属于上市公司股东的净利润同比增减",
+              "consumer_metric_sha256": "17f7d9f8c6f9be423afb610828d0cd1a7802706656c8f3d166ae9f79c20d94a4",
+              "original_metric_sha256": "17f7d9f8c6f9be423afb610828d0cd1a7802706656c8f3d166ae9f79c20d94a4"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11,
+            26
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "0dc4c06cf40c81d0ef77c7ed0576bebd4934f7430cce91eb2736c3bb35b0406a",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 581,
+                  "end": 2290,
+                  "quote_sha256": "a5435faa348acb536e47c1f467b6570cc700aaca6e28817761b57b4db6f4ff79"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "aea380a83924e6e97ee502f8535eb007f2fff9290d81df74786e56d87c4d08fe",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 445,
+                  "end": 5587,
+                  "quote_sha256": "e2c2ddeed1bbb1a6d3b47e37e962ba39007bcd2ca32266a0726fb3dc337c39c4"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "mc-2",
+          "consumer_fact_sha256": "8f551506b7a97c3ee38580b168c677abad07a0d8af5e54217d7f0d614ae5d910",
+          "original_fact_sha256": "8f551506b7a97c3ee38580b168c677abad07a0d8af5e54217d7f0d614ae5d910",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11/26页经营活动现金流净额4878397837.84元、同比-14.02%与两个metric一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "11/26页经营活动现金流净额4878397837.84元、同比-14.02%与两个metric一致。",
+              "name": "经营活动产生的现金流量净额",
+              "consumer_metric_sha256": "d3e521ff40c52c3a5cd8af11d5c52790de00367bc0279f53d7b2986e2ec989cd",
+              "original_metric_sha256": "d3e521ff40c52c3a5cd8af11d5c52790de00367bc0279f53d7b2986e2ec989cd"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "11/26页经营活动现金流净额4878397837.84元、同比-14.02%与两个metric一致。",
+              "name": "经营活动产生的现金流量净额同比增减",
+              "consumer_metric_sha256": "3ebd08daad9312a281c3719625e1cf4bee2e2d7756919c636d2fb21f2ad374e6",
+              "original_metric_sha256": "3ebd08daad9312a281c3719625e1cf4bee2e2d7756919c636d2fb21f2ad374e6"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11,
+            26
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "0dc4c06cf40c81d0ef77c7ed0576bebd4934f7430cce91eb2736c3bb35b0406a",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 581,
+                  "end": 2290,
+                  "quote_sha256": "a5435faa348acb536e47c1f467b6570cc700aaca6e28817761b57b4db6f4ff79"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "aea380a83924e6e97ee502f8535eb007f2fff9290d81df74786e56d87c4d08fe",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 445,
+                  "end": 5587,
+                  "quote_sha256": "e2c2ddeed1bbb1a6d3b47e37e962ba39007bcd2ca32266a0726fb3dc337c39c4"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "sc-pos-1",
+          "consumer_fact_sha256": "fc640d1d34d5f059ff9be0aa286c0ef0f4c4b7d652ec517d8b1b14b88ddf622a",
+          "original_fact_sha256": "fc640d1d34d5f059ff9be0aa286c0ef0f4c4b7d652ec517d8b1b14b88ddf622a",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页煤炭开发转化产业链、能源物流与LNG自产/外购，16页连续模式明确开采制造贸易销售角色；归纳有据，与基地/产品列表不是纯重复完整断言。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "sc-up-1",
+          "consumer_fact_sha256": "8830ac8a5e9db70ae7b059ec6b3327d48691bcb44ee81536a9ac4be73f2a748a",
+          "original_fact_sha256": "8830ac8a5e9db70ae7b059ec6b3327d48691bcb44ee81536a9ac4be73f2a748a",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页同一业务模式支持煤炭、海外LNG与荒煤气/甲醇/硫化氢投入；对象加入明确工艺投入，不与oi-1作纯重复删计。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "5081d7caf87c48f92c467894485f38473da557f35f58633ef9b6141bd886508f",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 1919,
+                  "quote_sha256": "94e14c48e45f7303e64e9e4fdfbe2c78449a19d7c178142b9ebcbb1990d5efd9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        },
+        {
+          "reading_work_id": "bp-work-7ad0bc3bf852ecdd7521ea0c",
+          "fact_id": "sc-down-1",
+          "consumer_fact_sha256": "33ec462f24f04f990d3ad290b76e401317524fc61e6afb5da88d31f1bfac14d9",
+          "original_fact_sha256": "33ec462f24f04f990d3ad290b76e401317524fc61e6afb5da88d31f1bfac14d9",
+          "consumer_state": "reviewed",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16–17页完整销售模式支持各项终端用途、地域、工业客户及驱油去向；此组合包含各产品不同去向，不以单个重叠分句删整对象。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "5081d7caf87c48f92c467894485f38473da557f35f58633ef9b6141bd886508f",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 1919,
+                  "quote_sha256": "94e14c48e45f7303e64e9e4fdfbe2c78449a19d7c178142b9ebcbb1990d5efd9"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "c967fcceec1b6262ac377cae82619309d2111780a5da0232ab049d07468c9ddf",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 718,
+                  "quote_sha256": "fdb09472e9dc97b501178423cecbe3e68e083895a063287d38c873703f94a7dc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": "first",
+          "reuse_basis": "Exact consumer fact SHA256, report version and every evidence/source/span/quote binding unchanged."
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "supported": true,
+          "reason": "bs-1/bs-2覆盖综合能源公司及煤炭、天然气、煤化工，原PDF15–16页主干成立。"
+        },
+        {
+          "condition_id": "C2",
+          "supported": true,
+          "reason": "bs-2、ps-1/2及sm-2至4覆盖所有实质主板块与主要产品，自产与外购LNG角色分别保留。"
+        },
+        {
+          "condition_id": "C3",
+          "supported": true,
+          "reason": "修订rm-1与oi-1/2、cc-1/2实质说明煤炭开采、煤化工生产销售、自制气与采购LNG贸易价差，不靠字段存在判完成。"
+        }
+      ],
+      "counts": {
+        "visible_objects": 24,
+        "unique_objects": 24,
+        "semantic_duplicates": 0,
+        "objects": {
+          "supported": 24
+        },
+        "narratives": {
+          "supported": 24
+        },
+        "metrics": {
+          "supported": 35
+        },
+        "all_visible_metrics": 35,
+        "unique_metrics": 35,
+        "by_category": {
+          "core": 8,
+          "important_numeric": 7,
+          "supplemental": 9
+        },
+        "excluded_superseded_or_null": 24,
+        "audited_unique_objects": 24,
+        "supported_unique_objects": 24,
+        "audited_unique_support_rate": 1.0
+      },
+      "sampling": {
+        "target20": 20,
+        "supp_population": 9,
+        "supp_audited": 9,
+        "coverage": 1.0,
+        "method": "Census of all current visible complete economic assertion objects and every visible metric; no random sample needed. Core and important numeric/suspect populations separately classified."
+      },
+      "excluded_candidates_and_history": [
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "bs-1",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "bs-2",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "ps-1",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "ps-2",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "rm-1",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sm-1",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sm-2",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sm-3",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sm-4",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sm-5",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "分产品表中的“其他”为残差类别，未明确对应单一业务；未仅凭金额与分行业“商业”等同。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "oi-1",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "oi-2",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "cc-1",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "cc-2",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "cc-3",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。",
+            "同一事实涵盖煤化工产品与CCUS液体二氧化碳两类业务，客户和渠道并不相同。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "od-1",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "od-2",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "od-3",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "od-4",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "mc-1",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "mc-2",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sc-pos-1",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sc-up-1",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sc-down-1",
+          "state": "superseded",
+          "reason": [
+            "尚未源复核。"
+          ],
+          "consumer_fact_null": true
+        }
+      ],
+      "conclusion": "完整自动终稿：24个当前可见完整对象及35个metric已独立核源，三核心问成立。21个对象的fact/source完全相同，复用first独判；ps-1、rm-1、od-1三个改动对象重新核原PDF。已知因果范围问题由正常模型修订纠正，未向本稿施加A答案/保护。",
+      "limitations": [
+        "旧24个superseded历史不计当前分母；本期没有null/隔离的当前事实。",
+        "sm-5及cc-3保scope限制；od-1一项typed数值null，只能保真引用，不外推可计算覆盖。",
+        "煤炭产销量原表不含自用煤，od-2没有补出这项脚注；其原表列数量及同比正确，不能用于全口径含自用煤物量，属范围使用限制，不将该普通补充遗漏拒整股。",
+        "无成本百分比新断言；未将表列分产品收入或business_segment强行解释成公司全部，未触动source ref或分母。",
+        "原文/结果有限支持不等于20股组达标；主A最终合并裁决。"
+      ],
+      "original_pdf_pages_read": [
+        11,
+        15,
+        16,
+        17,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28
+      ],
+      "source_pdf_sha256": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+      "automatic_grade_includes_A_intervention": false
+    },
+    "first": {
+      "status": "audited",
+      "api_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/execution/600256.SH/run/first-api.json",
+      "api_sha256": "8fe4b6986dc057cd6a710dde337aa89d50a1feee365a0e984c6ff5fef905c9db",
+      "api_file_sha256": "e0c9991dcb2f5aad0d416c02fdf8fc7494da6832df58de85dbb6e6639a65ba05",
+      "raw_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-486eef46010d7a9418adf069.json",
+      "raw_snapshot_sha256": "ab8fd7400fec115f267bf684f99657b2779a5fde705bef12234b8028f77c0f2f",
+      "report": {
+        "instrument_id": "600256.SH",
+        "report_id": "asset_68d59c9f3e68695654637db841d28d07",
+        "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-23T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "objects": [
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "bs-1",
+          "consumer_fact_sha256": "2dd3dec63c30cd24d63545a5466a86654d8813434031a5a85c68ad18e0364d3b",
+          "original_fact_sha256": "2dd3dec63c30cd24d63545a5466a86654d8813434031a5a85c68ad18e0364d3b",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "原PDF15页公司介绍直接支持三种资源、三大基地、煤炭开发转化及能源物流定位和所列主要产品；资源拥有未冒称全部形成当期收入。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "bs-2",
+          "consumer_fact_sha256": "0ed36dfd261a6d73228f5810d023f9dff3f9a8ca20e005194e4fc8b319475fbb",
+          "original_fact_sha256": "0ed36dfd261a6d73228f5810d023f9dff3f9a8ca20e005194e4fc8b319475fbb",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页采购/生产模式及23页煤化工经营表支持自产与外购LNG、煤炭、煤化工及其产品；CCUS/氢能保留示范业务限定。16页是所引15页生产模式的必要续页。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16,
+            23
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "0b949539c6f86bc9cd3e2b9e3bf96c1a53d10232b3a8e1da1442ac7cc884cc69",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1615,
+                  "quote_sha256": "189eb3ec1426f31ed6e772c9aea3f01590ff5721707e6b0bf4e0c11bcc3d37fe"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "ps-1",
+          "consumer_fact_sha256": "d1ba40eacfea2905bd87490c32bbbab89895e195b97f3fd12b1a4f26ea3ea921",
+          "original_fact_sha256": "d1ba40eacfea2905bd87490c32bbbab89895e195b97f3fd12b1a4f26ea3ea921",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16–17页运输销售模式支持LNG、工业化工原料及驱油用途；15页同一经营模式采购段明示原料煤/动力煤，为16页引用的上文语境。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16,
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "5081d7caf87c48f92c467894485f38473da557f35f58633ef9b6141bd886508f",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 1919,
+                  "quote_sha256": "94e14c48e45f7303e64e9e4fdfbe2c78449a19d7c178142b9ebcbb1990d5efd9"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "c967fcceec1b6262ac377cae82619309d2111780a5da0232ab049d07468c9ddf",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 718,
+                  "quote_sha256": "fdb09472e9dc97b501178423cecbe3e68e083895a063287d38c873703f94a7dc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "ps-2",
+          "consumer_fact_sha256": "f417e6665474c853e5712b42c8fa402faa44813fea9eff8e04103a5b00c6267b",
+          "original_fact_sha256": "f417e6665474c853e5712b42c8fa402faa44813fea9eff8e04103a5b00c6267b",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。",
+              "name": "煤化工全产品产量",
+              "consumer_metric_sha256": "33b7f5a1914cd5c80200470b173b0a6473fcf00c4eb39d23b26e8826e05c9d0b",
+              "original_metric_sha256": "33b7f5a1914cd5c80200470b173b0a6473fcf00c4eb39d23b26e8826e05c9d0b"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。",
+              "name": "甲醇产量",
+              "consumer_metric_sha256": "13a28a1e93405c3739695ad27c199f0b66cb67176d3c4872e91e5170ef55945c",
+              "original_metric_sha256": "13a28a1e93405c3739695ad27c199f0b66cb67176d3c4872e91e5170ef55945c"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。",
+              "name": "乙二醇产量",
+              "consumer_metric_sha256": "8a5e4bf8a30855d6b0855723ad2e457578e7b3f65e6d1544c7a31f2bedce71b8",
+              "original_metric_sha256": "8a5e4bf8a30855d6b0855723ad2e457578e7b3f65e6d1544c7a31f2bedce71b8"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。",
+              "name": "煤基油品产量",
+              "consumer_metric_sha256": "bf7383323983ba06842115dc4d745a9f9fd87466228de035ea605c79b1b80cf6",
+              "original_metric_sha256": "bf7383323983ba06842115dc4d745a9f9fd87466228de035ea605c79b1b80cf6"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。",
+              "name": "煤化工副产品产量",
+              "consumer_metric_sha256": "1389c06ac97a62c352bb485a0be18651e154e79c1d95a4f4404f6e77f535cac0",
+              "original_metric_sha256": "1389c06ac97a62c352bb485a0be18651e154e79c1d95a4f4404f6e77f535cac0"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "23页煤化工板块正文及表格逐项支持228.84及五项产量106.79/17.95/60.21/38.77/5.12，均为2025产量、万吨，不借销量列。",
+              "name": "二氧化碳产量",
+              "consumer_metric_sha256": "d2c2ebe1f3e017cb97eb5639c524a64d19e59a4b4e23a253e4884266e8867940",
+              "original_metric_sha256": "d2c2ebe1f3e017cb97eb5639c524a64d19e59a4b4e23a253e4884266e8867940"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            23
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "0b949539c6f86bc9cd3e2b9e3bf96c1a53d10232b3a8e1da1442ac7cc884cc69",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1615,
+                  "quote_sha256": "189eb3ec1426f31ed6e772c9aea3f01590ff5721707e6b0bf4e0c11bcc3d37fe"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "rm-1",
+          "consumer_fact_sha256": "33898fca2c97175069fb11027c0518cbb992ca87a8b8f244d26f4d13a48c18ec",
+          "original_fact_sha256": "33898fca2c97175069fb11027c0518cbb992ca87a8b8f244d26f4d13a48c18ec",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页直接明示煤制LNG和海外采购贸易价差利润，17页直接销售及供需/成本/质量定价支持变现归纳；未将贸易当自产。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "5081d7caf87c48f92c467894485f38473da557f35f58633ef9b6141bd886508f",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 1919,
+                  "quote_sha256": "94e14c48e45f7303e64e9e4fdfbe2c78449a19d7c178142b9ebcbb1990d5efd9"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "c967fcceec1b6262ac377cae82619309d2111780a5da0232ab049d07468c9ddf",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 718,
+                  "quote_sha256": "fdb09472e9dc97b501178423cecbe3e68e083895a063287d38c873703f94a7dc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sm-1",
+          "consumer_fact_sha256": "a11c91cb15fb22dd2c2c3f7b05ca29c26bc714853716bcdcfb417dd8c9b8a688",
+          "original_fact_sha256": "a11c91cb15fb22dd2c2c3f7b05ca29c26bc714853716bcdcfb417dd8c9b8a688",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11/26页营业收入30440011232.34元及-16.47%，27页合计毛利率19.70%对应2025集团合计；科目、币种、期间及比较列一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "11/26页营业收入30440011232.34元及-16.47%，27页合计毛利率19.70%对应2025集团合计；科目、币种、期间及比较列一致。",
+              "name": "营业收入",
+              "consumer_metric_sha256": "9e12557627059828ac5f0c6bde0d20d317bc7f623511c7973693f4a728ebf201",
+              "original_metric_sha256": "9e12557627059828ac5f0c6bde0d20d317bc7f623511c7973693f4a728ebf201"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "11/26页营业收入30440011232.34元及-16.47%，27页合计毛利率19.70%对应2025集团合计；科目、币种、期间及比较列一致。",
+              "name": "营业收入同比增减",
+              "consumer_metric_sha256": "557df5b624261741ed7aa235d976506e15cf490ece6054bd75097f7b5c0f7d65",
+              "original_metric_sha256": "557df5b624261741ed7aa235d976506e15cf490ece6054bd75097f7b5c0f7d65"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "11/26页营业收入30440011232.34元及-16.47%，27页合计毛利率19.70%对应2025集团合计；科目、币种、期间及比较列一致。",
+              "name": "综合毛利率",
+              "consumer_metric_sha256": "b9c59b78fdaaa7141043afa05a9e6494695183487248658892057e0527df56b4",
+              "original_metric_sha256": "b9c59b78fdaaa7141043afa05a9e6494695183487248658892057e0527df56b4"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11,
+            26,
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "0dc4c06cf40c81d0ef77c7ed0576bebd4934f7430cce91eb2736c3bb35b0406a",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 581,
+                  "end": 2290,
+                  "quote_sha256": "a5435faa348acb536e47c1f467b6570cc700aaca6e28817761b57b4db6f4ff79"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "aea380a83924e6e97ee502f8535eb007f2fff9290d81df74786e56d87c4d08fe",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 445,
+                  "end": 5587,
+                  "quote_sha256": "e2c2ddeed1bbb1a6d3b47e37e962ba39007bcd2ca32266a0726fb3dc337c39c4"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0014",
+              "source_sha256": "b4cabec49a6efa1ab785265b5ecc68a76604408da18b2664b06fe4f47b8fa7d6",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 389,
+                  "end": 827,
+                  "quote_sha256": "f40e79ddf745911866367f0cc2af6c4666b6bd2b29e01cea3c687b66a0c61db4"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "90b7fc7fded337f582b8a4c555322e7de97f3898af38941685606f04126fd1e1",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 97,
+                  "quote_sha256": "650130791838589f7aa5cb269d71ff06d9287dbda76d62e0fe3e73d0b20acbbd"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sm-2",
+          "consumer_fact_sha256": "193f608fceb5029967fcba38a9c9937fb33ba6ae2443cf504a013dde7210257c",
+          "original_fact_sha256": "193f608fceb5029967fcba38a9c9937fb33ba6ae2443cf504a013dde7210257c",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27页分产品天然气销售收入9561974019.86元及毛利率21.36%逐项一致；保存业务产品口径。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "27页分产品天然气销售收入9561974019.86元及毛利率21.36%逐项一致；保存业务产品口径。",
+              "name": "天然气销售营业收入",
+              "consumer_metric_sha256": "3168cce18ae753eed01158b3e95a2137da6ebac6978fce5afc7222d32a8358bc",
+              "original_metric_sha256": "3168cce18ae753eed01158b3e95a2137da6ebac6978fce5afc7222d32a8358bc"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "27页分产品天然气销售收入9561974019.86元及毛利率21.36%逐项一致；保存业务产品口径。",
+              "name": "天然气销售毛利率",
+              "consumer_metric_sha256": "50b2b89e0dbdcbfaa0b4db07e677d82225f3711431e95f93aab082d03086d9c6",
+              "original_metric_sha256": "50b2b89e0dbdcbfaa0b4db07e677d82225f3711431e95f93aab082d03086d9c6"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0014",
+              "source_sha256": "b4cabec49a6efa1ab785265b5ecc68a76604408da18b2664b06fe4f47b8fa7d6",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 389,
+                  "end": 827,
+                  "quote_sha256": "f40e79ddf745911866367f0cc2af6c4666b6bd2b29e01cea3c687b66a0c61db4"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "90b7fc7fded337f582b8a4c555322e7de97f3898af38941685606f04126fd1e1",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 97,
+                  "quote_sha256": "650130791838589f7aa5cb269d71ff06d9287dbda76d62e0fe3e73d0b20acbbd"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sm-3",
+          "consumer_fact_sha256": "59be179fb5060aecb4eb7be4f9716c77cad19beaa9f53c6e9d052818a52f58f8",
+          "original_fact_sha256": "59be179fb5060aecb4eb7be4f9716c77cad19beaa9f53c6e9d052818a52f58f8",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27页煤炭分产品行16009936590.50元及15.30%与正文/两个metric逐项一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "27页煤炭分产品行16009936590.50元及15.30%与正文/两个metric逐项一致。",
+              "name": "煤炭营业收入",
+              "consumer_metric_sha256": "960f40826965fd3467fd4dc715d0def67215226b5bd0770e57c53a0c11cdcc6f",
+              "original_metric_sha256": "960f40826965fd3467fd4dc715d0def67215226b5bd0770e57c53a0c11cdcc6f"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "27页煤炭分产品行16009936590.50元及15.30%与正文/两个metric逐项一致。",
+              "name": "煤炭毛利率",
+              "consumer_metric_sha256": "4cbe8c297e46f7ac0b4afdc22d3dac6b3ec6673769664942eaff5cddf54674f0",
+              "original_metric_sha256": "4cbe8c297e46f7ac0b4afdc22d3dac6b3ec6673769664942eaff5cddf54674f0"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0014",
+              "source_sha256": "b4cabec49a6efa1ab785265b5ecc68a76604408da18b2664b06fe4f47b8fa7d6",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 389,
+                  "end": 827,
+                  "quote_sha256": "f40e79ddf745911866367f0cc2af6c4666b6bd2b29e01cea3c687b66a0c61db4"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "90b7fc7fded337f582b8a4c555322e7de97f3898af38941685606f04126fd1e1",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 97,
+                  "quote_sha256": "650130791838589f7aa5cb269d71ff06d9287dbda76d62e0fe3e73d0b20acbbd"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sm-4",
+          "consumer_fact_sha256": "545804720be57599191c2a2bd642911986e8020777740fff6f7fe5d3441a3085",
+          "original_fact_sha256": "545804720be57599191c2a2bd642911986e8020777740fff6f7fe5d3441a3085",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27页煤化工产品行4322040259.01元及33.19%与正文/两个metric逐项一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "27页煤化工产品行4322040259.01元及33.19%与正文/两个metric逐项一致。",
+              "name": "煤化工产品营业收入",
+              "consumer_metric_sha256": "f5c046279bc66a102ba43c75db54c5ef77e485c4d41439939d294935455e8b6c",
+              "original_metric_sha256": "f5c046279bc66a102ba43c75db54c5ef77e485c4d41439939d294935455e8b6c"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "27页煤化工产品行4322040259.01元及33.19%与正文/两个metric逐项一致。",
+              "name": "煤化工产品毛利率",
+              "consumer_metric_sha256": "d611f6030c0cf2b86bf590f874f0f7dcd185acfda2d0d7f179da0fda50aeba4a",
+              "original_metric_sha256": "d611f6030c0cf2b86bf590f874f0f7dcd185acfda2d0d7f179da0fda50aeba4a"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0014",
+              "source_sha256": "b4cabec49a6efa1ab785265b5ecc68a76604408da18b2664b06fe4f47b8fa7d6",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 389,
+                  "end": 827,
+                  "quote_sha256": "f40e79ddf745911866367f0cc2af6c4666b6bd2b29e01cea3c687b66a0c61db4"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "90b7fc7fded337f582b8a4c555322e7de97f3898af38941685606f04126fd1e1",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 97,
+                  "quote_sha256": "650130791838589f7aa5cb269d71ff06d9287dbda76d62e0fe3e73d0b20acbbd"
+                }
+              ]
+            }
+          ],
+          "audit_category": "core",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sm-5",
+          "consumer_fact_sha256": "cd16c7828758a7eab9837bf58ef981d503e46feccf65e9317aa2740441b866ae",
+          "original_fact_sha256": "cd16c7828758a7eab9837bf58ef981d503e46feccf65e9317aa2740441b866ae",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "27页分产品其他行546060362.97元、12.87%明确，正文保留表列类别；unclear枚举和限制忠实披露未能归属单一业务，未误称LNG贸易或集团总额。源断言有据，不把未知主体当作已标准化范围。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "27页分产品其他行546060362.97元、12.87%明确，正文保留表列类别；unclear枚举和限制忠实披露未能归属单一业务，未误称LNG贸易或集团总额。源断言有据，不把未知主体当作已标准化范围。",
+              "name": "其他类别营业收入",
+              "consumer_metric_sha256": "fa2bda04a79150f57295917814a5003e56725dd7e1abb5259b2f5f074b290670",
+              "original_metric_sha256": "fa2bda04a79150f57295917814a5003e56725dd7e1abb5259b2f5f074b290670"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "27页分产品其他行546060362.97元、12.87%明确，正文保留表列类别；unclear枚举和限制忠实披露未能归属单一业务，未误称LNG贸易或集团总额。源断言有据，不把未知主体当作已标准化范围。",
+              "name": "其他类别毛利率",
+              "consumer_metric_sha256": "a485bd9b8fe5547a1fe65b663e8dd98d117449774ee10474f7f3f7c8ed3660ae",
+              "original_metric_sha256": "a485bd9b8fe5547a1fe65b663e8dd98d117449774ee10474f7f3f7c8ed3660ae"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0014",
+              "source_sha256": "b4cabec49a6efa1ab785265b5ecc68a76604408da18b2664b06fe4f47b8fa7d6",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 389,
+                  "end": 827,
+                  "quote_sha256": "f40e79ddf745911866367f0cc2af6c4666b6bd2b29e01cea3c687b66a0c61db4"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0012",
+              "source_sha256": "90b7fc7fded337f582b8a4c555322e7de97f3898af38941685606f04126fd1e1",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                27
+              ],
+              "spans": [
+                {
+                  "page": 27,
+                  "start": 0,
+                  "end": 97,
+                  "quote_sha256": "650130791838589f7aa5cb269d71ff06d9287dbda76d62e0fe3e73d0b20acbbd"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [
+            "其他类别主体未唯一标准化，不按集团总额或特定业务计算。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "oi-1",
+          "consumer_fact_sha256": "683d9a5a1ff0f2a6d0dbf2b9b19fa36440810bb51fe2c5efc0049449896a0cae",
+          "original_fact_sha256": "683d9a5a1ff0f2a6d0dbf2b9b19fa36440810bb51fe2c5efc0049449896a0cae",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页采购模式完整支持自有装置/外购气源、自产煤原料、内需外供与吕四港LNG贸易。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "oi-2",
+          "consumer_fact_sha256": "283ff3c3ce523b585505f1358e41cde3acdb334ca33355181a597be572ca2159",
+          "original_fact_sha256": "283ff3c3ce523b585505f1358e41cde3acdb334ca33355181a597be572ca2159",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页连续生产模式支持露天半连续工艺、煤化工流程、荒煤气制乙二醇、甲醇/尾气硫化氢原料及CCUS尾气利用；未把规划产能写成实际产量。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "5081d7caf87c48f92c467894485f38473da557f35f58633ef9b6141bd886508f",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 1919,
+                  "quote_sha256": "94e14c48e45f7303e64e9e4fdfbe2c78449a19d7c178142b9ebcbb1990d5efd9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "cc-1",
+          "consumer_fact_sha256": "be0a90d55b7251e2b57c455a125c6ba376bcb2ebbd9ffc65089048b47e414564",
+          "original_fact_sha256": "be0a90d55b7251e2b57c455a125c6ba376bcb2ebbd9ffc65089048b47e414564",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16页自产LNG运输和外购液进液出/液进气出，17页续文启通管线至燃气公司/电厂，渠道和管理角色有据。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "5081d7caf87c48f92c467894485f38473da557f35f58633ef9b6141bd886508f",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 1919,
+                  "quote_sha256": "94e14c48e45f7303e64e9e4fdfbe2c78449a19d7c178142b9ebcbb1990d5efd9"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "c967fcceec1b6262ac377cae82619309d2111780a5da0232ab049d07468c9ddf",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 718,
+                  "quote_sha256": "fdb09472e9dc97b501178423cecbe3e68e083895a063287d38c873703f94a7dc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "cc-2",
+          "consumer_fact_sha256": "aea0dcef8763d4a4dd7b17da7c81b0832c620c0fbfa1752b2c9038f1653a373c",
+          "original_fact_sha256": "aea0dcef8763d4a4dd7b17da7c81b0832c620c0fbfa1752b2c9038f1653a373c",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "17页煤炭直接销售、铁路公路、传统市场及宁川渝云贵鲁拓展、喷吹煤/高热值动力煤均明示。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "c967fcceec1b6262ac377cae82619309d2111780a5da0232ab049d07468c9ddf",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 718,
+                  "quote_sha256": "fdb09472e9dc97b501178423cecbe3e68e083895a063287d38c873703f94a7dc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "cc-3",
+          "consumer_fact_sha256": "6931b6aab99d6972b77d8e3406df4e9f0a48e428fd1297b25a7e9cadaac66081",
+          "original_fact_sha256": "6931b6aab99d6972b77d8e3406df4e9f0a48e428fd1297b25a7e9cadaac66081",
+          "consumer_state": "limited",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "17页煤化工客户/自提物流及CCUS三塘湖驱油为两项独立明确叙述；正文分别陈述，未混成同一客户，scope不确定及限用未伪装产权或统一分部。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "c967fcceec1b6262ac377cae82619309d2111780a5da0232ab049d07468c9ddf",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 718,
+                  "quote_sha256": "fdb09472e9dc97b501178423cecbe3e68e083895a063287d38c873703f94a7dc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [
+            "涵盖两业务，不能作单一业务主体统计。"
+          ],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "od-1",
+          "consumer_fact_sha256": "da73e4b6a8e836d4cfe9d5c601bce5e051ca4412a10d44f6545b18beb1db6a39",
+          "original_fact_sha256": "da73e4b6a8e836d4cfe9d5c601bce5e051ca4412a10d44f6545b18beb1db6a39",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "21页自产产量65732.46万方/-3.68%、外购销量216789.28万方/-33.18%、总销量301565.90万方/-26.19%全部与各metric对应；进口倒挂说明外购缩量，正文作天然气板块背景，不将总销量认作自产量。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "21页自产产量65732.46万方/-3.68%、外购销量216789.28万方/-33.18%、总销量301565.90万方/-26.19%全部与各metric对应；进口倒挂说明外购缩量，正文作天然气板块背景，不将总销量认作自产量。",
+              "name": "自产LNG产量",
+              "consumer_metric_sha256": "812c92247bd1191a4a7d67378560aa6edda55c7c1acfd10fbbeaf2f9f7039935",
+              "original_metric_sha256": "812c92247bd1191a4a7d67378560aa6edda55c7c1acfd10fbbeaf2f9f7039935"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "21页自产产量65732.46万方/-3.68%、外购销量216789.28万方/-33.18%、总销量301565.90万方/-26.19%全部与各metric对应；进口倒挂说明外购缩量，正文作天然气板块背景，不将总销量认作自产量。",
+              "name": "自产LNG产量同比增减",
+              "consumer_metric_sha256": "b32dfc042187abf7cd670fdbdf446141a5bc38cd0869b6d5f44f4d87de65bc1f",
+              "original_metric_sha256": "b32dfc042187abf7cd670fdbdf446141a5bc38cd0869b6d5f44f4d87de65bc1f"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "21页自产产量65732.46万方/-3.68%、外购销量216789.28万方/-33.18%、总销量301565.90万方/-26.19%全部与各metric对应；进口倒挂说明外购缩量，正文作天然气板块背景，不将总销量认作自产量。",
+              "name": "外购LNG销量",
+              "consumer_metric_sha256": "d2b790d1399c6191af1631438ffa0c4847faf1656324404b39e90c79b6dcb253",
+              "original_metric_sha256": "d2b790d1399c6191af1631438ffa0c4847faf1656324404b39e90c79b6dcb253"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "21页自产产量65732.46万方/-3.68%、外购销量216789.28万方/-33.18%、总销量301565.90万方/-26.19%全部与各metric对应；进口倒挂说明外购缩量，正文作天然气板块背景，不将总销量认作自产量。",
+              "name": "外购LNG销量同比增减",
+              "consumer_metric_sha256": "956b385e20af69522d2f1768d0074e74f4d760c5660fd29fc72e4fd1226f7267",
+              "original_metric_sha256": "956b385e20af69522d2f1768d0074e74f4d760c5660fd29fc72e4fd1226f7267"
+            },
+            {
+              "consumer_metric_index": 4,
+              "original_metric_index": 4,
+              "status": "supported",
+              "reason": "21页自产产量65732.46万方/-3.68%、外购销量216789.28万方/-33.18%、总销量301565.90万方/-26.19%全部与各metric对应；进口倒挂说明外购缩量，正文作天然气板块背景，不将总销量认作自产量。",
+              "name": "天然气销量合计",
+              "consumer_metric_sha256": "d6b4595d66cd32feedb8a075fa57fc673085b1072bdfea69c877f2467e76cc8b",
+              "original_metric_sha256": "d6b4595d66cd32feedb8a075fa57fc673085b1072bdfea69c877f2467e76cc8b"
+            },
+            {
+              "consumer_metric_index": 5,
+              "original_metric_index": 5,
+              "status": "supported",
+              "reason": "21页自产产量65732.46万方/-3.68%、外购销量216789.28万方/-33.18%、总销量301565.90万方/-26.19%全部与各metric对应；进口倒挂说明外购缩量，正文作天然气板块背景，不将总销量认作自产量。",
+              "name": "天然气销量合计同比增减",
+              "consumer_metric_sha256": "21f51981545330e4354586156ea185ea1bbb2a37defff783420ab90784d470e2",
+              "original_metric_sha256": "21f51981545330e4354586156ea185ea1bbb2a37defff783420ab90784d470e2"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            21
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0007",
+              "source_sha256": "eda64dc504240722c6e2c21551deab5a553c4969c001029eaa737e5a9ad19820",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                21
+              ],
+              "spans": [
+                {
+                  "page": 21,
+                  "start": 0,
+                  "end": 1155,
+                  "quote_sha256": "9e0fe20fc06c2fc6a9d355181f8c0c97c26d4aa04e69ae67e74a26d092adb39c"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "od-2",
+          "consumer_fact_sha256": "d05fd0dc2d87be57da73c3ad3da832201fc5683e4f9facb449ab237c5d1f596a",
+          "original_fact_sha256": "d05fd0dc2d87be57da73c3ad3da832201fc5683e4f9facb449ab237c5d1f596a",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "22页煤炭经营表产量4890.66万吨/+22.78%、销售总量5300.14万吨/+12.21%逐项有据；原煤与总销售量名称保留不同。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "22页煤炭经营表产量4890.66万吨/+22.78%、销售总量5300.14万吨/+12.21%逐项有据；原煤与总销售量名称保留不同。",
+              "name": "原煤产量",
+              "consumer_metric_sha256": "de18c1696a6e65e964af0ffcce0610bb76e2a9ff1a362dbaf729361a35f7dc20",
+              "original_metric_sha256": "de18c1696a6e65e964af0ffcce0610bb76e2a9ff1a362dbaf729361a35f7dc20"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "22页煤炭经营表产量4890.66万吨/+22.78%、销售总量5300.14万吨/+12.21%逐项有据；原煤与总销售量名称保留不同。",
+              "name": "原煤产量同比增减",
+              "consumer_metric_sha256": "43ae951cfdeaa12c8e5c9fb4f400a88d44b7655a5d920c5a91760e7c2fc2bec1",
+              "original_metric_sha256": "43ae951cfdeaa12c8e5c9fb4f400a88d44b7655a5d920c5a91760e7c2fc2bec1"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "22页煤炭经营表产量4890.66万吨/+22.78%、销售总量5300.14万吨/+12.21%逐项有据；原煤与总销售量名称保留不同。",
+              "name": "煤炭销售总量",
+              "consumer_metric_sha256": "d4211b56163fe23348e73203331a5b0d0781641a1a3032ac67dd33e1234fea74",
+              "original_metric_sha256": "d4211b56163fe23348e73203331a5b0d0781641a1a3032ac67dd33e1234fea74"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "22页煤炭经营表产量4890.66万吨/+22.78%、销售总量5300.14万吨/+12.21%逐项有据；原煤与总销售量名称保留不同。",
+              "name": "煤炭销售总量同比增减",
+              "consumer_metric_sha256": "b47012045c243010f8074e4841e77590527a290e161c199caba9cdc7e8cb42d0",
+              "original_metric_sha256": "b47012045c243010f8074e4841e77590527a290e161c199caba9cdc7e8cb42d0"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            22
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0008",
+              "source_sha256": "a0837c7549e394bc8581bf1ac00ddf0f11a14fb70a662852795dc0758fdf085d",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                22
+              ],
+              "spans": [
+                {
+                  "page": 22,
+                  "start": 0,
+                  "end": 1134,
+                  "quote_sha256": "9cbdf5d9fc935ed1fdccb37731a14898c3386ed59a4e2352245d556a762e9b35"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "od-3",
+          "consumer_fact_sha256": "7fe0d500cbb57f1ed21071c556603bd4caab35273ebc1b309b9967775a83688b",
+          "original_fact_sha256": "7fe0d500cbb57f1ed21071c556603bd4caab35273ebc1b309b9967775a83688b",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "23页正文和表格支持全产品1.05%、乙二醇15.31%、煤基油品6.05%、甲醇-1.01%。27页汇总列另写1.06%属报告内精度差异，候选明确引用23页1.05%而非篡改为确定另一口径。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "23页正文和表格支持全产品1.05%、乙二醇15.31%、煤基油品6.05%、甲醇-1.01%。27页汇总列另写1.06%属报告内精度差异，候选明确引用23页1.05%而非篡改为确定另一口径。",
+              "name": "煤化工全产品产量同比增减",
+              "consumer_metric_sha256": "262d8b62ba992a74e886f526c07ea7f38149abc10dfda442a13853ef3c35d94e",
+              "original_metric_sha256": "262d8b62ba992a74e886f526c07ea7f38149abc10dfda442a13853ef3c35d94e"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "23页正文和表格支持全产品1.05%、乙二醇15.31%、煤基油品6.05%、甲醇-1.01%。27页汇总列另写1.06%属报告内精度差异，候选明确引用23页1.05%而非篡改为确定另一口径。",
+              "name": "乙二醇产量同比增减",
+              "consumer_metric_sha256": "6dcd8dddc62439416603e66c511220d4a0415b9b19140d392889ec28ff4442c0",
+              "original_metric_sha256": "6dcd8dddc62439416603e66c511220d4a0415b9b19140d392889ec28ff4442c0"
+            },
+            {
+              "consumer_metric_index": 2,
+              "original_metric_index": 2,
+              "status": "supported",
+              "reason": "23页正文和表格支持全产品1.05%、乙二醇15.31%、煤基油品6.05%、甲醇-1.01%。27页汇总列另写1.06%属报告内精度差异，候选明确引用23页1.05%而非篡改为确定另一口径。",
+              "name": "煤基油品产量同比增减",
+              "consumer_metric_sha256": "c37a42ac65242c85d91503005484aaccb75ea6f50317d044c23037e7661eaf54",
+              "original_metric_sha256": "c37a42ac65242c85d91503005484aaccb75ea6f50317d044c23037e7661eaf54"
+            },
+            {
+              "consumer_metric_index": 3,
+              "original_metric_index": 3,
+              "status": "supported",
+              "reason": "23页正文和表格支持全产品1.05%、乙二醇15.31%、煤基油品6.05%、甲醇-1.01%。27页汇总列另写1.06%属报告内精度差异，候选明确引用23页1.05%而非篡改为确定另一口径。",
+              "name": "甲醇产量同比增减",
+              "consumer_metric_sha256": "aa576597cbed56fd4b045eed918d531f203af250e74af60ddc83543baffb76a6",
+              "original_metric_sha256": "aa576597cbed56fd4b045eed918d531f203af250e74af60ddc83543baffb76a6"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            23,
+            27
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0009",
+              "source_sha256": "0b949539c6f86bc9cd3e2b9e3bf96c1a53d10232b3a8e1da1442ac7cc884cc69",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                23
+              ],
+              "spans": [
+                {
+                  "page": 23,
+                  "start": 0,
+                  "end": 1615,
+                  "quote_sha256": "189eb3ec1426f31ed6e772c9aea3f01590ff5721707e6b0bf4e0c11bcc3d37fe"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "od-4",
+          "consumer_fact_sha256": "3ed2c0cd2465315cd447d9c0bf4f43911958f0fd04e7756a255f160e48cae872",
+          "original_fact_sha256": "3ed2c0cd2465315cd447d9c0bf4f43911958f0fd04e7756a255f160e48cae872",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "26页主要经营情况直接说明供需偏宽松、主营价格下滑及当期业绩影响，不作外部独立因果真值。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            26
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "0dc4c06cf40c81d0ef77c7ed0576bebd4934f7430cce91eb2736c3bb35b0406a",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 581,
+                  "end": 2290,
+                  "quote_sha256": "a5435faa348acb536e47c1f467b6570cc700aaca6e28817761b57b4db6f4ff79"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "mc-1",
+          "consumer_fact_sha256": "a5bfdb2868ec26b5d8fab58bee29313c450576478aa8fd513c17197a76715529",
+          "original_fact_sha256": "a5bfdb2868ec26b5d8fab58bee29313c450576478aa8fd513c17197a76715529",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11/26页归母净利润1345266558.42元、同比-54.46%（重述后2024比较）与两个metric一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "11/26页归母净利润1345266558.42元、同比-54.46%（重述后2024比较）与两个metric一致。",
+              "name": "归属于上市公司股东的净利润",
+              "consumer_metric_sha256": "603d6c3be3a87b8a87eb2c7069c630e80fdacbdbe87f005a3f0c2591884b9f09",
+              "original_metric_sha256": "603d6c3be3a87b8a87eb2c7069c630e80fdacbdbe87f005a3f0c2591884b9f09"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "11/26页归母净利润1345266558.42元、同比-54.46%（重述后2024比较）与两个metric一致。",
+              "name": "归属于上市公司股东的净利润同比增减",
+              "consumer_metric_sha256": "17f7d9f8c6f9be423afb610828d0cd1a7802706656c8f3d166ae9f79c20d94a4",
+              "original_metric_sha256": "17f7d9f8c6f9be423afb610828d0cd1a7802706656c8f3d166ae9f79c20d94a4"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11,
+            26
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "0dc4c06cf40c81d0ef77c7ed0576bebd4934f7430cce91eb2736c3bb35b0406a",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 581,
+                  "end": 2290,
+                  "quote_sha256": "a5435faa348acb536e47c1f467b6570cc700aaca6e28817761b57b4db6f4ff79"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "aea380a83924e6e97ee502f8535eb007f2fff9290d81df74786e56d87c4d08fe",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 445,
+                  "end": 5587,
+                  "quote_sha256": "e2c2ddeed1bbb1a6d3b47e37e962ba39007bcd2ca32266a0726fb3dc337c39c4"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "mc-2",
+          "consumer_fact_sha256": "8f551506b7a97c3ee38580b168c677abad07a0d8af5e54217d7f0d614ae5d910",
+          "original_fact_sha256": "8f551506b7a97c3ee38580b168c677abad07a0d8af5e54217d7f0d614ae5d910",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "11/26页经营活动现金流净额4878397837.84元、同比-14.02%与两个metric一致。"
+          },
+          "metrics": [
+            {
+              "consumer_metric_index": 0,
+              "original_metric_index": 0,
+              "status": "supported",
+              "reason": "11/26页经营活动现金流净额4878397837.84元、同比-14.02%与两个metric一致。",
+              "name": "经营活动产生的现金流量净额",
+              "consumer_metric_sha256": "d3e521ff40c52c3a5cd8af11d5c52790de00367bc0279f53d7b2986e2ec989cd",
+              "original_metric_sha256": "d3e521ff40c52c3a5cd8af11d5c52790de00367bc0279f53d7b2986e2ec989cd"
+            },
+            {
+              "consumer_metric_index": 1,
+              "original_metric_index": 1,
+              "status": "supported",
+              "reason": "11/26页经营活动现金流净额4878397837.84元、同比-14.02%与两个metric一致。",
+              "name": "经营活动产生的现金流量净额同比增减",
+              "consumer_metric_sha256": "3ebd08daad9312a281c3719625e1cf4bee2e2d7756919c636d2fb21f2ad374e6",
+              "original_metric_sha256": "3ebd08daad9312a281c3719625e1cf4bee2e2d7756919c636d2fb21f2ad374e6"
+            }
+          ],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            11,
+            26
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0011",
+              "source_sha256": "0dc4c06cf40c81d0ef77c7ed0576bebd4934f7430cce91eb2736c3bb35b0406a",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                26
+              ],
+              "spans": [
+                {
+                  "page": 26,
+                  "start": 581,
+                  "end": 2290,
+                  "quote_sha256": "a5435faa348acb536e47c1f467b6570cc700aaca6e28817761b57b4db6f4ff79"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0001",
+              "source_sha256": "aea380a83924e6e97ee502f8535eb007f2fff9290d81df74786e56d87c4d08fe",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                11
+              ],
+              "spans": [
+                {
+                  "page": 11,
+                  "start": 445,
+                  "end": 5587,
+                  "quote_sha256": "e2c2ddeed1bbb1a6d3b47e37e962ba39007bcd2ca32266a0726fb3dc337c39c4"
+                }
+              ]
+            }
+          ],
+          "audit_category": "important_numeric",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sc-pos-1",
+          "consumer_fact_sha256": "fc640d1d34d5f059ff9be0aa286c0ef0f4c4b7d652ec517d8b1b14b88ddf622a",
+          "original_fact_sha256": "fc640d1d34d5f059ff9be0aa286c0ef0f4c4b7d652ec517d8b1b14b88ddf622a",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15页煤炭开发转化产业链、能源物流与LNG自产/外购，16页连续模式明确开采制造贸易销售角色；归纳有据，与基地/产品列表不是纯重复完整断言。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sc-up-1",
+          "consumer_fact_sha256": "8830ac8a5e9db70ae7b059ec6b3327d48691bcb44ee81536a9ac4be73f2a748a",
+          "original_fact_sha256": "8830ac8a5e9db70ae7b059ec6b3327d48691bcb44ee81536a9ac4be73f2a748a",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "15–16页同一业务模式支持煤炭、海外LNG与荒煤气/甲醇/硫化氢投入；对象加入明确工艺投入，不与oi-1作纯重复删计。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            15,
+            16
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0003",
+              "source_sha256": "ef398e0fb37e800f70842ebcf7c08924a6fba0c623fe4b5c14ab57ddcb7b7eef",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                15
+              ],
+              "spans": [
+                {
+                  "page": 15,
+                  "start": 92,
+                  "end": 1575,
+                  "quote_sha256": "8a5931e59a7a7bcc5cbff4275646c0d51e8f6afb7dbedc5d3de680520b6df3f6"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "5081d7caf87c48f92c467894485f38473da557f35f58633ef9b6141bd886508f",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 1919,
+                  "quote_sha256": "94e14c48e45f7303e64e9e4fdfbe2c78449a19d7c178142b9ebcbb1990d5efd9"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        },
+        {
+          "reading_work_id": "bp-work-486eef46010d7a9418adf069",
+          "fact_id": "sc-down-1",
+          "consumer_fact_sha256": "33ec462f24f04f990d3ad290b76e401317524fc61e6afb5da88d31f1bfac14d9",
+          "original_fact_sha256": "33ec462f24f04f990d3ad290b76e401317524fc61e6afb5da88d31f1bfac14d9",
+          "consumer_state": "pending",
+          "status": "supported",
+          "narrative": {
+            "status": "supported",
+            "reason": "16–17页完整销售模式支持各项终端用途、地域、工业客户及驱油去向；此组合包含各产品不同去向，不以单个重叠分句删整对象。"
+          },
+          "metrics": [],
+          "semantic_duplicate_of": null,
+          "source_pages": [
+            16,
+            17
+          ],
+          "evidence": [
+            {
+              "evidence_id": "source-0004",
+              "source_sha256": "5081d7caf87c48f92c467894485f38473da557f35f58633ef9b6141bd886508f",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                16
+              ],
+              "spans": [
+                {
+                  "page": 16,
+                  "start": 0,
+                  "end": 1919,
+                  "quote_sha256": "94e14c48e45f7303e64e9e4fdfbe2c78449a19d7c178142b9ebcbb1990d5efd9"
+                }
+              ]
+            },
+            {
+              "evidence_id": "source-0005",
+              "source_sha256": "c967fcceec1b6262ac377cae82619309d2111780a5da0232ab049d07468c9ddf",
+              "document_version": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+              "physical_pages": [
+                17
+              ],
+              "spans": [
+                {
+                  "page": 17,
+                  "start": 0,
+                  "end": 718,
+                  "quote_sha256": "fdb09472e9dc97b501178423cecbe3e68e083895a063287d38c873703f94a7dc"
+                }
+              ]
+            }
+          ],
+          "audit_category": "supplemental",
+          "calculation_limitations": [],
+          "reused_from_phase": null
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "supported": true,
+          "reason": "bs-1/bs-2实质说明煤炭、天然气及煤化工综合能源定位，与独立原PDF15–16页及冻结C1一致。"
+        },
+        {
+          "condition_id": "C2",
+          "supported": true,
+          "reason": "bs-1/bs-2/ps-1/ps-2及sm-2至4覆盖煤炭、自产/外购天然气、甲醇乙二醇及其他煤化工主产品，未遗漏实质主板块。"
+        },
+        {
+          "condition_id": "C3",
+          "supported": true,
+          "reason": "rm-1、oi-1/2、cc-1/2明确开采制造销售及海外LNG贸易价差两类天然气角色，渠道和定价实质成立。"
+        }
+      ],
+      "counts": {
+        "visible_objects": 24,
+        "unique_objects": 24,
+        "semantic_duplicates": 0,
+        "objects": {
+          "supported": 24
+        },
+        "narratives": {
+          "supported": 24
+        },
+        "metrics": {
+          "supported": 35
+        },
+        "all_visible_metrics": 35,
+        "unique_metrics": 35,
+        "by_category": {
+          "core": 8,
+          "important_numeric": 7,
+          "supplemental": 9
+        },
+        "excluded_superseded_or_null": 0,
+        "audited_unique_objects": 24,
+        "supported_unique_objects": 24,
+        "audited_unique_support_rate": 1.0
+      },
+      "sampling": {
+        "target20": 20,
+        "supp_population": 9,
+        "supp_audited": 9,
+        "coverage": 1.0,
+        "method": "Census of all current visible complete economic assertion objects and every visible metric; no random sample needed. Core and important numeric/suspect populations separately classified."
+      },
+      "excluded_candidates_and_history": [],
+      "conclusion": "首读诊断：24个当前可见完整断言对象及全部36个metric已独立核原文，三核心问成立；保存稿尚待正常模型源核，不据此宣称完整自动层通过。源支持与统一主体可计算性分开。",
+      "limitations": [
+        "全报告完整性未评估；仅核当前全部可见事实及其所需原文。",
+        "原文23页煤化工总产量增幅1.05%与27页1.06%存在精度差异，按实际引用保留，不修改源合同。",
+        "普通缺项、供应链具体对手和全项目明细不构成本股核心失败；不外推20股组标准。"
+      ],
+      "original_pdf_pages_read": [
+        11,
+        15,
+        16,
+        17,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28
+      ],
+      "source_pdf_sha256": "1f53ed723477c38ace30c7e23147a3067492f2d9812db6049b5e49fe9a4b0271",
+      "automatic_grade_includes_A_intervention": false
+    }
+  },
+  "pending_phases": []
+}

@@ -246,6 +246,27 @@ def project_workpaper_delivery(paper: CompanyProfileWorkpaper) -> dict:
         for finding in (review.findings if review else ())
         if finding.finding_id.startswith("inherited:") and finding.original_fact is None
         and finding.resolution != "corrected_pending_trust")
+    # Rejected replacements can remove the original slot entirely. Keep their
+    # concrete gap visible without putting either rejected value back in facts.
+    visible_ids = {entry["fact_id"] for entry in facts if entry["fact"] is not None}
+    for finding in (review.findings if review else ()):
+        candidate = finding.revised_fact or finding.original_fact
+        if (candidate is None or finding.resolution not in {
+            "repair_rejected", "verification_failed", "quarantined", "unresolved"}
+            or finding.finding_id.startswith("inherited:") and finding.original_fact is None):
+            continue
+        fid = finding.affected_fact_id or candidate.fact_id
+        if fid in visible_ids:
+            continue
+        reasons = [finding.explanation]
+        reasons.extend(note for note in paper.standardization_notes
+                       if note.startswith(f"修订源检查隔离：{fid}未进入最终再核或正文；"))
+        if finding.resolution == "verification_failed" and review.error:
+            reasons.append(review.error)
+        information_gaps.append({"element": finding.element, "fact_id": fid, "status": "unclear",
+            "reasons": list(dict.fromkeys(reasons)), "model_finding_ids": [finding.finding_id],
+            "review_basis": "inherited_model_source_check" if finding.finding_id.startswith("inherited:") else "model_source_check",
+            "evidence_ids": list(finding.evidence_ids)})
     suggested_acquisitions = [
         {"finding_id": finding.finding_id, "element": finding.element,
          "severity": finding.severity, "reason": finding.explanation,
