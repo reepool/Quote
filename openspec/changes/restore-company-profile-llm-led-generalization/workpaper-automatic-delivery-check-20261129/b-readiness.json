@@ -1,0 +1,92 @@
+{
+  "task": "6.FZ",
+  "state": "offline_ready_waiting_A_exact_source_bindings_and_final_freeze",
+  "owner": "B preparation; main A alone starts approved-network command",
+  "operator": "b-automatic-delivery-operator.py",
+  "operator_sha256": "0c6586347fb3675dc9918f7d1f7a0355b376ff9fe8aa17e6164a32b454ff2b63",
+  "plan": "b-plan.json",
+  "plan_sha256": "40e823a838d6f4f6cd5fd5d3c85105385db25c2df3cbe9badc327b1d9f51e56a",
+  "test_sha256": "2880c3d3091962c295ec963703917debd45402a2967090c398f8891f8815c202",
+  "scope": {
+    "companies": ["002463.SZ", "603605.SH", "002807.SZ", "601156.SH"],
+    "qualification": "Known FY public 2025 annual reports; not unseen and not controlled causal identification",
+    "official_metadata_PDF_and_original_cache": "All four exact metadata/PDF hashes/cache versions/page counts verified without extracting a new PDF or reading old model answers",
+    "cutoff": "2026-11-25",
+    "main_research_database_copies": 0,
+    "network_calls": 0,
+    "model_client_constructions": 0,
+    "model_sends": 0,
+    "production_changes": 0,
+    "git_mutations": 0
+  },
+  "identity": {
+    "relative_to_FY": "Exactly two explicit policy differences; other v22/v16/subject limits/output limits remain identical",
+    "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+    "workpaper_business_role_review_policy": "source_business_roles.v1",
+    "semantic_reuse": false,
+    "no_new_company_rule_or_prompt_edit": true,
+    "model_inputs": "Only actual fresh report-local TOC/selected public sections/public derived draft; old answers/reviews and A references never provider input"
+  },
+  "actual_configuration": {
+    "deepseek-flash": {"logical_seconds": 2450, "physical_seconds": 600, "reasoning_effort": "high"},
+    "grok-4.7": {"logical_seconds": 2450, "physical_seconds": 1200, "reasoning_effort": "high"},
+    "per_company": "6000 seconds / 1000000 conservative ledger / 10 physical / <=3 recoveries, <=1 per logical / known-price CNY10",
+    "group": "12600 business seconds / 4000000 conservative ledger / 40 physical / <=4 concurrent",
+    "unknown_cost": "unknown, not zero or a claimed total CNY bound",
+    "application_configuration_env": "Only SHA256 hashes and credential-present booleans retained in b-plan; no secret/config bodies copied"
+  },
+  "reuse": {
+    "receipt": "../workpaper-prospective20-closeout-20261128/b1-grouped-metric-self-check.json",
+    "102_plus_7": "Exact current implementation and test hashes verified against grouped-format and final source-alignment receipts; not rerun",
+    "FY_functions": ["run_company", "shared_phases", "GroupState"],
+    "FN_functions": ["original_phases", "seed_official_frontier", "bound_config"],
+    "business_loop_copied": false,
+    "legacy_metadata": "FN reason/review request prefixes and FY started.allowance text are inherited helper strings; b-plan/group-started/new roots and processing identity establish this independent6.FZ allowance, never a resumed FY window"
+  },
+  "verification": {
+    "command": "bash /home/python/Quote/scripts/quote_dev_env.sh /home/python/miniconda3/envs/Quote/bin/python -m pytest -q /home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/b-offline-check.py --basetemp /home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/offline-tests-final --disable-warnings --tb=short",
+    "result": "5 passed, 1 existing RequestsDependencyWarning, 4.86 seconds, exit0",
+    "earlier_subset": "4 of the same cases passed in3.74s; not additional distinct coverage",
+    "cases": [
+      "New identity has exactly the two approved differences from FY",
+      "Actual unchanged FY shared_phases forwards new identity/output/checkpoint to original dispatcher with one client and same budget/deadline; dispatcher substituted only for this seam check",
+      "Missing A freeze rejects before model client or plan read",
+      "Reused actual FN bound_config returns2450 logical/600 Flash/1200 Grok high",
+      "adapter.ready_reference is the aggregate reference_for; valid exact document/hash binds, actual unchanged FY run_company admission passes first, then changed reference hash cancels before a second send with0 physical"
+    ],
+    "prepare_zero_call_proof": "Actual prepare completed while utils.llm.LlmClient, socket.getaddrinfo and socket.create_connection were patched to raise. No model client, DNS/TLS probe or send occurred.",
+    "source_semantics": "Not measured by these offline checks; A audits actual new model outputs after the authorized run"
+  },
+  "protection": {
+    "A_baseline": "/home/python/Quote/data/QuoteBak/company-profile-6fz-a-WDe9Nx03/baseline.json",
+    "original_research_files": 453,
+    "all_exact_A_baseline_hashes": true,
+    "FY_original_seal_files": 393,
+    "all_exact_FY_seal_hashes": true,
+    "old_scores_and_original59": "Unchanged; no writes, copied main DB, old semantic input or rescore",
+    "user_A_shared_application_changes": "Untouched by B; B writes only new b-* preparation evidence and own QuoteBak"
+  },
+  "send_authorization_boundary": {
+    "ready_reference_actual_hook": "adapter.ready_reference = reference_for; run consumes freeze.references[stock] with A task/status/company/document/hash checks",
+    "every_send": "Unchanged FY run_company admission calls the frozen runtime guard and compares this exact reference path SHA256 and PDF SHA256 before each physical send",
+    "method": "A freeze.method can bind company-profile-automatic-delivery-check-card.md and its exact SHA256",
+    "single_run": "Nonblocking exclusive flock at own temp root/b-run.lock plus exclusive durable execution/group-started.json; no resume mode or second allowance",
+    "preflight": "Only after A freeze/reference validation, same main approved-network process performs zero-model DNS/TLS then creates the once-only group marker",
+    "freeze_format": "See b-plan.json.A_freeze_format. All four references required before any network preflight; source reference contents never go to the provider.",
+    "current_pending": "Side reference document_version binding and A final a-execution-freeze.json; do not run until A explicitly freezes"
+  },
+  "unique_main_thread_network_command": "bash /home/python/Quote/scripts/quote_dev_env.sh /home/python/miniconda3/envs/Quote/bin/python /home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/b-automatic-delivery-operator.py run --freeze /home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-execution-freeze.json",
+  "cleanup": {
+    "FY_previous_owned_roots": "All five exact roots in the old cleanup receipts are absent; no unknown/parallel root deleted; predevelopment released0 bytes",
+    "owned_root": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW",
+    "pre_handoff_removed": "Removed only owned offline-tests and offline-tests-final after completion and receipt persistence; du -sb apparent sizes12433+38684=51117 bytes, reproducible from b-offline-check.py. Physical reclaimed allocation not separately measured. No source/receipt/parallel root removed.",
+    "retention": "Keep this root for the four isolated per-stock runtime DBs until A audit/durable evidence check; no main DB copy. Remove own test intermediates before handoff and own DBs/redundant exports after final collection.",
+    "post_run": "B collects actual selection/supply differences, raw receipts/ledger/resource/first-final states, query/export/fresh and preserved drafts on failure; keep one authoritative evidence set and clear own DB/repeated intermediates"
+  },
+  "finite_review": {
+    "blocking_found_and_fixed": "Aggregate A reference seam made explicit and tested against unchanged FY per-send admission; no application/FY/FN source edit",
+    "other_known_blockers": "None in preparation; real send remains intentionally dependent on A final source/freeze",
+    "no_expanded_testing": true,
+    "commit_push": "Not performed, per user instruction"
+  }
+}

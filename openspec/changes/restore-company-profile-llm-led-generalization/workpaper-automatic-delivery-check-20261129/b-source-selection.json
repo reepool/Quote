@@ -1,0 +1,125 @@
+{
+  "task": "6.FZ",
+  "type": "read_only_source_selection_diagnosis_no_implementation",
+  "instrument_id": "601156.SH",
+  "actual_inputs": {
+    "selection_wire": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/execution/601156.SH/run/wires/001.json",
+      "sha256": "f86fd0627140b8407f5680c58be5477988efe5c260514a0399381f595cacb37c",
+      "bytes": 101295
+    },
+    "extraction_wire": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/execution/601156.SH/run/wires/002.json",
+      "sha256": "a96f8f38fdebba9ae6bf28a9e6aab4e6e3c93740bda8bc3bc5225f3da1f47135",
+      "bytes": 110242
+    },
+    "frozen_native_cache": {
+      "path": "/home/python/Quote/data/filings/announcements/blobs/6d/derived/business_profile_pdfium_recovery.v4/6d08e7c785f8bf5928dbbc836391371f25829c243f3632eb21df8722b8e8ec8f_57e1dd4f16ef40ff.json.gz",
+      "sha256": "130d181514c0414cbf68211af9ac192529ca77c996f478c991e1d705dac2ed44",
+      "bytes": 189347
+    },
+    "selection_candidate_count": 1021,
+    "source_text_characters": 25781
+  },
+  "conclusion": "D was not an independent candidate in the actual model heading tree; its body was contained by the A customer/supplier section and deferred with that section.",
+  "heading_evidence": {
+    "full_local_index_sections": 1446,
+    "model_D_candidates": [],
+    "full_index_D_candidates": [],
+    "A_candidate": [
+      "section-0105",
+      "section-0037",
+      "A.公司主要销售客户及主要供应商情况",
+      3560
+    ],
+    "D_native_position_and_containing_boundaries": [
+      {
+        "page": 33,
+        "offset": 766,
+        "title": "D. 报告期内公司存在贸易业务收入",
+        "numbered_heading_match": false,
+        "plain_heading_match": false,
+        "containing_sections": [
+          {
+            "section_id": "section-0037",
+            "section_path": [
+              "第三节 管理层讨论与分析"
+            ],
+            "start_page": 11,
+            "start_offset": 34,
+            "end_page": 47,
+            "end_offset": 34,
+            "characters": 37670,
+            "level": 0,
+            "next_title": "第四节 公司治理、环境和社会"
+          },
+          {
+            "section_id": "section-0105",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "A.公司主要销售客户及主要供应商情况"
+            ],
+            "start_page": 33,
+            "start_offset": 238,
+            "end_page": 37,
+            "end_offset": 327,
+            "characters": 3560,
+            "level": 1,
+            "next_title": "对外股权投资总体分析"
+          }
+        ]
+      }
+    ]
+  },
+  "actual_model_choice": {
+    "selected_section_ids": [
+      "section-0021",
+      "section-0038",
+      "section-0056",
+      "section-0060",
+      "section-0088",
+      "section-0094",
+      "section-0101"
+    ],
+    "deferred_A": [
+      "section-0105 主要销售客户及主要供应商情况：客户/供应商为可选补充，且该节与费用、资产等内容混排，暂不扩读。"
+    ]
+  },
+  "supplied_scope": {
+    "contains_D_title": false,
+    "contains_trade_revenue_303783_95": false,
+    "contains_trade_product": false,
+    "contains_trade_cost": true,
+    "interpretation": "Main earning-role source gap, not a demand to complete optional supply-chain details; a cost alone is not a declaration of title/ownership."
+  },
+  "existing_owners": [
+    {
+      "file": "research/company_profile/workpaper_sections.py",
+      "line": 26,
+      "owner": "_HEADING: recognizes Chinese/numeric heading families, no Latin-letter numbering"
+    },
+    {
+      "file": "research/company_profile/workpaper_sections.py",
+      "line": 32,
+      "owner": "_PLAIN_HEADING: semantic suffix list accepts A...情况 but excludes D...收入"
+    },
+    {
+      "file": "research/company_profile/workpaper_sections.py",
+      "line": 137,
+      "owner": "index_sections: plain heading gets level1, stack boundaries make section0105 contain D through page37"
+    },
+    {
+      "file": "research/company_profile/workpaper_sections.py",
+      "line": 112,
+      "owner": "_level: no explicit Latin-letter family; otherwise returns level4"
+    },
+    {
+      "file": "research/company_profile/workpaper_llm.py",
+      "line": 477,
+      "owner": "run_workpaper: sends only level<=3 nodes to the existing model selector"
+    }
+  ],
+  "minimal_generic_point": "If separately requested, handle ordinary Latin-letter numbered headings and sibling boundaries in the existing section index, and keep those valid children visible in the compact model heading payload. A regex alone can still leave a level4 node filtered out. No stock, fixed page, trade keyword or automatic forced-section rule is needed.",
+  "disposition": "Diagnosis only; no application/operator/plan/prompt change, new selection, expansion or call. A reports actual R005 repaired the trade role using supplied P12 direct-sale/P32 cost and independently confirmed original D source. No claim that the new model saw D or its revenue table.",
+  "fees_or_model_calls": 0
+}

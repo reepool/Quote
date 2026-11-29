@@ -1,0 +1,1809 @@
+{
+  "schema_version": "company_profile_research_api.v1",
+  "instrument_id": "002463.SZ",
+  "report": {
+    "instrument_id": "002463.SZ",
+    "report_id": "asset_d7a03e75f0f1df7da2aa6c9916df9876",
+    "document_version": "9810736ee50d0fa7f4d8e8370e3965bde8e24c6dbafb86593ae2206b0e2f2f15",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-24T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "base_work_id": "bp-work-09408ce306be461664c5e298",
+  "latest_reading_work_id": "bp-work-09408ce306be461664c5e298",
+  "readings": [
+    {
+      "work_id": "bp-work-09408ce306be461664c5e298",
+      "workpaper_sha256": "13d4d1c36ffa8730f634a2d7b976bd15c8f44f68481c2f917af35e9979db7f5c",
+      "enrichment": null,
+      "origin": "llm_generated",
+      "review_execution": "deferred",
+      "reading_scope": {
+        "sections": [
+          {
+            "section_id": "section-0012",
+            "section_path": [
+              "第二节 公司简介和主要财务指标",
+              "六、主要会计数据和财务指标"
+            ],
+            "start_page": 7,
+            "end_page": 8,
+            "rationale": "选择公司主要会计数据和财务指标（0012）获取报告期总量与财务摘要；选择报告期内公司从事的主要业务（0020）明确产品、用途与经营模式；选择主营业务分析（0028）作为完整父节，覆盖其下“概述”和“收入与成本”，用于解释经营综述、收入来源及成本结构，避免再重复选择0029、0033；选择主要销售客户情况（0044）补充客户/市场集中度；选择主要控股参股公司分析（0071）补充业务主体与子公司角色；选择介绍公司经营情况、企业通讯市场板业务（0092）补充公司特色业务与经营细节。上述章节均属公司层面经营与收入解释，未选纯行业背景、泛化竞争力或详细财务附注。"
+          },
+          {
+            "section_id": "section-0020",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ],
+            "start_page": 10,
+            "end_page": 10,
+            "rationale": "选择公司主要会计数据和财务指标（0012）获取报告期总量与财务摘要；选择报告期内公司从事的主要业务（0020）明确产品、用途与经营模式；选择主营业务分析（0028）作为完整父节，覆盖其下“概述”和“收入与成本”，用于解释经营综述、收入来源及成本结构，避免再重复选择0029、0033；选择主要销售客户情况（0044）补充客户/市场集中度；选择主要控股参股公司分析（0071）补充业务主体与子公司角色；选择介绍公司经营情况、企业通讯市场板业务（0092）补充公司特色业务与经营细节。上述章节均属公司层面经营与收入解释，未选纯行业背景、泛化竞争力或详细财务附注。"
+          },
+          {
+            "section_id": "section-0028",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "start_page": 15,
+            "end_page": 21,
+            "rationale": "选择公司主要会计数据和财务指标（0012）获取报告期总量与财务摘要；选择报告期内公司从事的主要业务（0020）明确产品、用途与经营模式；选择主营业务分析（0028）作为完整父节，覆盖其下“概述”和“收入与成本”，用于解释经营综述、收入来源及成本结构，避免再重复选择0029、0033；选择主要销售客户情况（0044）补充客户/市场集中度；选择主要控股参股公司分析（0071）补充业务主体与子公司角色；选择介绍公司经营情况、企业通讯市场板业务（0092）补充公司特色业务与经营细节。上述章节均属公司层面经营与收入解释，未选纯行业背景、泛化竞争力或详细财务附注。"
+          },
+          {
+            "section_id": "section-0044",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "公司主要销售客户情况"
+            ],
+            "start_page": 22,
+            "end_page": 22,
+            "rationale": "选择公司主要会计数据和财务指标（0012）获取报告期总量与财务摘要；选择报告期内公司从事的主要业务（0020）明确产品、用途与经营模式；选择主营业务分析（0028）作为完整父节，覆盖其下“概述”和“收入与成本”，用于解释经营综述、收入来源及成本结构，避免再重复选择0029、0033；选择主要销售客户情况（0044）补充客户/市场集中度；选择主要控股参股公司分析（0071）补充业务主体与子公司角色；选择介绍公司经营情况、企业通讯市场板业务（0092）补充公司特色业务与经营细节。上述章节均属公司层面经营与收入解释，未选纯行业背景、泛化竞争力或详细财务附注。"
+          },
+          {
+            "section_id": "section-0071",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "九、主要控股参股公司分析"
+            ],
+            "start_page": 30,
+            "end_page": 31,
+            "rationale": "选择公司主要会计数据和财务指标（0012）获取报告期总量与财务摘要；选择报告期内公司从事的主要业务（0020）明确产品、用途与经营模式；选择主营业务分析（0028）作为完整父节，覆盖其下“概述”和“收入与成本”，用于解释经营综述、收入来源及成本结构，避免再重复选择0029、0033；选择主要销售客户情况（0044）补充客户/市场集中度；选择主要控股参股公司分析（0071）补充业务主体与子公司角色；选择介绍公司经营情况、企业通讯市场板业务（0092）补充公司特色业务与经营细节。上述章节均属公司层面经营与收入解释，未选纯行业背景、泛化竞争力或详细财务附注。"
+          },
+          {
+            "section_id": "section-0092",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "介绍公司经营情况、企业通讯市场板业务"
+            ],
+            "start_page": 35,
+            "end_page": 39,
+            "rationale": "选择公司主要会计数据和财务指标（0012）获取报告期总量与财务摘要；选择报告期内公司从事的主要业务（0020）明确产品、用途与经营模式；选择主营业务分析（0028）作为完整父节，覆盖其下“概述”和“收入与成本”，用于解释经营综述、收入来源及成本结构，避免再重复选择0029、0033；选择主要销售客户情况（0044）补充客户/市场集中度；选择主要控股参股公司分析（0071）补充业务主体与子公司角色；选择介绍公司经营情况、企业通讯市场板业务（0092）补充公司特色业务与经营细节。上述章节均属公司层面经营与收入解释，未选纯行业背景、泛化竞争力或详细财务附注。"
+          }
+        ],
+        "unread_or_deferred": [
+          "section-0021 行业情况：属纯行业背景，非公司层面经营与收入结构，暂不展开。",
+          "section-0022 核心竞争力：泛化竞争力描述，已有经营、产品与收入章节覆盖，暂不展开。",
+          "section-0045 供应商情况、section-0047/0049 研发投入：属可选供应链与研发细节，非收入来源和主要业务组合解释，暂不展开。",
+          "section-0052 资产负债、section-0060 投资状况、section-0082 风险及第八节详细财务附注：仅补充资产、投资、风险与会计细节，当前业务与收入解释已足够，不扩读。",
+          "物理页21布局未恢复；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+        ],
+        "selection_rationale": "选择公司主要会计数据和财务指标（0012）获取报告期总量与财务摘要；选择报告期内公司从事的主要业务（0020）明确产品、用途与经营模式；选择主营业务分析（0028）作为完整父节，覆盖其下“概述”和“收入与成本”，用于解释经营综述、收入来源及成本结构，避免再重复选择0029、0033；选择主要销售客户情况（0044）补充客户/市场集中度；选择主要控股参股公司分析（0071）补充业务主体与子公司角色；选择介绍公司经营情况、企业通讯市场板业务（0092）补充公司特色业务与经营细节。上述章节均属公司层面经营与收入解释，未选纯行业背景、泛化竞争力或详细财务附注。",
+        "stop_reason": "已覆盖业务与产品、经营综述、收入成本、客户、主要子公司及通讯板业务细节，能够解释业务结构、收入来源、主要业务组合及本期经营变化；行业背景与详细财务附注不改变公司层面判断，故在此停止。",
+        "transcription_version": "shared-pdf-layout-with-native-fallback.structured-notes.v3"
+      },
+      "limitations": [
+        "物理页21布局未恢复，未采用该页销售量、生产量、库存量表数据，避免猜列。",
+        "未选行业背景、核心竞争力、供应商、研发投入及详细财务附注，相关事项不在本工作底稿范围内。",
+        "未对空白或未披露数值进行推算、补零或填列。"
+      ],
+      "generation": {
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-09408ce306be461664c5e298:workpaper:sections",
+          "request_hash": "dc6cfb4f5c60094f0ac7dcd39acef89e0269aa1ade4dafa4cd14f377ab680c8a",
+          "response_hash": "c7890d7736fba976ab82e0c46fc105d0d801152747159436f5579fee40c7e732",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 16160,
+            "output_tokens": 7007,
+            "total_tokens": 23167
+          },
+          "scope_kind": "report_heading_index",
+          "heading_count": 579,
+          "section_ids": [
+            "section-0001",
+            "section-0002",
+            "section-0003",
+            "section-0004",
+            "section-0005",
+            "section-0006",
+            "section-0007",
+            "section-0008",
+            "section-0009",
+            "section-0010",
+            "section-0011",
+            "section-0012",
+            "section-0013",
+            "section-0014",
+            "section-0015",
+            "section-0016",
+            "section-0017",
+            "section-0018",
+            "section-0019",
+            "section-0020",
+            "section-0021",
+            "section-0022",
+            "section-0023",
+            "section-0024",
+            "section-0025",
+            "section-0026",
+            "section-0027",
+            "section-0028",
+            "section-0029",
+            "section-0033",
+            "section-0039",
+            "section-0040",
+            "section-0044",
+            "section-0045",
+            "section-0046",
+            "section-0047",
+            "section-0048",
+            "section-0049",
+            "section-0050",
+            "section-0051",
+            "section-0052",
+            "section-0053",
+            "section-0054",
+            "section-0055",
+            "section-0056",
+            "section-0057",
+            "section-0058",
+            "section-0059",
+            "section-0060",
+            "section-0061",
+            "section-0062",
+            "section-0063",
+            "section-0064",
+            "section-0067",
+            "section-0068",
+            "section-0069",
+            "section-0070",
+            "section-0071",
+            "section-0072",
+            "section-0073",
+            "section-0074",
+            "section-0079",
+            "section-0080",
+            "section-0081",
+            "section-0082",
+            "section-0083",
+            "section-0084",
+            "section-0085",
+            "section-0086",
+            "section-0087",
+            "section-0088",
+            "section-0089",
+            "section-0090",
+            "section-0091",
+            "section-0092",
+            "section-0093",
+            "section-0094",
+            "section-0095",
+            "section-0096",
+            "section-0097",
+            "section-0098",
+            "section-0099",
+            "section-0100",
+            "section-0101",
+            "section-0102",
+            "section-0103",
+            "section-0104",
+            "section-0105",
+            "section-0106",
+            "section-0107",
+            "section-0108",
+            "section-0109",
+            "section-0110",
+            "section-0111",
+            "section-0112",
+            "section-0113",
+            "section-0114",
+            "section-0115",
+            "section-0118",
+            "section-0119",
+            "section-0120",
+            "section-0121",
+            "section-0122",
+            "section-0123",
+            "section-0127",
+            "section-0128",
+            "section-0129",
+            "section-0130",
+            "section-0131",
+            "section-0132",
+            "section-0133",
+            "section-0134",
+            "section-0135",
+            "section-0136",
+            "section-0137",
+            "section-0138",
+            "section-0139",
+            "section-0140",
+            "section-0141",
+            "section-0142",
+            "section-0143",
+            "section-0144",
+            "section-0145",
+            "section-0146",
+            "section-0147",
+            "section-0148",
+            "section-0149",
+            "section-0150",
+            "section-0152",
+            "section-0153",
+            "section-0155",
+            "section-0156",
+            "section-0157",
+            "section-0158",
+            "section-0159",
+            "section-0160",
+            "section-0161",
+            "section-0162",
+            "section-0163",
+            "section-0164",
+            "section-0165",
+            "section-0166",
+            "section-0167",
+            "section-0168",
+            "section-0169",
+            "section-0170",
+            "section-0171",
+            "section-0172",
+            "section-0173",
+            "section-0174",
+            "section-0175",
+            "section-0176",
+            "section-0177",
+            "section-0178",
+            "section-0179",
+            "section-0180",
+            "section-0181",
+            "section-0182",
+            "section-0183",
+            "section-0184",
+            "section-0185",
+            "section-0186",
+            "section-0187",
+            "section-0188",
+            "section-0189",
+            "section-0190",
+            "section-0191",
+            "section-0192",
+            "section-0193",
+            "section-0194",
+            "section-0195",
+            "section-0196",
+            "section-0197",
+            "section-0198",
+            "section-0199",
+            "section-0200",
+            "section-0201",
+            "section-0202",
+            "section-0206",
+            "section-0207",
+            "section-0208",
+            "section-0209",
+            "section-0212",
+            "section-0213",
+            "section-0214",
+            "section-0215",
+            "section-0216",
+            "section-0217",
+            "section-0218",
+            "section-0219",
+            "section-0220",
+            "section-0221",
+            "section-0222",
+            "section-0223",
+            "section-0224",
+            "section-0225",
+            "section-0226",
+            "section-0227",
+            "section-0228",
+            "section-0229",
+            "section-0230",
+            "section-0231",
+            "section-0232",
+            "section-0233",
+            "section-0234",
+            "section-0235",
+            "section-0236",
+            "section-0237",
+            "section-0238",
+            "section-0239",
+            "section-0240",
+            "section-0241",
+            "section-0242",
+            "section-0243",
+            "section-0244",
+            "section-0245",
+            "section-0246",
+            "section-0247",
+            "section-0248",
+            "section-0249",
+            "section-0250",
+            "section-0251",
+            "section-0252",
+            "section-0253",
+            "section-0254",
+            "section-0255",
+            "section-0256",
+            "section-0257",
+            "section-0258",
+            "section-0266",
+            "section-0267",
+            "section-0268",
+            "section-0269",
+            "section-0270",
+            "section-0271",
+            "section-0272",
+            "section-0273",
+            "section-0274",
+            "section-0275",
+            "section-0276",
+            "section-0277",
+            "section-0278",
+            "section-0279",
+            "section-0280",
+            "section-0281",
+            "section-0282",
+            "section-0283",
+            "section-0284",
+            "section-0285",
+            "section-0286",
+            "section-0287",
+            "section-0288",
+            "section-0289",
+            "section-0290",
+            "section-0291",
+            "section-0292",
+            "section-0293",
+            "section-0294",
+            "section-0295",
+            "section-0296",
+            "section-0297",
+            "section-0298",
+            "section-0299",
+            "section-0300",
+            "section-0301",
+            "section-0302",
+            "section-0303",
+            "section-0304",
+            "section-0305",
+            "section-0306",
+            "section-0307",
+            "section-0308",
+            "section-0309",
+            "section-0310",
+            "section-0311",
+            "section-0312",
+            "section-0313",
+            "section-0314",
+            "section-0315",
+            "section-0316",
+            "section-0317",
+            "section-0318",
+            "section-0319",
+            "section-0320",
+            "section-0321",
+            "section-0322",
+            "section-0323",
+            "section-0324",
+            "section-0325",
+            "section-0326",
+            "section-0327",
+            "section-0328",
+            "section-0329",
+            "section-0330",
+            "section-0331",
+            "section-0332",
+            "section-0333",
+            "section-0334",
+            "section-0335",
+            "section-0336",
+            "section-0337",
+            "section-0338",
+            "section-0339",
+            "section-0340",
+            "section-0341",
+            "section-0342",
+            "section-0343",
+            "section-0344",
+            "section-0345",
+            "section-0346",
+            "section-0347",
+            "section-0348",
+            "section-0349",
+            "section-0350",
+            "section-0351",
+            "section-0352",
+            "section-0353",
+            "section-0354",
+            "section-0355",
+            "section-0356",
+            "section-0357",
+            "section-0358",
+            "section-0359",
+            "section-0360",
+            "section-0361",
+            "section-0362",
+            "section-0363",
+            "section-0364",
+            "section-0365",
+            "section-0366",
+            "section-0367",
+            "section-0368",
+            "section-0369",
+            "section-0370",
+            "section-0371",
+            "section-0372",
+            "section-0373",
+            "section-0374",
+            "section-0375",
+            "section-0376",
+            "section-0377",
+            "section-0378",
+            "section-0379",
+            "section-0380",
+            "section-0381",
+            "section-0382",
+            "section-0383",
+            "section-0384",
+            "section-0385",
+            "section-0386",
+            "section-0387",
+            "section-0388",
+            "section-0389",
+            "section-0390",
+            "section-0391",
+            "section-0392",
+            "section-0393",
+            "section-0394",
+            "section-0395",
+            "section-0396",
+            "section-0397",
+            "section-0398",
+            "section-0399",
+            "section-0400",
+            "section-0401",
+            "section-0402",
+            "section-0403",
+            "section-0404",
+            "section-0405",
+            "section-0406",
+            "section-0407",
+            "section-0408",
+            "section-0409",
+            "section-0410",
+            "section-0411",
+            "section-0412",
+            "section-0413",
+            "section-0414",
+            "section-0415",
+            "section-0416",
+            "section-0417",
+            "section-0418",
+            "section-0419",
+            "section-0420",
+            "section-0421",
+            "section-0422",
+            "section-0423",
+            "section-0424",
+            "section-0425",
+            "section-0426",
+            "section-0427",
+            "section-0428",
+            "section-0429",
+            "section-0430",
+            "section-0431",
+            "section-0432",
+            "section-0433",
+            "section-0434",
+            "section-0435",
+            "section-0436",
+            "section-0437",
+            "section-0438",
+            "section-0439",
+            "section-0440",
+            "section-0441",
+            "section-0442",
+            "section-0443",
+            "section-0444",
+            "section-0445",
+            "section-0446",
+            "section-0447",
+            "section-0448",
+            "section-0449",
+            "section-0450",
+            "section-0451",
+            "section-0452",
+            "section-0453",
+            "section-0454",
+            "section-0455",
+            "section-0456",
+            "section-0457",
+            "section-0458",
+            "section-0459",
+            "section-0460",
+            "section-0461",
+            "section-0466",
+            "section-0467",
+            "section-0468",
+            "section-0469",
+            "section-0470",
+            "section-0471",
+            "section-0472",
+            "section-0473",
+            "section-0474",
+            "section-0475",
+            "section-0476",
+            "section-0477",
+            "section-0480",
+            "section-0481",
+            "section-0484",
+            "section-0487",
+            "section-0490",
+            "section-0491",
+            "section-0492",
+            "section-0493",
+            "section-0497",
+            "section-0498",
+            "section-0499",
+            "section-0500",
+            "section-0501",
+            "section-0502",
+            "section-0503",
+            "section-0504",
+            "section-0505",
+            "section-0506",
+            "section-0507",
+            "section-0508",
+            "section-0509",
+            "section-0514",
+            "section-0515",
+            "section-0516",
+            "section-0519",
+            "section-0522",
+            "section-0523",
+            "section-0526",
+            "section-0534",
+            "section-0535",
+            "section-0536",
+            "section-0537",
+            "section-0538",
+            "section-0539",
+            "section-0540",
+            "section-0541",
+            "section-0542",
+            "section-0543",
+            "section-0544",
+            "section-0545",
+            "section-0546",
+            "section-0547",
+            "section-0552",
+            "section-0553",
+            "section-0554",
+            "section-0555",
+            "section-0556",
+            "section-0557",
+            "section-0558",
+            "section-0563",
+            "section-0568",
+            "section-0573",
+            "section-0576",
+            "section-0577",
+            "section-0578",
+            "section-0583",
+            "section-0588",
+            "section-0593",
+            "section-0596",
+            "section-0597",
+            "section-0598",
+            "section-0599",
+            "section-0600",
+            "section-0601",
+            "section-0606",
+            "section-0611",
+            "section-0616",
+            "section-0619",
+            "section-0620",
+            "section-0625",
+            "section-0630",
+            "section-0635",
+            "section-0638",
+            "section-0639",
+            "section-0640",
+            "section-0641",
+            "section-0642",
+            "section-0643",
+            "section-0644",
+            "section-0645",
+            "section-0651",
+            "section-0652",
+            "section-0653",
+            "section-0654",
+            "section-0655",
+            "section-0656",
+            "section-0657",
+            "section-0658",
+            "section-0659",
+            "section-0660",
+            "section-0661",
+            "section-0664",
+            "section-0668",
+            "section-0672",
+            "section-0673",
+            "section-0674",
+            "section-0675",
+            "section-0676",
+            "section-0677",
+            "section-0678",
+            "section-0679",
+            "section-0680",
+            "section-0681",
+            "section-0682",
+            "section-0683",
+            "section-0684",
+            "section-0685",
+            "section-0686",
+            "section-0690",
+            "section-0691",
+            "section-0692",
+            "section-0693",
+            "section-0694",
+            "section-0695",
+            "section-0696",
+            "section-0697",
+            "section-0698",
+            "section-0699",
+            "section-0700",
+            "section-0701",
+            "section-0702",
+            "section-0703",
+            "section-0704",
+            "section-0705",
+            "section-0706",
+            "section-0708",
+            "section-0710",
+            "section-0711",
+            "section-0712",
+            "section-0713",
+            "section-0714",
+            "section-0715",
+            "section-0716",
+            "section-0717",
+            "section-0718",
+            "section-0719",
+            "section-0720",
+            "section-0725",
+            "section-0726",
+            "section-0727",
+            "section-0728",
+            "section-0729"
+          ],
+          "physical_pages": []
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-09408ce306be461664c5e298:workpaper:extract",
+          "request_hash": "0d4feeaa05617752e2ab144bec4044da5fd4d11fc54574da907ebaafa0175936",
+          "response_hash": "70491c02e0e6c69319beeb14f9ed4b069bbfbd7656762a15d200c6eb6cc519ed",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 17285,
+            "output_tokens": 29609,
+            "total_tokens": 46894
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0012",
+            "section-0020",
+            "section-0028",
+            "section-0044",
+            "section-0071",
+            "section-0092"
+          ],
+          "physical_pages": [
+            7,
+            8,
+            10,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            30,
+            31,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        }
+      },
+      "review_status": "not_reviewed",
+      "review_follow_up": {
+        "state": "planned",
+        "execution_started": false,
+        "next_purpose": "review_profile_workpaper",
+        "resume_mode": "review_saved_draft",
+        "retained_stages": [],
+        "candidate_ids": [],
+        "max_new_logical_requests": 3,
+        "original_draft_sha256": "13d4d1c36ffa8730f634a2d7b976bd15c8f44f68481c2f917af35e9979db7f5c",
+        "binding_status": "required_before_execution",
+        "requires": [
+          "original_draft_and_source_binding",
+          "preserve_current_use_restrictions",
+          "explicit_model_and_finite_budget",
+          "publication_write_permission"
+        ],
+        "reason": "review_not_started"
+      },
+      "review_calls": [],
+      "evidence": [
+        {
+          "evidence_id": "source-0001",
+          "document_version": "9810736ee50d0fa7f4d8e8370e3965bde8e24c6dbafb86593ae2206b0e2f2f15",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "六、主要会计数据和财务指标"
+          ],
+          "physical_pages": [
+            7
+          ],
+          "source_spans": [
+            {
+              "page": 7,
+              "start": 546,
+              "end": 2848,
+              "quote": "六、主要会计数据和财务指标\n\n      公司是否因会计政策变更及会计差错更正等追溯调整或重述以前年度会计数据\n\n       □是 否\n                                                      2025   年               2024   年          本年比上年增减                      2023   年\n营业收入（元）                                             18,945,220,585         13,341,541,440                  42.00%           8,938,309,250\n归属于上市公司股东的净利润（元）                                     3,822,306,272          2,587,236,693                  47.74%           1,512,538,227\n归属于上市公司股东的扣除非经常性                                     3,760,567,906          2,546,301,588                  47.69%           1,408,380,964\n损益的净利润（元）\n经营活动产生的现金流量净额（元）                                     3,871,967,792          2,325,184,965                  66.52%           2,243,311,100\n基本每股收益（元/股）                                                   1.9875                 1.3516                47.05%                    0.7944\n稀释每股收益（元/股）                                                   1.9691                 1.3466                46.23%                    0.7927\n加权平均净资产收益率                                                   28.57%                 24.25%           增加    4.32个                    16.84%\n                                                                                                           百分点\n                                                     2025  年末               2024  年末           本年末比上年末                     2023  年末\n                                                                                                      增减\n总资产（元）                                              28,254,274,039         21,179,935,675                  33.40%          16,035,480,626\n归属于上市公司股东的净资产（元）                                    15,112,704,642         11,840,778,491                  27.63%           9,784,707,633\n      公司最近三个会计年度扣除非经常性损益前后净利润孰低者均为负值，且最近一年审计报告显示公\n司持续经营能力存在不确定性\n     □是 否\n      扣除非经常损益前后的净利润孰低者为负值\n     □是 否\n\n      截至披露前一交易日的公司总股本：\n\n截至披露前一交易日的公司总股本（股）                                                                                                           1,924,363,537\n用最新股本计算的全面摊薄每股收益（元/股）                                                                                                                1.9863\n\n\n\n\n\n\n                                                                      5\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0003",
+          "document_version": "9810736ee50d0fa7f4d8e8370e3965bde8e24c6dbafb86593ae2206b0e2f2f15",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "physical_pages": [
+            10
+          ],
+          "source_spans": [
+            {
+              "page": 10,
+              "start": 186,
+              "end": 1134,
+              "quote": "一、报告期内公司从事的主要业务\n\n\n    公司自     1992  年成立以来，始终专注执行既定的“聚焦                          PCB   主业、精益求精”的运营战略，经过多年的发\n\n展和长期积累，公司已经在技术、质量、成本、品牌、规模等方面形成相对竞争优势，居行业领先地位，是\n\nPCB  行业内的重要品牌之一。公司连续多年入选中国印制电路行业协会（CPCA）、行业研究机构                                                          Prismark、\n\nN.T.Information等行业协会及研究机构发布的                    PCB  百强企业。\n\n    公司主要业务属于电子元器件行业中的                          PCB  制造业。PCB         是组装电子零件用的基板，是在通用基材上按\n\n预定设计形成点间连接及印制元件的印制板。PCB                              的主要功能是使各种电子零组件形成预定电路的连接，起中\n\n继传输作用，是电子产品的关键电子互连件，有“电子产品之母”之称。PCB                                               不仅为电子元器件提供电气连接，\n\n也承载着电子设备数字及模拟信号传输、电源供给和射频微波信号发射与接收等业务功能，绝大多数电子设备\n\n及产品均需配备。\n\n    公司    PCB  产品以数据通讯、智能汽车为核心应用领域，辅以工业控制及其他应用领域，主要用于                                                       AI 服务\n\n器及   HPC、高速网路交换机及路由器、通用服务器、汽车智能及电动化系统、汽车安全系统及工业设备。公司\n\n主要业务以及生产、采购、销售等主要经营模式近年来未发生重大变化，一直专注于各类                                                       PCB的生产、销售及\n\n相关售后服务。\n\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0004",
+          "document_version": "9810736ee50d0fa7f4d8e8370e3965bde8e24c6dbafb86593ae2206b0e2f2f15",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            15
+          ],
+          "source_spans": [
+            {
+              "page": 15,
+              "start": 266,
+              "end": 2007,
+              "quote": "四、主营业务分析\n\n1、概述\n\n    2025  年全球     PCB  行业经历了由人工智能（AI）技术驱动的深刻变革，AI                                的快速发展为行业带来了前所未\n\n有的市场机遇。面对复杂动荡的外部环境与全球供应链格局的重构，公司准确捕捉市场机遇，领先拥抱                                                                AI 浪\n\n潮，营收与利润双双创下历史新高，这不仅得益于公司的核心                                      PCB产品在      AI 服务器、高性能计算机（HPC）、\n\n高速 网 络交 换 机及 路 由器 、 智能 汽 车等 应 用领 域 的强 劲 需求 ， 也源 于                       公司  产 品结 构 的深 度 优化 带 来的 盈 利能 力\n\n提升。\n\n    在全体员 工的共 同努力 之下 ，              2025  年公司整体实现营业收入约                  189.45 亿元，同比增长约            42.00%。公司实\n\n现归属于上市公司股东的净利润约                     38.22 亿元，同比增长约            47.74%。其中       PCB  业务实现营业收入约             181.43 亿\n\n元，同比增长约41.31%；同时随着                  PCB  业务产品结构的进一步优化，2025年                      PCB 业务毛利率提升至约             36.91%，\n\n同比增加约       1.06 个百分点。\n\n    2025  年公司先后荣获战略客户颁发的“最佳技术创新奖”“创新合作奖”“年度最佳全球供应链运营商”\n\n“卓越供应商奖”“优秀质量奖”“最佳交付供应商奖”“优秀供应商奖”等奖项；荣获《证券时报》颁发的\n\n“第十九届主板上市公司价值百强”，《中国证券报》颁发的“金牛最具投资价值奖”，中国基金报颁发的“中\n\n国上市公司英华奖            A 股价值示范案例”等奖项；荣获                     2025 年度江苏省“紫峰奖”以及其他多项由地方政府颁\n\n发的纳税贡献、研发等方面的奖项。凭借卓越的                              ESG  实践，2025     年公司荣获        EcoVadis  可持续发展银牌认证，\n\n荣获   CDP（全球环境信息研究中心）气候变化                         A-评级，荣获        CDP  水安全     A 评级；申报国家级绿色工厂，并于\n\n2026 年  2月成功获得认定。\n\n     （1）数据通讯应用领域\n\n    2025年AI已从大规模预训练，全面拓展至以推理应用、商业化落地及全球化扩张的新阶段，大模型训练与\n\n推理需求双双迅速上升，AI已成为数据中心基础设施的关键基石，大规模云数据中心向人工智能与高性能计算\n\n集群演变，促使全球主要云服务提供商（CSP）大幅增加资本支出，加速推动了AI服务器和高速网络交换机等\n\n计算基础设施的大规模部署，为PCB行业带来了强劲的结构性增长动能。\n\n    基于与全球头部客户群体的深度协同与长期互信，依托长期累积的产品平衡布局以及深耕多年的                                                           高性能的\n\n技术壁垒与高信赖性的品质口碑，公司深度受益于这一强劲的结构性需求，                                              2025年公司数据通讯应用领域PCB\n\n                                                        13\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0006",
+          "document_version": "9810736ee50d0fa7f4d8e8370e3965bde8e24c6dbafb86593ae2206b0e2f2f15",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            17
+          ],
+          "source_spans": [
+            {
+              "page": 17,
+              "start": 0,
+              "end": 1624,
+              "quote": "成长 长青 共利                                                                                                          沪士电子股份有限公司2025年度报告\n\n\n倾斜，以图通过激进的资本开支与产能扩张切入市场并取得一定的市场份额，随着行业产能的持续扩张，新增\n\n产能的逐步落地，成熟技术平台的准入门槛将被摊薄，未来的竞争或将趋向同质化与白热化，利润空间或将面\n\n临结构性挤压；另一方面PCB日渐成为数据通讯应用领域高阶硬件的重要赋能者，其技术跃迁正逐步重构                                                        PCB\n\n行业的竞争边界与价值分布格局，行业或将呈现                          “入场者多、通关者少”的格局，并驱使高阶PCB产品市场加\n\n速向具备全球化产能协同与顶尖研发积淀的行业头部梯队集中，呈现明显的结构性分化。\n\n    面对复杂的行业变局，公司历来不盲从于以规模和价格为导向的同质化扩张，而是全面深化差异化产品竞\n\n争战略，恪守“技术优先”的发展方针。公司深知，唯有技术突破才能跨越周期。公司将研发端的技术前瞻性\n\n与制造端的大规模量产能力深度耦合，将优势资源倾斜于数据通讯应用领域高阶硬件所需的高附加值核心                                                         PCB\n\n产品，凭借卓越的创新能力、稳定可靠的品质口碑、国内和泰国的产能协同，与头部客户群体构筑深度的价值\n\n共同体，以期在激烈的市场重构中持续提升竞争力，在复杂多变的市场环境中锚定确定性，以求可持续高质量\n\n发展。\n\n    （2）智能汽车应用领域\n\n    2025年全球汽车市场进入温和增长的存量博弈期，并呈现出明显的“东升西降”特征，电动汽车也由爆发\n\n式增长转入稳步渗透的深水区。面对地缘政治与关税壁垒带来的不确定性，全球车企正加速重塑供应链韧性，\n\n中国车企的海外布局已由单一的产品出海，向将生产、供应链融入区域市场的深层转型。为了在激烈的存量市\n\n场中获取份额，市场竞争已从单纯的价格侧博弈，全方位升维至成本控制极限、软件定义汽车（SDV）能力、\n\n供应链集成效率及全球化运营布局的综合实力较量。特别是随着高阶智驾与软硬一体化交互生态的快速下沉，\n\n智能化已成为品牌溢价与份额获取的核心驱动力。\n\n    2025年公司智能汽车应用领域PCB持续成长，实现营业收入约                               30.45亿元，同比增长约26.41%，受行业竞\n\n争及原材料成本压力影响，毛利率同比下降约1.61个百分点，但业务呈现明显的结构化转型特征。其中：汽车\n\n安全系统及其他应用领域实现营业收入约                      18.65亿元，提供稳健支撑；汽车智能及电动化系统应用领域实现营\n\n业收入约11.79亿元，同比激增约114.62%，是驱动增长的引擎，公司以毫米波雷达、采用HDI的自动驾驶辅助\n\n以及智能座舱域控制器、P2Pack为代表的新兴汽车板产品持续放量，并抵消了传统汽车安全系统等产品的部分\n\n价格压力。特别是2025年随着汽车48V平台P2Pack PCB产品的迅速放量，胜伟策的营业收入同比大幅增长约\n\n107.63%，并成功实现扭亏，成为业内唯一实现P2Pack PCB产品大批量量产的厂商。\n\n\n    汽车电动化、智能化、网联化的进程和技术创新依然是推动汽车PCB市场发展的主要动力，据Prismark预\n\n测：\n\n\n\n\n\n                                                    15\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0009",
+          "document_version": "9810736ee50d0fa7f4d8e8370e3965bde8e24c6dbafb86593ae2206b0e2f2f15",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            20
+          ],
+          "source_spans": [
+            {
+              "page": 20,
+              "start": 0,
+              "end": 3593,
+              "quote": "  成长 长青 共利                                                                                                          沪士电子股份有限公司          2025  年度报告\n\n\n 2、收入与成本\n\n （1）营业收入构成\n\n\n                                                                                                                                              单位：元\n                                                                       2025   年                                 2024   年                       同比\n                  营业收入项目                                         金额                 占营业                   金额                占营业                增减\n                                                                                  收入比重                                     收入比重\n  印制电路板                                                    18,143,308,261             95.77%       12,838,987,162             96.23%           41.31%\n  房屋销售收入                                                          3,418,974            0.02%              4,690,353             0.04%         -27.11%\n  物业费收入                                                             345,756            0.00%                 322,250            0.00%            7.29%\n  其他业务收入                                                       798,147,594             4.21%           497,541,675              3.73%          60.42%\n  （销售可回收边角料、房屋出租等）\n  营业收入合计                                                   18,945,220,585           100.00%        13,341,541,440           100.00%            42.00%\n       报告期，因公司生产规模扩大，销售可回收边角料收入相应增长。\n\n （2）占公司营业收入或营业利润                                         10%以上的行业、产品、地区、销售模式的情况\n\n        适用 □不适用\n\n                                                                                                                                                单位：元\n                             营业收入                  营业成本              毛利率            营业收入比                 营业成本比                         毛利率\n                                                                                  上年同期增减                 上年同期增减                   比上年同期增减\n                                                                         分行业\nPCB                         18,143,308,261      11,446,118,164         36.91%                41.31%                 38.96%          增加    1.06个百分点\n                                                                   按  PCB   应用领域\n数据通讯                        14,656,300,288        8,840,650,665        39.68%                45.21%                 42.08%          增加    1.33个百分点\n智能汽车                         3,044,579,100        2,349,294,026        22.84%                26.41%                 29.12%          减少    1.61个百分点\n工业控制及其他                        442,428,873          256,173,473        42.10%                31.18%                 31.28%          减少    0.04个百分点\n                                                                   按  PCB   销售区域\n内销                           2,600,439,801        1,863,116,586        28.35%                49.89%                 42.56%          增加    3.68个百分点\n外销                          15,542,868,460        9,583,001,578        38.34%                39.97%                 38.29%          增加    0.75个百分点\n\n        为更精准反映公司                 PCB产品应用领域，将原“企业通讯市场板”调整为“数据通讯”；原“汽车板”调整\n\n 为“智能汽车”；原“工业设备板及其他”调整为“工业控制及其他”。本次调整仅为名称优化，未改变原有\n\n 统计口径。\n\n        公司主营业务数据统计口径在报告期发生调整的情况下，公司最近1                                                                     期按报告期末口径调整后的主\n 营业务数据\n\n        □适用 不适用\n\n （3） 公司实物销售收入是否大于劳务收入\n\n\n        是 □否\n\n                                                                            18\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0010",
+          "document_version": "9810736ee50d0fa7f4d8e8370e3965bde8e24c6dbafb86593ae2206b0e2f2f15",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            21
+          ],
+          "source_spans": [
+            {
+              "page": 21,
+              "start": 0,
+              "end": 753,
+              "quote": "成长 长青 共利 沪士电子股份有限公司 2025 年度报告\r\n19\r\n行业分类 项目 单位 2025 年 2024 年 同比增减\r\n印制电路板\r\n销售量\r\n元\r\n18,143,308,261 12,838,987,162 41.31%\r\n生产量 19,350,911,852 13,205,416,911 46.54%\r\n库存量 2,079,851,877 1,211,334,496 71.70%\r\n注：上表中销售量、生产量按照售价计量，库存量按照成本与可变现净值孰低计量。\r\n相关数据同比发生变动 30%以上的原因说明\r\n适用 □不适用\r\n2025 年公司 PCB 业务规模同比扩大，销售量和生产量相应增加。\r\n（4）公司已签订的重大销售合同截至本报告期的履行情况\r\n□适用 不适用\r\n（5）营业成本构成\r\n行业分类\r\n单位：元\r\n行业分类 项目\r\n2025 年 2024 年\r\n同比增减 金额 占营业成本\r\n比重 金额 占营业成本\r\n比重\r\n电子元器件 印制电路板 11,446,118,164 93.63% 8,236,752,438 94.31% 38.96%\r\n房地产\r\n房屋销售 2,636,165 0.02% 3,157,499 0.04% -16.51%\r\n物业服务 353,328 0.00% 383,148 0.00% -7.78%\r\n其他业务 销售可回收边角\r\n料、房屋出租等 775,189,567 6.34% 493,115,192 5.65% 57.20%\r\n营业成本合计 12,224,297,224 100.00% 8,733,408,277 100.00% 39.97%\r\n产品分类\r\n单位：元\r\n产品分类 项目\r\n2025 年 2024 年 同比增\r\n金额 减\r\n"
+            }
+          ],
+          "table_context": "物理页21布局未恢复；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+        },
+        {
+          "evidence_id": "source-0012",
+          "document_version": "9810736ee50d0fa7f4d8e8370e3965bde8e24c6dbafb86593ae2206b0e2f2f15",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "九、主要控股参股公司分析"
+          ],
+          "physical_pages": [
+            30
+          ],
+          "source_spans": [
+            {
+              "page": 30,
+              "start": 142,
+              "end": 2162,
+              "quote": "九、主要控股参股公司分析\n\n\n         适用 □不适用\n   1、主要子公司及对公司净利润影响达                                        10%以上的参股公司情况\n\n                                                                                                                                    单位：元\n\n              公\n公司名称          司     主要业务              注册资本                 总资产                净资产             营业收入              营业利润                净利润\n              类\n              型\n\n沪利微电                                  1,500,000,000     3,196,559,962     1,593,749,763     2,474,098,972       240,078,058       217,074,616\n\n\n黄石沪士          子                       1,300,000,000     5,351,797,211     3,027,282,523     5,334,017,239     1,180,390,500     1,025,726,777\n              公     PCB  生产\n              司     制造销售                        泰铢\n沪士泰国                                  6,490,363,900     3,050,768,606     1,251,823,442       289,041,168      -137,998,881      -139,870,724\n\n\n胜伟策                               欧元    109,687,500     1,187,145,354        38,154,627       665,073,685          4,921,289         7,150,543\n\n\n   2、报告期内取得和处置子公司的情况\n\n            适用 □不适用\n\n                    公司名称                           报告期内取得和处置子公司方式                                 对整体生产经营和业绩的影响\n     昆山青淞污水处理有限公司                                                 投资设立                                          无影响\n\n         公司于2025年3月31日召开第八届董事会第四次会议审议通过《关于投资设立全资污水处理子公司的议案》，\n\n   同意投资设立全资污水处理子公司昆山青淞污水处理有限公司。报告期公司已完成昆山青淞污水处理有限公司\n\n   的工商登记并取得营业执照，公司注册资本2,198万元整，自2025年6月纳入合并报表范围。\n\n   3、主要控股参股公司情况说明\n\n   （1）沪利微电\n\n\n         沪利微电成立于             2002   年  9  月  16  日，注册地址：江苏省昆山综合保税区楠梓路                                     255  号；法定代表人为吴传\n\n   彬；注册资本人民币                    15  亿元；经营范围：生产、加工覆晶片（                                   FLIPCHIP）构装用之高密度细电路基座\n\n   （SUBSTRATE）；HDI              线路板及同类和相关产品的批发、进出口业务；销售自产产品并提供产品的售后服务\n\n   （依法须经批准的项目，经相关部门批准后方可开展经营活动）。一般项目：工业机器人制造与销售（除依法\n\n   须经批准的项目外，凭营业执照依法开展自主经营活动）。\n\n\n\n\n\n                                                                      28\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0013",
+          "document_version": "9810736ee50d0fa7f4d8e8370e3965bde8e24c6dbafb86593ae2206b0e2f2f15",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "九、主要控股参股公司分析"
+          ],
+          "physical_pages": [
+            31
+          ],
+          "source_spans": [
+            {
+              "page": 31,
+              "start": 0,
+              "end": 1133,
+              "quote": "成长 长青 共利                                                                                                          沪士电子股份有限公司2025年度报告\n\n（2）黄石沪士\n\n\n    黄石沪士成立于           2012  年  2 月  27 日，注册地址：黄石经济技术开发区黄金山工业新区金山大道                                        81 号；法定\n\n代表人为吴传林；注册资本人民币                       13 亿元；经营范围为：生产单、双面及高密度互连多层印制电路板（HDI）、\n\n电路 板 组装 产 品、 电 子设 备 使用 的 连接 线 和连 接 器等 产 品及 相 关产 品 售后 维 修及 技                              术服 务 ；货 物 进出 口 （不 含\n\n国家限制 和禁止 类）；废旧 物资（不 含危险 废物） 回收 。（涉 及行业 许可持 证经营 ）\n\n（ 3 ）沪士泰国\n\n\n    沪士泰国为公司控股子公司，成立于                          2022  年   10 月   4 日；注册地址：28/1 Moo 3, Nong Nam Som Sub-\n\ndistrict,Uthai District, Phra Nakhon Si Ayutthaya Province；注册资本：649,036.39万泰铢；经营范围：生产、进出\n\n口、批发、零售、运输单、双面及多层电路板、高密度互连积层板（                                             HDI）、电路板组装产品、电子设备使用\n\n的连接线和连接器、以及所有用于生产的原材料及相关产品和配件，包括售后服务和技术服务。\n\n（4）胜伟策\n\n\n    胜伟策为公司控股子公司，于                     2017 年  12 月   18 日成立，注册地址：江苏省常州市金坛区白塔路                                2268 号，\n\n注册资本       10,968.75  万欧元。经营范围：新型电子元器件的研发、制造、销售；印刷电路板及封装电子产品的\n\n设计、研发、生产和销售；上述产品及同类产品的批发、进出口和佣金代理（拍卖除外）；提供相关技术咨询\n\n和售后服务。（涉及国家特别管理措施的除外；依法须经批准的项目，经相关部门批准后方可开展经营活动）。\n\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "bs-001",
+      "element": "business_structure",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "bs-001",
+        "text": "公司自1992年成立以来专注PCB主业，属于电子元器件行业中的PCB制造业，是PCB行业重要品牌之一；公司披露其主要业务以及生产、采购、销售等主要经营模式近年来未发生重大变化。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "bs-002",
+      "element": "business_structure",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0012",
+        "source-0013",
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "bs-002",
+        "text": "选文列示的主要子公司及控股子公司包括沪利微电、黄石沪士、沪士泰国和胜伟策，业务涉及PCB生产制造销售、HDI/封装基板及P2Pack等；沪士泰国位于泰国，沪利微电、黄石沪士、胜伟策分别位于江苏昆山、湖北黄石和江苏常州。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0012",
+          "source-0013",
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "ps-001",
+      "element": "products_services",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "fact": {
+        "fact_id": "ps-001",
+        "text": "公司PCB产品以数据通讯、智能汽车为核心应用领域，辅以工业控制及其他应用领域，主要用于AI服务器及HPC、高速网络交换机及路由器、通用服务器、汽车智能及电动化系统、汽车安全系统及工业设备；PCB作为电子关键互连件，承担电气连接、信号传输、电源供给及射频微波信号发射接收等功能。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "ps-002",
+      "element": "products_services",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "ps-002",
+        "text": "在智能汽车领域，公司披露的新兴汽车板产品包括毫米波雷达、采用HDI的自动驾驶辅助、智能座舱域控制器和P2Pack等；2025年48V平台P2Pack PCB产品迅速放量。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "rm-001",
+      "element": "revenue_model",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "rm-001",
+        "text": "印制电路板是公司核心收入来源，2025年收入18,143,308,261元，占营业收入95.77%，同比增长41.31%；毛利率36.91%，同比增加1.06个百分点。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "印制电路板营业收入",
+            "raw_value": "18,143,308,261",
+            "value": "18143308261",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "印制电路板占营业收入比重",
+            "raw_value": "95.77%",
+            "value": "95.77",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "占营业收入比重",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "印制电路板营业收入同比增减",
+            "raw_value": "41.31%",
+            "value": "41.31",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "印制电路板毛利率",
+            "raw_value": "36.91%",
+            "value": "36.91",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "印制电路板毛利率比上年同期增减",
+            "raw_value": "1.06个百分点",
+            "value": "1.06",
+            "unit": "百分点",
+            "source_unit": "个百分点",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "比上年同期",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "rm-002",
+      "element": "revenue_model",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "其他业务收入为混合类别（销售可回收边角料、房屋出租等），无法归为单一业务分部"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "rm-002",
+        "text": "其他业务收入主要包括销售可回收边角料、房屋出租等，2025年金额798,147,594元，占营业收入4.21%。",
+        "subject_scope": "unclear",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "其他业务收入",
+            "raw_value": "798,147,594",
+            "value": "798147594",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "其他业务收入为混合类别（销售可回收边角料、房屋出租等），无法归为单一业务分部"
+          },
+          {
+            "name": "其他业务收入占营业收入比重",
+            "raw_value": "4.21%",
+            "value": "4.21",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年",
+            "comparison_basis": "占营业收入比重",
+            "qualifier": "exact",
+            "uncertainty_reason": "其他业务收入为混合类别（销售可回收边角料、房屋出租等），无法归为单一业务分部"
+          }
+        ],
+        "uncertainty_reason": "其他业务收入为混合类别（销售可回收边角料、房屋出租等），无法归为单一业务分部"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "rm-003",
+      "element": "revenue_model",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003",
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "rm-003",
+        "text": "公司通过各类PCB的生产、销售及相关售后服务取得收入；PCB产品按应用领域形成数据通讯、智能汽车、工业控制及其他等收入来源。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003",
+          "source-0009"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "sm-001",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001",
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "sm-001",
+        "text": "公司2025年营业收入18,945,220,585元，同比增长42.00%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0001",
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "营业收入",
+            "raw_value": "18,945,220,585",
+            "value": "18945220585",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "营业收入同比增减",
+            "raw_value": "42.00%",
+            "value": "42.00",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": "本年比上年增减",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "sm-002",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001",
+        "source-0004"
+      ],
+      "fact": {
+        "fact_id": "sm-002",
+        "text": "归属于上市公司股东的净利润3,822,306,272元，同比增长47.74%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0001",
+          "source-0004"
+        ],
+        "metrics": [
+          {
+            "name": "归属于上市公司股东的净利润",
+            "raw_value": "3,822,306,272",
+            "value": "3822306272",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "归属于上市公司股东的净利润同比增减",
+            "raw_value": "47.74%",
+            "value": "47.74",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "comparison_basis": "本年比上年增减",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "sm-003",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "sm-003",
+        "text": "数据通讯应用领域PCB收入14,656,300,288元，同比增长45.21%，毛利率39.68%。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "数据通讯应用领域PCB营业收入",
+            "raw_value": "14,656,300,288",
+            "value": "14656300288",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "数据通讯应用领域PCB营业收入同比增减",
+            "raw_value": "45.21%",
+            "value": "45.21",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "数据通讯应用领域PCB毛利率",
+            "raw_value": "39.68%",
+            "value": "39.68",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "sm-004",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "sm-004",
+        "text": "智能汽车应用领域PCB收入3,044,579,100元，同比增长26.41%，毛利率22.84%。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "智能汽车应用领域PCB营业收入",
+            "raw_value": "3,044,579,100",
+            "value": "3044579100",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "智能汽车应用领域PCB营业收入同比增减",
+            "raw_value": "26.41%",
+            "value": "26.41",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "智能汽车应用领域PCB毛利率",
+            "raw_value": "22.84%",
+            "value": "22.84",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "sm-005",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "sm-005",
+        "text": "工业控制及其他应用领域PCB收入442,428,873元，毛利率42.10%。",
+        "subject_scope": "business_segment",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "工业控制及其他应用领域PCB营业收入",
+            "raw_value": "442,428,873",
+            "value": "442428873",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "工业控制及其他应用领域PCB毛利率",
+            "raw_value": "42.10%",
+            "value": "42.10",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "oi-001",
+      "element": "operations_and_inputs",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0003",
+        "source-0010"
+      ],
+      "fact": {
+        "fact_id": "oi-001",
+        "text": "公司主要业务以及生产、采购、销售等主要经营模式近年未发生重大变化；2025年PCB业务规模同比扩大，销售量和生产量相应增加。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0003",
+          "source-0010"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "cm-001",
+      "element": "customers_channels_markets",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "按PCB销售区域划分，地区销售口径不等同于独立业务分部"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "cm-001",
+        "text": "按PCB销售区域，内销收入2,600,439,801元、毛利率28.35%；外销收入15,542,868,460元、毛利率38.34%。",
+        "subject_scope": "unclear",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "内销营业收入",
+            "raw_value": "2,600,439,801",
+            "value": "2600439801",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "按PCB销售区域划分，地区销售口径不等同于独立业务分部"
+          },
+          {
+            "name": "内销毛利率",
+            "raw_value": "28.35%",
+            "value": "28.35",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "按PCB销售区域划分，地区销售口径不等同于独立业务分部"
+          },
+          {
+            "name": "外销营业收入",
+            "raw_value": "15,542,868,460",
+            "value": "15542868460",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "按PCB销售区域划分，地区销售口径不等同于独立业务分部"
+          },
+          {
+            "name": "外销毛利率",
+            "raw_value": "38.34%",
+            "value": "38.34",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "按PCB销售区域划分，地区销售口径不等同于独立业务分部"
+          }
+        ],
+        "uncertainty_reason": "按PCB销售区域划分，地区销售口径不等同于独立业务分部"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "od-001",
+      "element": "operating_drivers",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "fact": {
+        "fact_id": "od-001",
+        "text": "公司披露2025年营业收入与净利润创历史新高，主要受AI服务器、HPC、高速网络交换机及路由器、智能汽车等应用领域强劲需求，以及产品结构深度优化带来的盈利能力提升推动。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "mc-001",
+      "element": "material_changes",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "mc-001",
+        "text": "报告期公司将原“企业通讯市场板”调整为“数据通讯”，原“汽车板”调整为“智能汽车”，原“工业设备板及其他”调整为“工业控制及其他”；公司说明本次调整仅为名称优化，未改变原有统计口径。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "fact_id": "mc-002",
+      "element": "material_changes",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "mc-002",
+        "text": "智能汽车应用领域PCB呈现结构化转型：汽车智能及电动化系统成为增长引擎，部分抵消传统汽车安全系统等产品的价格压力；该领域仍受行业竞争及原材料成本压力影响。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    }
+  ],
+  "information_gaps": [
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "element": "business_structure",
+      "status": "observed",
+      "reasons": [
+        "未获取完整股权结构、合并范围及主要子公司持股比例；仅按选文列示其业务角色。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "element": "products_services",
+      "status": "observed",
+      "reasons": [
+        "未获取全部产品型号、技术参数及分产品收入；产品应用以选文披露为限。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "element": "revenue_model",
+      "status": "observed",
+      "reasons": [
+        "房屋销售收入和物业费收入金额较小，未单独展开；其他业务收入为混合类别，无法归为单一业务分部。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "element": "scale_and_mix",
+      "status": "observed",
+      "reasons": [
+        "未计算或补充选文未披露的应用领域收入占比；公司总营业收入与各应用领域收入按原表/原文口径分别列示。",
+        "指标格式隔离：事实sm-006未作为结论采用；metrics.0: Value error, metric qualifier must match original raw value; metrics.1: Value error, metric qualifier must match original raw value; metrics.2: Value error, metric qualifier must match original raw value; metrics.3: Value error, metric qualifier must match original raw value；原内容保留在模型回执。",
+        "指标格式隔离：事实sm-007未作为结论采用；metrics.0: Value error, metric qualifier must match original raw value; metrics.1: Value error, metric qualifier must match original raw value; metrics.2: Value error, metric qualifier must match original raw value；原内容保留在模型回执。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "element": "operations_and_inputs",
+      "status": "observed",
+      "reasons": [
+        "未获取供应商名称、采购金额、产能利用率及完整原材料成本结构；物理页21表格列关系未核定，未引用其销售量/生产量/库存量具体数值。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "element": "customers_channels_markets",
+      "status": "observed",
+      "reasons": [
+        "未获取客户名称、分渠道收入及完整分地区明细；客户集中度和地区销售按公司披露口径列示。",
+        "指标格式隔离：事实cm-002未作为结论采用；metrics.2: Value error, metric qualifier must match original raw value；原内容保留在模型回执。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "element": "operating_drivers",
+      "status": "observed",
+      "reasons": [
+        "未获取行业规模、价格、份额等量化驱动数据；仅保留公司披露的定性驱动及可直接引用的增长数据。",
+        "指标格式隔离：事实od-002未作为结论采用；metrics.0: Value error, metric qualifier must match original raw value；原内容保留在模型回执。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "element": "material_changes",
+      "status": "observed",
+      "reasons": [
+        "未扩展阅读资产、投资、风险及详细财务附注；仅列示选文中的统计口径调整和业务结构变化。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-09408ce306be461664c5e298",
+      "element": "company_features",
+      "status": "unclear",
+      "reasons": [
+        "胜伟策“业内唯一”及扭亏表述为公司披露，未独立验证；未获取其完整财务数据。",
+        "特色事实cf-001格式错误，未采用；原内容保留在模型回执。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    }
+  ],
+  "suggested_acquisitions": [],
+  "coverage_assessment": "selected_scope_only",
+  "full_report_completeness": "not_assessed",
+  "cross_reading_reconciliation": "not_assessed",
+  "research_only": true,
+  "production_authorization": "not_authorized"
+}

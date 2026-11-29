@@ -2,6 +2,22 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Explicit same-report research publication selects its bound successor
+When an independently source-checked research successor intentionally replaces the current reading for the same report, the original reader MUST honor an explicit release marker bound to the exact previous root work ID/workpaper hash and current reading ID, with optional exact current-reading hash. It MUST validate the same report and the existing content-bound model-review parent lineage before selecting the successor for catalog, detail, batch query and export. Legacy markers without this predecessor binding and explicit historical queries MUST retain prior behavior. Wrong report/hash/parent or conflicting releases MUST NOT choose a successor by random work ID or filesystem modification time. This is local research-read selection, not another writer, semantic review, model run or production authorization.
+
+#### Scenario: A newly reviewed same-report reading has a lower lexical work ID
+- **WHEN** a trusted research publication supplies an exact predecessor binding and a valid independently checked model-reviewed successor
+- **THEN** ordinary reads select that explicit successor consistently while preserving previous files and historical work-ID reads
+- **AND** missing/mismatched ancestry or two conflicting successor candidates preserve the predecessor selection, without modifying model results or old quality scores
+
+### Requirement: Prospective quality evaluates the first complete automatic delivery
+For new contracts explicitly frozen after the user's2026-11-29 approval, formal initial quality MUST evaluate the original automatic first_read, source review, at most one contract-bounded model repair and necessary final verification as one shared-budget workflow, before independent manual answers or restrictions. The intermediate first-read draft MUST retain pending status and separately reported quality, errors, coverage and resources, but MUST NOT introduce an additional ninety-nine-percent prerequisite. The complete automatic output MUST satisfy ninety-nine-percent audited unique-object accuracy, ninety-five-percent core macro recall, the existing company availability, stratification, known-error isolation, consistency, remedy and resource criteria. Failed or incomplete reviews MUST NOT promote pending first drafts. Model-withheld/unaudited content and coverage loss MUST remain visible; selective removal, null normalization or manual protections MUST NOT manufacture a pass. Previously frozen failed cohorts MUST remain unchanged.
+
+#### Scenario: A low-cost first draft is corrected by its normal automatic source review
+- **WHEN** a newly frozen contract grades the complete automatic workflow and the original bounded model review/repair/final corrects source errors
+- **THEN** independently measure that automatic output against the unchanged final quality thresholds, retain the first-draft diagnostic and total shared resource ledger, and keep later independent manual protections outside automatic scores
+- **AND** a small known-report development observation only informs a prospective evaluation plan; it does not rescore older failures or authorize an additional cohort, hundred-company stage or production
+
 ### Requirement: Local format and source-alignment improvements preserve frozen results
 A grouped-decimal consumption policy MUST be explicit and versioned. It MAY remove correctly formed thousands separators from a model value only when its unchanged raw number, sign and units agree. It MUST retain raw values, decimal precision, citations and all existing typed/source checks; it MUST NOT join malformed groups or lines, guess a sign/unit, borrow an old final review, or rewrite frozen results. An explicit source-alignment model policy MUST consistently instruct extraction, initial review, one repair and final verification to preserve material earning roles, fact-level time and plan status, read-scope limits, complete compound citations and numeric direction. It MUST NOT add per-company semantic rules, required supplementary fields, sources or calls. Unflagged historical request/schema/identity behavior MUST remain compatible. Engineering replay and request-wiring checks MUST NOT establish improved model semantic accuracy.
 

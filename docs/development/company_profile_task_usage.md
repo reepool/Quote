@@ -1,5 +1,11 @@
 # 公司画像首读、复核与按需精读：日常命令
 
+运行服务限制（6.FZ收尾）：上述本地新reader与持久研究稿已验证，但8000现有进程尚未重载本轮显式前驱选择代码。`systemctl restart quote-system`被主机拒绝，`sudo -n`需要密码；未强制杀进程或改配置，旧服务继续运行，不能把当前HTTP稿视为本地新稿。需管理员执行`sudo systemctl restart quote-system`后，在获准联网环境运行本卡`verify_current_http.py`做两股只读核对，脚本不触发模型/研究任务。精确状态见[服务加载限制](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-service-load-limit.json)。
+
+2026-11-29 6.FZ已将珀莱雅603605.SH和东航物流601156.SH两份有实际增量的审后稿发布到下述统一根，其他57家保持。当前59家1528条内容/2371指标；[两份当前人读版](../../data/research/company_profile_research_v1_20261123/two-reviewed-current-6fz-20261129.md)及[JSON](../../data/research/company_profile_research_v1_20261123/two-reviewed-current-6fz-20261129.json)保来源/作者/模型/缺项。东航现已描述产地直达中的货品直销/贸易角色，未恢复的贸易收入金额及其他细节仍可缺；下方6.FY“贸易变现未获取”的说明保留为其历史时点，不再代表该股当前稿。新稿的部分可选内容与旧稿不同，旧文件/历史结果保持，未把研究更新当未见验收或全字段完整。
+
+同报告新独立读取稿若要替代当前研究稿，由发布者在既有`independent_research_release`标记中精确绑定`previous_root_work_id`、`previous_root_workpaper_sha256`、`previous_reading_work_id`及可选`previous_reading_workpaper_sha256`，原reader核同报告/既有源核父链后接续，不能靠随机任务ID或文件修改时间选当前。旧无显式标记与历史指定work_id读取保持，错误绑定或双后继冲突不任意晋升；普通API调用方无需提供或改这些字段。
+
 当前统一研究根仍为`/home/python/Quote/data/research/company_profile_research_v1_20261123`。6.FY新增20家已审研究交付后，原reader提供59家公司、1523条可读内容及2330指标，原39家完整内容保持。新增20家的[完整人读版](../../data/research/company_profile_research_v1_20261123/twenty-reviewed-current-6fy-20261128.md)与[JSON](../../data/research/company_profile_research_v1_20261123/twenty-reviewed-current-6fy-20261128.json)保留原文来源、实际模型、审查与缺项。东航物流601156的货品购销赚钱方式未获取成功，可从`information_gaps`读取原因及补读建议；缺项不是GET失败或全报告未披露。6.FY首读98.5%未过99%，审后417/417对象支持仅属本组已审范围，不将研究交付称为正式S3/生产通过。下方早期20股等段落保留各自历史版本，不再代表统一根当前总数。
 
 现有只读API可直接使用：`GET /api/v1/research/company/annual-profiles`发现画像，`GET /api/v1/research/company/601156.SH/annual-profile`读单股，或`POST /api/v1/research/company/annual-profiles/query`以`{"instrument_ids":["601156.SH","600881.SH"]}`批量查询。读取不发送模型；按股补读仍先以具体研究问题生成计划，再在明确运行授权内执行，不自动补满全部缺项。

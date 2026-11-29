@@ -1,0 +1,196 @@
+{
+  "task": "6.FZ",
+  "state": "model_observation_policy_local_delivery_complete; actual_service_reload_blocked",
+  "overall_card_complete": false,
+  "remaining": "Administrator service restart and read-only actual8000 new-current verification",
+  "model_observation_complete": true,
+  "new_paid_requests_in_closeout": 0,
+  "prospective_plan": "planned_not_authorized",
+  "checks": {
+    "original453_files_unchanged": true,
+    "sealed79_run_files_unchanged": true,
+    "other57_complete_profiles_unchanged": true,
+    "local59_facts": 1528,
+    "local59_metrics": 2371,
+    "reader_export_fresh_equal": true,
+    "direct_tests": "9 passed in10.96s; explicit predecessor positive/all reads, bad roots/hashes/current/foreign report/no independent review/legacy/conflict",
+    "existing_engineering": "102+7 exact source-hash reuse and5 new operator seam checks; no broad repeated suite",
+    "strict": "passed",
+    "diff_check": "passed",
+    "review": "No remaining known code blocker in current minimal change; runtime service load remains an OS privilege blocker",
+    "actual_HTTP_new_content": "failed: current service lacks new reader; not passed",
+    "restarted": false,
+    "service_still_active": true,
+    "shared_config_changed": false
+  },
+  "source_code_sha256": {
+    "research/company_profile/reads.py": "245a6cab3d784c242263db5757512fb9b1218bfae771eef29bfe810465b68135",
+    "tests/unit/test_research/test_company_profile_explicit_research_release.py": "bf7515748b848a45112037cb108655d9c06716821fc35aad741e070aea7788e9"
+  },
+  "cleanup": {
+    "A_path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-a-WDe9Nx03",
+    "A_regular_files": 85,
+    "A_file_bytes_removed": 54645051,
+    "B": {
+      "state": "completed_exact_owned_root_removed",
+      "authorization": "Latest user/A instruction permits removal only after source/receipt/owner-row evidence persisted; no main-root publication",
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW",
+      "files": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/002463.SZ/research.db",
+          "sha256": "7ae9a4c24332509f7a31409bb65486abbd7121770c241779aa496552369311f7",
+          "bytes": 1224704,
+          "kind": "private_runtime_db_or_journal"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/002463.SZ/research.db-shm",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+          "bytes": 32768,
+          "kind": "private_runtime_db_or_journal"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/002463.SZ/research.db-wal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "kind": "private_runtime_db_or_journal"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/002807.SZ/research.db",
+          "sha256": "6a886e07a2a2e2db13094e6dfd3f5c96b6fd1fd1036dd398b45967ab5d4c2fda",
+          "bytes": 1224704,
+          "kind": "private_runtime_db_or_journal"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/002807.SZ/research.db-shm",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+          "bytes": 32768,
+          "kind": "private_runtime_db_or_journal"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/002807.SZ/research.db-wal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "kind": "private_runtime_db_or_journal"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/601156.SH/research.db",
+          "sha256": "a6dbe01b35ba68162a7afb48e6541080c9395188f5dad79cfdf0564044652951",
+          "bytes": 1224704,
+          "kind": "private_runtime_db_or_journal"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/601156.SH/research.db-shm",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+          "bytes": 32768,
+          "kind": "private_runtime_db_or_journal"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/601156.SH/research.db-wal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "kind": "private_runtime_db_or_journal"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/603605.SH/research.db",
+          "sha256": "4c29eefa657f77518b41c37b6c67d66205fcb1f6a917fea14bee92107c17c3bb",
+          "bytes": 1224704,
+          "kind": "private_runtime_db_or_journal"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/603605.SH/research.db-shm",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+          "bytes": 32768,
+          "kind": "private_runtime_db_or_journal"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/603605.SH/research.db-wal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "kind": "private_runtime_db_or_journal"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/b-collect-results.py",
+          "sha256": "93c0deaad140b457c0c4be3d0b271b3e8e173f50b1b454968a60d1d0d87465e9",
+          "bytes": 16654,
+          "kind": "temporary_collector_or_lock"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/b-finish-evidence.py",
+          "sha256": "eb444c5284370df8893257521802b21f1aae7380eff7691d594840300008bfdd",
+          "bytes": 13822,
+          "kind": "temporary_collector_or_lock"
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-prepare-DcWzJ9rW/b-run.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "kind": "temporary_collector_or_lock"
+        }
+      ],
+      "total_regular_file_bytes": 5060364,
+      "inactive_check": "Terminal driver complete; nonblocking exclusive runtime flock acquired; readable /proc fd paths show no other process holding this private root",
+      "durable_evidence": [
+        "b-owner-rows.json",
+        "b-resource-summary.json",
+        "b-source-selection.json",
+        "original b-execution-result.json",
+        "four original execution trees and raw4/checkpoints"
+      ],
+      "recoverability": "Private DB content recoverable from12 exact original owner rows and original source/runtime receipts; no source/raw/checkpoint removed",
+      "earlier_owned_test_bytes_removed": 51117,
+      "physical_allocated_bytes": "not measured",
+      "preserve": "453 current research files, FY393 original files, all frozen operator/plan/A refs/apps; no Git mutation",
+      "removed_regular_files": 15,
+      "removed_regular_file_bytes": 5060364,
+      "including_prior_owned_tests_regular_file_bytes": 5111481,
+      "source_raw_checkpoint_wires": "All authoritative raw8/checkpoint8/wire18 retained, source/PDF/cache untouched",
+      "A_root": "Preserved",
+      "main_research_root": "No B writes; A separately owns any later2-successor publication"
+    },
+    "derived": {
+      "task": "6.FZ",
+      "state": "six_intermediate_derived_release_records_removed_before_final_regeneration",
+      "removed": [
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-a139cbbbc6437d96b849941e.json",
+          "sha256": "c15eec001bd3acd00127886c33b9838c8e1dd646864c2c4004e4a899d4382265",
+          "bytes": 298796
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-79c51ee4807381874b328e36.json",
+          "sha256": "d289fa0ed62a9cb80fd996cd0174867c9a3d034d8797b14c8174c5342b21b9d9",
+          "bytes": 301189
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-be78cafbfcef4e2386512d3f.json",
+          "sha256": "922944a74d8e4218a51517305cd989c84c3d1aaf2aa1c7031fcbedef8d96a135",
+          "bytes": 209323
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-a5227b9467114d4a37645f2c.json",
+          "sha256": "6e24d852252f0f44b88063ed57f9de9e5ab307bd7c5ae2771025ddc045f0755c",
+          "bytes": 298424
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-6c5c13bfdd26bc6d09cdd09c.json",
+          "sha256": "8585be92e5c7b7814d094ed3f46526e205919c12d0ec6e66cc662f3c0d6ec80f",
+          "bytes": 204745
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-f1bbe02718ada006f6c866b2.json",
+          "sha256": "35594e673738a892342530f9f1637fdec84e388dfc25d35a265cb0efa4f0da90",
+          "bytes": 300817
+        }
+      ],
+      "reason": "First local failed selection attempt and intermediate safe versions; current final regeneration uses the closed independent-audit hash and explicit predecessor. No original model or historical453 file removed; all sources/verdicts/real responses remain under raw4 and independent audit.",
+      "recoverable": true,
+      "total_removed_file_bytes": 1613294
+    },
+    "evidence_retained": "One original runtime/source/response/ledger/judgment set, final research2 and read-only post-reload verifier; no temporary DB or repeated export kept",
+    "recoverable": "Deleted temporary objects are reproducible from the retained model/source/runtime evidence and committed code; no formal PDF/cache,453 original records or user dirty file deleted"
+  },
+  "existing_dirty_count": 20,
+  "existing_dirty_excluded_from_commit": true,
+  "git": "Only this task isolated delta staged; normal commit/push follow, no history rewrite",
+  "A_active_review_time": "not precisely measured; model waits not presented as active development"
+}

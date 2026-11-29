@@ -1,5 +1,9 @@
 # 公司画像交付路径与开发任务卡
 
+6.FZ四股自动流程已交4/4基础、74/74有源对象及136指标，首读/审后/旧风险未输出分列，不推全市场质量。当前同卡完成两份有用审后稿到原研究API的明确版本接续、直接验证/清理/Git；下一[完整自动流程新20方案](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-complete-auto-prospective-plan.md)已备为planned，不是本卡新调用授权。旧FY失败和其余57保留，不继续磨四家/补齐可选供应链，完整证据见[本卡结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/result.md)。
+
+当前执行[6.FZ完整自动流程口径与四份已见材料策略验证](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-automatic-delivery-check-card.md)。用户已授权本卡三项合并实施：前瞻按完整自动稿验收、四份公开年报各一次原两阶段有界验证已实现策略、按效果准备前瞻合同。A冻标准/12基础问/六旧错与一角色遗漏及正控，B原owner连续准备/运行；首读/自动审后/A保护分列，旧失败不重算，不把四股结果当正式未见或直接启20/100。原59/453文件与20既有dirty保护，先清后做/必要一套后清/隔离Git沿本卡。
+
 6.FY固定20家运行与独立评分已经完成，当前转[同卡交付收尾](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/result.md)：两层基础19/20、召回98.33%，首读98.5%未达99%，自动审后417项及631指标有源支持。明确正式未通过，不再以“尚未充分评估”续开同类测试。两类组后最小修正已实现并离线验证，新源语义策略效果不冒称已测；原writer/API交安全研究稿和东航缺项，保原39/原成绩。A有限审核、B沿同owner连续交付/清库，必要证据一套后隔离本人Git；没有新模型窗口、第二组或S3/生产授权，后续优先具体研究使用。
 
 当前执行[6.FY新版20家前瞻验收与交付收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-prospective20-closeout-card.md)。用户合并授权标准对齐、固定20一次原入口/合同内源核修订和明确结论；不再把旧四类每一标签全对作为前置。A源先行/独立计分，B原TaskService两阶段同预算并发≤4；单个局部问题不阻无关样本，按冻结95%/99%和公司可用率判定，到数量/硬停止即给通过或失败与安全研究交付，不追100%细节。代码/旧分/原39及既有20脏改保护，前后清本人垃圾，普通Git只本人可隔离增量。

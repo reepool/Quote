@@ -1,0 +1,58 @@
+{
+  "task": "6.FZ",
+  "authorized": true,
+  "approval_reference": "User2026-11-29: 同意你的建议，授权实施; approved full-auto prospective standard and four known public reports once; existing official DeepSeek/Scorpio-Grok and bounded dual-model resource profile.",
+  "method": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/company-profile-automatic-delivery-check-card.md",
+    "sha256": "93bc00726af6b9523184fe6e6ea8aa7f2d445335b78ccf0329cc2c31d32e2ae9"
+  },
+  "plan_sha256": "40e823a838d6f4f6cd5fd5d3c85105385db25c2df3cbe9badc327b1d9f51e56a",
+  "references": {
+    "002463.SZ": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-reference-main.json",
+      "sha256": "03ee45323639fecb7d404dbc023e7e8bea8590c00bbfaf5c7ea1bafe1cf6a8c5"
+    },
+    "603605.SH": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-reference-side.json",
+      "sha256": "4f90cbac41dd119450272ea2abff105ac87c0a3c2662fc551d1f14f3c6b4bbfc"
+    },
+    "002807.SZ": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-reference-side.json",
+      "sha256": "4f90cbac41dd119450272ea2abff105ac87c0a3c2662fc551d1f14f3c6b4bbfc"
+    },
+    "601156.SH": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-reference-main.json",
+      "sha256": "03ee45323639fecb7d404dbc023e7e8bea8590c00bbfaf5c7ea1bafe1cf6a8c5"
+    }
+  },
+  "runtime_stop_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-stop.json",
+  "formal_quality_phase": "first_complete_automatic_delivery_before_A_intervention",
+  "first_read": "pending diagnostic; errors and gaps remain separately visible",
+  "minimum_quality": {
+    "audited_unique_accuracy": 0.99,
+    "core_macro_recall": 0.95,
+    "known_error_external": 0
+  },
+  "known_material_observation_not_formal_unseen": true,
+  "old_scores_changed": false,
+  "additional_cohort_or_production_authorized": false,
+  "current59_source_preserved": true,
+  "limits": {
+    "company_seconds": 6000,
+    "company_tokens": 1000000,
+    "company_physical": 10,
+    "company_recoveries": 3,
+    "per_logical_recovery": 1,
+    "company_priced_cny": "10",
+    "group_seconds": 12600,
+    "group_tokens": 4000000,
+    "group_physical": 40,
+    "concurrency": 4
+  },
+  "new_calls_before_freeze": 0,
+  "documents": {
+    "/home/python/Quote/docs/development/company_profile_product_and_industry_semantic_requirements.md": "2261fbb49c20171fcb21f8cef5846067254863da50eb0d9eba6d9637f30e10ab",
+    "/home/python/Quote/docs/development/company_profile_acceptance_program.md": "2b53ff683db67bd12928285f9bbcb7c9a38d9c6ea1b4da5910f4824d866be7be",
+    "/home/python/Quote/docs/development/company_profile_delivery_plan.md": "82ec0027ff6e98962ad304473a8fafdf70600fd30557ef3550eb197be22e9cdc"
+  }
+}

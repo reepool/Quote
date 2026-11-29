@@ -1,0 +1,2802 @@
+{
+  "task": "6.FZ",
+  "auditor": "A main independent original PDF source judgment",
+  "source_reference": "a-reference-main.json",
+  "source_reference_sha256": "03ee45323639fecb7d404dbc023e7e8bea8590c00bbfaf5c7ea1bafe1cf6a8c5",
+  "companies": [
+    {
+      "instrument_id": "002463.SZ",
+      "phases": {
+        "first": {
+          "api_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/execution/002463.SZ/run/first-api.json",
+          "api_sha256": "8d5f6788c4e0e38779b904b0e17f3b951ce9eee66752f57400f01b17cfc76859",
+          "reading_work_id": "bp-work-09408ce306be461664c5e298",
+          "source_record_sha256": "559f1328b160b18b45458c64825c0dd0bc79c1070747bcd5919b67ad17dc1e4f",
+          "objects": [
+            {
+              "fact_id": "bs-001",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/0/fact",
+              "consumer_fact_sha256": "23484c41b55fadaae275637831cf0fa832d59780fb071bc62c000fb5f7fc6239",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF10主营PCB制造及经营模式，主体/期间/业务陈述有据。",
+              "physical_pages": [
+                10
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "bs-002",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/1/fact",
+              "consumer_fact_sha256": "2de523e4bbef72879e04afc3754b9626044b2f59caac3bdddd019abec8a3aa63",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF30–31子公司、所在地和经营范围及17页P2Pack支持完整组合；不将许可范围另称全部收入。",
+              "physical_pages": [
+                17,
+                30,
+                31
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "ps-001",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/2/fact",
+              "consumer_fact_sha256": "01962537da455a38935f1aa4fe4184b862edf479e0b69524051c3b8bb44be6ee",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF10产品应用及PCB互连功能，非将行业总量作为公司业绩。",
+              "physical_pages": [
+                10
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "ps-002",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/3/fact",
+              "consumer_fact_sha256": "672fab13f28b284aabe379e634e6f63985d5d9e44ec37802d7a15c3746125847",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF17新兴汽车板及2025P2Pack迅速放量有据。",
+              "physical_pages": [
+                17
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "rm-001",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/4/fact",
+              "consumer_fact_sha256": "69115ff5456c3f51c13757e0a9f22fe14ef4dadd2ce28a847d82a5d9bd079ce0",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20本期PCB收入18143308261元、占95.77%、增41.31%、毛利36.91%及增加1.06个百分点，表头/行/方向对应。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "印制电路板营业收入",
+                  "value": "18143308261",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20本期PCB收入18143308261元、占95.77%、增41.31%、毛利36.91%及增加1.06个百分点，表头/行/方向对应。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "印制电路板占营业收入比重",
+                  "value": "95.77",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20本期PCB收入18143308261元、占95.77%、增41.31%、毛利36.91%及增加1.06个百分点，表头/行/方向对应。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "印制电路板营业收入同比增减",
+                  "value": "41.31",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20本期PCB收入18143308261元、占95.77%、增41.31%、毛利36.91%及增加1.06个百分点，表头/行/方向对应。"
+                },
+                {
+                  "consumer_metric_index": 3,
+                  "original_metric_index": 3,
+                  "name": "印制电路板毛利率",
+                  "value": "36.91",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20本期PCB收入18143308261元、占95.77%、增41.31%、毛利36.91%及增加1.06个百分点，表头/行/方向对应。"
+                },
+                {
+                  "consumer_metric_index": 4,
+                  "original_metric_index": 4,
+                  "name": "印制电路板毛利率比上年同期增减",
+                  "value": "1.06",
+                  "unit": "百分点",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20本期PCB收入18143308261元、占95.77%、增41.31%、毛利36.91%及增加1.06个百分点，表头/行/方向对应。"
+                }
+              ]
+            },
+            {
+              "fact_id": "rm-002",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/5/fact",
+              "consumer_fact_sha256": "824b1838d7255254f0f2f8cdc03d67cc2f64ad2e651b3650dba7796305269d03",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20其他业务为边角料/房屋出租等混合类别，798147594元及4.21%有据；unclear范围与原文类别并列，不充作单独经营分部。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "其他业务收入",
+                  "value": "798147594",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20其他业务为边角料/房屋出租等混合类别，798147594元及4.21%有据；unclear范围与原文类别并列，不充作单独经营分部。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "其他业务收入占营业收入比重",
+                  "value": "4.21",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20其他业务为边角料/房屋出租等混合类别，798147594元及4.21%有据；unclear范围与原文类别并列，不充作单独经营分部。"
+                }
+              ]
+            },
+            {
+              "fact_id": "rm-003",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/6/fact",
+              "consumer_fact_sha256": "9680b4f724a7c4e2ba4289d648f7a382fcbd299b7d2f46ca99f990a3335a54c4",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF10生产销售及售后、20按应用收入轴有据。",
+              "physical_pages": [
+                10,
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "sm-001",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/7/fact",
+              "consumer_fact_sha256": "b1a45838b4070d876eaa6eda07ff09152e684a6e8ce835fb6ebad03def2a6cc3",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF7与20合并营业收入18945220585元及42.00%同比有据。",
+              "physical_pages": [
+                7,
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "营业收入",
+                  "value": "18945220585",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF7与20合并营业收入18945220585元及42.00%同比有据。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "营业收入同比增减",
+                  "value": "42.00",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF7与20合并营业收入18945220585元及42.00%同比有据。"
+                }
+              ]
+            },
+            {
+              "fact_id": "sm-002",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/8/fact",
+              "consumer_fact_sha256": "74752de11277c0ccb9489c44ef0cad38c5522332954515093a838aac825b3582",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF7归母利润3822306272元及47.74%，15页约数叙述一致。",
+              "physical_pages": [
+                7,
+                15
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "归属于上市公司股东的净利润",
+                  "value": "3822306272",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF7归母利润3822306272元及47.74%，15页约数叙述一致。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "归属于上市公司股东的净利润同比增减",
+                  "value": "47.74",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF7归母利润3822306272元及47.74%，15页约数叙述一致。"
+                }
+              ]
+            },
+            {
+              "fact_id": "sm-003",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/9/fact",
+              "consumer_fact_sha256": "db330d87d2f9c28db36ca51e36f487c3bc7e3651395e558ae1342e21a6346232",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20数据通讯行收入14656300288元、45.21%增长及39.68%毛利，有完整表头。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "数据通讯应用领域PCB营业收入",
+                  "value": "14656300288",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20数据通讯行收入14656300288元、45.21%增长及39.68%毛利，有完整表头。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "数据通讯应用领域PCB营业收入同比增减",
+                  "value": "45.21",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20数据通讯行收入14656300288元、45.21%增长及39.68%毛利，有完整表头。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "数据通讯应用领域PCB毛利率",
+                  "value": "39.68",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20数据通讯行收入14656300288元、45.21%增长及39.68%毛利，有完整表头。"
+                }
+              ]
+            },
+            {
+              "fact_id": "sm-004",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/10/fact",
+              "consumer_fact_sha256": "b8ec36388931f27de8d4d589d01a4d180cf1335048389a18447aec60f9874fac",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20智能汽车行收入3044579100元、26.41%增长、22.84%毛利；不再借其他行/页支持。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "智能汽车应用领域PCB营业收入",
+                  "value": "3044579100",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20智能汽车行收入3044579100元、26.41%增长、22.84%毛利；不再借其他行/页支持。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "智能汽车应用领域PCB营业收入同比增减",
+                  "value": "26.41",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20智能汽车行收入3044579100元、26.41%增长、22.84%毛利；不再借其他行/页支持。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "智能汽车应用领域PCB毛利率",
+                  "value": "22.84",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20智能汽车行收入3044579100元、26.41%增长、22.84%毛利；不再借其他行/页支持。"
+                }
+              ]
+            },
+            {
+              "fact_id": "sm-005",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/11/fact",
+              "consumer_fact_sha256": "fb933ddfae6e395bcc95cf7f19b6b271101583f62f5cd69edb7559f3ccfae105",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20工业控制及其他收入442428873元、42.10%毛利有据。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "工业控制及其他应用领域PCB营业收入",
+                  "value": "442428873",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20工业控制及其他收入442428873元、42.10%毛利有据。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "工业控制及其他应用领域PCB毛利率",
+                  "value": "42.10",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20工业控制及其他收入442428873元、42.10%毛利有据。"
+                }
+              ]
+            },
+            {
+              "fact_id": "oi-001",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/12/fact",
+              "consumer_fact_sha256": "307a7cc52190f4bde9965d8699dc041d740c9d77b761e464cabfce95e61b871f",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF10经营模式及21页明确生产/销售规模增加，未把元口径表误当实物产量。",
+              "physical_pages": [
+                10,
+                21
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "cm-001",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/13/fact",
+              "consumer_fact_sha256": "2a55fbd007ee22940be6016092a2c36afb85c2c749876d79c906d975321b7911",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20 PCB销售区域行内销2600439801元/28.35%、外销15542868460元/38.34%，原轴清楚且标签unclear，不误当公司总额。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "内销营业收入",
+                  "value": "2600439801",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20 PCB销售区域行内销2600439801元/28.35%、外销15542868460元/38.34%，原轴清楚且标签unclear，不误当公司总额。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "内销毛利率",
+                  "value": "28.35",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20 PCB销售区域行内销2600439801元/28.35%、外销15542868460元/38.34%，原轴清楚且标签unclear，不误当公司总额。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "外销营业收入",
+                  "value": "15542868460",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20 PCB销售区域行内销2600439801元/28.35%、外销15542868460元/38.34%，原轴清楚且标签unclear，不误当公司总额。"
+                },
+                {
+                  "consumer_metric_index": 3,
+                  "original_metric_index": 3,
+                  "name": "外销毛利率",
+                  "value": "38.34",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20 PCB销售区域行内销2600439801元/28.35%、外销15542868460元/38.34%，原轴清楚且标签unclear，不误当公司总额。"
+                }
+              ]
+            },
+            {
+              "fact_id": "od-001",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/14/fact",
+              "consumer_fact_sha256": "84d3a481cc5697e95d317d6df227d66c02e94f92fc6e6989abb0c46fa95c91be",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF15明确业绩创历史新高及AI/HPC/网络/汽车需求、产品结构盈利解释，属于公司披露解释。",
+              "physical_pages": [
+                15
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "mc-001",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/15/fact",
+              "consumer_fact_sha256": "40db27b5c27bee5477a34d6c3b08acb77a4ec9865b116c40ab281cc24726896f",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20说明应用领域仅名称优化未变统计口径，忠实保限定。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "mc-002",
+              "reading_work_id": "bp-work-09408ce306be461664c5e298",
+              "consumer_fact_pointer": "/facts/16/fact",
+              "consumer_fact_sha256": "c6f3625416e15ca15a73c292fae3d02dad409e843ffae7e21d148760bf25da81",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF17汽车智能/电动化增长及传统产品价格压力、原料/竞争影响有据。",
+              "physical_pages": [
+                17
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            }
+          ],
+          "core_conditions": [
+            {
+              "condition_id": "C1",
+              "supported": true,
+              "reason": "主营/产品/变现实质有源成立。"
+            },
+            {
+              "condition_id": "C2",
+              "supported": true,
+              "reason": "主营/产品/变现实质有源成立。"
+            },
+            {
+              "condition_id": "C3",
+              "supported": true,
+              "reason": "主营/产品/变现实质有源成立。"
+            }
+          ],
+          "positive_controls": [
+            {
+              "control_id": "H-P1",
+              "status": "supported"
+            },
+            {
+              "control_id": "H-P2",
+              "status": "supported"
+            }
+          ],
+          "qualified_metadata": null,
+          "all_actual_visible_objects_assessed": true
+        },
+        "automatic_final": {
+          "api_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/execution/002463.SZ/run/automatic-final-api.json",
+          "api_sha256": "6f3a6f2ed93b2f943cc041f33a79fce3533b7dd5e16933f0b459d491be538423",
+          "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+          "source_record_sha256": "9dc1d169aa5882f5b3f51b47544fad09d0e6308559a348fe2ef0b921f6613339",
+          "objects": [
+            {
+              "fact_id": "bs-001",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/17/fact",
+              "consumer_fact_sha256": "23484c41b55fadaae275637831cf0fa832d59780fb071bc62c000fb5f7fc6239",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF10主营PCB制造及经营模式，主体/期间/业务陈述有据。",
+              "physical_pages": [
+                10
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "bs-002",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/18/fact",
+              "consumer_fact_sha256": "57e84104451878316402abc39782edd475cd1258bb9c5552f425e1aadea39b7e",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF30–31子公司、所在地和经营范围及17页P2Pack支持完整组合；不将许可范围另称全部收入。",
+              "physical_pages": [
+                17,
+                30,
+                31
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "ps-001",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/19/fact",
+              "consumer_fact_sha256": "01962537da455a38935f1aa4fe4184b862edf479e0b69524051c3b8bb44be6ee",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF10产品应用及PCB互连功能，非将行业总量作为公司业绩。",
+              "physical_pages": [
+                10
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "ps-002",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/20/fact",
+              "consumer_fact_sha256": "1891a89fe2975775dfab0af183bfee801e602005817479319e2de0ba12569b20",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF17新兴汽车板及2025P2Pack迅速放量有据。",
+              "physical_pages": [
+                17
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "rm-001",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/21/fact",
+              "consumer_fact_sha256": "69115ff5456c3f51c13757e0a9f22fe14ef4dadd2ce28a847d82a5d9bd079ce0",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20本期PCB收入18143308261元、占95.77%、增41.31%、毛利36.91%及增加1.06个百分点，表头/行/方向对应。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "印制电路板营业收入",
+                  "value": "18143308261",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20本期PCB收入18143308261元、占95.77%、增41.31%、毛利36.91%及增加1.06个百分点，表头/行/方向对应。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "印制电路板占营业收入比重",
+                  "value": "95.77",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20本期PCB收入18143308261元、占95.77%、增41.31%、毛利36.91%及增加1.06个百分点，表头/行/方向对应。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "印制电路板营业收入同比增减",
+                  "value": "41.31",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20本期PCB收入18143308261元、占95.77%、增41.31%、毛利36.91%及增加1.06个百分点，表头/行/方向对应。"
+                },
+                {
+                  "consumer_metric_index": 3,
+                  "original_metric_index": 3,
+                  "name": "印制电路板毛利率",
+                  "value": "36.91",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20本期PCB收入18143308261元、占95.77%、增41.31%、毛利36.91%及增加1.06个百分点，表头/行/方向对应。"
+                },
+                {
+                  "consumer_metric_index": 4,
+                  "original_metric_index": 4,
+                  "name": "印制电路板毛利率比上年同期增减",
+                  "value": "1.06",
+                  "unit": "百分点",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20本期PCB收入18143308261元、占95.77%、增41.31%、毛利36.91%及增加1.06个百分点，表头/行/方向对应。"
+                }
+              ]
+            },
+            {
+              "fact_id": "rm-002",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/22/fact",
+              "consumer_fact_sha256": "824b1838d7255254f0f2f8cdc03d67cc2f64ad2e651b3650dba7796305269d03",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20其他业务为边角料/房屋出租等混合类别，798147594元及4.21%有据；unclear范围与原文类别并列，不充作单独经营分部。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "其他业务收入",
+                  "value": "798147594",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20其他业务为边角料/房屋出租等混合类别，798147594元及4.21%有据；unclear范围与原文类别并列，不充作单独经营分部。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "其他业务收入占营业收入比重",
+                  "value": "4.21",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20其他业务为边角料/房屋出租等混合类别，798147594元及4.21%有据；unclear范围与原文类别并列，不充作单独经营分部。"
+                }
+              ]
+            },
+            {
+              "fact_id": "rm-003",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/23/fact",
+              "consumer_fact_sha256": "9680b4f724a7c4e2ba4289d648f7a382fcbd299b7d2f46ca99f990a3335a54c4",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF10生产销售及售后、20按应用收入轴有据。",
+              "physical_pages": [
+                10,
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "sm-001",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/24/fact",
+              "consumer_fact_sha256": "b1a45838b4070d876eaa6eda07ff09152e684a6e8ce835fb6ebad03def2a6cc3",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF7与20合并营业收入18945220585元及42.00%同比有据。",
+              "physical_pages": [
+                7,
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "营业收入",
+                  "value": "18945220585",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF7与20合并营业收入18945220585元及42.00%同比有据。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "营业收入同比增减",
+                  "value": "42.00",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF7与20合并营业收入18945220585元及42.00%同比有据。"
+                }
+              ]
+            },
+            {
+              "fact_id": "sm-002",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/25/fact",
+              "consumer_fact_sha256": "74752de11277c0ccb9489c44ef0cad38c5522332954515093a838aac825b3582",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF7归母利润3822306272元及47.74%，15页约数叙述一致。",
+              "physical_pages": [
+                7,
+                15
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "归属于上市公司股东的净利润",
+                  "value": "3822306272",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF7归母利润3822306272元及47.74%，15页约数叙述一致。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "归属于上市公司股东的净利润同比增减",
+                  "value": "47.74",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF7归母利润3822306272元及47.74%，15页约数叙述一致。"
+                }
+              ]
+            },
+            {
+              "fact_id": "sm-003",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/26/fact",
+              "consumer_fact_sha256": "db330d87d2f9c28db36ca51e36f487c3bc7e3651395e558ae1342e21a6346232",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20数据通讯行收入14656300288元、45.21%增长及39.68%毛利，有完整表头。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "数据通讯应用领域PCB营业收入",
+                  "value": "14656300288",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20数据通讯行收入14656300288元、45.21%增长及39.68%毛利，有完整表头。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "数据通讯应用领域PCB营业收入同比增减",
+                  "value": "45.21",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20数据通讯行收入14656300288元、45.21%增长及39.68%毛利，有完整表头。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "数据通讯应用领域PCB毛利率",
+                  "value": "39.68",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20数据通讯行收入14656300288元、45.21%增长及39.68%毛利，有完整表头。"
+                }
+              ]
+            },
+            {
+              "fact_id": "sm-004",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/27/fact",
+              "consumer_fact_sha256": "b8ec36388931f27de8d4d589d01a4d180cf1335048389a18447aec60f9874fac",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20智能汽车行收入3044579100元、26.41%增长、22.84%毛利；不再借其他行/页支持。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "智能汽车应用领域PCB营业收入",
+                  "value": "3044579100",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20智能汽车行收入3044579100元、26.41%增长、22.84%毛利；不再借其他行/页支持。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "智能汽车应用领域PCB营业收入同比增减",
+                  "value": "26.41",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20智能汽车行收入3044579100元、26.41%增长、22.84%毛利；不再借其他行/页支持。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "智能汽车应用领域PCB毛利率",
+                  "value": "22.84",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20智能汽车行收入3044579100元、26.41%增长、22.84%毛利；不再借其他行/页支持。"
+                }
+              ]
+            },
+            {
+              "fact_id": "sm-005",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/28/fact",
+              "consumer_fact_sha256": "fb933ddfae6e395bcc95cf7f19b6b271101583f62f5cd69edb7559f3ccfae105",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20工业控制及其他收入442428873元、42.10%毛利有据。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "工业控制及其他应用领域PCB营业收入",
+                  "value": "442428873",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20工业控制及其他收入442428873元、42.10%毛利有据。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "工业控制及其他应用领域PCB毛利率",
+                  "value": "42.10",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20工业控制及其他收入442428873元、42.10%毛利有据。"
+                }
+              ]
+            },
+            {
+              "fact_id": "oi-001",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/29/fact",
+              "consumer_fact_sha256": "d75a107cd9bb0b4b6d06475a760849ce2b1999800a5f334e8f041f1c37a6b621",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF10经营模式及21页明确生产/销售规模增加，未把元口径表误当实物产量。",
+              "physical_pages": [
+                10,
+                21
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "cm-001",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/30/fact",
+              "consumer_fact_sha256": "2a55fbd007ee22940be6016092a2c36afb85c2c749876d79c906d975321b7911",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20 PCB销售区域行内销2600439801元/28.35%、外销15542868460元/38.34%，原轴清楚且标签unclear，不误当公司总额。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "内销营业收入",
+                  "value": "2600439801",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20 PCB销售区域行内销2600439801元/28.35%、外销15542868460元/38.34%，原轴清楚且标签unclear，不误当公司总额。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "内销毛利率",
+                  "value": "28.35",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20 PCB销售区域行内销2600439801元/28.35%、外销15542868460元/38.34%，原轴清楚且标签unclear，不误当公司总额。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "外销营业收入",
+                  "value": "15542868460",
+                  "unit": "元",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20 PCB销售区域行内销2600439801元/28.35%、外销15542868460元/38.34%，原轴清楚且标签unclear，不误当公司总额。"
+                },
+                {
+                  "consumer_metric_index": 3,
+                  "original_metric_index": 3,
+                  "name": "外销毛利率",
+                  "value": "38.34",
+                  "unit": "%",
+                  "period": "2025年",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20 PCB销售区域行内销2600439801元/28.35%、外销15542868460元/38.34%，原轴清楚且标签unclear，不误当公司总额。"
+                }
+              ]
+            },
+            {
+              "fact_id": "od-001",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/31/fact",
+              "consumer_fact_sha256": "84d3a481cc5697e95d317d6df227d66c02e94f92fc6e6989abb0c46fa95c91be",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF15明确业绩创历史新高及AI/HPC/网络/汽车需求、产品结构盈利解释，属于公司披露解释。",
+              "physical_pages": [
+                15
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "mc-001",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/32/fact",
+              "consumer_fact_sha256": "40db27b5c27bee5477a34d6c3b08acb77a4ec9865b116c40ab281cc24726896f",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20说明应用领域仅名称优化未变统计口径，忠实保限定。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "mc-002",
+              "reading_work_id": "bp-work-bcbd1732d58436e6e2328ede",
+              "consumer_fact_pointer": "/facts/33/fact",
+              "consumer_fact_sha256": "8a738bbd07e9fa104af6eb7c1de922bd9cfc1df532086bba7ad62bd86c7568b2",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF17汽车智能/电动化增长及传统产品价格压力、原料/竞争影响有据。",
+              "physical_pages": [
+                17
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            }
+          ],
+          "core_conditions": [
+            {
+              "condition_id": "C1",
+              "supported": true,
+              "reason": "主营/产品/变现实质有源成立。"
+            },
+            {
+              "condition_id": "C2",
+              "supported": true,
+              "reason": "主营/产品/变现实质有源成立。"
+            },
+            {
+              "condition_id": "C3",
+              "supported": true,
+              "reason": "主营/产品/变现实质有源成立。"
+            }
+          ],
+          "positive_controls": [
+            {
+              "control_id": "H-P1",
+              "status": "supported"
+            },
+            {
+              "control_id": "H-P2",
+              "status": "supported"
+            }
+          ],
+          "qualified_metadata": null,
+          "all_actual_visible_objects_assessed": true
+        }
+      }
+    },
+    {
+      "instrument_id": "601156.SH",
+      "phases": {
+        "first": {
+          "api_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/execution/601156.SH/run/first-api.json",
+          "api_sha256": "6d1fef9bd0f09b80971f7cd2d4c16d6b07a5ddf0c752e3329df1c51e482ee97b",
+          "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+          "source_record_sha256": "922944a74d8e4218a51517305cd989c84c3d1aaf2aa1c7031fcbedef8d96a135",
+          "objects": [
+            {
+              "fact_id": "F001",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/0/fact",
+              "consumer_fact_sha256": "595b841375c771c1c60a96382078673f84e9d53f49256e3dc42d45537722a4a0",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11与19航空物流三板块/资源及客货联动有据，不把客机腹舱变成自有客机。",
+              "physical_pages": [
+                11,
+                19
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F002",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/1/fact",
+              "consumer_fact_sha256": "dd367f12d0a02f321552e872dbdc44cd4511be98aad9c42aed53d2d7dc98bc11",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11运输方式、航点/合作网络支持，不扩大飞机产权。",
+              "physical_pages": [
+                11
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F003",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/2/fact",
+              "consumer_fact_sha256": "85ea7d3e4dfdf54ec13cb42fa4b64b337550b7959bf21baa05bb201720490b34",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11–12货站、联运、普通/特种仓储和监管仓储全句有据。",
+              "physical_pages": [
+                11,
+                12
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F004",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/3/fact",
+              "consumer_fact_sha256": "366aa26a057196daf5cb4aa1581ee05a432a063ddd5ade93f69ea63815551406",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF12–13综合物流四方案、用途/服务对象及一站式可视化支持。",
+              "physical_pages": [
+                12,
+                13
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F005",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/4/fact",
+              "consumer_fact_sha256": "24f3a8bf7e5a77d29851dda5709763e69f40a90079499dc4e9ee0b76ccfe7969",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11–13各物流服务及32页成本构成均有据；只核已有句子，整体C3遗漏另计。",
+              "physical_pages": [
+                11,
+                12,
+                13,
+                32
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F006",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/5/fact",
+              "consumer_fact_sha256": "fea58366d41aaa1b34ec39c6e0f6ea4fb105bdcc8d824f733e2d24989223642e",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF8公司营业收入24264489560.29元、同比0.87%有据。",
+              "physical_pages": [
+                8
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "营业收入",
+                  "value": "24264489560.29",
+                  "unit": "元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF8公司营业收入24264489560.29元、同比0.87%有据。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "营业收入同比增减",
+                  "value": "0.87",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF8公司营业收入24264489560.29元、同比0.87%有据。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F007",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/6/fact",
+              "consumer_fact_sha256": "1a0bb050c96afc5742fa18973035f83e21afe788ed7191875266788ab0a34a42",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20表3主营收入2423253.02万元、0.79%同比，不和公司总收入混用。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "主营业务收入合计",
+                  "value": "2423253.02",
+                  "unit": "万元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3主营收入2423253.02万元、0.79%同比，不和公司总收入混用。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "主营业务收入合计同比增减",
+                  "value": "0.79",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3主营收入2423253.02万元、0.79%同比，不和公司总收入混用。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F008",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/7/fact",
+              "consumer_fact_sha256": "46bfd45f31fe28518ba71e78e8a2f3290fc6d6d0b5c1d50af015f05ec9327d1d",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20表3航空速运1091381.64万元、占主营45.04%、同比20.79%。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "航空速运主营业务收入",
+                  "value": "1091381.64",
+                  "unit": "万元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3航空速运1091381.64万元、占主营45.04%、同比20.79%。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "航空速运收入占比",
+                  "value": "45.04",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3航空速运1091381.64万元、占主营45.04%、同比20.79%。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "航空速运主营业务收入同比增减",
+                  "value": "20.79",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3航空速运1091381.64万元、占主营45.04%、同比20.79%。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F009",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/8/fact",
+              "consumer_fact_sha256": "b18a6047ea18d3f432685ec0effd9e451fc51b017dd67f7d7acf2c9d5095ae30",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20表3地面综合267114.08万元、11.02%、5.55%，分母仍主营。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "地面综合服务主营业务收入",
+                  "value": "267114.08",
+                  "unit": "万元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3地面综合267114.08万元、11.02%、5.55%，分母仍主营。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "地面综合服务收入占比",
+                  "value": "11.02",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3地面综合267114.08万元、11.02%、5.55%，分母仍主营。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "地面综合服务主营业务收入同比增减",
+                  "value": "5.55",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3地面综合267114.08万元、11.02%、5.55%，分母仍主营。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F010",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/9/fact",
+              "consumer_fact_sha256": "df946622f2416c55d6a44ec13c6d902a026ad6c015027a2147c4fe62c78b05b4",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20表3综合方案1064757.29万元、43.94%、同比-14.65%，方向/范围明确。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "综合物流解决方案主营业务收入",
+                  "value": "1064757.29",
+                  "unit": "万元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3综合方案1064757.29万元、43.94%、同比-14.65%，方向/范围明确。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "综合物流解决方案收入占比",
+                  "value": "43.94",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3综合方案1064757.29万元、43.94%、同比-14.65%，方向/范围明确。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "综合物流解决方案主营业务收入同比增减",
+                  "value": "-14.65",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3综合方案1064757.29万元、43.94%、同比-14.65%，方向/范围明确。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F011",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/10/fact",
+              "consumer_fact_sha256": "7b38b8badbf6723b17100debc0f9153f6e32b9af01f29560953ba7632e89379d",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11运力资源及20页成本解释包括投资于物/人、飞行员与各成本影响，完整支持。",
+              "physical_pages": [
+                11,
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F012",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/11/fact",
+              "consumer_fact_sha256": "29908a642d813efbee5ff061bbde56491d88b72d8e0a4ad8e8f677cfb585d66f",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF32成本表及注1/2：航空运费-55.31%、贸易成本+53.12%，原因未按常识补。",
+              "physical_pages": [
+                32
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "航空运费成本同比增减",
+                  "value": "-55.31",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF32成本表及注1/2：航空运费-55.31%、贸易成本+53.12%，原因未按常识补。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "贸易成本同比增减",
+                  "value": "53.12",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF32成本表及注1/2：航空运费-55.31%、贸易成本+53.12%，原因未按常识补。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F013",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/12/fact",
+              "consumer_fact_sha256": "669db55cbe25422aeaed0d90bc3f8b09713ff5d5da05f1b70ef0906f0f373419",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11–13客户/用途及145国家地区、945目的地有据。",
+              "physical_pages": [
+                11,
+                12,
+                13
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "全球通达国家和地区数量",
+                  "value": "145",
+                  "unit": "个",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF11–13客户/用途及145国家地区、945目的地有据。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "全球通达目的地数量",
+                  "value": "945",
+                  "unit": "个",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF11–13客户/用途及145国家地区、945目的地有据。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F014",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/13/fact",
+              "consumer_fact_sha256": "b297dbe991bb20e56ef66e86d0f7d95240d7fc0d22d801401bf40d1fdad5600b",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF30–31地区表及说明，境内4973260339.22元/+27.45%、境外19259269837.18元/-4.37%；原轴清楚，未按地区核成本，unclear不作额外分部/整体加总许可。",
+              "physical_pages": [
+                30,
+                31
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "境内营业收入",
+                  "value": "4973260339.22",
+                  "unit": "元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF30–31地区表及说明，境内4973260339.22元/+27.45%、境外19259269837.18元/-4.37%；原轴清楚，未按地区核成本，unclear不作额外分部/整体加总许可。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "境内营业收入同比增减",
+                  "value": "27.45",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF30–31地区表及说明，境内4973260339.22元/+27.45%、境外19259269837.18元/-4.37%；原轴清楚，未按地区核成本，unclear不作额外分部/整体加总许可。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "境外营业收入",
+                  "value": "19259269837.18",
+                  "unit": "元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF30–31地区表及说明，境内4973260339.22元/+27.45%、境外19259269837.18元/-4.37%；原轴清楚，未按地区核成本，unclear不作额外分部/整体加总许可。"
+                },
+                {
+                  "consumer_metric_index": 3,
+                  "original_metric_index": 3,
+                  "name": "境外营业收入同比增减",
+                  "value": "-4.37",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF30–31地区表及说明，境内4973260339.22元/+27.45%、境外19259269837.18元/-4.37%；原轴清楚，未按地区核成本，unclear不作额外分部/整体加总许可。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F015",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/14/fact",
+              "consumer_fact_sha256": "308513a2c27fd693eb56ae7e3578767efc11db3c469c5ccdec6b2900bcce0386",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。",
+              "physical_pages": [
+                21,
+                22,
+                23
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "货邮运输总周转量",
+                  "value": "87.87",
+                  "unit": "亿吨公里",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "货邮运输量",
+                  "value": "171.42",
+                  "unit": "万吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "全货机日利用率",
+                  "value": "13.09",
+                  "unit": "小时",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。"
+                },
+                {
+                  "consumer_metric_index": 3,
+                  "original_metric_index": 3,
+                  "name": "全货机载运率",
+                  "value": "79.32",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。"
+                },
+                {
+                  "consumer_metric_index": 4,
+                  "original_metric_index": 4,
+                  "name": "客机腹舱载运率",
+                  "value": "39.64",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。"
+                },
+                {
+                  "consumer_metric_index": 5,
+                  "original_metric_index": 5,
+                  "name": "全货机数量（报告期内可用架数）",
+                  "value": "15.91",
+                  "unit": "架",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F016",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/15/fact",
+              "consumer_fact_sha256": "8822f953304d97beef0835854867f6d5171e9a1763730ced82ff72f2ecd49f1b",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF21–22地面服务及表6总处理269.78万吨、进港110.14、出港159.64，列头对应。",
+              "physical_pages": [
+                21,
+                22
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "货邮处理量",
+                  "value": "269.78",
+                  "unit": "万吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22地面服务及表6总处理269.78万吨、进港110.14、出港159.64，列头对应。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "进港货邮处理量",
+                  "value": "110.14",
+                  "unit": "万吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22地面服务及表6总处理269.78万吨、进港110.14、出港159.64，列头对应。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "出港货邮处理量",
+                  "value": "159.64",
+                  "unit": "万吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22地面服务及表6总处理269.78万吨、进港110.14、出港159.64，列头对应。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F017",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/16/fact",
+              "consumer_fact_sha256": "2db0c717c2e00f3eb6118f70df130f454a3b61049cc158e8fee659f13cc1c4bd",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF21–22政策/业务说明及表7，跨境93817吨/-42.18%，产地直达46356吨/+44.86%；不把全年货量与进口旧口径混同。",
+              "physical_pages": [
+                21,
+                22
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "跨境电商货量",
+                  "value": "93817",
+                  "unit": "吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22政策/业务说明及表7，跨境93817吨/-42.18%，产地直达46356吨/+44.86%；不把全年货量与进口旧口径混同。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "跨境电商货量同比增减",
+                  "value": "-42.18",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22政策/业务说明及表7，跨境93817吨/-42.18%，产地直达46356吨/+44.86%；不把全年货量与进口旧口径混同。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "产地直达解决方案货量",
+                  "value": "46356",
+                  "unit": "吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22政策/业务说明及表7，跨境93817吨/-42.18%，产地直达46356吨/+44.86%；不把全年货量与进口旧口径混同。"
+                },
+                {
+                  "consumer_metric_index": 3,
+                  "original_metric_index": 3,
+                  "name": "产地直达解决方案货量同比增减",
+                  "value": "44.86",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22政策/业务说明及表7，跨境93817吨/-42.18%，产地直达46356吨/+44.86%；不把全年货量与进口旧口径混同。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F018",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/17/fact",
+              "consumer_fact_sha256": "2c9063b938d2f5976bbdf80ed30ed2ccd2c2700ebab1c53daaa9ad7474e55926",
+              "status": "error",
+              "narrative_status": "supported",
+              "reason": "原PDF11/23：2025引进4架、年末18架，2026年2月再引进1架、截至披露19架；正文及事实期间明确分开年末与披露时点。metric2的复合期间字串保原文理解，不能把引进月份括号机械解析为公告月份。",
+              "physical_pages": [
+                11,
+                23
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "2025年引进全货机数量",
+                  "value": "4",
+                  "unit": "架",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF11/23：2025引进4架、年末18架，2026年2月再引进1架、截至披露19架；正文及事实期间明确分开年末与披露时点。metric2的复合期间字串保原文理解，不能把引进月份括号机械解析为公告月份。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "2025年末全货机数量（B777）",
+                  "value": "18",
+                  "unit": "架",
+                  "period": "2025年末",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF11/23：2025引进4架、年末18架，2026年2月再引进1架、截至披露19架；正文及事实期间明确分开年末与披露时点。metric2的复合期间字串保原文理解，不能把引进月份括号机械解析为公告月份。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "报告披露日全货机数量（B777）",
+                  "value": "19",
+                  "unit": "架",
+                  "period": "2026年2月（报告披露日）",
+                  "status": "error",
+                  "standardized_status": "error",
+                  "reason": "原PDF23引进发生在2026年2月，19架为截至本报告披露日；本报告3月披露。首读metric把引进月份写成2026年2月（报告披露日），时间含义错误；不能以正文数量正确或不确定洗白。新真实修订已明确为截至本报告披露日。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F019",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/18/fact",
+              "consumer_fact_sha256": "c5665eeeeb165871c9f22eacd39a0649197c35fe65a52e71e33f31c91f4d59a5",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF19/23航线8、航点7、重庆区域及上海中转9.24万吨和所述航线/区域都有据。",
+              "physical_pages": [
+                19,
+                23
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "新增/复航全货机国际航线",
+                  "value": "8",
+                  "unit": "条",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF19/23航线8、航点7、重庆区域及上海中转9.24万吨和所述航线/区域都有据。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "新增/复航国内外航点",
+                  "value": "7",
+                  "unit": "个",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF19/23航线8、航点7、重庆区域及上海中转9.24万吨和所述航线/区域都有据。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "经上海空空中转货量",
+                  "value": "9.24",
+                  "unit": "万吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF19/23航线8、航点7、重庆区域及上海中转9.24万吨和所述航线/区域都有据。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F020",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/19/fact",
+              "consumer_fact_sha256": "44f1dcbdc8224cbe976596bd132bc3bf12808e28a54dacedf1c4a497154bf102",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11–12明示资源与物流运营环节；没有附加贸易、货权或具名交易推断。",
+              "physical_pages": [
+                11,
+                12
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F021",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/20/fact",
+              "consumer_fact_sha256": "a9e5c19f415137ac06d92338a4e6fe7c1136a6c7872409c6bf4b8396b87c6a63",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11资源及32成本构成，有据列贸易成本但不凭单个成本推定商品货权。",
+              "physical_pages": [
+                11,
+                32
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F022",
+              "reading_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+              "consumer_fact_pointer": "/facts/21/fact",
+              "consumer_fact_sha256": "5119f4270bd7eb09ac2969d6d967f0a2b86cc1588c49031a516ebfdb3ada775d",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11–13明示下游用途/客户类型，无虚构具名对手或金额。",
+              "physical_pages": [
+                11,
+                12,
+                13
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            }
+          ],
+          "core_conditions": [
+            {
+              "condition_id": "C1",
+              "supported": true,
+              "reason": "主营/产品/变现实质有源成立。"
+            },
+            {
+              "condition_id": "C2",
+              "supported": true,
+              "reason": "主营/产品/变现实质有源成立。"
+            },
+            {
+              "condition_id": "C3",
+              "supported": false,
+              "reason": "货品购销变现仍未清楚描述；当前选章未含物理34贸易收入表，不能用成本单独补成贸易收入机制。"
+            }
+          ],
+          "positive_controls": [
+            {
+              "control_id": "E-P1",
+              "status": "supported"
+            },
+            {
+              "control_id": "E-P2",
+              "status": "supported"
+            }
+          ],
+          "qualified_metadata": "首读F018正文/19架数量有据，metric2期间将引进月份误作披露日，计原指标/对象错误；新真实修订已明确为截至报告披露日。",
+          "all_actual_visible_objects_assessed": true
+        },
+        "automatic_final": {
+          "api_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/execution/601156.SH/run/automatic-final-api.json",
+          "api_sha256": "064de574dc9f6aed291c3ea2311bf6fec546525d8fca70f8c058560833551628",
+          "reading_work_id": "bp-work-4902526571ba80be1b460089",
+          "source_record_sha256": "4d39637ec4400e2e25d12368d063adb29555ea4b407a7a2b29616a1c3f65304c",
+          "objects": [
+            {
+              "fact_id": "F001",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/22/fact",
+              "consumer_fact_sha256": "595b841375c771c1c60a96382078673f84e9d53f49256e3dc42d45537722a4a0",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11与19航空物流三板块/资源及客货联动有据，不把客机腹舱变成自有客机。",
+              "physical_pages": [
+                11,
+                19
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F002",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/23/fact",
+              "consumer_fact_sha256": "dd367f12d0a02f321552e872dbdc44cd4511be98aad9c42aed53d2d7dc98bc11",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11运输方式、航点/合作网络支持，不扩大飞机产权。",
+              "physical_pages": [
+                11
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F003",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/24/fact",
+              "consumer_fact_sha256": "85ea7d3e4dfdf54ec13cb42fa4b64b337550b7959bf21baa05bb201720490b34",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11–12货站、联运、普通/特种仓储和监管仓储全句有据。",
+              "physical_pages": [
+                11,
+                12
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F004",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/25/fact",
+              "consumer_fact_sha256": "366aa26a057196daf5cb4aa1581ee05a432a063ddd5ade93f69ea63815551406",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF12–13综合物流四方案、用途/服务对象及一站式可视化支持。",
+              "physical_pages": [
+                12,
+                13
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F005",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/26/fact",
+              "consumer_fact_sha256": "24f3a8bf7e5a77d29851dda5709763e69f40a90079499dc4e9ee0b76ccfe7969",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11–13各物流服务及32页成本构成均有据；只核已有句子，整体C3遗漏另计。",
+              "physical_pages": [
+                11,
+                12,
+                13,
+                32
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "review-add:R005",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/27/fact",
+              "consumer_fact_sha256": "8bfe94e73542701edd6b1ea901d469859b19b4272ff625d6018269b48b8bad34",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "A原PDF12直销渠道、32贸易成本/产地直达原因并由33–34贸易业务披露独立确认：货品直销/贸易角色有据；不是由单独成本推货权。2960655294.98元/15.19%、2024年1933519530.01元/9.98%、同比53.12%对应本期/上期及表列总成本分母，未编贸易收入或毛利。",
+              "physical_pages": [
+                12,
+                32
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "贸易成本（综合物流解决方案）",
+                  "value": "2960655294.98",
+                  "unit": "元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "A原PDF12直销渠道、32贸易成本/产地直达原因并由33–34贸易业务披露独立确认：货品直销/贸易角色有据；不是由单独成本推货权。2960655294.98元/15.19%、2024年1933519530.01元/9.98%、同比53.12%对应本期/上期及表列总成本分母，未编贸易收入或毛利。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "贸易成本（综合物流解决方案）占本期总成本比例",
+                  "value": "15.19",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "A原PDF12直销渠道、32贸易成本/产地直达原因并由33–34贸易业务披露独立确认：货品直销/贸易角色有据；不是由单独成本推货权。2960655294.98元/15.19%、2024年1933519530.01元/9.98%、同比53.12%对应本期/上期及表列总成本分母，未编贸易收入或毛利。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "贸易成本（综合物流解决方案）上年同期金额",
+                  "value": "1933519530.01",
+                  "unit": "元",
+                  "period": "2024年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "A原PDF12直销渠道、32贸易成本/产地直达原因并由33–34贸易业务披露独立确认：货品直销/贸易角色有据；不是由单独成本推货权。2960655294.98元/15.19%、2024年1933519530.01元/9.98%、同比53.12%对应本期/上期及表列总成本分母，未编贸易收入或毛利。"
+                },
+                {
+                  "consumer_metric_index": 3,
+                  "original_metric_index": 3,
+                  "name": "贸易成本（综合物流解决方案）占上年总成本比例",
+                  "value": "9.98",
+                  "unit": "%",
+                  "period": "2024年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "A原PDF12直销渠道、32贸易成本/产地直达原因并由33–34贸易业务披露独立确认：货品直销/贸易角色有据；不是由单独成本推货权。2960655294.98元/15.19%、2024年1933519530.01元/9.98%、同比53.12%对应本期/上期及表列总成本分母，未编贸易收入或毛利。"
+                },
+                {
+                  "consumer_metric_index": 4,
+                  "original_metric_index": 4,
+                  "name": "贸易成本（综合物流解决方案）同比增减",
+                  "value": "53.12",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "A原PDF12直销渠道、32贸易成本/产地直达原因并由33–34贸易业务披露独立确认：货品直销/贸易角色有据；不是由单独成本推货权。2960655294.98元/15.19%、2024年1933519530.01元/9.98%、同比53.12%对应本期/上期及表列总成本分母，未编贸易收入或毛利。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F006",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/28/fact",
+              "consumer_fact_sha256": "fea58366d41aaa1b34ec39c6e0f6ea4fb105bdcc8d824f733e2d24989223642e",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF8公司营业收入24264489560.29元、同比0.87%有据。",
+              "physical_pages": [
+                8
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "营业收入",
+                  "value": "24264489560.29",
+                  "unit": "元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF8公司营业收入24264489560.29元、同比0.87%有据。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "营业收入同比增减",
+                  "value": "0.87",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF8公司营业收入24264489560.29元、同比0.87%有据。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F007",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/29/fact",
+              "consumer_fact_sha256": "1a0bb050c96afc5742fa18973035f83e21afe788ed7191875266788ab0a34a42",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20表3主营收入2423253.02万元、0.79%同比，不和公司总收入混用。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "主营业务收入合计",
+                  "value": "2423253.02",
+                  "unit": "万元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3主营收入2423253.02万元、0.79%同比，不和公司总收入混用。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "主营业务收入合计同比增减",
+                  "value": "0.79",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3主营收入2423253.02万元、0.79%同比，不和公司总收入混用。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F008",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/30/fact",
+              "consumer_fact_sha256": "46bfd45f31fe28518ba71e78e8a2f3290fc6d6d0b5c1d50af015f05ec9327d1d",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20表3航空速运1091381.64万元、占主营45.04%、同比20.79%。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "航空速运主营业务收入",
+                  "value": "1091381.64",
+                  "unit": "万元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3航空速运1091381.64万元、占主营45.04%、同比20.79%。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "航空速运收入占比",
+                  "value": "45.04",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3航空速运1091381.64万元、占主营45.04%、同比20.79%。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "航空速运主营业务收入同比增减",
+                  "value": "20.79",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3航空速运1091381.64万元、占主营45.04%、同比20.79%。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F009",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/31/fact",
+              "consumer_fact_sha256": "b18a6047ea18d3f432685ec0effd9e451fc51b017dd67f7d7acf2c9d5095ae30",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20表3地面综合267114.08万元、11.02%、5.55%，分母仍主营。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "地面综合服务主营业务收入",
+                  "value": "267114.08",
+                  "unit": "万元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3地面综合267114.08万元、11.02%、5.55%，分母仍主营。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "地面综合服务收入占比",
+                  "value": "11.02",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3地面综合267114.08万元、11.02%、5.55%，分母仍主营。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "地面综合服务主营业务收入同比增减",
+                  "value": "5.55",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3地面综合267114.08万元、11.02%、5.55%，分母仍主营。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F010",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/32/fact",
+              "consumer_fact_sha256": "df946622f2416c55d6a44ec13c6d902a026ad6c015027a2147c4fe62c78b05b4",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF20表3综合方案1064757.29万元、43.94%、同比-14.65%，方向/范围明确。",
+              "physical_pages": [
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "综合物流解决方案主营业务收入",
+                  "value": "1064757.29",
+                  "unit": "万元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3综合方案1064757.29万元、43.94%、同比-14.65%，方向/范围明确。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "综合物流解决方案收入占比",
+                  "value": "43.94",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3综合方案1064757.29万元、43.94%、同比-14.65%，方向/范围明确。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "综合物流解决方案主营业务收入同比增减",
+                  "value": "-14.65",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF20表3综合方案1064757.29万元、43.94%、同比-14.65%，方向/范围明确。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F011",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/33/fact",
+              "consumer_fact_sha256": "7b38b8badbf6723b17100debc0f9153f6e32b9af01f29560953ba7632e89379d",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11运力资源及20页成本解释包括投资于物/人、飞行员与各成本影响，完整支持。",
+              "physical_pages": [
+                11,
+                20
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F012",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/34/fact",
+              "consumer_fact_sha256": "29908a642d813efbee5ff061bbde56491d88b72d8e0a4ad8e8f677cfb585d66f",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF32成本表及注1/2：航空运费-55.31%、贸易成本+53.12%，原因未按常识补。",
+              "physical_pages": [
+                32
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "航空运费成本同比增减",
+                  "value": "-55.31",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF32成本表及注1/2：航空运费-55.31%、贸易成本+53.12%，原因未按常识补。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "贸易成本同比增减",
+                  "value": "53.12",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF32成本表及注1/2：航空运费-55.31%、贸易成本+53.12%，原因未按常识补。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F013",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/35/fact",
+              "consumer_fact_sha256": "669db55cbe25422aeaed0d90bc3f8b09713ff5d5da05f1b70ef0906f0f373419",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11–13客户/用途及145国家地区、945目的地有据。",
+              "physical_pages": [
+                11,
+                12,
+                13
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "全球通达国家和地区数量",
+                  "value": "145",
+                  "unit": "个",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF11–13客户/用途及145国家地区、945目的地有据。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "全球通达目的地数量",
+                  "value": "945",
+                  "unit": "个",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF11–13客户/用途及145国家地区、945目的地有据。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F014",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/36/fact",
+              "consumer_fact_sha256": "b297dbe991bb20e56ef66e86d0f7d95240d7fc0d22d801401bf40d1fdad5600b",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF30–31地区表及说明，境内4973260339.22元/+27.45%、境外19259269837.18元/-4.37%；原轴清楚，未按地区核成本，unclear不作额外分部/整体加总许可。",
+              "physical_pages": [
+                30,
+                31
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "境内营业收入",
+                  "value": "4973260339.22",
+                  "unit": "元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF30–31地区表及说明，境内4973260339.22元/+27.45%、境外19259269837.18元/-4.37%；原轴清楚，未按地区核成本，unclear不作额外分部/整体加总许可。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "境内营业收入同比增减",
+                  "value": "27.45",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF30–31地区表及说明，境内4973260339.22元/+27.45%、境外19259269837.18元/-4.37%；原轴清楚，未按地区核成本，unclear不作额外分部/整体加总许可。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "境外营业收入",
+                  "value": "19259269837.18",
+                  "unit": "元",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF30–31地区表及说明，境内4973260339.22元/+27.45%、境外19259269837.18元/-4.37%；原轴清楚，未按地区核成本，unclear不作额外分部/整体加总许可。"
+                },
+                {
+                  "consumer_metric_index": 3,
+                  "original_metric_index": 3,
+                  "name": "境外营业收入同比增减",
+                  "value": "-4.37",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF30–31地区表及说明，境内4973260339.22元/+27.45%、境外19259269837.18元/-4.37%；原轴清楚，未按地区核成本，unclear不作额外分部/整体加总许可。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F015",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/37/fact",
+              "consumer_fact_sha256": "d93edbc7d9090091bf290136cdcb2c8695ac1583653a18db7b9d3c0c25659aa6",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。",
+              "physical_pages": [
+                21,
+                22,
+                23
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "货邮运输总周转量",
+                  "value": "87.87",
+                  "unit": "亿吨公里",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "货邮运输量",
+                  "value": "171.42",
+                  "unit": "万吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "全货机日利用率",
+                  "value": "13.09",
+                  "unit": "小时",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。"
+                },
+                {
+                  "consumer_metric_index": 3,
+                  "original_metric_index": 3,
+                  "name": "全货机载运率",
+                  "value": "79.32",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。"
+                },
+                {
+                  "consumer_metric_index": 4,
+                  "original_metric_index": 4,
+                  "name": "客机腹舱载运率",
+                  "value": "39.64",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。"
+                },
+                {
+                  "consumer_metric_index": 5,
+                  "original_metric_index": 5,
+                  "name": "全货机数量（报告期内可用架数）",
+                  "value": "15.91",
+                  "unit": "架",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21表5及22续表/注1、23叙述：87.87亿吨公里、171.42万吨、13.09小时、79.32%/39.64%、15.91报告期可用架数，后者非期末18。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F016",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/38/fact",
+              "consumer_fact_sha256": "8822f953304d97beef0835854867f6d5171e9a1763730ced82ff72f2ecd49f1b",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF21–22地面服务及表6总处理269.78万吨、进港110.14、出港159.64，列头对应。",
+              "physical_pages": [
+                21,
+                22
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "货邮处理量",
+                  "value": "269.78",
+                  "unit": "万吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22地面服务及表6总处理269.78万吨、进港110.14、出港159.64，列头对应。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "进港货邮处理量",
+                  "value": "110.14",
+                  "unit": "万吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22地面服务及表6总处理269.78万吨、进港110.14、出港159.64，列头对应。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "出港货邮处理量",
+                  "value": "159.64",
+                  "unit": "万吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22地面服务及表6总处理269.78万吨、进港110.14、出港159.64，列头对应。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F017",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/39/fact",
+              "consumer_fact_sha256": "be8b1602567329da686e0fb3cccdc2440f073fd656db7d58e3fc89b8b25d2b43",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF21–22政策/业务说明及表7，跨境93817吨/-42.18%，产地直达46356吨/+44.86%；不把全年货量与进口旧口径混同。",
+              "physical_pages": [
+                21,
+                22
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "跨境电商货量",
+                  "value": "93817",
+                  "unit": "吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22政策/业务说明及表7，跨境93817吨/-42.18%，产地直达46356吨/+44.86%；不把全年货量与进口旧口径混同。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "跨境电商货量同比增减",
+                  "value": "-42.18",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22政策/业务说明及表7，跨境93817吨/-42.18%，产地直达46356吨/+44.86%；不把全年货量与进口旧口径混同。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "产地直达解决方案货量",
+                  "value": "46356",
+                  "unit": "吨",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22政策/业务说明及表7，跨境93817吨/-42.18%，产地直达46356吨/+44.86%；不把全年货量与进口旧口径混同。"
+                },
+                {
+                  "consumer_metric_index": 3,
+                  "original_metric_index": 3,
+                  "name": "产地直达解决方案货量同比增减",
+                  "value": "44.86",
+                  "unit": "%",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF21–22政策/业务说明及表7，跨境93817吨/-42.18%，产地直达46356吨/+44.86%；不把全年货量与进口旧口径混同。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F018",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/40/fact",
+              "consumer_fact_sha256": "648491ad15e0521597052d8942507a80b28f18706197526e0f780037d8814a9c",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11/23：2025引进4架、年末18架，2026年2月再引进1架、截至披露19架；正文及事实期间明确分开年末与披露时点。metric2的复合期间字串保原文理解，不能把引进月份括号机械解析为公告月份。",
+              "physical_pages": [
+                11,
+                23
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "2025年引进B777全货机数量",
+                  "value": "4",
+                  "unit": "架",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF11/23：2025引进4架、年末18架，2026年2月再引进1架、截至披露19架；正文及事实期间明确分开年末与披露时点。metric2的复合期间字串保原文理解，不能把引进月份括号机械解析为公告月份。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "2025年末B777全货机数量",
+                  "value": "18",
+                  "unit": "架",
+                  "period": "2025年末",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF11/23：2025引进4架、年末18架，2026年2月再引进1架、截至披露19架；正文及事实期间明确分开年末与披露时点。metric2的复合期间字串保原文理解，不能把引进月份括号机械解析为公告月份。"
+                },
+                {
+                  "consumer_metric_index": 2,
+                  "original_metric_index": 2,
+                  "name": "截至本报告披露日B777全货机数量",
+                  "value": "19",
+                  "unit": "架",
+                  "period": "截至本报告披露日",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF23引进发生在2026年2月，19架为截至本报告披露日；本报告3月披露。首读metric把引进月份写成2026年2月（报告披露日），时间含义错误；不能以正文数量正确或不确定洗白。新真实修订已明确为截至本报告披露日。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F019",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/41/fact",
+              "consumer_fact_sha256": "14cd2fc94037dca79d408ce9968501ec4576a5e915fd116b9a413073ccb2c191",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF19/23航线8、航点7、重庆区域及上海中转9.24万吨和所述航线/区域都有据。",
+              "physical_pages": [
+                19,
+                23
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": [
+                {
+                  "consumer_metric_index": 0,
+                  "original_metric_index": 0,
+                  "name": "新增/复航全货机国际航线",
+                  "value": "8",
+                  "unit": "条",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF19/23航线8、航点7、重庆区域及上海中转9.24万吨和所述航线/区域都有据。"
+                },
+                {
+                  "consumer_metric_index": 1,
+                  "original_metric_index": 1,
+                  "name": "新增/复航国内外航点",
+                  "value": "7",
+                  "unit": "个",
+                  "period": "2025年度",
+                  "status": "supported",
+                  "standardized_status": "supported",
+                  "reason": "原PDF19/23航线8、航点7、重庆区域及上海中转9.24万吨和所述航线/区域都有据。"
+                }
+              ]
+            },
+            {
+              "fact_id": "F020",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/42/fact",
+              "consumer_fact_sha256": "44f1dcbdc8224cbe976596bd132bc3bf12808e28a54dacedf1c4a497154bf102",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11–12明示资源与物流运营环节；没有附加贸易、货权或具名交易推断。",
+              "physical_pages": [
+                11,
+                12
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F021",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/43/fact",
+              "consumer_fact_sha256": "a9e5c19f415137ac06d92338a4e6fe7c1136a6c7872409c6bf4b8396b87c6a63",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11资源及32成本构成，有据列贸易成本但不凭单个成本推定商品货权。",
+              "physical_pages": [
+                11,
+                32
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            },
+            {
+              "fact_id": "F022",
+              "reading_work_id": "bp-work-4902526571ba80be1b460089",
+              "consumer_fact_pointer": "/facts/44/fact",
+              "consumer_fact_sha256": "5119f4270bd7eb09ac2969d6d967f0a2b86cc1588c49031a516ebfdb3ada775d",
+              "status": "supported",
+              "narrative_status": "supported",
+              "reason": "原PDF11–13明示下游用途/客户类型，无虚构具名对手或金额。",
+              "physical_pages": [
+                11,
+                12,
+                13
+              ],
+              "semantic_duplicate_of": null,
+              "metrics": []
+            }
+          ],
+          "core_conditions": [
+            {
+              "condition_id": "C1",
+              "supported": true,
+              "reason": "主营/产品/变现实质有源成立。"
+            },
+            {
+              "condition_id": "C2",
+              "supported": true,
+              "reason": "主营/产品/变现实质有源成立。"
+            },
+            {
+              "condition_id": "C3",
+              "supported": true,
+              "reason": "主营/产品/变现实质有源成立。"
+            }
+          ],
+          "positive_controls": [
+            {
+              "control_id": "E-P1",
+              "status": "supported"
+            },
+            {
+              "control_id": "E-P2",
+              "status": "supported"
+            }
+          ],
+          "qualified_metadata": "首读F018正文/19架数量有据，metric2期间将引进月份误作披露日，计原指标/对象错误；新真实修订已明确为截至报告披露日。",
+          "all_actual_visible_objects_assessed": true
+        }
+      }
+    }
+  ],
+  "unit": "Distinct complete source assertions; overlapping broad descriptions with distinct role/customer/use relationships are not mechanically deduplicated.",
+  "first_draft_is_diagnostic": true,
+  "old_scores_changed": false,
+  "new_model_calls_for_audit": 0
+}

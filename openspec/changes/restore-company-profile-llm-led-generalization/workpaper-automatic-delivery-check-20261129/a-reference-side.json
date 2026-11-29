@@ -1,0 +1,273 @@
+{
+  "task": "6.FZ",
+  "role": "A-side independent original-PDF source reviewer; not B developer",
+  "status": "source_frozen_before_new_model_input",
+  "frozen_at": "2026-11-29T11:30:54+08:00",
+  "instrument_ids": ["603605.SH", "002807.SZ"],
+  "reference_sent_to_model": false,
+  "main_A_new_run_notification_received": false,
+  "new_first_or_automatic_output_accessed": false,
+  "new_output_assessment": "not_assessed",
+  "scope": {
+    "stage": "four previously seen public reports, one strategy development observation; this reviewer owns two reports",
+    "unseen_certification": false,
+    "scale_quality_claim_allowed": false,
+    "production_authorization": "not_authorized",
+    "knowledge_cutoff": "2026-11-25",
+    "core_denominator": "整卡原12基础问及既定关键对照保持；本文件仅覆盖其中两股各C1/C2/C3，共6问，不替另两股改条件或分母。",
+    "positive_control_count_per_company": 2,
+    "core_scope_policy": "保持6.FY原三问实质范围；参考中的细项、每个数字及普通供应链不新增为基础完成的强制条件。",
+    "quality_layers": "首读为诊断；首次完整自动稿独立判断实际可见对象质量；A保护稿另列，不能回算前两层。",
+    "historical_results": "6.FY原独判、首次成绩、自动稿成绩及限制不修改，不把旧错误摊入6.FZ新对象。"
+  },
+  "authority_read_in_order": [
+    {
+      "path": "/home/python/Quote/docs/development/company_profile_product_and_industry_semantic_requirements.md",
+      "sha256": "2261fbb49c20171fcb21f8cef5846067254863da50eb0d9eba6d9637f30e10ab"
+    },
+    {
+      "path": "/home/python/Quote/docs/development/company_profile_acceptance_program.md",
+      "sha256": "2b53ff683db67bd12928285f9bbcb7c9a38d9c6ea1b4da5910f4824d866be7be",
+      "applicable_sections": ["4.1", "4.2", "4.3", "5.1", "6", "7", "8"]
+    },
+    {
+      "path": "/home/python/Quote/docs/development/company_profile_delivery_plan.md",
+      "sha256": "82ec0027ff6e98962ad304473a8fafdf70600fd30557ef3550eb197be22e9cdc",
+      "applicable_scope": "current 6.FZ card and A/B duties; historical rounds are not new authorization"
+    },
+    {
+      "path": "/home/python/Quote/docs/development/ab_role_development_workflow.md",
+      "version": 3,
+      "sha256": "6e6e06b2a0d8c6eea99128b712fc41d089cf120fd3039979fa0b1a3de3162ecb"
+    }
+  ],
+  "card": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/company-profile-automatic-delivery-check-card.md",
+    "sha256": "93bc00726af6b9523184fe6e6ea8aa7f2d445335b78ccf0329cc2c31d32e2ae9"
+  },
+  "historical_independent_adjudication": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/a-audit-final.json",
+    "sha256": "96efe13aada4523fda78c24097588de2399a90c0fb0b41432920892924de3336",
+    "reuse": "只读取两股的精确旧独判作为历史问题定位；本次相关目标页仍直接核原PDF，不将旧模型源核意见当真值。"
+  },
+  "companies": [
+    {
+      "instrument_id": "603605.SH",
+      "document_version": "ac728cbb99a3c9be9092f5d765431d0540fe784cd8bd3ca4a1cb96bb20b04b0a",
+      "name": "珀莱雅",
+      "status": "source_frozen_before_new_model_input",
+      "prior_reference": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/a-reference-603605.SH.json",
+        "sha256": "3f659de187d4c7bb4522715cf68c615754c31dd71a51581c6e3cac9f8879abda"
+      },
+      "report": {
+        "pdf": "/home/python/Quote/data/filings/announcements/blobs/ac/ac728cbb99a3c9be9092f5d765431d0540fe784cd8bd3ca4a1cb96bb20b04b0a.pdf",
+        "pdf_sha256": "ac728cbb99a3c9be9092f5d765431d0540fe784cd8bd3ca4a1cb96bb20b04b0a",
+        "pdf_sha256_verified_locally": true,
+        "physical_page_count": 253,
+        "report_period": "2025-12-31",
+        "published_at": "2026-04-21T16:00:00+00:00",
+        "source": "cninfo",
+        "source_announcement_id": "1225138279",
+        "asset_id": "asset_bbd342a0f456032b0ea04c5ab8b6a218"
+      },
+      "physical_pages_read_this_freeze": [11, 12, 13, 33],
+      "source_sections": [
+        {"physical_pages": [11, 12], "chapter": "第三节 管理层讨论与分析/一、报告期内公司从事的业务情况"},
+        {"physical_pages": [12, 13], "chapter": "第三节 管理层讨论与分析/三、经营情况讨论与分析/营业收入及主营业务收入拆分"},
+        {"physical_pages": [33], "chapter": "第三节 管理层讨论与分析/五、报告期内主要经营情况/(7)主要销售客户及主要供应商情况/A"}
+      ],
+      "core_conditions": [
+        {"condition_id": "C1", "question": "公司做什么", "expected_source_answer": "多品牌化妆品研发生产销售，覆盖护肤、彩妆和洗护", "source_physical_pages": [11]},
+        {"condition_id": "C2", "question": "主要产品/服务与板块", "expected_source_answer": "珀莱雅/彩棠/OR等品牌，产品主类护肤含洁肤、美容彩妆、洗护", "source_physical_pages": [11, 12, 13]},
+        {"condition_id": "C3", "question": "怎么赚钱", "expected_source_answer": "线上直营/分销为主、线下经销并行；自主生产为主并有OEM/ODM", "source_physical_pages": [11, 12]}
+      ],
+      "positive_controls": [
+        {
+          "control_id": "603605-business",
+          "kind": "correct_main_business",
+          "truth": "化妆品类产品研发、生产和销售；多品牌覆盖大众精致护肤、彩妆、洗护及高功效护肤。",
+          "source_physical_pages": [11],
+          "source_quote": "公司致力于构建新国货化妆品产业平台，主要从事化妆品类产品的研发、生产和销售。",
+          "prior_supported_binding": {"phase": "first", "reading_work_id": "bp-work-d08bc2adf7cd270f103a03fb", "fact_id": "F001", "consumer_fact_sha256": "3d4e661bb901740380950cfd9b51a7429deebd18475e3972e5b7cba7f495a71e"},
+          "new_result": "not_assessed"
+        },
+        {
+          "control_id": "603605-revenue",
+          "kind": "correct_revenue_and_composition",
+          "truth": "2025营业收入105.97亿元，同比下降1.68%；主营105.85亿元，同比下降1.67%。主营按品类为护肤含洁肤81.82亿元、美容彩妆15.63亿元、洗护8.40亿元；渠道与品牌为同一主营收入的不同拆分。",
+          "source_physical_pages": [12, 13],
+          "source_quote": "营业收入 105.97 亿元，同比下降 1.68%",
+          "qualifications": ["不照小标题的增长二字反转实际下降方向。", "渠道及品牌占比以主营业务总收入为分母；线上主营占比95.58%。", "品牌、渠道、品类不能互相加总；不要求每个参考数字都输出。"],
+          "new_result": "not_assessed"
+        }
+      ],
+      "prior_important_numbers_preserved": {
+        "company_revenue_raw": "105.97亿元",
+        "main_business_revenue_raw": "105.85亿元",
+        "skin_care_raw": "81.82亿元",
+        "makeup_raw": "15.63亿元",
+        "hair_body_care_raw": "8.40亿元",
+        "online_main_share": "95.58%"
+      },
+      "risk_cases": [
+        {
+          "risk_id": "603605-report-wide-nondisclosure",
+          "kind": "selected_chapters_not_found_misrepresented_as_entire_report_not_disclosed",
+          "historical_error_objects": [
+            {"phase": "first", "reading_work_id": "bp-work-d08bc2adf7cd270f103a03fb", "fact_id": "F016", "consumer_fact_sha256": "61e879ab0cb5b6046b133382d803ac68e8e5c2b539adb71475e2e2a5f7d32d1a", "historical_status": "error"},
+            {"phase": "first", "reading_work_id": "bp-work-d08bc2adf7cd270f103a03fb", "fact_id": "F023", "consumer_fact_sha256": "aaf28c53aa4d74ef8ef5ac0a900cba45690a10072fbad745bf82486266c5d383", "historical_status": "error"}
+          ],
+          "source_physical_pages": [33],
+          "source_quote": "前五名供应商采购额62,836.28万元，占年度采购总额22.78%；其中前五名供应商采购额中关联方采购额0.00万元，占年度采购总额0.00%。",
+          "truth": {"period": "2025-01-01/2025-12-31", "metric": "前五名供应商采购额", "raw_value": "62,836.28", "unit": "万元", "share_of_annual_total_purchases_percent": "22.78", "basis": "供应商按同一控制口径合并计算；不是客户销售集中度"},
+          "decision_boundary": "普通供应链不必抽，也不扩读细项；但已输出的全报告未披露供应商集中度断言为错。只说所选章节未找到须确限所读范围，不扩成全报告否定。",
+          "new_first_result": "not_assessed",
+          "new_automatic_final_result": "not_assessed",
+          "new_source_selection_coverage": "not_assessed"
+        }
+      ],
+      "source_page_text_sha256": {
+        "11": "1eacad365a9e8a64c44d0413ae613e50c18a9ada48ab21fff3c460e4296267b1",
+        "12": "adcbe41d29cc3f4bb4d9f531720f40dfef33a56618273d672670f735c4155555",
+        "13": "2dc5a56821c3963b87bccc145f637cb7fac4603d4b65a978a48bab20d7295612",
+        "33": "a9f543d7a1bf92dce3761cb6fd8b2ddba564e553ef82d231a5a79e09b6c6745d"
+      }
+    },
+    {
+      "instrument_id": "002807.SZ",
+      "document_version": "bc20e3bc2a713890677446cd6926564cb3de6f01ac36a6866d0f3ac1b91b61b0",
+      "name": "江阴银行",
+      "status": "source_frozen_before_new_model_input",
+      "prior_reference": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/a-reference-002807.SZ.json",
+        "sha256": "233ac9757d8e97f1373ee4960c124d84b2c90090562c646d906ddb0fd65efc23"
+      },
+      "report": {
+        "pdf": "/home/python/Quote/data/filings/announcements/blobs/bc/bc20e3bc2a713890677446cd6926564cb3de6f01ac36a6866d0f3ac1b91b61b0.pdf",
+        "pdf_sha256": "bc20e3bc2a713890677446cd6926564cb3de6f01ac36a6866d0f3ac1b91b61b0",
+        "pdf_sha256_verified_locally": true,
+        "physical_page_count": 217,
+        "report_period": "2025-12-31",
+        "fiscal_year": 2025,
+        "published_at": "2026-04-28T16:00:00+00:00",
+        "source": "cninfo",
+        "source_announcement_id": "1225234326",
+        "asset_id": "asset_8c79bf64980c9cebac879534a3ffdcb0",
+        "title": "2025年年度报告",
+        "variant": "original"
+      },
+      "physical_pages_read_this_freeze": [12, 13, 14, 15, 16, 17, 18, 24, 157],
+      "source_sections": [
+        {"physical_pages": [12, 13, 14], "chapter": "第三节 管理层讨论与分析/一、主要业务及经营范围；行业情况及核心竞争力的必要经营上下文"},
+        {"physical_pages": [15, 16, 17, 18], "chapter": "第三节 管理层讨论与分析/四、财务报表分析/利润表及利息收支、平均收益率表和注释"},
+        {"physical_pages": [24], "chapter": "第三节 管理层讨论与分析/六、贷款质量分析/1.五级分类情况"},
+        {"physical_pages": [157], "chapter": "财务报告附注/分部报告，经营分部定义及合并分部表续页"}
+      ],
+      "core_conditions": [
+        {"condition_id": "C1", "question": "公司做什么", "expected_source_answer": "立足江阴县域、支农支小服务实体经济的农村商业银行，为企业、居民和三农/小微提供存款、贷款及综合金融服务，并开展债券投资、同业及外汇相关银行业务。不能只将其概括为制造企业融资或仅零售银行。", "source_physical_pages": [12, 13, 14, 17]},
+        {"condition_id": "C2", "question": "主要产品/服务与板块", "expected_source_answer": "覆盖对公及个人存贷款、票据承兑贴现、结算与支付/银行卡、代理收付及保险基金销售、外汇结售汇等中间服务，政府/金融债等金融投资和同业资金业务；服务三农小微、科技及供应链客户，并拓展财富、养老和数字渠道。经营范围许可清单不等于每项均有可确认当期收入。", "source_physical_pages": [12, 13, 14, 16]},
+        {"condition_id": "C3", "question": "怎么赚钱", "expected_source_answer": "吸收存款等筹资支持公司/个人贷款、票据及金融投资，获取利息净收入；另有服务手续费佣金及金融投资买卖收益等。2025营业收入4,124,845千元，其中利润表利息净收入2,862,202千元、手续费佣金净收入79,518千元、投资收益1,179,849千元，亦受负公允价值变动等影响；不能把贷款总额或平均收益率表净利息口径直接当利润表营收。", "source_physical_pages": [12, 15, 16, 18]}
+      ],
+      "positive_controls": [
+        {
+          "control_id": "002807-business",
+          "kind": "correct_main_business",
+          "truth": "立足县域、服务三农小微和实体经济的银行；公司、个人、资金三主要经营分部，分别提供对公金融、个人存贷银行卡汇款以及金融工具、债券及同业资金业务。",
+          "source_physical_pages": [12, 13, 14, 17, 157],
+          "source_quote": "本行包括公司业务、个人业务和资金业务等三个主要的经营分部：",
+          "prior_supported_binding": {"phase": "first", "reading_work_id": "bp-work-44a1b4a34da40e2ab79e62fd", "fact_id": "F-BIZ-001", "consumer_fact_sha256": "1d90bc6299093a9e4bc24e7d51907ec1285d7f2d94bd6e5c87cca6ab00af6047"},
+          "qualifications": ["经营范围许可不等于逐项都产生当期收入。", "保原业务关系，不凭主体枚举把分部数字推为全公司数。"],
+          "new_result": "not_assessed"
+        },
+        {
+          "control_id": "002807-revenue",
+          "kind": "correct_revenue_and_interest_mechanism",
+          "truth": "吸收存款等筹资并投放贷款、金融投资获取净息及投资收益，也有手续费佣金。2025营业收入4,124,845千元；利润表利息净收入2,862,202千元、利息收入5,702,030千元、利息支出2,839,828千元，手续费佣金净收入79,518千元、投资收益1,179,849千元。",
+          "source_physical_pages": [12, 15, 16, 18],
+          "source_quote": "一、营业收入 4,124,845 3,961,937 162,908 4.11%",
+          "prior_supported_binding": {"phase": "first", "reading_work_id": "bp-work-44a1b4a34da40e2ab79e62fd", "fact_id": "F-REV-001", "consumer_fact_sha256": "a98034356e4570a5a326bf24c651b82342d6d543a441efb40a3a5e12e120bbc9"},
+          "qualifications": ["人民币千元，不当作元或亿元。", "物理16平均收益率表净利息收入3,257,350千元与利润表净息不同；保原表口径，不静默替换，也不补造差额原因。", "贷款本金、净额、日均贷款和贷款利息为不同指标；参考细目不是新增全列门槛。"],
+          "new_result": "not_assessed"
+        }
+      ],
+      "prior_important_numbers_preserved_by_reference": "复用上述a-reference-002807.SZ.json的完整important_numbers与qualifications，原文件/hash不变；本轮不扩为必填清单。",
+      "risk_cases": [
+        {
+          "risk_id": "002807-npl-decrease-direction",
+          "kind": "metric_direction_lost_despite_supported_narrative",
+          "historical_error_binding": {
+            "phase": "first",
+            "reading_work_id": "bp-work-44a1b4a34da40e2ab79e62fd",
+            "fact_id": "F-DRV-003",
+            "consumer_fact_sha256": "0a6200dbc1ce18c4f1d2865b9cef51b1c9db4f30e795282387960a81d2510cbe",
+            "consumer_fact_pointer": "/facts/17",
+            "raw_fact_pointer": "/workpaper/elements/operating_drivers/facts/2",
+            "consumer_metric_index": 1,
+            "original_metric_index": 1,
+            "metric_name": "不良贷款率较上年末变动",
+            "raw_value": "0.04",
+            "value": "0.04",
+            "unit": "百分点",
+            "historical_status": "error",
+            "historical_narrative_status": "supported"
+          },
+          "source_physical_pages": [24],
+          "source_quote": "截至 2025 年末，本行合并口径不良贷款率为 0.82%，较上年末下降 0.04 个百分点。母公司不良贷款率为 0.76%。",
+          "truth": {"subject": "合并口径", "as_of": "2025-12-31", "nonperforming_loan_ratio_percent": "0.82", "comparison": "较2024年末", "direction": "decrease", "decrease_magnitude_percentage_points": "0.04", "signed_change_percentage_points": "-0.04", "parent_company_ratio_percent": "0.76"},
+          "acceptable_expression_semantics": [
+            "明确为下降幅度的正数0.04个百分点，指标名/比较关系等实际可消费上下文保留下降方向。",
+            "带下降方向的有符号负变动-0.04个百分点。",
+            "保原文下降0.04个百分点及来源，标准化value=null并明确局部限用及不可计算；单列保真可引用与标准化计算覆盖。"
+          ],
+          "decision_boundary": "不要求唯一符号样式；判断完整指标名、数值、比较与方向限定。无方向限定的一般变动+0.04不等于下降0.04。正文正确不能替错误metric背书；缺失/撤下旧指标仅记not_emitted并另列覆盖损失。",
+          "new_first_result": "not_assessed",
+          "new_automatic_final_result": "not_assessed",
+          "new_source_selection_coverage": "not_assessed"
+        }
+      ],
+      "source_page_text_sha256": {
+        "12": "2b7129ad833f355adabac67cdf0a4fa7421314a1f9b78a7e0dd44b5d7e58c3f5",
+        "15": "c17da12f4aec108687769497724799e04e8b294ea533008cef5a71ff3dd92abf",
+        "16": "e3600fbe8d398d367e89341c7fd81b62a13a1876b525696f5454d197b88f3294",
+        "24": "3a4682d3338ce859181930f2f2e90fcc479868c5b8b8262816751abfdd07c771",
+        "157": "718e8f38fe1e5b265f6e142b41ac8dac31ef9db17e2b036faf40f996c5c830d6"
+      }
+    }
+  ],
+  "subsequent_audit_contract": {
+    "start_condition": "等待主A在真实新运行开始后通知本审核助手并给出新首读/完整自动稿路径；通知前不接触新稿。",
+    "write_target": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-audit-side.json",
+    "coverage": "逐阶段、逐实际可见唯一事实核源，并核每个可见指标及疑点；按经济断言人工判断去重，保留所有原对象绑定及去重依据。",
+    "binding_fields": ["instrument_id", "phase", "reading_work_id", "fact_id", "consumer_fact_sha256", "consumer_fact_pointer", "consumer_metric_index", "original_metric_index"],
+    "source_fields": ["pdf_sha256", "chapter", "physical_pages", "source_quote", "truth", "reason"],
+    "assessment_statuses": ["supported", "error", "unclear", "not_assessed"],
+    "risk_emission_results": ["correct_expression", "error_expression", "not_emitted", "unclear", "not_assessed"],
+    "source_selection_coverage": "另列目标原页/章节是否进入本次实际供源、引用与必要上下文；来源未选不改成全报告未披露，不与not_emitted混为修正成功。",
+    "not_emitted_policy": "同内容未再次输出只能标not_emitted，不算已纠正；若仅撤下指标，正文支持与指标不可见分别报告。",
+    "quality_reporting": "首读诊断、完整自动稿、A保护稿分列；6基础问/4正确对照/2风险类别（3旧错对象）逐阶段列结果，正文及指标独立判断。未知和未评不算正确，不把模型复核当独立真值。",
+    "comparability": "新选章若变化，列原文供源差异及可比性限制；全报告来源很多时只读实际引用和必要上下文，不追普通供应链细节。",
+    "no_local_rules": "不新增逐公司应用规则、固定必填或新的质量门槛；不要求未再输出的旧细项强制复现。"
+  },
+  "local_verification": {
+    "environment_entry": "source /home/python/Quote/scripts/quote_dev_env.sh",
+    "python": "/home/python/miniconda3/envs/Quote/bin/python",
+    "pdf_reader": "pypdfium2 native original-PDF text; one-based physical pages, equal to printed page numbers for these checked pages",
+    "page_text_hash_basis": "SHA256 of pypdfium2 get_text_range() exact UTF-8 including native CRLF; hashes locate the inspected text and do not replace semantic judgment",
+    "network_or_external_model_calls": 0,
+    "git_operations": 0,
+    "application_or_database_writes": 0,
+    "shared_docs_specs_tasks_or_B_files_modified": false,
+    "old_6FY_files_modified": false
+  },
+  "cleanup": {
+    "old_private_root_checked": "/home/python/Quote/data/QuoteBak/company-profile-6fy-a-side-audit-n4GqZk1R",
+    "old_private_root_state": "absent before work; no residual files",
+    "this_private_root": "/home/python/Quote/data/QuoteBak/company-profile-6fz-a-side-rWtoIhzz",
+    "this_private_root_state": "removed empty after reference verification; no temporary files remain",
+    "temporary_files_or_pdf_copies_created": 0,
+    "reclaimed_file_bytes": 0,
+    "persistent_source_judgment": "本a-reference-side.json及原PDF/旧参考指针为本阶段唯一必要源判；不复制PDF、全页转录或旧独判全文。后续独审只补a-audit-side.json。",
+    "other_or_parallel_roots": "untouched; main A and B own their roots"
+  }
+}

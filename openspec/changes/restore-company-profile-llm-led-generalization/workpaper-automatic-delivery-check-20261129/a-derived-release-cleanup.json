@@ -1,0 +1,39 @@
+{
+  "task": "6.FZ",
+  "state": "six_intermediate_derived_release_records_removed_before_final_regeneration",
+  "removed": [
+    {
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-a139cbbbc6437d96b849941e.json",
+      "sha256": "c15eec001bd3acd00127886c33b9838c8e1dd646864c2c4004e4a899d4382265",
+      "bytes": 298796
+    },
+    {
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-79c51ee4807381874b328e36.json",
+      "sha256": "d289fa0ed62a9cb80fd996cd0174867c9a3d034d8797b14c8174c5342b21b9d9",
+      "bytes": 301189
+    },
+    {
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-be78cafbfcef4e2386512d3f.json",
+      "sha256": "922944a74d8e4218a51517305cd989c84c3d1aaf2aa1c7031fcbedef8d96a135",
+      "bytes": 209323
+    },
+    {
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-a5227b9467114d4a37645f2c.json",
+      "sha256": "6e24d852252f0f44b88063ed57f9de9e5ab307bd7c5ae2771025ddc045f0755c",
+      "bytes": 298424
+    },
+    {
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-6c5c13bfdd26bc6d09cdd09c.json",
+      "sha256": "8585be92e5c7b7814d094ed3f46526e205919c12d0ec6e66cc662f3c0d6ec80f",
+      "bytes": 204745
+    },
+    {
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-f1bbe02718ada006f6c866b2.json",
+      "sha256": "35594e673738a892342530f9f1637fdec84e388dfc25d35a265cb0efa4f0da90",
+      "bytes": 300817
+    }
+  ],
+  "reason": "First local failed selection attempt and intermediate safe versions; current final regeneration uses the closed independent-audit hash and explicit predecessor. No original model or historical453 file removed; all sources/verdicts/real responses remain under raw4 and independent audit.",
+  "recoverable": true,
+  "total_removed_file_bytes": 1613294
+}

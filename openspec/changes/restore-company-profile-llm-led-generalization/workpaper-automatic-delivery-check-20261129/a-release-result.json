@@ -1,0 +1,42 @@
+{
+  "task": "6.FZ",
+  "state": "published_two_useful_safe_successors",
+  "companies": 59,
+  "releases": [
+    {
+      "instrument_id": "603605.SH",
+      "previous_reading": "bp-work-40a6fcd7f7d7ca8594c45a38",
+      "source_automatic_work_id": "bp-work-8fd51ee08976e57c48e19ce4",
+      "base_work_id": "bp-work-6c5c13bfdd26bc6d09cdd09c",
+      "released_work_id": "bp-work-a139cbbbc6437d96b849941e",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-a139cbbbc6437d96b849941e.json"
+    },
+    {
+      "instrument_id": "601156.SH",
+      "previous_reading": "bp-work-9c405dbfad5d9b0a5ba4f384",
+      "source_automatic_work_id": "bp-work-4902526571ba80be1b460089",
+      "base_work_id": "bp-work-be78cafbfcef4e2386512d3f",
+      "released_work_id": "bp-work-79c51ee4807381874b328e36",
+      "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-79c51ee4807381874b328e36.json"
+    }
+  ],
+  "current": {
+    "facts": 1528,
+    "metrics": 2371
+  },
+  "old": {
+    "facts": 1523,
+    "metrics": 2330
+  },
+  "new_two": {
+    "facts": 40,
+    "metrics": 82
+  },
+  "original453_files_unchanged": true,
+  "other57_complete_profiles_unchanged": true,
+  "writer_reader_export_fresh_equal": true,
+  "trade_role_now_API_visible": true,
+  "new_supplier_calls": 0,
+  "independent_and_automatic_quality_separate": true,
+  "coverage_tradeoff": "Fresh two readings differ from their old drafts; original files/history retained. New East keeps main three logistics businesses and trade role but does not restore every old metric; failed optional candidates/gaps remain visible. Hu and Jiang keep existing fuller live drafts."
+}

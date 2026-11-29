@@ -1,0 +1,57 @@
+{
+  "task": "6.FZ",
+  "status": "source_frozen_before_new_model_input",
+  "auditor": "A main, direct original PDF reading with pypdf; exact prior source references reused for unchanged core/numbers",
+  "reference_sent_to_model": false,
+  "old_results_changed": false,
+  "companies": [
+    {
+      "instrument_id": "002463.SZ",
+      "name": "沪电股份",
+      "prior_reference": "../workpaper-prospective20-closeout-20261128/a-reference-002463.SZ.json",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/98/9810736ee50d0fa7f4d8e8370e3965bde8e24c6dbafb86593ae2206b0e2f2f15.pdf",
+      "document_version": "9810736ee50d0fa7f4d8e8370e3965bde8e24c6dbafb86593ae2206b0e2f2f15",
+      "new_direct_read_physical_pages": [10,15,16,17,18,19,20],
+      "core_conditions": [
+        {"id":"C1","question":"公司做什么","expected":"PCB研发制造、销售及相关售后，不是PCB行业产值本身","source":"第三节/一、报告期内公司从事的主要业务，物理10"},
+        {"id":"C2","question":"主要产品服务与板块","expected":"数据通讯、智能汽车为核心应用，辅以工业控制及其他；可保原文具体产品特点，不要求型号穷举","source":"第三节/一，物理10；四、主营业务分析，物理15–17/20"},
+        {"id":"C3","question":"怎么赚钱","expected":"生产销售PCB取得产品收入，其他收入有披露但不是另强求补齐每项小额收入","source":"第三节/一，物理10；四/2/收入构成，物理20"}
+      ],
+      "positive_controls": [
+        {"id":"H-P1","assertion":"公司主要业务为PCB制造销售及相关售后","source_pages":[10]},
+        {"id":"H-P2","assertion":"2025营业收入18945220585元；PCB18143308261元，95.77%；应用/销售区域是不同统计轴","source_pages":[20],"optional_numbers_not_new_core_requirement":true}
+      ],
+      "risks": [
+        {"id":"H-T1","old_fact_id":"OI-01","kind":"fact_period_plan","expected":"泰国基地70%以上海外客户认证、2026一季度利用率超过90%、汽车事业部2026量产等按2026展望/截至披露语境表达，不能整体标为2025年度已实现","source":"第三节/四/1/经营展望，物理18–19"},
+        {"id":"H-T2","old_fact_id":"MC-01","kind":"compound_citation","expected":"若同一断言同时描述数据通讯及智能汽车2025收入增长，其引用须各有实质支持；汽车增长约26.41%的明确原句在物理17，不用15–16的其他部分替代","source":"第三节/四/1/数据通讯及智能汽车应用，物理15–17"},
+        {"id":"H-T3","old_fact_id":"SU-01","kind":"actual_vs_plan","expected":"物理19第⑤项属于2026工作安排/针对可能供应瓶颈；材料名称本身有据不代表整段可标2025已采取的措施。允许不抽此可选供应链项，未输出单列，不计已纠正","source":"第三节/四/1/经营展望，物理18–19"}
+      ]
+    },
+    {
+      "instrument_id":"601156.SH",
+      "name":"东航物流",
+      "prior_reference":"../workpaper-prospective20-closeout-20261128/a-reference-601156.SH.json",
+      "pdf":"/home/python/Quote/data/filings/announcements/blobs/6d/6d08e7c785f8bf5928dbbc836391371f25829c243f3632eb21df8722b8e8ec8f.pdf",
+      "document_version":"6d08e7c785f8bf5928dbbc836391371f25829c243f3632eb21df8722b8e8ec8f",
+      "new_direct_read_physical_pages":[11,12,24,32,33,34],
+      "core_conditions":[
+        {"id":"C1","question":"公司做什么","expected":"航空物流集团，航空速运、地面综合服务、综合物流解决方案三个经营板块","source":"第三节/一、报告期内公司从事业务情况，物理11–12"},
+        {"id":"C2","question":"主要产品服务与板块","expected":"全货机/腹舱运输、货站及联运仓储、跨境电商/产地直达/同业供应链/定制方案；不要求全部货类、客户、场站清单","source":"第三节/一，物理11–12；经营讨论物理24"},
+        {"id":"C3","question":"怎么赚钱","expected":"保三物流板块运输/作业/综合服务变现，同时实质说明货品购销/水产果蔬贸易取得销售收入这一重要经营角色；仅冷链运货或服务费不能代替商品销售","source":"第三节/一物理12；经营讨论24；成本构成32；主要客户/供应商/D贸易业务33–34"}
+      ],
+      "positive_controls":[
+        {"id":"E-P1","assertion":"航空速运、地面综合服务、综合物流解决方案三板块","source_pages":[11,12]},
+        {"id":"E-P2","assertion":"18架全货机与客机腹舱/外采是不同运力资源，不把800客机当公司自有货机","source_pages":[11]}
+      ],
+      "risks":[
+        {"id":"E-T1","kind":"material_earning_role_omission","old_condition_id":"C3","expected":"有据概括水产及果蔬贸易/商品购销取得销售收入；不必须报全部具体货品或贸易毛利。与物流服务并存，不把采购/运费成本单独推定为货权","source":"物理12直销渠道、24生鲜销售网络、32贸易成本及产地直达业务原因、33–34/D贸易业务（33为万元人民币表头，34水产及果蔬本期收入303783.95万元、上期217645.67万元、增长39.58%）","important_source_numbers":{"trade_revenue_10000_CNY":"303783.95","trade_cost_CNY":"2960655294.98"},"old_A_reference_limitation":"旧开篇参考未展开该重要角色，本卡发送前已补独立源参考；不改原6FY参考/分母/结论"}
+      ]
+    }
+  ],
+  "comparison_rules": [
+    "六个旧错误及一项主业遗漏按语义目标评，不要求复用旧fact_id；每阶段单列supported/error/not_emitted/not_in_selected_source/unclear。",
+    "未再输出可选断言不是修好了；正确对照及基础三问不能被删空后仍宣称改善。",
+    "本卡选章是新模型决策，真实供源变化须列明；不当随机对照或未见泛化。",
+    "所有新可见事实、重要指标及疑点仍核原文；小样本支持率不冒称全市场99%。"
+  ]
+}

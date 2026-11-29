@@ -1,0 +1,87 @@
+{
+  "task": "6.FZ",
+  "assessment_complete": true,
+  "scope": "Four known reports; source-selected actual visible content, not prospective cohort certification",
+  "approved_quality_object": "first_complete_automatic_delivery_before_A_intervention",
+  "phases": {
+    "first": {
+      "visible_fact_records": 73,
+      "semantic_duplicates": 1,
+      "reviewed_unique_objects": 72,
+      "supported_unique_objects": 70,
+      "object_accuracy": 0.9722222222222222,
+      "visible_metrics": 120,
+      "supported_metrics": 119,
+      "core_supported": 11,
+      "core_denominator": 12,
+      "core_macro_recall": 0.9166666666666666,
+      "unassessed_visible_objects": 0,
+      "usable_companies": 3,
+      "company_denominator": 4
+    },
+    "automatic_final": {
+      "visible_fact_records": 75,
+      "semantic_duplicates": 1,
+      "reviewed_unique_objects": 74,
+      "supported_unique_objects": 74,
+      "object_accuracy": 1.0,
+      "visible_metrics": 136,
+      "supported_metrics": 136,
+      "core_supported": 12,
+      "core_denominator": 12,
+      "core_macro_recall": 1.0,
+      "unassessed_visible_objects": 0,
+      "usable_companies": 4,
+      "company_denominator": 4
+    }
+  },
+  "quality_thresholds": {
+    "audited_accuracy": 0.99,
+    "core_macro_recall": 0.95,
+    "known_error_external": 0
+  },
+  "result": "bounded_known_material_observation_supported; prospective_plan_preparation_allowed; no formal20/S3/production pass",
+  "source_judgments": [
+    {
+      "path": "a-audit-main.json",
+      "sha256": "cc888affdc0ea8706f19c28f381fa4e9a3ec2830c650aa0997dbc97fe6f47532"
+    },
+    {
+      "path": "a-audit-side.json",
+      "sha256": "7d70d271aab2e937b687451dd22713ac59f2ce69c58cf8fdef76e6b07cc47343"
+    }
+  ],
+  "historical_scores_changed": false,
+  "old_errors_reallocated_to_current": false,
+  "new_real_calls_for_audit": 0,
+  "effect": {
+    "material_earning_role": "East logistics omitted in first; new initial/repair/final restores the trading role with cited source",
+    "old_error_risks": {
+      "H-T1": "not_emitted; no proof of correct cross-year extraction",
+      "H-T2": "related growth income supported by full table citations; old compound assertion not reproduced",
+      "H-T3": "not_emitted; optional upstream object absent",
+      "P-nondisclosure": "not_emitted; target vendor section not selected",
+      "J-direction": "not_emitted; current NPL level emitted, decrease metric absent"
+    },
+    "new_actual_errors_corrected": [
+      "Proya product-action wording F019",
+      "East F018 metric2 event-month versus report-disclosure-date"
+    ],
+    "original_positive_controls_supported": 8,
+    "positive_controls_denominator": 8,
+    "new_prompt_causal_identification": false,
+    "reason": "New selection/output changes and a single known run; repeated source contents and no randomized control. No explicit new first-read grouped value conversion was needed."
+  },
+  "resources": {
+    "physical": 18,
+    "charged_tokens": 705442,
+    "known_reported_total_tokens": 705442,
+    "recoveries": 0,
+    "group_business_seconds": 854.7899780580192,
+    "cost_status": "unknown",
+    "collection_seconds": 4.88530028401874,
+    "limits_ok": true
+  },
+  "next": "Prepare one new20 prospective contract on complete-auto basis, with source-reference and stock eligibility freeze; no sends under this card.",
+  "remaining": "Ordinary gaps/failed optional candidates stay visible; do not retry four companies or add company-specific rules."
+}

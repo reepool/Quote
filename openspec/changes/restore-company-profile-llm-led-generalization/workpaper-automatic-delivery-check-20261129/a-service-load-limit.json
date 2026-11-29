@@ -1,0 +1,20 @@
+{
+  "task": "6.FZ",
+  "state": "existing_service_reload_blocked_by_host_privilege",
+  "local_read_delivery": "passed;59 companies1528 facts2371 metrics, two released successors, other57 identical",
+  "target_service": "quote-system.service",
+  "observed_main_pid": 1593799,
+  "observed_user": "python",
+  "observed_active_state": "active",
+  "restart_attempts": [
+    {"action":"systemctl restart quote-system","result":"Access denied; process not restarted"},
+    {"action":"sudo -n systemctl restart quote-system","result":"a password is required; process not restarted"}
+  ],
+  "automatic_approval_review_rejection": false,
+  "reason": "Tool network execution was allowed, but the operating system requires administrator privilege for service restart and no noninteractive sudo permission is available.",
+  "no_forced_signal_or_privilege_bypass": true,
+  "shared_config_or_live_task_allowance_changed": false,
+  "actual8000_new_reader_loaded": false,
+  "next_operator_action": "An administrator must run sudo systemctl restart quote-system, then rerun a read-only59/detail equality check against the published reader expectation; no model task is needed.",
+  "task_completion_limit": "Models/source audit/planning/local reader delivery complete; existing8000-service reload and new-content verification remain blocked, not passed."
+}

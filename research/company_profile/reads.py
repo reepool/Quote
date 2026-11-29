@@ -567,6 +567,54 @@ class CompanyProfileReadService:
             current = latest.get(instrument_id)
             if current is None or _record_sort_key(record) > _record_sort_key(current):
                 latest[instrument_id] = record
+        if not include_enrichments and work_id is None and wanted_identity is None:
+            # Only new, exact publication links opt out of legacy root ordering.
+            # Old release markers and explicit historical queries stay unchanged.
+            releases = []
+            for record in records:
+                release = _record_processing_identity(record).get("independent_research_release")
+                if (isinstance(record, CompanyProfileRuntimeRecordV3)
+                    and isinstance(release, Mapping) and "previous_root_work_id" in release):
+                    releases.append((record, release))
+            if releases:
+                from .workpaper_review import ReviewRecoveryLink, workpaper_hash
+
+                by_id = {record.work_id: record for record in records}
+                for instrument_id, root in latest.items():
+                    visited = {root.work_id}
+                    while isinstance(root, CompanyProfileRuntimeRecordV3):
+                        candidates = []
+                        for successor, release in releases:
+                            if (successor.report != root.report
+                                or successor.workpaper.use_review is None
+                                or release.get("previous_root_work_id") != root.work_id
+                                or release.get("previous_root_workpaper_sha256") != workpaper_hash(root.workpaper)):
+                                continue
+                            previous = self._research_profile_from_record(root, records=records)["readings"][-1]
+                            if (release.get("previous_reading_work_id") != previous["work_id"]
+                                or ("previous_reading_workpaper_sha256" in release
+                                    and release["previous_reading_workpaper_sha256"] != previous["workpaper_sha256"])):
+                                continue
+                            try:
+                                link = ReviewRecoveryLink.model_validate(
+                                    _record_processing_identity(successor).get("workpaper_review_recovery"))
+                            except ValueError:
+                                continue
+                            parent = by_id.get(link.base_work_id)
+                            if (not isinstance(parent, CompanyProfileRuntimeRecordV3)
+                                or parent.report != root.report or link.report != root.report
+                                or link.base_workpaper_sha256 != workpaper_hash(parent.workpaper)
+                                or successor.workpaper.quality_review is None):
+                                continue
+                            # Use the same content-bound review lineage as detail/export.
+                            lineage = self._research_profile_from_record(parent, records=records)
+                            if successor.work_id in {r["work_id"] for r in lineage["readings"]}:
+                                candidates.append(successor)
+                        if len(candidates) != 1 or candidates[0].work_id in visited:
+                            break  # Conflicting releases never pick by work_id/mtime.
+                        root = candidates[0]
+                        visited.add(root.work_id)
+                    latest[instrument_id] = root
         return latest
 
     def _validated_snapshot(self):
