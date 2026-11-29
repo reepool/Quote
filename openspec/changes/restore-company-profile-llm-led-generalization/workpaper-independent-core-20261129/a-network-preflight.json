@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "host": "api.deepseek.com",
+      "dns": 2,
+      "tls": "TLSv1.3"
+    },
+    {
+      "host": "scorpio.reepool.com",
+      "dns": 1,
+      "tls": "TLSv1.3"
+    }
+  ],
+  "model_calls": 0,
+  "environment": "approved network execution"
+}

@@ -1,0 +1,3630 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-5620c919a86b27f4b13f30bd",
+  "report": {
+    "instrument_id": "600377.SH",
+    "report_id": "asset_804135e0363d81baa51990efc9beba0d",
+    "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-29T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "600377.SH",
+      "report_id": "asset_804135e0363d81baa51990efc9beba0d",
+      "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-29T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper",
+    "review_profile_workpaper",
+    "repair_profile_workpaper",
+    "verify_profile_workpaper_repair"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "600377.SH",
+      "report_id": "asset_804135e0363d81baa51990efc9beba0d",
+      "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "enrichment_unread_recovery": "empty_non_target_unread_status.v1",
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2450,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "quality_review_profile": "semantic_extraction__scorpio_grok",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction__deepseek",
+        "review_max_output_tokens": 16384,
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_enrichment": {
+          "base_work_id": "bp-work-f56c0fdb0615f84bb3274465",
+          "base_workpaper_sha256": "e502bc4b2abf32295abf1a003e359dd9018192bdf7c22a1532816a82d6d652ed",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+            "instrument_id": "600377.SH",
+            "published_at": "2026-03-29T16:00:00+00:00",
+            "report_id": "asset_804135e0363d81baa51990efc9beba0d",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "6gd-independent-core",
+          "schema_version": "company_profile_enrichment.v1",
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "请依据本报告目录定向说明主要业务的收入来源与经营角色，分清不同经营服务和报告列示的收入类别；先独立解释业务，金额仅作另条可选补充，不按行业常识补写。"
+            }
+          ]
+        },
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_max_output_tokens": 12000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_review_policy": "company_profile_workpaper_review.v16",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 1000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 143720,
+      "tokens_remaining": 856280
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "600377.SH",
+      "report_id": "asset_804135e0363d81baa51990efc9beba0d",
+      "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-29T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0036",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "start_page": 12,
+          "end_page": 15,
+          "rationale": "所选章节围绕收入模型：section-0036完整说明公司基本情况与报告期内从事的业务，交代主要经营服务、产品用途和经营角色；section-0043涵盖经营情况讨论中的路桥主业；section-0045在同一讨论脉络下覆盖配套服务、清洁能源等分部经营说明，其标题为抽取残片，但正文范围包含相关子节；section-0054给出主营业务分行业情况，可直接区分报告列示的收入类别及对应收入、成本。四者均为经营讨论正文，未选行业背景、核心竞争力、治理或成本明细，避免与目标无关的扩读。"
+        },
+        {
+          "section_id": "section-0043",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "start_page": 17,
+          "end_page": 17,
+          "rationale": "所选章节围绕收入模型：section-0036完整说明公司基本情况与报告期内从事的业务，交代主要经营服务、产品用途和经营角色；section-0043涵盖经营情况讨论中的路桥主业；section-0045在同一讨论脉络下覆盖配套服务、清洁能源等分部经营说明，其标题为抽取残片，但正文范围包含相关子节；section-0054给出主营业务分行业情况，可直接区分报告列示的收入类别及对应收入、成本。四者均为经营讨论正文，未选行业背景、核心竞争力、治理或成本明细，避免与目标无关的扩读。"
+        },
+        {
+          "section_id": "section-0045",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "57.47 亿元资本金，占项目资本金比例为 47.50%"
+          ],
+          "start_page": 17,
+          "end_page": 19,
+          "rationale": "所选章节围绕收入模型：section-0036完整说明公司基本情况与报告期内从事的业务，交代主要经营服务、产品用途和经营角色；section-0043涵盖经营情况讨论中的路桥主业；section-0045在同一讨论脉络下覆盖配套服务、清洁能源等分部经营说明，其标题为抽取残片，但正文范围包含相关子节；section-0054给出主营业务分行业情况，可直接区分报告列示的收入类别及对应收入、成本。四者均为经营讨论正文，未选行业背景、核心竞争力、治理或成本明细，避免与目标无关的扩读。"
+        },
+        {
+          "section_id": "section-0054",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分行业情况"
+          ],
+          "start_page": 21,
+          "end_page": 21,
+          "rationale": "所选章节围绕收入模型：section-0036完整说明公司基本情况与报告期内从事的业务，交代主要经营服务、产品用途和经营角色；section-0043涵盖经营情况讨论中的路桥主业；section-0045在同一讨论脉络下覆盖配套服务、清洁能源等分部经营说明，其标题为抽取残片，但正文范围包含相关子节；section-0054给出主营业务分行业情况，可直接区分报告列示的收入类别及对应收入、成本。四者均为经营讨论正文，未选行业背景、核心竞争力、治理或成本明细，避免与目标无关的扩读。"
+        }
+      ],
+      "unread_or_deferred": [
+        "行业背景与政策（section-0039等）仅作外部解释，非公司收入来源，不扩读。",
+        "核心竞争力（section-0048）偏泛化描述，不能替代收入类别说明，暂缓。",
+        "成本分析、费用/资产变动及整本财务报表附注（section-0063、0064、0686、0784等）仅在收入类别仍有缺口时补充；本组已由分行业收入表覆盖，故不扩读。",
+        "未来展望与风险（section-0126等）非本期收入模型主体，暂缓。",
+        "物理页21布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      ],
+      "selection_rationale": "所选章节围绕收入模型：section-0036完整说明公司基本情况与报告期内从事的业务，交代主要经营服务、产品用途和经营角色；section-0043涵盖经营情况讨论中的路桥主业；section-0045在同一讨论脉络下覆盖配套服务、清洁能源等分部经营说明，其标题为抽取残片，但正文范围包含相关子节；section-0054给出主营业务分行业情况，可直接区分报告列示的收入类别及对应收入、成本。四者均为经营讨论正文，未选行业背景、核心竞争力、治理或成本明细，避免与目标无关的扩读。",
+      "stop_reason": "已覆盖业务概览、路桥/配套服务/清洁能源经营角色及主营业务分行业收入表，足以定向回答收入来源与报告列示收入类别；不追求全报告完整性，故在此停止。",
+      "transcription_version": "shared-pdf-layout-with-native-fallback.structured-notes.v3"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "products_services": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "RM-F01",
+            "text": "报告期公司实现营业收入约人民币202.89亿元；剔除建造收入影响后营业收入约人民币121.34亿元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入",
+                "raw_value": "约202.89",
+                "value": "202.89",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "剔除建造收入后营业收入",
+                "raw_value": "约121.34",
+                "value": "121.34",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F02",
+            "text": "报告期集团路桥主业实现通行费收入约人民币9,555,301千元，占集团总营业收入约47.10%，剔除建造收入后占比约78.75%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [
+              {
+                "name": "路桥主业通行费收入",
+                "raw_value": "约9,555,301",
+                "value": "9555301",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "路桥主业通行费收入占集团总营业收入比例",
+                "raw_value": "约47.10%",
+                "value": "47.10",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "集团总营业收入",
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "路桥主业通行费收入占剔除建造收入后营业收入比例",
+                "raw_value": "约78.75%",
+                "value": "78.75",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "剔除建造收入后营业收入",
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F03",
+            "text": "报告期集团配套服务业务实现收入约人民币1,629,182千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务收入",
+                "raw_value": "约1,629,182",
+                "value": "1629182",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F04",
+            "text": "报告期配套服务业务中的油品销售实现收入约人民币1,446,027千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务-油品销售收入",
+                "raw_value": "约1,446,027",
+                "value": "1446027",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F05",
+            "text": "报告期配套服务业务中的充电业务实现收入约人民币11,724千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务-充电业务收入",
+                "raw_value": "约11,724",
+                "value": "11724",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F06",
+            "text": "报告期配套服务业务中服务区租赁等其他业务收入约人民币171,431千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务-服务区租赁等其他业务收入",
+                "raw_value": "约171,431",
+                "value": "171431",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F07",
+            "text": "报告期集团清洁能源业务中的电力销售实现收入约人民币685,134千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "清洁能源业务-电力销售收入",
+                "raw_value": "约685,134",
+                "value": "685134",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F08",
+            "text": "报告期集团地产业务收入约人民币75,074千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "地产业务收入",
+                "raw_value": "约75,074",
+                "value": "75074",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F09",
+            "text": "报告期集团清障业务实现收入约人民币6,444千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "清障业务收入",
+                "raw_value": "约6,444",
+                "value": "6444",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F10",
+            "text": "报告期受托管理、广告经营、酒店经营等其他业务实现收入约人民币182,468千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "受托管理、广告经营、酒店经营等其他业务收入",
+                "raw_value": "约182,468",
+                "value": "182468",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N01",
+            "text": "公司以江苏省境内收费路桥的投资、建设、经营及管理为主业，并开发高速公路沿线服务区配套经营业务；路桥主业的经营角色是投资、建设并运营收费路桥，收入来源为通行费。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N02",
+            "text": "配套服务业务围绕高速公路服务区开展，包含油品销售、自营充电和服务区租赁等其他业务；油品销售通过销售油品及进销差价影响毛利，充电业务由公司自营充电桩提供补能服务，服务区租赁则取得租赁收入。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N03",
+            "text": "清洁能源业务由子公司云杉清能公司经营，涉及风电、光伏等电站的发电与电力销售；经营角色为清洁能源发电和售电。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N04",
+            "text": "地产业务主要由子公司宁沪置业公司、瀚威公司经营，报告期收入与地产项目交付规模相关；经营角色为地产项目交付并确认地产业务收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N05",
+            "text": "清障业务提供高速公路清障救援相关服务；自2025年9月起江苏境内免收高速公路清障救援的拖车费和吊车费，该业务在报告期末起作为独立业态列示。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002",
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N06",
+            "text": "其他业务包括受托管理、广告经营、酒店经营等，按相应服务或经营内容取得收入。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N07",
+            "text": "报告期对业务列报作了调整：原“配套服务业务”中的“清障业务”调整为独立业态，原“配套服务业务”中的非服务区租赁业务合并至“其他业务”，原“其他业务”中地产公司涉及的租赁业务合并至“地产业务”；上述调整仅涉及业务信息列报方式，不影响合并财务报表的营业收入、营业成本、利润总额等。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N08",
+            "text": "报告同时列示营业收入和剔除建造收入影响后的营业收入口径，用于说明收入变动；建造收入属于营业收入口径的一部分，但所选段落未列示其单独金额。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": "建造收入单独金额未在所选段落列示，未以差额推算。"
+          }
+        ],
+        "limitations": [
+          "本次仅依据所选经营讨论章节回答收入来源与经营角色；主营业务分行业表（section-0054）的完整表体和列关系未在可用原文中恢复，未引用未核实的表格金额。",
+          "未列示建造收入单独金额，未以总额与剔除建造收入后金额的差额推算。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      },
+      "material_changes": {
+        "status": "not_applicable",
+        "facts": [],
+        "limitations": [
+          "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。",
+          "独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "source_spans": [
+          {
+            "page": 12,
+            "start": 112,
+            "end": 1222,
+            "quote": "一、报告期内公司从事的业务情况\n    （一）公司基本情况\n    本公司于     1992 年  8月  1日在中华人民共和国江苏省注册成立，是江苏省唯一的上市路桥投\n资运营公司。1997       年  6 月 27 日本公司发行的         12.22亿股   H 股在联交所上市。2001          年  1月  16 日\n本公司发行的       1.5 亿股   A股在上交所上市。有关            H 股的一级美国预托证券凭证计划（ADR）于\n2002年  12 月 23 日生效，在美国场外市场进行买卖。截至本报告期末，本公司总股本为\n5,037,747,500 股，每股面值人民币           1 元。\n    本公司主营业务为江苏省境内收费路桥的投资、建设、经营及管理，并开发高速公路沿线的\n服务区配套经营业务，除沪宁高速江苏段外，公司还拥有宁常高速、镇溧高速、广靖高速、锡澄\n高速、锡宜高速、镇丹高速、常宜高速、宜长高速、五峰山大桥、宁扬长江大桥以及沿江高速、\n江阴大桥、苏嘉杭高速、常嘉高速等位于江苏省内的收费路桥全部或部分权益。截至本报告期\n末，本公司控股的已开通路桥项目                 12 个、控股的新建路桥项目             3 个、直接投资的参股路桥项目\n4个，总里程约        1,000 公里。\n    本公司的经营区域位于中国经济最具活力的长江三角洲地区，公司控制或参股路桥项目连接\n江苏省东西及南北陆路交通大走廊，区域经济活跃，交通繁忙。本公司核心资产沪宁高速公路江\n苏段连接上海、苏州、无锡、常州、镇江、南京                        6 个大中城市，是国内最繁忙的高速公路之一。\n    此外，本公司还积极探索并发展交通+、清洁能源业务，以进一步拓展盈利空间并实现                                           公司\n的可持续发展。截至本报告期末，本公司直接拥有七家全资子公司、六家控股子公司、九家参股\n联营及合营企业；间接持有八家全资子公司、九家控股子公司、八家参股联营及合营企业，总资\n产约人民币      963.89 亿元，归属于上市公司股东净资产约人民币                      414.43 亿元。\n    公司直接控制及直接参股的子公司如图：\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                         12 / 279\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "source_spans": [
+          {
+            "page": 13,
+            "start": 0,
+            "end": 4282,
+            "quote": "                              江苏宁沪高速公路股份有限公司                 2025 年年度报告\n\n\n注 1：本公司控股子公司宁沪投资公司拥有昆山丰源房地产开发有限公司                                     100%股权、洛德基金公司            39.00%股\n权、洛德汇智基金          41.60%股权及中北致远基金            39.47%股权。\n注 2：本公司控股子公司宁沪置业公司拥有宁沪置业（苏州）有限公司                                    100%股权、宁沪置业（昆山）有限公司\n100%股权及江苏同城时代物业管理有限公司                      100%股权。2025     年  3 月，宁沪置业（苏州）有限公司注销。\n注 3：本公司全资子公司云杉清能公司拥有苏交控清洁能源徐州有限公司                                     100%股权、苏交控清洁能源铜山有限\n公司  100%股权、苏交控新能源科技丰县有限公司                      100%股权、苏交控丰县农业科技有限公司                     100%股权、苏交控\n清洁能源江苏有限公司            100%股权、溧阳市优科能源有限公司                  90%股权、盐城云杉光伏发电有限公司                    80%股权、\n如东公司     72%股权、常州金坛禾一新能源科技有限公司                       70%股权、苏交控丰县再生能源有限公司                     70%股权、苏\n交控清洁能源宿迁有限公司              65%股权、苏交控风力发电（泗阳）有限公司                        55%股权、江苏能投新城光伏发电有\n限公司    49%股权、三峡新能泰州发电有限公司                   40%股权、龙源东海风力发电有限公司                    30%股权、三峡新能源南\n通有限公司      20%股权、三峡常州新北新能源有限公司                     20%股权及三峡云杉泰州海陵发电有限公司                      30%股权。\n注 4：本公司控股子公司广靖锡澄公司拥有无锡市靖澄广告有限公司                                  100%股权、宜长公司          60%股权、常宜公司\n60%股权、沿江公司         25.15%股权、南林饭店公司             34.91%股权、联网公司         7.24%股权、现代路桥公司            7.50%股权\n及江苏租赁公司        7.87%股权。2025      年 7 月，无锡市靖澄广告有限公司注销。\n注 5：2025   年 12 月  10日，本公司第十一届董事会第十七次会议审议批准本公司以自有资金或其他符合出资要求\n的资金人民币       32.6964 亿元向龙潭大桥公司增资。12               月  10 日，本公司与龙潭大桥公司及其股东签署《增资协\n议》，本次增资后，公司的持股比例由约                      57.33%增加至约      63.80%。\n注 6：2025   年 5 月  23日，公司第十一届董事会第十二次会议同意本公司向子公司锡太公司进行现金增资，增资\n金额为人民币       249,704.7775 万元。10    月  29 日，公司与其他出资方签署《<江苏锡太高速公路有限公司出资协议\n书>补充协议》，共同向锡太公司出资，公司对锡太公司的持股比例由                                    50%降至    47.4998%，公司仍对锡太公司具\n有实际控制权。\n\n     （二）报告期内公司从事的业务情况\n     截至   2025  年末，公司总资产约人民币                    963.89 亿元，归属于上市公司股东净资产约人民币\n414.43 亿元。报告期内，公司全年实现营业收入约人民币                                   202.89  亿元，同比下降约             12.54%，剔\n除建造收入影响后实现营业收入约人民币                            121.34  亿元，同比下降约             1.61%；受江苏银行公司分\n红周期变化等因素影响，实现利润总额约人民币                                 61.06 亿元，同比下降约              3.34%，归属于上市公\n司股东的净利润约人民币                 45.94  亿元，同比下降约             7.13%，每股收益人民币               0.9119 元；经营性净\n现金流约人民币           67.62  亿元，加权平均净资产收益率                     11.48%。\n     根据江苏省发展和改革委员会、江苏省交通运输厅联合发布的《关于车辆救援服务收费有关\n事项的通知》，自             2025 年   9 月  1 日起，江苏免收高速公路车辆救援服务拖车、吊车费用，救援\n车辆由各高速公路的运营单位负责。为如实反映本公司市场化业务的实际情况，本报告期末起，\n原“配套服务业务”中“清障业务”调整为独立业态。\n     为更直观、清晰地展示公司服务区和地产公司经营状况，便于投资者阅读和理解，本报告期\n末起，原“配套服务业务”中非服务区租赁业务合并至“其他业务”；原“其他业务”中地产公\n司涉及的租赁业务合并至“地产业务”。\n     上述调整仅涉及业务信息的列报方式，不影响公司合并财务报表的营业收入、营业成本、利\n润总额等。本报告已对上年同期数据进行追溯调整。\n     路桥主业。本报告期，本集团实现通行费收入约人民币                                      9,555,301  千元，同比增长约\n0.29%，通行费收入占集团总营业收入约                         47.10%，剔除建造收入后，占比约                      78.75%。其中，沪\n宁高速日均通行费收入约人民币                      15,082  千元，同比增长约             4.93%。\n     报告期内，集团控制并已建成通车的                         12  个收费路桥项目的运营数据如下：\n             项目                            指标                   报告期             去年同期            同比\n                                 客车流量（辆/日）                      53,709           56,701        -5.28%\n 公司控股路网加权平均                      货车流量（辆/日）                      14,274           14,296        -0.15%\n                                 流量合计（辆/日）                      67,983           70,996        -4.24%\n                                 日均收入（千元/日）                     26,179           26,031         0.57%\n                                 客车流量（辆/日）                      94,218           93,874         0.37%\n 沪宁高速                            货车流量（辆/日）                      22,398           20,637         8.53%\n                                 流量合计（辆/日）                      116,616          114,511        1.84%\n                                 日均收入（千元/日）                     15,082           14,373         4.93%\n                                 客车流量（辆/日）                      35,930           42,925        -16.30%\n 宁常高速                            货车流量（辆/日）                      12,339           14,650        -15.77%\n                                 流量合计（辆/日）                      48,269           57,575        -16.16%\n                                                 13 / 279\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "source_spans": [
+          {
+            "page": 14,
+            "start": 0,
+            "end": 5831,
+            "quote": "                                     江苏宁沪高速公路股份有限公司                        2025  年年度报告\n\n\n                                         日均收入（千元/日）                             2,430                2,924           -16.89%\n                                         客车流量（辆/日）                             12,926               19,118           -32.39%\n 镇溧高速                                    货车流量（辆/日）                              4,104                7,752           -47.06%\n                                         流量合计（辆/日）                             17,030               26,870           -36.62%\n                                         日均收入（千元/日）                              636                 1,136           -44.01%\n                                         客车流量（辆/日）                             58,208               70,849           -17.84%\n 锡澄高速                                    货车流量（辆/日）                             16,029               18,022           -11.06%\n                                         流量合计（辆/日）                             74,236               88,870           -16.47%\n                                         日均收入（千元/日）                             1,478                1,681           -12.08%\n                                         客车流量（辆/日）                             48,266               61,351           -21.33%\n 广靖高速                                    货车流量（辆/日）                             13,153               17,999           -26.92%\n                                         流量合计（辆/日）                             61,419               79,350           -22.60%\n                                         日均收入（千元/日）                              631                  824            -23.42%\n                                         客车流量（辆/日）                             18,943               21,926           -13.60%\n 锡宜高速                                    货车流量（辆/日）                              6,602                6,061            8.93%\n                                         流量合计（辆/日）                             25,545               27,987           -8.73%\n                                         日均收入（千元/日）                              935                  951            -1.68%\n                                         客车流量（辆/日）                             33,815               32,763            3.21%\n 无锡环太湖公路                                 货车流量（辆/日）                              4,778                4,169           14.61%\n                                         流量合计（辆/日）                             38,593               36,932            4.50%\n                                         日均收入（千元/日）                              325                  317             2.52%\n                                         客车流量（辆/日）                             21,094               21,364           -1.26%\n 镇丹高速                                    货车流量（辆/日）                              3,689                3,441            7.21%\n                                         流量合计（辆/日）                             24,783               24,805           -0.09%\n                                         日均收入（千元/日）                              272                  268             1.49%\n                                         客车流量（辆/日）                             25,123               23,060            8.95%\n 常宜高速                                    货车流量（辆/日）                              9,647                9,174            5.16%\n                                         流量合计（辆/日）                             34,770               32,234            7.87%\n                                         日均收入（千元/日）                              346                  342             1.17%\n                                         客车流量（辆/日）                             15,995               18,048           -11.38%\n 宜长高速                                    货车流量（辆/日）                              6,114                5,401           13.20%\n                                         流量合计（辆/日）                             22,110               23,449           -5.71%\n                                         日均收入（千元/日）                              332                  341            -2.64%\n                                         客车流量（辆/日）                             36,698               31,635           16.00%\n 五峰山大桥                                   货车流量（辆/日）                             16,974               13,064           29.93%\n                                         流量合计（辆/日）                             53,672               44,699           20.07%\n                                         日均收入（千元/日）                             3,609                2,872           25.66%\n                                         客车流量（辆/日）                              1,979                   -                -\n 宁扬长江大桥                                  货车流量（辆/日）                               715                    -                -\n                                         流量合计（辆/日）                              2,693                   -                -\n                                         日均收入（千元/日）                              103                    -                -\n     注  1：受     2024  年  11  月起沪武高速太仓至常州段扩建工程施工影响，沿江高速通行受限，本报告期内与沿江\n高速相连的宁常高速通行费收入同比有所下降，与沿江高速平行的沪宁高速通行费收入同比有所增长。\n     注  2：受     2025  年  4 月起公司下辖的扬溧高速镇江南至丹徒枢纽段改扩建工程封闭施工影响，镇溧高速本报\n告期内通行费收入同比下降；受该施工影响，五峰山大桥本报告期内通行费收入同比有所增长。截至本报告期\n末，该施工项目已较计划工期提前建成通车。\n     注  3：受     2024  年  3 月沪宜高速公路雪堰枢纽至西坞枢纽路段改扩建半幅封闭施工影响，锡宜高速和常宜高\n速本报告期内通行费收入同比有所下降。截至本报告期末，该施工项目已按计划进度建成通车。\n     注  4：受     2025  年  6 月京沪高速公路广陵枢纽至靖江枢纽段扩建工程封闭施工影响，广靖高速和锡澄高速本\n报告期内通行费收入同比有所下降。\n     注  5：报告期内重大节假日免收小型客车通行费天数为                                       24 天，本年实际收费天数为                    341 天，较上年减少             1\n天。\n\n                                                             14  / 279\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 0,
+            "end": 959,
+            "quote": "                         江苏宁沪高速公路股份有限公司            2025 年年度报告\n\n\n    配套服务业务。报告期内，集团配套服务业务实现收入约人民币                                1,629,182 千元，同比下降约\n4.57%。其中，油品销售实现收入约人民币                   1,446,027 千元，同比下降约          4.89%，本报告期油品总\n销售量同比增长         2.74%，但受油品进销差价收缩影响，油品销售毛利率同比下降                              2.07 个百分点；\n2025年  4 月起公司自营充电桩陆续上线运营，充电业务实现收入约人民币                                11,724 千元；服务区租\n赁等其他业务收入约           171,431千元，同比下降约          8.21%，主要是受广靖高速北段扩建、滆湖和梅村\n服务区改造影响，服务区租赁收入同比减少。\n    清洁能源业务。报告期内，受风资源波动及行业调控等因素影响，云杉清能公司如东地区海\n上风电项目上网电量有所下降，集团电力销售实现收入约人民币                                685,134千元，同比下降约         4.81%。\n    地产业务。集团地产业务主要由子公司宁沪置业公司、瀚威公司经营。报告期内，集团地产\n业务收入约      75,074千元，同比下降约          55.64%，主要由于地产项目交付规模小于上年同期。\n    清障业务。报告期内，集团清障业务实现收入约                         6,444千元，同比下降约          34.14%，主要是自\n2025年  9 月起，江苏境内免收高速公路清障救援的拖车费和吊车费。\n    其他业务。报告期内，受托管理、广告经营、酒店经营等其他业务实现收入约人民币\n182,468千元，同比下降约          8.20%。\n\n报告期内公司新增重要非主营业务的说明\n□适用 √不适用\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "三、经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          17
+        ],
+        "source_spans": [
+          {
+            "page": 17,
+            "start": 65,
+            "end": 746,
+            "quote": "三、经营情况讨论与分析\n    2025 年，公司以巩固路桥主业优势为根基，以深化数智融合创新为引擎，以加速绿色低碳\n转型为路径，以培育可持续增长动能为目标，推动各项业务深度协同，迈入能级提升、质效双优\n的新阶段。\n    1、路桥主业\n    夯实主业根基，稳步推进重大项目建设。一是宁扬长江大桥北接线项目顺利通车。项目概\n算总投资约人民币          69.85亿元，公司投资人民币             20.95亿元资本金，占项目资本金比例为\n60.00%。报告期内建设投入约人民币                 9.42亿元，累计建设投入约人民币                50.45 亿元，占项目总\n投资的    72.23%。2026   年 1 月  1日，宁扬长江大桥北接线项目正式通车运营。二是锡宜高速公路\n南段扩建项目顺利完成。项目概算总投资约人民币                           77.5491亿元，公司控股子公司广靖锡澄公司\n承担全部资本金约人民币             31.0196 亿元。报告期内建设投入约人民币                   36.76亿元，累计建设投入\n约人民币     58.23亿元，占项目总投资的             75.09%。2025   年  12 月 11 日，锡宜高速公路南段实现通\n车运营。三是开展锡太项目建设工作。项目概算总投资约人民币                                  241.98 亿元，公司投资人民币\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "57.47 亿元资本金，占项目资本金比例为 47.50%"
+        ],
+        "physical_pages": [
+          17
+        ],
+        "source_spans": [
+          {
+            "page": 17,
+            "start": 746,
+            "end": 2565,
+            "quote": "57.47亿元资本金，占项目资本金比例为                   47.50%。报告期内建设投入约人民币                 14.45亿元，累计\n建设投入约人民币          75.11亿元，占项目总投资的             31.04%。项目于      2024 年  11月开工，预计将于\n2028年建成通车。四是有序推进丹金项目建设工作。项目概算总投资约人民币                                        145.63亿元，公\n司投资人民币       39.08 亿元资本金，占项目资本金比例为                  74.60%。报告期内建设投入约人民币\n15.85亿元，累计建设投入约人民币                32.89 亿元，占项目总投资的            22.58%。项目于       2024 年 11 月\n开工，预计将于         2028年底建成通车。五是投资建设广靖北段扩建项目。项目概算总投资约人民\n币 29.05 亿元，公司控股子公司广靖锡澄公司承担全部资本金约人民币                                 14.52亿元。报告期内建\n设投入约人民币         4.22亿元，累计建设投入约人民币                7.45 亿元，占项目总投资的            25.65%。项目于\n2024年  9 月先导段开工，预计将于              2028 年建成通车。六是前瞻研究沪宁高速公路江苏段改扩建\n规划方案。报告期内，公司稳步推进沪宁高速公路扩容规划方案的优化研究，并赴多地开展实地\n调研，已基本完成扩容限制性因素的调查和分析工作。\n    聚焦智慧运营，多措并举提升路网通行效率。公司以数智化转型为抓手，全方位优化路网运\n行效能。一是深化收费车道自助化改造，突破站点通行瓶颈。报告期内新增                                        118 台收费机器人，\n混合车道自助化比例提升至               95%，并依托南京收费站站级智能体试点，实现了过车峰值与响应速\n度的同步增量。二是优化智慧扩容技术方案，实现管控决策精准化。报告期内完成重点路段合计\n约 130 公里智慧扩容改造，推动感知、预测、决策环节算法由经验驱动向数据驱动升级，管控策\n略有效性提升至         92%。公司参与申报的《江苏高速公路智慧扩容成套技术研究与示范应用》荣获\n2025 年中国公路学会科学技术奖特等奖，相关技术入选交通运输部交通强国建设试点典型经验。\n三是完善联勤保障体系，压缩特情处置时长。深化“一路三方”联勤机制，依托                                       33 座无人机机场搭\n建立体救援网络，进一步提升各类特情事件主动发现和安全警示能力，打造                                      “5 分钟救援圈”，报告\n期内共处置应急救援任务             4.98 万起，清障救援平均到达时间和平均处置时间同比分别提升                               26.47%、\n27.41%，实现节假日拥堵点位减少               38.90%，百万车公里事故率下降              12.10%。四是创新出行服务，\n深挖路网引流增收潜力。报告期内，公司积极开展“运营焕新”行动，在收费站、服务区增设多功\n能服务台，实现服务响应率              100%。针对物流及大件运输客群推行“一对一”方案定制，成功引导                                1.5\n万辆次精准入网，在优化用户体验的同时，带动路网通行费增收逾千万元。\n    坚持精益管养，科技引领提升路桥养护水平。公司坚持全寿命周期综合成本最优原则，推动\n养护管理提质增效。一是维持核心技术指标高位运行，夯实路产质量基础。报告期内，公司各路\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                          17 / 279\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "57.47 亿元资本金，占项目资本金比例为 47.50%"
+        ],
+        "physical_pages": [
+          18
+        ],
+        "source_spans": [
+          {
+            "page": 18,
+            "start": 0,
+            "end": 2594,
+            "quote": "                         江苏宁沪高速公路股份有限公司             2025年年度报告\n\n\n段 MQI1、PQI2均稳定在        95 以上，1、2     类3桥占比始终维持          100%，隧道评定结果均为一类，公路\n技术状况指标持续向好。二是践行“近零感”养护模式，缩减占道作业干扰。通过实施集约化养护\n与空地联动巡查，实现占道作业次数与时长分别同比大幅压降                                18.85%和   25.06%，将养护施工对\n公众出行的影响降至低位。三是攻坚本质安全整治，提升全线安全等级。持续推进沪宁高速安全\n精品工程建设，实现事故多发路段亡人事故次数整体下降                              57%，并作为省内高速公路唯一代表入\n选国家级“公路安全设施和交通秩序管理精细化提升精品工程”名单。\n    2、配套服务业务\n    深耕特色业态，驱动资产价值跃升。报告期内，公司以主题化、特色化为核心导向，推动服\n务区由传统休息站向复合功能平台转型。通过场景营造与功能迭代，驱动流量由“瞬时经过”向“深\n度留存”转变。滆湖服务区完成“仙女之镜”主题改造，打造全线首个集交通枢纽、休闲购物、文化\n体验于一体的“交能文商旅”综合体，配套建设了                       40 个具备智能水电供应功能的房车营位，融合自\n驾、露营、市集、街唱等多元场景，将高速路网优势与休闲消费场景深度绑定，带动报告期内入\n区率同比增长       8.35%，营收同比大幅提升            129.60%。茅山服务区则聚焦“湖景生态”，重构立体湖景\n空间，带动单车消费水平同比增长                  33.05%，有效将视觉“颜值”转化为经营“产值”。此外，公司统\n筹推进黄栗墅、窦庄、水晶山等服务区的局部焕新与业态动态调整，通过多点开花的升级模式，\n探索服务区资产价值提升的有效路径。\n    稳油拓新并举，强化经营韧性。公司坚持油品业务稳盘与充换电业务拓潜双线并行，不断增\n强能源板块的盈利韧性与服务支撑能力。通过优化采购制度与精准引流策略，实现油品销量的逆\n势增长，有效夯实了基本经营盘。与此同时，公司加速推进车辆补能基础设施建设，报告期内累\n计新增充电车位        486 个，总数达      704 个，占小客车车位比例提升至                14.41%，有效满足了激增的电\n力补给诉求。重卡换电项目在仙人山服务区落地投运，双侧各布局                                  1 座换电站，单站具备不低于\n1.2MWh  储能能力，公司在多元化补能领域迈出了实质性步伐。\n    打造零碳标杆，引领绿色转型。公司深度契合交通强国战略要求，全力打造行业领先的绿色\n低碳运营示范标杆。仙人山服务区成功构建“风光储充换”一体化微电网架构，内部集成的                                             5.6MW\n分布式风力发电及          2.8MW  分布式光伏发电系统已全部投产，实现绿电自洽率                          100%，预计每年可\n减少约    7,789.60吨碳排放，获       CQC（中国质量认证中心）零碳认证，达成了生态溢价与成本压降\n的双赢目标。该项目还入选交通运输部第二批公路水路典型运输和设施零碳试点（交通强国专项\n试点），在行业内树立了低碳营运的先行典范。\n    3、清洁能源业务\n    集团清洁能源业务由子公司云杉清能公司经营。面对国家“双碳”战略纵深推进、电力市场化\n改革全面提速、行业竞争格局深刻重塑的复杂环境，云杉清能公司统筹推进各项业务，经营质效\n进一步提升。\n    规模能级跨越提升，运营质量频创新高。报告期内建成交能融合电站超                                    20 个并新增备案项目\n26个，并网项目总装机容量累计达                  653MW。在规模扩张的同时，公司生产运营的精细化与标准\n化水平同步跃升，全年累计完成发电量                    10.2亿千瓦时，如东风电与光伏电站的平均可利用率4分别\n优化至    97.92%和  99%的高位水平，故障损失电量比也实现显著压降，各项关键运营指标在持续优\n化中频创纪录，为公司路衍经济的多元化高质量发展夯实了能源供给根基。\n    聚焦示范项目引领，输出交能融合样板。云杉清能公司参与海太长江隧道建设，助力其成为\n全国首条“全寿命周期”零碳隧道，实现重大交通基础设施绿色供能的新突破；云杉清能公司参与\n\n1 MQI：公路技术状况指数（Maintenance Quality Indicator），用于描述公路某一段路段的技术\n状况和所需要的维护水平。MQI                值  90~100 为极好，表示路面状态优良，不需要大规模的修缮\n和翻新。\n2 PQI：路面质量指数（Pavement Quality Index），是一种评估道路表面质量的指标，通常用于\n评估公路的表面状况。PQI             值是根据道路表面的平整程度、纵横坡度、裂缝和损伤等因素进行\n计算的。PQI      值  90~100 为优秀。\n3 根据《公路桥梁技术状况评定标准》（JTGT H21-2011），桥梁总体技术状况评定等级分为                                         1\n类、2   类、3   类、4  类、5    类，其中，1      类指桥梁全新状态、功能完好，2                 类指桥梁有轻微缺损，\n对桥梁使用功能无影响。\n4 风电机组可利用率是衡量风力发电机组运行可靠性的关键指标，其定义为统计周期内设备处于\n可用状态的时间占比。\n                                          18 / 279\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "57.47 亿元资本金，占项目资本金比例为 47.50%"
+        ],
+        "physical_pages": [
+          19
+        ],
+        "source_spans": [
+          {
+            "page": 19,
+            "start": 0,
+            "end": 546,
+            "quote": "                        江苏宁沪高速公路股份有限公司            2025年年度报告\n\n\n建兴高速全路域交能融合项目，助力其实现全线绿电供应                           100%自洽，获评“2025       年全国交通与能\n源融合创新案例”。这些标杆项目不仅是前沿技术的集中集成展示，更是商业模式与建设标准的系\n统性输出，极大提升了“云杉清能”品牌的行业辨识度与影响力。\n    牵头制订行业标准，扩大专业影响力。报告期内，由云杉清能公司牵头编制的全国首个综合\n性地方标准《高速公路光伏发电工程设计规范》正式发布，《高速公路光伏发电工程施工及验收规\n范》也获批立项。通过标准输出，公司正不断将自身技术积淀转化为行业通用准则，持续扩大在\n低碳交通领域的专业影响力。\n    深化碳资产管理，高效转化环境权益。报告期内，如东海上风电项目成功签发                                     108 万吨\nCCER（国家核证自愿减排量），在碳交易市场取得新的进展。公司通过全流程的碳资产管理与开\n发，验证了清洁能源资产在“双碳”背景下的增值潜力，在积极履行社会责任的同时进一步储备\n了路衍经济的盈利空间。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "本次为补充定向阅读，仅回答收入模型问题，未重新生成或核验其他七要素。",
+      "所选章节未提供主营业务分行业表的完整表体/列关系，未引用未恢复的表格金额。",
+      "未读取整本报告，不对全报告完整性作结论。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+      "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+      "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-5620c919a86b27f4b13f30bd:workpaper:sections",
+        "request_hash": "3f0647f33c874756f795552208c93e9615a5a16e24c86edcc502471e89f8ce9b",
+        "response_hash": "59af2544e107578447c3d0fa82599ece497db44b7c4e6146f1f58f6b0d50c270",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 17324,
+          "output_tokens": 7294,
+          "total_tokens": 24618
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 636,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0063",
+          "section-0064",
+          "section-0068",
+          "section-0069",
+          "section-0075",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0087",
+          "section-0091",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0266",
+          "section-0267",
+          "section-0268",
+          "section-0269",
+          "section-0270",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0278",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0307",
+          "section-0309",
+          "section-0311",
+          "section-0313",
+          "section-0315",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0378",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0402",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0436",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0528",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0543",
+          "section-0548",
+          "section-0552",
+          "section-0553",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0572",
+          "section-0573",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0597",
+          "section-0601",
+          "section-0609",
+          "section-0613",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0619",
+          "section-0620",
+          "section-0621",
+          "section-0622",
+          "section-0623",
+          "section-0626",
+          "section-0627",
+          "section-0628",
+          "section-0629",
+          "section-0630",
+          "section-0635",
+          "section-0638",
+          "section-0639",
+          "section-0640",
+          "section-0644",
+          "section-0645",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0655",
+          "section-0656",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0665",
+          "section-0666",
+          "section-0669",
+          "section-0670",
+          "section-0671",
+          "section-0672",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0678",
+          "section-0679",
+          "section-0680",
+          "section-0681",
+          "section-0682",
+          "section-0683",
+          "section-0684",
+          "section-0686",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0699",
+          "section-0700",
+          "section-0701",
+          "section-0704",
+          "section-0707",
+          "section-0710",
+          "section-0711",
+          "section-0715",
+          "section-0719",
+          "section-0722",
+          "section-0725",
+          "section-0726",
+          "section-0728",
+          "section-0729",
+          "section-0730",
+          "section-0731",
+          "section-0734",
+          "section-0738",
+          "section-0739",
+          "section-0740",
+          "section-0741",
+          "section-0742",
+          "section-0743",
+          "section-0744",
+          "section-0747",
+          "section-0748",
+          "section-0749",
+          "section-0750",
+          "section-0751",
+          "section-0752",
+          "section-0753",
+          "section-0756",
+          "section-0757",
+          "section-0758",
+          "section-0759",
+          "section-0760",
+          "section-0761",
+          "section-0762",
+          "section-0763",
+          "section-0770",
+          "section-0774",
+          "section-0775",
+          "section-0776",
+          "section-0777",
+          "section-0778",
+          "section-0780",
+          "section-0781",
+          "section-0782",
+          "section-0783",
+          "section-0784",
+          "section-0788",
+          "section-0789",
+          "section-0790",
+          "section-0792",
+          "section-0800",
+          "section-0803",
+          "section-0804",
+          "section-0805",
+          "section-0808",
+          "section-0809",
+          "section-0810",
+          "section-0814",
+          "section-0817",
+          "section-0818",
+          "section-0821",
+          "section-0822",
+          "section-0823",
+          "section-0824",
+          "section-0826",
+          "section-0827",
+          "section-0828",
+          "section-0831",
+          "section-0832",
+          "section-0833",
+          "section-0836",
+          "section-0842",
+          "section-0843",
+          "section-0848"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-5620c919a86b27f4b13f30bd:workpaper:extract",
+        "request_hash": "18db77de18f643b90aca20096ee6c1c6fad5d108a47394ad9532d718c1727db1",
+        "response_hash": "5b6957e54d4dbb4119b50b211fb8ab4561cf7605ee640c2be43c4cb7da598b67",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 13350,
+          "output_tokens": 12311,
+          "total_tokens": 25661
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0036",
+          "section-0043",
+          "section-0045",
+          "section-0054"
+        ],
+        "physical_pages": [
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19
+        ]
+      }
+    },
+    "quality_review": {
+      "status": "completed_with_open_findings",
+      "policy_version": "company_profile_workpaper_review.v16",
+      "original_draft_hash": "e0db314d26789783e1b5d7e00157b97b884cfdcac98e9b283047f245a33f68a8",
+      "findings": [
+        {
+          "finding_id": "WR-RM-F02",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-F02",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "explanation": "叙述金额与占比与原文一致，但本地标题为“路桥主业”，对象是本集团通行费收入，不是集团营业收入总额（另有约202.89亿元）。事实及原metrics[0]、[1]、[2]的subject_scope均标为consolidated_group，把业务行误当成集团整体。应保留原文金额、约数及“占集团总营业收入/剔除建造收入后”的比较基础，将事实和三项指标改为business_segment，不得改标为集团总收入。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-F02",
+            "text": "报告期集团实现通行费收入约人民币9,555,301千元，占集团总营业收入约47.10%，剔除建造收入后占比约78.75%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [
+              {
+                "name": "通行费收入",
+                "raw_value": "约9,555,301",
+                "value": "9555301",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "通行费收入占集团总营业收入比例",
+                "raw_value": "约47.10%",
+                "value": "47.10",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "集团总营业收入",
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "通行费收入占剔除建造收入后营业收入比例",
+                "raw_value": "约78.75%",
+                "value": "78.75",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "剔除建造收入后营业收入",
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-F02",
+            "text": "报告期集团路桥主业实现通行费收入约人民币9,555,301千元，占集团总营业收入约47.10%，剔除建造收入后占比约78.75%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [
+              {
+                "name": "路桥主业通行费收入",
+                "raw_value": "约9,555,301",
+                "value": "9555301",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "路桥主业通行费收入占集团总营业收入比例",
+                "raw_value": "约47.10%",
+                "value": "47.10",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "集团总营业收入",
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "路桥主业通行费收入占剔除建造收入后营业收入比例",
+                "raw_value": "约78.75%",
+                "value": "78.75",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "剔除建造收入后营业收入",
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "WR-RM-F03",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-F03",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "explanation": "原文为“集团配套服务业务实现收入约人民币1,629,182千元”。金额、期间和约数成立，但对象是配套服务业务这一业务行，不是集团整体收入。事实与原metrics[0]的subject_scope不应为consolidated_group，应改为business_segment，并保留“配套服务业务”类别名称。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-F03",
+            "text": "报告期集团配套服务业务实现收入约人民币1,629,182千元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务收入",
+                "raw_value": "约1,629,182",
+                "value": "1629182",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-F03",
+            "text": "报告期集团配套服务业务实现收入约人民币1,629,182千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务收入",
+                "raw_value": "约1,629,182",
+                "value": "1629182",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "WR-RM-F04",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-F04",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "explanation": "油品销售收入约1,446,027千元位于配套服务业务“其中”项，是油品销售这一产品行，不是集团营业收入。事实与原metrics[0]标成consolidated_group属于错误主体。应改为business_segment，金额、单位和报告期保持不变。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-F04",
+            "text": "报告期配套服务业务中的油品销售实现收入约人民币1,446,027千元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "油品销售收入",
+                "raw_value": "约1,446,027",
+                "value": "1446027",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-F04",
+            "text": "报告期配套服务业务中的油品销售实现收入约人民币1,446,027千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务-油品销售收入",
+                "raw_value": "约1,446,027",
+                "value": "1446027",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "WR-RM-F05",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-F05",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "explanation": "充电业务收入约11,724千元是配套服务业务中的自营充电收入行，不是集团整体收入。事实与原metrics[0]的consolidated_group应改为business_segment。修复范围时须保留“报告期实现收入”的含义，不得把2025年4月起上线写成全年运营。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-F05",
+            "text": "报告期配套服务业务中的充电业务实现收入约人民币11,724千元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "充电业务收入",
+                "raw_value": "约11,724",
+                "value": "11724",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-F05",
+            "text": "报告期配套服务业务中的充电业务实现收入约人民币11,724千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务-充电业务收入",
+                "raw_value": "约11,724",
+                "value": "11724",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "WR-RM-F06",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-F06",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "explanation": "“服务区租赁等其他业务收入约171,431千元”是配套服务业务内部子项，既不是集团营业收入总额，也不是后文独立的“其他业务”。事实与原metrics[0]标为consolidated_group错误，应改为business_segment，并保留“服务区租赁等其他业务”这一来源类别，避免与受托管理、广告、酒店等其他业务混同。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-F06",
+            "text": "报告期配套服务业务中服务区租赁等其他业务收入约人民币171,431千元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "服务区租赁等其他业务收入",
+                "raw_value": "约171,431",
+                "value": "171431",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-F06",
+            "text": "报告期配套服务业务中服务区租赁等其他业务收入约人民币171,431千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务-服务区租赁等其他业务收入",
+                "raw_value": "约171,431",
+                "value": "171431",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "WR-RM-F07",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-F07",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "explanation": "该金额位于“清洁能源业务”段，原文为“集团电力销售实现收入约人民币685,134千元”，对象是清洁能源业务的售电收入，不是集团营业收入总额。经营主体虽为云杉清能，但金额主语不是该子公司单体报表。事实与原metrics[0]不应标consolidated_group或named_subsidiary，应改为business_segment并保留电力销售类别。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-F07",
+            "text": "报告期集团电力销售实现收入约人民币685,134千元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "电力销售收入",
+                "raw_value": "约685,134",
+                "value": "685134",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-F07",
+            "text": "报告期集团清洁能源业务中的电力销售实现收入约人民币685,134千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "清洁能源业务-电力销售收入",
+                "raw_value": "约685,134",
+                "value": "685134",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "WR-RM-F08",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-F08",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "explanation": "原文为“集团地产业务收入约75,074千元”，对象是地产业务行，不是集团整体收入，也不是宁沪置业或瀚威单一子公司的单体收入。事实与原metrics[0]的consolidated_group应改为business_segment，金额与报告期无需改动。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-F08",
+            "text": "报告期集团地产业务收入约人民币75,074千元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "地产业务收入",
+                "raw_value": "约75,074",
+                "value": "75074",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-F08",
+            "text": "报告期集团地产业务收入约人民币75,074千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "地产业务收入",
+                "raw_value": "约75,074",
+                "value": "75074",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "WR-RM-F09",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-F09",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "explanation": "清障业务收入约6,444千元是已独立列示的清障业态，不是集团营业收入总额。事实与原metrics[0]标为consolidated_group属于错误主体，应改为business_segment，并继续将该金额与配套服务、其他业务分开。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-F09",
+            "text": "报告期集团清障业务实现收入约人民币6,444千元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "清障业务收入",
+                "raw_value": "约6,444",
+                "value": "6444",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-F09",
+            "text": "报告期集团清障业务实现收入约人民币6,444千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "清障业务收入",
+                "raw_value": "约6,444",
+                "value": "6444",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "WR-RM-F10",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-F10",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "explanation": "原文“受托管理、广告经营、酒店经营等其他业务实现收入约人民币182,468千元”是其他业务类别，不是公司收入总额，也不是抵销列。事实与原metrics[0]的consolidated_group以及笼统指标名“其他业务收入”会把它当成集团整体。应改为business_segment，并在指标名称中保留受托管理、广告经营、酒店经营等来源类别。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-F10",
+            "text": "报告期受托管理、广告经营、酒店经营等其他业务实现收入约人民币182,468千元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "其他业务收入",
+                "raw_value": "约182,468",
+                "value": "182468",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-F10",
+            "text": "报告期受托管理、广告经营、酒店经营等其他业务实现收入约人民币182,468千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "受托管理、广告经营、酒店经营等其他业务收入",
+                "raw_value": "约182,468",
+                "value": "182468",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "WR-RM-N02",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-N02",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004",
+            "source-0007"
+          ],
+          "explanation": "油品销售、自营充电和服务区租赁等叙述与source-0004、source-0007相符，但断言对象是配套服务业务，不是集团整体。subject_scope=consolidated_group错误，应改为business_segment；修复时保留油品进销差价、公司自营充电桩和服务区租赁这些已获支持的经营角色，不要改写成集团总收入角色。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-N02",
+            "text": "配套服务业务围绕高速公路服务区开展，包含油品销售、自营充电和服务区租赁等其他业务；油品销售通过销售油品及进销差价影响毛利，充电业务由公司自营充电桩提供补能服务，服务区租赁则取得租赁收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-N02",
+            "text": "配套服务业务围绕高速公路服务区开展，包含油品销售、自营充电和服务区租赁等其他业务；油品销售通过销售油品及进销差价影响毛利，充电业务由公司自营充电桩提供补能服务，服务区租赁则取得租赁收入。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "WR-RM-N03",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-N03",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004",
+            "source-0007"
+          ],
+          "explanation": "叙述、期间和引用成立：清洁能源业务由子公司云杉清能经营，涉及风电、光伏发电和电力销售。但单一枚举无法同时表达业务分部、具名子公司经营主体，以及同段“集团电力销售”的集团统计口径。现标consolidated_group会误当成集团整体；改为business_segment或named_subsidiary都会丢掉另一层关系。故只限制该主体枚举，不改写原文关系。",
+          "resolution": "subject_scope_limited",
+          "original_fact": {
+            "fact_id": "RM-N03",
+            "text": "清洁能源业务由子公司云杉清能公司经营，涉及风电、光伏等电站的发电与电力销售；经营角色为清洁能源发电和售电。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "subject_scope_limit": {
+            "fact_sha256": "951704ed3a334b38ad5ddc0e0e4f00b4ae07f5ada7ef044e3484f9b91d2e3db6",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          }
+        },
+        {
+          "finding_id": "WR-RM-N04",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-N04",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "explanation": "叙述、期间和引用成立：地产业务主要由宁沪置业、瀚威两家子公司经营，报告期收入与交付规模相关。单一枚举不能同时表达地产业务这一业务行和两家具名子公司的经营关系；consolidated_group会误当成集团整体，named_subsidiary也不能覆盖两家子公司。故限制该主体枚举，不把交付关系改写成集团整体角色。",
+          "resolution": "subject_scope_limited",
+          "original_fact": {
+            "fact_id": "RM-N04",
+            "text": "地产业务主要由子公司宁沪置业公司、瀚威公司经营，报告期收入与地产项目交付规模相关；经营角色为地产项目交付并确认地产业务收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "subject_scope_limit": {
+            "fact_sha256": "336b69534f7d73ad7334d6354976b327c1a8848d725d084dd3e7d6895b558df2",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          }
+        },
+        {
+          "finding_id": "WR-RM-N05",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-N05",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0002",
+            "source-0004"
+          ],
+          "explanation": "清障救援服务、2025年9月起免收拖车费和吊车费、报告期末起独立列示均有原文支持，但对象是清障业务这一业态，不是集团整体。subject_scope=consolidated_group应改为business_segment。修复时保留9月起的政策时点和独立业态关系，不要改成全年均免收或并回配套服务。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-N05",
+            "text": "清障业务提供高速公路清障救援相关服务；自2025年9月起江苏境内免收高速公路清障救援的拖车费和吊车费，该业务在报告期末起作为独立业态列示。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002",
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-N05",
+            "text": "清障业务提供高速公路清障救援相关服务；自2025年9月起江苏境内免收高速公路清障救援的拖车费和吊车费，该业务在报告期末起作为独立业态列示。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002",
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "WR-RM-N06",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "RM-N06",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "explanation": "受托管理、广告经营、酒店经营等列举与原文一致，但“其他业务”不是集团整体收入，也不是抵销项。subject_scope=consolidated_group错误，应改为business_segment，并保留三类来源的原文关系，不得概括成公司全部其他收入。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "RM-N06",
+            "text": "其他业务包括受托管理、广告经营、酒店经营等，按相应服务或经营内容取得收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "RM-N06",
+            "text": "其他业务包括受托管理、广告经营、酒店经营等，按相应服务或经营内容取得收入。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        }
+      ],
+      "checked_fact_ids": [
+        "RM-F01",
+        "RM-F02",
+        "RM-F03",
+        "RM-F04",
+        "RM-F05",
+        "RM-F06",
+        "RM-F07",
+        "RM-F08",
+        "RM-F09",
+        "RM-F10",
+        "RM-N01",
+        "RM-N02",
+        "RM-N03",
+        "RM-N04",
+        "RM-N05",
+        "RM-N06",
+        "RM-N07",
+        "RM-N08"
+      ],
+      "calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-5620c919a86b27f4b13f30bd:workpaper:review",
+          "request_hash": "41df91c73972b42e44abeeba54954e9289fd13880321961dc50f1a0519f2abee",
+          "response_hash": "e4c6531756962da5bfe8668a6f685b013206512acdad81fa88323084365a4284",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "semantic_extraction__scorpio_grok",
+          "logical_profile": "semantic_extraction__scorpio_grok",
+          "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 17497,
+            "output_tokens": 2337,
+            "total_tokens": 49984
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0036",
+            "section-0043",
+            "section-0045",
+            "section-0054"
+          ],
+          "physical_pages": [
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-5620c919a86b27f4b13f30bd:workpaper:repair",
+          "request_hash": "f9e726e4e52c563d1e176203ca66eb681a69892d39da022a0f20ee8c0b64bfb1",
+          "response_hash": "7bc686ba8cc46bf7264eed9b3068b93d2c5841793ff9ef57d66a578440119672",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 13881,
+            "output_tokens": 7490,
+            "total_tokens": 21371
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0036",
+            "section-0043",
+            "section-0045",
+            "section-0054"
+          ],
+          "physical_pages": [
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-5620c919a86b27f4b13f30bd:workpaper:repair-verify",
+          "request_hash": "0f3f9976361b7ab081c26f13ac3c5c3e9d0c43df6b99963b0cd1f93e7e2856a9",
+          "response_hash": "593c6f150a53156550fab2c3072b3aa8dc1dc85db22b3e0273137ea5f2def487",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "semantic_extraction__scorpio_grok",
+          "logical_profile": "semantic_extraction__scorpio_grok",
+          "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 15176,
+            "output_tokens": 1098,
+            "total_tokens": 22086
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0036",
+            "section-0043",
+            "section-0045",
+            "section-0054"
+          ],
+          "physical_pages": [
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19
+          ]
+        }
+      ],
+      "retained_request_ids": [],
+      "locally_revalidated_request_ids": [],
+      "error": null,
+      "checked_fact_hashes": {
+        "RM-F01": "e3a2eaa331fa2e96304d414d0d5b7c6f5d8a2674457d69d369c2ddf405361161",
+        "RM-F02": "e873a7db8d918ab91b59c7cbd6c21991607fd451de960e930d820fe72bf4eaca",
+        "RM-F03": "0aefba576d7987f4f1c25adf18dd7aea503f1e04ed252f671d29a7201d704beb",
+        "RM-F04": "4d03aeb61d7c596f0aa2dc364e8581806f389a0a98b6b866e0f85e73faff1b80",
+        "RM-F05": "78594f45c3b09974a54348d8e1a0116d1ee61729f5074384a90484479823dc39",
+        "RM-F06": "b82299be46bf03f151ba29165ebfc3dbdc525d0b68d2ef7bd5c77a3ca225bfcb",
+        "RM-F07": "e26270f8b22a6e47b47c1503b9f5f7c3d73cb9775656387c464043055f7bb382",
+        "RM-F08": "9f86f0de21fd6fbe72f4a0d55ab36320b8a62275af171e44b11c99f806f6e46c",
+        "RM-F09": "1e3f5a80b5d452aac49dfe74389d2207a99e2f958bc3e820c641d10cd56cac6c",
+        "RM-F10": "d1be9cf0c2f272014a52bfb579d24dee2aa6dc72ff88ec88cdb5323c8fe3715b",
+        "RM-N01": "31257e793e30a29bdf1959ce0b2e0eb83e55e412ef002143b85e4ef0d44aaf17",
+        "RM-N02": "cfab606dce390ce8d7c552778035b73fff9cfcf29d144d8d0e7bd2950d3c7b5a",
+        "RM-N03": "951704ed3a334b38ad5ddc0e0e4f00b4ae07f5ada7ef044e3484f9b91d2e3db6",
+        "RM-N04": "336b69534f7d73ad7334d6354976b327c1a8848d725d084dd3e7d6895b558df2",
+        "RM-N05": "ab85baa73291cf33f6dd8d8dec83f2a88f68f6d947ed5457001738b3923caf9a",
+        "RM-N06": "9dff0664f817f65a8b917b1141b8851f2fc5db0a2c440e69c8d606b979934917",
+        "RM-N07": "99868f713d21a1807b7044f07f6a1e5ac8086869aca88298908c0831652cfee4",
+        "RM-N08": "abd92b0779324563618a9c1f20835ff48c622f09fbf9786eef99214c70d1c8e7"
+      },
+      "metric_limit_policy": "source_review_exact_metric_limits.v1",
+      "subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+    },
+    "standardization_notes": []
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-5620c919a86b27f4b13f30bd:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "3f0647f33c874756f795552208c93e9615a5a16e24c86edcc502471e89f8ce9b",
+      "response_hash": "59af2544e107578447c3d0fa82599ece497db44b7c4e6146f1f58f6b0d50c270",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0036\",\"section-0043\",\"section-0045\",\"section-0054\"],\"rationale\":\"所选章节围绕收入模型：section-0036完整说明公司基本情况与报告期内从事的业务，交代主要经营服务、产品用途和经营角色；section-0043涵盖经营情况讨论中的路桥主业；section-0045在同一讨论脉络下覆盖配套服务、清洁能源等分部经营说明，其标题为抽取残片，但正文范围包含相关子节；section-0054给出主营业务分行业情况，可直接区分报告列示的收入类别及对应收入、成本。四者均为经营讨论正文，未选行业背景、核心竞争力、治理或成本明细，避免与目标无关的扩读。\",\"deferred\":[\"行业背景与政策（section-0039等）仅作外部解释，非公司收入来源，不扩读。\",\"核心竞争力（section-0048）偏泛化描述，不能替代收入类别说明，暂缓。\",\"成本分析、费用/资产变动及整本财务报表附注（section-0063、0064、0686、0784等）仅在收入类别仍有缺口时补充；本组已由分行业收入表覆盖，故不扩读。\",\"未来展望与风险（section-0126等）非本期收入模型主体，暂缓。\"],\"stop_reason\":\"已覆盖业务概览、路桥/配套服务/清洁能源经营角色及主营业务分行业收入表，足以定向回答收入来源与报告列示收入类别；不追求全报告完整性，故在此停止。\"}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0036",
+          "section-0043",
+          "section-0045",
+          "section-0054"
+        ],
+        "rationale": "所选章节围绕收入模型：section-0036完整说明公司基本情况与报告期内从事的业务，交代主要经营服务、产品用途和经营角色；section-0043涵盖经营情况讨论中的路桥主业；section-0045在同一讨论脉络下覆盖配套服务、清洁能源等分部经营说明，其标题为抽取残片，但正文范围包含相关子节；section-0054给出主营业务分行业情况，可直接区分报告列示的收入类别及对应收入、成本。四者均为经营讨论正文，未选行业背景、核心竞争力、治理或成本明细，避免与目标无关的扩读。",
+        "deferred": [
+          "行业背景与政策（section-0039等）仅作外部解释，非公司收入来源，不扩读。",
+          "核心竞争力（section-0048）偏泛化描述，不能替代收入类别说明，暂缓。",
+          "成本分析、费用/资产变动及整本财务报表附注（section-0063、0064、0686、0784等）仅在收入类别仍有缺口时补充；本组已由分行业收入表覆盖，故不扩读。",
+          "未来展望与风险（section-0126等）非本期收入模型主体，暂缓。"
+        ],
+        "stop_reason": "已覆盖业务概览、路桥/配套服务/清洁能源经营角色及主营业务分行业收入表，足以定向回答收入来源与报告列示收入类别；不追求全报告完整性，故在此停止。"
+      },
+      "usage": {
+        "input_tokens": 17324,
+        "output_tokens": 7294,
+        "total_tokens": 24618
+      }
+    },
+    {
+      "request_id": "bp-work-5620c919a86b27f4b13f30bd:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "18db77de18f643b90aca20096ee6c1c6fad5d108a47394ad9532d718c1727db1",
+      "response_hash": "5b6957e54d4dbb4119b50b211fb8ab4561cf7605ee640c2be43c4cb7da598b67",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"schema_version\":\"company_profile_workpaper_draft.v1\",\"elements\":{\"business_structure\":{\"status\":\"not_applicable\",\"facts\":[],\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。\"]},\"products_services\":{\"status\":\"not_applicable\",\"facts\":[],\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。\"]},\"revenue_model\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"RM-F01\",\"text\":\"报告期公司实现营业收入约人民币202.89亿元；剔除建造收入影响后营业收入约人民币121.34亿元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[{\"name\":\"营业收入\",\"raw_value\":\"约202.89\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":\"人民币\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"value\":\"202.89\"},{\"name\":\"剔除建造收入后营业收入\",\"raw_value\":\"约121.34\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":\"人民币\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"value\":\"121.34\"}]},{\"fact_id\":\"RM-F02\",\"text\":\"报告期集团实现通行费收入约人民币9,555,301千元，占集团总营业收入约47.10%，剔除建造收入后占比约78.75%。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[{\"name\":\"通行费收入\",\"raw_value\":\"约9,555,301\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"9555301\"},{\"name\":\"通行费收入占集团总营业收入比例\",\"raw_value\":\"约47.10%\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"47.10\",\"comparison_basis\":\"集团总营业收入\"},{\"name\":\"通行费收入占剔除建造收入后营业收入比例\",\"raw_value\":\"约78.75%\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"78.75\",\"comparison_basis\":\"剔除建造收入后营业收入\"}]},{\"fact_id\":\"RM-F03\",\"text\":\"报告期集团配套服务业务实现收入约人民币1,629,182千元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[{\"name\":\"配套服务业务收入\",\"raw_value\":\"约1,629,182\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"1629182\"}]},{\"fact_id\":\"RM-F04\",\"text\":\"报告期配套服务业务中的油品销售实现收入约人民币1,446,027千元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[{\"name\":\"油品销售收入\",\"raw_value\":\"约1,446,027\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"1446027\"}]},{\"fact_id\":\"RM-F05\",\"text\":\"报告期配套服务业务中的充电业务实现收入约人民币11,724千元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[{\"name\":\"充电业务收入\",\"raw_value\":\"约11,724\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"11724\"}]},{\"fact_id\":\"RM-F06\",\"text\":\"报告期配套服务业务中服务区租赁等其他业务收入约人民币171,431千元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[{\"name\":\"服务区租赁等其他业务收入\",\"raw_value\":\"约171,431\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"171431\"}]},{\"fact_id\":\"RM-F07\",\"text\":\"报告期集团电力销售实现收入约人民币685,134千元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[{\"name\":\"电力销售收入\",\"raw_value\":\"约685,134\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"685134\"}]},{\"fact_id\":\"RM-F08\",\"text\":\"报告期集团地产业务收入约人民币75,074千元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[{\"name\":\"地产业务收入\",\"raw_value\":\"约75,074\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"75074\"}]},{\"fact_id\":\"RM-F09\",\"text\":\"报告期集团清障业务实现收入约人民币6,444千元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[{\"name\":\"清障业务收入\",\"raw_value\":\"约6,444\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"6444\"}]},{\"fact_id\":\"RM-F10\",\"text\":\"报告期受托管理、广告经营、酒店经营等其他业务实现收入约人民币182,468千元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[{\"name\":\"其他业务收入\",\"raw_value\":\"约182,468\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"qualifier\":\"approximate\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"182468\"}]}],\"narrative_facts\":[{\"fact_id\":\"RM-N01\",\"text\":\"公司以江苏省境内收费路桥的投资、建设、经营及管理为主业，并开发高速公路沿线服务区配套经营业务；路桥主业的经营角色是投资、建设并运营收费路桥，收入来源为通行费。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[],\"uncertainty_reason\":null},{\"fact_id\":\"RM-N02\",\"text\":\"配套服务业务围绕高速公路服务区开展，包含油品销售、自营充电和服务区租赁等其他业务；油品销售通过销售油品及进销差价影响毛利，充电业务由公司自营充电桩提供补能服务，服务区租赁则取得租赁收入。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\",\"source-0007\"],\"metrics\":[],\"uncertainty_reason\":null},{\"fact_id\":\"RM-N03\",\"text\":\"清洁能源业务由子公司云杉清能公司经营，涉及风电、光伏等电站的发电与电力销售；经营角色为清洁能源发电和售电。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\",\"source-0007\"],\"metrics\":[],\"uncertainty_reason\":null},{\"fact_id\":\"RM-N04\",\"text\":\"地产业务主要由子公司宁沪置业公司、瀚威公司经营，报告期收入与地产项目交付规模相关；经营角色为地产项目交付并确认地产业务收入。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[],\"uncertainty_reason\":null},{\"fact_id\":\"RM-N05\",\"text\":\"清障业务提供高速公路清障救援相关服务；自2025年9月起江苏境内免收高速公路清障救援的拖车费和吊车费，该业务在报告期末起作为独立业态列示。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\",\"source-0004\"],\"metrics\":[],\"uncertainty_reason\":null},{\"fact_id\":\"RM-N06\",\"text\":\"其他业务包括受托管理、广告经营、酒店经营等，按相应服务或经营内容取得收入。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[],\"uncertainty_reason\":null},{\"fact_id\":\"RM-N07\",\"text\":\"报告期对业务列报作了调整：原“配套服务业务”中的“清障业务”调整为独立业态，原“配套服务业务”中的非服务区租赁业务合并至“其他业务”，原“其他业务”中地产公司涉及的租赁业务合并至“地产业务”；上述调整仅涉及业务信息列报方式，不影响合并财务报表的营业收入、营业成本、利润总额等。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[],\"uncertainty_reason\":null},{\"fact_id\":\"RM-N08\",\"text\":\"报告同时列示营业收入和剔除建造收入影响后的营业收入口径，用于说明收入变动；建造收入属于营业收入口径的一部分，但所选段落未列示其单独金额。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[],\"uncertainty_reason\":\"建造收入单独金额未在所选段落列示，未以差额推算。\"}],\"limitations\":[\"本次仅依据所选经营讨论章节回答收入来源与经营角色；主营业务分行业表（section-0054）的完整表体和列关系未在可用原文中恢复，未引用未核实的表格金额。\",\"未列示建造收入单独金额，未以总额与剔除建造收入后金额的差额推算。\"]},\"scale_and_mix\":{\"status\":\"not_applicable\",\"facts\":[],\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。\"]},\"operations_and_inputs\":{\"status\":\"not_applicable\",\"facts\":[],\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。\"]},\"customers_channels_markets\":{\"status\":\"not_applicable\",\"facts\":[],\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。\"]},\"operating_drivers\":{\"status\":\"not_applicable\",\"facts\":[],\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。\"]},\"material_changes\":{\"status\":\"not_applicable\",\"facts\":[],\"narrative_facts\":[],\"limitations\":[\"本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。\"]}},\"limitations\":[\"本次为补充定向阅读，仅回答收入模型问题，未重新生成或核验其他七要素。\",\"所选章节未提供主营业务分行业表的完整表体/列关系，未引用未恢复的表格金额。\",\"未读取整本报告，不对全报告完整性作结论。\"]}",
+      "response_payload": {
+        "schema_version": "company_profile_workpaper_draft.v1",
+        "elements": {
+          "business_structure": {
+            "status": "not_applicable",
+            "facts": [],
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。"
+            ]
+          },
+          "products_services": {
+            "status": "not_applicable",
+            "facts": [],
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "RM-F01",
+                "text": "报告期公司实现营业收入约人民币202.89亿元；剔除建造收入影响后营业收入约人民币121.34亿元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入",
+                    "raw_value": "约202.89",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": "人民币",
+                    "unit": "亿元",
+                    "source_unit": "亿元",
+                    "value": "202.89"
+                  },
+                  {
+                    "name": "剔除建造收入后营业收入",
+                    "raw_value": "约121.34",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": "人民币",
+                    "unit": "亿元",
+                    "source_unit": "亿元",
+                    "value": "121.34"
+                  }
+                ]
+              },
+              {
+                "fact_id": "RM-F02",
+                "text": "报告期集团实现通行费收入约人民币9,555,301千元，占集团总营业收入约47.10%，剔除建造收入后占比约78.75%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": [
+                  {
+                    "name": "通行费收入",
+                    "raw_value": "约9,555,301",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "9555301"
+                  },
+                  {
+                    "name": "通行费收入占集团总营业收入比例",
+                    "raw_value": "约47.10%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "47.10",
+                    "comparison_basis": "集团总营业收入"
+                  },
+                  {
+                    "name": "通行费收入占剔除建造收入后营业收入比例",
+                    "raw_value": "约78.75%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "78.75",
+                    "comparison_basis": "剔除建造收入后营业收入"
+                  }
+                ]
+              },
+              {
+                "fact_id": "RM-F03",
+                "text": "报告期集团配套服务业务实现收入约人民币1,629,182千元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "配套服务业务收入",
+                    "raw_value": "约1,629,182",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "1629182"
+                  }
+                ]
+              },
+              {
+                "fact_id": "RM-F04",
+                "text": "报告期配套服务业务中的油品销售实现收入约人民币1,446,027千元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "油品销售收入",
+                    "raw_value": "约1,446,027",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "1446027"
+                  }
+                ]
+              },
+              {
+                "fact_id": "RM-F05",
+                "text": "报告期配套服务业务中的充电业务实现收入约人民币11,724千元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "充电业务收入",
+                    "raw_value": "约11,724",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "11724"
+                  }
+                ]
+              },
+              {
+                "fact_id": "RM-F06",
+                "text": "报告期配套服务业务中服务区租赁等其他业务收入约人民币171,431千元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "服务区租赁等其他业务收入",
+                    "raw_value": "约171,431",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "171431"
+                  }
+                ]
+              },
+              {
+                "fact_id": "RM-F07",
+                "text": "报告期集团电力销售实现收入约人民币685,134千元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "电力销售收入",
+                    "raw_value": "约685,134",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "685134"
+                  }
+                ]
+              },
+              {
+                "fact_id": "RM-F08",
+                "text": "报告期集团地产业务收入约人民币75,074千元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "地产业务收入",
+                    "raw_value": "约75,074",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "75074"
+                  }
+                ]
+              },
+              {
+                "fact_id": "RM-F09",
+                "text": "报告期集团清障业务实现收入约人民币6,444千元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "清障业务收入",
+                    "raw_value": "约6,444",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "6444"
+                  }
+                ]
+              },
+              {
+                "fact_id": "RM-F10",
+                "text": "报告期受托管理、广告经营、酒店经营等其他业务实现收入约人民币182,468千元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "其他业务收入",
+                    "raw_value": "约182,468",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "approximate",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "182468"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "RM-N01",
+                "text": "公司以江苏省境内收费路桥的投资、建设、经营及管理为主业，并开发高速公路沿线服务区配套经营业务；路桥主业的经营角色是投资、建设并运营收费路桥，收入来源为通行费。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "RM-N02",
+                "text": "配套服务业务围绕高速公路服务区开展，包含油品销售、自营充电和服务区租赁等其他业务；油品销售通过销售油品及进销差价影响毛利，充电业务由公司自营充电桩提供补能服务，服务区租赁则取得租赁收入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004",
+                  "source-0007"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "RM-N03",
+                "text": "清洁能源业务由子公司云杉清能公司经营，涉及风电、光伏等电站的发电与电力销售；经营角色为清洁能源发电和售电。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004",
+                  "source-0007"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "RM-N04",
+                "text": "地产业务主要由子公司宁沪置业公司、瀚威公司经营，报告期收入与地产项目交付规模相关；经营角色为地产项目交付并确认地产业务收入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "RM-N05",
+                "text": "清障业务提供高速公路清障救援相关服务；自2025年9月起江苏境内免收高速公路清障救援的拖车费和吊车费，该业务在报告期末起作为独立业态列示。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002",
+                  "source-0004"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "RM-N06",
+                "text": "其他业务包括受托管理、广告经营、酒店经营等，按相应服务或经营内容取得收入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "RM-N07",
+                "text": "报告期对业务列报作了调整：原“配套服务业务”中的“清障业务”调整为独立业态，原“配套服务业务”中的非服务区租赁业务合并至“其他业务”，原“其他业务”中地产公司涉及的租赁业务合并至“地产业务”；上述调整仅涉及业务信息列报方式，不影响合并财务报表的营业收入、营业成本、利润总额等。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": [],
+                "uncertainty_reason": null
+              },
+              {
+                "fact_id": "RM-N08",
+                "text": "报告同时列示营业收入和剔除建造收入影响后的营业收入口径，用于说明收入变动；建造收入属于营业收入口径的一部分，但所选段落未列示其单独金额。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": [],
+                "uncertainty_reason": "建造收入单独金额未在所选段落列示，未以差额推算。"
+              }
+            ],
+            "limitations": [
+              "本次仅依据所选经营讨论章节回答收入来源与经营角色；主营业务分行业表（section-0054）的完整表体和列关系未在可用原文中恢复，未引用未核实的表格金额。",
+              "未列示建造收入单独金额，未以总额与剔除建造收入后金额的差额推算。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "not_applicable",
+            "facts": [],
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "not_applicable",
+            "facts": [],
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "not_applicable",
+            "facts": [],
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "not_applicable",
+            "facts": [],
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。"
+            ]
+          },
+          "material_changes": {
+            "status": "not_applicable",
+            "facts": [],
+            "narrative_facts": [],
+            "limitations": [
+              "本次补充定向阅读仅针对收入模型；未读取或核验该要素，不表示报告未披露。"
+            ]
+          }
+        },
+        "limitations": [
+          "本次为补充定向阅读，仅回答收入模型问题，未重新生成或核验其他七要素。",
+          "所选章节未提供主营业务分行业表的完整表体/列关系，未引用未恢复的表格金额。",
+          "未读取整本报告，不对全报告完整性作结论。"
+        ]
+      },
+      "usage": {
+        "input_tokens": 13350,
+        "output_tokens": 12311,
+        "total_tokens": 25661
+      }
+    },
+    {
+      "request_id": "bp-work-5620c919a86b27f4b13f30bd:workpaper:review",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "41df91c73972b42e44abeeba54954e9289fd13880321961dc50f1a0519f2abee",
+      "response_hash": "e4c6531756962da5bfe8668a6f685b013206512acdad81fa88323084365a4284",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "semantic_extraction__scorpio_grok",
+      "logical_profile": "semantic_extraction__scorpio_grok",
+      "reasoning_effort": "high",
+      "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+      "contract_status": "accepted",
+      "raw_content": "{\"reviewed_fact_ids\":[\"RM-F01\",\"RM-F02\",\"RM-F03\",\"RM-F04\",\"RM-F05\",\"RM-F06\",\"RM-F07\",\"RM-F08\",\"RM-F09\",\"RM-F10\",\"RM-N01\",\"RM-N02\",\"RM-N03\",\"RM-N04\",\"RM-N05\",\"RM-N06\",\"RM-N07\",\"RM-N08\"],\"findings\":[{\"finding_id\":\"WR-RM-F02\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-F02\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"evidence_ids\":[\"source-0002\"],\"explanation\":\"叙述金额与占比与原文一致，但本地标题为“路桥主业”，对象是本集团通行费收入，不是集团营业收入总额（另有约202.89亿元）。事实及原metrics[0]、[1]、[2]的subject_scope均标为consolidated_group，把业务行误当成集团整体。应保留原文金额、约数及“占集团总营业收入/剔除建造收入后”的比较基础，将事实和三项指标改为business_segment，不得改标为集团总收入。\"},{\"finding_id\":\"WR-RM-F03\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-F03\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"evidence_ids\":[\"source-0004\"],\"explanation\":\"原文为“集团配套服务业务实现收入约人民币1,629,182千元”。金额、期间和约数成立，但对象是配套服务业务这一业务行，不是集团整体收入。事实与原metrics[0]的subject_scope不应为consolidated_group，应改为business_segment，并保留“配套服务业务”类别名称。\"},{\"finding_id\":\"WR-RM-F04\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-F04\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"evidence_ids\":[\"source-0004\"],\"explanation\":\"油品销售收入约1,446,027千元位于配套服务业务“其中”项，是油品销售这一产品行，不是集团营业收入。事实与原metrics[0]标成consolidated_group属于错误主体。应改为business_segment，金额、单位和报告期保持不变。\"},{\"finding_id\":\"WR-RM-F05\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-F05\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"evidence_ids\":[\"source-0004\"],\"explanation\":\"充电业务收入约11,724千元是配套服务业务中的自营充电收入行，不是集团整体收入。事实与原metrics[0]的consolidated_group应改为business_segment。修复范围时须保留“报告期实现收入”的含义，不得把2025年4月起上线写成全年运营。\"},{\"finding_id\":\"WR-RM-F06\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-F06\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"evidence_ids\":[\"source-0004\"],\"explanation\":\"“服务区租赁等其他业务收入约171,431千元”是配套服务业务内部子项，既不是集团营业收入总额，也不是后文独立的“其他业务”。事实与原metrics[0]标为consolidated_group错误，应改为business_segment，并保留“服务区租赁等其他业务”这一来源类别，避免与受托管理、广告、酒店等其他业务混同。\"},{\"finding_id\":\"WR-RM-F07\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-F07\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"evidence_ids\":[\"source-0004\"],\"explanation\":\"该金额位于“清洁能源业务”段，原文为“集团电力销售实现收入约人民币685,134千元”，对象是清洁能源业务的售电收入，不是集团营业收入总额。经营主体虽为云杉清能，但金额主语不是该子公司单体报表。事实与原metrics[0]不应标consolidated_group或named_subsidiary，应改为business_segment并保留电力销售类别。\"},{\"finding_id\":\"WR-RM-F08\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-F08\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"evidence_ids\":[\"source-0004\"],\"explanation\":\"原文为“集团地产业务收入约75,074千元”，对象是地产业务行，不是集团整体收入，也不是宁沪置业或瀚威单一子公司的单体收入。事实与原metrics[0]的consolidated_group应改为business_segment，金额与报告期无需改动。\"},{\"finding_id\":\"WR-RM-F09\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-F09\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"evidence_ids\":[\"source-0004\"],\"explanation\":\"清障业务收入约6,444千元是已独立列示的清障业态，不是集团营业收入总额。事实与原metrics[0]标为consolidated_group属于错误主体，应改为business_segment，并继续将该金额与配套服务、其他业务分开。\"},{\"finding_id\":\"WR-RM-F10\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-F10\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"evidence_ids\":[\"source-0004\"],\"explanation\":\"原文“受托管理、广告经营、酒店经营等其他业务实现收入约人民币182,468千元”是其他业务类别，不是公司收入总额，也不是抵销列。事实与原metrics[0]的consolidated_group以及笼统指标名“其他业务收入”会把它当成集团整体。应改为business_segment，并在指标名称中保留受托管理、广告经营、酒店经营等来源类别。\"},{\"finding_id\":\"WR-RM-N02\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-N02\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"evidence_ids\":[\"source-0004\",\"source-0007\"],\"explanation\":\"油品销售、自营充电和服务区租赁等叙述与source-0004、source-0007相符，但断言对象是配套服务业务，不是集团整体。subject_scope=consolidated_group错误，应改为business_segment；修复时保留油品进销差价、公司自营充电桩和服务区租赁这些已获支持的经营角色，不要改写成集团总收入角色。\"},{\"finding_id\":\"WR-RM-N03\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-N03\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"limit_subject_scope\",\"evidence_ids\":[\"source-0004\",\"source-0007\"],\"explanation\":\"叙述、期间和引用成立：清洁能源业务由子公司云杉清能经营，涉及风电、光伏发电和电力销售。但单一枚举无法同时表达业务分部、具名子公司经营主体，以及同段“集团电力销售”的集团统计口径。现标consolidated_group会误当成集团整体；改为business_segment或named_subsidiary都会丢掉另一层关系。故只限制该主体枚举，不改写原文关系。\",\"subject_scope_limit\":{\"fact_sha256\":\"951704ed3a334b38ad5ddc0e0e4f00b4ae07f5ada7ef044e3484f9b91d2e3db6\",\"narrative_supported\":true,\"period_supported\":true,\"evidence_supported\":true}},{\"finding_id\":\"WR-RM-N04\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-N04\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"limit_subject_scope\",\"evidence_ids\":[\"source-0004\"],\"explanation\":\"叙述、期间和引用成立：地产业务主要由宁沪置业、瀚威两家子公司经营，报告期收入与交付规模相关。单一枚举不能同时表达地产业务这一业务行和两家具名子公司的经营关系；consolidated_group会误当成集团整体，named_subsidiary也不能覆盖两家子公司。故限制该主体枚举，不把交付关系改写成集团整体角色。\",\"subject_scope_limit\":{\"fact_sha256\":\"336b69534f7d73ad7334d6354976b327c1a8848d725d084dd3e7d6895b558df2\",\"narrative_supported\":true,\"period_supported\":true,\"evidence_supported\":true}},{\"finding_id\":\"WR-RM-N05\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-N05\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"evidence_ids\":[\"source-0002\",\"source-0004\"],\"explanation\":\"清障救援服务、2025年9月起免收拖车费和吊车费、报告期末起独立列示均有原文支持，但对象是清障业务这一业态，不是集团整体。subject_scope=consolidated_group应改为business_segment。修复时保留9月起的政策时点和独立业态关系，不要改成全年均免收或并回配套服务。\"},{\"finding_id\":\"WR-RM-N06\",\"element\":\"revenue_model\",\"affected_fact_id\":\"RM-N06\",\"severity\":\"material\",\"issue_type\":\"wrong_subject\",\"action\":\"correct\",\"evidence_ids\":[\"source-0004\"],\"explanation\":\"受托管理、广告经营、酒店经营等列举与原文一致，但“其他业务”不是集团整体收入，也不是抵销项。subject_scope=consolidated_group错误，应改为business_segment，并保留三类来源的原文关系，不得概括成公司全部其他收入。\"}]}",
+      "response_payload": {
+        "reviewed_fact_ids": [
+          "RM-F01",
+          "RM-F02",
+          "RM-F03",
+          "RM-F04",
+          "RM-F05",
+          "RM-F06",
+          "RM-F07",
+          "RM-F08",
+          "RM-F09",
+          "RM-F10",
+          "RM-N01",
+          "RM-N02",
+          "RM-N03",
+          "RM-N04",
+          "RM-N05",
+          "RM-N06",
+          "RM-N07",
+          "RM-N08"
+        ],
+        "findings": [
+          {
+            "finding_id": "WR-RM-F02",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-F02",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "explanation": "叙述金额与占比与原文一致，但本地标题为“路桥主业”，对象是本集团通行费收入，不是集团营业收入总额（另有约202.89亿元）。事实及原metrics[0]、[1]、[2]的subject_scope均标为consolidated_group，把业务行误当成集团整体。应保留原文金额、约数及“占集团总营业收入/剔除建造收入后”的比较基础，将事实和三项指标改为business_segment，不得改标为集团总收入。"
+          },
+          {
+            "finding_id": "WR-RM-F03",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-F03",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "原文为“集团配套服务业务实现收入约人民币1,629,182千元”。金额、期间和约数成立，但对象是配套服务业务这一业务行，不是集团整体收入。事实与原metrics[0]的subject_scope不应为consolidated_group，应改为business_segment，并保留“配套服务业务”类别名称。"
+          },
+          {
+            "finding_id": "WR-RM-F04",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-F04",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "油品销售收入约1,446,027千元位于配套服务业务“其中”项，是油品销售这一产品行，不是集团营业收入。事实与原metrics[0]标成consolidated_group属于错误主体。应改为business_segment，金额、单位和报告期保持不变。"
+          },
+          {
+            "finding_id": "WR-RM-F05",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-F05",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "充电业务收入约11,724千元是配套服务业务中的自营充电收入行，不是集团整体收入。事实与原metrics[0]的consolidated_group应改为business_segment。修复范围时须保留“报告期实现收入”的含义，不得把2025年4月起上线写成全年运营。"
+          },
+          {
+            "finding_id": "WR-RM-F06",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-F06",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "“服务区租赁等其他业务收入约171,431千元”是配套服务业务内部子项，既不是集团营业收入总额，也不是后文独立的“其他业务”。事实与原metrics[0]标为consolidated_group错误，应改为business_segment，并保留“服务区租赁等其他业务”这一来源类别，避免与受托管理、广告、酒店等其他业务混同。"
+          },
+          {
+            "finding_id": "WR-RM-F07",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-F07",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "该金额位于“清洁能源业务”段，原文为“集团电力销售实现收入约人民币685,134千元”，对象是清洁能源业务的售电收入，不是集团营业收入总额。经营主体虽为云杉清能，但金额主语不是该子公司单体报表。事实与原metrics[0]不应标consolidated_group或named_subsidiary，应改为business_segment并保留电力销售类别。"
+          },
+          {
+            "finding_id": "WR-RM-F08",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-F08",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "原文为“集团地产业务收入约75,074千元”，对象是地产业务行，不是集团整体收入，也不是宁沪置业或瀚威单一子公司的单体收入。事实与原metrics[0]的consolidated_group应改为business_segment，金额与报告期无需改动。"
+          },
+          {
+            "finding_id": "WR-RM-F09",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-F09",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "清障业务收入约6,444千元是已独立列示的清障业态，不是集团营业收入总额。事实与原metrics[0]标为consolidated_group属于错误主体，应改为business_segment，并继续将该金额与配套服务、其他业务分开。"
+          },
+          {
+            "finding_id": "WR-RM-F10",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-F10",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "原文“受托管理、广告经营、酒店经营等其他业务实现收入约人民币182,468千元”是其他业务类别，不是公司收入总额，也不是抵销列。事实与原metrics[0]的consolidated_group以及笼统指标名“其他业务收入”会把它当成集团整体。应改为business_segment，并在指标名称中保留受托管理、广告经营、酒店经营等来源类别。"
+          },
+          {
+            "finding_id": "WR-RM-N02",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-N02",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0004",
+              "source-0007"
+            ],
+            "explanation": "油品销售、自营充电和服务区租赁等叙述与source-0004、source-0007相符，但断言对象是配套服务业务，不是集团整体。subject_scope=consolidated_group错误，应改为business_segment；修复时保留油品进销差价、公司自营充电桩和服务区租赁这些已获支持的经营角色，不要改写成集团总收入角色。"
+          },
+          {
+            "finding_id": "WR-RM-N03",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-N03",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "limit_subject_scope",
+            "evidence_ids": [
+              "source-0004",
+              "source-0007"
+            ],
+            "explanation": "叙述、期间和引用成立：清洁能源业务由子公司云杉清能经营，涉及风电、光伏发电和电力销售。但单一枚举无法同时表达业务分部、具名子公司经营主体，以及同段“集团电力销售”的集团统计口径。现标consolidated_group会误当成集团整体；改为business_segment或named_subsidiary都会丢掉另一层关系。故只限制该主体枚举，不改写原文关系。",
+            "subject_scope_limit": {
+              "fact_sha256": "951704ed3a334b38ad5ddc0e0e4f00b4ae07f5ada7ef044e3484f9b91d2e3db6",
+              "narrative_supported": true,
+              "period_supported": true,
+              "evidence_supported": true
+            }
+          },
+          {
+            "finding_id": "WR-RM-N04",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-N04",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "limit_subject_scope",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "叙述、期间和引用成立：地产业务主要由宁沪置业、瀚威两家子公司经营，报告期收入与交付规模相关。单一枚举不能同时表达地产业务这一业务行和两家具名子公司的经营关系；consolidated_group会误当成集团整体，named_subsidiary也不能覆盖两家子公司。故限制该主体枚举，不把交付关系改写成集团整体角色。",
+            "subject_scope_limit": {
+              "fact_sha256": "336b69534f7d73ad7334d6354976b327c1a8848d725d084dd3e7d6895b558df2",
+              "narrative_supported": true,
+              "period_supported": true,
+              "evidence_supported": true
+            }
+          },
+          {
+            "finding_id": "WR-RM-N05",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-N05",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0002",
+              "source-0004"
+            ],
+            "explanation": "清障救援服务、2025年9月起免收拖车费和吊车费、报告期末起独立列示均有原文支持，但对象是清障业务这一业态，不是集团整体。subject_scope=consolidated_group应改为business_segment。修复时保留9月起的政策时点和独立业态关系，不要改成全年均免收或并回配套服务。"
+          },
+          {
+            "finding_id": "WR-RM-N06",
+            "element": "revenue_model",
+            "affected_fact_id": "RM-N06",
+            "severity": "material",
+            "issue_type": "wrong_subject",
+            "action": "correct",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "受托管理、广告经营、酒店经营等列举与原文一致，但“其他业务”不是集团整体收入，也不是抵销项。subject_scope=consolidated_group错误，应改为business_segment，并保留三类来源的原文关系，不得概括成公司全部其他收入。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 17497,
+        "output_tokens": 2337,
+        "total_tokens": 49984
+      }
+    },
+    {
+      "request_id": "bp-work-5620c919a86b27f4b13f30bd:workpaper:repair",
+      "purpose": "repair_profile_workpaper",
+      "request_hash": "f9e726e4e52c563d1e176203ca66eb681a69892d39da022a0f20ee8c0b64bfb1",
+      "response_hash": "7bc686ba8cc46bf7264eed9b3068b93d2c5841793ff9ef57d66a578440119672",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"repaired_facts\": [\n    {\n      \"fact_id\": \"RM-F02\",\n      \"text\": \"报告期集团路桥主业实现通行费收入约人民币9,555,301千元，占集团总营业收入约47.10%，剔除建造收入后占比约78.75%。\",\n      \"subject_scope\": \"business_segment\",\n      \"period\": \"2025年度\",\n      \"evidence_ids\": [\n        \"source-0002\"\n      ],\n      \"metrics\": [\n        {\n          \"name\": \"路桥主业通行费收入\",\n          \"raw_value\": \"约9,555,301\",\n          \"value\": \"9555301\",\n          \"unit\": \"千元\",\n          \"source_unit\": \"千元\",\n          \"currency\": \"人民币\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"comparison_basis\": null,\n          \"qualifier\": \"approximate\",\n          \"uncertainty_reason\": null\n        },\n        {\n          \"name\": \"路桥主业通行费收入占集团总营业收入比例\",\n          \"raw_value\": \"约47.10%\",\n          \"value\": \"47.10\",\n          \"unit\": \"%\",\n          \"source_unit\": \"%\",\n          \"currency\": null,\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"comparison_basis\": \"集团总营业收入\",\n          \"qualifier\": \"approximate\",\n          \"uncertainty_reason\": null\n        },\n        {\n          \"name\": \"路桥主业通行费收入占剔除建造收入后营业收入比例\",\n          \"raw_value\": \"约78.75%\",\n          \"value\": \"78.75\",\n          \"unit\": \"%\",\n          \"source_unit\": \"%\",\n          \"currency\": null,\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"comparison_basis\": \"剔除建造收入后营业收入\",\n          \"qualifier\": \"approximate\",\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"uncertainty_reason\": null\n    },\n    {\n      \"fact_id\": \"RM-F03\",\n      \"text\": \"报告期集团配套服务业务实现收入约人民币1,629,182千元。\",\n      \"subject_scope\": \"business_segment\",\n      \"period\": \"2025年度\",\n      \"evidence_ids\": [\n        \"source-0004\"\n      ],\n      \"metrics\": [\n        {\n          \"name\": \"配套服务业务收入\",\n          \"raw_value\": \"约1,629,182\",\n          \"value\": \"1629182\",\n          \"unit\": \"千元\",\n          \"source_unit\": \"千元\",\n          \"currency\": \"人民币\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"comparison_basis\": null,\n          \"qualifier\": \"approximate\",\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"uncertainty_reason\": null\n    },\n    {\n      \"fact_id\": \"RM-F04\",\n      \"text\": \"报告期配套服务业务中的油品销售实现收入约人民币1,446,027千元。\",\n      \"subject_scope\": \"business_segment\",\n      \"period\": \"2025年度\",\n      \"evidence_ids\": [\n        \"source-0004\"\n      ],\n      \"metrics\": [\n        {\n          \"name\": \"配套服务业务-油品销售收入\",\n          \"raw_value\": \"约1,446,027\",\n          \"value\": \"1446027\",\n          \"unit\": \"千元\",\n          \"source_unit\": \"千元\",\n          \"currency\": \"人民币\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"comparison_basis\": null,\n          \"qualifier\": \"approximate\",\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"uncertainty_reason\": null\n    },\n    {\n      \"fact_id\": \"RM-F05\",\n      \"text\": \"报告期配套服务业务中的充电业务实现收入约人民币11,724千元。\",\n      \"subject_scope\": \"business_segment\",\n      \"period\": \"2025年度\",\n      \"evidence_ids\": [\n        \"source-0004\"\n      ],\n      \"metrics\": [\n        {\n          \"name\": \"配套服务业务-充电业务收入\",\n          \"raw_value\": \"约11,724\",\n          \"value\": \"11724\",\n          \"unit\": \"千元\",\n          \"source_unit\": \"千元\",\n          \"currency\": \"人民币\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"comparison_basis\": null,\n          \"qualifier\": \"approximate\",\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"uncertainty_reason\": null\n    },\n    {\n      \"fact_id\": \"RM-F06\",\n      \"text\": \"报告期配套服务业务中服务区租赁等其他业务收入约人民币171,431千元。\",\n      \"subject_scope\": \"business_segment\",\n      \"period\": \"2025年度\",\n      \"evidence_ids\": [\n        \"source-0004\"\n      ],\n      \"metrics\": [\n        {\n          \"name\": \"配套服务业务-服务区租赁等其他业务收入\",\n          \"raw_value\": \"约171,431\",\n          \"value\": \"171431\",\n          \"unit\": \"千元\",\n          \"source_unit\": \"千元\",\n          \"currency\": \"人民币\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"comparison_basis\": null,\n          \"qualifier\": \"approximate\",\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"uncertainty_reason\": null\n    },\n    {\n      \"fact_id\": \"RM-F07\",\n      \"text\": \"报告期集团清洁能源业务中的电力销售实现收入约人民币685,134千元。\",\n      \"subject_scope\": \"business_segment\",\n      \"period\": \"2025年度\",\n      \"evidence_ids\": [\n        \"source-0004\"\n      ],\n      \"metrics\": [\n        {\n          \"name\": \"清洁能源业务-电力销售收入\",\n          \"raw_value\": \"约685,134\",\n          \"value\": \"685134\",\n          \"unit\": \"千元\",\n          \"source_unit\": \"千元\",\n          \"currency\": \"人民币\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"comparison_basis\": null,\n          \"qualifier\": \"approximate\",\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"uncertainty_reason\": null\n    },\n    {\n      \"fact_id\": \"RM-F08\",\n      \"text\": \"报告期集团地产业务收入约人民币75,074千元。\",\n      \"subject_scope\": \"business_segment\",\n      \"period\": \"2025年度\",\n      \"evidence_ids\": [\n        \"source-0004\"\n      ],\n      \"metrics\": [\n        {\n          \"name\": \"地产业务收入\",\n          \"raw_value\": \"约75,074\",\n          \"value\": \"75074\",\n          \"unit\": \"千元\",\n          \"source_unit\": \"千元\",\n          \"currency\": \"人民币\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"comparison_basis\": null,\n          \"qualifier\": \"approximate\",\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"uncertainty_reason\": null\n    },\n    {\n      \"fact_id\": \"RM-F09\",\n      \"text\": \"报告期集团清障业务实现收入约人民币6,444千元。\",\n      \"subject_scope\": \"business_segment\",\n      \"period\": \"2025年度\",\n      \"evidence_ids\": [\n        \"source-0004\"\n      ],\n      \"metrics\": [\n        {\n          \"name\": \"清障业务收入\",\n          \"raw_value\": \"约6,444\",\n          \"value\": \"6444\",\n          \"unit\": \"千元\",\n          \"source_unit\": \"千元\",\n          \"currency\": \"人民币\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"comparison_basis\": null,\n          \"qualifier\": \"approximate\",\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"uncertainty_reason\": null\n    },\n    {\n      \"fact_id\": \"RM-F10\",\n      \"text\": \"报告期受托管理、广告经营、酒店经营等其他业务实现收入约人民币182,468千元。\",\n      \"subject_scope\": \"business_segment\",\n      \"period\": \"2025年度\",\n      \"evidence_ids\": [\n        \"source-0004\"\n      ],\n      \"metrics\": [\n        {\n          \"name\": \"受托管理、广告经营、酒店经营等其他业务收入\",\n          \"raw_value\": \"约182,468\",\n          \"value\": \"182468\",\n          \"unit\": \"千元\",\n          \"source_unit\": \"千元\",\n          \"currency\": \"人民币\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"comparison_basis\": null,\n          \"qualifier\": \"approximate\",\n          \"uncertainty_reason\": null\n        }\n      ],\n      \"uncertainty_reason\": null\n    }\n  ],\n  \"narrative_facts\": [\n    {\n      \"fact_id\": \"RM-N02\",\n      \"text\": \"配套服务业务围绕高速公路服务区开展，包含油品销售、自营充电和服务区租赁等其他业务；油品销售通过销售油品及进销差价影响毛利，充电业务由公司自营充电桩提供补能服务，服务区租赁则取得租赁收入。\",\n      \"subject_scope\": \"business_segment\",\n      \"period\": \"2025年度\",\n      \"evidence_ids\": [\n        \"source-0004\",\n        \"source-0007\"\n      ],\n      \"metrics\": [],\n      \"uncertainty_reason\": null\n    },\n    {\n      \"fact_id\": \"RM-N05\",\n      \"text\": \"清障业务提供高速公路清障救援相关服务；自2025年9月起江苏境内免收高速公路清障救援的拖车费和吊车费，该业务在报告期末起作为独立业态列示。\",\n      \"subject_scope\": \"business_segment\",\n      \"period\": \"2025年度\",\n      \"evidence_ids\": [\n        \"source-0002\",\n        \"source-0004\"\n      ],\n      \"metrics\": [],\n      \"uncertainty_reason\": null\n    },\n    {\n      \"fact_id\": \"RM-N06\",\n      \"text\": \"其他业务包括受托管理、广告经营、酒店经营等，按相应服务或经营内容取得收入。\",\n      \"subject_scope\": \"business_segment\",\n      \"period\": \"2025年度\",\n      \"evidence_ids\": [\n        \"source-0004\"\n      ],\n      \"metrics\": [],\n      \"uncertainty_reason\": null\n    }\n  ]\n}",
+      "response_payload": {
+        "repaired_facts": [
+          {
+            "fact_id": "RM-F02",
+            "text": "报告期集团路桥主业实现通行费收入约人民币9,555,301千元，占集团总营业收入约47.10%，剔除建造收入后占比约78.75%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [
+              {
+                "name": "路桥主业通行费收入",
+                "raw_value": "约9,555,301",
+                "value": "9555301",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "路桥主业通行费收入占集团总营业收入比例",
+                "raw_value": "约47.10%",
+                "value": "47.10",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "集团总营业收入",
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "路桥主业通行费收入占剔除建造收入后营业收入比例",
+                "raw_value": "约78.75%",
+                "value": "78.75",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "剔除建造收入后营业收入",
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F03",
+            "text": "报告期集团配套服务业务实现收入约人民币1,629,182千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务收入",
+                "raw_value": "约1,629,182",
+                "value": "1629182",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F04",
+            "text": "报告期配套服务业务中的油品销售实现收入约人民币1,446,027千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务-油品销售收入",
+                "raw_value": "约1,446,027",
+                "value": "1446027",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F05",
+            "text": "报告期配套服务业务中的充电业务实现收入约人民币11,724千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务-充电业务收入",
+                "raw_value": "约11,724",
+                "value": "11724",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F06",
+            "text": "报告期配套服务业务中服务区租赁等其他业务收入约人民币171,431千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "配套服务业务-服务区租赁等其他业务收入",
+                "raw_value": "约171,431",
+                "value": "171431",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F07",
+            "text": "报告期集团清洁能源业务中的电力销售实现收入约人民币685,134千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "清洁能源业务-电力销售收入",
+                "raw_value": "约685,134",
+                "value": "685134",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F08",
+            "text": "报告期集团地产业务收入约人民币75,074千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "地产业务收入",
+                "raw_value": "约75,074",
+                "value": "75074",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F09",
+            "text": "报告期集团清障业务实现收入约人民币6,444千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "清障业务收入",
+                "raw_value": "约6,444",
+                "value": "6444",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F10",
+            "text": "报告期受托管理、广告经营、酒店经营等其他业务实现收入约人民币182,468千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "受托管理、广告经营、酒店经营等其他业务收入",
+                "raw_value": "约182,468",
+                "value": "182468",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        ],
+        "narrative_facts": [
+          {
+            "fact_id": "RM-N02",
+            "text": "配套服务业务围绕高速公路服务区开展，包含油品销售、自营充电和服务区租赁等其他业务；油品销售通过销售油品及进销差价影响毛利，充电业务由公司自营充电桩提供补能服务，服务区租赁则取得租赁收入。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N05",
+            "text": "清障业务提供高速公路清障救援相关服务；自2025年9月起江苏境内免收高速公路清障救援的拖车费和吊车费，该业务在报告期末起作为独立业态列示。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002",
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N06",
+            "text": "其他业务包括受托管理、广告经营、酒店经营等，按相应服务或经营内容取得收入。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 13881,
+        "output_tokens": 7490,
+        "total_tokens": 21371
+      }
+    },
+    {
+      "request_id": "bp-work-5620c919a86b27f4b13f30bd:workpaper:repair-verify",
+      "purpose": "verify_profile_workpaper_repair",
+      "request_hash": "0f3f9976361b7ab081c26f13ac3c5c3e9d0c43df6b99963b0cd1f93e7e2856a9",
+      "response_hash": "593c6f150a53156550fab2c3072b3aa8dc1dc85db22b3e0273137ea5f2def487",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "semantic_extraction__scorpio_grok",
+      "logical_profile": "semantic_extraction__scorpio_grok",
+      "reasoning_effort": "high",
+      "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+      "contract_status": "accepted",
+      "raw_content": "{\"checked_fact_ids\":[\"RM-F02\",\"RM-F03\",\"RM-F04\",\"RM-F05\",\"RM-F06\",\"RM-F07\",\"RM-F08\",\"RM-F09\",\"RM-F10\",\"RM-N02\",\"RM-N05\",\"RM-N06\"],\"checks\":[{\"fact_id\":\"RM-F02\",\"accepted\":true,\"evidence_ids\":[\"source-0002\"],\"explanation\":\"原文在“路桥主业”下记载本报告期通行费收入约9,555,301千元，占集团总营业收入约47.10%，剔除建造收入后占比约78.75%。候选保留约数、比较基础和报告期，并将事实及三项指标主体改为business_segment，未把业务行改标为集团总收入。\"},{\"fact_id\":\"RM-F03\",\"accepted\":true,\"evidence_ids\":[\"source-0004\"],\"explanation\":\"原文为报告期内集团配套服务业务实现收入约1,629,182千元。候选金额、单位、约数和2025年度期间正确，主体及指标均限定为配套服务业务这一business_segment，未当成集团整体收入。\"},{\"fact_id\":\"RM-F04\",\"accepted\":true,\"evidence_ids\":[\"source-0004\"],\"explanation\":\"油品销售收入约1,446,027千元位于配套服务业务“其中”项。候选保留金额、千元单位、约数和报告期，并以business_segment及“配套服务业务-油品销售”类别正确限定产品行。\"},{\"fact_id\":\"RM-F05\",\"accepted\":true,\"evidence_ids\":[\"source-0004\"],\"explanation\":\"充电业务收入约11,724千元是配套服务业务中的报告期收入。候选按business_segment保留该类别、金额和报告期实现收入含义，没有把2025年4月起上线写成全年运营。\"},{\"fact_id\":\"RM-F06\",\"accepted\":true,\"evidence_ids\":[\"source-0004\"],\"explanation\":\"服务区租赁等其他业务收入约171,431千元是配套服务业务内部子项。候选保留来源类别、金额、单位和报告期，主体改为business_segment，未与后文独立其他业务或集团总收入混同。\"},{\"fact_id\":\"RM-F07\",\"accepted\":true,\"evidence_ids\":[\"source-0004\"],\"explanation\":\"原文在清洁能源业务段记载集团电力销售实现收入约685,134千元。候选将该售电收入限定为business_segment并保留电力销售类别，没有标成集团总收入或云杉清能单体收入。\"},{\"fact_id\":\"RM-F08\",\"accepted\":true,\"evidence_ids\":[\"source-0004\"],\"explanation\":\"原文为报告期内集团地产业务收入约75,074千元。候选金额、单位、约数和期间正确，主体及指标为地产业务business_segment，未扩大为集团整体或单一子公司单体收入。\"},{\"fact_id\":\"RM-F09\",\"accepted\":true,\"evidence_ids\":[\"source-0004\"],\"explanation\":\"清障业务收入约6,444千元属于已独立列示的清障业态。候选保留金额、约数和报告期，并以business_segment单独列示，未并入集团总收入、配套服务或其他业务。\"},{\"fact_id\":\"RM-F10\",\"accepted\":true,\"evidence_ids\":[\"source-0004\"],\"explanation\":\"原文为受托管理、广告经营、酒店经营等其他业务实现收入约182,468千元。候选保留三类来源、金额、单位和报告期，主体及指标名称均为business_segment，未概括成公司收入总额或抵销项。\"},{\"fact_id\":\"RM-N02\",\"accepted\":true,\"evidence_ids\":[\"source-0004\",\"source-0007\"],\"explanation\":\"配套服务业务包含油品销售、公司自营充电桩及服务区租赁，油品进销差价影响毛利均有原文支持。候选将主体改为business_segment，定性叙述保留这些经营角色且无指标，未改写成集团总收入角色。\"},{\"fact_id\":\"RM-N05\",\"accepted\":true,\"evidence_ids\":[\"source-0002\",\"source-0004\"],\"explanation\":\"原文支持清障救援服务、自2025年9月起免收拖车费和吊车费，以及报告期末起独立列示。候选保留政策时点、条件和独立业态关系，主体为business_segment，未写成全年免收或并回配套服务。\"},{\"fact_id\":\"RM-N06\",\"accepted\":true,\"evidence_ids\":[\"source-0004\"],\"explanation\":\"原文将受托管理、广告经营、酒店经营等列为其他业务并实现收入。候选保留三类来源关系，主体改为business_segment且无指标，没有将其概括为公司全部其他收入或抵销项。\"}]}",
+      "response_payload": {
+        "checked_fact_ids": [
+          "RM-F02",
+          "RM-F03",
+          "RM-F04",
+          "RM-F05",
+          "RM-F06",
+          "RM-F07",
+          "RM-F08",
+          "RM-F09",
+          "RM-F10",
+          "RM-N02",
+          "RM-N05",
+          "RM-N06"
+        ],
+        "checks": [
+          {
+            "fact_id": "RM-F02",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "explanation": "原文在“路桥主业”下记载本报告期通行费收入约9,555,301千元，占集团总营业收入约47.10%，剔除建造收入后占比约78.75%。候选保留约数、比较基础和报告期，并将事实及三项指标主体改为business_segment，未把业务行改标为集团总收入。"
+          },
+          {
+            "fact_id": "RM-F03",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "原文为报告期内集团配套服务业务实现收入约1,629,182千元。候选金额、单位、约数和2025年度期间正确，主体及指标均限定为配套服务业务这一business_segment，未当成集团整体收入。"
+          },
+          {
+            "fact_id": "RM-F04",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "油品销售收入约1,446,027千元位于配套服务业务“其中”项。候选保留金额、千元单位、约数和报告期，并以business_segment及“配套服务业务-油品销售”类别正确限定产品行。"
+          },
+          {
+            "fact_id": "RM-F05",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "充电业务收入约11,724千元是配套服务业务中的报告期收入。候选按business_segment保留该类别、金额和报告期实现收入含义，没有把2025年4月起上线写成全年运营。"
+          },
+          {
+            "fact_id": "RM-F06",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "服务区租赁等其他业务收入约171,431千元是配套服务业务内部子项。候选保留来源类别、金额、单位和报告期，主体改为business_segment，未与后文独立其他业务或集团总收入混同。"
+          },
+          {
+            "fact_id": "RM-F07",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "原文在清洁能源业务段记载集团电力销售实现收入约685,134千元。候选将该售电收入限定为business_segment并保留电力销售类别，没有标成集团总收入或云杉清能单体收入。"
+          },
+          {
+            "fact_id": "RM-F08",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "原文为报告期内集团地产业务收入约75,074千元。候选金额、单位、约数和期间正确，主体及指标为地产业务business_segment，未扩大为集团整体或单一子公司单体收入。"
+          },
+          {
+            "fact_id": "RM-F09",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "清障业务收入约6,444千元属于已独立列示的清障业态。候选保留金额、约数和报告期，并以business_segment单独列示，未并入集团总收入、配套服务或其他业务。"
+          },
+          {
+            "fact_id": "RM-F10",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "原文为受托管理、广告经营、酒店经营等其他业务实现收入约182,468千元。候选保留三类来源、金额、单位和报告期，主体及指标名称均为business_segment，未概括成公司收入总额或抵销项。"
+          },
+          {
+            "fact_id": "RM-N02",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0004",
+              "source-0007"
+            ],
+            "explanation": "配套服务业务包含油品销售、公司自营充电桩及服务区租赁，油品进销差价影响毛利均有原文支持。候选将主体改为business_segment，定性叙述保留这些经营角色且无指标，未改写成集团总收入角色。"
+          },
+          {
+            "fact_id": "RM-N05",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0002",
+              "source-0004"
+            ],
+            "explanation": "原文支持清障救援服务、自2025年9月起免收拖车费和吊车费，以及报告期末起独立列示。候选保留政策时点、条件和独立业态关系，主体为business_segment，未写成全年免收或并回配套服务。"
+          },
+          {
+            "fact_id": "RM-N06",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "explanation": "原文将受托管理、广告经营、酒店经营等列为其他业务并实现收入。候选保留三类来源关系，主体改为business_segment且无指标，没有将其概括为公司全部其他收入或抵销项。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 15176,
+        "output_tokens": 1098,
+        "total_tokens": 22086
+      }
+    }
+  ]
+}

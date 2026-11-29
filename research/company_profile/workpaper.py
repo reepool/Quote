@@ -61,6 +61,24 @@ WORKPAPER_SUBJECT_INSTRUCTIONS = SUBJECT_SCOPE_DESCRIPTION + (
 BUSINESS_ROLE_REVIEW_FLAG = "workpaper_business_role_review_policy"
 BUSINESS_ROLE_REVIEW_POLICY = "source_business_roles.v1"
 BUSINESS_ROLE_QUALITATIVE_CORE_POLICY = "source_business_roles.v2.qualitative-core"
+BUSINESS_ROLE_INDEPENDENT_CORE_POLICY = "source_business_roles.v3.independent-narratives"
+WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS = """[source_business_roles.v3.independent-narratives]
+Independently AUTHOR narrative_facts alongside facts in EACH required element.
+Each narrative is a complete WorkpaperFact with its own ID, subject, period and
+supplied evidence_ids, and MUST explicitly have metrics=[]. Explain sourced main
+businesses, products/services and earning roles independently of optional amounts.
+Keep reliable related figures in ordinary facts; never duplicate an ID across groups.
+For repair return narrative_facts alongside repaired_facts, using ONLY the supplied
+target IDs, once per target across BOTH groups. A narrative replacement is your own
+new source-supported assertion, not a programmatically stripped numeric candidate.
+Do not leave unsupported amounts/comparisons in prose. Source-native names and years
+are allowed: empty metrics is NOT a claim that prose contains no numeric characters.
+Missing narratives must be disclosed as gaps, not fabricated or claimed complete.
+Preserve company_features, useful same-basis metrics and optional supply-chain content.
+Initial and final source review check EACH authored assertion independently; a bad
+ordinary amount must not withdraw a different supported narrative. A changed repair
+still requires its OWN final source check. Never relax source/subject/period checks.
+"""
 WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS = """[source_business_roles.v1]
 Align every assertion with the ORIGINAL source already supplied in extraction,
 initial review, targeted repair and final verification. Preserve each material
@@ -906,13 +924,33 @@ class WorkpaperRepairResponse(_Model):
     repaired_facts: tuple[dict[str, Any], ...]
 
 
-def workpaper_repair_wire_schema() -> dict:
+class WorkpaperIndependentRepairResponse(WorkpaperRepairResponse):
+    """V3 wire only; keep groups until identity and per-candidate checks run."""
+
+    narrative_facts: tuple[dict[str, Any], ...] = ()
+
+
+def _independent_fact_schema(schema):
+    schema["$defs"]["WorkpaperNarrativeFact"] = {
+        **schema["$defs"]["WorkpaperFact"],
+        "properties": {**schema["$defs"]["WorkpaperFact"]["properties"],
+                       "metrics": {"type": "array", "items": {"$ref": "#/$defs/WorkpaperMetric"}, "maxItems": 0}},
+        "required": list(dict.fromkeys([*schema["$defs"]["WorkpaperFact"].get("required", ()), "metrics"])),
+    }
+
+
+def workpaper_repair_wire_schema(*, business_role_policy=None) -> dict:
     """Request full typed facts even though local consumption isolates bad ones."""
-    schema = WorkpaperRepairResponse.model_json_schema()
+    independent = business_role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+    schema = (WorkpaperIndependentRepairResponse if independent else WorkpaperRepairResponse).model_json_schema()
     fact_schema = WorkpaperFact.model_json_schema()
     schema["$defs"] = fact_schema.pop("$defs", {})
     schema["$defs"]["WorkpaperFact"] = fact_schema
     schema["properties"]["repaired_facts"]["items"] = {"$ref": "#/$defs/WorkpaperFact"}
+    if independent:
+        _independent_fact_schema(schema)
+        schema["properties"]["narrative_facts"]["items"] = {"$ref": "#/$defs/WorkpaperNarrativeFact"}
+        schema["required"] = ["repaired_facts", "narrative_facts"]
     return schema
 
 
@@ -1194,7 +1232,7 @@ class WorkpaperDraftResponse(_Model):
     company_features: WorkpaperElement | None = None
 
 
-def workpaper_draft_wire_schema() -> dict:
+def workpaper_draft_wire_schema(*, business_role_policy=None) -> dict:
     """Keep required business fields typed, without losing optional/raw extras."""
     schema = WorkpaperDraftResponse.model_json_schema()
     schema["$defs"]["WorkpaperElements"]["additionalProperties"] = True
@@ -1202,10 +1240,80 @@ def workpaper_draft_wire_schema() -> dict:
     # must reach the adapter receipt before it is locally withheld.
     schema["properties"]["supply_chain"]["anyOf"].append({})
     schema["properties"][FEATURE_ELEMENT]["anyOf"].append({})
+    if business_role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY:
+        _independent_fact_schema(schema)
+        element = schema["$defs"]["WorkpaperElement"]
+        schema["$defs"]["WorkpaperIndependentElement"] = {
+            **element,
+            "properties": {**element["properties"], "narrative_facts": {
+                "type": "array", "items": {"$ref": "#/$defs/WorkpaperNarrativeFact"}}},
+            "required": [*element.get("required", ()), "narrative_facts"],
+        }
+        for name in ELEMENT_LABELS:
+            schema["$defs"]["WorkpaperElements"]["properties"][name] = {"$ref": "#/$defs/WorkpaperIndependentElement"}
     return schema
 
 
-def normalize_workpaper_draft(data, *, metric_format_policy=None):
+def _flatten_independent_narratives(data):
+    """Flatten only authored objects; isolate bad objects without rewriting them."""
+    payload = dict(data)
+    elements = payload.get("elements")
+    if not isinstance(elements, Mapping):
+        return payload
+    # Check raw identities BEFORE withholding anything, including optional content.
+    groups = list(elements.values())
+    if isinstance(payload.get("supply_chain"), Mapping):
+        groups.extend(payload["supply_chain"].values())
+    groups.append(payload.get(FEATURE_ELEMENT))
+    seen = set()
+    for group in groups:
+        if not isinstance(group, Mapping):
+            continue
+        for key in ("facts", "narrative_facts"):
+            values = group.get(key)
+            if not isinstance(values, (list, tuple)):
+                continue
+            for fact in values:
+                fid = fact.get("fact_id") if isinstance(fact, Mapping) else None
+                if isinstance(fid, str):
+                    if fid in seen:
+                        raise ValueError(f"duplicate fact ID across independent groups: {fid}")
+                    seen.add(fid)
+    cleaned = dict(elements)
+    for name in ELEMENT_LABELS:
+        element = cleaned.get(name)
+        if not isinstance(element, Mapping) or not isinstance(element.get("facts"), (list, tuple)):
+            continue
+        narratives = element.get("narrative_facts")
+        notes, kept = [], []
+        if not isinstance(narratives, (list, tuple)) or not narratives:
+            notes.append("独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。")
+        for key, values in (("facts", element["facts"]), ("narrative_facts", narratives if isinstance(narratives, (list, tuple)) else ())):
+            for fact in values:
+                if key == "facts":
+                    # Existing explicit metric formatting must run BEFORE ordinary
+                    # typed validation (e.g. safely recover a grouped Decimal).
+                    kept.append(fact)
+                    continue
+                try:
+                    if key == "narrative_facts" and (not isinstance(fact, Mapping) or fact.get("metrics") not in ([], ())):
+                        raise ValueError("narrative_facts requires explicit empty metrics=[]; original metrics not cleared")
+                    WorkpaperFact.model_validate(fact)
+                except (ValueError, TypeError) as exc:
+                    fid = fact.get("fact_id", "未知编号") if isinstance(fact, Mapping) else "未知编号"
+                    reason = str(exc) if not isinstance(exc, ValidationError) else str(exc.errors(include_input=False, include_url=False))
+                    notes.append(f"独立wire格式隔离：{key}事实{fid}未采用；{reason}；原内容保留在模型回执。")
+                else:
+                    kept.append(fact)
+        cleaned[name] = {k: v for k, v in element.items() if k != "narrative_facts"}
+        cleaned[name].update(facts=kept, limitations=[*(element.get("limitations") or ()), *notes])
+        if not kept and element.get("status") == "observed":
+            cleaned[name]["status"] = "unclear"
+    payload["elements"] = cleaned
+    return payload
+
+
+def normalize_workpaper_draft(data, *, metric_format_policy=None, business_role_policy=None):
     """Withhold observed local failures, never guess missing facts or metric meaning."""
     from .workpaper_metric_format import METRIC_FORMAT_POLICIES, normalize_directional_metric_format
 
@@ -1213,6 +1321,8 @@ def normalize_workpaper_draft(data, *, metric_format_policy=None):
         raise ValueError(f"unknown workpaper metric format policy: {metric_format_policy!r}")
     if not isinstance(data, Mapping):
         return data
+    if business_role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY:
+        data = _flatten_independent_narratives(data)
     payload = dict(data)
     if metric_format_policy is not None:
         groups = []
@@ -1251,11 +1361,12 @@ def normalize_workpaper_draft(data, *, metric_format_policy=None):
                     WorkpaperFact.model_validate(fact)
                 except ValidationError as exc:
                     errors = exc.errors(include_input=False, include_url=False)
-                    if not all(error["loc"] and error["loc"][0] == "metrics" for error in errors):
+                    if business_role_policy != BUSINESS_ROLE_INDEPENDENT_CORE_POLICY and not all(error["loc"] and error["loc"][0] == "metrics" for error in errors):
                         kept.append(fact)
                         continue
                     reason = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in errors)
-                    rejected.append(f"指标格式隔离：事实{fact['fact_id']}未作为结论采用；{reason}；原内容保留在模型回执。")
+                    fid = fact.get("fact_id", "未知编号") if isinstance(fact, Mapping) else "未知编号"
+                    rejected.append(f"指标格式隔离：事实{fid}未作为结论采用；{reason}；原内容保留在模型回执。")
                     continue
                 kept.append(fact)
             if rejected:

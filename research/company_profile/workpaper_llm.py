@@ -19,6 +19,7 @@ from .workpaper import (
     WORKPAPER_SUBJECT_INSTRUCTIONS,
     BUSINESS_ROLE_REVIEW_FLAG, BUSINESS_ROLE_REVIEW_POLICY, WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS,
     BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS,
+    BUSINESS_ROLE_INDEPENDENT_CORE_POLICY, WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS,
 )
 from .workpaper_sections import (
     SectionPacket, SectionSelection, build_section_packet,
@@ -52,7 +53,7 @@ def workpaper_processing_identity(
     subject_scope_limits: bool = False,
     business_role_review_policy: str | None = None,
 ) -> dict[str, Any]:
-    if business_role_review_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY):
+    if business_role_review_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY):
         raise ValueError("unknown workpaper business role review policy")
     if defer_review and not review:
         raise ValueError("deferred workpaper review requires an enabled review policy")
@@ -380,7 +381,7 @@ def run_workpaper(
 ) -> WorkpaperRun:
     """One selection and one company extraction, never eight per-element loops."""
     role_policy = processing_identity.get(BUSINESS_ROLE_REVIEW_FLAG)
-    if role_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY):
+    if role_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY):
         raise ValueError("unknown workpaper business role review policy")
     metric_format_policy = processing_identity.get(METRIC_FORMAT_FLAG)
     if metric_format_policy not in (None, *METRIC_FORMAT_POLICIES):
@@ -527,7 +528,7 @@ def run_workpaper(
                 raw_failure, [t["element"] for t in enrichment["targets"]])
         else:
             extracted, normalization = normalize_retained_workpaper_format(raw_failure)
-        extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy)
+        extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy)
         failed_call = WorkpaperModelCall.model_validate(extraction_resume.get("failed_call"))
         if expected_source is not None:
             # The exact original wire packet was matched above. Attribute its
@@ -553,15 +554,17 @@ def run_workpaper(
                     "source_text": packet.model_text(),
                     **recovery_content,
                     **reading_targets,
+                    **({BUSINESS_ROLE_REVIEW_FLAG: role_policy} if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else {}),
                 },
                 instructions=EXTRACTION_INSTRUCTIONS + ("\n" + METRIC_FORMAT_INSTRUCTIONS if metric_format_policy else "") + ("\nThis is a supplemental reading: answer only targeted_reading questions from these original sections. Do not regenerate unrelated profile content. Keep required element keys; non-target elements have no facts and an explicit not-read-for-this-task limitation. Retain any remaining uncertainty; an answer does not establish exhaustive coverage." if enrichment else "")
                 + ("\n" + WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS if role_policy is not None else "")
-                + ("\n" + WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS if role_policy == BUSINESS_ROLE_QUALITATIVE_CORE_POLICY else ""), response_model=WorkpaperDraftResponse,
+                + ("\n" + WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS if role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY) else "")
+                + ("\n" + WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else ""), response_model=WorkpaperDraftResponse,
                 max_output_tokens=int(processing_identity.get("workpaper_max_output_tokens", 12_000)),
                 timeout_seconds=timeout,
                 **({"local_format_recovery": True} if automatic_format else {}),
             )
-            if metric_format_policy:
+            if metric_format_policy or role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY:
                 # The existing provider's legacy normalizer can already have
                 # withheld a metric-bearing fact. Reconsume its exact original
                 # response under this explicit identity, without changing the
@@ -577,7 +580,7 @@ def run_workpaper(
                         or not isinstance(raw, str) or hashlib.sha256(raw.encode()).hexdigest() != original.get("response_hash")):
                         raise ValueError("metric format policy requires hash-bound complete extraction bytes")
                     extracted = _strict_workpaper_json(raw)
-                extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy)
+                extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy)
         except SemanticProviderError as extraction_error:
             rejected = [item for item in getattr(provider, "workpaper_receipts", ())
                         if item.get("request_id") == extraction_id and item.get("purpose") == "extract_profile_workpaper"]
@@ -592,7 +595,7 @@ def run_workpaper(
                 try:
                     extracted, schema_normalization = normalize_retained_enrichment_unread(
                         raw, [target["element"] for target in enrichment["targets"]])
-                    extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy)
+                    extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy)
                     WorkpaperDraftResponse.model_validate(extracted)
                 except (ValueError, TypeError):
                     # A malformed container may still use the unchanged shape-only owner.
@@ -600,7 +603,7 @@ def run_workpaper(
                         _strict_workpaper_json(raw)
                     except (ValueError, TypeError):
                         extracted, normalization = normalize_retained_workpaper_format(raw)
-                        extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy)
+                        extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy)
                         schema_normalization = None
                     else:
                         raise extraction_error
@@ -612,7 +615,7 @@ def run_workpaper(
                 else:
                     raise  # Preserve the actual schema rejection of complete JSON.
                 extracted, normalization = normalize_retained_workpaper_format(raw)
-                extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy)
+                extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy)
             failed_call = _model_call(rejected, purpose="extract_profile_workpaper", request_id=extraction_id,
                 section_ids=tuple(item.section_id for item in packet.reading_scope.sections),
                 pages=tuple(sorted({span.page for item in packet.evidence for span in item.source_spans})),

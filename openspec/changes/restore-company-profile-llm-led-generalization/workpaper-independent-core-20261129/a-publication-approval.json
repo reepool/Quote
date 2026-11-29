@@ -1,0 +1,9 @@
+{
+  "task": "6.GD",
+  "authorized": true,
+  "source_review_complete": true,
+  "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/raw/company_profile_common_core.v1/bp-work-5620c919a86b27f4b13f30bd.json",
+  "record_sha256": "d0d63b4d50603965a00b74f032e0df1ddd3572528931b7df01c11b7784a62903",
+  "source_audit_sha256": "fcf0382961f6b626ce764169045871288407e3abdd0dd2184e2e55e5464947d0",
+  "scope": "Exact actual model-reviewed enrichment only; preserve old503 and existing restrictions; zero further model calls"
+}

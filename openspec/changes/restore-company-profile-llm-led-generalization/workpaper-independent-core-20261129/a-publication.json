@@ -1,0 +1,12 @@
+{
+  "task": "6.GD",
+  "state": "published",
+  "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-5620c919a86b27f4b13f30bd.json",
+  "record_sha256": "d0d63b4d50603965a00b74f032e0df1ddd3572528931b7df01c11b7784a62903",
+  "profile_sha256": "37f9988fec5fbce51260de9e7290eaec1a62749cc9f43ebf6d3d8b94e2370183",
+  "old_research_files_unchanged": 503,
+  "old_facts_and_restrictions_unchanged": true,
+  "local_query_export_fresh_equal": true,
+  "model_calls": 0,
+  "deployed_HTTP": "pending separate approved-network check"
+}

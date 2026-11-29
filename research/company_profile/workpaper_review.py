@@ -27,6 +27,8 @@ from .workpaper import (
     WORKPAPER_SUBJECT_INSTRUCTIONS,
     BUSINESS_ROLE_REVIEW_FLAG, BUSINESS_ROLE_REVIEW_POLICY, WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS,
     BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS,
+    BUSINESS_ROLE_INDEPENDENT_CORE_POLICY, WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS,
+    WorkpaperIndependentRepairResponse,
     WorkpaperUseReview, _Model,
 )
 from .models import ReportIdentity
@@ -442,7 +444,8 @@ def plan_review_follow_up(paper: CompanyProfileWorkpaper, receipts=(), *, source
                     raise ValueError("payload differs from original bytes")
                 response_type = (_review_response_type(review.subject_scope_limit_policy
                     if review.policy_version == SUBJECT_REVIEW_POLICY else None)
-                    if retained == initial else WorkpaperRepairResponse)
+                    if retained == initial else WorkpaperIndependentRepairResponse
+                    if "narrative_facts" in payload else WorkpaperRepairResponse)
                 response_type.model_validate(payload)
             except (ValueError, TypeError):
                 return {**result, "reason": "retained_stage_payload_invalid"}
@@ -605,7 +608,8 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
     else:
         seed = bind_workpaper_draft(
             WorkpaperDraftResponse.model_validate(normalize_workpaper_draft(
-                extraction_payload, metric_format_policy=metric_format_policy)),
+                extraction_payload, metric_format_policy=metric_format_policy,
+                business_role_policy=saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG))),
             report=paper.report, reading_scope=paper.reading_scope, evidence=paper.evidence,
             origin=paper.origin, generation=generation,
         )
@@ -642,8 +646,13 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
         # Neither a caller-written subset nor the old final can supply answers.
         candidates = {}
         sources = {item.evidence_id: item for item in seed.evidence}
-        raw_facts = resume["repair_response"]["repaired_facts"]
-        for raw_fact in raw_facts:
+        independent_repair = saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG) == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+        raw_facts = [(f, False) for f in resume["repair_response"]["repaired_facts"]]
+        if independent_repair:
+            raw_facts.extend((f, True) for f in resume["repair_response"].get("narrative_facts", ()))
+        for raw_fact, narrative in raw_facts:
+            if narrative and raw_fact.get("metrics") not in ([], ()):
+                raise ValueError("narrative_facts requires explicit empty metrics=[]; original metrics not cleared")
             consumed, _ = normalize_directional_metric_format(raw_fact, policy=metric_format_policy)
             fact = WorkpaperFact.model_validate(consumed)
             notes = _check_fact_source(fact, sources, check_units=True)
@@ -991,8 +1000,10 @@ def review_workpaper(
     call_ids = {review_id, repair_id, verify_id}
     real = identity.get("execution_mode") == "provider"
     role_policy = identity.get(BUSINESS_ROLE_REVIEW_FLAG)
-    if role_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY):
+    if role_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY):
         raise ValueError("unknown workpaper business role review policy")
+    independent = role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+    repair_response_type = WorkpaperIndependentRepairResponse if independent else WorkpaperRepairResponse
     metric_limits_enabled = identity.get("workpaper_metric_limit_policy") == METRIC_LIMIT_POLICY
     subject_policy = (resume or identity).get(SUBJECT_LIMIT_FLAG)
     subject_limits_enabled = subject_policy == SUBJECT_LIMIT_POLICY
@@ -1056,7 +1067,7 @@ def review_workpaper(
             # Validate unchanged original bytes under the current decoder, not
             # a caller-rewritten accepted payload. Target/source checks below
             # still run before the sole final-verification request.
-            WorkpaperRepairResponse.model_validate(resume["repair_response"])
+            repair_response_type.model_validate(resume["repair_response"])
         for purpose, receipt in prior_by_purpose.items():
             calls.append(_model_call(
                 (receipt,), purpose=purpose, request_id=receipt["request_id"],
@@ -1084,12 +1095,15 @@ def review_workpaper(
                 "source correctness; preserve honest uncertainty and remaining target gaps.")
         if role_policy is not None:
             instructions += "\n" + WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS
-        if role_policy == BUSINESS_ROLE_QUALITATIVE_CORE_POLICY:
+        if role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY):
             instructions += "\n" + WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS
             if purpose in {"review_profile_workpaper", "repair_profile_workpaper"}:
                 feedback = _source_validation_feedback(paper)
                 if feedback:
                     content = {**content, "source_validation_feedback": feedback}
+        if independent:
+            content = {**content, BUSINESS_ROLE_REVIEW_FLAG: role_policy}
+            instructions += "\n" + WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS
         result = provider.workpaper_request(
             request_id=request_id, purpose=purpose, report=paper.report,
             payload={"report": paper.report.model_dump(mode="json"),
@@ -1114,7 +1128,7 @@ def review_workpaper(
             response_type.model_validate(resume["review_response"])
             if resume is not None else request(review_id, "review_profile_workpaper", response_type,
                           REVIEW_INSTRUCTIONS + ("\n" + metric_instructions if metric_limits_enabled else "")
-                          + ("\n" + SUBJECT_LIMIT_INSTRUCTIONS if subject_limits_enabled else ""), {"draft": current_review_draft(paper) if role_policy == BUSINESS_ROLE_QUALITATIVE_CORE_POLICY or identity.get("source_recheck_policy") == CURRENT_DRAFT_REVIEW_POLICY else {
+                          + ("\n" + SUBJECT_LIMIT_INSTRUCTIONS if subject_limits_enabled else ""), {"draft": current_review_draft(paper) if role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY) or identity.get("source_recheck_policy") == CURRENT_DRAFT_REVIEW_POLICY else {
                               "elements": paper.elements.model_dump(mode="json"),
                               "supply_chain": paper.supply_chain.model_dump(mode="json") if paper.supply_chain else None,
                               "company_features": paper.company_features.model_dump(mode="json") if paper.company_features else None,
@@ -1239,22 +1253,29 @@ def review_workpaper(
         error = "; ".join(contract_errors)[:800] or None
         status = "incomplete" if contract_errors else "completed"
         if targets:
-            repaired = (WorkpaperRepairResponse.model_validate(resume["repair_response"])
-                        if resume is not None and resume_mode == "verify_only" else request(repair_id, "repair_profile_workpaper", WorkpaperRepairResponse,
+            repaired = (repair_response_type.model_validate(resume["repair_response"])
+                        if resume is not None and resume_mode == "verify_only" else request(repair_id, "repair_profile_workpaper", repair_response_type,
                                REPAIR_INSTRUCTIONS, {"repair_targets": [
                                    {"target_fact_id": target, "finding": issues[0].model_dump(mode="json"),
                                     **({"additional_findings": [issue.model_dump(mode="json") for issue in issues[1:]]} if len(issues) > 1 else {}),
                                     **({"related_fact": supplement_origins[target].model_dump(mode="json")} if target in supplement_origins else {}),
                                     "original_fact": facts[target][1].model_dump(mode="json") if target in facts else None}
                                    for target, issues in targets.items()]}))
-            candidate_ids = [fact.get("fact_id") for fact in repaired.repaired_facts]
+            raw_candidates = [(fact, False) for fact in repaired.repaired_facts]
+            if independent:
+                raw_candidates.extend((fact, True) for fact in repaired.narrative_facts)
+                if not repaired.narrative_facts:
+                    target_notes.append("独立业务叙述缺项：修订narrative_facts未提供或为空；不冒充主干完整。")
+            candidate_ids = [fact.get("fact_id") for fact, _ in raw_candidates]
             if len(set(candidate_ids)) != len(candidate_ids) or set(candidate_ids) - targets.keys():
                 raise ValueError("repair changed unflagged or duplicate fact ID")
             candidates, rejected = {}, {}
-            for raw_fact in repaired.repaired_facts:
+            for raw_fact, narrative in raw_candidates:
                 fact_id = raw_fact["fact_id"]
                 fact = None
                 try:
+                    if narrative and raw_fact.get("metrics") not in ([], ()):
+                        raise ValueError("narrative_facts requires explicit empty metrics=[]; original metrics not cleared")
                     consumed_fact, format_notes = normalize_directional_metric_format(
                         raw_fact, policy=identity.get(METRIC_FORMAT_FLAG))
                     fact = WorkpaperFact.model_validate(consumed_fact)

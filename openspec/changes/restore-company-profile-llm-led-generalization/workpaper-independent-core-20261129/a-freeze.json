@@ -1,0 +1,33 @@
+{
+  "task": "6.GD",
+  "authorized": true,
+  "approval_reference": "user-20261129-approved-independent-business-core-combined-card-one-bounded-real-validation",
+  "plan_sha256": "ba83c5fa650040d89b0ac229571781f9b5074accbb09400fde30c0212d372841",
+  "B_verified_source_sha256": {
+    "research/company_profile/workpaper.py": "21ede9bf621b566a21082bdd87dd08c4ea5d08b027934818f7abeaf930999174",
+    "research/company_profile/workpaper_llm.py": "f8cdb4725c0cc12ae1e0181cc805f63f6eb73bb2bafb92c8a5905848455b4e63",
+    "research/company_profile/workpaper_review.py": "12185199c2d926ec57891154f93bb4a4388bf0ab9191941caa524b03158244d2",
+    "research/company_profile/stage5_provider.py": "dbadb6eb4b9e5feda4b723cfda70dec6773b581a01b8976b0d7cbdb5ba4bec63",
+    "tests/unit/test_research/test_company_profile_independent_core_policy.py": "382d4d4d1d7c734be00bed7299973158471ff3a828ba8c7508dc5a9ad801cebf"
+  },
+  "b_self_check_sha256": "decbfd1acd4d6fd1705f5524d28ed547c9270d46855bde52778fde8be02852b2",
+  "source_basis_sha256": "0166789a52d2cd293e261f1d22fe1521ee5e66650ecfd3946aef7578d2a1cb9a",
+  "independent_source_reference_sent_to_model": false,
+  "protected_AST_unchanged": [
+    "WorkpaperFact",
+    "WorkpaperMetric",
+    "CompanyProfileWorkpaper",
+    "_check_fact_source",
+    "_check_prose_quantities"
+  ],
+  "review_blocking_findings": 0,
+  "limits": {
+    "seconds": 6000,
+    "tokens": 1000000,
+    "physical_requests": 10,
+    "recoveries": 3,
+    "per_logical_recovery": 1
+  },
+  "formal_scores_changed": false,
+  "new20_100_or_production": false
+}

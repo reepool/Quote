@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-11-29 [6.GD实现与一次已见实效验证完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/result.md)：新独立wire及36直接/兼容验证通过，一次宁沪原enrich真实返回8叙述/10数字事实，A全核18事实/13指标有源，12修订自己的终核通过、2主体unclear保留；API追加精确增量、actual详情/批量全等，原79/503保持。5物理/143720账本/0恢复/660.978秒、费用unknown，无超时/热修/追加窗。真实证明新结构实际被用且目标说明保留，坏数字隔离来自受控负例，未作未见或单变量因果声明。旧GA99.32%/93.33%/17不改，不自动新20/100/生产；缺精确建造金额/供应链不拒基础说明，清理/Git同卡收口。
+
 2026-11-29 [6.GC三家实效验证结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/result.md)：光大/东财目录定向enrich补出两项实质角色，26事实/50原指标A全查，模型两项指标限用保留；原writer追加两精确记录，原501及宁沪旧稿不改，actual API两详情/批量200、完整投影等原reader预演。宁沪v2真实核修仍数字/限定拒绝，定性主干目标未改善，不追加调用或替旧稿。11物理/383315账本/0恢复/unknown费用、约665.467组秒；评估完成≠三目标全过，不回算GA99.32%/93.33%/17、不启新20/100/生产。末端Review/清理与Git同卡收口；旧首次失败、局部不确定及剩余信息缺项保留。
 
 2026-11-29 [6.GB离线工程完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-qualitative-core-policy-20261129/result.md)：显式v2定性主干/源拒绝反馈已接原四阶段，24新+7旧31用例通过，旧wire/Schema/默认及79研究501文件保持。程序不删数字/改业务/放宽源检查，受控原修订/终核/落盘可消费，坏数/单位/证据及无final仍拒；真实效果未测、0新模型/外传，不能宣称93.33%已提高或开启新20/100。GA最后API重载核验已通过、卡完成，正式失败保持。

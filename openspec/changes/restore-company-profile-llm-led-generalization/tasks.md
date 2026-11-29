@@ -1,5 +1,12 @@
 # 实施任务：A/B 连续开发与末端审核
 
+### 6.GD 业务主干独立保留（用户合并实施授权）
+
+- [x] 6.GD1 A已先冻v3独立narrative_facts wire/归一化边界和原源判复用、旧79/503及GA分保护；唯一真实宁沪enrich按6000秒/100万/10物理含3恢复，前序GC三私有根确认已清、开工释放0。B连续实现，A并行准备原owner薄入口，不加公司规则/平台。
+- [x] 6.GD2 B原四阶段/网关v3独立wire与局部消费完成，36定向及legacy/v2字节对照通过；原TaskService→唯一writer/query/export/fresh保非空独立主干，坏数字/正文/引用和无final仍拒。网关分流与格式归一化顺序缺陷已发送前修复，原canonical/type/source AST不变，见b-self-check/a-freeze。真实效果另评。
+- [x] 6.GD3 一次宁沪原enrich真实5物理/143720账本/0恢复/660.978秒结束，8条独立叙述实际使用并保留、3叙述在修订lane接受自己的终核；A全核18事实/13指标，12修订采纳、2主体unclear保留。已见目标改善，不追精确建造金额/供应链，不宣称单变量因果/未见或改GA分，见a-source-audit/a-result。
+- [x] 6.GD4 精确18条enrich原writer追加、旧79/503及保护保持，局部query/export/fresh与actual详情/批量200完整相等，0服务重启/新任务；A有限Review、strict/diff通过。B已清6377880文件字节，A必要证据一套后清本人运行库/重复seed/锁/私有根并隔离正常Git，实数见a-final-close；无新20/100/生产。
+
 ### 6.GC 三家核心缺口实效验证与交付（用户整卡实施授权）
 
 - [x] 6.GC1 A冻结三问题/原源/分支及v2/有限预算，磁盘plan重载/透传、provider版本界与600/1200/2450接线侧车通过；发送前修复三处接线类型问题并记录一次缺freeze启动拒绝，均0模型/未启动窗口。GB31同快照原链复用，原79/501及GA保护，见a-execution-freeze/b-readiness。

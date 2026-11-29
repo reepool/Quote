@@ -1,0 +1,12 @@
+{
+  "task": "6.GD",
+  "state": "passed",
+  "detail_status": 200,
+  "batch_status": 200,
+  "complete_profile_equal_original_owner": true,
+  "latest_reading_work_id": "bp-work-5620c919a86b27f4b13f30bd",
+  "profile_sha256": "37f9988fec5fbce51260de9e7290eaec1a62749cc9f43ebf6d3d8b94e2370183",
+  "model_calls": 0,
+  "tasks_submitted": 0,
+  "service_restarted": false
+}

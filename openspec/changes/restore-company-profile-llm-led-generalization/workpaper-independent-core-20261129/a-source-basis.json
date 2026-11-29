@@ -1,0 +1,15 @@
+{
+  "task": "6.GD",
+  "reference_sent_to_model": false,
+  "instrument_id": "600377.SH",
+  "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+  "source_judgment_reused": "../workpaper-qualitative-core-policy-20261129/a-source-acceptance.json#/cases/0",
+  "actual_source_basis": [
+    {"section": "第三节一公司基本情况及业务情况", "physical_pages": [12, 15], "judgment": "收费路桥投资建设经营管理、服务区配套经营及能源等业务；通行、油品购销、自营充电与租赁的角色不同，不以次要数值凑主业。"},
+    {"section": "第三节四收入和成本分析及主营业务分行业", "physical_pages": [21, 22], "judgment": "建造期收入/成本与收费公路、配套服务等分列，经营收入和建造列报不混同；本卡不要求恢复精确金额或延伸为未供源的PPP现金/特许权解释。"}
+  ],
+  "before_run_goal": "A independently evaluates source-supported main earning/product roles actually retained by the new model-authored narrative lane; presence of lane/IDs or numeric totals does not establish semantic completeness.",
+  "correct_controls": "Original79 research/503 files, including prior Ninghu safe f56c and both6GC enrichments, remain unchanged. Narrative/metric source/type negatives remain rejected.",
+  "formal_scores": "Known-case engineering/semantic observation only. GA99.32%/93.33%/17 and all old failures remain unchanged.",
+  "after_run": "Audit every actual new statement, figure, period, source and model final; reuse exact original source judgments where unchanged and read any newly supplied material before release."
+}

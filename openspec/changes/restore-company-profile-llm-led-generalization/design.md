@@ -1,5 +1,9 @@
 ## Context
 
+### 6.GD model-authored independent narratives, not programmatic numeric erasure
+
+GC demonstrated that merely permitting a narrower qualitative repair is insufficient. A new explicit v3 wire separates model-authored narrative_facts with empty metrics from ordinary numeric facts, including bounded repairs, then flattens only those authored objects into existing canonical facts. Source/type checks still apply per object, invalid prose is never rescued by deleting metrics, and final verification remains content-bound. This is structural isolation, not another semantic loop, mandatory numeric completeness or a new fact store. Old wires/defaults stay unchanged. The bounded known-case enrich and protected79/503 data are specified in company-profile-independent-core-card.md; no automatic acceptance-score rewrite or expansion follows.
+
 ### 6.GC bounded real effects of qualitative core and targeted source repair
 
 The user authorized the three-case follow-up in company-profile-core-gap-effect-card.md. Reuse Ninghu's real first seed/source/rejection diagnostics for a new v2 source-review cycle, and use the original enrich owner for Everbright's omitted financial-markets line and East Money's securities earning mechanism. Report-local headings select complete relevant sections, not frozen page numbers. A reference answers and old reviews are not model inputs; no source checks are weakened or numbers automatically deleted. Freeze one shared per-company budget and code before sending; audit actual semantic improvements and preserve GA's failed scores, the original79 deliverables and independent restrictions. This is known-case research improvement, not prospective acceptance or production.

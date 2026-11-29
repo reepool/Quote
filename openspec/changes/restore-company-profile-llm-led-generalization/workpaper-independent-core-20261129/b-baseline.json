@@ -1,0 +1,20 @@
+{
+  "task": "6.GD B offline implementation",
+  "head": "00e911fd02e3aef3f0c3eb2ddfda834a6a0b9b4b",
+  "branch": "master",
+  "source_sha256_before": {
+    "research/company_profile/workpaper.py": "1ce4382a3838cc5c3505a732d5616822e308e9153f16fdef26ec5fb880f2c238",
+    "research/company_profile/workpaper_llm.py": "1a406f2279001d2f169d5eafa542a57e1af05ed39a4238e8dcafbc80a8a465dc",
+    "research/company_profile/workpaper_review.py": "7be6dc221f591d9178e2fcc8a1a84c97565d336cdb9290c91df112a0da3dae5e",
+    "research/company_profile/stage5_provider.py": "030824cbf89df8b27418560e1e9e91771a66dca55f12d4a642bca1bb03f0b460"
+  },
+  "B_private_root": "/home/python/Quote/data/QuoteBak/company-profile-6gd-b-xGfseAOQ",
+  "authorization": "offline code and small tests only; no network, commit, production writes or A docs/tasks edits",
+  "protection": "All initial staged/unstaged/deleted/untracked entries are pre-existing and protected, including dirty skeleton/selector/tests; only four allowed source files and new direct tests are B write set.",
+  "pre_cleanup": {
+    "related_previous_private_roots": "GC roots already absent per frozen card; read-only task-root inventory finds only parallel company-profile-6gd-a-pzQCUYkU",
+    "deleted": [],
+    "released_bytes": 0,
+    "parallel_and_unknown_objects": "retained"
+  }
+}

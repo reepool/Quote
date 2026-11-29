@@ -2,6 +2,15 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Explicit model-authored independent narratives survive unrelated numeric failures
+An explicit independent-narratives policy MUST supply a separately named narrative_facts group alongside ordinary facts in the existing element wire, and alongside repaired_facts in a repair wire. Each narrative MUST be independently authored by the model, use an empty metrics array and retain its own fact identity, subject, period and supplied evidence. Programs MAY flatten those authored entries into the existing canonical fact collection but MUST NOT derive them by stripping numeric fields/text or rewriting rejected candidates. Invalid narrative metrics MUST NOT be silently cleared. Numeric/source failures in a different ordinary fact MUST NOT withdraw a valid independent narrative. Duplicate/unknown identities, repair allowlists, prose/source checks and content-bound final verification MUST remain enforced. Missing narratives MUST remain explicit gaps rather than manufactured completeness or rejection of unrelated valid content.
+
+#### Scenario: Independent operating explanation and a malformed optional amount coexist
+- **WHEN** the new wire returns a source-supported narrative and a separate ordinary fact with an invalid amount or qualifier
+- **THEN** the original owner retains the authored narrative and locally withholds the bad numeric fact, exposes its gap and preserves the original response
+- **AND** incorrect numeric prose or unsupported narrative evidence still fails its own source check, and a repaired narrative is not adopted without its own final verification
+- **AND** old absent/v1/v2 wires, canonical persistence, company features and the existing single writer/read path stay compatible; a controlled proof is not real model improvement
+
 ### Requirement: An explicit model policy preserves sourced qualitative core when numbers cannot bind
 An explicitly selected qualitative-core business-role policy MUST prioritize source-supported material businesses, products/services and earning roles across the original extraction, initial review, one bounded repair and final verification. When a numeric assertion cannot be safely sourced or standardized, the model MAY return a narrower supported qualitative assertion with empty metrics, but MUST also omit unsupported numeric assertions/comparisons from its text. It MUST NOT guess precision, unit, subject, period or direction, infer trade from cost alone, or disguise a known false assertion as unknown. Programs MUST NOT automatically delete numeric fields/text or weaken type/source hard constraints to accept a rejected fact. A repaired assertion still requires its own content-bound final verification. Optional numeric completeness and supply-chain details MUST NOT displace a supported basic business description.
 

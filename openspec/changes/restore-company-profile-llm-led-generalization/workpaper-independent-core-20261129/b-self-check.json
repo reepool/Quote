@@ -1,0 +1,126 @@
+{
+  "task": "6.GD",
+  "role": "B",
+  "state": "offline_code_and_small_tests_complete_source_frozen_pending_A_real_run",
+  "baseline_head": "00e911fd02e3aef3f0c3eb2ddfda834a6a0b9b4b",
+  "policy": "source_business_roles.v3.independent-narratives",
+  "canonical_persistence": "company_profile_workpaper.v1",
+  "new_gateway_wire": "company_profile_workpaper_wire.v3.independent-narratives",
+  "source_sha256": {
+    "research/company_profile/workpaper.py": "21ede9bf621b566a21082bdd87dd08c4ea5d08b027934818f7abeaf930999174",
+    "research/company_profile/workpaper_llm.py": "f8cdb4725c0cc12ae1e0181cc805f63f6eb73bb2bafb92c8a5905848455b4e63",
+    "research/company_profile/workpaper_review.py": "12185199c2d926ec57891154f93bb4a4388bf0ab9191941caa524b03158244d2",
+    "research/company_profile/stage5_provider.py": "dbadb6eb4b9e5feda4b723cfda70dec6773b581a01b8976b0d7cbdb5ba4bec63",
+    "tests/unit/test_research/test_company_profile_independent_core_policy.py": "382d4d4d1d7c734be00bed7299973158471ff3a828ba8c7508dc5a9ad801cebf"
+  },
+  "evidence_sha256": {
+    "b-baseline.json": "c3ca75a87ef12911e232774fe891178a08940bca326fd3be5fab1829dd442521",
+    "b-tests.xml": "e9f640f85843a8978fc894ede8408e521997001989dea4332bbff1382b46f13a"
+  },
+  "implementation": [
+    "Only v3 extraction payloads carry the dedicated policy marker; each required element schema has narrative_facts alongside facts, with explicit empty metrics. Legacy schemas/default identity and absent/v1/v2 payloads stay unchanged.",
+    "Only model-authored entries are flattened into existing canonical facts. Raw cross-group IDs are checked before isolation; invalid narrative metrics/types retain a concrete local reason and original receipt, never cleared or rewritten. Missing/empty narratives produce visible local gaps.",
+    "Ordinary facts go through the existing explicit metric formatter before typed rejection, including GROUPED_DECIMAL; no new numeric rules. Each surviving authored object still goes through original source checks.",
+    "V3 repair has separate raw narrative_facts/repaired_facts, combined allowlist/duplicate checking before per-candidate isolation, and the original own-final branch. Initial review, repair and final all carry the policy. Raw extraction and repair schemas are actual gateway instructions, not just a soft prompt.",
+    "Gateway dispatch explicitly recognizes v3 as a workpaper wire. Saved extraction reconstruction and retained repair decoding preserve the new groups/policy; canonical persistence and sole writer/read ownership are unchanged. Company features keep their original typed/source capacity."
+  ],
+  "verification": {
+    "command": "source /home/python/Quote/scripts/quote_dev_env.sh\n/home/python/miniconda3/envs/Quote/bin/python -m pytest -q tests/unit/test_research/test_company_profile_independent_core_policy.py tests/unit/test_research/test_company_profile_business_role_review_policy.py::test_actual_four_stage_messages_and_schemas_use_only_explicit_role_policy tests/unit/test_research/test_company_profile_business_role_review_policy.py::test_default_identity_hash_serialization_and_runtime_policy_do_not_mix tests/unit/test_research/test_company_profile_qualitative_core_policy.py::test_legacy_full_wire_hashes_and_identity_are_exact --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6gd-b-xGfseAOQ/pytest-final -o cache_dir=/home/python/Quote/data/QuoteBak/company-profile-6gd-b-xGfseAOQ/cache --junitxml=/home/python/Quote/data/QuoteBak/company-profile-6gd-b-xGfseAOQ/final.xml",
+    "exit_code": 0,
+    "tests": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_seconds": 57.69,
+    "junit_suite_seconds": 57.531,
+    "warnings": 6,
+    "receipt": "b-tests.xml",
+    "receipt_note": "Final JUnit preserved once using apply_patch; identical to original except final newline. Original temporary XML SHA256=90c1132853955f4d56c1d3c72cf051ea67ea99af5641df0221b7b233687b6c2a. Temporary root removed after exact parsed-result and content comparison.",
+    "static_command": "source /home/python/Quote/scripts/quote_dev_env.sh\n/home/python/miniconda3/envs/Quote/bin/python -c 'import ast,pathlib; paths=[\"research/company_profile/workpaper.py\",\"research/company_profile/workpaper_llm.py\",\"research/company_profile/workpaper_review.py\",\"research/company_profile/stage5_provider.py\",\"tests/unit/test_research/test_company_profile_independent_core_policy.py\"]; [ast.parse(pathlib.Path(p).read_text(),filename=p) for p in paths]; print(\"AST parse: 5 passed\")'\ngit diff --check -- research/company_profile/workpaper.py research/company_profile/workpaper_llm.py research/company_profile/workpaper_review.py research/company_profile/stage5_provider.py tests/unit/test_research/test_company_profile_independent_core_policy.py",
+    "static_result": "5 AST parses passed; scoped diff --check passed",
+    "coverage": [
+      "Original TaskService run -> sole writer -> query/export -> fresh read: source-supported main and final-accepted independent repair are nonempty; separate invalid amount and malformed metric remain invisible with reasons.",
+      "Actual scripted common-gateway repair wire: separately invalid numeric, typed, and nonempty-narrative-metrics siblings cannot swallow the valid narrative; only valid candidate reaches final.",
+      "No-final with an old accepted review present, wrong-final-ID, wrong-final-evidence and rejected final cannot adopt changed candidate. Unknown/duplicate repair IDs still fail; unknown evidence and unsupported prose numbers still reject.",
+      "Narrative metrics are never cleared. Invalid/missing metrics and typed narrative defects are local; source-native year prose is allowed without a no-digit semantic rule. Company features retain both narrative and numeric facts.",
+      "V3 + existing GROUPED_DECIMAL raw/value=1,234.00 retains raw/text and restores value=1234.00 through actual gateway/consumer. No source checker or numeric-format rule changed.",
+      "Absent/v1 schemas, default identity and full payload hashes match old frozen receipts; v2 full five-wire payload hashes match the original GB proof. Only selected short legacy tests ran, not GB31.",
+      "GA Ninghu/ICBC/Jinling/Everbright actual saved rejections still fail alongside explicitly controlled independent main content. GC Ninghu full saved initial/repair retains a controlled toll narrative only after a new controlled final, while original construction/qualifier failures remain. GC Everbright/EastMoney saved extraction positive facts remain unchanged; no financial real reruns."
+    ]
+  },
+  "controlled_task_service_proof": {
+    "work_id": "bp-work-dd6fdf2e7bef5e11d949cf11",
+    "origin": "controlled_fixture",
+    "temporary_runtime_record_sha256": "e86cf6bcc2468c026c06cd8f880255624a8008db2ed33a0bdb7324b42440949d",
+    "main": {"fact_id": "main", "text": "公司提供仓储服务。", "metrics": []},
+    "own_final_repair": {"fact_id": "review-add:missing-role", "text": "公司也购销工业材料，采购后销售并取得商品买卖价差。", "metrics": [], "resolution": "corrected_pending_trust"},
+    "isolated": ["bad-format: metric values must be decimal strings", "bad-amount: metric number is absent from cited source: 商品购销收入"],
+    "review_status": "completed",
+    "five_stage_response_sha256": [
+      "97ec312554b67af30b6e71d2c8ff3f04b20fec35f8065413b0fe4bdc11417fb2",
+      "8f446335ec6813a33115e33e356184ad39a34e24f1ebede2ddce32dd5712b0a7",
+      "70d99a7a83a1e974171b02ebd5d76577fc92fdb929bbcacb49a8a4cf9a1a77c8",
+      "85b64b2760a5ae02ee7b7776f41ccd3f45585653899f63fd50f42757acc41713",
+      "bdd4d71dfdee69dc4644562f7f15eb2b1198c2e39ca0e3cea692b4889e95bfe0"
+    ],
+    "boundary": "Controlled transmission proves wiring/consumption only, not real model understanding or formal core_complete. Reproducible from the frozen test; no full temporary database retained."
+  },
+  "review": {
+    "blocking_fixed": [
+      "Gateway workpaper dispatch originally matched only wire.v1; explicit v3 recognition prevents accidental legacy prepared-scope failure.",
+      "A identified early ordinary-fact typed validation before grouped-value recovery; ordinary facts now reach the existing formatter first, with an actual gateway GROUPED_DECIMAL positive regression."
+    ],
+    "remaining_blocking_findings": [],
+    "nonblocking_scope_expansion": "none undertaken",
+    "development_attempts": [
+      {"run": "first", "result": "4 failed / 21 passed", "seconds": 47.21, "reason": "v3 dispatch defect plus raw-versus-typed-default fixture comparisons and a saved runtime/checkpoint fixture mismatch"},
+      {"run": "debug", "result": "2 failed / 23 deselected", "seconds": 38.59, "reason": "same not-yet-fixed dispatch and checkpoint fixture"},
+      {"run": "direct-fix", "result": "1 failed / 1 passed / 23 deselected", "seconds": 41.83, "reason": "dispatch run started before its fix; saved GC fixture corrected"},
+      {"run": "small", "result": "29 passed / 1 deselected", "seconds": 17.38},
+      {"run": "second", "result": "1 failed / 29 passed", "seconds": 54.60, "reason": "feature assertion compared raw omitted defaults to canonical typed defaults; corrected to compare original typed content, without weakening nonempty requirements"},
+      {"run": "format-fix", "result": "30 passed / 1 deselected", "seconds": 13.49},
+      {"run": "final frozen source", "result": "36 passed", "seconds": 57.69}
+    ]
+  },
+  "protection": {
+    "main_research_files_checked_against_A_baseline": 503,
+    "main_research_changed": [],
+    "preexisting_dirty_non_A_files_changed": [],
+    "four_existing_deletions": "retained; not restored or staged",
+    "A_docs_spec_tasks_operator": "not edited by B; allowed parallel changes excluded from unchanged-hash assertion",
+    "source_checker_and_canonical_ast_unchanged": {
+      "_check_fact_source": "79d90606a2075702a2a686c985b33370d576109c2e4cbd15f77b30e34adfb6d8",
+      "WorkpaperFact": "97f1b27b796c40e4cc02af86aafa30fbb199afd8292cc5a326a30105f20b67ab",
+      "WorkpaperMetric": "425d31f18aa556f47ed4aee321241fe2065d648fcdd4df4736475cdd48415bcc",
+      "CompanyProfileWorkpaper": "182e008b6e36446e289815e84b3ac18757f45052d06db5d8425c3889f4a4988f"
+    },
+    "AST_hash_definition": "SHA256(ast.dump(named node, include_attributes=False)), compared equal to git show HEAD:research/company_profile/workpaper.py",
+    "old_GC_GA_results": "read-only; each directly used saved source record hash verified before/after; original failures/scores unchanged"
+  },
+  "resources": {
+    "real_model_requests": 0,
+    "paid_business_calls": 0,
+    "production_writes": 0,
+    "network": "All new direct tests deny socket DNS/connect and use scripted transport. Initial OpenSpec status/apply CLI unexpectedly attempted its built-in PostHog telemetry, which failed DNS EAI_AGAIN; no successful external call or model request, and no network retry undertaken.",
+    "active_development_time": "not precisely timed; pytest times above are execution wall time, not active developer time"
+  },
+  "cleanup": {
+    "predevelopment_released_bytes": 0,
+    "private_root": "/home/python/Quote/data/QuoteBak/company-profile-6gd-b-xGfseAOQ",
+    "checks": "Exact mktemp-owned non-symlink root, all B pytest sessions finished; lsof +D returned no open task files (unrelated mqueue/hugepages stat warnings). Final JUnit retained and compared before deletion.",
+    "deleted_files": 46,
+    "deleted_nested_directories": 47,
+    "deleted_file_logical_bytes": 6377880,
+    "deleted_tree_du_sb_bytes": 6554554,
+    "removed": "Own isolated test databases/checkpoints/exports, intermediate failed-run XML, final duplicate XML and task-local pytest cache; reconstructible from tests. Exact root rm -r completed and absence verified.",
+    "kept": "One persistent B baseline, final JUnit and this self-check; A parallel private root, shared useful caches, original GC/GA material, official source assets and main research files retained."
+  },
+  "handoff": {
+    "next": "A may prepare/freeze/run the already-authored thin a-operator.py against these exact source hashes. B real-run portion not started; actual Ninghu semantic effect remains unevaluated.",
+    "no_additional_operator_or_publication_script": true,
+    "commit": "not performed, per current user instruction",
+    "push": "not performed, per current user instruction",
+    "production_authorization": "not_authorized",
+    "scale_quality_claim_allowed": false
+  }
+}

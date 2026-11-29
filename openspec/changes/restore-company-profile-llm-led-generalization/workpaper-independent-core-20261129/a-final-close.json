@@ -1,0 +1,62 @@
+{
+  "task": "6.GD",
+  "state": "card_closed_after_actual_source_evaluation",
+  "published": true,
+  "business_effect": "improved: eight model-authored independent earning-role narratives retained; no broad quality claim",
+  "protected_original_research_files": 503,
+  "GA_seal_files": 401,
+  "old_data_and_scores_unchanged": true,
+  "review_blocking_remaining": 0,
+  "cleanup": {
+    "B": {
+      "predevelopment_released_bytes": 0,
+      "private_root": "/home/python/Quote/data/QuoteBak/company-profile-6gd-b-xGfseAOQ",
+      "checks": "Exact mktemp-owned non-symlink root, all B pytest sessions finished; lsof +D returned no open task files (unrelated mqueue/hugepages stat warnings). Final JUnit retained and compared before deletion.",
+      "deleted_files": 46,
+      "deleted_nested_directories": 47,
+      "deleted_file_logical_bytes": 6377880,
+      "deleted_tree_du_sb_bytes": 6554554,
+      "removed": "Own isolated test databases/checkpoints/exports, intermediate failed-run XML, final duplicate XML and task-local pytest cache; reconstructible from tests. Exact root rm -r completed and absence verified.",
+      "kept": "One persistent B baseline, final JUnit and this self-check; A parallel private root, shared useful caches, original GC/GA material, official source assets and main research files retained."
+    },
+    "A_run_seed_and_locks": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gd-run-HqXq6ume",
+        "files": 1,
+        "file_bytes": 1200128
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/raw/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+        "files": 1,
+        "file_bytes": 270413
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/raw/company_profile_common_core.v1/bp-work-f56c0fdb0615f84bb3274465.json",
+        "files": 1,
+        "file_bytes": 388694
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/execution/reports/company_profile_research_publication.v1.lock",
+        "files": 1,
+        "file_bytes": 0
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/execution/control/task_control.json",
+        "files": 1,
+        "file_bytes": 15933
+      }
+    ],
+    "A_run_seed_and_locks_file_bytes": 1875168,
+    "A_private_root_removed": "/home/python/Quote/data/QuoteBak/company-profile-6gd-a-pzQCUYkU",
+    "A_private_files": 23,
+    "A_private_file_bytes": 4752305,
+    "preserved": "Official sources/cache, old503 research files, current real raw/wires/checkpoint, source judgment, final tests/results and failure evidence"
+  },
+  "git": {
+    "state": "only owned deltas staged; normal commit/push follows",
+    "baseline_head": "00e911fd02e3aef3f0c3eb2ddfda834a6a0b9b4b",
+    "preexisting_dirty_not_committed_or_reverted": true,
+    "history_rewritten": false
+  },
+  "permissions": "No additional window, new20/100, shared-config change or production activation"
+}

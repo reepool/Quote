@@ -1,0 +1,191 @@
+{
+  "task": "6.GD",
+  "audit_complete": true,
+  "business_effect": "improved: eight model-authored independent earning-role narratives retained; no broad quality claim",
+  "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/raw/company_profile_common_core.v1/bp-work-5620c919a86b27f4b13f30bd.json",
+  "record_sha256": "d0d63b4d50603965a00b74f032e0df1ddd3572528931b7df01c11b7784a62903",
+  "statements_audited": 18,
+  "metrics_audited": 13,
+  "judgments": [
+    {
+      "fact_id": "RM-F01",
+      "text": "报告期公司实现营业收入约人民币202.89亿元；剔除建造收入影响后营业收入约人民币121.34亿元。",
+      "metrics_checked": 2,
+      "pages": [
+        13
+      ],
+      "A_original_source_judgment": "物理13页营业收入约202.89亿元与剔除建造后约121.34亿元分列，非净利润/现金收费；两口径不能相加。"
+    },
+    {
+      "fact_id": "RM-F02",
+      "text": "报告期集团路桥主业实现通行费收入约人民币9,555,301千元，占集团总营业收入约47.10%，剔除建造收入后占比约78.75%。",
+      "metrics_checked": 3,
+      "pages": [
+        13
+      ],
+      "A_original_source_judgment": "物理13页通行费约9555301千元及47.10%/78.75%两个原文分母分别一致，约数与业务行保留。"
+    },
+    {
+      "fact_id": "RM-F03",
+      "text": "报告期集团配套服务业务实现收入约人民币1,629,182千元。",
+      "metrics_checked": 1,
+      "pages": [
+        15
+      ],
+      "A_original_source_judgment": "物理15页配套服务收入约1629182千元，非公司营业收入总额。"
+    },
+    {
+      "fact_id": "RM-F04",
+      "text": "报告期配套服务业务中的油品销售实现收入约人民币1,446,027千元。",
+      "metrics_checked": 1,
+      "pages": [
+        15
+      ],
+      "A_original_source_judgment": "物理15页其中油品销售收入约1446027千元，不与配套合计重复相加。"
+    },
+    {
+      "fact_id": "RM-F05",
+      "text": "报告期配套服务业务中的充电业务实现收入约人民币11,724千元。",
+      "metrics_checked": 1,
+      "pages": [
+        15
+      ],
+      "A_original_source_judgment": "物理15页自2025年4月起自营充电桩上线，报告期收入约11724千元，未写全年均运营。"
+    },
+    {
+      "fact_id": "RM-F06",
+      "text": "报告期配套服务业务中服务区租赁等其他业务收入约人民币171,431千元。",
+      "metrics_checked": 1,
+      "pages": [
+        15
+      ],
+      "A_original_source_judgment": "物理15页服务区租赁等其他业务约171431千元，非后文独立其他业务类别。"
+    },
+    {
+      "fact_id": "RM-F07",
+      "text": "报告期集团清洁能源业务中的电力销售实现收入约人民币685,134千元。",
+      "metrics_checked": 1,
+      "pages": [
+        15
+      ],
+      "A_original_source_judgment": "物理15页集团电力销售约685134千元，保清洁能源业务行，不伪作子公司单体或集团总收入。"
+    },
+    {
+      "fact_id": "RM-F08",
+      "text": "报告期集团地产业务收入约人民币75,074千元。",
+      "metrics_checked": 1,
+      "pages": [
+        15
+      ],
+      "A_original_source_judgment": "物理15页集团地产业务收入约75074千元，交付规模相关。"
+    },
+    {
+      "fact_id": "RM-F09",
+      "text": "报告期集团清障业务实现收入约人民币6,444千元。",
+      "metrics_checked": 1,
+      "pages": [
+        15
+      ],
+      "A_original_source_judgment": "物理15页清障业务收入约6444千元，报告期金额不等于9月后的收费。"
+    },
+    {
+      "fact_id": "RM-F10",
+      "text": "报告期受托管理、广告经营、酒店经营等其他业务实现收入约人民币182,468千元。",
+      "metrics_checked": 1,
+      "pages": [
+        15
+      ],
+      "A_original_source_judgment": "物理15页受托管理、广告、酒店等其他业务约182468千元，修订指标名保原类别。"
+    },
+    {
+      "fact_id": "RM-N01",
+      "text": "公司以江苏省境内收费路桥的投资、建设、经营及管理为主业，并开发高速公路沿线服务区配套经营业务；路桥主业的经营角色是投资、建设并运营收费路桥，收入来源为通行费。",
+      "metrics_checked": 0,
+      "pages": [
+        12
+      ],
+      "A_original_source_judgment": "物理12页收费路桥投资建设经营管理与服务区业务，物理13页明确通行费来源；独立定性主干成立。"
+    },
+    {
+      "fact_id": "RM-N02",
+      "text": "配套服务业务围绕高速公路服务区开展，包含油品销售、自营充电和服务区租赁等其他业务；油品销售通过销售油品及进销差价影响毛利，充电业务由公司自营充电桩提供补能服务，服务区租赁则取得租赁收入。",
+      "metrics_checked": 0,
+      "pages": [
+        15,
+        18
+      ],
+      "A_original_source_judgment": "物理15/18页油品销售及进销差价、公司自营充电和服务区租赁均有源，不据采购成本猜贸易。"
+    },
+    {
+      "fact_id": "RM-N03",
+      "text": "清洁能源业务由子公司云杉清能公司经营，涉及风电、光伏等电站的发电与电力销售；经营角色为清洁能源发电和售电。",
+      "metrics_checked": 0,
+      "pages": [
+        15,
+        18
+      ],
+      "A_original_source_judgment": "物理15/18页云杉清能、风光发电售电有源；业务/具名子公司单枚举关系保模型unclear，不人工解限。"
+    },
+    {
+      "fact_id": "RM-N04",
+      "text": "地产业务主要由子公司宁沪置业公司、瀚威公司经营，报告期收入与地产项目交付规模相关；经营角色为地产项目交付并确认地产业务收入。",
+      "metrics_checked": 0,
+      "pages": [
+        15
+      ],
+      "A_original_source_judgment": "物理15页宁沪置业/瀚威经营地产及项目交付相关，有源；两具名子公司/业务枚举保模型unclear。"
+    },
+    {
+      "fact_id": "RM-N05",
+      "text": "清障业务提供高速公路清障救援相关服务；自2025年9月起江苏境内免收高速公路清障救援的拖车费和吊车费，该业务在报告期末起作为独立业态列示。",
+      "metrics_checked": 0,
+      "pages": [
+        13,
+        15
+      ],
+      "A_original_source_judgment": "物理13/15页2025年9月免收拖车吊车费及年末独立业态，有源，未写全年度免收。"
+    },
+    {
+      "fact_id": "RM-N06",
+      "text": "其他业务包括受托管理、广告经营、酒店经营等，按相应服务或经营内容取得收入。",
+      "metrics_checked": 0,
+      "pages": [
+        15
+      ],
+      "A_original_source_judgment": "物理15页管理、广告及酒店等其他业务取得收入，未猜具体收费率/对手。"
+    },
+    {
+      "fact_id": "RM-N07",
+      "text": "报告期对业务列报作了调整：原“配套服务业务”中的“清障业务”调整为独立业态，原“配套服务业务”中的非服务区租赁业务合并至“其他业务”，原“其他业务”中地产公司涉及的租赁业务合并至“地产业务”；上述调整仅涉及业务信息列报方式，不影响合并财务报表的营业收入、营业成本、利润总额等。",
+      "metrics_checked": 0,
+      "pages": [
+        13
+      ],
+      "A_original_source_judgment": "物理13页业务列报调整及不影响合并报表说明逐项一致，不误写经营模式/资产产权变化。"
+    },
+    {
+      "fact_id": "RM-N08",
+      "text": "报告同时列示营业收入和剔除建造收入影响后的营业收入口径，用于说明收入变动；建造收入属于营业收入口径的一部分，但所选段落未列示其单独金额。",
+      "metrics_checked": 0,
+      "pages": [
+        13
+      ],
+      "A_original_source_judgment": "物理13页同时列总收入与剔除建造影响口径，所引段落没有单独建造金额；不是全文未披露声明或PPP现金解释。"
+    }
+  ],
+  "raw_wire_usage": {
+    "extraction_narratives": 8,
+    "ordinary_facts": 10,
+    "repair_narratives": 3,
+    "final_accepted_repairs": 12,
+    "subject_scope_limits_retained": 2
+  },
+  "limits": [
+    "One known report, changed targeted selection, not a single-variable causal or unseen test",
+    "Numeric-failure isolation proved by controlled36 tests; this real extraction itself had no source-rejected amount",
+    "Precise construction amount/PPP accounting and all optional fields not required",
+    "Cross-reading numeric deduplication/reconciliation remains unassessed; no automatic calculation or production",
+    "GA and all historic first scores unchanged"
+  ],
+  "known_unsupported_assertions_published": false
+}
