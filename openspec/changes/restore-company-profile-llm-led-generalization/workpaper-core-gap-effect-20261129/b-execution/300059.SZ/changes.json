@@ -1,0 +1,874 @@
+{
+  "instrument_id": "300059.SZ",
+  "changes": [
+    {
+      "fact_id": "F-REV-001",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-001",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0001"
+        ],
+        "fact": {
+          "fact_id": "F-REV-001",
+          "text": "公司证券业务主要依托构建的互联网财富管理生态圈，通过拥有相关业务牌照的东方财富证券、东方财富期货等公司，为海量用户提供证券、期货经纪等服务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F-REV-002",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-002",
+        "element": "revenue_model",
+        "state": "limited",
+        "label": "保真限用／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [
+          "模型源核仅支持原描述及未受限指标；部分原指标已隔离，不能视为完整数值覆盖。",
+          "叙述、期间与引证均受source-0003支持：报告期内东方财富证券夯实零售经纪业务基础，经纪业务股基交易额38.46万亿元，获批上市证券做市业务资质，推进上市基金做市，布局北交所、科创板股票做市，发展银行间和交易所债券做市，并加强机构客群、企业客群服务及财富管理、资产管理。但原文只点名“东方财富证券”，未写明子公司、控股、全资或所有权；经营或管理行为不能推定所有权。fact.subject_scope=named_subsidiary把未证实的子公司关系写成确定枚举，现有单一枚举无法忠实表达“具名经营主体、子公司身份未建立”的关系。仅限制该主体枚举，不改写原文叙述。",
+          "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。"
+        ],
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "fact": {
+          "fact_id": "F-REV-002",
+          "text": "报告期内，东方财富证券夯实零售经纪业务基础，经纪业务股基交易额38.46万亿元；获批上市证券做市业务资质，推进上市基金做市，布局北交所、科创板股票做市，并发展银行间和交易所债券做市；同时加强机构客群、企业客群服务，推进财富管理和资产管理业务。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "metrics": [],
+          "uncertainty_reason": "叙述、期间与引证均受source-0003支持：报告期内东方财富证券夯实零售经纪业务基础，经纪业务股基交易额38.46万亿元，获批上市证券做市业务资质，推进上市基金做市，布局北交所、科创板股票做市，发展银行间和交易所债券做市，并加强机构客群、企业客群服务及财富管理、资产管理。但原文只点名“东方财富证券”，未写明子公司、控股、全资或所有权；经营或管理行为不能推定所有权。fact.subject_scope=named_subsidiary把未证实的子公司关系写成确定枚举，现有单一枚举无法忠实表达“具名经营主体、子公司身份未建立”的关系。仅限制该主体枚举，不改写原文叙述。"
+        },
+        "subject_scope_gap": {
+          "field": "subject_scope",
+          "state": "unclear",
+          "reason": "叙述、期间与引证均受source-0003支持：报告期内东方财富证券夯实零售经纪业务基础，经纪业务股基交易额38.46万亿元，获批上市证券做市业务资质，推进上市基金做市，布局北交所、科创板股票做市，发展银行间和交易所债券做市，并加强机构客群、企业客群服务及财富管理、资产管理。但原文只点名“东方财富证券”，未写明子公司、控股、全资或所有权；经营或管理行为不能推定所有权。fact.subject_scope=named_subsidiary把未证实的子公司关系写成确定枚举，现有单一枚举无法忠实表达“具名经营主体、子公司身份未建立”的关系。仅限制该主体枚举，不改写原文叙述。",
+          "consolidated_aggregation_allowed": false,
+          "usage_restriction": "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。",
+          "review_basis": "model_source_check",
+          "model_finding_ids": [
+            "SR-F-REV-002-SCOPE"
+          ],
+          "model_reasons": [
+            "叙述、期间与引证均受source-0003支持：报告期内东方财富证券夯实零售经纪业务基础，经纪业务股基交易额38.46万亿元，获批上市证券做市业务资质，推进上市基金做市，布局北交所、科创板股票做市，发展银行间和交易所债券做市，并加强机构客群、企业客群服务及财富管理、资产管理。但原文只点名“东方财富证券”，未写明子公司、控股、全资或所有权；经营或管理行为不能推定所有权。fact.subject_scope=named_subsidiary把未证实的子公司关系写成确定枚举，现有单一枚举无法忠实表达“具名经营主体、子公司身份未建立”的关系。仅限制该主体枚举，不改写原文叙述。"
+          ]
+        },
+        "metric_gaps": [
+          {
+            "metric_index": 0,
+            "name": "东方财富证券经纪业务股基交易额",
+            "state": "withheld",
+            "reason": "原metrics数组第0项“东方财富证券经纪业务股基交易额”的38.46万亿元、单位万亿元、2025年度及空比较基准，与source-0003“经纪业务股基交易额38.46万亿元”一致，脚注仅说明数据来自交易所及东方财富证券统计。不可靠的是该指标subject_scope=named_subsidiary：统计对象是原文点名的东方财富证券经纪业务交易额，子公司或所有权并未建立。不替换金额、单位或范围标签，仅限制该原始位置。",
+            "review_basis": "model_source_check",
+            "model_finding_ids": [
+              "SR-F-REV-002-M0"
+            ],
+            "model_reasons": [
+              "原metrics数组第0项“东方财富证券经纪业务股基交易额”的38.46万亿元、单位万亿元、2025年度及空比较基准，与source-0003“经纪业务股基交易额38.46万亿元”一致，脚注仅说明数据来自交易所及东方财富证券统计。不可靠的是该指标subject_scope=named_subsidiary：统计对象是原文点名的东方财富证券经纪业务交易额，子公司或所有权并未建立。不替换金额、单位或范围标签，仅限制该原始位置。"
+            ]
+          }
+        ],
+        "metric_source_indices": []
+      }
+    },
+    {
+      "fact_id": "F-REV-003",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-003",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0012"
+        ],
+        "fact": {
+          "fact_id": "F-REV-003",
+          "text": "分部信息列示证券业务营业总收入合计12,535,471,036.46元，并列示其利息净收入3,435,457,699.90元、手续费及佣金净收入9,100,013,336.56元。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "metrics": [
+            {
+              "name": "证券业务营业总收入合计",
+              "raw_value": "12,535,471,036.46",
+              "value": "12535471036.46",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "证券业务利息净收入",
+              "raw_value": "3,435,457,699.90",
+              "value": "3435457699.90",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "证券业务手续费及佣金净收入",
+              "raw_value": "9,100,013,336.56",
+              "value": "9100013336.56",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F-REV-004",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-004",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "fact": {
+          "fact_id": "F-REV-004",
+          "text": "2025年公司营业总收入合计16,067,741,039.51元，同比增长38.46%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "营业总收入合计",
+              "raw_value": "16,067,741,039.51",
+              "value": "16067741039.51",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "营业总收入同比增长",
+              "raw_value": "38.46%",
+              "value": "38.46",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F-REV-005",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-005",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "fact": {
+          "fact_id": "F-REV-005",
+          "text": "分产品中，证券服务2025年收入12,535,471,036.46元，占营业总收入78.02%，同比增长47.59%；该分产品与金融电子商务服务、金融数据服务及其他分别列示。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "证券服务收入",
+              "raw_value": "12,535,471,036.46",
+              "value": "12535471036.46",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "证券服务收入占营业总收入比重",
+              "raw_value": "78.02%",
+              "value": "78.02",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "占公司营业总收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "证券服务收入同比增长",
+              "raw_value": "47.59%",
+              "value": "47.59",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F-REV-006",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-006",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "fact": {
+          "fact_id": "F-REV-006",
+          "text": "手续费及佣金净收入附注列示证券经纪业务净收入7,723,931,472.81元；其证券经纪业务收入10,651,298,970.43元、支出2,927,367,497.62元；收入中代理买卖证券业务10,246,934,372.12元、交易单元席位租赁121,349,555.07元、代销金融产品业务283,015,043.24元。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "metrics": [
+            {
+              "name": "证券经纪业务净收入",
+              "raw_value": "7,723,931,472.81",
+              "value": "7723931472.81",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "证券经纪业务收入",
+              "raw_value": "10,651,298,970.43",
+              "value": "10651298970.43",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "证券经纪业务支出",
+              "raw_value": "2,927,367,497.62",
+              "value": "2927367497.62",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "代理买卖证券业务",
+              "raw_value": "10,246,934,372.12",
+              "value": "10246934372.12",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "证券经纪业务收入明细",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "交易单元席位租赁",
+              "raw_value": "121,349,555.07",
+              "value": "121349555.07",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "证券经纪业务收入明细",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "代销金融产品业务",
+              "raw_value": "283,015,043.24",
+              "value": "283015043.24",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "证券经纪业务收入明细",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F-REV-007",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-007",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "fact": {
+          "fact_id": "F-REV-007",
+          "text": "期货经纪业务净收入937,773,694.81元，其中期货经纪业务收入1,585,623,153.68元、支出647,849,458.87元。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "metrics": [
+            {
+              "name": "期货经纪业务净收入",
+              "raw_value": "937,773,694.81",
+              "value": "937773694.81",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "期货经纪业务收入",
+              "raw_value": "1,585,623,153.68",
+              "value": "1585623153.68",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "期货经纪业务支出",
+              "raw_value": "647,849,458.87",
+              "value": "647849458.87",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F-REV-008",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-008",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "fact": {
+          "fact_id": "F-REV-008",
+          "text": "投资银行业务净收入27,241,080.10元；其中证券承销业务1,621,795.59元、财务顾问业务25,619,284.51元。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "metrics": [
+            {
+              "name": "投资银行业务净收入",
+              "raw_value": "27,241,080.10",
+              "value": "27241080.10",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "证券承销业务",
+              "raw_value": "1,621,795.59",
+              "value": "1621795.59",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "投资银行业务收入明细",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "财务顾问业务",
+              "raw_value": "25,619,284.51",
+              "value": "25619284.51",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "投资银行业务收入明细",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F-REV-009",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-009",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "fact": {
+          "fact_id": "F-REV-009",
+          "text": "受托资产管理业务净收入134,151,547.95元。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "metrics": [
+            {
+              "name": "受托资产管理业务净收入",
+              "raw_value": "134,151,547.95",
+              "value": "134151547.95",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F-REV-010",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-010",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "fact": {
+          "fact_id": "F-REV-010",
+          "text": "基金管理业务净收入91,365,741.97元。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "metrics": [
+            {
+              "name": "基金管理业务净收入",
+              "raw_value": "91,365,741.97",
+              "value": "91365741.97",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F-REV-011",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-011",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "fact": {
+          "fact_id": "F-REV-011",
+          "text": "投资咨询业务净收入180,158,378.78元。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0011"
+          ],
+          "metrics": [
+            {
+              "name": "投资咨询业务净收入",
+              "raw_value": "180,158,378.78",
+              "value": "180158378.78",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F-REV-012",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-012",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "fact": {
+          "fact_id": "F-REV-012",
+          "text": "其他手续费及佣金净收入5,391,420.14元。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0011"
+          ],
+          "metrics": [
+            {
+              "name": "其他手续费及佣金净收入",
+              "raw_value": "5,391,420.14",
+              "value": "5391420.14",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F-REV-013",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-013",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0008",
+          "source-0009"
+        ],
+        "fact": {
+          "fact_id": "F-REV-013",
+          "text": "利息净收入附注列示利息收入5,733,267,948.21元、利息支出2,297,810,248.31元；利息收入中融出资金利息收入3,630,566,411.51元、货币资金及结算备付金利息收入1,664,788,521.40元；利息支出中应付债券利息支出866,708,754.08元、卖出回购金融资产利息支出707,333,966.89元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0008",
+            "source-0009"
+          ],
+          "metrics": [
+            {
+              "name": "利息收入",
+              "raw_value": "5,733,267,948.21",
+              "value": "5733267948.21",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "利息支出",
+              "raw_value": "2,297,810,248.31",
+              "value": "2297810248.31",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "融出资金利息收入",
+              "raw_value": "3,630,566,411.51",
+              "value": "3630566411.51",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "利息收入明细",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "货币资金及结算备付金利息收入",
+              "raw_value": "1,664,788,521.40",
+              "value": "1664788521.40",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "利息收入明细",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "应付债券利息支出",
+              "raw_value": "866,708,754.08",
+              "value": "866708754.08",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "利息支出明细",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "卖出回购金融资产利息支出",
+              "raw_value": "707,333,966.89",
+              "value": "707333966.89",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "利息支出明细",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F-REV-014",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+        "fact_id": "F-REV-014",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "fact": {
+          "fact_id": "F-REV-014",
+          "text": "财务报告‘营业收入和营业成本’附注中的营业收入合计为3,532,270,003.05元，按合同分类为金融电子商务服务3,182,040,383.70元和金融数据服务等350,229,619.35元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入合计（营业收入和营业成本附注）",
+              "raw_value": "3,532,270,003.05",
+              "value": "3532270003.05",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "金融电子商务服务营业收入",
+              "raw_value": "3,182,040,383.70",
+              "value": "3182040383.70",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "合同分类",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "金融数据服务等营业收入",
+              "raw_value": "350,229,619.35",
+              "value": "350229619.35",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "合同分类",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "task": "6.GC",
+  "utc": "2026-11-29T10:38:11.540867+00:00",
+  "execution_environment": "tool-approved network execution",
+  "model_calls": 0,
+  "checks": [
+    {
+      "host": "api.deepseek.com",
+      "dns_answers": 2,
+      "tls": "TLSv1.3",
+      "certificate_verified": true
+    },
+    {
+      "host": "scorpio.reepool.com",
+      "dns_answers": 1,
+      "tls": "TLSv1.3",
+      "certificate_verified": true
+    }
+  ],
+  "no_credentials_or_source_sent": true
+}

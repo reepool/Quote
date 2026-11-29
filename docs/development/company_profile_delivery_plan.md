@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+[6.GC真实验证与两份增量交付完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/result.md)：光大金融市场/东财证券变现共26事实有源接API，原内容和模型局部限制保持；actual两详情/批量完整相等，0重启/新任务。宁沪v2目标未改善，旧稿不替、窗口结束；不再重抽三家或整批，不追可选数字/供应链。下一优化只针对必要业务说明与可选数字仍被模型捆绑这一根因，先保存响应验证，不自动新增真实范围。原79/501和GA401/旧分保护，临时库/重复副本必要一套后清、隔离Git同卡收尾，不自动启20/100/生产。
+
 6.GB零调用修复已完成：显式`source_business_roles.v2.qualitative-core`及仅程序源拒绝的不可信反馈到原四阶段，31直接/兼容验证通过；旧默认/v1不切、原79数据/API及旧分保持。真实语义效果未测，不为此再派离线准备轮或新20；后续有界真实验证须独立冻结具体问题/预算授权，按“有源主干是否实际恢复、主要角色是否少漏”评价。结果/清理与隔离Git见[同卡结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-qualitative-core-policy-20261129/result.md)，不追可选数字/供应链全齐，不放松硬约束。
 
 当前执行[6.GB有源主干优先/数字不确定性零调用修复](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-qualitative-core-policy-card.md)，接续用户“已经重启、继续”。6.GA完整API已实际核验且整卡结束，正式失败保留；不重开20/100。A冻结原4股原因及新显式模型策略，B沿四阶段原owner实施/小型直接验证，默认旧身份不切；程序不自动删数字/重写正文，无法可靠取数时由模型产有源定性业务、修订仍需自己的终核。0新真实模型/外传，旧79/501文件及成绩保护，前后清本人临时物、必要证据一套及隔离Git同卡收口。

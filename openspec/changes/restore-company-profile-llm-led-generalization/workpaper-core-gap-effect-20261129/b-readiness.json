@@ -1,0 +1,59 @@
+{
+  "task": "6.GC",
+  "ready": true,
+  "state": "offline_adapter_ready_pending_A_run",
+  "b_plan_sha256": "4e4fbfd6b65438b3aabc2de442eae637c96bc952875ecc4f1ef628f7beeb2908",
+  "operator_sha256": "580c5ca8f8730b24bc93686f944d41374b69c522e0c6d34ea3cc331b92a61cc1",
+  "runtime_bundle_sha256": "3345744dc574e1daab6ebd1f87ac8e738e919d9cac744e6958986eeebebe4ac2",
+  "sidecar_sha256": "2de5ebe6095d33deb2d001ca122123dd6c5091fd182d607afdb3e0eb4f2f4331",
+  "cases": [
+    {
+      "instrument_id": "600377.SH",
+      "action": "review_batch",
+      "saved_plan_reloaded": true,
+      "invoke_parameters_passed": true,
+      "exact_budget_and_deadline_preserved": true
+    },
+    {
+      "instrument_id": "601818.SH",
+      "action": "enrich",
+      "saved_plan_reloaded": true,
+      "invoke_parameters_passed": true,
+      "exact_budget_and_deadline_preserved": true
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "action": "enrich",
+      "saved_plan_reloaded": true,
+      "invoke_parameters_passed": true,
+      "exact_budget_and_deadline_preserved": true
+    }
+  ],
+  "provider_version_boundary": "wrong version rejected before transport; exact version bound",
+  "controlled_gateway_sends": 2,
+  "real_model_calls": 0,
+  "network_calls": 0,
+  "wire": [
+    {
+      "model": "deepseek-flash",
+      "physical_timeout_seconds": 600
+    },
+    {
+      "model": "grok-4.7",
+      "physical_timeout_seconds": 1200
+    }
+  ],
+  "reused_GB_original_chain_receipts": {
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-qualitative-core-policy-20261129/b-self-check.json": "0dda19ce88a2ba1688afc62051f22f9dccd01cf8b825e7b305d540074c0b2783",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-qualitative-core-policy-20261129/a-review-result.json": "5e8af837ce5b851913ae683f6be58575a913f98c89cf5e2e1bf4e85a0f282383"
+  },
+  "GB31_rerun": false,
+  "limitations": [
+    "invoke parameter spy is not a new TaskService business run",
+    "GB original-chain proof reused; no new semantic-effect measurement",
+    "A freezes exact plan/runtime and alone executes real run"
+  ],
+  "main_operator_modified": false,
+  "prepare_executed": false,
+  "temporary_sidecar_root_removed": true
+}

@@ -1,0 +1,568 @@
+{
+  "task": "6.GC",
+  "role": "A independent actual-source audit",
+  "model_calls": 0,
+  "scope": "All actual facts/metrics of the two targeted enrichments, not population accuracy or GA rescoring",
+  "source_read": {
+    "601818.SH": [
+      64,
+      65,
+      66,
+      67,
+      68
+    ],
+    "300059.SZ": [
+      9,
+      11,
+      12,
+      13,
+      138,
+      139,
+      140,
+      173
+    ]
+  },
+  "source_reference_note": "East Money financial-report heading is 第八节 in the actual PDF. The pre-send A reference said 第十节 in one annotation; document hash/physical pages and model source never changed. Preserve frozen reference, correct the A heading here.",
+  "cases": [
+    {
+      "instrument_id": "601818.SH",
+      "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/601818.SH/company_profile_common_core.v1/bp-work-f31145fc99a0cb170cb39b63.json",
+      "record_sha256": "41f92f7c914425d7bc564203d5363d549a18449e859a2a395868ea0a49070dee",
+      "facts_audited": 12,
+      "raw_metrics_audited": 16,
+      "facts": [
+        {
+          "element": "revenue_model",
+          "fact_id": "rm-001",
+          "fact_sha256": "163d9a2b0299cf8b971ce1419cbd8b905b8fb7cca8a01773880e31336e710a8b",
+          "text": "所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，并另列认股权业务；同时提及代客外汇业务。各条线分别通过债券投资交易与承销、同业投融资合作、理财产品发行管理、托管服务及投贷联动选择权等方式经营。",
+          "metrics_checked": 0,
+          "physical_pages": [
+            65,
+            66,
+            67,
+            68
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "rm-002",
+          "fact_sha256": "34d0aeefc74dea11a2a1f9144bd83c1f8d24d77a637b0613fbda4a09f1665e79",
+          "text": "资金业务通过自营债券组合投资和把握债券市场波段交易机会增厚收益，并开展国债、政策性金融债、地方债承销及科创债、绿色债券、制造业债券等主题债券投资；报告期末自营债券组合14,561.65亿元，占全行资产20.32%，其中，国债、地方政府债占比63.88%。",
+          "metrics_checked": 3,
+          "physical_pages": [
+            66
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "rm-003",
+          "fact_sha256": "a762766c53e23fb27b45ca58ebf21a4e2e1717af6e7ba008754c81e3e7e2f75b",
+          "text": "金融同业业务通过信用债和资产证券化投资工具，支持制造业、科技、绿色、普惠等领域实体企业直接融资，并统筹流动性安全、风险防控与经营效益；报告期内与近4,000家同业客户开展业务合作，同业存款余额5,064.54亿元。",
+          "metrics_checked": 2,
+          "physical_pages": [
+            66
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "rm-004",
+          "fact_sha256": "e3410b210d360b08772629a3e0231f10aa522f2eefb975ace330211e8038ff3a",
+          "text": "围绕“阳光科创+同业金融”主题打造同业生态圈，通过“商行+投行”综合服务体系打通同业与对公板块客群，联合债权融资、股权直投、产业基金、IPO保荐等环节的同业机构，覆盖科创企业全生命周期。",
+          "metrics_checked": 0,
+          "physical_pages": [
+            65,
+            67
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "rm-005",
+          "fact_sha256": "6fcbbc8ee086033639a8e328543dd3b495a8dd27f119afb4b489c6234b96d923",
+          "text": "资产管理业务以“阳光理财”财富管理品牌和“七彩阳光”产品体系为基础，打造“光盈+”多资产多策略品牌，发行管理净值型理财产品，并研发养老金融、绿色金融、普惠金融等主题理财产品。",
+          "metrics_checked": 0,
+          "physical_pages": [
+            67
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "rm-006",
+          "fact_sha256": "3451ba2d7a686a5bd69a8c2163f16f703ed72b01d83bf09a0461aaa81489dfe5",
+          "text": "报告期末本行并表口径非保本理财产品余额19,459.63亿元，均为净值型产品。",
+          "metrics_checked": 1,
+          "physical_pages": [
+            67
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "rm-007",
+          "fact_sha256": "63c40b08c466dee49eafa8f54e943b599d5a5a40aad4238cdf76699a6906d5ff",
+          "text": "全年非保本理财产品累计发行4.58万亿元，为投资者创造收益359.13亿元；原文未单独标明该累计发行与收益数据是否同属并表口径。",
+          "metrics_checked": 2,
+          "physical_pages": [
+            67
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "rm-008",
+          "fact_sha256": "d9f84cec64644bae148a4f9be499fadb9b2cc3ab120599ae83bc6c97433592e8",
+          "text": "“光盈+”产品规模超2,700亿元。",
+          "metrics_checked": 1,
+          "physical_pages": [
+            67
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "rm-009",
+          "fact_sha256": "454dc7e26409f84b8eea150d702f72de6b23acc60eefb09faceaaedc64c177a1",
+          "text": "资产托管业务提供证券投资基金托管、基金公司和证券公司客户资产管理托管、银行理财托管、养老金托管等多项托管业务；报告期末资管类产品托管规模5.49万亿元，比上年末增长5.39%，养老金托管规模比上年末增长13.79%；报告期内期货资产托管最高规模超1,000亿元。",
+          "metrics_checked": 4,
+          "physical_pages": [
+            68
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "rm-010",
+          "fact_sha256": "9eea5e50cf471eac1e11b1eded2066adf7c52790a6d9749647c9ac02e552e2cc",
+          "text": "托管业务开展半导体、新能源、生物医药、环保、绿色交通等领域的产业基金托管，新增托管规模110亿元；优化公募基金托管业务结构，权益类产品在新增公募基金托管项目中占比超90%；与信托公司合作实现家庭服务信托、薪酬管理服务信托首笔托管项目落地。",
+          "metrics_checked": 2,
+          "physical_pages": [
+            65
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "rm-011",
+          "fact_sha256": "1a39957e7de6077c180dcaced32606e9e8c6c18ec46926c6705d920b4d36f6f0",
+          "text": "认股权业务以“债权+股权选择权”投贷联动模式，为科技企业提供覆盖全生命周期的综合金融解决方案，在提供信贷支持的同时通过协议锁定未来增资的优先投资权；报告期末累计与近300家科创企业签署协议，重点覆盖半导体、人工智能、生物医药等领域；配套发行“阳光紫鑫享”系列私募产品，以优质债权资产为基础融入认股权配置。",
+          "metrics_checked": 1,
+          "physical_pages": [
+            67,
+            68
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "rm-012",
+          "fact_sha256": "6586ef646bb0c3f0f47bb9a52c7b57061b204acd71c5d7758e6a7f3f1b51e353",
+          "text": "发展代客外汇业务，为进出口企业提供汇率衍生品避险服务，坚持汇率风险中性理念。",
+          "metrics_checked": 0,
+          "physical_pages": [
+            65
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        }
+      ],
+      "model_limits_retained": [
+        {
+          "finding_id": "f-rm-001-scope",
+          "element": "revenue_model",
+          "severity": "minor",
+          "issue_type": "other",
+          "affected_fact_id": "rm-001",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0002",
+            "source-0003",
+            "source-0005",
+            "source-0006",
+            "source-0007",
+            "source-0008"
+          ],
+          "explanation": "原文支持所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，认股权业务另列，并在服务实体经济部分提及代客外汇业务；债券投资交易与承销、同业合作及信用债/资产证券化投资、理财发行管理、托管服务、债权加股权选择权投贷联动均有对应表述。期间属于报告期经营描述，引用覆盖各实质分句。但business_segment只能表示单一指定业务、产品或行业行，不能同时表达本行上述多条并列经营线；原文也未把这一综合叙述限定为母公司单体或并表集团。因此只限制该主题枚举，不改写已支持的叙述。",
+          "resolution": "subject_scope_limited",
+          "original_fact": {
+            "fact_id": "rm-001",
+            "text": "所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，并另列认股权业务；同时提及代客外汇业务。各条线分别通过债券投资交易与承销、同业投融资合作、理财产品发行管理、托管服务及投贷联动选择权等方式经营。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002",
+              "source-0003",
+              "source-0005",
+              "source-0006",
+              "source-0007",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "subject_scope_limit": {
+            "fact_sha256": "163d9a2b0299cf8b971ce1419cbd8b905b8fb7cca8a01773880e31336e710a8b",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          }
+        },
+        {
+          "finding_id": "f-rm-007-metric",
+          "element": "revenue_model",
+          "severity": "minor",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "rm-007",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "explanation": "source-0006写明报告期末本行并表口径非保本理财产品余额后，以分号接续全年非保本理财产品累计发行4.58万亿元、为投资者创造收益359.13亿元。叙述、2025年度及引用与该句一致，且已说明后两项是否同属并表口径原文未单独标明，事实subject_scope=unclear及原metrics[0]的unclear可保留。原metrics[1]却把创造收益的subject_scope定为business_segment；该收益与累计发行同处分号之后，原文没有把它单独限定为单一业务分部，也不能据此排除并表口径。只限制该原始指标位置，不改写叙述，也不提供替代口径。",
+          "resolution": "metrics_limited",
+          "original_fact": {
+            "fact_id": "rm-007",
+            "text": "全年非保本理财产品累计发行4.58万亿元，为投资者创造收益359.13亿元；原文未单独标明该累计发行与收益数据是否同属并表口径。",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "资产管理业务-非保本理财产品全年累计发行规模",
+                "raw_value": "4.58",
+                "value": "4.58",
+                "unit": "万亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "原文在“本行并表口径”后以分号接续全年累计发行，未单独标明该累计发行是否同为并表口径。"
+              },
+              {
+                "name": "资产管理业务-为投资者创造收益",
+                "raw_value": "359.13",
+                "value": "359.13",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "原文表述为“为投资者创造收益”，未表述为本行营业收入。"
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "metric_limit": {
+            "fact_sha256": "63c40b08c466dee49eafa8f54e943b599d5a5a40aad4238cdf76699a6906d5ff",
+            "narrative_supported": true,
+            "metric_indices": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/300059.SZ/company_profile_common_core.v1/bp-work-22e65ad4764ed5a07aa0b977.json",
+      "record_sha256": "649946866053cb4d9ec692964c8355c7537fc8f9ad7940fdc1388825333ce02e",
+      "facts_audited": 14,
+      "raw_metrics_audited": 34,
+      "facts": [
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-001",
+          "fact_sha256": "706049484f0b979d58631a90debad24b1644934bbb1b9509f216e62db416e6a1",
+          "text": "公司证券业务主要依托构建的互联网财富管理生态圈，通过拥有相关业务牌照的东方财富证券、东方财富期货等公司，为海量用户提供证券、期货经纪等服务。",
+          "metrics_checked": 0,
+          "physical_pages": [
+            9
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-002",
+          "fact_sha256": "e9948336ab0306f8644dab7b76d2813807665a24c0fbf4de997ffc6f83562b9f",
+          "text": "报告期内，东方财富证券夯实零售经纪业务基础，经纪业务股基交易额38.46万亿元；获批上市证券做市业务资质，推进上市基金做市，布局北交所、科创板股票做市，并发展银行间和交易所债券做市；同时加强机构客群、企业客群服务，推进财富管理和资产管理业务。",
+          "metrics_checked": 1,
+          "physical_pages": [
+            12
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-003",
+          "fact_sha256": "99e874377f1019c79535a7ea1f23403f8d5110424c2d89ec326c0dd7e18d6088",
+          "text": "分部信息列示证券业务营业总收入合计12,535,471,036.46元，并列示其利息净收入3,435,457,699.90元、手续费及佣金净收入9,100,013,336.56元。",
+          "metrics_checked": 3,
+          "physical_pages": [
+            173
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-004",
+          "fact_sha256": "5a4af217762877b1cc517a918c7211d885bc219b6b77c5af0a7e11addef9a116",
+          "text": "2025年公司营业总收入合计16,067,741,039.51元，同比增长38.46%。",
+          "metrics_checked": 2,
+          "physical_pages": [
+            13
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-005",
+          "fact_sha256": "370a6b79d5cccd99c099ee6ffa6d194dfd00ce4939f48732ff014837ca31a95f",
+          "text": "分产品中，证券服务2025年收入12,535,471,036.46元，占营业总收入78.02%，同比增长47.59%；该分产品与金融电子商务服务、金融数据服务及其他分别列示。",
+          "metrics_checked": 3,
+          "physical_pages": [
+            13
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-006",
+          "fact_sha256": "621d88ed5d5008cbbee517bc54c665f769296113d4f51755f4f1a42517750b20",
+          "text": "手续费及佣金净收入附注列示证券经纪业务净收入7,723,931,472.81元；其证券经纪业务收入10,651,298,970.43元、支出2,927,367,497.62元；收入中代理买卖证券业务10,246,934,372.12元、交易单元席位租赁121,349,555.07元、代销金融产品业务283,015,043.24元。",
+          "metrics_checked": 6,
+          "physical_pages": [
+            139
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-007",
+          "fact_sha256": "259ac6fb7bab658132219ac4cfb330e918d1d4b4765c12ae0556207510ceb936",
+          "text": "期货经纪业务净收入937,773,694.81元，其中期货经纪业务收入1,585,623,153.68元、支出647,849,458.87元。",
+          "metrics_checked": 3,
+          "physical_pages": [
+            139
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-008",
+          "fact_sha256": "db28e55725f1cbd00cc2fffc6572d573c1b99d5b9b46aeccc6a6c6b6cd85e524",
+          "text": "投资银行业务净收入27,241,080.10元；其中证券承销业务1,621,795.59元、财务顾问业务25,619,284.51元。",
+          "metrics_checked": 3,
+          "physical_pages": [
+            139
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-009",
+          "fact_sha256": "39118ee49ad1889f368ca5e702c0b0ba3222be81b7423be3848640359f933108",
+          "text": "受托资产管理业务净收入134,151,547.95元。",
+          "metrics_checked": 1,
+          "physical_pages": [
+            139
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-010",
+          "fact_sha256": "0015d5da5fa8a983c52c1e91107606f45d9ac8b2d1f45dbf75cdeb259ef70b1d",
+          "text": "基金管理业务净收入91,365,741.97元。",
+          "metrics_checked": 1,
+          "physical_pages": [
+            139
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-011",
+          "fact_sha256": "74a67a478727ef592bd45f9c2686b3ea3046ea85730f1be280836361a88212b9",
+          "text": "投资咨询业务净收入180,158,378.78元。",
+          "metrics_checked": 1,
+          "physical_pages": [
+            140
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-012",
+          "fact_sha256": "c32fe7ab3c1ea23365192f37f9d9d898bb34917a9fd12b468f2ff76b3d31e932",
+          "text": "其他手续费及佣金净收入5,391,420.14元。",
+          "metrics_checked": 1,
+          "physical_pages": [
+            140
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-013",
+          "fact_sha256": "48b650a83c0585184b654a82d5b869398c1dc65458795e4afaf632a2cf37efe1",
+          "text": "利息净收入附注列示利息收入5,733,267,948.21元、利息支出2,297,810,248.31元；利息收入中融出资金利息收入3,630,566,411.51元、货币资金及结算备付金利息收入1,664,788,521.40元；利息支出中应付债券利息支出866,708,754.08元、卖出回购金融资产利息支出707,333,966.89元。",
+          "metrics_checked": 6,
+          "physical_pages": [
+            138,
+            139
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "F-REV-014",
+          "fact_sha256": "633a2b61b6bb29822f5645c02bb17f659075faba2e8d51b4a4d9266f268d1d98",
+          "text": "财务报告‘营业收入和营业成本’附注中的营业收入合计为3,532,270,003.05元，按合同分类为金融电子商务服务3,182,040,383.70元和金融数据服务等350,229,619.35元。",
+          "metrics_checked": 3,
+          "physical_pages": [
+            138
+          ],
+          "narrative_period_source_supported": true,
+          "independent_judgment": "A original PDF supports the actual statement and source-native figures/qualifiers; preserve model metadata restrictions rather than infer scope."
+        }
+      ],
+      "model_limits_retained": [
+        {
+          "finding_id": "SR-F-REV-002-SCOPE",
+          "element": "revenue_model",
+          "severity": "minor",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "F-REV-002",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "explanation": "叙述、期间与引证均受source-0003支持：报告期内东方财富证券夯实零售经纪业务基础，经纪业务股基交易额38.46万亿元，获批上市证券做市业务资质，推进上市基金做市，布局北交所、科创板股票做市，发展银行间和交易所债券做市，并加强机构客群、企业客群服务及财富管理、资产管理。但原文只点名“东方财富证券”，未写明子公司、控股、全资或所有权；经营或管理行为不能推定所有权。fact.subject_scope=named_subsidiary把未证实的子公司关系写成确定枚举，现有单一枚举无法忠实表达“具名经营主体、子公司身份未建立”的关系。仅限制该主体枚举，不改写原文叙述。",
+          "resolution": "subject_scope_limited",
+          "original_fact": {
+            "fact_id": "F-REV-002",
+            "text": "报告期内，东方财富证券夯实零售经纪业务基础，经纪业务股基交易额38.46万亿元；获批上市证券做市业务资质，推进上市基金做市，布局北交所、科创板股票做市，并发展银行间和交易所债券做市；同时加强机构客群、企业客群服务，推进财富管理和资产管理业务。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [
+              {
+                "name": "东方财富证券经纪业务股基交易额",
+                "raw_value": "38.46万亿元",
+                "value": "38.46",
+                "unit": "万亿元",
+                "source_unit": "万亿元",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "subject_scope_limit": {
+            "fact_sha256": "e9948336ab0306f8644dab7b76d2813807665a24c0fbf4de997ffc6f83562b9f",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          }
+        },
+        {
+          "finding_id": "SR-F-REV-002-M0",
+          "element": "revenue_model",
+          "severity": "minor",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "F-REV-002",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "explanation": "原metrics数组第0项“东方财富证券经纪业务股基交易额”的38.46万亿元、单位万亿元、2025年度及空比较基准，与source-0003“经纪业务股基交易额38.46万亿元”一致，脚注仅说明数据来自交易所及东方财富证券统计。不可靠的是该指标subject_scope=named_subsidiary：统计对象是原文点名的东方财富证券经纪业务交易额，子公司或所有权并未建立。不替换金额、单位或范围标签，仅限制该原始位置。",
+          "resolution": "metrics_limited",
+          "original_fact": {
+            "fact_id": "F-REV-002",
+            "text": "报告期内，东方财富证券夯实零售经纪业务基础，经纪业务股基交易额38.46万亿元；获批上市证券做市业务资质，推进上市基金做市，布局北交所、科创板股票做市，并发展银行间和交易所债券做市；同时加强机构客群、企业客群服务，推进财富管理和资产管理业务。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [
+              {
+                "name": "东方财富证券经纪业务股基交易额",
+                "raw_value": "38.46万亿元",
+                "value": "38.46",
+                "unit": "万亿元",
+                "source_unit": "万亿元",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "metric_limit": {
+            "fact_sha256": "e9948336ab0306f8644dab7b76d2813807665a24c0fbf4de997ffc6f83562b9f",
+            "narrative_supported": true,
+            "metric_indices": [
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "ninghu": {
+    "record": "bp-work-e017d619d2b007e0c3de4ff5",
+    "target_improved": false,
+    "disposition": "Do not publish or replace current f56c. Actual new main revenue candidates still rejected; v2 did not return narrower qualitative core.",
+    "evidence": "b-raw/600377.SH/company_profile_common_core.v1/bp-work-e017d619d2b007e0c3de4ff5.json#/workpaper/standardization_notes",
+    "reason": "Three candidates still violate metric qualifier/raw matching; construction amount still absent from bound literal source. No additional model call or numeric-rule patch."
+  },
+  "known_errors_exposed_as_reliable": false,
+  "new20_100_or_production_authorized": false
+}

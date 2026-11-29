@@ -7,6 +7,8 @@
 
 ## 0. 文档权威关系
 
+2026-11-29 [6.GC三家已见缺口实效验证结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/result.md)：目录定向补读实际补出了光大金融市场和东方财富证券变现信息，两份26条已逐条对原文，原模型局部主体/指标限制保留；两增量原writer接API，actual详情/批量200且完整投影等于原reader预演。宁沪v2真实核修仍未形成定性替代，数字/限定源拒绝继续吞掉主要候选，目标未改善、不替旧稿。三家11物理/383315账本/0恢复/约665.467业务秒，旧GA分及原79/501保持，不把两成功当新20/100达标；后续聚焦业务主干和可选数字分开表达，不追加本卡调用或追供应链细目。
+
 2026-11-29继续优化（6.GB）：原79研究/API部署已核一致，后续抽取应由LLM先保有源主要业务、产品服务和赚钱角色，不能因可选数字无法安全绑定就放弃基本描述。新的显式定性主干策略允许模型返回不含不受支持数字的较窄断言及空metrics，程序不能自动删数字/猜改正文/放宽源硬检查，修订仍需自己的终核。默认旧策略保持，零调用工程验证不算真实召回改善，GA失败不改分；实物与边界见[6.GB结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-qualitative-core-policy-20261129/result.md)。
 
 2026-11-29用户已明确授权[6.GA一次新20前瞻完整自动流程验收](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-complete-auto-prospective20-card.md)：按已批准§5.1完整自动层评分，四类各5、沪深各9/北2，先冻结来源/资格/独立主干参考/版本/资源再发送。原59研究交付/旧失败保护，不因本次授权放行100或生产；供应链与普通补充可缺，实质主要赚钱角色与已知错误仍须核清。

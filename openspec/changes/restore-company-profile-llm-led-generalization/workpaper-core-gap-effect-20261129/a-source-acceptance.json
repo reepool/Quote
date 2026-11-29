@@ -1,0 +1,50 @@
+{
+  "task": "6.GC",
+  "role": "A independent source judgment; NEVER send this file to a model",
+  "reference_sent_to_model": false,
+  "baseline": "7b1d742815b09b990b07a4e2f7ed67e6fb3e5c03",
+  "criterion": "Evaluate the three frozen business gaps and all actual changes against original source, not optional-field completeness or GA rescoring.",
+  "cases": [
+    {
+      "instrument_id": "600377.SH",
+      "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+      "existing_reference": "../workpaper-complete-auto-prospective20-20261129/a-reference-600377.SH.json",
+      "branch": "saved-first-seed/new-v2-review; no new selection or extraction",
+      "independent_source_basis": [
+        {"section": "第三节一公司基本情况及业务情况", "physical_pages": [12, 15], "judgment": "收费路桥投资建设经营管理为主；配套服务含油品销售、自营充电、服务区租赁；清洁能源电力销售，另有地产及其他。油品为购销角色，不由采购成本反推。"},
+        {"section": "第三节四收入和成本分析及主营业务分行业", "physical_pages": [21, 22], "judgment": "公司同时列总营业收入、剔除建造后的收入，建造期收入/成本等额且毛利率0.00；不能把建造列报混成通行费或同额现金收费。精确数折行并非本卡必须恢复。"}
+      ],
+      "useful_target": "Actual source-supported product/revenue-role description is recovered despite optional metric rejection; construction-period listing is distinguished from operations without unsupplied PPP-policy assertions.",
+      "nonrequirements": ["Exact construction amount", "Detailed PPP principal/concession/cash accounting explanation from unsupplied notes", "All minor businesses, numeric tails or supply-chain details"]
+    },
+    {
+      "instrument_id": "601818.SH",
+      "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+      "existing_reference": "../workpaper-complete-auto-prospective20-20261129/a-reference-601818.SH.json",
+      "branch": "original enrich; report-local financial-markets section",
+      "independent_source_basis": [
+        {"section": "第六节十四（三）金融市场业务及阳光金市专题", "physical_pages": [64, 65], "judgment": "自营投资交易、代客外汇衍生品、同业经营、理财投资管理及托管共同构成实质主条线，不能仅抄标题。原文条线营业收入260.72亿元、占全行20.65%，不是集团收入总额；可不强求数字。"}
+      ],
+      "useful_target": "Previously omitted material financial-markets services/role is described from fresh selected chapter material; original corporate/retail and net-interest/fee facts stay intact.",
+      "nonrequirements": ["Every product brand or subservice", "Exact line/group reconciliation", "Complete supply chain"]
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "document_version": "a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737",
+      "existing_reference": "../workpaper-complete-auto-prospective20-20261129/a-reference-300059.SZ.json",
+      "branch": "original enrich; securities earning mechanism, selected from this report's headings",
+      "independent_source_basis": [
+        {"section": "第三节一主要业务及四主营业务分析", "physical_pages": [9, 11, 13], "judgment": "证券服务为主要板块，另基金销售与金融数据；不能仅以三名目存在称证券变现已说明。"},
+        {"section": "第十节财务报告附注54营业收入成本", "physical_pages": [138], "judgment": "原已送54说明基金交易/保有量及金融数据合同期确认，不能用它代替证券手续费和融资利息机制。"},
+        {"section": "附注55利息净收入、56手续费及佣金净收入", "physical_pages": [138, 139, 140], "judgment": "利息净收入含融出资金、货币资金/结算备付金等收入扣资金支出；手续费含证券/期货经纪及资管等净额。主机制应有源说明，不混毛收入/净收入/客户交易额，不把投资收益无据并入营业总收入。"}
+      ],
+      "useful_target": "Fresh targeted source supports material securities fee and funding-interest roles beyond the already described fund/data mechanisms.",
+      "nonrequirements": ["All securities fee subtypes or exact amounts", "Every optional numeric reconciliation", "Complete supply chain"]
+    }
+  ],
+  "audit_policy": {
+    "before_send": "Freeze source versions, original seed, actual v2/model/timeout/cumulative budgets and source/reference separation.",
+    "after_run": "A reads every changed visible assertion and every associated metric/evidence; unchanged original facts and independent restrictions remain protected.",
+    "history": "Known-case improvement only. No rewritten GA first scores, inferred population accuracy, new20/100 or production."
+  }
+}

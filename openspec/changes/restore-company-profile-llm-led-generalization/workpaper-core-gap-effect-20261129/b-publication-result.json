@@ -1,0 +1,8 @@
+{
+  "task": "6.GC",
+  "action": "publish-enrich",
+  "state": "started",
+  "model_calls": 0,
+  "approval_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/a-publication-approval.json",
+  "publisher_sha256": "5a30535eed3db4910967c12146f16cbaf6e59e65b2126568ebfd854e6cdbb594"
+}

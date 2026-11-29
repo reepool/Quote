@@ -1,0 +1,32 @@
+{
+  "task": "6.GC",
+  "state": "checked_not_published",
+  "approval_sha256": "4185895b7f55eb8103314d02878b46892eb67831e4d706661d3cab01bb31fc9c",
+  "publisher_sha256": "5a30535eed3db4910967c12146f16cbaf6e59e65b2126568ebfd854e6cdbb594",
+  "targets": [
+    {
+      "instrument_id": "601818.SH",
+      "work_id": "bp-work-f31145fc99a0cb170cb39b63",
+      "preview_profile_sha256": "881ce13de9444cd2508fb64eab378c4937550878b76abaf0e8f4350df31794f3",
+      "necessary_new_records": [
+        "bp-work-f31145fc99a0cb170cb39b63"
+      ]
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "work_id": "bp-work-22e65ad4764ed5a07aa0b977",
+      "preview_profile_sha256": "8326eb1ba7d8274975c926cec74f0658984193eb52ff1762227c41e75722b15d",
+      "necessary_new_records": [
+        "bp-work-22e65ad4764ed5a07aa0b977"
+      ]
+    }
+  ],
+  "appended": [],
+  "original_501_files_unchanged": true,
+  "API_query_export_fresh_verified": [],
+  "deployed_HTTP": "not_checked",
+  "ninghu_publication": false,
+  "model_calls": 0,
+  "temporary_lineage_and_exports_removed_on_exit": true,
+  "receipt_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-publication-check.json"
+}

@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-11-29 [6.GC三家实效验证结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/result.md)：光大/东财目录定向enrich补出两项实质角色，26事实/50原指标A全查，模型两项指标限用保留；原writer追加两精确记录，原501及宁沪旧稿不改，actual API两详情/批量200、完整投影等原reader预演。宁沪v2真实核修仍数字/限定拒绝，定性主干目标未改善，不追加调用或替旧稿。11物理/383315账本/0恢复/unknown费用、约665.467组秒；评估完成≠三目标全过，不回算GA99.32%/93.33%/17、不启新20/100/生产。末端Review/清理与Git同卡收口；旧首次失败、局部不确定及剩余信息缺项保留。
+
 2026-11-29 [6.GB离线工程完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-qualitative-core-policy-20261129/result.md)：显式v2定性主干/源拒绝反馈已接原四阶段，24新+7旧31用例通过，旧wire/Schema/默认及79研究501文件保持。程序不删数字/改业务/放宽源检查，受控原修订/终核/落盘可消费，坏数/单位/证据及无final仍拒；真实效果未测、0新模型/外传，不能宣称93.33%已提高或开启新20/100。GA最后API重载核验已通过、卡完成，正式失败保持。
 
 2026-11-29用户再次重启后，6.GA剩余部署核验通过：actual目录79家、20完整API投影含新增逐finding缺项与保存JSON相等，0模型/新任务，见[a-post-reload-verification](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/a-post-reload-verification.json)。GA卡全部收口而正式not_passed不改。继续[6.GB零调用主干策略修复](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-qualitative-core-policy-card.md)：针对4股单数字源拒绝连带丢描述及主业漏项，新增显式模型定性主干/数字不确定性策略，程序不猜改正文/放宽硬检查，先保存源和受控原链验证，真实效果未测不冒称95%/99%或新扩量。

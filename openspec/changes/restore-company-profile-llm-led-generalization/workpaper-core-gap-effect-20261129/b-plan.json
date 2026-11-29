@@ -1,0 +1,257 @@
+{
+  "task": "6.GC",
+  "state": "prepared_waiting_A_freeze",
+  "cases": [
+    {
+      "instrument_id": "600377.SH",
+      "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/a1/a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411.pdf",
+      "cache_path": "/home/python/Quote/data/filings/announcements/blobs/a1/derived/business_profile_pdfium_recovery.v4/a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411_57e1dd4f16ef40ff.json.gz",
+      "cache_sha256": "e3188defdc1cfa57d79421279681ac048e1a865b7c5eb44456c3ae5ace1660c5",
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225049417",
+      "published_at": "2026-03-29T16:00:00+00:00",
+      "content_hash": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+      "action": "review_batch",
+      "output": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/600377.SH",
+      "checkpoint": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-execution/600377.SH",
+      "report": {
+        "instrument_id": "600377.SH",
+        "report_id": "asset_804135e0363d81baa51990efc9beba0d",
+        "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-29T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "seed_files": [
+        {
+          "original_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/600377.SH/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+          "sha256": "dbbefc1f44f0f89e44a0156a83c0946bb4bbc8ddaa4d35180baeada092367293"
+        }
+      ],
+      "review_plans": [
+        {
+          "schema_version": "company_profile_review_recovery_plan.v1",
+          "request_id": "6gc-600377.SH",
+          "state": "planned",
+          "execution_started": false,
+          "instrument_id": "600377.SH",
+          "report": {
+            "instrument_id": "600377.SH",
+            "report_id": "asset_804135e0363d81baa51990efc9beba0d",
+            "document_version": "a185fb617d26aa746d81ab256873af0de903fb8625b5e3c3da8754cd20d76411",
+            "report_period": "2025-12-31",
+            "published_at": "2026-03-29T16:00:00+00:00",
+            "document_type": "annual_report"
+          },
+          "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+          "workpaper_sha256": "c9d30d352fae7629d5d4653eec1a8cbff904ed08e87fdf06b59ca27d8dca4eff",
+          "review_follow_up": {
+            "state": "planned",
+            "execution_started": false,
+            "next_purpose": "review_profile_workpaper",
+            "resume_mode": "review_saved_draft",
+            "retained_stages": [],
+            "candidate_ids": [],
+            "max_new_logical_requests": 3,
+            "original_draft_sha256": "c9d30d352fae7629d5d4653eec1a8cbff904ed08e87fdf06b59ca27d8dca4eff",
+            "binding_status": "required_before_execution",
+            "requires": [
+              "original_draft_and_source_binding",
+              "preserve_current_use_restrictions",
+              "explicit_model_and_finite_budget",
+              "publication_write_permission"
+            ],
+            "reason": "review_not_started"
+          },
+          "research_only": true,
+          "production_authorization": "not_authorized",
+          "source_recheck_policy": "source_review_current_draft.v1",
+          "current_review_binding": {
+            "current_draft_sha256": "c9d30d352fae7629d5d4653eec1a8cbff904ed08e87fdf06b59ca27d8dca4eff",
+            "request_draft_sha256": "2327ccc6b583c3e744951ccdb23f46bd12e5e368b2b528ee064aa4dd44e61694",
+            "source_packet_sha256": "ca1c5ec2c508e454b82a31d8081ca8dbd401c0301d756c00552656b42ff08b23"
+          }
+        }
+      ],
+      "rejection_notes": 8,
+      "base_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4"
+    },
+    {
+      "instrument_id": "601818.SH",
+      "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/00/004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc.pdf",
+      "cache_path": "/home/python/Quote/data/filings/announcements/blobs/00/derived/business_profile_pdfium_recovery.v4/004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc_57e1dd4f16ef40ff.json.gz",
+      "cache_sha256": "17243a5f34625086e7a3c0471886bca85037dc416c5c334dac7782f88753585c",
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225068417",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "content_hash": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+      "action": "enrich",
+      "output": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/601818.SH",
+      "checkpoint": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-execution/601818.SH",
+      "report": {
+        "instrument_id": "601818.SH",
+        "report_id": "asset_29e0aa22cec285cd5cc6c6d2ebfcdd92",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-30T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "seed_files": [
+        {
+          "original_path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-38d67082b37506590cf38d97.json",
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/601818.SH/company_profile_common_core.v1/bp-work-38d67082b37506590cf38d97.json",
+          "sha256": "64cd23fc104584b5de82a78c7cd9cd873e8cf496e949e411300d6e0ae57e4f09"
+        },
+        {
+          "original_path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-aa711214ea821f7805b89fa8.json",
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/601818.SH/company_profile_common_core.v1/bp-work-aa711214ea821f7805b89fa8.json",
+          "sha256": "66c5847d198316180706ea14321d97eb26d76cf2be118b2025ca9d79c35e6b0d"
+        }
+      ],
+      "enrichment_plan": {
+        "schema_version": "company_profile_enrichment.v1",
+        "request_id": "6gc-601818.SH",
+        "base_work_id": "bp-work-aa711214ea821f7805b89fa8",
+        "base_workpaper_sha256": "4caf5d7b45dca4563d0e23422071f1ceee67d061a25e6418850ee09b0e249052",
+        "report": {
+          "instrument_id": "601818.SH",
+          "report_id": "asset_29e0aa22cec285cd5cc6c6d2ebfcdd92",
+          "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+          "report_period": "2025-12-31",
+          "published_at": "2026-03-30T16:00:00+00:00",
+          "document_type": "annual_report"
+        },
+        "targets": [
+          {
+            "element": "revenue_model",
+            "question": "请按本报告目录定位金融市场业务的完整经营条线，说明该条线提供什么产品或服务、如何经营并产生收入；保留原文限定及实际未获取范围，不追求可选数字齐全。"
+          }
+        ]
+      },
+      "base_work_id": "bp-work-aa711214ea821f7805b89fa8"
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "document_version": "a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/a5/a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737.pdf",
+      "cache_path": "/home/python/Quote/data/filings/announcements/blobs/a5/derived/business_profile_pdfium_recovery.v4/a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737_57e1dd4f16ef40ff.json.gz",
+      "cache_sha256": "78e90c2b214b6318a0276248aaccd07e205439a3d2197e6121bf02a2d2174c45",
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225019509",
+      "published_at": "2026-03-19T16:00:00+00:00",
+      "content_hash": "a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737",
+      "action": "enrich",
+      "output": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/300059.SZ",
+      "checkpoint": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-execution/300059.SZ",
+      "report": {
+        "instrument_id": "300059.SZ",
+        "report_id": "asset_3f69bd54b9a4444838ccf5e87537aed8",
+        "document_version": "a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-19T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "seed_files": [
+        {
+          "original_path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-d2111ddc3137bbe6ea6f8319.json",
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/300059.SZ/company_profile_common_core.v1/bp-work-d2111ddc3137bbe6ea6f8319.json",
+          "sha256": "16dd050c55f4d4b30e3d150569a406ae83719b86ff6ea78b102ef34683854b7d"
+        },
+        {
+          "original_path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-ac3d0b08bb74b3f14fc0ea1f.json",
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/300059.SZ/company_profile_common_core.v1/bp-work-ac3d0b08bb74b3f14fc0ea1f.json",
+          "sha256": "6fb03367e579746c65cae32f92252aeb8496f7fc82bdcb5606a29f77a33840b5"
+        }
+      ],
+      "enrichment_plan": {
+        "schema_version": "company_profile_enrichment.v1",
+        "request_id": "6gc-300059.SZ",
+        "base_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+        "base_workpaper_sha256": "d456b0f81057683e43f87c9de3aa0bce4dede4a99f37757202c0486b9e51d7b5",
+        "report": {
+          "instrument_id": "300059.SZ",
+          "report_id": "asset_3f69bd54b9a4444838ccf5e87537aed8",
+          "document_version": "a5edb3304600d7ff7faeefa65fea3846f4326743cc72d9ade14cf93af20c1737",
+          "report_period": "2025-12-31",
+          "published_at": "2026-03-19T16:00:00+00:00",
+          "document_type": "annual_report"
+        },
+        "targets": [
+          {
+            "element": "revenue_model",
+            "question": "请按本报告目录定向查阅证券服务及相关收入附注，说明证券服务如何提供服务并产生收入，区分不同业务与会计科目；依据原文保留限定，不猜金额，不以基金或数据服务代替证券业务说明。"
+          }
+        ]
+      },
+      "base_work_id": "bp-work-d2111ddc3137bbe6ea6f8319"
+    }
+  ],
+  "private_root": "/home/python/Quote/data/QuoteBak/company-profile-6gc-b-TRISRC4T",
+  "identity": {
+    "semantic_policy": "company_profile_llm_led.v2",
+    "reading_strategy": "chapter_workpaper_v1",
+    "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+    "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+    "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+    "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+    "workpaper_format_recovery": "local_shape_before_retry.v3",
+    "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+    "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+    "execution_mode": "provider",
+    "semantic_reuse": false,
+    "max_section_characters": 160000,
+    "max_layout_characters": 500000,
+    "workpaper_max_output_tokens": 12000,
+    "logical_request_timeout_seconds": 2450.0,
+    "workpaper_business_role_review_policy": "source_business_roles.v2.qualitative-core",
+    "workpaper_review_policy": "company_profile_workpaper_review.v16",
+    "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+    "quality_review_profile": "semantic_extraction__scorpio_grok",
+    "repair_profile": "semantic_extraction__deepseek",
+    "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1",
+    "review_max_output_tokens": 16384
+  },
+  "runtime_sha256": {
+    "/home/python/Quote/research/company_profile/operations.py": "86e66d65176df05a87df4dcc0082abd6be0ef49a44eee10b9707a5a34ae64789",
+    "/home/python/Quote/research/company_profile/reads.py": "245a6cab3d784c242263db5757512fb9b1218bfae771eef29bfe810465b68135",
+    "/home/python/Quote/research/company_profile/runtime.py": "079f398bb0b635e6f927d54be819532653696b330d721162156d9790d69c50c4",
+    "/home/python/Quote/research/company_profile/workpaper.py": "1ce4382a3838cc5c3505a732d5616822e308e9153f16fdef26ec5fb880f2c238",
+    "/home/python/Quote/research/company_profile/workpaper_llm.py": "1a406f2279001d2f169d5eafa542a57e1af05ed39a4238e8dcafbc80a8a465dc",
+    "/home/python/Quote/research/company_profile/workpaper_review.py": "7be6dc221f591d9178e2fcc8a1a84c97565d336cdb9290c91df112a0da3dae5e",
+    "/home/python/Quote/research/company_profile/stage5_provider.py": "030824cbf89df8b27418560e1e9e91771a66dca55f12d4a642bca1bb03f0b460",
+    "/home/python/Quote/research/company_profile/task_entry.py": "c010ecb9e897dab8396e837fa2a152a5784f04834525d96dd75cfb746a0d6f95",
+    "/home/python/Quote/research/company_profile/workpaper_enrichment.py": "4a8249bafe59b0986f50fa8ef2c27dbf371f539073eff1c002bb70266b6c70aa",
+    "/home/python/Quote/config/13_llm.json": "7650f2960b036815a6c05649ca9caba7d518b73380e561e334db49d062d82233",
+    "/home/python/Quote/config/10_research.json": "5276473312249bac77ec2f4aac74a181e9b3d5f4bed7a9c7e183e943093abb01",
+    "/home/python/Quote/.env": "cdaff5c614ae2269e98f35527d70bc6c141b5f78418f21f020623135c00d907a",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-operator.py": "580c5ca8f8730b24bc93686f944d41374b69c522e0c6d34ea3cc331b92a61cc1",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gc-a-jfMoldgZ/baseline.json": "35c814f22e8dda3fb3a458388f8c83cb1776a52558cbe29cde97e100735b3a4f"
+  },
+  "runtime_bundle_sha256": "3345744dc574e1daab6ebd1f87ac8e738e919d9cac744e6958986eeebebe4ac2",
+  "profiles_sha256": "30071a9490fd8bf1016c48908655f5130a414c2f71a958d0d65bbf0235258597",
+  "protection": {
+    "research_files": 501,
+    "ga_files": 321,
+    "changed": 0,
+    "main_writes": 0
+  },
+  "limits": {
+    "company_seconds": 6000,
+    "company_tokens": 1000000,
+    "company_physical": 10,
+    "recoveries": 3,
+    "per_logical": 1,
+    "group_seconds": 12600,
+    "group_tokens": 3000000,
+    "group_physical": 30,
+    "concurrency": 3
+  },
+  "sources_and_seeds_only": true,
+  "model_sends": 0
+}

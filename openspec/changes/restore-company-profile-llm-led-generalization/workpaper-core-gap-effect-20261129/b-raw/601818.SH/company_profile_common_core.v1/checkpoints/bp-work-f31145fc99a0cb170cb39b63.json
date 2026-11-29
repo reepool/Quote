@@ -1,0 +1,2732 @@
+{
+  "schema_version": "company_profile_scope_checkpoint.v3",
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "601818.SH",
+      "report_id": "asset_29e0aa22cec285cd5cc6c6d2ebfcdd92",
+      "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0127",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "十二、分部经营业绩"
+          ],
+          "start_page": 46,
+          "end_page": 46,
+          "rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。"
+        },
+        {
+          "section_id": "section-0167",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "一、服务实体经济，积极响应国家战略"
+          ],
+          "start_page": 65,
+          "end_page": 65,
+          "rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。"
+        },
+        {
+          "section_id": "section-0168",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "二、打造同业生态圈，拓展同业经营新局面"
+          ],
+          "start_page": 65,
+          "end_page": 65,
+          "rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。"
+        },
+        {
+          "section_id": "section-0169",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "三、优化业务结构，建设托管服务新模式"
+          ],
+          "start_page": 65,
+          "end_page": 67,
+          "rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。"
+        },
+        {
+          "section_id": "section-0173",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "认股权业务"
+          ],
+          "start_page": 67,
+          "end_page": 68,
+          "rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。"
+        }
+      ],
+      "unread_or_deferred": [
+        "行业背景与全行利润表分析",
+        "财务报表附注中的金融工具明细",
+        "公司治理及股东章节"
+      ],
+      "selection_rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。",
+      "stop_reason": "已选章节能够说明金融市场业务条线提供的主要产品/服务、经营方式、同业与资管等业务组织方式，并以分部经营业绩补充收入表现。行业背景、全行利润表、金融工具附注明细及治理信息不改变本次条线解读，故停止。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+        ]
+      },
+      "products_services": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "rm-001",
+            "text": "所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，并另列认股权业务；同时提及代客外汇业务。各条线分别通过债券投资交易与承销、同业投融资合作、理财产品发行管理、托管服务及投贷联动选择权等方式经营。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002",
+              "source-0003",
+              "source-0005",
+              "source-0006",
+              "source-0007",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rm-002",
+            "text": "资金业务通过自营债券组合投资和把握债券市场波段交易机会增厚收益，并开展国债、政策性金融债、地方债承销及科创债、绿色债券、制造业债券等主题债券投资；报告期末自营债券组合14,561.65亿元，占全行资产20.32%，其中，国债、地方政府债占比63.88%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度/报告期末",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [
+              {
+                "name": "资金业务-自营债券组合",
+                "raw_value": "14,561.65",
+                "value": "14561.65",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025-12-31",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "资金业务-自营债券组合占全行资产比例",
+                "raw_value": "20.32",
+                "value": "20.32",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025-12-31",
+                "comparison_basis": "占全行资产",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "资金业务-国债、地方政府债占自营债券组合比例",
+                "raw_value": "63.88",
+                "value": "63.88",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025-12-31",
+                "comparison_basis": "占自营债券组合",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rm-003",
+            "text": "金融同业业务通过信用债和资产证券化投资工具，支持制造业、科技、绿色、普惠等领域实体企业直接融资，并统筹流动性安全、风险防控与经营效益；报告期内与近4,000家同业客户开展业务合作，同业存款余额5,064.54亿元。",
+            "subject_scope": "business_segment",
+            "period": "报告期内",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [
+              {
+                "name": "金融同业业务-同业客户数",
+                "raw_value": "近4,000",
+                "value": "4000",
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "报告期内",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "金融同业业务-同业存款余额",
+                "raw_value": "5,064.54",
+                "value": "5064.54",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "报告期内",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "原文仅表述报告期内同业存款余额，未明确为期末时点。"
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rm-004",
+            "text": "围绕“阳光科创+同业金融”主题打造同业生态圈，通过“商行+投行”综合服务体系打通同业与对公板块客群，联合债权融资、股权直投、产业基金、IPO保荐等环节的同业机构，覆盖科创企业全生命周期。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rm-005",
+            "text": "资产管理业务以“阳光理财”财富管理品牌和“七彩阳光”产品体系为基础，打造“光盈+”多资产多策略品牌，发行管理净值型理财产品，并研发养老金融、绿色金融、普惠金融等主题理财产品。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rm-006",
+            "text": "报告期末本行并表口径非保本理财产品余额19,459.63亿元，均为净值型产品。",
+            "subject_scope": "consolidated_group",
+            "period": "2025-12-31",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "资产管理业务-并表口径非保本理财产品余额",
+                "raw_value": "19,459.63",
+                "value": "19459.63",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025-12-31",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rm-007",
+            "text": "全年非保本理财产品累计发行4.58万亿元，为投资者创造收益359.13亿元；原文未单独标明该累计发行与收益数据是否同属并表口径。",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "资产管理业务-非保本理财产品全年累计发行规模",
+                "raw_value": "4.58",
+                "value": "4.58",
+                "unit": "万亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "原文在“本行并表口径”后以分号接续全年累计发行，未单独标明该累计发行是否同为并表口径。"
+              },
+              {
+                "name": "资产管理业务-为投资者创造收益",
+                "raw_value": "359.13",
+                "value": "359.13",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "原文表述为“为投资者创造收益”，未表述为本行营业收入。"
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rm-008",
+            "text": "“光盈+”产品规模超2,700亿元。",
+            "subject_scope": "business_segment",
+            "period": "2025-12-31",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "资产管理业务-“光盈+”产品规模",
+                "raw_value": "超2,700",
+                "value": "2700",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025-12-31",
+                "comparison_basis": null,
+                "qualifier": "greater_than",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rm-009",
+            "text": "资产托管业务提供证券投资基金托管、基金公司和证券公司客户资产管理托管、银行理财托管、养老金托管等多项托管业务；报告期末资管类产品托管规模5.49万亿元，比上年末增长5.39%，养老金托管规模比上年末增长13.79%；报告期内期货资产托管最高规模超1,000亿元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度/报告期末",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "metrics": [
+              {
+                "name": "资产托管业务-资管类产品托管规模",
+                "raw_value": "5.49",
+                "value": "5.49",
+                "unit": "万亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025-12-31",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "资产托管业务-资管类产品托管规模比上年末增长",
+                "raw_value": "5.39",
+                "value": "5.39",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025-12-31",
+                "comparison_basis": "比上年末",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "资产托管业务-养老金托管规模比上年末增长",
+                "raw_value": "13.79",
+                "value": "13.79",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025-12-31",
+                "comparison_basis": "比上年末",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "资产托管业务-期货资产托管报告期内最高规模",
+                "raw_value": "超1,000",
+                "value": "1000",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "greater_than",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rm-010",
+            "text": "托管业务开展半导体、新能源、生物医药、环保、绿色交通等领域的产业基金托管，新增托管规模110亿元；优化公募基金托管业务结构，权益类产品在新增公募基金托管项目中占比超90%；与信托公司合作实现家庭服务信托、薪酬管理服务信托首笔托管项目落地。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "资产托管业务-产业基金托管新增规模",
+                "raw_value": "110",
+                "value": "110",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "资产托管业务-权益类产品占新增公募基金托管项目比例",
+                "raw_value": "超90",
+                "value": "90",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "占新增公募基金托管项目",
+                "qualifier": "greater_than",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rm-011",
+            "text": "认股权业务以“债权+股权选择权”投贷联动模式，为科技企业提供覆盖全生命周期的综合金融解决方案，在提供信贷支持的同时通过协议锁定未来增资的优先投资权；报告期末累计与近300家科创企业签署协议，重点覆盖半导体、人工智能、生物医药等领域；配套发行“阳光紫鑫享”系列私募产品，以优质债权资产为基础融入认股权配置。",
+            "subject_scope": "business_segment",
+            "period": "2025年度/2025-12-31",
+            "evidence_ids": [
+              "source-0007",
+              "source-0008"
+            ],
+            "metrics": [
+              {
+                "name": "认股权业务-签署协议科创企业数",
+                "raw_value": "近300",
+                "value": "300",
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025-12-31",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rm-012",
+            "text": "发展代客外汇业务，为进出口企业提供汇率衍生品避险服务，坚持汇率风险中性理念。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "所读章节未提供金融市场业务条线单独营业收入、利润或各子业务收入确认方式及费率；section-0127分部经营业绩按地区列示，不能等同于该条线收入。",
+          "资产管理业务披露的359.13亿元为“为投资者创造收益”，原文未表述为本行营业收入，不能与公司收入或利润混同。",
+          "认股权、代客外汇及同业生态圈等条目主要描述经营模式或服务内容，原文未明确其单独收入确认方式。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+        ]
+      },
+      "material_changes": {
+        "status": "unclear",
+        "facts": [],
+        "limitations": [
+          "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "十二、分部经营业绩"
+        ],
+        "physical_pages": [
+          46
+        ],
+        "source_spans": [
+          {
+            "page": 46,
+            "start": 494,
+            "end": 1498,
+            "quote": "十二、分部经营业绩\n                                                               单位：人民币百万元\n             地区                         2025 年                   2024 年\n                                 营业收入         利润总额        营业收入         利润总额\n长江三角洲                                23,522       11,782      23,286       12,619\n环渤海地区                                26,116       12,565      25,548       12,798\n中部地区                                 19,740        8,690      21,289        9,199\n珠江三角洲                                16,822         406       17,966         (15)\n西部地区                                 14,014        5,777      15,316        5,599\n东北地区                                  3,750         665        4,138        1,221\n总行                                   20,088        9,650      25,456       10,868\n境外                                    2,259         152        2,416        (815)\n合计                                  126,311       49,687     135,415       51,474\n     有关分部经营业绩的更多内容详见“财务报表附注”。\n     "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "一、服务实体经济，积极响应国家战略"
+        ],
+        "physical_pages": [
+          65
+        ],
+        "source_spans": [
+          {
+            "page": 65,
+            "start": 218,
+            "end": 475,
+            "quote": "一、服务实体经济，积极响应国家战略\n    本行坚持把金融服务实体经济作为根本宗旨，紧密围绕金融“五篇大文章”\n和重点经济领域进行精准支持，充分发挥债券市场融资与资源配置功能，重点加\n大对科创、绿色、制造业等重点领域债券的配置力度，贯彻落实国家关于缓解中\n小微企业融资难、支持乡村振兴相关工作部署，在支持国家战略、促进经济结构\n优化方面取得良好成效。坚守汇率风险中性理念，积极发展代客外汇业务，深入\n分行协助营销重点进出口企业，为客户提供优质快捷的汇率衍生品避险服务，有\n效支持全行代客外汇业务均衡发展。\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "二、打造同业生态圈，拓展同业经营新局面"
+        ],
+        "physical_pages": [
+          65
+        ],
+        "source_spans": [
+          {
+            "page": 65,
+            "start": 475,
+            "end": 712,
+            "quote": "二、打造同业生态圈，拓展同业经营新局面\n    本行围绕“阳光科创+同业金融”主题，打造同业生态圈，联合上交所、深\n交所、北交所多次举办“走进交易所·光大伴你行”同业生态服务科创企业主题\n活动。通过“商行+投行”综合服务体系打通同业与对公板块客群，联合债权融\n资、股权直投、产业基金、IPO           保荐各环节的同业机构，形成金融同业生态闭环，\n覆盖科创企业全生命周期，形成完整金融陪伴体系，实现本行金融服务体系从“单\n点突破”向“生态共建”的新发展。\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "三、优化业务结构，建设托管服务新模式"
+        ],
+        "physical_pages": [
+          65
+        ],
+        "source_spans": [
+          {
+            "page": 65,
+            "start": 712,
+            "end": 1021,
+            "quote": "三、优化业务结构，建设托管服务新模式\n    本行支持服务实体经济，开展半导体、新能源、生物医药、环保、绿色交通\n等领域的产业基金托管业务，新增托管规模                   110 亿元。积极拓展新兴业务市场，\n优化公募基金托管业务结构，权益类产品在新增公募基金托管项目中占比超\n90%；与信托公司开展合作，实现家庭服务信托、薪酬管理服务信托在本行首笔\n托管项目落地。提升合规内控水平，保障托管运营平稳安全，加强科技赋能，推\n动数字化转型，持续升级优化托管业务系统，提升本行托管运营标准化、线上化、\n自动化、智能化水平。\n\n\n\n\n                                  64"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "三、优化业务结构，建设托管服务新模式"
+        ],
+        "physical_pages": [
+          66
+        ],
+        "source_spans": [
+          {
+            "page": 66,
+            "start": 0,
+            "end": 915,
+            "quote": "    1.资金业务\n    本行始终聚焦市场变化，深化研判分析，持续强化债券组合的前\n瞻性布局与灵活性管理，把握债券市场波段交易机会增厚收益，不断\n提升资产组合的流动性、安全性与收益性；扎实做好金融“五篇大文\n章”，积极发展国债、政策性金融债、地方债承销业务，进一步支持\n科创债、绿色债券、制造业债券等主题债券投资；加强市场研判，做\n好交易稳健性与外币流动性的审慎管理，有序保障负债稳定；始终秉\n持汇率风险中性理念，坚持金融服务实体经济。报告期末，本行自营\n债券组合     14,561.65亿元，占全行资产的           20.32%，其中，国债、地方\n政府债占比      63.88%。\n    2.金融同业业务\n    本行积极构建合作共赢的同业金融圈，深化同业客户综合经营，\n降本提质增效工作取得良好成效；紧密围绕国家重点领域，通过信用\n债和资产证券化投资工具，精准支持制造业、科技、绿色、普惠等领\n域实体企业直接融资，有效引导金融活水灌溉实体经济；前瞻性进行\n市场研判，优化资产配置结构，促进同业业务提质增效；坚持策略驱\n动，做优资源配置，实施精细化管理，构建灵活高效的资产负债组合\n管理策略；统筹平衡流动性安全、风险防控与经营效益，助力全行流\n动性管理；严守合规经营底线，强化信用风险监测预警，保持资产质\n量稳健可控。报告期内，本行与近                 4,000 家同业客户开展业务合作，\n同业存款余额       5,064.54亿元。\n\n案例  7 走进交易所·光大伴你行\n   本行充分发挥光大集团协同优势和金融全牌照资源，联合上交所、深交所、\n北交所多次举办“走进交易所·光大伴你行”同业生态服务科创企业主题活动。\n相关活动覆盖长三角、粤港澳大湾区、京津冀三大国家战略区域，邀请科创企业、\n证券公司、股权投资机构等共同参与。活动中，证券交易所资深专家阐释最新政\n策与机制安排、私募基金行业代表介绍“债权+股权”双轮驱动科技金融模式，\n共同探讨科技金融创新路径，助力科创企业对接资本市场，推动新质生产力发展。\n\n\n                               65"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "三、优化业务结构，建设托管服务新模式"
+        ],
+        "physical_pages": [
+          67
+        ],
+        "source_spans": [
+          {
+            "page": 67,
+            "start": 0,
+            "end": 922,
+            "quote": "   本行持续围绕“数字化+生态圈”战略，通过扩大同业朋友圈，实现跨业务\n板块联动营销，提升同业客群经营质效，覆盖科创企业“初创孵化—技术转化—\n上市筹划—投融资服务”全生命周期，形成完整金融陪伴体系。\n    3.资产管理业务\n    本行持续发挥“阳光理财”财富管理品牌功能，优化迭代“七彩\n阳光”产品体系，打造“光盈+”多资产多策略品牌，聚焦“+量化”\n“+多元”等策略方向，着力满足投资者多元化资产配置需求；持续\n做好重点领域理财服务保障，积极研发创设养老金融、绿色金融、普\n惠金融等主题理财产品，产品规模实现稳健增长，市场竞争力与客户\n认可度不断提升；持续提升投研专业化水平，构建与理财业务相适配\n的投研互动框架与决策机制，布局权益资产、另类投资等重点领域，\n有效拓宽资产获取渠道，提升对资本市场与实体经济支持力度；坚守\n风险合规经营底线，动态优化全面风险管理体系，强化产品质量管理，\n切实保障投资者合法权益，实现规模、效益与质量协同发展。报告期\n末，本行并表口径非保本理财产品余额                     19,459.63 亿元，均为净值型\n产品；全年非保本理财产品累计发行                    4.58 万亿元，为投资者创造收\n益 359.13 亿元。\n\n案例  8  阳光财富·行稳致远\n   “光盈+”品牌\n   本行响应投资者财富管理转型升级需求，推出“光盈+”多资产多策略品牌，\n将权益性资产配置作为战略重点，通过跨资产类别与跨市场配置，优化收益风险\n比，增强风险抵御能力。该体系涵盖多元、指数、量化、公募                        REITs及衍生品等\n八大策略，有效提升权益资产配置比例，把握权益市场结构性机会，提升组合整\n体收益水平。拓展多元化投资工具，积极布局资本市场工具，增加                          ETF、上市公\n司定向增发、可转换债券等投资品种运用；实施动态资产轮动策略，依托多元策\n略体系，进行动态资产配置调整，为投资者创造长期可持续的投资回报。报告期\n末，“光盈+”产品规模超          2,700亿元。\n   "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "认股权业务"
+        ],
+        "physical_pages": [
+          67
+        ],
+        "source_spans": [
+          {
+            "page": 67,
+            "start": 922,
+            "end": 1037,
+            "quote": "认股权业务\n   本行率先落地面向科创企业的优先认股权业务，通过“债权+股权选择权”\n投贷联动模式，为科技企业提供覆盖全生命周期的综合金融解决方案。在为科创\n\n\n                                66"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "认股权业务"
+        ],
+        "physical_pages": [
+          68
+        ],
+        "source_spans": [
+          {
+            "page": 68,
+            "start": 0,
+            "end": 543,
+            "quote": "企业提供信贷支持的同时，通过协议锁定未来增资的优先投资权，有效破解其成\n长过程中的融资难题。报告期末，本行已累计与近                  300家科创企业签署协议，重\n点覆盖半导体、人工智能、生物医药等关键领域。同时，在产品设计中融合“科\n技金融”理念，配套发行“阳光紫鑫享”系列私募产品，以优质债权资产为基础，\n融入认股权配置，在保障稳健收益的同时，为投资者创造分享高科技企业成长红\n利的机遇，实现从资产创设到财富管理价值链的有效贯通。\n    4.资产托管业务\n    本行资产托管业务聚焦发展和安全，积极发挥托管平台作用，经\n营效益稳中有进，持续提高运营效率和服务质效，稳步推进“光大托\n管”品牌建设。养老金托管业务快速发展，托管规模比上年末增长\n13.79%；期货资产托管业务实现突破，报告期内最高托管规模超                           1,000\n亿元。强化风险合规内控管理，实现各项业务连续、安全、稳定运营；\n积极开展证券投资基金托管、基金公司和证券公司客户资产管理托管、\n银行理财托管、养老金托管等多项托管业务。报告期末，本行资管类\n产品托管规模       5.49万亿元，比上年末增长            5.39%。\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "本次为定向阅读，仅围绕金融市场业务条线的产品服务、经营方式与收入模式回答；未读取行业背景、全行利润表、金融工具附注及治理章节，不构成全报告完整性结论。",
+      "所读章节未提供金融市场业务条线单独收入/利润，亦未逐项披露各子业务的收入确认、费率或本行管理费、托管费收入；不得以产品规模、托管规模或投资者收益替代本行营业收入。",
+      "所读章节多描述经营模式与服务内容，部分条线仅能确认其业务形态，收入贡献及盈利拆分仍属未获取范围。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+      "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+      "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-f31145fc99a0cb170cb39b63:workpaper:sections",
+        "request_hash": "6b131b576ca6507ec88922490bbe96727e1fe667d58d8d2e7a3327b2a1c24c6d",
+        "response_hash": "5594a61ed19027ec32f368776cc02b287055b58c4fd0fc0138b03ec002b16c2e",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 16936,
+          "output_tokens": 8290,
+          "total_tokens": 25226
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 669,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0085",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0096",
+          "section-0097",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0266",
+          "section-0267",
+          "section-0268",
+          "section-0269",
+          "section-0270",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0544",
+          "section-0545",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0568",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0581",
+          "section-0582",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0600",
+          "section-0601",
+          "section-0602",
+          "section-0603",
+          "section-0604",
+          "section-0605",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0613",
+          "section-0614",
+          "section-0615",
+          "section-0616",
+          "section-0627",
+          "section-0628",
+          "section-0629",
+          "section-0630",
+          "section-0631",
+          "section-0632",
+          "section-0633",
+          "section-0634",
+          "section-0635",
+          "section-0636",
+          "section-0639",
+          "section-0640",
+          "section-0641",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0653",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0657",
+          "section-0658",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0662",
+          "section-0663",
+          "section-0664",
+          "section-0665",
+          "section-0666",
+          "section-0667",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0671",
+          "section-0672",
+          "section-0673",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0678",
+          "section-0679",
+          "section-0680",
+          "section-0681",
+          "section-0682",
+          "section-0683",
+          "section-0684",
+          "section-0685",
+          "section-0686",
+          "section-0687",
+          "section-0688",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0699",
+          "section-0700",
+          "section-0701",
+          "section-0702",
+          "section-0703",
+          "section-0704",
+          "section-0705",
+          "section-0706",
+          "section-0707"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-f31145fc99a0cb170cb39b63:workpaper:extract",
+        "request_hash": "06d8248b6efdb551291563c592b4a1f30edf0ecb18f52338330a58d57dd4f9de",
+        "response_hash": "64cb8b3450f28c791dc3a54a3082dc077350f3dd81945afec5ca57b0ecda014f",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 8250,
+          "output_tokens": 14503,
+          "total_tokens": 22753
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0127",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0173"
+        ],
+        "physical_pages": [
+          46,
+          65,
+          66,
+          67,
+          68
+        ]
+      }
+    },
+    "quality_review": {
+      "status": "completed_with_open_findings",
+      "policy_version": "company_profile_workpaper_review.v16",
+      "original_draft_hash": "ec8326d7d001492da23bafb82203b0c20e99b0962d8a67078b7f5e434b9d29c2",
+      "findings": [
+        {
+          "finding_id": "f-rm-001-scope",
+          "element": "revenue_model",
+          "severity": "minor",
+          "issue_type": "other",
+          "affected_fact_id": "rm-001",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0002",
+            "source-0003",
+            "source-0005",
+            "source-0006",
+            "source-0007",
+            "source-0008"
+          ],
+          "explanation": "原文支持所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，认股权业务另列，并在服务实体经济部分提及代客外汇业务；债券投资交易与承销、同业合作及信用债/资产证券化投资、理财发行管理、托管服务、债权加股权选择权投贷联动均有对应表述。期间属于报告期经营描述，引用覆盖各实质分句。但business_segment只能表示单一指定业务、产品或行业行，不能同时表达本行上述多条并列经营线；原文也未把这一综合叙述限定为母公司单体或并表集团。因此只限制该主题枚举，不改写已支持的叙述。",
+          "resolution": "subject_scope_limited",
+          "original_fact": {
+            "fact_id": "rm-001",
+            "text": "所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，并另列认股权业务；同时提及代客外汇业务。各条线分别通过债券投资交易与承销、同业投融资合作、理财产品发行管理、托管服务及投贷联动选择权等方式经营。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002",
+              "source-0003",
+              "source-0005",
+              "source-0006",
+              "source-0007",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "subject_scope_limit": {
+            "fact_sha256": "163d9a2b0299cf8b971ce1419cbd8b905b8fb7cca8a01773880e31336e710a8b",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          }
+        },
+        {
+          "finding_id": "f-rm-003-period",
+          "element": "revenue_model",
+          "severity": "minor",
+          "issue_type": "wrong_period",
+          "affected_fact_id": "rm-003",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "explanation": "source-0005在金融同业业务下写明“报告期内，本行与近4,000家同业客户开展业务合作，同业存款余额5,064.54亿元”，并未写报告期末；同页上方自营债券组合才明确使用报告期末。事实period写成“2025年度/报告期末”，且原metrics中同业存款余额的period为2025-12-31，把余额时点断言为报告期末，超出原文。客户数、余额金额和同业业务归属可保留，期间应改回报告期内，不得把同业存款余额写成2025-12-31。",
+          "resolution": "corrected_pending_trust",
+          "original_fact": {
+            "fact_id": "rm-003",
+            "text": "金融同业业务通过信用债和资产证券化投资工具，支持制造业、科技、绿色、普惠等领域实体企业直接融资，并统筹流动性安全、风险防控与经营效益；报告期内与近4,000家同业客户开展业务合作，同业存款余额5,064.54亿元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度/报告期末",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [
+              {
+                "name": "金融同业业务-同业客户数",
+                "raw_value": "近4,000",
+                "value": "4000",
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "金融同业业务-同业存款余额",
+                "raw_value": "5,064.54",
+                "value": "5064.54",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025-12-31",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": {
+            "fact_id": "rm-003",
+            "text": "金融同业业务通过信用债和资产证券化投资工具，支持制造业、科技、绿色、普惠等领域实体企业直接融资，并统筹流动性安全、风险防控与经营效益；报告期内与近4,000家同业客户开展业务合作，同业存款余额5,064.54亿元。",
+            "subject_scope": "business_segment",
+            "period": "报告期内",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [
+              {
+                "name": "金融同业业务-同业客户数",
+                "raw_value": "近4,000",
+                "value": "4000",
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "报告期内",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "金融同业业务-同业存款余额",
+                "raw_value": "5,064.54",
+                "value": "5064.54",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "报告期内",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "原文仅表述报告期内同业存款余额，未明确为期末时点。"
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "finding_id": "f-rm-007-metric",
+          "element": "revenue_model",
+          "severity": "minor",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "rm-007",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "explanation": "source-0006写明报告期末本行并表口径非保本理财产品余额后，以分号接续全年非保本理财产品累计发行4.58万亿元、为投资者创造收益359.13亿元。叙述、2025年度及引用与该句一致，且已说明后两项是否同属并表口径原文未单独标明，事实subject_scope=unclear及原metrics[0]的unclear可保留。原metrics[1]却把创造收益的subject_scope定为business_segment；该收益与累计发行同处分号之后，原文没有把它单独限定为单一业务分部，也不能据此排除并表口径。只限制该原始指标位置，不改写叙述，也不提供替代口径。",
+          "resolution": "metrics_limited",
+          "original_fact": {
+            "fact_id": "rm-007",
+            "text": "全年非保本理财产品累计发行4.58万亿元，为投资者创造收益359.13亿元；原文未单独标明该累计发行与收益数据是否同属并表口径。",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "资产管理业务-非保本理财产品全年累计发行规模",
+                "raw_value": "4.58",
+                "value": "4.58",
+                "unit": "万亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "原文在“本行并表口径”后以分号接续全年累计发行，未单独标明该累计发行是否同为并表口径。"
+              },
+              {
+                "name": "资产管理业务-为投资者创造收益",
+                "raw_value": "359.13",
+                "value": "359.13",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "原文表述为“为投资者创造收益”，未表述为本行营业收入。"
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          "revised_fact": null,
+          "metric_limit": {
+            "fact_sha256": "63c40b08c466dee49eafa8f54e943b599d5a5a40aad4238cdf76699a6906d5ff",
+            "narrative_supported": true,
+            "metric_indices": [
+              1
+            ]
+          }
+        }
+      ],
+      "checked_fact_ids": [
+        "rm-001",
+        "rm-002",
+        "rm-003",
+        "rm-004",
+        "rm-005",
+        "rm-006",
+        "rm-007",
+        "rm-008",
+        "rm-009",
+        "rm-010",
+        "rm-011",
+        "rm-012"
+      ],
+      "calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-f31145fc99a0cb170cb39b63:workpaper:review",
+          "request_hash": "428a711f170bba366d7a3405cdcc91fccfe414814437ef3c8f99ad6a6388bc4b",
+          "response_hash": "adf2a04cb6e2ad415eeaf6223088ccde92cad65b3e752f20b022fd451b2ade93",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "semantic_extraction__scorpio_grok",
+          "logical_profile": "semantic_extraction__scorpio_grok",
+          "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 11829,
+            "output_tokens": 868,
+            "total_tokens": 38612
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0127",
+            "section-0167",
+            "section-0168",
+            "section-0169",
+            "section-0173"
+          ],
+          "physical_pages": [
+            46,
+            65,
+            66,
+            67,
+            68
+          ]
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-f31145fc99a0cb170cb39b63:workpaper:repair",
+          "request_hash": "2e8f01b420f20c8b0513d39212ccc8e8841a1daf710a45747f57aff6ea6d454f",
+          "response_hash": "7190dbe16f105c21392d54586ef264707dd525e09c7a24d238cde89349c463a8",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 5862,
+            "output_tokens": 3369,
+            "total_tokens": 9231
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0127",
+            "section-0167",
+            "section-0168",
+            "section-0169",
+            "section-0173"
+          ],
+          "physical_pages": [
+            46,
+            65,
+            66,
+            67,
+            68
+          ]
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-f31145fc99a0cb170cb39b63:workpaper:repair-verify",
+          "request_hash": "6d431bb36c9728ce22a8d13a59760fff79a69628b837fdb653848c81e4a85ad9",
+          "response_hash": "c6344d1521465c542ea0f624d2ee0539114766facf5ac64e1c86f2a66a991080",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "semantic_extraction__scorpio_grok",
+          "logical_profile": "semantic_extraction__scorpio_grok",
+          "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 6576,
+            "output_tokens": 184,
+            "total_tokens": 12956
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0127",
+            "section-0167",
+            "section-0168",
+            "section-0169",
+            "section-0173"
+          ],
+          "physical_pages": [
+            46,
+            65,
+            66,
+            67,
+            68
+          ]
+        }
+      ],
+      "retained_request_ids": [],
+      "locally_revalidated_request_ids": [],
+      "error": null,
+      "checked_fact_hashes": {
+        "rm-001": "163d9a2b0299cf8b971ce1419cbd8b905b8fb7cca8a01773880e31336e710a8b",
+        "rm-002": "34d0aeefc74dea11a2a1f9144bd83c1f8d24d77a637b0613fbda4a09f1665e79",
+        "rm-003": "2e170f3359753a299ff9657df8fb374e10f85de11e5dc0caebc207309fd9f253",
+        "rm-004": "e3410b210d360b08772629a3e0231f10aa522f2eefb975ace330211e8038ff3a",
+        "rm-005": "6fcbbc8ee086033639a8e328543dd3b495a8dd27f119afb4b489c6234b96d923",
+        "rm-006": "3451ba2d7a686a5bd69a8c2163f16f703ed72b01d83bf09a0461aaa81489dfe5",
+        "rm-007": "63c40b08c466dee49eafa8f54e943b599d5a5a40aad4238cdf76699a6906d5ff",
+        "rm-008": "d9f84cec64644bae148a4f9be499fadb9b2cc3ab120599ae83bc6c97433592e8",
+        "rm-009": "454dc7e26409f84b8eea150d702f72de6b23acc60eefb09faceaaedc64c177a1",
+        "rm-010": "9eea5e50cf471eac1e11b1eded2066adf7c52790a6d9749647c9ac02e552e2cc",
+        "rm-011": "1a39957e7de6077c180dcaced32606e9e8c6c18ec46926c6705d920b4d36f6f0",
+        "rm-012": "6586ef646bb0c3f0f47bb9a52c7b57061b204acd71c5d7758e6a7f3f1b51e353"
+      },
+      "metric_limit_policy": "source_review_exact_metric_limits.v1",
+      "subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+    },
+    "standardization_notes": []
+  },
+  "workpaper_packet": {
+    "report": {
+      "instrument_id": "601818.SH",
+      "report_id": "asset_29e0aa22cec285cd5cc6c6d2ebfcdd92",
+      "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0127",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "十二、分部经营业绩"
+          ],
+          "start_page": 46,
+          "end_page": 46,
+          "rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。"
+        },
+        {
+          "section_id": "section-0167",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "一、服务实体经济，积极响应国家战略"
+          ],
+          "start_page": 65,
+          "end_page": 65,
+          "rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。"
+        },
+        {
+          "section_id": "section-0168",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "二、打造同业生态圈，拓展同业经营新局面"
+          ],
+          "start_page": 65,
+          "end_page": 65,
+          "rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。"
+        },
+        {
+          "section_id": "section-0169",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "三、优化业务结构，建设托管服务新模式"
+          ],
+          "start_page": 65,
+          "end_page": 67,
+          "rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。"
+        },
+        {
+          "section_id": "section-0173",
+          "section_path": [
+            "第六节 管理层讨论与分析",
+            "认股权业务"
+          ],
+          "start_page": 67,
+          "end_page": 68,
+          "rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。"
+        }
+      ],
+      "unread_or_deferred": [
+        "行业背景与全行利润表分析",
+        "财务报表附注中的金融工具明细",
+        "公司治理及股东章节"
+      ],
+      "selection_rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。",
+      "stop_reason": "已选章节能够说明金融市场业务条线提供的主要产品/服务、经营方式、同业与资管等业务组织方式，并以分部经营业绩补充收入表现。行业背景、全行利润表、金融工具附注明细及治理信息不改变本次条线解读，故停止。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "十二、分部经营业绩"
+        ],
+        "physical_pages": [
+          46
+        ],
+        "source_spans": [
+          {
+            "page": 46,
+            "start": 494,
+            "end": 1498,
+            "quote": "十二、分部经营业绩\n                                                               单位：人民币百万元\n             地区                         2025 年                   2024 年\n                                 营业收入         利润总额        营业收入         利润总额\n长江三角洲                                23,522       11,782      23,286       12,619\n环渤海地区                                26,116       12,565      25,548       12,798\n中部地区                                 19,740        8,690      21,289        9,199\n珠江三角洲                                16,822         406       17,966         (15)\n西部地区                                 14,014        5,777      15,316        5,599\n东北地区                                  3,750         665        4,138        1,221\n总行                                   20,088        9,650      25,456       10,868\n境外                                    2,259         152        2,416        (815)\n合计                                  126,311       49,687     135,415       51,474\n     有关分部经营业绩的更多内容详见“财务报表附注”。\n     "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "一、服务实体经济，积极响应国家战略"
+        ],
+        "physical_pages": [
+          65
+        ],
+        "source_spans": [
+          {
+            "page": 65,
+            "start": 218,
+            "end": 475,
+            "quote": "一、服务实体经济，积极响应国家战略\n    本行坚持把金融服务实体经济作为根本宗旨，紧密围绕金融“五篇大文章”\n和重点经济领域进行精准支持，充分发挥债券市场融资与资源配置功能，重点加\n大对科创、绿色、制造业等重点领域债券的配置力度，贯彻落实国家关于缓解中\n小微企业融资难、支持乡村振兴相关工作部署，在支持国家战略、促进经济结构\n优化方面取得良好成效。坚守汇率风险中性理念，积极发展代客外汇业务，深入\n分行协助营销重点进出口企业，为客户提供优质快捷的汇率衍生品避险服务，有\n效支持全行代客外汇业务均衡发展。\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "二、打造同业生态圈，拓展同业经营新局面"
+        ],
+        "physical_pages": [
+          65
+        ],
+        "source_spans": [
+          {
+            "page": 65,
+            "start": 475,
+            "end": 712,
+            "quote": "二、打造同业生态圈，拓展同业经营新局面\n    本行围绕“阳光科创+同业金融”主题，打造同业生态圈，联合上交所、深\n交所、北交所多次举办“走进交易所·光大伴你行”同业生态服务科创企业主题\n活动。通过“商行+投行”综合服务体系打通同业与对公板块客群，联合债权融\n资、股权直投、产业基金、IPO           保荐各环节的同业机构，形成金融同业生态闭环，\n覆盖科创企业全生命周期，形成完整金融陪伴体系，实现本行金融服务体系从“单\n点突破”向“生态共建”的新发展。\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "三、优化业务结构，建设托管服务新模式"
+        ],
+        "physical_pages": [
+          65
+        ],
+        "source_spans": [
+          {
+            "page": 65,
+            "start": 712,
+            "end": 1021,
+            "quote": "三、优化业务结构，建设托管服务新模式\n    本行支持服务实体经济，开展半导体、新能源、生物医药、环保、绿色交通\n等领域的产业基金托管业务，新增托管规模                   110 亿元。积极拓展新兴业务市场，\n优化公募基金托管业务结构，权益类产品在新增公募基金托管项目中占比超\n90%；与信托公司开展合作，实现家庭服务信托、薪酬管理服务信托在本行首笔\n托管项目落地。提升合规内控水平，保障托管运营平稳安全，加强科技赋能，推\n动数字化转型，持续升级优化托管业务系统，提升本行托管运营标准化、线上化、\n自动化、智能化水平。\n\n\n\n\n                                  64"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "三、优化业务结构，建设托管服务新模式"
+        ],
+        "physical_pages": [
+          66
+        ],
+        "source_spans": [
+          {
+            "page": 66,
+            "start": 0,
+            "end": 915,
+            "quote": "    1.资金业务\n    本行始终聚焦市场变化，深化研判分析，持续强化债券组合的前\n瞻性布局与灵活性管理，把握债券市场波段交易机会增厚收益，不断\n提升资产组合的流动性、安全性与收益性；扎实做好金融“五篇大文\n章”，积极发展国债、政策性金融债、地方债承销业务，进一步支持\n科创债、绿色债券、制造业债券等主题债券投资；加强市场研判，做\n好交易稳健性与外币流动性的审慎管理，有序保障负债稳定；始终秉\n持汇率风险中性理念，坚持金融服务实体经济。报告期末，本行自营\n债券组合     14,561.65亿元，占全行资产的           20.32%，其中，国债、地方\n政府债占比      63.88%。\n    2.金融同业业务\n    本行积极构建合作共赢的同业金融圈，深化同业客户综合经营，\n降本提质增效工作取得良好成效；紧密围绕国家重点领域，通过信用\n债和资产证券化投资工具，精准支持制造业、科技、绿色、普惠等领\n域实体企业直接融资，有效引导金融活水灌溉实体经济；前瞻性进行\n市场研判，优化资产配置结构，促进同业业务提质增效；坚持策略驱\n动，做优资源配置，实施精细化管理，构建灵活高效的资产负债组合\n管理策略；统筹平衡流动性安全、风险防控与经营效益，助力全行流\n动性管理；严守合规经营底线，强化信用风险监测预警，保持资产质\n量稳健可控。报告期内，本行与近                 4,000 家同业客户开展业务合作，\n同业存款余额       5,064.54亿元。\n\n案例  7 走进交易所·光大伴你行\n   本行充分发挥光大集团协同优势和金融全牌照资源，联合上交所、深交所、\n北交所多次举办“走进交易所·光大伴你行”同业生态服务科创企业主题活动。\n相关活动覆盖长三角、粤港澳大湾区、京津冀三大国家战略区域，邀请科创企业、\n证券公司、股权投资机构等共同参与。活动中，证券交易所资深专家阐释最新政\n策与机制安排、私募基金行业代表介绍“债权+股权”双轮驱动科技金融模式，\n共同探讨科技金融创新路径，助力科创企业对接资本市场，推动新质生产力发展。\n\n\n                               65"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "三、优化业务结构，建设托管服务新模式"
+        ],
+        "physical_pages": [
+          67
+        ],
+        "source_spans": [
+          {
+            "page": 67,
+            "start": 0,
+            "end": 922,
+            "quote": "   本行持续围绕“数字化+生态圈”战略，通过扩大同业朋友圈，实现跨业务\n板块联动营销，提升同业客群经营质效，覆盖科创企业“初创孵化—技术转化—\n上市筹划—投融资服务”全生命周期，形成完整金融陪伴体系。\n    3.资产管理业务\n    本行持续发挥“阳光理财”财富管理品牌功能，优化迭代“七彩\n阳光”产品体系，打造“光盈+”多资产多策略品牌，聚焦“+量化”\n“+多元”等策略方向，着力满足投资者多元化资产配置需求；持续\n做好重点领域理财服务保障，积极研发创设养老金融、绿色金融、普\n惠金融等主题理财产品，产品规模实现稳健增长，市场竞争力与客户\n认可度不断提升；持续提升投研专业化水平，构建与理财业务相适配\n的投研互动框架与决策机制，布局权益资产、另类投资等重点领域，\n有效拓宽资产获取渠道，提升对资本市场与实体经济支持力度；坚守\n风险合规经营底线，动态优化全面风险管理体系，强化产品质量管理，\n切实保障投资者合法权益，实现规模、效益与质量协同发展。报告期\n末，本行并表口径非保本理财产品余额                     19,459.63 亿元，均为净值型\n产品；全年非保本理财产品累计发行                    4.58 万亿元，为投资者创造收\n益 359.13 亿元。\n\n案例  8  阳光财富·行稳致远\n   “光盈+”品牌\n   本行响应投资者财富管理转型升级需求，推出“光盈+”多资产多策略品牌，\n将权益性资产配置作为战略重点，通过跨资产类别与跨市场配置，优化收益风险\n比，增强风险抵御能力。该体系涵盖多元、指数、量化、公募                        REITs及衍生品等\n八大策略，有效提升权益资产配置比例，把握权益市场结构性机会，提升组合整\n体收益水平。拓展多元化投资工具，积极布局资本市场工具，增加                          ETF、上市公\n司定向增发、可转换债券等投资品种运用；实施动态资产轮动策略，依托多元策\n略体系，进行动态资产配置调整，为投资者创造长期可持续的投资回报。报告期\n末，“光盈+”产品规模超          2,700亿元。\n   "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "认股权业务"
+        ],
+        "physical_pages": [
+          67
+        ],
+        "source_spans": [
+          {
+            "page": 67,
+            "start": 922,
+            "end": 1037,
+            "quote": "认股权业务\n   本行率先落地面向科创企业的优先认股权业务，通过“债权+股权选择权”\n投贷联动模式，为科技企业提供覆盖全生命周期的综合金融解决方案。在为科创\n\n\n                                66"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+        "section_path": [
+          "第六节 管理层讨论与分析",
+          "认股权业务"
+        ],
+        "physical_pages": [
+          68
+        ],
+        "source_spans": [
+          {
+            "page": 68,
+            "start": 0,
+            "end": 543,
+            "quote": "企业提供信贷支持的同时，通过协议锁定未来增资的优先投资权，有效破解其成\n长过程中的融资难题。报告期末，本行已累计与近                  300家科创企业签署协议，重\n点覆盖半导体、人工智能、生物医药等关键领域。同时，在产品设计中融合“科\n技金融”理念，配套发行“阳光紫鑫享”系列私募产品，以优质债权资产为基础，\n融入认股权配置，在保障稳健收益的同时，为投资者创造分享高科技企业成长红\n利的机遇，实现从资产创设到财富管理价值链的有效贯通。\n    4.资产托管业务\n    本行资产托管业务聚焦发展和安全，积极发挥托管平台作用，经\n营效益稳中有进，持续提高运营效率和服务质效，稳步推进“光大托\n管”品牌建设。养老金托管业务快速发展，托管规模比上年末增长\n13.79%；期货资产托管业务实现突破，报告期内最高托管规模超                           1,000\n亿元。强化风险合规内控管理，实现各项业务连续、安全、稳定运营；\n积极开展证券投资基金托管、基金公司和证券公司客户资产管理托管、\n银行理财托管、养老金托管等多项托管业务。报告期末，本行资管类\n产品托管规模       5.49万亿元，比上年末增长            5.39%。\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1",
+    "limitations": []
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-f31145fc99a0cb170cb39b63:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "6b131b576ca6507ec88922490bbe96727e1fe667d58d8d2e7a3327b2a1c24c6d",
+      "response_hash": "5594a61ed19027ec32f368776cc02b287055b58c4fd0fc0138b03ec002b16c2e",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0167\",\"section-0168\",\"section-0169\",\"section-0173\",\"section-0127\"],\"rationale\":\"本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。\",\"stop_reason\":\"已选章节能够说明金融市场业务条线提供的主要产品/服务、经营方式、同业与资管等业务组织方式，并以分部经营业绩补充收入表现。行业背景、全行利润表、金融工具附注明细及治理信息不改变本次条线解读，故停止。\",\"deferred\":[\"行业背景与全行利润表分析\",\"财务报表附注中的金融工具明细\",\"公司治理及股东章节\"]}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0173",
+          "section-0127"
+        ],
+        "rationale": "本次定向阅读聚焦“金融市场业务”条线：section-0167、section-0168用于识别该条线服务实体经济、同业生态圈建设的经营定位；section-0169完整覆盖资金业务、金融同业业务、资产管理业务及托管服务模式等核心经营内容；section-0173补齐认股权等特色业务及其目录下的资产托管条目；section-0127提供分部经营业绩，便于把条线产品服务、经营方式与收入表现对应起来。未选择全行利润表、行业背景、财务报表附注和治理章节，以避免重复全公司首读或扩读非必要细节。",
+        "stop_reason": "已选章节能够说明金融市场业务条线提供的主要产品/服务、经营方式、同业与资管等业务组织方式，并以分部经营业绩补充收入表现。行业背景、全行利润表、金融工具附注明细及治理信息不改变本次条线解读，故停止。",
+        "deferred": [
+          "行业背景与全行利润表分析",
+          "财务报表附注中的金融工具明细",
+          "公司治理及股东章节"
+        ]
+      },
+      "usage": {
+        "input_tokens": 16936,
+        "output_tokens": 8290,
+        "total_tokens": 25226
+      }
+    },
+    {
+      "request_id": "bp-work-f31145fc99a0cb170cb39b63:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "06d8248b6efdb551291563c592b4a1f30edf0ecb18f52338330a58d57dd4f9de",
+      "response_hash": "64cb8b3450f28c791dc3a54a3082dc077350f3dd81945afec5ca57b0ecda014f",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"schema_version\":\"company_profile_workpaper_draft.v1\",\"elements\":{\"business_structure\":{\"status\":\"unclear\",\"facts\":[],\"limitations\":[\"本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。\"]},\"products_services\":{\"status\":\"unclear\",\"facts\":[],\"limitations\":[\"本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。\"]},\"revenue_model\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"rm-001\",\"text\":\"所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，并另列认股权业务；同时提及代客外汇业务。各条线分别通过债券投资交易与承销、同业投融资合作、理财产品发行管理、托管服务及投贷联动选择权等方式经营。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\",\"source-0003\",\"source-0005\",\"source-0006\",\"source-0007\",\"source-0008\"],\"metrics\":[]},{\"fact_id\":\"rm-002\",\"text\":\"资金业务通过自营债券组合投资和把握债券市场波段交易机会增厚收益，并开展国债、政策性金融债、地方债承销及科创债、绿色债券、制造业债券等主题债券投资；报告期末自营债券组合14,561.65亿元，占全行资产20.32%，其中，国债、地方政府债占比63.88%。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度/报告期末\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[{\"name\":\"资金业务-自营债券组合\",\"raw_value\":\"14,561.65\",\"value\":\"14561.65\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"period\":\"2025-12-31\",\"subject_scope\":\"business_segment\",\"qualifier\":\"exact\"},{\"name\":\"资金业务-自营债券组合占全行资产比例\",\"raw_value\":\"20.32\",\"value\":\"20.32\",\"unit\":\"%\",\"currency\":null,\"period\":\"2025-12-31\",\"subject_scope\":\"business_segment\",\"qualifier\":\"exact\",\"comparison_basis\":\"占全行资产\"},{\"name\":\"资金业务-国债、地方政府债占自营债券组合比例\",\"raw_value\":\"63.88\",\"value\":\"63.88\",\"unit\":\"%\",\"currency\":null,\"period\":\"2025-12-31\",\"subject_scope\":\"business_segment\",\"qualifier\":\"exact\",\"comparison_basis\":\"占自营债券组合\"}]},{\"fact_id\":\"rm-003\",\"text\":\"金融同业业务通过信用债和资产证券化投资工具，支持制造业、科技、绿色、普惠等领域实体企业直接融资，并统筹流动性安全、风险防控与经营效益；报告期内与近4,000家同业客户开展业务合作，同业存款余额5,064.54亿元。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度/报告期末\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[{\"name\":\"金融同业业务-同业客户数\",\"raw_value\":\"近4,000\",\"value\":\"4000\",\"unit\":\"家\",\"currency\":null,\"period\":\"2025年度\",\"subject_scope\":\"business_segment\",\"qualifier\":\"approximate\"},{\"name\":\"金融同业业务-同业存款余额\",\"raw_value\":\"5,064.54\",\"value\":\"5064.54\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"period\":\"2025-12-31\",\"subject_scope\":\"business_segment\",\"qualifier\":\"exact\"}]},{\"fact_id\":\"rm-004\",\"text\":\"围绕“阳光科创+同业金融”主题打造同业生态圈，通过“商行+投行”综合服务体系打通同业与对公板块客群，联合债权融资、股权直投、产业基金、IPO保荐等环节的同业机构，覆盖科创企业全生命周期。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\",\"source-0006\"],\"metrics\":[]},{\"fact_id\":\"rm-005\",\"text\":\"资产管理业务以“阳光理财”财富管理品牌和“七彩阳光”产品体系为基础，打造“光盈+”多资产多策略品牌，发行管理净值型理财产品，并研发养老金融、绿色金融、普惠金融等主题理财产品。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0006\"],\"metrics\":[]},{\"fact_id\":\"rm-006\",\"text\":\"报告期末本行并表口径非保本理财产品余额19,459.63亿元，均为净值型产品。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025-12-31\",\"evidence_ids\":[\"source-0006\"],\"metrics\":[{\"name\":\"资产管理业务-并表口径非保本理财产品余额\",\"raw_value\":\"19,459.63\",\"value\":\"19459.63\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"period\":\"2025-12-31\",\"subject_scope\":\"consolidated_group\",\"qualifier\":\"exact\"}]},{\"fact_id\":\"rm-007\",\"text\":\"全年非保本理财产品累计发行4.58万亿元，为投资者创造收益359.13亿元；原文未单独标明该累计发行与收益数据是否同属并表口径。\",\"subject_scope\":\"unclear\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0006\"],\"metrics\":[{\"name\":\"资产管理业务-非保本理财产品全年累计发行规模\",\"raw_value\":\"4.58\",\"value\":\"4.58\",\"unit\":\"万亿元\",\"currency\":\"人民币\",\"period\":\"2025年度\",\"subject_scope\":\"unclear\",\"qualifier\":\"exact\",\"uncertainty_reason\":\"原文在“本行并表口径”后以分号接续全年累计发行，未单独标明该累计发行是否同为并表口径。\"},{\"name\":\"资产管理业务-为投资者创造收益\",\"raw_value\":\"359.13\",\"value\":\"359.13\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"period\":\"2025年度\",\"subject_scope\":\"business_segment\",\"qualifier\":\"exact\",\"uncertainty_reason\":\"原文表述为“为投资者创造收益”，未表述为本行营业收入。\"}]},{\"fact_id\":\"rm-008\",\"text\":\"“光盈+”产品规模超2,700亿元。\",\"subject_scope\":\"business_segment\",\"period\":\"2025-12-31\",\"evidence_ids\":[\"source-0006\"],\"metrics\":[{\"name\":\"资产管理业务-“光盈+”产品规模\",\"raw_value\":\"超2,700\",\"value\":\"2700\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"period\":\"2025-12-31\",\"subject_scope\":\"business_segment\",\"qualifier\":\"greater_than\"}]},{\"fact_id\":\"rm-009\",\"text\":\"资产托管业务提供证券投资基金托管、基金公司和证券公司客户资产管理托管、银行理财托管、养老金托管等多项托管业务；报告期末资管类产品托管规模5.49万亿元，比上年末增长5.39%，养老金托管规模比上年末增长13.79%；报告期内期货资产托管最高规模超1,000亿元。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度/报告期末\",\"evidence_ids\":[\"source-0008\"],\"metrics\":[{\"name\":\"资产托管业务-资管类产品托管规模\",\"raw_value\":\"5.49\",\"value\":\"5.49\",\"unit\":\"万亿元\",\"currency\":\"人民币\",\"period\":\"2025-12-31\",\"subject_scope\":\"business_segment\",\"qualifier\":\"exact\"},{\"name\":\"资产托管业务-资管类产品托管规模比上年末增长\",\"raw_value\":\"5.39\",\"value\":\"5.39\",\"unit\":\"%\",\"currency\":null,\"period\":\"2025-12-31\",\"subject_scope\":\"business_segment\",\"qualifier\":\"exact\",\"comparison_basis\":\"比上年末\"},{\"name\":\"资产托管业务-养老金托管规模比上年末增长\",\"raw_value\":\"13.79\",\"value\":\"13.79\",\"unit\":\"%\",\"currency\":null,\"period\":\"2025-12-31\",\"subject_scope\":\"business_segment\",\"qualifier\":\"exact\",\"comparison_basis\":\"比上年末\"},{\"name\":\"资产托管业务-期货资产托管报告期内最高规模\",\"raw_value\":\"超1,000\",\"value\":\"1000\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"period\":\"2025年度\",\"subject_scope\":\"business_segment\",\"qualifier\":\"greater_than\"}]},{\"fact_id\":\"rm-010\",\"text\":\"托管业务开展半导体、新能源、生物医药、环保、绿色交通等领域的产业基金托管，新增托管规模110亿元；优化公募基金托管业务结构，权益类产品在新增公募基金托管项目中占比超90%；与信托公司合作实现家庭服务信托、薪酬管理服务信托首笔托管项目落地。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[{\"name\":\"资产托管业务-产业基金托管新增规模\",\"raw_value\":\"110\",\"value\":\"110\",\"unit\":\"亿元\",\"currency\":\"人民币\",\"period\":\"2025年度\",\"subject_scope\":\"business_segment\",\"qualifier\":\"exact\"},{\"name\":\"资产托管业务-权益类产品占新增公募基金托管项目比例\",\"raw_value\":\"超90\",\"value\":\"90\",\"unit\":\"%\",\"currency\":null,\"period\":\"2025年度\",\"subject_scope\":\"business_segment\",\"qualifier\":\"greater_than\",\"comparison_basis\":\"占新增公募基金托管项目\"}]},{\"fact_id\":\"rm-011\",\"text\":\"认股权业务以“债权+股权选择权”投贷联动模式，为科技企业提供覆盖全生命周期的综合金融解决方案，在提供信贷支持的同时通过协议锁定未来增资的优先投资权；报告期末累计与近300家科创企业签署协议，重点覆盖半导体、人工智能、生物医药等领域；配套发行“阳光紫鑫享”系列私募产品，以优质债权资产为基础融入认股权配置。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度/2025-12-31\",\"evidence_ids\":[\"source-0007\",\"source-0008\"],\"metrics\":[{\"name\":\"认股权业务-签署协议科创企业数\",\"raw_value\":\"近300\",\"value\":\"300\",\"unit\":\"家\",\"currency\":null,\"period\":\"2025-12-31\",\"subject_scope\":\"business_segment\",\"qualifier\":\"approximate\"}]},{\"fact_id\":\"rm-012\",\"text\":\"发展代客外汇业务，为进出口企业提供汇率衍生品避险服务，坚持汇率风险中性理念。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[]}],\"limitations\":[\"所读章节未提供金融市场业务条线单独营业收入、利润或各子业务收入确认方式及费率；section-0127分部经营业绩按地区列示，不能等同于该条线收入。\",\"资产管理业务披露的359.13亿元为“为投资者创造收益”，原文未表述为本行营业收入，不能与公司收入或利润混同。\",\"认股权、代客外汇及同业生态圈等条目主要描述经营模式或服务内容，原文未明确其单独收入确认方式。\"]},\"scale_and_mix\":{\"status\":\"unclear\",\"facts\":[],\"limitations\":[\"本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。\"]},\"operations_and_inputs\":{\"status\":\"unclear\",\"facts\":[],\"limitations\":[\"本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。\"]},\"customers_channels_markets\":{\"status\":\"unclear\",\"facts\":[],\"limitations\":[\"本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。\"]},\"operating_drivers\":{\"status\":\"unclear\",\"facts\":[],\"limitations\":[\"本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。\"]},\"material_changes\":{\"status\":\"unclear\",\"facts\":[],\"limitations\":[\"本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。\"]}},\"limitations\":[\"本次为定向阅读，仅围绕金融市场业务条线的产品服务、经营方式与收入模式回答；未读取行业背景、全行利润表、金融工具附注及治理章节，不构成全报告完整性结论。\",\"所读章节未提供金融市场业务条线单独收入/利润，亦未逐项披露各子业务的收入确认、费率或本行管理费、托管费收入；不得以产品规模、托管规模或投资者收益替代本行营业收入。\",\"所读章节多描述经营模式与服务内容，部分条线仅能确认其业务形态，收入贡献及盈利拆分仍属未获取范围。\"],\"supply_chain\":null}",
+      "response_payload": {
+        "schema_version": "company_profile_workpaper_draft.v1",
+        "elements": {
+          "business_structure": {
+            "status": "unclear",
+            "facts": [],
+            "limitations": [
+              "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+            ]
+          },
+          "products_services": {
+            "status": "unclear",
+            "facts": [],
+            "limitations": [
+              "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "rm-001",
+                "text": "所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，并另列认股权业务；同时提及代客外汇业务。各条线分别通过债券投资交易与承销、同业投融资合作、理财产品发行管理、托管服务及投贷联动选择权等方式经营。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002",
+                  "source-0003",
+                  "source-0005",
+                  "source-0006",
+                  "source-0007",
+                  "source-0008"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "rm-002",
+                "text": "资金业务通过自营债券组合投资和把握债券市场波段交易机会增厚收益，并开展国债、政策性金融债、地方债承销及科创债、绿色债券、制造业债券等主题债券投资；报告期末自营债券组合14,561.65亿元，占全行资产20.32%，其中，国债、地方政府债占比63.88%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度/报告期末",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": [
+                  {
+                    "name": "资金业务-自营债券组合",
+                    "raw_value": "14,561.65",
+                    "value": "14561.65",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "period": "2025-12-31",
+                    "subject_scope": "business_segment",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "资金业务-自营债券组合占全行资产比例",
+                    "raw_value": "20.32",
+                    "value": "20.32",
+                    "unit": "%",
+                    "currency": null,
+                    "period": "2025-12-31",
+                    "subject_scope": "business_segment",
+                    "qualifier": "exact",
+                    "comparison_basis": "占全行资产"
+                  },
+                  {
+                    "name": "资金业务-国债、地方政府债占自营债券组合比例",
+                    "raw_value": "63.88",
+                    "value": "63.88",
+                    "unit": "%",
+                    "currency": null,
+                    "period": "2025-12-31",
+                    "subject_scope": "business_segment",
+                    "qualifier": "exact",
+                    "comparison_basis": "占自营债券组合"
+                  }
+                ]
+              },
+              {
+                "fact_id": "rm-003",
+                "text": "金融同业业务通过信用债和资产证券化投资工具，支持制造业、科技、绿色、普惠等领域实体企业直接融资，并统筹流动性安全、风险防控与经营效益；报告期内与近4,000家同业客户开展业务合作，同业存款余额5,064.54亿元。",
+                "subject_scope": "business_segment",
+                "period": "2025年度/报告期末",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": [
+                  {
+                    "name": "金融同业业务-同业客户数",
+                    "raw_value": "近4,000",
+                    "value": "4000",
+                    "unit": "家",
+                    "currency": null,
+                    "period": "2025年度",
+                    "subject_scope": "business_segment",
+                    "qualifier": "approximate"
+                  },
+                  {
+                    "name": "金融同业业务-同业存款余额",
+                    "raw_value": "5,064.54",
+                    "value": "5064.54",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "period": "2025-12-31",
+                    "subject_scope": "business_segment",
+                    "qualifier": "exact"
+                  }
+                ]
+              },
+              {
+                "fact_id": "rm-004",
+                "text": "围绕“阳光科创+同业金融”主题打造同业生态圈，通过“商行+投行”综合服务体系打通同业与对公板块客群，联合债权融资、股权直投、产业基金、IPO保荐等环节的同业机构，覆盖科创企业全生命周期。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0006"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "rm-005",
+                "text": "资产管理业务以“阳光理财”财富管理品牌和“七彩阳光”产品体系为基础，打造“光盈+”多资产多策略品牌，发行管理净值型理财产品，并研发养老金融、绿色金融、普惠金融等主题理财产品。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "rm-006",
+                "text": "报告期末本行并表口径非保本理财产品余额19,459.63亿元，均为净值型产品。",
+                "subject_scope": "consolidated_group",
+                "period": "2025-12-31",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "资产管理业务-并表口径非保本理财产品余额",
+                    "raw_value": "19,459.63",
+                    "value": "19459.63",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "period": "2025-12-31",
+                    "subject_scope": "consolidated_group",
+                    "qualifier": "exact"
+                  }
+                ]
+              },
+              {
+                "fact_id": "rm-007",
+                "text": "全年非保本理财产品累计发行4.58万亿元，为投资者创造收益359.13亿元；原文未单独标明该累计发行与收益数据是否同属并表口径。",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "资产管理业务-非保本理财产品全年累计发行规模",
+                    "raw_value": "4.58",
+                    "value": "4.58",
+                    "unit": "万亿元",
+                    "currency": "人民币",
+                    "period": "2025年度",
+                    "subject_scope": "unclear",
+                    "qualifier": "exact",
+                    "uncertainty_reason": "原文在“本行并表口径”后以分号接续全年累计发行，未单独标明该累计发行是否同为并表口径。"
+                  },
+                  {
+                    "name": "资产管理业务-为投资者创造收益",
+                    "raw_value": "359.13",
+                    "value": "359.13",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "period": "2025年度",
+                    "subject_scope": "business_segment",
+                    "qualifier": "exact",
+                    "uncertainty_reason": "原文表述为“为投资者创造收益”，未表述为本行营业收入。"
+                  }
+                ]
+              },
+              {
+                "fact_id": "rm-008",
+                "text": "“光盈+”产品规模超2,700亿元。",
+                "subject_scope": "business_segment",
+                "period": "2025-12-31",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "资产管理业务-“光盈+”产品规模",
+                    "raw_value": "超2,700",
+                    "value": "2700",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "period": "2025-12-31",
+                    "subject_scope": "business_segment",
+                    "qualifier": "greater_than"
+                  }
+                ]
+              },
+              {
+                "fact_id": "rm-009",
+                "text": "资产托管业务提供证券投资基金托管、基金公司和证券公司客户资产管理托管、银行理财托管、养老金托管等多项托管业务；报告期末资管类产品托管规模5.49万亿元，比上年末增长5.39%，养老金托管规模比上年末增长13.79%；报告期内期货资产托管最高规模超1,000亿元。",
+                "subject_scope": "business_segment",
+                "period": "2025年度/报告期末",
+                "evidence_ids": [
+                  "source-0008"
+                ],
+                "metrics": [
+                  {
+                    "name": "资产托管业务-资管类产品托管规模",
+                    "raw_value": "5.49",
+                    "value": "5.49",
+                    "unit": "万亿元",
+                    "currency": "人民币",
+                    "period": "2025-12-31",
+                    "subject_scope": "business_segment",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "资产托管业务-资管类产品托管规模比上年末增长",
+                    "raw_value": "5.39",
+                    "value": "5.39",
+                    "unit": "%",
+                    "currency": null,
+                    "period": "2025-12-31",
+                    "subject_scope": "business_segment",
+                    "qualifier": "exact",
+                    "comparison_basis": "比上年末"
+                  },
+                  {
+                    "name": "资产托管业务-养老金托管规模比上年末增长",
+                    "raw_value": "13.79",
+                    "value": "13.79",
+                    "unit": "%",
+                    "currency": null,
+                    "period": "2025-12-31",
+                    "subject_scope": "business_segment",
+                    "qualifier": "exact",
+                    "comparison_basis": "比上年末"
+                  },
+                  {
+                    "name": "资产托管业务-期货资产托管报告期内最高规模",
+                    "raw_value": "超1,000",
+                    "value": "1000",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "period": "2025年度",
+                    "subject_scope": "business_segment",
+                    "qualifier": "greater_than"
+                  }
+                ]
+              },
+              {
+                "fact_id": "rm-010",
+                "text": "托管业务开展半导体、新能源、生物医药、环保、绿色交通等领域的产业基金托管，新增托管规模110亿元；优化公募基金托管业务结构，权益类产品在新增公募基金托管项目中占比超90%；与信托公司合作实现家庭服务信托、薪酬管理服务信托首笔托管项目落地。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "资产托管业务-产业基金托管新增规模",
+                    "raw_value": "110",
+                    "value": "110",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "period": "2025年度",
+                    "subject_scope": "business_segment",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "资产托管业务-权益类产品占新增公募基金托管项目比例",
+                    "raw_value": "超90",
+                    "value": "90",
+                    "unit": "%",
+                    "currency": null,
+                    "period": "2025年度",
+                    "subject_scope": "business_segment",
+                    "qualifier": "greater_than",
+                    "comparison_basis": "占新增公募基金托管项目"
+                  }
+                ]
+              },
+              {
+                "fact_id": "rm-011",
+                "text": "认股权业务以“债权+股权选择权”投贷联动模式，为科技企业提供覆盖全生命周期的综合金融解决方案，在提供信贷支持的同时通过协议锁定未来增资的优先投资权；报告期末累计与近300家科创企业签署协议，重点覆盖半导体、人工智能、生物医药等领域；配套发行“阳光紫鑫享”系列私募产品，以优质债权资产为基础融入认股权配置。",
+                "subject_scope": "business_segment",
+                "period": "2025年度/2025-12-31",
+                "evidence_ids": [
+                  "source-0007",
+                  "source-0008"
+                ],
+                "metrics": [
+                  {
+                    "name": "认股权业务-签署协议科创企业数",
+                    "raw_value": "近300",
+                    "value": "300",
+                    "unit": "家",
+                    "currency": null,
+                    "period": "2025-12-31",
+                    "subject_scope": "business_segment",
+                    "qualifier": "approximate"
+                  }
+                ]
+              },
+              {
+                "fact_id": "rm-012",
+                "text": "发展代客外汇业务，为进出口企业提供汇率衍生品避险服务，坚持汇率风险中性理念。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "所读章节未提供金融市场业务条线单独营业收入、利润或各子业务收入确认方式及费率；section-0127分部经营业绩按地区列示，不能等同于该条线收入。",
+              "资产管理业务披露的359.13亿元为“为投资者创造收益”，原文未表述为本行营业收入，不能与公司收入或利润混同。",
+              "认股权、代客外汇及同业生态圈等条目主要描述经营模式或服务内容，原文未明确其单独收入确认方式。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "unclear",
+            "facts": [],
+            "limitations": [
+              "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "unclear",
+            "facts": [],
+            "limitations": [
+              "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "unclear",
+            "facts": [],
+            "limitations": [
+              "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "unclear",
+            "facts": [],
+            "limitations": [
+              "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+            ]
+          },
+          "material_changes": {
+            "status": "unclear",
+            "facts": [],
+            "limitations": [
+              "本次定向阅读未读取该要素；该状态仅表示本任务未覆盖，不代表报告中未披露。"
+            ]
+          }
+        },
+        "limitations": [
+          "本次为定向阅读，仅围绕金融市场业务条线的产品服务、经营方式与收入模式回答；未读取行业背景、全行利润表、金融工具附注及治理章节，不构成全报告完整性结论。",
+          "所读章节未提供金融市场业务条线单独收入/利润，亦未逐项披露各子业务的收入确认、费率或本行管理费、托管费收入；不得以产品规模、托管规模或投资者收益替代本行营业收入。",
+          "所读章节多描述经营模式与服务内容，部分条线仅能确认其业务形态，收入贡献及盈利拆分仍属未获取范围。"
+        ],
+        "supply_chain": null
+      },
+      "usage": {
+        "input_tokens": 8250,
+        "output_tokens": 14503,
+        "total_tokens": 22753
+      }
+    },
+    {
+      "request_id": "bp-work-f31145fc99a0cb170cb39b63:workpaper:review",
+      "purpose": "review_profile_workpaper",
+      "request_hash": "428a711f170bba366d7a3405cdcc91fccfe414814437ef3c8f99ad6a6388bc4b",
+      "response_hash": "adf2a04cb6e2ad415eeaf6223088ccde92cad65b3e752f20b022fd451b2ade93",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "semantic_extraction__scorpio_grok",
+      "logical_profile": "semantic_extraction__scorpio_grok",
+      "reasoning_effort": "high",
+      "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+      "contract_status": "accepted",
+      "raw_content": "{\"findings\":[{\"finding_id\":\"f-rm-001-scope\",\"element\":\"revenue_model\",\"severity\":\"minor\",\"issue_type\":\"other\",\"action\":\"limit_subject_scope\",\"affected_fact_id\":\"rm-001\",\"evidence_ids\":[\"source-0002\",\"source-0003\",\"source-0005\",\"source-0006\",\"source-0007\",\"source-0008\"],\"explanation\":\"原文支持所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，认股权业务另列，并在服务实体经济部分提及代客外汇业务；债券投资交易与承销、同业合作及信用债/资产证券化投资、理财发行管理、托管服务、债权加股权选择权投贷联动均有对应表述。期间属于报告期经营描述，引用覆盖各实质分句。但business_segment只能表示单一指定业务、产品或行业行，不能同时表达本行上述多条并列经营线；原文也未把这一综合叙述限定为母公司单体或并表集团。因此只限制该主题枚举，不改写已支持的叙述。\",\"subject_scope_limit\":{\"fact_sha256\":\"163d9a2b0299cf8b971ce1419cbd8b905b8fb7cca8a01773880e31336e710a8b\",\"narrative_supported\":true,\"period_supported\":true,\"evidence_supported\":true}},{\"finding_id\":\"f-rm-003-period\",\"element\":\"revenue_model\",\"severity\":\"minor\",\"issue_type\":\"wrong_period\",\"action\":\"correct\",\"affected_fact_id\":\"rm-003\",\"evidence_ids\":[\"source-0005\"],\"explanation\":\"source-0005在金融同业业务下写明“报告期内，本行与近4,000家同业客户开展业务合作，同业存款余额5,064.54亿元”，并未写报告期末；同页上方自营债券组合才明确使用报告期末。事实period写成“2025年度/报告期末”，且原metrics中同业存款余额的period为2025-12-31，把余额时点断言为报告期末，超出原文。客户数、余额金额和同业业务归属可保留，期间应改回报告期内，不得把同业存款余额写成2025-12-31。\"},{\"finding_id\":\"f-rm-007-metric\",\"element\":\"revenue_model\",\"severity\":\"minor\",\"issue_type\":\"wrong_subject\",\"action\":\"limit_metrics\",\"affected_fact_id\":\"rm-007\",\"evidence_ids\":[\"source-0006\"],\"explanation\":\"source-0006写明报告期末本行并表口径非保本理财产品余额后，以分号接续全年非保本理财产品累计发行4.58万亿元、为投资者创造收益359.13亿元。叙述、2025年度及引用与该句一致，且已说明后两项是否同属并表口径原文未单独标明，事实subject_scope=unclear及原metrics[0]的unclear可保留。原metrics[1]却把创造收益的subject_scope定为business_segment；该收益与累计发行同处分号之后，原文没有把它单独限定为单一业务分部，也不能据此排除并表口径。只限制该原始指标位置，不改写叙述，也不提供替代口径。\",\"metric_limit\":{\"fact_sha256\":\"63c40b08c466dee49eafa8f54e943b599d5a5a40aad4238cdf76699a6906d5ff\",\"narrative_supported\":true,\"metric_indices\":[1]}}],\"reviewed_fact_ids\":[\"rm-001\",\"rm-002\",\"rm-003\",\"rm-004\",\"rm-005\",\"rm-006\",\"rm-007\",\"rm-008\",\"rm-009\",\"rm-010\",\"rm-011\",\"rm-012\"]}",
+      "response_payload": {
+        "findings": [
+          {
+            "finding_id": "f-rm-001-scope",
+            "element": "revenue_model",
+            "severity": "minor",
+            "issue_type": "other",
+            "action": "limit_subject_scope",
+            "affected_fact_id": "rm-001",
+            "evidence_ids": [
+              "source-0002",
+              "source-0003",
+              "source-0005",
+              "source-0006",
+              "source-0007",
+              "source-0008"
+            ],
+            "explanation": "原文支持所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，认股权业务另列，并在服务实体经济部分提及代客外汇业务；债券投资交易与承销、同业合作及信用债/资产证券化投资、理财发行管理、托管服务、债权加股权选择权投贷联动均有对应表述。期间属于报告期经营描述，引用覆盖各实质分句。但business_segment只能表示单一指定业务、产品或行业行，不能同时表达本行上述多条并列经营线；原文也未把这一综合叙述限定为母公司单体或并表集团。因此只限制该主题枚举，不改写已支持的叙述。",
+            "subject_scope_limit": {
+              "fact_sha256": "163d9a2b0299cf8b971ce1419cbd8b905b8fb7cca8a01773880e31336e710a8b",
+              "narrative_supported": true,
+              "period_supported": true,
+              "evidence_supported": true
+            }
+          },
+          {
+            "finding_id": "f-rm-003-period",
+            "element": "revenue_model",
+            "severity": "minor",
+            "issue_type": "wrong_period",
+            "action": "correct",
+            "affected_fact_id": "rm-003",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "explanation": "source-0005在金融同业业务下写明“报告期内，本行与近4,000家同业客户开展业务合作，同业存款余额5,064.54亿元”，并未写报告期末；同页上方自营债券组合才明确使用报告期末。事实period写成“2025年度/报告期末”，且原metrics中同业存款余额的period为2025-12-31，把余额时点断言为报告期末，超出原文。客户数、余额金额和同业业务归属可保留，期间应改回报告期内，不得把同业存款余额写成2025-12-31。"
+          },
+          {
+            "finding_id": "f-rm-007-metric",
+            "element": "revenue_model",
+            "severity": "minor",
+            "issue_type": "wrong_subject",
+            "action": "limit_metrics",
+            "affected_fact_id": "rm-007",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "explanation": "source-0006写明报告期末本行并表口径非保本理财产品余额后，以分号接续全年非保本理财产品累计发行4.58万亿元、为投资者创造收益359.13亿元。叙述、2025年度及引用与该句一致，且已说明后两项是否同属并表口径原文未单独标明，事实subject_scope=unclear及原metrics[0]的unclear可保留。原metrics[1]却把创造收益的subject_scope定为business_segment；该收益与累计发行同处分号之后，原文没有把它单独限定为单一业务分部，也不能据此排除并表口径。只限制该原始指标位置，不改写叙述，也不提供替代口径。",
+            "metric_limit": {
+              "fact_sha256": "63c40b08c466dee49eafa8f54e943b599d5a5a40aad4238cdf76699a6906d5ff",
+              "narrative_supported": true,
+              "metric_indices": [
+                1
+              ]
+            }
+          }
+        ],
+        "reviewed_fact_ids": [
+          "rm-001",
+          "rm-002",
+          "rm-003",
+          "rm-004",
+          "rm-005",
+          "rm-006",
+          "rm-007",
+          "rm-008",
+          "rm-009",
+          "rm-010",
+          "rm-011",
+          "rm-012"
+        ]
+      },
+      "usage": {
+        "input_tokens": 11829,
+        "output_tokens": 868,
+        "total_tokens": 38612
+      }
+    },
+    {
+      "request_id": "bp-work-f31145fc99a0cb170cb39b63:workpaper:repair",
+      "purpose": "repair_profile_workpaper",
+      "request_hash": "2e8f01b420f20c8b0513d39212ccc8e8841a1daf710a45747f57aff6ea6d454f",
+      "response_hash": "7190dbe16f105c21392d54586ef264707dd525e09c7a24d238cde89349c463a8",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"repaired_facts\":[{\"fact_id\":\"rm-003\",\"text\":\"金融同业业务通过信用债和资产证券化投资工具，支持制造业、科技、绿色、普惠等领域实体企业直接融资，并统筹流动性安全、风险防控与经营效益；报告期内与近4,000家同业客户开展业务合作，同业存款余额5,064.54亿元。\",\"subject_scope\":\"business_segment\",\"period\":\"报告期内\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[{\"name\":\"金融同业业务-同业客户数\",\"raw_value\":\"近4,000\",\"value\":\"4000\",\"unit\":\"家\",\"source_unit\":null,\"currency\":null,\"subject_scope\":\"business_segment\",\"period\":\"报告期内\",\"comparison_basis\":null,\"qualifier\":\"approximate\",\"uncertainty_reason\":null},{\"name\":\"金融同业业务-同业存款余额\",\"raw_value\":\"5,064.54\",\"value\":\"5064.54\",\"unit\":\"亿元\",\"source_unit\":null,\"currency\":\"人民币\",\"subject_scope\":\"business_segment\",\"period\":\"报告期内\",\"comparison_basis\":null,\"qualifier\":\"exact\",\"uncertainty_reason\":\"原文仅表述报告期内同业存款余额，未明确为期末时点。\"}],\"uncertainty_reason\":null}]}",
+      "response_payload": {
+        "repaired_facts": [
+          {
+            "fact_id": "rm-003",
+            "text": "金融同业业务通过信用债和资产证券化投资工具，支持制造业、科技、绿色、普惠等领域实体企业直接融资，并统筹流动性安全、风险防控与经营效益；报告期内与近4,000家同业客户开展业务合作，同业存款余额5,064.54亿元。",
+            "subject_scope": "business_segment",
+            "period": "报告期内",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [
+              {
+                "name": "金融同业业务-同业客户数",
+                "raw_value": "近4,000",
+                "value": "4000",
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "报告期内",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "金融同业业务-同业存款余额",
+                "raw_value": "5,064.54",
+                "value": "5064.54",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "报告期内",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "原文仅表述报告期内同业存款余额，未明确为期末时点。"
+              }
+            ],
+            "uncertainty_reason": null
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 5862,
+        "output_tokens": 3369,
+        "total_tokens": 9231
+      }
+    },
+    {
+      "request_id": "bp-work-f31145fc99a0cb170cb39b63:workpaper:repair-verify",
+      "purpose": "verify_profile_workpaper_repair",
+      "request_hash": "6d431bb36c9728ce22a8d13a59760fff79a69628b837fdb653848c81e4a85ad9",
+      "response_hash": "c6344d1521465c542ea0f624d2ee0539114766facf5ac64e1c86f2a66a991080",
+      "finish_reason": "stop",
+      "source_label": "scorpio:grok-4.7",
+      "model": "grok-4.7",
+      "selected_profile": "semantic_extraction__scorpio_grok",
+      "logical_profile": "semantic_extraction__scorpio_grok",
+      "reasoning_effort": "high",
+      "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+      "contract_status": "accepted",
+      "raw_content": "{\"checked_fact_ids\":[\"rm-003\"],\"checks\":[{\"fact_id\":\"rm-003\",\"accepted\":true,\"evidence_ids\":[\"source-0005\"],\"explanation\":\"source-0005在“2.金融同业业务”下写明，本行通过信用债和资产证券化投资工具精准支持制造业、科技、绿色、普惠等领域直接融资，并统筹平衡流动性安全、风险防控与经营效益；同段明确系“报告期内”与近4,000家同业客户合作、同业存款余额5,064.54亿元，并未写报告期末。候选事实将事实及两项指标期间均改回报告期内，保留近似客户数、余额金额、亿元单位和金融同业业务归属，且未把余额断言为2025-12-31，已实质纠正原期间错误。\"}]}",
+      "response_payload": {
+        "checked_fact_ids": [
+          "rm-003"
+        ],
+        "checks": [
+          {
+            "fact_id": "rm-003",
+            "accepted": true,
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "explanation": "source-0005在“2.金融同业业务”下写明，本行通过信用债和资产证券化投资工具精准支持制造业、科技、绿色、普惠等领域直接融资，并统筹平衡流动性安全、风险防控与经营效益；同段明确系“报告期内”与近4,000家同业客户合作、同业存款余额5,064.54亿元，并未写报告期末。候选事实将事实及两项指标期间均改回报告期内，保留近似客户数、余额金额、亿元单位和金融同业业务归属，且未把余额断言为2025-12-31，已实质纠正原期间错误。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 6576,
+        "output_tokens": 184,
+        "total_tokens": 12956
+      }
+    }
+  ],
+  "review_seed": null,
+  "review_resume": null,
+  "workpaper_extraction_resume": null,
+  "source_pdf_path": "/home/python/Quote/data/filings/announcements/blobs/00/004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc.pdf",
+  "report_interpretation": null,
+  "work_id": "bp-work-f31145fc99a0cb170cb39b63",
+  "report": {
+    "instrument_id": "601818.SH",
+    "report_id": "asset_29e0aa22cec285cd5cc6c6d2ebfcdd92",
+    "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-30T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "pages": [
+    {
+      "page": 46,
+      "text": "     （十四）不良资产的处置及呆账核销政策\n     本行持续聚焦重点领域风险化解，综合运用核销、批量转让等多\n种手段，加快不良资产处置进程，提升特殊资产价值创造能力。加强\n资产推介力度，加大科技投入，不断完善审批体制机制，优化业务流\n程，强化合规管理，持续推进特殊资产经营管理专业化、精细化转型，\n全面提升业务质效。\n     报告期内，本行共处置不良贷款                         498.71  亿元，比上年增加               15.26\n亿元，其中，核销呆账                  276.85  亿元，债权转让本金                1.43  亿元，债转\n股  4.42 亿元，资产证券化             216.01  亿元。此外，通过保全清收现金                      405.08\n亿元。\n     十一、资本充足率\n     有关内容详见“第五节主要会计数据和财务指标”相关内容及本\n行公开披露的《2025              年年度第三支柱信息披露报告》。\n     十二、分部经营业绩\n                                                               单位：人民币百万元\n             地区                         2025 年                   2024 年\n                                 营业收入         利润总额        营业收入         利润总额\n长江三角洲                                23,522       11,782      23,286       12,619\n环渤海地区                                26,116       12,565      25,548       12,798\n中部地区                                 19,740        8,690      21,289        9,199\n珠江三角洲                                16,822         406       17,966         (15)\n西部地区                                 14,014        5,777      15,316        5,599\n东北地区                                  3,750         665        4,138        1,221\n总行                                   20,088        9,650      25,456       10,868\n境外                                    2,259         152        2,416        (815)\n合计                                  126,311       49,687     135,415       51,474\n     有关分部经营业绩的更多内容详见“财务报表附注”。\n     十三、其他\n     （一）主要财务指标增减变动幅度及原因\n\n\n\n\n                                       45",
+      "readable": true,
+      "text_hash": "ed2a7a1d112afdb18a05d14666bf6d878621df48ec820c99d98da49dcc52b019",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 65,
+      "text": "务质效，稳步推进“光大托管”品牌建设。报告期内，实现营业收入\n260.72 亿元，同比减少         39.03 亿元，下降       13.02%，占全行营业收入的\n20.65%。\n\n专题  6  阳光金市：生态共建服务多元市场\n\n    本行“阳光金市”业务以“稳配置、活交易、增代客、强风控”为发展主线，\n坚持服务实体经济，持续推进专业化能力建设，统筹平衡“总量、结构、价格、\n风险”，全面提升金融资源配置效率。\n    一、服务实体经济，积极响应国家战略\n    本行坚持把金融服务实体经济作为根本宗旨，紧密围绕金融“五篇大文章”\n和重点经济领域进行精准支持，充分发挥债券市场融资与资源配置功能，重点加\n大对科创、绿色、制造业等重点领域债券的配置力度，贯彻落实国家关于缓解中\n小微企业融资难、支持乡村振兴相关工作部署，在支持国家战略、促进经济结构\n优化方面取得良好成效。坚守汇率风险中性理念，积极发展代客外汇业务，深入\n分行协助营销重点进出口企业，为客户提供优质快捷的汇率衍生品避险服务，有\n效支持全行代客外汇业务均衡发展。\n    二、打造同业生态圈，拓展同业经营新局面\n    本行围绕“阳光科创+同业金融”主题，打造同业生态圈，联合上交所、深\n交所、北交所多次举办“走进交易所·光大伴你行”同业生态服务科创企业主题\n活动。通过“商行+投行”综合服务体系打通同业与对公板块客群，联合债权融\n资、股权直投、产业基金、IPO           保荐各环节的同业机构，形成金融同业生态闭环，\n覆盖科创企业全生命周期，形成完整金融陪伴体系，实现本行金融服务体系从“单\n点突破”向“生态共建”的新发展。\n    三、优化业务结构，建设托管服务新模式\n    本行支持服务实体经济，开展半导体、新能源、生物医药、环保、绿色交通\n等领域的产业基金托管业务，新增托管规模                   110 亿元。积极拓展新兴业务市场，\n优化公募基金托管业务结构，权益类产品在新增公募基金托管项目中占比超\n90%；与信托公司开展合作，实现家庭服务信托、薪酬管理服务信托在本行首笔\n托管项目落地。提升合规内控水平，保障托管运营平稳安全，加强科技赋能，推\n动数字化转型，持续升级优化托管业务系统，提升本行托管运营标准化、线上化、\n自动化、智能化水平。\n\n\n\n\n                                  64",
+      "readable": true,
+      "text_hash": "637c9349d8df60cae9852c44d5ed4a389f0a28c72030b42043b115e135fca789",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 66,
+      "text": "    1.资金业务\n    本行始终聚焦市场变化，深化研判分析，持续强化债券组合的前\n瞻性布局与灵活性管理，把握债券市场波段交易机会增厚收益，不断\n提升资产组合的流动性、安全性与收益性；扎实做好金融“五篇大文\n章”，积极发展国债、政策性金融债、地方债承销业务，进一步支持\n科创债、绿色债券、制造业债券等主题债券投资；加强市场研判，做\n好交易稳健性与外币流动性的审慎管理，有序保障负债稳定；始终秉\n持汇率风险中性理念，坚持金融服务实体经济。报告期末，本行自营\n债券组合     14,561.65亿元，占全行资产的           20.32%，其中，国债、地方\n政府债占比      63.88%。\n    2.金融同业业务\n    本行积极构建合作共赢的同业金融圈，深化同业客户综合经营，\n降本提质增效工作取得良好成效；紧密围绕国家重点领域，通过信用\n债和资产证券化投资工具，精准支持制造业、科技、绿色、普惠等领\n域实体企业直接融资，有效引导金融活水灌溉实体经济；前瞻性进行\n市场研判，优化资产配置结构，促进同业业务提质增效；坚持策略驱\n动，做优资源配置，实施精细化管理，构建灵活高效的资产负债组合\n管理策略；统筹平衡流动性安全、风险防控与经营效益，助力全行流\n动性管理；严守合规经营底线，强化信用风险监测预警，保持资产质\n量稳健可控。报告期内，本行与近                 4,000 家同业客户开展业务合作，\n同业存款余额       5,064.54亿元。\n\n案例  7 走进交易所·光大伴你行\n   本行充分发挥光大集团协同优势和金融全牌照资源，联合上交所、深交所、\n北交所多次举办“走进交易所·光大伴你行”同业生态服务科创企业主题活动。\n相关活动覆盖长三角、粤港澳大湾区、京津冀三大国家战略区域，邀请科创企业、\n证券公司、股权投资机构等共同参与。活动中，证券交易所资深专家阐释最新政\n策与机制安排、私募基金行业代表介绍“债权+股权”双轮驱动科技金融模式，\n共同探讨科技金融创新路径，助力科创企业对接资本市场，推动新质生产力发展。\n\n\n                               65",
+      "readable": true,
+      "text_hash": "1d61eb39db2ce7b41ecf19a3fe8e37ae5b743f87907c07906c3750be31c99505",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 67,
+      "text": "   本行持续围绕“数字化+生态圈”战略，通过扩大同业朋友圈，实现跨业务\n板块联动营销，提升同业客群经营质效，覆盖科创企业“初创孵化—技术转化—\n上市筹划—投融资服务”全生命周期，形成完整金融陪伴体系。\n    3.资产管理业务\n    本行持续发挥“阳光理财”财富管理品牌功能，优化迭代“七彩\n阳光”产品体系，打造“光盈+”多资产多策略品牌，聚焦“+量化”\n“+多元”等策略方向，着力满足投资者多元化资产配置需求；持续\n做好重点领域理财服务保障，积极研发创设养老金融、绿色金融、普\n惠金融等主题理财产品，产品规模实现稳健增长，市场竞争力与客户\n认可度不断提升；持续提升投研专业化水平，构建与理财业务相适配\n的投研互动框架与决策机制，布局权益资产、另类投资等重点领域，\n有效拓宽资产获取渠道，提升对资本市场与实体经济支持力度；坚守\n风险合规经营底线，动态优化全面风险管理体系，强化产品质量管理，\n切实保障投资者合法权益，实现规模、效益与质量协同发展。报告期\n末，本行并表口径非保本理财产品余额                     19,459.63 亿元，均为净值型\n产品；全年非保本理财产品累计发行                    4.58 万亿元，为投资者创造收\n益 359.13 亿元。\n\n案例  8  阳光财富·行稳致远\n   “光盈+”品牌\n   本行响应投资者财富管理转型升级需求，推出“光盈+”多资产多策略品牌，\n将权益性资产配置作为战略重点，通过跨资产类别与跨市场配置，优化收益风险\n比，增强风险抵御能力。该体系涵盖多元、指数、量化、公募                        REITs及衍生品等\n八大策略，有效提升权益资产配置比例，把握权益市场结构性机会，提升组合整\n体收益水平。拓展多元化投资工具，积极布局资本市场工具，增加                          ETF、上市公\n司定向增发、可转换债券等投资品种运用；实施动态资产轮动策略，依托多元策\n略体系，进行动态资产配置调整，为投资者创造长期可持续的投资回报。报告期\n末，“光盈+”产品规模超          2,700亿元。\n   认股权业务\n   本行率先落地面向科创企业的优先认股权业务，通过“债权+股权选择权”\n投贷联动模式，为科技企业提供覆盖全生命周期的综合金融解决方案。在为科创\n\n\n                                66",
+      "readable": true,
+      "text_hash": "525e180ace853e83c1b77a6ca3c02dd6103f8db627f9474fb0bc70877ad78048",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 68,
+      "text": "企业提供信贷支持的同时，通过协议锁定未来增资的优先投资权，有效破解其成\n长过程中的融资难题。报告期末，本行已累计与近                  300家科创企业签署协议，重\n点覆盖半导体、人工智能、生物医药等关键领域。同时，在产品设计中融合“科\n技金融”理念，配套发行“阳光紫鑫享”系列私募产品，以优质债权资产为基础，\n融入认股权配置，在保障稳健收益的同时，为投资者创造分享高科技企业成长红\n利的机遇，实现从资产创设到财富管理价值链的有效贯通。\n    4.资产托管业务\n    本行资产托管业务聚焦发展和安全，积极发挥托管平台作用，经\n营效益稳中有进，持续提高运营效率和服务质效，稳步推进“光大托\n管”品牌建设。养老金托管业务快速发展，托管规模比上年末增长\n13.79%；期货资产托管业务实现突破，报告期内最高托管规模超                           1,000\n亿元。强化风险合规内控管理，实现各项业务连续、安全、稳定运营；\n积极开展证券投资基金托管、基金公司和证券公司客户资产管理托管、\n银行理财托管、养老金托管等多项托管业务。报告期末，本行资管类\n产品托管规模       5.49万亿元，比上年末增长            5.39%。\n    十五、业务创新情况\n    本行持续完善创新管理体系，建立可持续发展创新驱动与牵引机\n制，加强创新引导和激励，做好创新项目审批、督导与结项。报告期\n末，本行对已立项创新项目进行结项批复                     34项，涉及多个民生服务\n领域。举办年度创新发展奖，聚焦金融“五篇大文章”及“提振消费”\n等重点创新方向，设置两大类               37个奖项，奖励优秀创新成果。\n    十六、金融科技\n    本行坚持推进“全行战略规划、数字金融发展规划、科技战略规\n划”三位一体数字光大战略实施，深化建设“123+N”数字银行发展\n体系。报告期内，核心指标持续增长，“一个智慧大脑”不断提升智\n能思维和智能感知能力，开发训练模型                   130 个，加强多模态生物识别\n的交叉应用，覆盖场景超            880 个。“两大技术平台”中大数据平台实\n现高效数据供给，数据总量超                15PBs；云计算平台通用算力规模达\n\n\n                              67",
+      "readable": true,
+      "text_hash": "d112dd083b8f081d2f63e6919887dee5d94171f894bc994aa33819f3271244ee",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    }
+  ],
+  "accepted_records": [],
+  "evidence": {
+    "schema_version": "company_profile_common_core_evidence.v1",
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "601818.SH",
+      "report_id": "asset_29e0aa22cec285cd5cc6c6d2ebfcdd92",
+      "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "spans": [],
+    "reused_facts": [],
+    "unresolved_field_ids": [],
+    "gaps": [],
+    "prepared_evidence": []
+  },
+  "chapters": [],
+  "completed_scopes": [],
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "601818.SH",
+      "report_id": "asset_29e0aa22cec285cd5cc6c6d2ebfcdd92",
+      "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "enrichment_unread_recovery": "empty_non_target_unread_status.v1",
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2450.0,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "quality_review_profile": "semantic_extraction__scorpio_grok",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction__deepseek",
+        "review_max_output_tokens": 16384,
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+        "workpaper_business_role_review_policy": "source_business_roles.v2.qualitative-core",
+        "workpaper_enrichment": {
+          "base_work_id": "bp-work-aa711214ea821f7805b89fa8",
+          "base_workpaper_sha256": "4caf5d7b45dca4563d0e23422071f1ceee67d061a25e6418850ee09b0e249052",
+          "report": {
+            "document_type": "annual_report",
+            "document_version": "004e9b3673ffde2311eb0ea6289a0c78d2a3109f51a00324804fd99c8a8bd6bc",
+            "instrument_id": "601818.SH",
+            "published_at": "2026-03-30T16:00:00+00:00",
+            "report_id": "asset_29e0aa22cec285cd5cc6c6d2ebfcdd92",
+            "report_period": "2025-12-31"
+          },
+          "request_id": "6gc-601818.SH",
+          "schema_version": "company_profile_enrichment.v1",
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "请按本报告目录定位金融市场业务的完整经营条线，说明该条线提供什么产品或服务、如何经营并产生收入；保留原文限定及实际未获取范围，不追求可选数字齐全。"
+            }
+          ]
+        },
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_max_output_tokens": 12000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_review_policy": "company_profile_workpaper_review.v16",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 1000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 108778,
+      "tokens_remaining": 891222
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  }
+}

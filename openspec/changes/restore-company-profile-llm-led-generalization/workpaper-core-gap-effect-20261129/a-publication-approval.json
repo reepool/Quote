@@ -1,0 +1,35 @@
+{
+  "task": "6.GC",
+  "authorized": true,
+  "source_review_complete": true,
+  "approval_reference": "A independent source audit of all26 new assertions; user6GC authorized research delivery",
+  "b_plan_sha256": "4e4fbfd6b65438b3aabc2de442eae637c96bc952875ecc4f1ef628f7beeb2908",
+  "publisher_sha256": "5a30535eed3db4910967c12146f16cbaf6e59e65b2126568ebfd854e6cdbb594",
+  "source_audit_sha256": "9de8dc6c012f3d6c9150f1ffb852eaabbf1d1235fa33841d43a93b4b753e0667",
+  "targets": [
+    {
+      "instrument_id": "601818.SH",
+      "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/601818.SH/company_profile_common_core.v1/bp-work-f31145fc99a0cb170cb39b63.json",
+      "sha256": "41f92f7c914425d7bc564203d5363d549a18449e859a2a395868ea0a49070dee",
+      "before_profile_sha256": "b02bbe33e5b16f2e09a8bf40d48aa740f7b1fbc5f6d9f7030bc5262c94a8a035",
+      "previous_root_work_id": "bp-work-aa711214ea821f7805b89fa8",
+      "previous_reading_work_id": "bp-work-38d67082b37506590cf38d97",
+      "previous_root_workpaper_sha256": "4caf5d7b45dca4563d0e23422071f1ceee67d061a25e6418850ee09b0e249052",
+      "previous_reading_workpaper_sha256": "cf1c54eaf16f809afff1f39bbb45854245a3e60c19e1b3af5b9cb669498e3436",
+      "lineage_files": []
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/300059.SZ/company_profile_common_core.v1/bp-work-22e65ad4764ed5a07aa0b977.json",
+      "sha256": "649946866053cb4d9ec692964c8355c7537fc8f9ad7940fdc1388825333ce02e",
+      "before_profile_sha256": "03cda00c54951341735f3b20128bc268b53cc4f3953b1af5cc417e8d65e9bc81",
+      "previous_root_work_id": "bp-work-d2111ddc3137bbe6ea6f8319",
+      "previous_reading_work_id": "bp-work-ac3d0b08bb74b3f14fc0ea1f",
+      "previous_root_workpaper_sha256": "d456b0f81057683e43f87c9de3aa0bce4dede4a99f37757202c0486b9e51d7b5",
+      "previous_reading_workpaper_sha256": "48d4aa790804f1daf1717106ff9b9f6b090756b885308a42f6495557434ed6ac",
+      "lineage_files": []
+    }
+  ],
+  "ninghu_not_published": true,
+  "new_model_calls_authorized": 0
+}

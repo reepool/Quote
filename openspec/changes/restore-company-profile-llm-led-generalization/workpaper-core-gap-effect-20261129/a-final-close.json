@@ -1,0 +1,126 @@
+{
+  "task": "6.GC",
+  "state": "execution_and_research_delivery_complete; Ninghu target failed",
+  "new_readings_published": [
+    "601818.SH",
+    "300059.SZ"
+  ],
+  "ninghu_original_unchanged": true,
+  "real_requests": 11,
+  "charged_tokens": 383315,
+  "recoveries": 0,
+  "cost": "unknown",
+  "actual_HTTP_and_local_reads": "passed; no service restart",
+  "original_501_and_GA401_unchanged": true,
+  "review": {
+    "B_independent_A_continuation_blocking_findings": 0,
+    "strict": "passed",
+    "diff_check": "passed",
+    "nonblocking_suggestions_not_expanded": true
+  },
+  "cleanup": {
+    "B": {
+      "removed_private_roots": [
+        "/home/python/Quote/data/QuoteBak/company-profile-6gc-b-TRISRC4T",
+        "/home/python/Quote/data/QuoteBak/company-profile-6gc-publish-q5lqiubu"
+      ],
+      "files_removed": 17,
+      "disposable_databases": 3,
+      "duplicate_seed_and_export_files": 14,
+      "measured_allocated_bytes_before_removal": 5595136,
+      "ownership": "This card's original B run root and this B's interrupted publication staging root",
+      "active_handles": "lsof +D both exact roots: no output, exit1",
+      "symlinks_found": 0,
+      "recoverability": "Disposable databases/staging can be rebuilt from retained task plans and original artifacts without another model call",
+      "retained": "All3 real raw records, all11 wire receipts, frozen operator/plan/readiness, original started/partial/check receipts and A source/publication records",
+      "unknown_or_parallel_paths_deleted": false
+    },
+    "A_disposable_evidence": {
+      "task": "6.GC",
+      "removed": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/600377.SH/company_profile_common_core.v1/bp-work-dd630fcef5b6ae9159e4e5c4.json",
+          "files": 1,
+          "file_bytes": 270413,
+          "reason": "exact duplicate seed; original_path/hash retained in b-plan"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/601818.SH/company_profile_common_core.v1/bp-work-38d67082b37506590cf38d97.json",
+          "files": 1,
+          "file_bytes": 261137,
+          "reason": "exact duplicate seed; original_path/hash retained in b-plan"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/601818.SH/company_profile_common_core.v1/bp-work-aa711214ea821f7805b89fa8.json",
+          "files": 1,
+          "file_bytes": 230351,
+          "reason": "exact duplicate seed; original_path/hash retained in b-plan"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/300059.SZ/company_profile_common_core.v1/bp-work-d2111ddc3137bbe6ea6f8319.json",
+          "files": 1,
+          "file_bytes": 141655,
+          "reason": "exact duplicate seed; original_path/hash retained in b-plan"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-raw/300059.SZ/company_profile_common_core.v1/bp-work-ac3d0b08bb74b3f14fc0ea1f.json",
+          "files": 1,
+          "file_bytes": 224900,
+          "reason": "exact duplicate seed; original_path/hash retained in b-plan"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-execution/600377.SH/reports/company_profile_research_publication.v1.lock",
+          "files": 1,
+          "file_bytes": 0,
+          "reason": "closed-run regenerable lock/control; group attempt marker retained"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-execution/600377.SH/control/task_control.json",
+          "files": 1,
+          "file_bytes": 1034,
+          "reason": "closed-run regenerable lock/control; group attempt marker retained"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-execution/601818.SH/reports/company_profile_research_publication.v1.lock",
+          "files": 1,
+          "file_bytes": 0,
+          "reason": "closed-run regenerable lock/control; group attempt marker retained"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-execution/601818.SH/control/task_control.json",
+          "files": 1,
+          "file_bytes": 15926,
+          "reason": "closed-run regenerable lock/control; group attempt marker retained"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-execution/300059.SZ/reports/company_profile_research_publication.v1.lock",
+          "files": 1,
+          "file_bytes": 0,
+          "reason": "closed-run regenerable lock/control; group attempt marker retained"
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-execution/300059.SZ/control/task_control.json",
+          "files": 1,
+          "file_bytes": 15938,
+          "reason": "closed-run regenerable lock/control; group attempt marker retained"
+        }
+      ],
+      "file_bytes_removed": 1161354,
+      "preserved": "Original public PDF/effective cache, old501 files/GA401 sealed originals, eleven real wires, three new raw runtime records and their three exact checkpoints, failed/partial attempt records and necessary audit/approval/results",
+      "model_calls": 0,
+      "recoverability": "Only private regenerable data/copies/locks/cache deleted; immutable originals and actual new model results retained"
+    },
+    "A_private_root_removed": "/home/python/Quote/data/QuoteBak/company-profile-6gc-a-jfMoldgZ",
+    "A_private_files_removed": 26,
+    "A_private_file_bytes_removed": 5485772,
+    "bytes_basis": "B reports allocated bytes, A reports logical file bytes; not added as a single physical-space figure",
+    "only_necessary_persistent_evidence_retained": true
+  },
+  "git": {
+    "state": "owned deltas staged; normal commit/push follows",
+    "baseline_head": "7b1d742815b09b990b07a4e2f7ed67e6fb3e5c03",
+    "preexisting_dirty_files_not_submitted_or_reverted": true,
+    "history_rewritten": false
+  },
+  "limits": "No extra model window, new20/100 or production. Old GA failed scores unchanged."
+}

@@ -1,0 +1,606 @@
+{
+  "instrument_id": "601818.SH",
+  "changes": [
+    {
+      "fact_id": "rm-001",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-f31145fc99a0cb170cb39b63",
+        "fact_id": "rm-001",
+        "element": "revenue_model",
+        "state": "limited",
+        "label": "保真限用／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [
+          "原文支持所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，认股权业务另列，并在服务实体经济部分提及代客外汇业务；债券投资交易与承销、同业合作及信用债/资产证券化投资、理财发行管理、托管服务、债权加股权选择权投贷联动均有对应表述。期间属于报告期经营描述，引用覆盖各实质分句。但business_segment只能表示单一指定业务、产品或行业行，不能同时表达本行上述多条并列经营线；原文也未把这一综合叙述限定为母公司单体或并表集团。因此只限制该主题枚举，不改写已支持的叙述。",
+          "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。"
+        ],
+        "evidence_ids": [
+          "source-0002",
+          "source-0003",
+          "source-0005",
+          "source-0006",
+          "source-0007",
+          "source-0008"
+        ],
+        "fact": {
+          "fact_id": "rm-001",
+          "text": "所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，并另列认股权业务；同时提及代客外汇业务。各条线分别通过债券投资交易与承销、同业投融资合作、理财产品发行管理、托管服务及投贷联动选择权等方式经营。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0003",
+            "source-0005",
+            "source-0006",
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": "原文支持所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，认股权业务另列，并在服务实体经济部分提及代客外汇业务；债券投资交易与承销、同业合作及信用债/资产证券化投资、理财发行管理、托管服务、债权加股权选择权投贷联动均有对应表述。期间属于报告期经营描述，引用覆盖各实质分句。但business_segment只能表示单一指定业务、产品或行业行，不能同时表达本行上述多条并列经营线；原文也未把这一综合叙述限定为母公司单体或并表集团。因此只限制该主题枚举，不改写已支持的叙述。"
+        },
+        "subject_scope_gap": {
+          "field": "subject_scope",
+          "state": "unclear",
+          "reason": "原文支持所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，认股权业务另列，并在服务实体经济部分提及代客外汇业务；债券投资交易与承销、同业合作及信用债/资产证券化投资、理财发行管理、托管服务、债权加股权选择权投贷联动均有对应表述。期间属于报告期经营描述，引用覆盖各实质分句。但business_segment只能表示单一指定业务、产品或行业行，不能同时表达本行上述多条并列经营线；原文也未把这一综合叙述限定为母公司单体或并表集团。因此只限制该主题枚举，不改写已支持的叙述。",
+          "consolidated_aggregation_allowed": false,
+          "usage_restriction": "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。",
+          "review_basis": "model_source_check",
+          "model_finding_ids": [
+            "f-rm-001-scope"
+          ],
+          "model_reasons": [
+            "原文支持所读章节按资金业务、金融同业业务、资产管理业务、资产托管业务分项说明，认股权业务另列，并在服务实体经济部分提及代客外汇业务；债券投资交易与承销、同业合作及信用债/资产证券化投资、理财发行管理、托管服务、债权加股权选择权投贷联动均有对应表述。期间属于报告期经营描述，引用覆盖各实质分句。但business_segment只能表示单一指定业务、产品或行业行，不能同时表达本行上述多条并列经营线；原文也未把这一综合叙述限定为母公司单体或并表集团。因此只限制该主题枚举，不改写已支持的叙述。"
+          ]
+        }
+      }
+    },
+    {
+      "fact_id": "rm-002",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-f31145fc99a0cb170cb39b63",
+        "fact_id": "rm-002",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "fact": {
+          "fact_id": "rm-002",
+          "text": "资金业务通过自营债券组合投资和把握债券市场波段交易机会增厚收益，并开展国债、政策性金融债、地方债承销及科创债、绿色债券、制造业债券等主题债券投资；报告期末自营债券组合14,561.65亿元，占全行资产20.32%，其中，国债、地方政府债占比63.88%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度/报告期末",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "资金业务-自营债券组合",
+              "raw_value": "14,561.65",
+              "value": "14561.65",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025-12-31",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资金业务-自营债券组合占全行资产比例",
+              "raw_value": "20.32",
+              "value": "20.32",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025-12-31",
+              "comparison_basis": "占全行资产",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资金业务-国债、地方政府债占自营债券组合比例",
+              "raw_value": "63.88",
+              "value": "63.88",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025-12-31",
+              "comparison_basis": "占自营债券组合",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "rm-003",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-f31145fc99a0cb170cb39b63",
+        "fact_id": "rm-003",
+        "element": "revenue_model",
+        "state": "limited",
+        "label": "保真限用／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "final",
+        "reasons": [
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "fact": {
+          "fact_id": "rm-003",
+          "text": "金融同业业务通过信用债和资产证券化投资工具，支持制造业、科技、绿色、普惠等领域实体企业直接融资，并统筹流动性安全、风险防控与经营效益；报告期内与近4,000家同业客户开展业务合作，同业存款余额5,064.54亿元。",
+          "subject_scope": "business_segment",
+          "period": "报告期内",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "金融同业业务-同业客户数",
+              "raw_value": "近4,000",
+              "value": "4000",
+              "unit": "家",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "报告期内",
+              "comparison_basis": null,
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "金融同业业务-同业存款余额",
+              "raw_value": "5,064.54",
+              "value": "5064.54",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "报告期内",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": "原文仅表述报告期内同业存款余额，未明确为期末时点。"
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "rm-004",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-f31145fc99a0cb170cb39b63",
+        "fact_id": "rm-004",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0003",
+          "source-0006"
+        ],
+        "fact": {
+          "fact_id": "rm-004",
+          "text": "围绕“阳光科创+同业金融”主题打造同业生态圈，通过“商行+投行”综合服务体系打通同业与对公板块客群，联合债权融资、股权直投、产业基金、IPO保荐等环节的同业机构，覆盖科创企业全生命周期。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0006"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "rm-005",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-f31145fc99a0cb170cb39b63",
+        "fact_id": "rm-005",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "fact": {
+          "fact_id": "rm-005",
+          "text": "资产管理业务以“阳光理财”财富管理品牌和“七彩阳光”产品体系为基础，打造“光盈+”多资产多策略品牌，发行管理净值型理财产品，并研发养老金融、绿色金融、普惠金融等主题理财产品。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "rm-006",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-f31145fc99a0cb170cb39b63",
+        "fact_id": "rm-006",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "fact": {
+          "fact_id": "rm-006",
+          "text": "报告期末本行并表口径非保本理财产品余额19,459.63亿元，均为净值型产品。",
+          "subject_scope": "consolidated_group",
+          "period": "2025-12-31",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "metrics": [
+            {
+              "name": "资产管理业务-并表口径非保本理财产品余额",
+              "raw_value": "19,459.63",
+              "value": "19459.63",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025-12-31",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "rm-007",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-f31145fc99a0cb170cb39b63",
+        "fact_id": "rm-007",
+        "element": "revenue_model",
+        "state": "limited",
+        "label": "保真限用／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [
+          "保留原文主体、数值或近似限定，不作为确定值使用。",
+          "模型源核仅支持原描述及未受限指标；部分原指标已隔离，不能视为完整数值覆盖。"
+        ],
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "fact": {
+          "fact_id": "rm-007",
+          "text": "全年非保本理财产品累计发行4.58万亿元，为投资者创造收益359.13亿元；原文未单独标明该累计发行与收益数据是否同属并表口径。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "metrics": [
+            {
+              "name": "资产管理业务-非保本理财产品全年累计发行规模",
+              "raw_value": "4.58",
+              "value": "4.58",
+              "unit": "万亿元",
+              "source_unit": null,
+              "currency": "人民币",
+              "subject_scope": "unclear",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": "原文在“本行并表口径”后以分号接续全年累计发行，未单独标明该累计发行是否同为并表口径。"
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_gaps": [
+          {
+            "metric_index": 1,
+            "name": "资产管理业务-为投资者创造收益",
+            "state": "withheld",
+            "reason": "source-0006写明报告期末本行并表口径非保本理财产品余额后，以分号接续全年非保本理财产品累计发行4.58万亿元、为投资者创造收益359.13亿元。叙述、2025年度及引用与该句一致，且已说明后两项是否同属并表口径原文未单独标明，事实subject_scope=unclear及原metrics[0]的unclear可保留。原metrics[1]却把创造收益的subject_scope定为business_segment；该收益与累计发行同处分号之后，原文没有把它单独限定为单一业务分部，也不能据此排除并表口径。只限制该原始指标位置，不改写叙述，也不提供替代口径。",
+            "review_basis": "model_source_check",
+            "model_finding_ids": [
+              "f-rm-007-metric"
+            ],
+            "model_reasons": [
+              "source-0006写明报告期末本行并表口径非保本理财产品余额后，以分号接续全年非保本理财产品累计发行4.58万亿元、为投资者创造收益359.13亿元。叙述、2025年度及引用与该句一致，且已说明后两项是否同属并表口径原文未单独标明，事实subject_scope=unclear及原metrics[0]的unclear可保留。原metrics[1]却把创造收益的subject_scope定为business_segment；该收益与累计发行同处分号之后，原文没有把它单独限定为单一业务分部，也不能据此排除并表口径。只限制该原始指标位置，不改写叙述，也不提供替代口径。"
+            ]
+          }
+        ],
+        "metric_source_indices": [
+          0
+        ]
+      }
+    },
+    {
+      "fact_id": "rm-008",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-f31145fc99a0cb170cb39b63",
+        "fact_id": "rm-008",
+        "element": "revenue_model",
+        "state": "limited",
+        "label": "保真限用／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "fact": {
+          "fact_id": "rm-008",
+          "text": "“光盈+”产品规模超2,700亿元。",
+          "subject_scope": "business_segment",
+          "period": "2025-12-31",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "metrics": [
+            {
+              "name": "资产管理业务-“光盈+”产品规模",
+              "raw_value": "超2,700",
+              "value": "2700",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025-12-31",
+              "comparison_basis": null,
+              "qualifier": "greater_than",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "rm-009",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-f31145fc99a0cb170cb39b63",
+        "fact_id": "rm-009",
+        "element": "revenue_model",
+        "state": "limited",
+        "label": "保真限用／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "fact": {
+          "fact_id": "rm-009",
+          "text": "资产托管业务提供证券投资基金托管、基金公司和证券公司客户资产管理托管、银行理财托管、养老金托管等多项托管业务；报告期末资管类产品托管规模5.49万亿元，比上年末增长5.39%，养老金托管规模比上年末增长13.79%；报告期内期货资产托管最高规模超1,000亿元。",
+          "subject_scope": "business_segment",
+          "period": "2025年度/报告期末",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "资产托管业务-资管类产品托管规模",
+              "raw_value": "5.49",
+              "value": "5.49",
+              "unit": "万亿元",
+              "source_unit": null,
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025-12-31",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资产托管业务-资管类产品托管规模比上年末增长",
+              "raw_value": "5.39",
+              "value": "5.39",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025-12-31",
+              "comparison_basis": "比上年末",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资产托管业务-养老金托管规模比上年末增长",
+              "raw_value": "13.79",
+              "value": "13.79",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025-12-31",
+              "comparison_basis": "比上年末",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资产托管业务-期货资产托管报告期内最高规模",
+              "raw_value": "超1,000",
+              "value": "1000",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "greater_than",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "rm-010",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-f31145fc99a0cb170cb39b63",
+        "fact_id": "rm-010",
+        "element": "revenue_model",
+        "state": "limited",
+        "label": "保真限用／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "fact": {
+          "fact_id": "rm-010",
+          "text": "托管业务开展半导体、新能源、生物医药、环保、绿色交通等领域的产业基金托管，新增托管规模110亿元；优化公募基金托管业务结构，权益类产品在新增公募基金托管项目中占比超90%；与信托公司合作实现家庭服务信托、薪酬管理服务信托首笔托管项目落地。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "metrics": [
+            {
+              "name": "资产托管业务-产业基金托管新增规模",
+              "raw_value": "110",
+              "value": "110",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资产托管业务-权益类产品占新增公募基金托管项目比例",
+              "raw_value": "超90",
+              "value": "90",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "占新增公募基金托管项目",
+              "qualifier": "greater_than",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "rm-011",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-f31145fc99a0cb170cb39b63",
+        "fact_id": "rm-011",
+        "element": "revenue_model",
+        "state": "limited",
+        "label": "保真限用／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "evidence_ids": [
+          "source-0007",
+          "source-0008"
+        ],
+        "fact": {
+          "fact_id": "rm-011",
+          "text": "认股权业务以“债权+股权选择权”投贷联动模式，为科技企业提供覆盖全生命周期的综合金融解决方案，在提供信贷支持的同时通过协议锁定未来增资的优先投资权；报告期末累计与近300家科创企业签署协议，重点覆盖半导体、人工智能、生物医药等领域；配套发行“阳光紫鑫享”系列私募产品，以优质债权资产为基础融入认股权配置。",
+          "subject_scope": "business_segment",
+          "period": "2025年度/2025-12-31",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "认股权业务-签署协议科创企业数",
+              "raw_value": "近300",
+              "value": "300",
+              "unit": "家",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025-12-31",
+              "comparison_basis": null,
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "rm-012",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-f31145fc99a0cb170cb39b63",
+        "fact_id": "rm-012",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0002"
+        ],
+        "fact": {
+          "fact_id": "rm-012",
+          "text": "发展代客外汇业务，为进出口企业提供汇率衍生品避险服务，坚持汇率风险中性理念。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      }
+    }
+  ]
+}

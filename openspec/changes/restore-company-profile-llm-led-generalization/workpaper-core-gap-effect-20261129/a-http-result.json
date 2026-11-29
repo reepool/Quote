@@ -1,0 +1,25 @@
+{
+  "task": "6.GC",
+  "state": "passed",
+  "companies": 79,
+  "details": [
+    {
+      "instrument_id": "601818.SH",
+      "status": 200,
+      "profile_sha256": "881ce13de9444cd2508fb64eab378c4937550878b76abaf0e8f4350df31794f3",
+      "latest_reading_work_id": "bp-work-f31145fc99a0cb170cb39b63"
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "status": 200,
+      "profile_sha256": "8326eb1ba7d8274975c926cec74f0658984193eb52ff1762227c41e75722b15d",
+      "latest_reading_work_id": "bp-work-22e65ad4764ed5a07aa0b977"
+    }
+  ],
+  "batch_status": 200,
+  "complete_profiles_equal": true,
+  "new_model_calls": 0,
+  "research_tasks_submitted": 0,
+  "execution_environment": "approved network execution",
+  "service_restarted": false
+}

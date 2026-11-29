@@ -1,0 +1,38 @@
+{
+  "task": "6.GC",
+  "state": "sidecar_review_and_private_cleanup_complete",
+  "original_publisher": {
+    "session_id": 13922,
+    "pid": 1860673,
+    "exit_code": 143,
+    "tool_completion_output": "",
+    "termination": "B sent SIGTERM after two SIGINT attempts did not finish asynchronous shutdown; not an inferred OOM or sandbox termination",
+    "partial_receipt_preserved": "b-publication-result.json",
+    "partial_explanation": "b-publication-failure.json"
+  },
+  "A_continuation_review": {
+    "script": "a-publish-continuation.py",
+    "blocking_findings": 0,
+    "scope": "Exact approved raw hashes, accept existing light without rewrite, original writer append of East, old501 pre/post hashes, isolated same-report query/export/fresh, no semantic mutation/model call",
+    "actual_result": "a-publication-continuation.json"
+  },
+  "cleanup": {
+    "removed_private_roots": [
+      "/home/python/Quote/data/QuoteBak/company-profile-6gc-b-TRISRC4T",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gc-publish-q5lqiubu"
+    ],
+    "files_removed": 17,
+    "disposable_databases": 3,
+    "duplicate_seed_and_export_files": 14,
+    "measured_allocated_bytes_before_removal": 5595136,
+    "ownership": "This card's original B run root and this B's interrupted publication staging root",
+    "active_handles": "lsof +D both exact roots: no output, exit1",
+    "symlinks_found": 0,
+    "recoverability": "Disposable databases/staging can be rebuilt from retained task plans and original artifacts without another model call",
+    "retained": "All3 real raw records, all11 wire receipts, frozen operator/plan/readiness, original started/partial/check receipts and A source/publication records",
+    "unknown_or_parallel_paths_deleted": false
+  },
+  "new_main_writes_after_A_takeover": 0,
+  "new_model_calls": 0,
+  "commit_push": "Not performed; A owns HTTP/Git/document closeout"
+}

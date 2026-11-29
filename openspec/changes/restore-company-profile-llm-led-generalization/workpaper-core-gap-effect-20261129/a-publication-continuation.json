@@ -1,0 +1,29 @@
+{
+  "task": "6.GC",
+  "state": "published",
+  "model_calls": 0,
+  "targets": [
+    {
+      "instrument_id": "601818.SH",
+      "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-f31145fc99a0cb170cb39b63.json",
+      "sha256": "41f92f7c914425d7bc564203d5363d549a18449e859a2a395868ea0a49070dee",
+      "already_written_exactly": true,
+      "new_append": false,
+      "profile_sha256": "881ce13de9444cd2508fb64eab378c4937550878b76abaf0e8f4350df31794f3"
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-22e65ad4764ed5a07aa0b977.json",
+      "sha256": "649946866053cb4d9ec692964c8355c7537fc8f9ad7940fdc1388825333ce02e",
+      "already_written_exactly": false,
+      "new_append": true,
+      "profile_sha256": "8326eb1ba7d8274975c926cec74f0658984193eb52ff1762227c41e75722b15d"
+    }
+  ],
+  "approval_sha256": "4185895b7f55eb8103314d02878b46892eb67831e4d706661d3cab01bb31fc9c",
+  "original_501_files_unchanged": true,
+  "local_query_export_fresh_equal": true,
+  "old_partial_attempt_preserved": "b-publication-result.json",
+  "deployed_HTTP": "separate verify_deployed_api.py",
+  "ninghu_not_published": true
+}

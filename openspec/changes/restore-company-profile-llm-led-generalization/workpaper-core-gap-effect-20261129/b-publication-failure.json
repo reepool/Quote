@@ -1,0 +1,16 @@
+{
+  "task": "6.GC",
+  "state": "first_publication_terminated_after_partial_append",
+  "exit_code": 143,
+  "original_receipt_preserved": "b-publication-result.json",
+  "original_receipt_state": "started",
+  "step": "601818.SH export completed, then in-process asynchronous API verification did not finish",
+  "observation": "Exact publisher process1860673 remained in epoll_wait with worker threads waiting; SIGINT did not finish shutdown; SIGTERM exited143.",
+  "appended_work_ids": ["bp-work-f31145fc99a0cb170cb39b63"],
+  "not_appended_work_ids": ["bp-work-22e65ad4764ed5a07aa0b977"],
+  "rollback_or_overwrite": false,
+  "ninghu_published": false,
+  "model_calls": 0,
+  "mechanical_remedy": "Do not replay601818. Revised publisher keeps synchronous research projection/query/export/fresh verification; A handles actual HTTP. A updates exact publisher hash and narrows follow-up manifest to300059 only, using fresh check/result receipt filenames.",
+  "temporary_root_pending_exact_cleanup": "/home/python/Quote/data/QuoteBak/company-profile-6gc-publish-q5lqiubu"
+}

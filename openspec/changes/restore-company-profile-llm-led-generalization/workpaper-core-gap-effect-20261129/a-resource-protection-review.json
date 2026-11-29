@@ -1,0 +1,59 @@
+{
+  "task": "6.GC",
+  "actual": [
+    {
+      "instrument_id": "600377.SH",
+      "physical_requests": 3,
+      "charged_tokens": 173609,
+      "cost_status": "unknown",
+      "recoveries": 0,
+      "physical_wait_seconds_sum": 584.119
+    },
+    {
+      "instrument_id": "601818.SH",
+      "physical_requests": 5,
+      "charged_tokens": 108778,
+      "cost_status": "unknown",
+      "recoveries": 0,
+      "physical_wait_seconds_sum": 498.135
+    },
+    {
+      "instrument_id": "300059.SZ",
+      "physical_requests": 3,
+      "charged_tokens": 100928,
+      "cost_status": "unknown",
+      "recoveries": 0,
+      "physical_wait_seconds_sum": 433.923
+    }
+  ],
+  "physical_requests": 11,
+  "charged_tokens": 383315,
+  "business_wall_seconds_from_start_marker_to_result_mtime": 665.467,
+  "wall_time_basis": "Approximate group wall time from persisted start marker timestamp and final result file mtime; not exact active developer time.",
+  "all_physical_http_status_200": true,
+  "original_research_files_unchanged": 501,
+  "GA_sealed_files_unchanged": 401,
+  "old_dirty_noncard_files_unchanged": true,
+  "preparation_failures": [
+    "relative private-root rejected before prepare",
+    "ReportIdentity model versus JSON comparison fixed",
+    "provider document authorization binding fixed before send",
+    "budget price Decimal fixed before send",
+    "A invoked run without freeze after failed freeze; safely rejected before started marker or budget construction; zero model calls"
+  ],
+  "A_and_B_active_development_seconds": "unknown; includes material avoidable handoff/reinspection overhead, not model wait time",
+  "review": {
+    "blocking_fixed_before_real_sends": [
+      "provider binding",
+      "ReportIdentity comparison",
+      "budget Decimal type"
+    ],
+    "remaining_known_blocking_to_this_delivery": 0,
+    "nonblocking_not_expanded": [
+      "minor duplicate old/new descriptions",
+      "optional exact figures",
+      "supply chain detail"
+    ],
+    "ninghu_business_target_failed_not_claimed_fixed": true
+  }
+}

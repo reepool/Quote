@@ -1,0 +1,25 @@
+{
+  "task": "6.GC",
+  "authorized": true,
+  "approval_reference": "user-20261129-6GC-three-core-gaps-combined-implementation-approved",
+  "utc": "2026-11-29T11:13:42.170348+00:00",
+  "b_plan_sha256": "4e4fbfd6b65438b3aabc2de442eae637c96bc952875ecc4f1ef628f7beeb2908",
+  "card_sha256": "8bc1b935326e596cb1e7d648ed5b56ffb45bf2f39e2081258829f78fbf878bdd",
+  "source_acceptance_sha256": "a7997eea575b9483618ce8d7572ec303cb9474f3bad43ac305c552bb6c81ea37",
+  "b_readiness_sha256": "9630b1407a8a43a17355c918dba4bd286a1be213569776bce5f2255626ffc35d",
+  "runtime_bundle_sha256": "3345744dc574e1daab6ebd1f87ac8e738e919d9cac744e6958986eeebebe4ac2",
+  "independent_reference_sent_to_models": false,
+  "limits": {
+    "company_seconds": 6000,
+    "company_tokens": 1000000,
+    "company_physical": 10,
+    "recoveries": 3,
+    "per_logical": 1,
+    "group_seconds": 12600,
+    "group_tokens": 3000000,
+    "group_physical": 30,
+    "concurrency": 3
+  },
+  "old_scores_unchanged": true,
+  "known_case_only_no_new20_100_or_production": true
+}

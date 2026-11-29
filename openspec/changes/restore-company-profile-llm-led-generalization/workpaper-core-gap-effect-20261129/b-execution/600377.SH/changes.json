@@ -1,0 +1,1453 @@
+{
+  "instrument_id": "600377.SH",
+  "changes": [
+    {
+      "fact_id": "F001",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F001",
+        "element": "business_structure",
+        "state": "limited",
+        "label": "保真限用／待核",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。",
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "fact": {
+          "fact_id": "F001",
+          "text": "公司是江苏省唯一的上市路桥投资运营公司，主营江苏省境内收费路桥的投资、建设、经营及管理，并开发高速公路沿线服务区配套业务；同时探索交通+、清洁能源等业务。公司披露了控股已开通、控股新建、直接投资参股路桥项目数量及总里程，核心资产沪宁高速江苏段连接上海、苏州、无锡、常州、镇江、南京。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "metrics": [
+            {
+              "name": "控股已开通路桥项目",
+              "raw_value": "12",
+              "value": "12",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "控股的新建路桥项目",
+              "raw_value": "3",
+              "value": "3",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "直接投资的参股路桥项目",
+              "raw_value": "4",
+              "value": "4",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "总里程",
+              "raw_value": "约1,000",
+              "value": "1000",
+              "unit": "公里",
+              "source_unit": "公里",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F001",
+        "element": "business_structure",
+        "state": "limited",
+        "label": "保真限用／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "evidence_ids": [
+          "source-0003"
+        ],
+        "fact": {
+          "fact_id": "F001",
+          "text": "公司是江苏省唯一的上市路桥投资运营公司，主营江苏省境内收费路桥的投资、建设、经营及管理，并开发高速公路沿线服务区配套业务；同时探索交通+、清洁能源等业务。公司披露了控股已开通、控股新建、直接投资参股路桥项目数量及总里程，核心资产沪宁高速江苏段连接上海、苏州、无锡、常州、镇江、南京。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "metrics": [
+            {
+              "name": "控股已开通路桥项目",
+              "raw_value": "12",
+              "value": "12",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "控股的新建路桥项目",
+              "raw_value": "3",
+              "value": "3",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "直接投资的参股路桥项目",
+              "raw_value": "4",
+              "value": "4",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "总里程",
+              "raw_value": "约1,000",
+              "value": "1000",
+              "unit": "公里",
+              "source_unit": "公里",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F002",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F002",
+        "element": "products_services",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0003",
+          "source-0006"
+        ],
+        "fact": {
+          "fact_id": "F002",
+          "text": "公司提供收费公路通行服务，并通过服务区提供油品销售、充电、租赁等配套服务；收费路桥权益覆盖沪宁、宁常、镇溧、广靖、锡澄、锡宜、镇丹、常宜、宜长、五峰山大桥、宁扬长江大桥及沿江、江阴大桥、苏嘉杭、常嘉等路桥。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0006"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F002",
+        "element": "products_services",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0003",
+          "source-0006"
+        ],
+        "fact": {
+          "fact_id": "F002",
+          "text": "公司提供收费公路通行服务，并通过服务区提供油品销售、充电、租赁等配套服务；收费路桥权益覆盖沪宁、宁常、镇溧、广靖、锡澄、锡宜、镇丹、常宜、宜长、五峰山大桥、宁扬长江大桥及沿江、江阴大桥、苏嘉杭、常嘉等路桥。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0006"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F003",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F003",
+        "element": "products_services",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0006",
+          "source-0025"
+        ],
+        "fact": {
+          "fact_id": "F003",
+          "text": "清洁能源业务由云杉清能公司经营，涉及光伏、风力发电投资开发运营；地产业务由宁沪置业、瀚威公司经营；另有清障救援、受托管理、广告经营、酒店经营等业务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0006",
+            "source-0025"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F003",
+        "element": "products_services",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0006",
+          "source-0025"
+        ],
+        "fact": {
+          "fact_id": "F003",
+          "text": "清洁能源业务由云杉清能公司经营，涉及光伏、风力发电投资开发运营；地产业务由宁沪置业、瀚威公司经营；另有清障救援、受托管理、广告经营、酒店经营等业务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0006",
+            "source-0025"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F007",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F007",
+        "element": "revenue_model",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0012",
+          "source-0006"
+        ],
+        "fact": {
+          "fact_id": "F007",
+          "text": "电力销售收入同比下降，主要受风资源波动及行业调控等因素影响。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0012",
+            "source-0006"
+          ],
+          "metrics": [
+            {
+              "name": "电力销售收入",
+              "raw_value": "685,134,055.48",
+              "value": "685134055.48",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "电力销售收入同比",
+              "raw_value": "-4.81",
+              "value": "-4.81",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F007",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0012",
+          "source-0006"
+        ],
+        "fact": {
+          "fact_id": "F007",
+          "text": "电力销售收入同比下降，主要受风资源波动及行业调控等因素影响。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0012",
+            "source-0006"
+          ],
+          "metrics": [
+            {
+              "name": "电力销售收入",
+              "raw_value": "685,134,055.48",
+              "value": "685134055.48",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "电力销售收入同比",
+              "raw_value": "-4.81",
+              "value": "-4.81",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F009",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F009",
+        "element": "revenue_model",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0012"
+        ],
+        "fact": {
+          "fact_id": "F009",
+          "text": "清障业务收入同比下降。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "metrics": [
+            {
+              "name": "清障业务收入",
+              "raw_value": "6,444,014.25",
+              "value": "6444014.25",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F009",
+        "element": "revenue_model",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0012"
+        ],
+        "fact": {
+          "fact_id": "F009",
+          "text": "清障业务收入同比下降。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "metrics": [
+            {
+              "name": "清障业务收入",
+              "raw_value": "6,444,014.25",
+              "value": "6444014.25",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F014",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F014",
+        "element": "operations_and_inputs",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "fact": {
+          "fact_id": "F014",
+          "text": "云杉清能公司并网项目总装机容量和全年发电量形成清洁能源运营规模；如东风电与光伏电站可利用率保持高位。",
+          "subject_scope": "named_subsidiary",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "metrics": [
+            {
+              "name": "并网项目总装机容量",
+              "raw_value": "653",
+              "value": "653",
+              "unit": "MW",
+              "source_unit": "MW",
+              "currency": null,
+              "subject_scope": "named_subsidiary",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "全年发电量",
+              "raw_value": "10.2",
+              "value": "10.2",
+              "unit": "亿千瓦时",
+              "source_unit": "亿千瓦时",
+              "currency": null,
+              "subject_scope": "named_subsidiary",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F014",
+        "element": "operations_and_inputs",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "fact": {
+          "fact_id": "F014",
+          "text": "云杉清能公司并网项目总装机容量和全年发电量形成清洁能源运营规模；如东风电与光伏电站可利用率保持高位。",
+          "subject_scope": "named_subsidiary",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "metrics": [
+            {
+              "name": "并网项目总装机容量",
+              "raw_value": "653",
+              "value": "653",
+              "unit": "MW",
+              "source_unit": "MW",
+              "currency": null,
+              "subject_scope": "named_subsidiary",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "全年发电量",
+              "raw_value": "10.2",
+              "value": "10.2",
+              "unit": "亿千瓦时",
+              "source_unit": "亿千瓦时",
+              "currency": null,
+              "subject_scope": "named_subsidiary",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F015",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F015",
+        "element": "operations_and_inputs",
+        "state": "limited",
+        "label": "保真限用／待核",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。",
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "evidence_ids": [
+          "source-0020"
+        ],
+        "fact": {
+          "fact_id": "F015",
+          "text": "公司2025年投资支出同比下降，主要由于对路桥项目建设投资同比减少。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0020"
+          ],
+          "metrics": [
+            {
+              "name": "已实施投资支出",
+              "raw_value": "约8,964,782",
+              "value": "8964782",
+              "unit": "千元",
+              "source_unit": "千元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F015",
+        "element": "operations_and_inputs",
+        "state": "limited",
+        "label": "保真限用／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "evidence_ids": [
+          "source-0020"
+        ],
+        "fact": {
+          "fact_id": "F015",
+          "text": "公司2025年投资支出同比下降，主要由于对路桥项目建设投资同比减少。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0020"
+          ],
+          "metrics": [
+            {
+              "name": "已实施投资支出",
+              "raw_value": "约8,964,782",
+              "value": "8964782",
+              "unit": "千元",
+              "source_unit": "千元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F016",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F016",
+        "element": "operations_and_inputs",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0015"
+        ],
+        "fact": {
+          "fact_id": "F016",
+          "text": "前五名供应商采购额及占年度采购总额比例见指标，供应商采购集中度较高。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0015"
+          ],
+          "metrics": [
+            {
+              "name": "前五名供应商采购额",
+              "raw_value": "135,399",
+              "value": "135399",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "前五名供应商采购额占年度采购总额",
+              "raw_value": "42.56",
+              "value": "42.56",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "年度采购总额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F016",
+        "element": "operations_and_inputs",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "final",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0015"
+        ],
+        "fact": {
+          "fact_id": "F016",
+          "text": "前五名供应商采购额135,399万元，占年度采购总额42.56%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0015"
+          ],
+          "metrics": [
+            {
+              "name": "前五名供应商采购额",
+              "raw_value": "135,399",
+              "value": "135399",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "前五名供应商采购额占年度采购总额",
+              "raw_value": "42.56",
+              "value": "42.56",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "年度采购总额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F017",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F017",
+        "element": "customers_channels_markets",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0015",
+          "source-0013"
+        ],
+        "fact": {
+          "fact_id": "F017",
+          "text": "主营业务分布于江苏省内，经营区域位于长三角；前五名客户销售额占年度销售总额比例较低。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0015",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "前五名客户销售额占年度销售总额",
+              "raw_value": "3.93",
+              "value": "3.93",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "年度销售总额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F017",
+        "element": "customers_channels_markets",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "final",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0003",
+          "source-0013",
+          "source-0015"
+        ],
+        "fact": {
+          "fact_id": "F017",
+          "text": "主营业务分布于江苏省内，经营区域位于长三角；前五名客户销售额占年度销售总额3.93%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0013",
+            "source-0015"
+          ],
+          "metrics": [
+            {
+              "name": "前五名客户销售额占年度销售总额",
+              "raw_value": "3.93",
+              "value": "3.93",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "年度销售总额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F018",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F018",
+        "element": "customers_channels_markets",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "fact": {
+          "fact_id": "F018",
+          "text": "公司控股路网加权平均流量同比下降，沪宁高速日均通行费收入同比增长。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "metrics": [
+            {
+              "name": "控股路网加权平均流量合计",
+              "raw_value": "67,983",
+              "value": "67983",
+              "unit": "辆/日",
+              "source_unit": "辆/日",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "沪宁高速日均通行费收入",
+              "raw_value": "15,082",
+              "value": "15082",
+              "unit": "千元/日",
+              "source_unit": "千元/日",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F018",
+        "element": "customers_channels_markets",
+        "state": "limited",
+        "label": "保真限用／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [
+          "模型源核仅支持原描述及未受限指标；部分原指标已隔离，不能视为完整数值覆盖。",
+          "叙述、期间和引证受source-0004支持：集团控制并已建成通车的12个收费路桥项目中，公司控股路网加权平均流量合计同比下降，沪宁高速日均通行费收入同比增长。但单一consolidated_group不能同时表达两个对象：前者是12个控股已通车项目的加权平均统计口径，不是集团整体车流量；后者是沪宁高速具体路段。参股路桥、服务区等不共享该流量口径。应只限制事实范围枚举，保留原文对象关系，不改写成集团总量。",
+          "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。"
+        ],
+        "evidence_ids": [
+          "source-0004"
+        ],
+        "fact": {
+          "fact_id": "F018",
+          "text": "公司控股路网加权平均流量同比下降，沪宁高速日均通行费收入同比增长。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "metrics": [
+            {
+              "name": "沪宁高速日均通行费收入",
+              "raw_value": "15,082",
+              "value": "15082",
+              "unit": "千元/日",
+              "source_unit": "千元/日",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": "叙述、期间和引证受source-0004支持：集团控制并已建成通车的12个收费路桥项目中，公司控股路网加权平均流量合计同比下降，沪宁高速日均通行费收入同比增长。但单一consolidated_group不能同时表达两个对象：前者是12个控股已通车项目的加权平均统计口径，不是集团整体车流量；后者是沪宁高速具体路段。参股路桥、服务区等不共享该流量口径。应只限制事实范围枚举，保留原文对象关系，不改写成集团总量。"
+        },
+        "subject_scope_gap": {
+          "field": "subject_scope",
+          "state": "unclear",
+          "reason": "叙述、期间和引证受source-0004支持：集团控制并已建成通车的12个收费路桥项目中，公司控股路网加权平均流量合计同比下降，沪宁高速日均通行费收入同比增长。但单一consolidated_group不能同时表达两个对象：前者是12个控股已通车项目的加权平均统计口径，不是集团整体车流量；后者是沪宁高速具体路段。参股路桥、服务区等不共享该流量口径。应只限制事实范围枚举，保留原文对象关系，不改写成集团总量。",
+          "consolidated_aggregation_allowed": false,
+          "usage_restriction": "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。",
+          "review_basis": "model_source_check",
+          "model_finding_ids": [
+            "F018-scope-limit"
+          ],
+          "model_reasons": [
+            "叙述、期间和引证受source-0004支持：集团控制并已建成通车的12个收费路桥项目中，公司控股路网加权平均流量合计同比下降，沪宁高速日均通行费收入同比增长。但单一consolidated_group不能同时表达两个对象：前者是12个控股已通车项目的加权平均统计口径，不是集团整体车流量；后者是沪宁高速具体路段。参股路桥、服务区等不共享该流量口径。应只限制事实范围枚举，保留原文对象关系，不改写成集团总量。"
+          ]
+        },
+        "metric_gaps": [
+          {
+            "metric_index": 0,
+            "name": "控股路网加权平均流量合计",
+            "state": "withheld",
+            "reason": "事实叙述、期间和引证受source-0004支持。原metrics[0]控股路网加权平均流量合计的67,983辆/日对应报告期流量合计列，单位和水平值可靠，但subject_scope=consolidated_group不可靠：表题是集团控制并已建成通车的12个收费路桥项目运营数据，行名是公司控股路网加权平均，不能从外层事实继承为集团总量。metrics[1]沪宁高速日均通行费收入的business_segment与具体路段一致，不列入本次限制。不替换原数值或范围标签。",
+            "review_basis": "model_source_check",
+            "model_finding_ids": [
+              "F018-metric-scope"
+            ],
+            "model_reasons": [
+              "事实叙述、期间和引证受source-0004支持。原metrics[0]控股路网加权平均流量合计的67,983辆/日对应报告期流量合计列，单位和水平值可靠，但subject_scope=consolidated_group不可靠：表题是集团控制并已建成通车的12个收费路桥项目运营数据，行名是公司控股路网加权平均，不能从外层事实继承为集团总量。metrics[1]沪宁高速日均通行费收入的business_segment与具体路段一致，不列入本次限制。不替换原数值或范围标签。"
+            ]
+          }
+        ],
+        "metric_source_indices": [
+          1
+        ]
+      }
+    },
+    {
+      "fact_id": "F019",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F019",
+        "element": "operating_drivers",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0002"
+        ],
+        "fact": {
+          "fact_id": "F019",
+          "text": "利润总额下降受江苏银行分红周期变化影响；2025年确认分红较2024年减少。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [
+            {
+              "name": "江苏银行分红确认",
+              "raw_value": "1.68",
+              "value": "1.68",
+              "unit": "亿元",
+              "source_unit": "亿元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "江苏银行分红确认",
+              "raw_value": "6.08",
+              "value": "6.08",
+              "unit": "亿元",
+              "source_unit": "亿元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2024年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F019",
+        "element": "operating_drivers",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0002"
+        ],
+        "fact": {
+          "fact_id": "F019",
+          "text": "利润总额下降受江苏银行分红周期变化影响；2025年确认分红较2024年减少。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [
+            {
+              "name": "江苏银行分红确认",
+              "raw_value": "1.68",
+              "value": "1.68",
+              "unit": "亿元",
+              "source_unit": "亿元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "江苏银行分红确认",
+              "raw_value": "6.08",
+              "value": "6.08",
+              "unit": "亿元",
+              "source_unit": "亿元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2024年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F020",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F020",
+        "element": "operating_drivers",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "fact": {
+          "fact_id": "F020",
+          "text": "油品销量同比增长，但进销差价收缩导致油品销售毛利率下降。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "metrics": [
+            {
+              "name": "油品总销售量同比",
+              "raw_value": "2.74",
+              "value": "2.74",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F020",
+        "element": "operating_drivers",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "fact": {
+          "fact_id": "F020",
+          "text": "油品销量同比增长，但进销差价收缩导致油品销售毛利率下降。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "metrics": [
+            {
+              "name": "油品总销售量同比",
+              "raw_value": "2.74",
+              "value": "2.74",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F021",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F021",
+        "element": "operating_drivers",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "fact": {
+          "fact_id": "F021",
+          "text": "部分路段改扩建封闭施工影响通行费：沿江高速施工使宁常高速收入下降、沪宁高速增长；镇溧高速施工使镇溧高速下降、五峰山大桥增长；沪宜、京沪等扩建也影响相关路段。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F021",
+        "element": "operating_drivers",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "final",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "fact": {
+          "fact_id": "F021",
+          "text": "部分路段改扩建封闭施工影响通行费收入：注1，受2024年11月起沪武高速太仓至常州段扩建工程施工影响，沿江高速通行受限，本报告期内与沿江高速相连的宁常高速通行费收入同比下降，与沿江高速平行的沪宁高速通行费收入同比增长。注2，受2025年4月起公司下辖的扬溧高速镇江南至丹徒枢纽段改扩建工程封闭施工影响，镇溧高速本报告期内通行费收入同比下降；受该施工影响，五峰山大桥本报告期内通行费收入同比增长，截至报告期末该施工项目已较计划工期提前建成通车。注3，受2024年3月沪宜高速公路雪堰枢纽至西坞枢纽路段改扩建半幅封闭施工影响，锡宜高速和常宜高速本报告期内通行费收入同比下降，截至报告期末该施工项目已按计划进度建成通车。注4，受2025年6月京沪高速公路广陵枢纽至靖江枢纽段扩建工程封闭施工影响，广靖高速和锡澄高速本报告期内通行费收入同比下降。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F022",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F022",
+        "element": "material_changes",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0004",
+          "source-0012"
+        ],
+        "fact": {
+          "fact_id": "F022",
+          "text": "报告期末起，原配套服务中清障业务调整为独立业态；非服务区租赁业务并入其他业务；地产公司租赁业务并入地产业务；上年同期数据追溯调整，不影响合并营业收入、成本、利润总额。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004",
+            "source-0012"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F022",
+        "element": "material_changes",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0004",
+          "source-0012"
+        ],
+        "fact": {
+          "fact_id": "F022",
+          "text": "报告期末起，原配套服务中清障业务调整为独立业态；非服务区租赁业务并入其他业务；地产公司租赁业务并入地产业务；上年同期数据追溯调整，不影响合并营业收入、成本、利润总额。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004",
+            "source-0012"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F023",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F023",
+        "element": "material_changes",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "fact": {
+          "fact_id": "F023",
+          "text": "报告期内锡宜高速公路南段扩建项目建成通车；宁扬长江大桥北接线项目于2026年1月1日正式通车运营；锡太、丹金、广靖北段等项目继续建设。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F023",
+        "element": "material_changes",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "fact": {
+          "fact_id": "F023",
+          "text": "报告期内锡宜高速公路南段扩建项目建成通车；宁扬长江大桥北接线项目于2026年1月1日正式通车运营；锡太、丹金、广靖北段等项目继续建设。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "F024",
+      "before": {
+        "reading_work_id": "bp-work-dd630fcef5b6ae9159e4e5c4",
+        "fact_id": "F024",
+        "element": "material_changes",
+        "state": "pending",
+        "label": "待核（无其他限用）",
+        "review_basis": "not_reviewed",
+        "model_review_stage": null,
+        "reasons": [
+          "尚未源复核。"
+        ],
+        "evidence_ids": [
+          "source-0004",
+          "source-0013"
+        ],
+        "fact": {
+          "fact_id": "F024",
+          "text": "自2025年9月1日起，江苏免收高速公路车辆救援服务拖车、吊车费用，救援车辆由各高速公路运营单位负责，公司清障业务列报和收入受到影响。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004",
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      },
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "F024",
+        "element": "material_changes",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "initial",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0004",
+          "source-0013"
+        ],
+        "fact": {
+          "fact_id": "F024",
+          "text": "自2025年9月1日起，江苏免收高速公路车辆救援服务拖车、吊车费用，救援车辆由各高速公路运营单位负责，公司清障业务列报和收入受到影响。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004",
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      }
+    },
+    {
+      "fact_id": "review-add:OM-scale-revenue",
+      "before": null,
+      "after": {
+        "reading_work_id": "bp-work-e017d619d2b007e0c3de4ff5",
+        "fact_id": "review-add:OM-scale-revenue",
+        "element": "scale_and_mix",
+        "state": "reviewed",
+        "label": "已核（研究用途，非正式接受）／模型源核",
+        "review_basis": "model_source_check",
+        "model_review_stage": "final",
+        "reasons": [],
+        "evidence_ids": [
+          "source-0001",
+          "source-0011"
+        ],
+        "fact": {
+          "fact_id": "review-add:OM-scale-revenue",
+          "text": "2025年度，本集团实现营业收入20,289,199,757.75元，同比下降12.54%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0011"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入",
+              "raw_value": "20,289,199,757.75",
+              "value": "20289199757.75",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "营业收入同比增减",
+              "raw_value": "-12.54",
+              "value": "-12.54",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        }
+      }
+    }
+  ]
+}
