@@ -1,0 +1,45 @@
+{
+  "task": "6.FZ",
+  "state": "post_restart_actual_HTTP_verified",
+  "user_restart_reported": true,
+  "checks": {
+    "catalog_status": 200,
+    "catalog_companies": 59,
+    "visible_facts": 1528,
+    "visible_metrics": 2371,
+    "batch_status": 200,
+    "batch_profiles_equal_persisted": true,
+    "details": [
+      {
+        "instrument_id": "603605.SH",
+        "status": 200,
+        "reading_work_id": "bp-work-a139cbbbc6437d96b849941e",
+        "full_profile_sha256": "5285d1f5eeb2d46a676aa262752b29e0367a3987279ce72fd65ff68b6a46643d",
+        "equals_batch_and_persisted_profile": true
+      },
+      {
+        "instrument_id": "601156.SH",
+        "status": 200,
+        "reading_work_id": "bp-work-79c51ee4807381874b328e36",
+        "full_profile_sha256": "8dbf18d6fd6923ccc42f90120f1b418da7d943681cc3bb1eb949b8ec130c8bf8",
+        "equals_batch_and_persisted_profile": true
+      }
+    ],
+    "east_trade_role_actual_API_visible": true,
+    "research_files_unchanged": 459
+  },
+  "HTTP_requests": 4,
+  "model_requests": 0,
+  "research_tasks_submitted": 0,
+  "service_restart_by_agent": false,
+  "service_status": "MainPID=1769512\nActiveState=active",
+  "response_content_retained": false,
+  "elapsed_seconds": 6.223455369006842,
+  "original_permission_failure": "a-service-load-limit.json retained as historical; user restart resolved its pending action",
+  "scale_or_formal_quality_pass": false,
+  "new_cohort_authorized": false,
+  "new_semantic_claim": "None; verifies deployed reading and content equality, not another source-accuracy assessment",
+  "other_temporary_roots_preserved": [
+    "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-release-fix-aKDhZGdh"
+  ]
+}

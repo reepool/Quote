@@ -1,0 +1,38 @@
+{
+  "task": "6.FZ",
+  "state": "complete_after_user_restart",
+  "overall_card_complete": true,
+  "current_authority": "a-post-restart-verification.json",
+  "original_permission_failure_retained": true,
+  "checks": {
+    "actual_API_catalog_detail_batch_persisted_equal": true,
+    "known_trade_role_visible": true,
+    "companies": 59,
+    "facts": 1528,
+    "metrics": 2371,
+    "research_files_unchanged": 459,
+    "strict": "passed",
+    "diff": "passed",
+    "review": "No new code change or remaining blocker; no repeated semantic/engineering testing needed"
+  },
+  "model_calls": 0,
+  "new_research_tasks": 0,
+  "HTTP_requests_this_closeout": 6,
+  "service_restarts_by_agent": 0,
+  "new_cohort_started": false,
+  "formal_quality_recomputed": false,
+  "cleanup": {
+    "own_root": "/home/python/Quote/data/QuoteBak/company-profile-6fz-http-close-KxZxiWlU",
+    "regular_files": 10,
+    "file_bytes_removed": 2985729,
+    "empty_prior_B_root": "/home/python/Quote/data/QuoteBak/company-profile-6fz-b-release-fix-aKDhZGdh",
+    "prior_B_regular_files_removed": 0,
+    "retained": "One post-restart summary only; original service failure, model results, formal source/cache and current459 research files retained",
+    "recoverability": "Removed one-off scripts/doc snapshots are reproducible; empty B directory has no data"
+  },
+  "git": {
+    "baseline_head": "a77b959f0c6d04da28de2c87031bf57f2abd1609",
+    "existing_changes_preserved": true,
+    "scope": "Only current post-restart documentation delta and verification evidence; normal commit/push follow"
+  }
+}

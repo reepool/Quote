@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-11-29用户重启应用后，[6.FZ运行服务收尾已通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-post-restart-verification.json)：actual8000目录59股/1528内容/2371指标，两股详情及批量逐内容等于保存JSON，东航贸易角色与精确新work_id已可见；原459研究文件保持，0模型/新任务。6.FZ4完成，原权限失败与未完成回执保历史，不回算语义质量或宣称新20/S3通过。下一为已备完整自动流程新20方案的名单/源参考/版本及有限运行合同冻结；本次重启不自动授权新组发送。
+
 2026-11-29 [6.FZ四份已见材料真实观察完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/result.md)：首读70/72支持、11/12核心；自动审后74/74对象、136/136指标、12/12核心支持、4/4基础成立。东航真实新增贸易角色，珀莱雅产品动作及东航期间新错经正常模型闭环纠正；若干旧风险未再输出/未供源，不算全部修复。18物理/705442账本/0恢复/854.790组秒/费用unknown，不冒称未见或回算FY。原59研究交付保持并选两有用后继；实际API接续P1按原reader最小修正、独立测试/清理收尾，不追加模型。下一仅准备完整自动流程新20方案，S3/生产未启。
 
 2026-11-29用户已批准前瞻将**首次完整自动流程交付**作为质量验收对象，详§5.1。首读独立报告诊断，最终自动稿与A人工保护稿分列；99%/95%、已知错误零外放、原可用率/分层/补救/资源条件保持，旧6.FY及更早结论不回算。本轮仅[6.FZ四份已见材料一次策略验证](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-automatic-delivery-check-card.md)及前瞻方案准备，不能用四家开发结果宣称未见/S3通过或直接开启新20/100。

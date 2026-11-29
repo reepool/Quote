@@ -1,6 +1,6 @@
 # 公司画像首读、复核与按需精读：日常命令
 
-运行服务限制（6.FZ收尾）：上述本地新reader与持久研究稿已验证，但8000现有进程尚未重载本轮显式前驱选择代码。`systemctl restart quote-system`被主机拒绝，`sudo -n`需要密码；未强制杀进程或改配置，旧服务继续运行，不能把当前HTTP稿视为本地新稿。需管理员执行`sudo systemctl restart quote-system`后，在获准联网环境运行本卡`verify_current_http.py`做两股只读核对，脚本不触发模型/研究任务。精确状态见[服务加载限制](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-service-load-limit.json)。
+运行服务已核验（6.FZ收尾）：用户于2026-11-29重启应用后，actual8000目录59股/1528内容/2371指标，两份新稿详情和批量结果与持久JSON完整相等，东航货品直销/贸易角色已可见，见[重启后回执](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-post-restart-verification.json)。此前重启权限失败留在[历史限制记录](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-service-load-limit.json)，当前阻塞已解除。GET画像和目录、POST批量查询均只读取保存数据，不触发模型/研究任务。
 
 2026-11-29 6.FZ已将珀莱雅603605.SH和东航物流601156.SH两份有实际增量的审后稿发布到下述统一根，其他57家保持。当前59家1528条内容/2371指标；[两份当前人读版](../../data/research/company_profile_research_v1_20261123/two-reviewed-current-6fz-20261129.md)及[JSON](../../data/research/company_profile_research_v1_20261123/two-reviewed-current-6fz-20261129.json)保来源/作者/模型/缺项。东航现已描述产地直达中的货品直销/贸易角色，未恢复的贸易收入金额及其他细节仍可缺；下方6.FY“贸易变现未获取”的说明保留为其历史时点，不再代表该股当前稿。新稿的部分可选内容与旧稿不同，旧文件/历史结果保持，未把研究更新当未见验收或全字段完整。
 

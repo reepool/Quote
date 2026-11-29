@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+6.FZ已全部收口：用户重启后actual8000两份新稿/东航贸易角色、目录及批量与持久JSON一致，目录59股1528/2371，0模型/新任务，见[重启后核验](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/a-post-restart-verification.json)。旧服务权限阻塞已解除，前序失败保历史；不再对四股追加局部验证。下一按[新20前瞻方案](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-complete-auto-prospective-plan.md)一次冻结名单/资格、独立源参考、完整自动交付质量和预算；本次只完成旧卡，未发送新20/100或启生产。本轮临时脚本/快照及确认空的前序B目录在收尾后清理，不动原459文件/20既有dirty。
+
 6.FZ四股自动流程已交4/4基础、74/74有源对象及136指标，首读/审后/旧风险未输出分列，不推全市场质量。当前同卡完成两份有用审后稿到原研究API的明确版本接续、直接验证/清理/Git；下一[完整自动流程新20方案](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-complete-auto-prospective-plan.md)已备为planned，不是本卡新调用授权。旧FY失败和其余57保留，不继续磨四家/补齐可选供应链，完整证据见[本卡结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/result.md)。
 
 当前执行[6.FZ完整自动流程口径与四份已见材料策略验证](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-automatic-delivery-check-card.md)。用户已授权本卡三项合并实施：前瞻按完整自动稿验收、四份公开年报各一次原两阶段有界验证已实现策略、按效果准备前瞻合同。A冻标准/12基础问/六旧错与一角色遗漏及正控，B原owner连续准备/运行；首读/自动审后/A保护分列，旧失败不重算，不把四股结果当正式未见或直接启20/100。原59/453文件与20既有dirty保护，先清后做/必要一套后清/隔离Git沿本卡。
