@@ -1,0 +1,9 @@
+{
+  "task": "6.GH",
+  "state": "local_read_passed",
+  "profiles": 4,
+  "batch_sha256": "309b73b0d41f4afee4d4b69158c3143cb62b2ae72615b4cfb0b50c38e4f0b58e",
+  "exact_publication_selected": true,
+  "role_gaps_machine_readable": true,
+  "model_calls": 0
+}

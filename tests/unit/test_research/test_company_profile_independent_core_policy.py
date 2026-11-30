@@ -39,6 +39,12 @@ def identity():
     result = workpaper_processing_identity(real=False, review=True, subject_scope_limits=True,
         business_role_review_policy=V3)
     result.update(quality_review_profile='review', repair_profile='test')
+    # This historical v3 suite freezes the v23 dual-array wire. v24 has its own tests.
+    from research.company_profile.workpaper import WORKPAPER_COMPACT_PROMPT_VERSION, WORKPAPER_CONTEXT_REVIEW_POLICY
+    from research.company_profile.workpaper_llm import SECTION_GUIDE_VERSION
+    result.update(prompt_version=WORKPAPER_COMPACT_PROMPT_VERSION,
+        workpaper_review_policy=WORKPAPER_CONTEXT_REVIEW_POLICY, section_guide_version=SECTION_GUIDE_VERSION,
+        source_binding_policy='company_workpaper_source_literals.column-wrapped-amounts.v8')
     return result
 
 

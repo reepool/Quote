@@ -1,0 +1,97 @@
+{
+  "task": "6.GH.postrun.offline",
+  "role": "B",
+  "state": "implemented_verified_frozen_pending_A_review",
+  "scope_authority": "a-postrun-implementation-scope.md plus A explicit workpaper_delivery limitation-gap addition",
+  "base_head": "c4f7947418ef2870ed5f7d6e6aaa0e616b08723d",
+  "new_model_calls": 0,
+  "network_calls": 0,
+  "B_main_research_writes": 0,
+  "service_restart": false,
+  "commit_or_push": false,
+  "processing_identity": {
+    "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+    "review_policy": "company_profile_workpaper_review.v18.stage-bound",
+    "section_guide": "company_profile_section_guide.2026-12-01.earning-mechanisms.v5",
+    "source_binding": "company_workpaper_source_literals.equivalent-spellings.v9",
+    "provider_wire": "company_profile_workpaper_wire.v4.stage-bound",
+    "new_user_flags": 0,
+    "legacy_v23": "explicit old prompt/guide/review identity retains original dual-array wire and strict original source spelling"
+  },
+  "source_sha256": {
+    "research/company_profile/workpaper.py": "0006cc338cbe17367f0651a23b828e7198eb8e7de80a5a0086def32adab4f2b0",
+    "research/company_profile/workpaper_llm.py": "7dea85d78f1ed716efc762a3cd1337b687e202d31b9e42f7fd6985927672e64b",
+    "research/company_profile/workpaper_review.py": "e8e3c0d8e2c20cc096c665659b3b33227f2508c142b6bdd3d9c467b9a3e53782",
+    "research/company_profile/workpaper_delivery.py": "135f6f67a8fd22196c36982ac110dbf0e2e279d89fc3bc0b0453477ab3cd93db",
+    "research/company_profile/stage5_provider.py": "11b11c299307795fcecc1d49dca09a90052e276fbe00de8a0d59061d9e5d9a3e",
+    "research/company_profile/runtime.py": "3344b38fd1cd3aeb2fc14867140b2b8735c0ec7092acab4aeafdad78fb5b399f",
+    "tests/unit/test_research/test_company_profile_stage_bound_contract.py": "8c63b45643699eb18aaa5fd4d635c84f9414e7908abc7da7cc55060e381059ae",
+    "tests/unit/test_research/test_company_profile_constraint_simplification.py": "3108a26ae2cf3cc5bd7a0fc094deae727c5b9322ab0a444c68aa0ff4ccafdea7",
+    "tests/unit/test_research/test_company_profile_independent_core_policy.py": "bca8cf797b94759b465b608c0ec57b620fbf4e9e6e0ecd0ee7b92e3eca12c615"
+  },
+  "changes": [
+    "New explicit v24 repair requests expose only repaired_facts with the existing typed WorkpaperFact wire; old v23 keeps repaired_facts plus narrative_facts. Duplicate/unknown targets and unmatched or absent final verification remain rejected; original Guohai six unsolicited IDs are not silently discarded or adopted.",
+    "Review/repair/final use source-check plus stage instructions, without extraction's eight-element narrative-author requirements. Extraction keeps independent narratives/company features. No added semantic stage or fee request.",
+    "New section guide prioritizes concrete earning mechanisms and short revenue-recognition/segment-business definitions. Existing indexed level4 children are included in new navigation even when a parent financial section exceeds the character limit; old guide retains its old heading request. No stock/page rules or mandatory industry list; section parser/boundaries unchanged.",
+    "New version validation context permits only reversible fullwidth/ASCII slash unit spelling, preserving original fields; magnitude, unit dimensions, explicit currency and numeric consistency checks remain. Existing author/review metadata restores the context on strict persistent reads; no new stored flag.",
+    "New source policy recognizes explicit clause-start 比上年同期 + 减少/下降/降低 + percentage/rate unit as the corresponding negative rate, including line breaks. It supplies no negative monetary balance, no unit conversion or semantic subject/period answer. Old identity remains strict.",
+    "Explicit independent decision.limitation is copied into information_gaps/suggested_acquisitions with original element/fact/evidence and independent_source_check. No keyword interpretation, truth rewrite or raw rejected fact exposure; exact repeated component reasons are not duplicated. Other independent limitations remain visible even when a fact has a different component gap."
+  ],
+  "verification": {
+    "environment": "source /home/python/Quote/scripts/quote_dev_env.sh; all temporary output under fresh QuoteBak root; external network patched to reject",
+    "new_direct": {
+      "passed": 23, "failures": 0, "errors": 0, "seconds_reported": 100.62, "junit_seconds": 100.262,
+      "command": "/home/python/miniconda3/envs/Quote/bin/python -m pytest tests/unit/test_research/test_company_profile_stage_bound_contract.py -q --tb=short --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6gh-b-fix-k9kmMUem/pytest-final -o cache_dir=/home/python/Quote/data/QuoteBak/company-profile-6gh-b-fix-k9kmMUem/cache --junitxml=/home/python/Quote/data/QuoteBak/company-profile-6gh-b-fix-k9kmMUem/final.xml",
+      "original_TaskService_two_stage": "passed; reused established first_read -> saved JSON plan -> new service review_batch procedure with v24/single-array controlled reply;5 scripted physical sends, shared budget, repeated consumption sends0; original writer/query/export/fresh equality;82.00 seconds test call",
+      "saved_real_inputs": "Huatai original SM-F05 glyphs and tunnel first/repair decline spellings pass only new policy without changing authored values; old policy retains original rejection. Guohai original extra-array response still rejects, no adopted original unverified repair.",
+      "negatives": "unknown/duplicate repair IDs, unexpected lane, unavailable/rejected final, wrong unit/magnitude/currency/number/sign, percent-vs-percentage-point and required period validation, bad evidence; semantic wrong-period/subject action rejection also covered by related regression",
+      "selection_boundary": "oversized financial parent with independently selectable level4 revenue child present in new navigation and absent from old; source parser unchanged; no claim that a real model has chosen the child"
+    },
+    "related_regression": {
+      "passed": 116, "failures": 0, "errors": 0, "seconds_reported": 112.61, "junit_seconds": 112.442,
+      "command": "/home/python/miniconda3/envs/Quote/bin/python -m pytest tests/unit/test_research/test_company_profile_model_subject_limits.py tests/unit/test_research/test_company_profile_review_metric_limits.py tests/unit/test_research/test_company_profile_independent_core_policy.py -q --tb=short --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6gh-b-fix-k9kmMUem/pytest-regression -o cache_dir=/home/python/Quote/data/QuoteBak/company-profile-6gh-b-fix-k9kmMUem/cache --junitxml=/home/python/Quote/data/QuoteBak/company-profile-6gh-b-fix-k9kmMUem/regression.xml",
+      "scope": "subject and period guards, per-metric limitations, retained explicit v23 dual-array contract, runtime/sole-writer/read compatibility; no unrelated full suite"
+    },
+    "earlier_small_check": {"passed": 40, "seconds": 26.71, "overlap": "includes22 new direct cases plus18 GG compatibility; not additive to final23", "deselected": "old original two-stage test, replaced by v24 direct proof"},
+    "actual_A_decision_projection": {
+      "approved_input_read_only": "a-publication-approval.json; no new approval or main write made by B",
+      "three_role_gaps": ["601688.SH/RM-N01", "000750.SZ/rm-n1", "000058.SZ/N014"],
+      "result": "all three exact A limitation texts appear as independent_source_check gaps; Huatai CM-F02 separate A scope limitation also visible",
+      "visible_fact_counts": {"601688.SH": 26, "000750.SZ": 16, "000058.SZ": 37, "600820.SH": 23},
+      "projection_hash": "changed by intended added API gaps; A must refresh exact previous bindings and approval, old raw bytes unchanged"
+    },
+    "syntax": "AST parse6 changed application files passed",
+    "git_diff_check": "passed",
+    "failures_resolved_in_development": ["Added provider v4 wire to existing report-reading allowlist after direct request exposed legacy prepared-scope rejection.", "Replaced reentrant Pydantic wrap experiment with before-validator of existing nested models, preserving normal constructor behavior.", "Tests preserve original explicit fields while allowing existing Pydantic missing-default materialization; original raw dictionaries/receipts remain unchanged."]
+  },
+  "review": {
+    "classification": "limited P0-P3 direct-chain review",
+    "blocking_findings_remaining": [],
+    "added_direct_callers": "runtime review-policy allowlists and delivery context-policy comparison only; original source owners/provider/sole writer retained",
+    "nonblocking_or_unrelated": "existing dirty core_evidence_selection/core_skeleton, project documentation and parallel configuration changes not touched; no framework refactor or general registry"
+  },
+  "protection": {
+    "original_6GH_run_files": 98,
+    "original_6GH_run_sha256_check": "passed after code changes",
+    "original_99_research_files": 544,
+    "original_99_research_sha256_check": "passed",
+    "old_GF_and_historical_scores": "unchanged",
+    "publisher_sha256": "ddae79ab662050275cd9ffc602202ab5d17328b2764b4b011df361318a3fe8ed",
+    "publisher_changed": false
+  },
+  "limitations": [
+    "No new real-model semantic effectiveness measurement. Three earning-role omissions and this run's quality/scores stay as originally assessed.",
+    "Saved-response source readiness is not final source review or authorization to adopt original unverified candidates.",
+    "New stage/guide is a future processing identity; it does not mutate the original v23 run or authorize another run.",
+    "Numeric source matching does not infer metric subject/period; semantic reviewers and original independent source decisions remain required.",
+    "Publication and deployed HTTP/model loading belong to A; B has not written the main root, restarted services or removed v17 metadata."
+  ],
+  "cleanup": {
+    "root": "/home/python/Quote/data/QuoteBak/company-profile-6gh-b-fix-k9kmMUem",
+    "temporary_files": 58,
+    "temporary_file_bytes": 3051432,
+    "state": "removed_and_absence_verified",
+    "actual_run_root_2RonysY7": "retained_for_A_closeout; not_B_test_garbage",
+    "necessary_evidence": "single persistent JSON receipt with exact source hashes/commands/results; original run/source/audit evidence untouched"
+  }
+}

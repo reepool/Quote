@@ -30,6 +30,8 @@ from .workpaper import (
     BUSINESS_ROLE_INDEPENDENT_CORE_POLICY, WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS,
     WORKPAPER_COMPACT_PROMPT_VERSION, WORKPAPER_COMPACT_CORE_INSTRUCTIONS,
     WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_CONTEXT_EVIDENCE_POLICY,
+    WORKPAPER_STAGE_PROMPT_VERSION, WORKPAPER_STAGE_REVIEW_POLICY,
+    WORKPAPER_SOURCE_CHECK_INSTRUCTIONS, workpaper_validation_context, _source_spelling_enabled,
     WorkpaperIndependentRepairResponse,
     WorkpaperUseReview, _Model,
 )
@@ -316,6 +318,8 @@ Faithful explicit uncertainty or a correctly narrowed core may resolve an overst
 optional detail/style or novelty alone is not rejection. Reject false or unjustifiably
 certain assertions. No new repairs, changed identities or publication approval.
 """
+STAGE_REPAIR_INSTRUCTIONS = COMPACT_REPAIR_INSTRUCTIONS.replace(
+    "across repaired_facts/narrative_facts", "in repaired_facts")
 
 
 def _review_response_type(subject_policy):
@@ -479,7 +483,7 @@ def plan_review_follow_up(paper: CompanyProfileWorkpaper, receipts=(), *, source
                 if payload != item.get("response_payload"):
                     raise ValueError("payload differs from original bytes")
                 response_type = (_review_response_type(review.subject_scope_limit_policy
-                    if review.policy_version in {SUBJECT_REVIEW_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY} else None)
+                    if review.policy_version in {SUBJECT_REVIEW_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY} else None)
                     if retained == initial else WorkpaperIndependentRepairResponse
                     if "narrative_facts" in payload else WorkpaperRepairResponse)
                 response_type.model_validate(payload)
@@ -645,7 +649,8 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
         seed = bind_workpaper_draft(
             WorkpaperDraftResponse.model_validate(normalize_workpaper_draft(
                 extraction_payload, metric_format_policy=metric_format_policy,
-                business_role_policy=saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG))),
+                business_role_policy=saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG), prompt_version=saved_identity.get("prompt_version")),
+                context=workpaper_validation_context(saved_identity.get("prompt_version"))),
             report=paper.report, reading_scope=paper.reading_scope, evidence=paper.evidence,
             origin=paper.origin, generation=generation,
         )
@@ -666,7 +671,7 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
         resume = {"mode": follow_up["resume_mode"], "original_draft_hash": workpaper_hash(seed),
                   "review_policy_version": paper.quality_review.policy_version,
                   "document_version": paper.report.document_version, "receipts": retained}
-        if (paper.quality_review.policy_version in {SUBJECT_REVIEW_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY}
+        if (paper.quality_review.policy_version in {SUBJECT_REVIEW_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY}
             and paper.quality_review.subject_scope_limit_policy is not None):
             resume[SUBJECT_LIMIT_FLAG] = paper.quality_review.subject_scope_limit_policy
         for item in retained:
@@ -682,7 +687,8 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
         # Neither a caller-written subset nor the old final can supply answers.
         candidates = {}
         sources = {item.evidence_id: item for item in seed.evidence}
-        independent_repair = saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG) == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+        independent_repair = (saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG) == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+                              and saved_identity.get("prompt_version") != WORKPAPER_STAGE_PROMPT_VERSION)
         raw_facts = [(f, False) for f in resume["repair_response"]["repaired_facts"]]
         if independent_repair:
             raw_facts.extend((f, True) for f in resume["repair_response"].get("narrative_facts", ()))
@@ -690,8 +696,9 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
             if narrative and raw_fact.get("metrics") not in ([], ()):
                 raise ValueError("narrative_facts requires explicit empty metrics=[]; original metrics not cleared")
             consumed, _ = normalize_directional_metric_format(raw_fact, policy=metric_format_policy)
-            fact = WorkpaperFact.model_validate(consumed)
-            notes = _check_fact_source(fact, sources, check_units=True)
+            fact = WorkpaperFact.model_validate(consumed, context=workpaper_validation_context(saved_identity.get("prompt_version")))
+            notes = _check_fact_source(fact, sources, check_units=True,
+                source_spelling=saved_identity.get("prompt_version") == WORKPAPER_STAGE_PROMPT_VERSION)
             if notes:
                 fact = qualify_workpaper_display(fact, notes)
             if fact.fact_id in candidates:
@@ -896,7 +903,7 @@ def _inherit_current_review_guards(paper, link):
     if not inherited:
         return paper
     quality = review.model_copy(update={"findings": (*review.findings, *inherited),
-        "policy_version": (WORKPAPER_CONTEXT_REVIEW_POLICY if any(
+        "policy_version": (WORKPAPER_CONTEXT_REVIEW_POLICY if review.policy_version != WORKPAPER_STAGE_REVIEW_POLICY and any(
             f.subject_scope_evidence_policy == WORKPAPER_CONTEXT_EVIDENCE_POLICY
             for f in (*review.findings, *inherited)) else review.policy_version),
         "metric_limit_policy": METRIC_LIMIT_POLICY,
@@ -961,7 +968,7 @@ def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=Non
             for fact in element.facts:
                 if set(fact.evidence_ids) - sources.keys():
                     raise ValueError(f"review seed cites evidence outside the supplied packet: {fact.fact_id}")
-                _check_fact_source(fact, sources, check_units=True)
+                _check_fact_source(fact, sources, check_units=True, source_spelling=_source_spelling_enabled(paper))
         return paper, SectionPacket(report=report, reading_scope=paper.reading_scope, evidence=paper.evidence), pages
     # A new review entry is a new source binding, not a legacy read. Do not let
     # persisted text bypass the same checks used for extraction and repairs.
@@ -1048,8 +1055,9 @@ def review_workpaper(
     if role_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY):
         raise ValueError("unknown workpaper business role review policy")
     independent = role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
-    compact_core = independent and identity.get("prompt_version") == WORKPAPER_COMPACT_PROMPT_VERSION
-    repair_response_type = WorkpaperIndependentRepairResponse if independent else WorkpaperRepairResponse
+    stage_bound = independent and identity.get("prompt_version") == WORKPAPER_STAGE_PROMPT_VERSION
+    compact_core = independent and identity.get("prompt_version") in {WORKPAPER_COMPACT_PROMPT_VERSION, WORKPAPER_STAGE_PROMPT_VERSION}
+    repair_response_type = WorkpaperIndependentRepairResponse if independent and not stage_bound else WorkpaperRepairResponse
     metric_limits_enabled = identity.get("workpaper_metric_limit_policy") == METRIC_LIMIT_POLICY
     subject_policy = (resume or identity).get(SUBJECT_LIMIT_FLAG)
     subject_limits_enabled = subject_policy == SUBJECT_LIMIT_POLICY
@@ -1057,9 +1065,9 @@ def review_workpaper(
         raise ValueError("unknown subject scope limit policy")
     review_policy = ((resume or {}).get("review_policy_version")
                      or identity.get("workpaper_review_policy") or (SUBJECT_REVIEW_POLICY if subject_limits_enabled else REVIEW_POLICY))
-    if subject_limits_enabled != (review_policy in {SUBJECT_REVIEW_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY}):
+    if subject_limits_enabled != (review_policy in {SUBJECT_REVIEW_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY}):
         raise ValueError("subject scope limits require the explicit v16 review policy")
-    context_evidence = review_policy == WORKPAPER_CONTEXT_REVIEW_POLICY
+    context_evidence = review_policy in {WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY}
     response_type = _review_response_type(subject_policy)
     metric_instructions = SUBJECT_METRIC_LIMIT_INSTRUCTIONS if subject_limits_enabled else METRIC_LIMIT_INSTRUCTIONS
 
@@ -1129,10 +1137,12 @@ def review_workpaper(
         if compact_core:
             stage_instructions = {
                 "review_profile_workpaper": COMPACT_REVIEW_INSTRUCTIONS,
-                "repair_profile_workpaper": COMPACT_REPAIR_INSTRUCTIONS,
+                "repair_profile_workpaper": STAGE_REPAIR_INSTRUCTIONS if stage_bound else COMPACT_REPAIR_INSTRUCTIONS,
                 "verify_profile_workpaper_repair": COMPACT_VERIFY_INSTRUCTIONS,
             }[purpose]
-            instructions = WORKPAPER_COMPACT_CORE_INSTRUCTIONS + "\n" + stage_instructions
+            instructions = (WORKPAPER_SOURCE_CHECK_INSTRUCTIONS if stage_bound else WORKPAPER_COMPACT_CORE_INSTRUCTIONS) + "\n" + stage_instructions
+            if stage_bound:
+                content = {**content, "workpaper_prompt_version": WORKPAPER_STAGE_PROMPT_VERSION}
             if purpose == "review_profile_workpaper":
                 if metric_limits_enabled:
                     instructions += "\n" + metric_instructions
@@ -1353,7 +1363,7 @@ def review_workpaper(
                                     "original_fact": facts[target][1].model_dump(mode="json") if target in facts else None}
                                    for target, issues in targets.items()]}))
             raw_candidates = [(fact, False) for fact in repaired.repaired_facts]
-            if independent:
+            if independent and not stage_bound:
                 raw_candidates.extend((fact, True) for fact in repaired.narrative_facts)
                 if not repaired.narrative_facts:
                     target_notes.append("独立业务叙述缺项：修订narrative_facts未提供或为空；不冒充主干完整。")
@@ -1369,8 +1379,8 @@ def review_workpaper(
                         raise ValueError("narrative_facts requires explicit empty metrics=[]; original metrics not cleared")
                     consumed_fact, format_notes = normalize_directional_metric_format(
                         raw_fact, policy=identity.get(METRIC_FORMAT_FLAG))
-                    fact = WorkpaperFact.model_validate(consumed_fact)
-                    display_notes = _check_fact_source(fact, sources, check_units=True)
+                    fact = WorkpaperFact.model_validate(consumed_fact, context=workpaper_validation_context(identity.get("prompt_version")))
+                    display_notes = _check_fact_source(fact, sources, check_units=True, source_spelling=stage_bound)
                     target_notes.extend(format_notes)
                     if display_notes:
                         fact = qualify_workpaper_display(fact, display_notes)

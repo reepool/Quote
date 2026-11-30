@@ -4205,19 +4205,20 @@ class CommonGatewaySemanticProvider:
         encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True)
         wire_schema = response_model.model_json_schema()
         normalizer = lambda data: data
-        from .workpaper import BUSINESS_ROLE_REVIEW_FLAG, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+        from .workpaper import BUSINESS_ROLE_REVIEW_FLAG, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY, WORKPAPER_STAGE_PROMPT_VERSION
 
         role_policy = payload.get(BUSINESS_ROLE_REVIEW_FLAG)
         independent = role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+        prompt_version = payload.get("workpaper_prompt_version")
         if purpose == "extract_profile_workpaper":
             from .workpaper import normalize_workpaper_draft, workpaper_draft_wire_schema
 
             wire_schema = workpaper_draft_wire_schema(business_role_policy=role_policy)
-            normalizer = lambda data: normalize_workpaper_draft(data, business_role_policy=role_policy)
+            normalizer = lambda data: normalize_workpaper_draft(data, business_role_policy=role_policy, prompt_version=prompt_version)
         elif purpose == "repair_profile_workpaper":
             from .workpaper import workpaper_repair_wire_schema
 
-            wire_schema = workpaper_repair_wire_schema(business_role_policy=role_policy)
+            wire_schema = workpaper_repair_wire_schema(business_role_policy=role_policy, prompt_version=prompt_version)
         return self._execute(
             call_type="verify" if purpose in {"review_profile_workpaper", "verify_profile_workpaper_repair"} else "extract",
             semantic_request_id=request_id,
@@ -4232,7 +4233,8 @@ class CommonGatewaySemanticProvider:
             },
             response_model=response_model,
             schema_name=purpose,
-            schema_version="company_profile_workpaper_wire.v3.independent-narratives" if independent else "company_profile_workpaper_wire.v1",
+            schema_version=("company_profile_workpaper_wire.v4.stage-bound" if prompt_version == WORKPAPER_STAGE_PROMPT_VERSION
+                else "company_profile_workpaper_wire.v3.independent-narratives" if independent else "company_profile_workpaper_wire.v1"),
             model_schema=wire_schema,
             normalize_response=normalizer,
             include_page_contexts=False,
@@ -4428,6 +4430,7 @@ class CommonGatewaySemanticProvider:
         workpaper_reading = schema_version in {
             "company_profile_workpaper_wire.v1",
             "company_profile_workpaper_wire.v3.independent-narratives",
+            "company_profile_workpaper_wire.v4.stage-bound",
         }
         report_reading = schema_version in {
             "company_profile_report_response.v2", "company_profile_report_response.v3"
@@ -4812,7 +4815,8 @@ class CommonGatewaySemanticProvider:
                 rejected_items = normalized_response.rejected_items
                 normalized_response = normalized_response.data
             parsed = response_model.model_validate_json(
-                json.dumps(normalized_response, ensure_ascii=False, allow_nan=False)
+                json.dumps(normalized_response, ensure_ascii=False, allow_nan=False),
+                context={"source_spelling_v24": True} if schema_version == "company_profile_workpaper_wire.v4.stage-bound" else None,
             )
             if report_reading and response.finish_reason == "length":
                 raise SemanticProviderError(

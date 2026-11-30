@@ -1,0 +1,32 @@
+{
+  "task": "6.GH",
+  "instrument_id": "000750.SZ",
+  "reviewer": "A main final adjudication",
+  "basis": "a-audit-000750.SZ.json independent assistant audit plus main A original-PDF39 review; original model outputs unchanged",
+  "status": "final_source_adjudication_before_research_publication",
+  "overrides": [
+    {
+      "fact_id": "mc-n1",
+      "layers": ["first", "automatic"],
+      "assistant_verdict": "supported",
+      "main_A_verdict": "unsupported_negative_assertion",
+      "source_page": 39,
+      "source_evidence_id": "source-0011",
+      "reason": "原文仅对业务、产品或服务发生重大变化或调整有关情况勾选不适用；当前mc-n1写公司披露未发生重大变化或调整。适用性标记不能独立证明经济事件未发生，按同轮深赛格F016及既有合同一致处理，不用另一公司特例放宽。保留原会计政策等已支持内容在其他独立事实mc-1中，本条整体仅供原文参考。",
+      "publication_disposition": "source_only",
+      "actual_model_detection": false
+    }
+  ],
+  "retained_assistant_judgments": "All other per-object/metric/source judgments and original model limitations remain as recorded; no restoration of quarantined candidates.",
+  "final_counts": {
+    "first": {"unique_objects": 20, "supported": 16, "incomplete_citation": 2, "error": 2, "unassessed": 0, "correct_numerator": 16, "denominator": 20},
+    "automatic": {"unique_objects": 18, "supported": 16, "incomplete_citation": 1, "error": 1, "unassessed": 0, "correct_numerator": 16, "denominator": 18},
+    "metrics": {"first_visible": 28, "automatic_visible": 26, "all_visible_checked": true, "wrong_visible_metrics": 0},
+    "core_questions": {"supported": 2, "total": 3},
+    "R2": "not_improved",
+    "E2": "wrong_scope_emitted_in_raw_but_quarantined_before_review_for_other_format_error_not_model_detection"
+  },
+  "source_only_fact_ids_for_publication": ["bs-1", "mc-n1"],
+  "new_business_model_calls": 0,
+  "original_model_review_or_scores_rewritten": false
+}

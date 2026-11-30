@@ -1,0 +1,93 @@
+{
+  "task": "6.GH",
+  "state": "actual_saved_output_mechanical_proof",
+  "cases": [
+    {
+      "instrument_id": "601688.SH",
+      "original_root": "bp-work-b8de10a7267481afab6be704",
+      "original_latest": "bp-work-a569c78138d1d3fec6851758",
+      "fixture_safe_work_id": "bp-work-8b9f32e1bc84f7db6b5f5600",
+      "staged_latest": "bp-work-8b9f32e1bc84f7db6b5f5600",
+      "exact_four_predecessor_fields": true,
+      "query_export_fresh_equal": true,
+      "main_root_unchanged": true,
+      "input_policy": "company_profile_workpaper_review.v17.context-evidence",
+      "first_record_sha256": "2156196536a3777fa0e4437ee6548e765d3ea2315d245fb5eea5bc35ecf11e78",
+      "automatic_record_sha256": "fbfa7ccf00e24777407966f9e78722b2269dbff83fef19818a8b2a67b20b86e7",
+      "source_review_status": "completed_with_open_findings",
+      "source_verdicts_created": 0
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "original_root": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+      "original_latest": "bp-work-5ed919ece1674c2eb70ecfdc",
+      "fixture_safe_work_id": "bp-work-fc266962d555fc038e6a7df1",
+      "staged_latest": "bp-work-fc266962d555fc038e6a7df1",
+      "exact_four_predecessor_fields": true,
+      "query_export_fresh_equal": true,
+      "main_root_unchanged": true,
+      "input_policy": "company_profile_workpaper_review.v17.context-evidence",
+      "first_record_sha256": "2c031a00828a9c645e22f528589fa0f994cf15d0680e64b63c637e896edd4f9c",
+      "automatic_record_sha256": "d6725db0baa828cfb30f56faab712360739c337d354a36c119a938b7ca95ee3f",
+      "source_review_status": "incomplete",
+      "source_verdicts_created": 0
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "original_root": "bp-work-ae7ea301b74edb4c3817d0fb",
+      "original_latest": "bp-work-e32fc5e73d1dde7bd839a142",
+      "fixture_safe_work_id": "bp-work-4e6017aa5996f41b18df07f1",
+      "staged_latest": "bp-work-4e6017aa5996f41b18df07f1",
+      "exact_four_predecessor_fields": true,
+      "query_export_fresh_equal": true,
+      "main_root_unchanged": true,
+      "input_policy": "company_profile_workpaper_review.v17.context-evidence",
+      "first_record_sha256": "fdd7aa39d66d3135713b88f73ff734d8a8c71e757ab3b6fce8170d544e57c961",
+      "automatic_record_sha256": "5d87bddc955594a566d0af025c8893f3c72cf294527fe3f3b04c55815fcda9e3",
+      "source_review_status": "completed_with_open_findings",
+      "source_verdicts_created": 0
+    }
+  ],
+  "pending_actual_inputs": [
+    "600820.SH"
+  ],
+  "current_predecessors": [
+    {
+      "instrument_id": "601688.SH",
+      "before_profile_sha256": "b9d76e77ecd9f142be36f011a56c222ee553b4ebd91702f9455fbd57ec7edb1a",
+      "previous_root_work_id": "bp-work-b8de10a7267481afab6be704",
+      "previous_root_workpaper_sha256": "2a1a2300957c270d5973ff5537ab9172b14ab52765d3b6f5fe23b387191d889d",
+      "previous_reading_work_id": "bp-work-a569c78138d1d3fec6851758",
+      "previous_reading_workpaper_sha256": "c93fd63e9285890bd611b7c6bc73b9e9d68daeddf87d97ba562767fc5097e341"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "before_profile_sha256": "d392c535d0916a4940241408d8154dcd08cbb0bf701b3712cbdb6e9dbe7a5669",
+      "previous_root_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+      "previous_root_workpaper_sha256": "1436033855af05182e8f547d021ab36961c789d4e2d490914f82ca20361631f5",
+      "previous_reading_work_id": "bp-work-5ed919ece1674c2eb70ecfdc",
+      "previous_reading_workpaper_sha256": "0f0f3921adbb97435d33c0b18a0b33d4b00d8583a3fb59d91799c7bc67f00955"
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "before_profile_sha256": "724b472492a5e5ed8214fc0f9124f37fd8c50c8409e61069650112d5ae98cebe",
+      "previous_root_work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+      "previous_root_workpaper_sha256": "2e6b269b4093ffd51b5e72b64593f68170cb1869605f1e40833f013e15a3e208",
+      "previous_reading_work_id": "bp-work-e32fc5e73d1dde7bd839a142",
+      "previous_reading_workpaper_sha256": "3dff6e6d476aec6a83807ed844ab1c11768c8b33156818aa213070804372f6f8"
+    }
+  ],
+  "models": 0,
+  "network": 0,
+  "main_writes": 0,
+  "original544_and_GF404_hashes": "passed",
+  "unapproved_publish_refused": true,
+  "new_v17_actual_metadata": "actual terminal input accepted locally with original review state/metadata; deployment/HTTP not assessed",
+  "mechanical_use_review": "empty decisions; no fact truth adjudication or approved publication",
+  "earlier_checks": "Corrected query-vs-annual-profile test projection; same-first historicalGF sibling fixture was unsuitable for fresh-run publication, so actual6.GH distinct first-read lineage is exercised instead. No runtime code changed.",
+  "temporary_stage_removed": true,
+  "elapsed_seconds": 90.3261280329898,
+  "publisher_sha256": "ddae79ab662050275cd9ffc602202ab5d17328b2764b4b011df361318a3fe8ed",
+  "collector_sha256": "5e64d55265c419b49f92c63e6027b7cb464d36c3157df5ad51f5ae35328e8218",
+  "proof_sha256": "79c5c6416d43f65484c137f46eefb4f375b3736003984fb1e4355b439c8395f0"
+}

@@ -52,6 +52,11 @@ def identity(*, old=False):
     value = workpaper_processing_identity(real=False, review=True, subject_scope_limits=True,
         business_role_review_policy=V3)
     value.update(quality_review_profile='review', repair_profile='test')
+    # Keep the reviewed 6.GG v23 contract explicit when current defaults advance.
+    from research.company_profile.workpaper_llm import SECTION_GUIDE_VERSION
+    value.update(prompt_version=WORKPAPER_COMPACT_PROMPT_VERSION,
+        workpaper_review_policy=WORKPAPER_CONTEXT_REVIEW_POLICY, section_guide_version=SECTION_GUIDE_VERSION,
+        source_binding_policy='company_workpaper_source_literals.column-wrapped-amounts.v8')
     if old:
         value.update(prompt_version=WORKPAPER_PROMPT_VERSION, workpaper_review_policy=SUBJECT_REVIEW_POLICY)
     return value

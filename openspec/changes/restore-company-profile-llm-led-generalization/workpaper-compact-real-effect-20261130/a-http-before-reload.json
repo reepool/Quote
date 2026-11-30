@@ -1,0 +1,13 @@
+{
+  "task": "6.GH",
+  "state": "before_required_service_reload",
+  "http_status": 200,
+  "stock": "601688.SH",
+  "actual_work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+  "expected_work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+  "full_projection_equal": false,
+  "service_restart_succeeded": false,
+  "sudo_result": "password required",
+  "systemd_result": "Access denied",
+  "new_model_calls": 0
+}

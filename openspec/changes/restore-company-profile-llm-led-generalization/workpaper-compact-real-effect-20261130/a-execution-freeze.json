@@ -1,0 +1,24 @@
+{
+  "task": "6.GH",
+  "authorized": true,
+  "approval_reference": "2026-11-30 user explicitly approved the preceding four-company complete real-effect and useful API-delivery plan: 同意你的建议，授权实施",
+  "runtime_stop_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-stop.json",
+  "plan_sha256": "80a52383320ea2d61cd3be322ea988a5df366d8d9aad4840d60eaf998d98b90b",
+  "method": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-source-freeze.json",
+    "sha256": "a6cfe0d22fd8c6bcced26dffbadb5e6794b681b1c17231e753726b3a8859defa"
+  },
+  "full_group_source_references_frozen": true,
+  "source_freeze_sha256": "a6cfe0d22fd8c6bcced26dffbadb5e6794b681b1c17231e753726b3a8859defa",
+  "frozen_code_basis": "ec7b8719 plus exact current dependency hashes in b-plan.json, including protected pre-existing dirty files; no in-run edits",
+  "sample_type": "four_seen_development_cases_not_unseen_acceptance",
+  "entry_allowance": "one_fresh_complete_TaskService_entry_per_listed_company_no_additional_window",
+  "prior_GF_score_changed": false,
+  "production_activation": false,
+  "network_execution": "approved_network_environment_only_DNS_TLS_checked",
+  "limits": {"company_seconds": 6000, "company_tokens": 1000000, "company_physical": 10,
+    "company_recoveries": 3, "per_logical_recovery": 1, "group_seconds": 7200,
+    "group_tokens": 4000000, "group_physical": 40, "concurrency": 4},
+  "cost_policy": "unpriced cost unknown; priced portion max CNY10/company, no total-CNY guarantee",
+  "forbidden_model_inputs": ["A reference answers", "A fixed risk/target notes", "old navigation", "old model answers/reviews", "controlled responses", "account or unrelated private data"]
+}

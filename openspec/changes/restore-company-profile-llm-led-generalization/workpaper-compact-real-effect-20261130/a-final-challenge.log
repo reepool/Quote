@@ -1,0 +1,9 @@
+[32m.[0m[32m.[0m[33m                                                                       [100%][0m
+============================= slowest 10 durations =============================
+2.84s call     tests/unit/test_research/test_company_profile_stage_bound_contract.py::test_explicit_independent_limitation_is_api_gap_without_fact_rewriting
+2.25s call     tests/unit/test_research/test_company_profile_stage_bound_contract.py::test_saved_eps_glyphs_preserved_and_old_identity_still_rejects
+1.20s teardown tests/unit/test_research/test_company_profile_stage_bound_contract.py::test_explicit_independent_limitation_is_api_gap_without_fact_rewriting
+0.97s setup    tests/unit/test_research/test_company_profile_stage_bound_contract.py::test_saved_eps_glyphs_preserved_and_old_identity_still_rejects
+0.07s teardown tests/unit/test_research/test_company_profile_stage_bound_contract.py::test_saved_eps_glyphs_preserved_and_old_identity_still_rejects
+0.03s setup    tests/unit/test_research/test_company_profile_stage_bound_contract.py::test_explicit_independent_limitation_is_api_gap_without_fact_rewriting
+[33m[32m2 passed[0m, [33m[1m6 warnings[0m[33m in 10.54s[0m[0m

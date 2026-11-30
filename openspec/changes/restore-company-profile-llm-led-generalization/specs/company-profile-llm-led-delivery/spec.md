@@ -2,6 +2,37 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Stage responsibilities do not request unsolicited repair content
+A new explicitly versioned workpaper identity MUST keep source-reading/checking instructions common while composing authorship only for the current stage. Extraction MAY ask for independent narratives across the eight elements. A targeted repair MUST return only supplied target IDs in the existing typed repaired_facts group; a source-supported qualitative replacement MAY carry empty metrics. Final verification MUST check the actual changed candidates and MUST NOT request a new whole-company narrative. Historical double-group identities and their results remain unchanged. Unknown or duplicate targets and missing final acceptance remain invalid; local filtering MUST NOT invent which unsolicited facts the model intended.
+
+#### Scenario: A repair also invents a fresh company narrative
+- **WHEN** a targeted repair response includes objects or narrative IDs outside its supplied targets
+- **THEN** the original owner rejects the conflicting response under its applicable identity without adopting new facts, preserves independent current content and the original response, and does not spend an extra window
+- **AND** the subsequent new contract can eliminate the redundant authorship instruction and extra output group without retrospectively changing that failure
+
+### Requirement: Report-local selection can choose compact earning-role definitions inside financial sections
+The selected-section guide MUST prefer source-backed main business and earning mechanisms over secondary subsidiary financial inventories. A readable revenue-policy or segment-business-definition subsection MUST remain selectable when its parent financial report exceeds the section size limit. Selecting every accounting note, a fixed stock/page list, or an extra paid coverage stage MUST NOT be required. Missing mechanisms remain explicit and are not generated from industry knowledge.
+
+#### Scenario: A large financial-report parent contains a short relevant child
+- **WHEN** the report's real heading tree has an oversized financial-report parent and a readable income-mechanism child
+- **THEN** selection may choose the child with its actual boundary and complete source context, while unrelated notes remain deferred
+- **AND** the result still distinguishes a source not supplied from a supplied mechanism omitted by extraction or review
+
+### Requirement: Source spelling equivalence preserves authored values and independent API gaps
+A new explicit source-spelling identity MAY recognize reversible fullwidth/ASCII unit slash glyphs and an explicit same-period decrease phrase as equivalent source support without changing the fact's original text, raw_value, unit, currency, qualifier or period. The existing type/source validators MUST still reject incompatible denominations, magnitudes, currencies, signs and rate dimensions; old identities retain their frozen validation. Exact fact-bound independent acquisition limitations MUST also be visible in information_gaps and suggested acquisitions through the same reader, without generating new business facts or model approval.
+
+#### Scenario: A per-share unit has the same slash in a different glyph
+- **WHEN** source_unit is 元／股 and the supported same-magnitude unit is 元/股 under the new identity
+- **THEN** validation may accept that spelling equivalence and retain both authored strings, while 元/吨, 万元/股 or conflicting currency remains invalid
+
+#### Scenario: The original source explicitly states a comparison decrease
+- **WHEN** the cited same-period original clause states 比上年同期减少22.07% and the candidate faithfully retains a negative percentage change
+- **THEN** the new identity may validate that source-bound sign representation without borrowing a monetary value or changing percentage points, and a proposed repair still requires its own final source acceptance
+
+#### Scenario: An independent reviewer flags a missing earning mechanism on a supported fact
+- **WHEN** a source-checked exact fact decision includes a specific acquisition limitation
+- **THEN** the existing API exposes that same limitation with fact/element/evidence bindings in information_gaps and suggested acquisitions, preserves supported content and independent model review status, and does not execute a reading from GET
+
 ### Requirement: Structured extraction keeps a compact model contract and local review failures
 New processing identities MUST compose only the instructions applicable to their selected workpaper policy and stage. The three substantive business questions, source-bound facts, truthful uncertainty, typed structure, and independent final acceptance of changed repairs remain authoritative. Repeated historical policy explanations MUST NOT become additional mandatory information or duplicate instructions. Main earning roles, operating responsibility and each metric's own source scope remain model semantic judgments, not company-specific deterministic gates.
 

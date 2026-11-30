@@ -8,7 +8,7 @@ from collections.abc import Mapping
 from .workpaper import (
     CompanyProfileWorkpaper, WorkpaperUseReview, workpaper_elements, workpaper_fact_hash,
     WorkpaperMetricRestriction,
-    WORKPAPER_CONTEXT_EVIDENCE_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY,
+    WORKPAPER_CONTEXT_EVIDENCE_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY,
 )
 
 DELIVERY_LABELS = {
@@ -130,7 +130,7 @@ def project_workpaper_delivery(paper: CompanyProfileWorkpaper) -> dict:
                             and f.element == element and (
                                 set(fact.evidence_ids) <= set(f.evidence_ids)
                                 if (f.subject_scope_evidence_policy == WORKPAPER_CONTEXT_EVIDENCE_POLICY
-                                    and review.policy_version == WORKPAPER_CONTEXT_REVIEW_POLICY)
+                                    and review.policy_version in {WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY})
                                 else set(f.evidence_ids) == set(fact.evidence_ids))
                             for f in subject_limits))
                 if valid_subject_limits:
@@ -290,6 +290,20 @@ def project_workpaper_delivery(paper: CompanyProfileWorkpaper) -> dict:
         "field": "subject_scope", "severity": "material",
         "reason": "建议按需定向精读原业务章节，区分经营主体、统计范围与资产所属；不猜替代主体。 " + "；".join(gap["reasons"]),
         "evidence_ids": gap["evidence_ids"]} for gap in subject_scope_gaps)
+    # Explicit independent limitations are already source-bound decisions, not
+    # inferred missing semantics. Copy them without exposing withheld content.
+    component_limits = {(gap["fact_id"], reason) for gap in (*metric_gaps, *subject_scope_gaps)
+                        for reason in gap.get("reasons", ())}
+    for entry in facts:
+        decision = decisions.get(entry["fact_id"])
+        if not decision or not decision.limitation or (entry["fact_id"], decision.limitation) in component_limits:
+            continue
+        information_gaps.append({"element": entry["element"], "fact_id": entry["fact_id"],
+            "status": "unclear", "reasons": [decision.limitation],
+            "review_basis": "independent_source_check", "evidence_ids": list(decision.evidence_ids)})
+        suggested_acquisitions.append({"element": entry["element"], "fact_id": entry["fact_id"],
+            "reason": decision.limitation,
+            "review_basis": "independent_source_check", "evidence_ids": list(decision.evidence_ids)})
     return {"policy_version": "company_profile_research_delivery.v1", "research_only": True,
             "formal_acceptance": "not_assessed", "production_authorization": "not_authorized",
             "information_gaps": information_gaps, "suggested_acquisitions": suggested_acquisitions,

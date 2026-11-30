@@ -22,6 +22,7 @@ from .workpaper import (
     BUSINESS_ROLE_INDEPENDENT_CORE_POLICY, WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS,
     WORKPAPER_COMPACT_PROMPT_VERSION, WORKPAPER_COMPACT_CORE_INSTRUCTIONS,
     WORKPAPER_CONTEXT_REVIEW_POLICY,
+    WORKPAPER_STAGE_PROMPT_VERSION, WORKPAPER_STAGE_REVIEW_POLICY, workpaper_validation_context,
 )
 from .workpaper_sections import (
     SectionPacket, SectionSelection, build_section_packet,
@@ -30,6 +31,7 @@ from .workpaper_sections import (
 
 WORKPAPER_PROMPT_VERSION = "company_profile_workpaper.2026-11-28.subject-relationships.v22"
 SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-11-15.company-features.v4"
+STAGE_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-mechanisms.v5"
 SECTION_GUIDE = (
     {"questions": "做什么、产品/服务用途、怎么经营", "sources": "公司业务/经营模式；公司经营讨论/经营综述/业务回顾的实质子节，优先于纯行业背景和泛化核心竞争力", "priority": "primary"},
     {"questions": "怎么赚钱、公司收入与主要业务权重", "sources": "公司经营综述的收入总额；主营业务分析/收入和成本分析/利润表分析/财务情况分析中的营业收入或收入构成子节；结合各业务板块经营情况", "priority": "primary"},
@@ -37,6 +39,12 @@ SECTION_GUIDE = (
     {"questions": "经营因素与本期重要变化", "sources": "管理层经营讨论/业务变化/重要风险/展望（保留计划限定）", "priority": "material_only"},
     {"questions": "主要业务仍有实质缺口时定向补充", "sources": "分部信息/收入附注/必要关联购销", "priority": "targeted_only"},
     {"questions": "能解释公司个性的自主发现（可选，无固定特征清单）", "sources": "本次高价值经营章节中模型判断有解释力的特色机制、资源或变化，不为凑特色扩读", "priority": "optional_same_pack"},
+)
+STAGE_SECTION_GUIDE = (
+    SECTION_GUIDE[0],
+    {"questions": "各主要业务具体如何收费/赚取利息或投资收益，如何形成收入", "sources": "经营模式与业务经营讨论；短的收入确认具体方法、收入构成及分部业务定义子节。整份财报过大不妨碍其中可读子节成为主要来源", "priority": "primary"},
+    {"questions": "公司期间规模及主要业务权重", "sources": "公司综述、主要收入构成/分部对外收入；次要子公司资产/利润、排名明细后置", "priority": "primary"},
+    *SECTION_GUIDE[2:4], *SECTION_GUIDE[5:],
 )
 WORKPAPER_READING_STRATEGY = "chapter_workpaper_v1"
 AUTO_FORMAT_RECOVERY = "local_shape_before_retry.v3"
@@ -64,12 +72,15 @@ def workpaper_processing_identity(
     identity = {
         "semantic_policy": "company_profile_llm_led.v2",
         "reading_strategy": WORKPAPER_READING_STRATEGY,
-        "prompt_version": (WORKPAPER_COMPACT_PROMPT_VERSION
+        "prompt_version": (WORKPAPER_STAGE_PROMPT_VERSION
                            if business_role_review_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
                            else WORKPAPER_PROMPT_VERSION),
-        "section_guide_version": SECTION_GUIDE_VERSION,
+        "section_guide_version": (STAGE_SECTION_GUIDE_VERSION
+            if business_role_review_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else SECTION_GUIDE_VERSION),
         "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
-        "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+        "source_binding_policy": ("company_workpaper_source_literals.equivalent-spellings.v9"
+            if business_role_review_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+            else "company_workpaper_source_literals.column-wrapped-amounts.v8"),
         "workpaper_format_recovery": AUTO_FORMAT_RECOVERY,
         METRIC_FORMAT_FLAG: RAW_NULL_METRIC_FORMAT_POLICY,
         "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
@@ -88,7 +99,7 @@ def workpaper_processing_identity(
         if real and not review_profile:
             raise ValueError("real workpaper review requires an explicitly selected enabled profile")
         identity.update(
-            workpaper_review_policy=(WORKPAPER_CONTEXT_REVIEW_POLICY
+            workpaper_review_policy=(WORKPAPER_STAGE_REVIEW_POLICY
                 if subject_scope_limits and business_role_review_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
                 else SUBJECT_REVIEW_POLICY if subject_scope_limits else REVIEW_POLICY),
             workpaper_metric_limit_policy=METRIC_LIMIT_POLICY,
@@ -135,6 +146,14 @@ The baseline is a floor, not a ceiling. You may also select a compact source sub
 that explains a distinctive company characteristic within the same reading/resource scope.
 Use your judgment, not a fixed feature checklist; no extra section is mandatory.
 """
+
+STAGE_SELECTION_INSTRUCTIONS = SELECTION_INSTRUCTIONS.replace(
+    "Use financial/segment notes only for meaningful gaps, not the entire financial report.",
+    "Short revenue-recognition methods, credit/fee income and segment-business definitions "
+    "can be primary sources for earning mechanisms, alongside operating discussion. "
+    "An oversized financial-report parent does not exclude its selectable short children. "
+    "Choose the complete readable child rather than the whole financial report."
+) + "\nPrioritize concrete earning mechanisms and main income mix before subsidiary asset/profit figures or rankings."
 
 COMPACT_EXTRACTION_INSTRUCTIONS = WORKPAPER_COMPACT_CORE_INSTRUCTIONS + "\n" + """Extract one compact complete company profile from the selected sections.
 All eight element keys remain with honest status/facts/limitations; observed needs facts.
@@ -424,6 +443,10 @@ def run_workpaper(
     if content is not None and hashlib.sha256(content).hexdigest() != report.document_version:
         raise ValueError("source PDF hash differs from the bound report")
     source_identity = (extraction_resume or {}).get("original_processing_identity") or processing_identity
+    prompt_version = source_identity.get("prompt_version")
+    stage_bound = role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY and prompt_version == WORKPAPER_STAGE_PROMPT_VERSION
+    validation_context = workpaper_validation_context(prompt_version)
+    new_guide = processing_identity.get("section_guide_version") == STAGE_SECTION_GUIDE_VERSION
     preprocessing = source_identity.get("preprocessing_version")
     note_markers = preprocessing == "toc_sections_native_layout.v8.structured-note-markers"
     ordered_remap = note_markers or preprocessing == "toc_sections_native_layout.v7.ordered-section-remap"
@@ -495,14 +518,14 @@ def run_workpaper(
                         section.section_path[-1],
                         section.characters,
                     ]
-                    for section in index if section.level <= 3
+                    for section in index if new_guide or section.level <= 3
                 ],
                 "max_selected_characters": limit,
-                "section_guide_version": SECTION_GUIDE_VERSION,
-                "reading_questions": SECTION_GUIDE,
+                "section_guide_version": STAGE_SECTION_GUIDE_VERSION if new_guide else SECTION_GUIDE_VERSION,
+                "reading_questions": STAGE_SECTION_GUIDE if new_guide else SECTION_GUIDE,
                 **reading_targets,
             },
-            instructions=SELECTION_INSTRUCTIONS + ("\nFor this supplemental reading, select complete report-local subsections answering targeted_reading only; do not repeat a whole-company first read." if enrichment else ""), response_model=SectionSelection,
+            instructions=(STAGE_SELECTION_INSTRUCTIONS if new_guide else SELECTION_INSTRUCTIONS) + ("\nFor this supplemental reading, select complete report-local subsections answering targeted_reading only; do not repeat a whole-company first read." if enrichment else ""), response_model=SectionSelection,
             max_output_tokens=2500, timeout_seconds=timeout,
         )
     selection = SectionSelection.model_validate(selected)
@@ -547,7 +570,7 @@ def run_workpaper(
                 raw_failure, [t["element"] for t in enrichment["targets"]])
         else:
             extracted, normalization = normalize_retained_workpaper_format(raw_failure)
-        extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy)
+        extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy, prompt_version=prompt_version)
         failed_call = WorkpaperModelCall.model_validate(extraction_resume.get("failed_call"))
         if expected_source is not None:
             # The exact original wire packet was matched above. Attribute its
@@ -574,9 +597,10 @@ def run_workpaper(
                     **recovery_content,
                     **reading_targets,
                     **({BUSINESS_ROLE_REVIEW_FLAG: role_policy} if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else {}),
+                    **({"workpaper_prompt_version": prompt_version} if stage_bound else {}),
                 },
                 instructions=(COMPACT_EXTRACTION_INSTRUCTIONS
-                if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY and processing_identity.get("prompt_version") == WORKPAPER_COMPACT_PROMPT_VERSION
+                if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY and prompt_version in {WORKPAPER_COMPACT_PROMPT_VERSION, WORKPAPER_STAGE_PROMPT_VERSION}
                 else EXTRACTION_INSTRUCTIONS + ("\n" + METRIC_FORMAT_INSTRUCTIONS if metric_format_policy else "")
                 + ("\n" + WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS if role_policy is not None else "")
                 + ("\n" + WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS if role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY) else "")
@@ -603,7 +627,7 @@ def run_workpaper(
                         or not isinstance(raw, str) or hashlib.sha256(raw.encode()).hexdigest() != original.get("response_hash")):
                         raise ValueError("metric format policy requires hash-bound complete extraction bytes")
                     extracted = _strict_workpaper_json(raw)
-                extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy)
+                extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy, prompt_version=prompt_version)
         except SemanticProviderError as extraction_error:
             rejected = [item for item in getattr(provider, "workpaper_receipts", ())
                         if item.get("request_id") == extraction_id and item.get("purpose") == "extract_profile_workpaper"]
@@ -618,15 +642,15 @@ def run_workpaper(
                 try:
                     extracted, schema_normalization = normalize_retained_enrichment_unread(
                         raw, [target["element"] for target in enrichment["targets"]])
-                    extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy)
-                    WorkpaperDraftResponse.model_validate(extracted)
+                    extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy, prompt_version=prompt_version)
+                    WorkpaperDraftResponse.model_validate(extracted, context=validation_context)
                 except (ValueError, TypeError):
                     # A malformed container may still use the unchanged shape-only owner.
                     try:
                         _strict_workpaper_json(raw)
                     except (ValueError, TypeError):
                         extracted, normalization = normalize_retained_workpaper_format(raw)
-                        extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy)
+                        extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy, prompt_version=prompt_version)
                         schema_normalization = None
                     else:
                         raise extraction_error
@@ -638,7 +662,7 @@ def run_workpaper(
                 else:
                     raise  # Preserve the actual schema rejection of complete JSON.
                 extracted, normalization = normalize_retained_workpaper_format(raw)
-                extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy)
+                extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy, prompt_version=prompt_version)
             failed_call = _model_call(rejected, purpose="extract_profile_workpaper", request_id=extraction_id,
                 section_ids=tuple(item.section_id for item in packet.reading_scope.sections),
                 pages=tuple(sorted({span.page for item in packet.evidence for span in item.source_spans})),
@@ -659,8 +683,8 @@ def run_workpaper(
         preprocessing_version=str(author_identity.get("preprocessing_version") or "unknown"),
         section_guide_version=author_identity.get("section_guide_version"),
         selection=_model_call(receipts, purpose="select_profile_sections", request_id=selection_id,
-                              section_ids=tuple(item.section_id for item in index if item.level <= 3),
-                              heading_count=sum(item.level <= 3 for item in index)),
+                              section_ids=tuple(item.section_id for item in index if new_guide or item.level <= 3),
+                              heading_count=sum(new_guide or item.level <= 3 for item in index)),
         local_format_normalization=normalization,
         local_schema_normalization=schema_normalization,
         extraction=failed_call if normalization is not None or schema_normalization is not None else _model_call(
@@ -675,7 +699,7 @@ def run_workpaper(
             if stage.contract_status != expected_status or not stage.model or not stage.source_label:
                 raise ValueError(f"actual model attribution is incomplete for {stage.purpose}")
     workpaper = bind_workpaper_draft(
-        WorkpaperDraftResponse.model_validate(extracted),
+        WorkpaperDraftResponse.model_validate(extracted, context=validation_context),
         report=report, reading_scope=packet.reading_scope, evidence=packet.evidence,
         origin="llm_generated" if real else "controlled_fixture",
         generation=generation,

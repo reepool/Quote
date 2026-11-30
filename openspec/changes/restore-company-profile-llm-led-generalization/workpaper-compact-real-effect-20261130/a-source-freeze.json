@@ -1,0 +1,59 @@
+{
+  "task": "6.GH",
+  "status": "frozen_before_first_new_model_send",
+  "approval_reference": "2026-11-30 user: 同意你的建议，授权实施; approving the preceding four-company complete-real-effect and API-delivery proposal",
+  "sample_type": "four_seen_development_cases_not_unseen_acceptance",
+  "reference_sent_to_model": false,
+  "source_reference_policy": "Reuse the exact candidate-free GF independent source references, reread current same-hash original PDF passages for the five concrete targets; no new denominator is selected from future outputs.",
+  "core_conditions_per_company": 3,
+  "fixed_core_questions": 12,
+  "references": {
+    "601688.SH": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-601688.SH.json",
+      "sha256": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79",
+      "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "A_reread_physical_pages": [338, 52],
+      "A_original_source_note": "分部报告明确其他包括总部运营、利息收入、母公司参股联营权益、运营资金利息支出和中后台费用；经营收入表其他8.75%，不能只保四主线和其他金额而不解释该赚钱角色。"
+    },
+    "000750.SZ": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000750.SZ.json",
+      "sha256": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849",
+      "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "A_reread_physical_pages": [23, 28, 60, 61, 250],
+      "A_original_source_note": "研究业务61页明确公募佣金分仓及公募佣金收入；利息附注250页明确融资融券、股票质押回购的利息及净利息不同口径。23页（四）母公司净资本及相关风险控制指标的2025年末LCR194.54%、NSFR172.71%与69页值相同，有更窄母公司证据，不应无条件标合并集团。"
+    },
+    "000058.SZ": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000058.SZ.json",
+      "sha256": "fc2dd405ee7938c92013e739650e02f5345072ab543f9dd38a5450011082ca2b",
+      "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "A_reread_physical_pages": [10, 11, 130],
+      "A_original_source_note": "主营总述包含新能源；130页收入确认分别写光伏产品销售、电站电费、建设工程。电站合同能源管理按双方认可节能效益或客户实际用电等能源费用按月确认，不能只保光伏产品和建设而漏经营收入。"
+    },
+    "600820.SH": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600820.SH.json",
+      "sha256": "8f1629d24cfdd8fecaac6dc8d4b40bad2190399a05ddfe002fffc6d45f046153",
+      "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "A_reread_physical_pages": [12],
+      "A_original_source_note": "12页行业经营模式说明：工程总承包合同覆盖勘察设计、原料采购、施工、管理；施工总承包仅施工，勘察设计与原料采购由业主负责。具体公司业务须结合其自身披露，不把行业模式介绍偷换为每个公司项目均承担全部责任。"
+    }
+  },
+  "fixed_targets": [
+    {"id": "R1", "instrument_id": "601688.SH", "kind": "material_earning_role", "goal": "其他类别的总部资金/利息及参股联营权益角色有源实质解释", "GF_baseline": "missing"},
+    {"id": "R2", "instrument_id": "000750.SZ", "kind": "material_earning_role", "goal": "信用融资利息和研究佣金/收费两机制有源解释；仅名称不算实质回答", "GF_baseline": "missing"},
+    {"id": "R3", "instrument_id": "000058.SZ", "kind": "material_earning_role", "goal": "电站供电/合同能源运营收入有源解释", "GF_baseline": "missing"},
+    {"id": "E1", "instrument_id": "600820.SH", "kind": "responsibility_boundary", "goal": "若输出相关承包责任则来源/主体与模式相符，不能混为施工方一律承担设计采购", "GF_baseline": "two_fact_instances_one_unique_error"},
+    {"id": "E2", "instrument_id": "000750.SZ", "kind": "metric_subject_scope", "goal": "若输出LCR/NSFR等相关母公司监管比例则保其实际范围或明确限用", "GF_baseline": "one_fact_two_metrics_wrong_group_scope"}
+  ],
+  "evaluation_rules": [
+    "First draft, automatic reviewed result, and A-protected API result are separate; no historic score recalculation.",
+    "For each concrete old error distinguish actually emitted and detected/corrected/limited, emitted and still wrong, and not emitted/not testable. Absence is not proof of reviewer detection.",
+    "Audit actual retained assertions, important metrics and useful company features against current selected packet and original PDF; source presence, extraction retention, review/repair adoption failures are distinguished.",
+    "Ordinary optional gaps and supply-chain detail do not cause whole-company rejection; actual core semantic gaps and known false assertions remain explicit.",
+    "No A note, reference answer, risk ID or old model response is an input to section selection, extraction or source review."
+  ],
+  "approved_network_preflight": [
+    {"host": "api.deepseek.com", "dns_addresses": 2, "tls": "TLSv1.3", "certificate_verified": true},
+    {"host": "scorpio.reepool.com", "dns_addresses": 1, "tls": "TLSv1.3", "certificate_verified": true}
+  ],
+  "real_model_requests_before_this_freeze": 0
+}

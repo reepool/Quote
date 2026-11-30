@@ -1,5 +1,9 @@
 # 公司画像交付路径与开发任务卡
 
+6.GH四真实入口及独立原文评估已结束，当前同卡收尾原writer安全研究交付/actualAPI、必要离线修复和清理Git。三赚钱缺口未改善，隧道责任边界新首读正确，国海越界修订incomplete；主线转为已证来源入口与阶段职责问题，不原样重跑四家。新v24/v18阶段合同/完整层级标题、保真写法及API缺项直接检查已通过，真实新效果未测；旧99原件/GF分保持，完整结果见[6.GH结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/result.md)。仅在本次研究API所需时沿用户既有重启授权做一次加载，不改共享配置/调度权限、不启生产；必要证据一套后清本人运行根/测试/备份，不逐细节请批。
+
+当前[6.GH四家紧凑合同真实实效卡](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-compact-real-effect-card.md)已获用户整卡实施授权：华泰/国海/深赛格/隧道各一次当前同版原TaskService完整两阶段处理，验证三赚钱角色及两责任/主体风险，不追供应链/尾项。A源参考/版本/预算先冻与末端独核，B原入口连续准备/执行接线，0旧答案或A参考送模型；每家6000秒/100万/10物理含3恢复，组并发4/7200秒/400万/40物理。仅获准联网环境，冻结不热修，无额外窗/公司/新正式组或生产；旧99原件/GF分保护，可靠稿/API及前后清理/普通Git同卡交付。
+
 [6.GG约束评估与共性减负已完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-constraint-simplification-20261130/result.md)：A核97实际wire，归并6硬/8语义/4指导共18组；B原owner新v23/v17已将正文四阶段指令减49.1%、Schema不改，两份保存响应可按已知上下文/未决scope消费，旧身份仍原行为。18直接、1原TaskService两阶段/新实例接续、117兼容通过，A2接点精确独验/99股544文件保护成立。0新真实模型/业务外传；GF失败及现API不改，新语义实效未测，下一应只验证主次和责任/主体是否真的改善，不原样重跑或新增字段门槛。必要证据一套后清本人垃圾及隔离普通Git，不自动20/100/生产。
 
 [6.GF整卡执行与研究交付已结束，正式失败保持](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution-result.md)：准确率完成链99.48%达到，正式核心85%/自动可用14未过；两局部源核合同拒绝影响全链、三主要变现缺口、两唯一源审漏检是下一共性优化依据。原20安全稿已交原API，目录99、批量20及四详情完整一致，旧79/504与首次原404实物保护；0额外调用/热修/服务重启。当前按研究等级使用，不再派同20/同股补金额或供应链卡；下一仅可对已测根因做最小离线改进与有据验证，不自动新20/100/生产。必要证据一套后清本人20运行库/脚本副本/临时数据及隔离Git同卡收口。

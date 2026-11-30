@@ -1,0 +1,55 @@
+{
+  "task": "6.GH",
+  "state": "checked_not_published",
+  "approval_sha256": "3c54d485dd25318b42dd2fb8119e8571d8c7a1c2ef473f0020911388733df21b",
+  "publisher_sha256": "ddae79ab662050275cd9ffc602202ab5d17328b2764b4b011df361318a3fe8ed",
+  "model_calls": 0,
+  "old544_files_unchanged": true,
+  "original_run_unchanged": true,
+  "deployed_HTTP": "A_decision_pending",
+  "companies": [
+    {
+      "instrument_id": "601688.SH",
+      "first_work_id": "bp-work-208759215fed1989b6cdf8a1",
+      "safe_work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+      "profile_sha256": "2f24b02b4481d798867963f52ee8cc2fce4bcb4202c0daaed0dbe1d8cf6f3da0",
+      "visible_facts": 26,
+      "visible_metrics": 51,
+      "exact_previous_links": true,
+      "local_query_export_fresh_equal": true
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "first_work_id": "bp-work-e1113cc7233870682be21dbf",
+      "safe_work_id": "bp-work-ea210c518cc31f445e5faaf6",
+      "profile_sha256": "33b94329a57d9f2ee526909565dcdf59c524fd3e375058cd13d9d56d54384aaa",
+      "visible_facts": 16,
+      "visible_metrics": 26,
+      "exact_previous_links": true,
+      "local_query_export_fresh_equal": true
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "first_work_id": "bp-work-4959688f6dfaf12bae39fc48",
+      "safe_work_id": "bp-work-8a09ce7a58df50b8215740f2",
+      "profile_sha256": "9ffddfb3972217204772269fce89cb787ff429ad80e3c547ebeb5a26f5c8225d",
+      "visible_facts": 37,
+      "visible_metrics": 33,
+      "exact_previous_links": true,
+      "local_query_export_fresh_equal": true
+    },
+    {
+      "instrument_id": "600820.SH",
+      "first_work_id": "bp-work-53b938fb48e28383db489f25",
+      "safe_work_id": "bp-work-00550a276fbe9ab7ca06c3c8",
+      "profile_sha256": "f0fb8fa3474cd7768566ea45d99f5f21480b8d575fd1c9be4de8b8b9044bd6af",
+      "visible_facts": 23,
+      "visible_metrics": 45,
+      "exact_previous_links": true,
+      "local_query_export_fresh_equal": true
+    }
+  ],
+  "appended": [],
+  "service_restart": false,
+  "model_metadata_removed": false
+}

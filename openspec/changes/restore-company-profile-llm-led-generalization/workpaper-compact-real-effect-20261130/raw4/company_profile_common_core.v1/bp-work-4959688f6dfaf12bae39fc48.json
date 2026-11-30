@@ -1,0 +1,3296 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-4959688f6dfaf12bae39fc48",
+  "report": {
+    "instrument_id": "000058.SZ",
+    "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+    "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-26T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "000058.SZ",
+      "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+      "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-26T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "000058.SZ",
+      "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+      "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2450,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-11-30.compact-core.v23",
+        "quality_review_profile": "semantic_extraction__scorpio_grok",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction__deepseek",
+        "review_max_output_tokens": 16384,
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_max_output_tokens": 12000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_review_execution": "deferred",
+        "workpaper_review_policy": "company_profile_workpaper_review.v17.context-evidence",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 1000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 69007,
+      "tokens_remaining": 930993
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "000058.SZ",
+      "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+      "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-26T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0018",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "start_page": 10,
+          "end_page": 13,
+          "rationale": "选择 section-0018：报告期内公司从事的主要业务，覆盖电子市场流通、检验检测认证、物业经营管理与城市服务、新能源及房地产业务披露，说明业务结构、产品/服务用途与经营模式。选择 section-0059：主营业务分析，含收入与成本，可取得公司期营业收入、成本及主要业务/产品收入构成，用于解释盈利来源与收入权重。选择 section-0102：主要控股参股公司分析，提供主要子公司经营规模与业绩，支撑业务规模及板块权重判断。选择 section-0106：报告期内取得和处置子公司情况，含主要子公司收入、净利润变化原因，补充本期经营驱动与实际变化。上述章节互补，且未同时选取祖先与子节。"
+        },
+        {
+          "section_id": "section-0059",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "start_page": 19,
+          "end_page": 21,
+          "rationale": "选择 section-0018：报告期内公司从事的主要业务，覆盖电子市场流通、检验检测认证、物业经营管理与城市服务、新能源及房地产业务披露，说明业务结构、产品/服务用途与经营模式。选择 section-0059：主营业务分析，含收入与成本，可取得公司期营业收入、成本及主要业务/产品收入构成，用于解释盈利来源与收入权重。选择 section-0102：主要控股参股公司分析，提供主要子公司经营规模与业绩，支撑业务规模及板块权重判断。选择 section-0106：报告期内取得和处置子公司情况，含主要子公司收入、净利润变化原因，补充本期经营驱动与实际变化。上述章节互补，且未同时选取祖先与子节。"
+        },
+        {
+          "section_id": "section-0102",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "九、主要控股参股公司分析"
+          ],
+          "start_page": 28,
+          "end_page": 29,
+          "rationale": "选择 section-0018：报告期内公司从事的主要业务，覆盖电子市场流通、检验检测认证、物业经营管理与城市服务、新能源及房地产业务披露，说明业务结构、产品/服务用途与经营模式。选择 section-0059：主营业务分析，含收入与成本，可取得公司期营业收入、成本及主要业务/产品收入构成，用于解释盈利来源与收入权重。选择 section-0102：主要控股参股公司分析，提供主要子公司经营规模与业绩，支撑业务规模及板块权重判断。选择 section-0106：报告期内取得和处置子公司情况，含主要子公司收入、净利润变化原因，补充本期经营驱动与实际变化。上述章节互补，且未同时选取祖先与子节。"
+        },
+        {
+          "section_id": "section-0106",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "报告期内取得和处置子公司的情况"
+          ],
+          "start_page": 29,
+          "end_page": 30,
+          "rationale": "选择 section-0018：报告期内公司从事的主要业务，覆盖电子市场流通、检验检测认证、物业经营管理与城市服务、新能源及房地产业务披露，说明业务结构、产品/服务用途与经营模式。选择 section-0059：主营业务分析，含收入与成本，可取得公司期营业收入、成本及主要业务/产品收入构成，用于解释盈利来源与收入权重。选择 section-0102：主要控股参股公司分析，提供主要子公司经营规模与业绩，支撑业务规模及板块权重判断。选择 section-0106：报告期内取得和处置子公司情况，含主要子公司收入、净利润变化原因，补充本期经营驱动与实际变化。上述章节互补，且未同时选取祖先与子节。"
+        }
+      ],
+      "unread_or_deferred": [
+        "section-0043、section-0044、section-0049：行业发展与行业地位，属行业背景，非本次公司级经营与收入解释的必要补充。",
+        "section-0054：核心竞争力分析，偏泛化竞争力描述，已由业务结构与收入分析覆盖。",
+        "section-0120：未来展望与风险，含计划性信息，非本期已实现经营、收入与业务权重解释核心。",
+        "section-0072、section-0073：客户与供应商情况属可选补充，当前业务、收入及子公司分析已能说明主要经营结构。",
+        "section-0422 及财务报告附注：体量大且以会计政策、科目明细为主，非收入构成与业务模式解释的必要补充，未作全面扩读。"
+      ],
+      "selection_rationale": "选择 section-0018：报告期内公司从事的主要业务，覆盖电子市场流通、检验检测认证、物业经营管理与城市服务、新能源及房地产业务披露，说明业务结构、产品/服务用途与经营模式。选择 section-0059：主营业务分析，含收入与成本，可取得公司期营业收入、成本及主要业务/产品收入构成，用于解释盈利来源与收入权重。选择 section-0102：主要控股参股公司分析，提供主要子公司经营规模与业绩，支撑业务规模及板块权重判断。选择 section-0106：报告期内取得和处置子公司情况，含主要子公司收入、净利润变化原因，补充本期经营驱动与实际变化。上述章节互补，且未同时选取祖先与子节。",
+      "stop_reason": "核心业务结构、产品/服务、收入成本与主要业务权重、主要子公司规模及本期变化已覆盖；行业背景、泛化竞争力、治理资料和财报附注不属于本次公司级经营解释的必要范围，可在此停止。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F001",
+            "text": "2025年分行业营业收入：电子市场流通537,136,387.61元，占31.83%；物业经营管理与城市服务797,853,542.58元，占47.28%；新能源72,476,286.11元，占4.29%；检验检测认证200,371,151.83元，占11.87%；房地产开发79,816,779.56元，占4.73%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [
+              {
+                "name": "电子市场流通营业收入",
+                "raw_value": "537,136,387.61",
+                "value": "537136387.61",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "电子市场流通营业收入占营业收入比重",
+                "raw_value": "31.83%",
+                "value": "31.83",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "物业经营管理与城市服务营业收入",
+                "raw_value": "797,853,542.58",
+                "value": "797853542.58",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "物业经营管理与城市服务营业收入占营业收入比重",
+                "raw_value": "47.28%",
+                "value": "47.28",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "新能源营业收入",
+                "raw_value": "72,476,286.11",
+                "value": "72476286.11",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "新能源营业收入占营业收入比重",
+                "raw_value": "4.29%",
+                "value": "4.29",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "检验检测认证营业收入",
+                "raw_value": "200,371,151.83",
+                "value": "200371151.83",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "检验检测认证营业收入占营业收入比重",
+                "raw_value": "11.87%",
+                "value": "11.87",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "房地产开发营业收入",
+                "raw_value": "79,816,779.56",
+                "value": "79816779.56",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "房地产开发营业收入占营业收入比重",
+                "raw_value": "4.73%",
+                "value": "4.73",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N001",
+            "text": "公司主营业务包括以电子市场运营服务为核心的电子市场流通产业，以试验服务及试验设备研发制造为核心的检验检测认证产业，以专业化、定制化服务为核心的物业经营管理与城市服务产业，以及以分布式光伏产业链、建筑光伏一体化、综合能源管理等为核心的新能源产业；报告期另按房地产业披露要求说明房地产开发业务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N002",
+            "text": "电子市场流通业务以电子市场运营服务为核心，公司打造赛格电子市场和赛格通信市场品牌，通过控股、参股及授权等模式经营，业务网络覆盖华南、华东、华中及西北；控股经营的市场包括深圳赛格电子市场、赛格通信市场、龙岗赛格、长沙赛格、吴江赛格、西安赛格及西安海荣赛格等。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N003",
+            "text": "检验检测认证产业以试验服务及试验设备研发制造为核心，公司战略性布局长三角、粤港澳大湾区等区域，构建覆盖全国、辐射关键产业的“一个总部、四个基地和十余个分支机构”服务网络；实验室取得CNAS、CMA、ISTA、CPSC等国内外权威资质及特殊行业证书。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N004",
+            "text": "物业经营管理与城市服务以提供专业化、定制化服务为核心，公司推进智慧物业平台建设，参与老旧小区电梯加装及更新改造等城市更新和民生工程。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N005",
+            "text": "新能源产业以分布式光伏产业链、建筑光伏一体化、综合能源管理等为核心，公司推进分布式光伏电站投资建设，并拓展高压储能、超充场站和BIPV等业务场景。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N006",
+            "text": "房地产开发业务主要项目位于深圳、惠州及南通等地，报告期按深交所行业信息披露要求披露房地产宏观经济、项目开发销售和出租等情况。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未读取行业背景与行业地位章节，不能据此判断各业务行业排名或竞争地位。"
+        ]
+      },
+      "products_services": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F002",
+            "text": "公司房地产项目业态包括商业、公寓、住宅、物流、办公等，主要项目包括赛格新城市广场一期、二期、东方威尼斯花园一二期、赛格假日广场一期、二期、南通赛格时代广场。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N007",
+            "text": "检验检测认证能力覆盖表面分析、性能测试、可靠性和失效分析、气候与力学环境试验、结构强度与可靠性试验等，公司通过引进冲击响应谱、KM1.5热真空系统、X射线光电子能谱等设备提升高端及极端状况下的检测分析能力。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N008",
+            "text": "物业经营管理与城市服务围绕客户导向和品质服务标准体系建设，推进智慧物业平台应用，并以重点项目打造可复制推广的标杆示范项目。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N009",
+            "text": "新能源业务包括分布式光伏电站、建筑光伏一体化、综合能源管理，以及高压储能、超充场站等新业务场景；公司首个高压储能项目、首个超充场站顺利落地，首个单体销售额超千万级BIPV项目完成交付。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取分产品收入与成本明细，无法拆分各具体产品或服务的收入贡献。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F003",
+            "text": "2025年营业收入合计1,687,654,147.69元，同比下降4.50%；按年报概述口径同比减少7,949万元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0005"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入合计",
+                "raw_value": "1,687,654,147.69",
+                "value": "1687654147.69",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业收入同比减少额",
+                "raw_value": "7,949",
+                "value": "7949",
+                "unit": "万元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业收入同比增减",
+                "raw_value": "-4.50%",
+                "value": "-4.50",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "F004",
+            "text": "2025年分行业毛利率：电子市场流通54.43%，物业经营管理与城市服务9.09%，新能源15.34%，检验检测认证38.78%，房地产开发0.21%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "电子市场流通毛利率",
+                "raw_value": "54.43%",
+                "value": "54.43",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "物业经营管理与城市服务毛利率",
+                "raw_value": "9.09%",
+                "value": "9.09",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "新能源毛利率",
+                "raw_value": "15.34%",
+                "value": "15.34",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "检验检测认证毛利率",
+                "raw_value": "38.78%",
+                "value": "38.78",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "房地产开发毛利率",
+                "raw_value": "0.21%",
+                "value": "0.21",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "F005",
+            "text": "2025年分行业营业收入同比：电子市场流通增长0.40%，物业经营管理与城市服务下降11.57%，新能源下降36.18%，检验检测认证下降5.53%，房地产开发增长1784.74%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [
+              {
+                "name": "电子市场流通营业收入同比增减",
+                "raw_value": "0.40%",
+                "value": "0.40",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "物业经营管理与城市服务营业收入同比增减",
+                "raw_value": "-11.57%",
+                "value": "-11.57",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "新能源营业收入同比增减",
+                "raw_value": "-36.18%",
+                "value": "-36.18",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "检验检测认证营业收入同比增减",
+                "raw_value": "-5.53%",
+                "value": "-5.53",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "房地产开发营业收入同比增减",
+                "raw_value": "1784.74%",
+                "value": "1784.74",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N011",
+            "text": "电子市场流通业务通过电子市场运营服务及物业出租管理服务取得收入；公司自有物业出租情况列示在电子市场流通业务板块，相关子公司主要业务包括电子市场出租管理服务和物业出租。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0003",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N012",
+            "text": "物业经营管理与城市服务业务通过物业管理及相关城市服务取得收入，主要子公司赛格物业发展和赛格物业管理的主要业务为物业管理。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N013",
+            "text": "检验检测认证业务通过面向半导体、新能源、航空航天、新一代信息技术、轨道交通、船舶、工程机械等产业的试验和检测服务取得收入；并购的八六三本期试验订单同比增加。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002",
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N014",
+            "text": "新能源业务通过分布式光伏电站、建筑光伏一体化、综合能源管理等项目取得收入；子公司深圳赛格龙焱涉及EPC工程业务，杭州赛格新能源涉及组件销售业务。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N015",
+            "text": "房地产开发业务通过房地产项目销售取得收入，部分项目仍有在售和出租安排；公司房地产项目主要位于深圳、惠州及南通。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取营业成本总额、分产品及分销售模式毛利明细；毛利率仅采用报告披露的分行业口径。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F006",
+            "text": "2025年分地区营业收入：深圳市内1,159,341,636.36元，占68.70%；深圳市外528,312,511.33元，占31.30%。",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [
+              {
+                "name": "深圳市内营业收入",
+                "raw_value": "1,159,341,636.36",
+                "value": "1159341636.36",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "地区收入分部，枚举无地区类别"
+              },
+              {
+                "name": "深圳市内营业收入占营业收入比重",
+                "raw_value": "68.70%",
+                "value": "68.70",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "地区收入分部，枚举无地区类别"
+              },
+              {
+                "name": "深圳市外营业收入",
+                "raw_value": "528,312,511.33",
+                "value": "528312511.33",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "地区收入分部，枚举无地区类别"
+              },
+              {
+                "name": "深圳市外营业收入占营业收入比重",
+                "raw_value": "31.30%",
+                "value": "31.30",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "地区收入分部，枚举无地区类别"
+              }
+            ],
+            "uncertainty_reason": "地区收入分部，枚举无地区类别"
+          },
+          {
+            "fact_id": "N016",
+            "text": "公司主要子公司包括赛格创业汇、赛格康乐、赛格宝华、赛格物业发展、赛格物业管理、赛格地产等，分别从事电子市场出租管理服务、物业管理、物业出租等业务。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008",
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N017",
+            "text": "公司收入按地区分为深圳市内和深圳市外。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "主要子公司表部分行在提供文本中截断（如惠州群星），未采用不完整金额；未获取全部子公司明细。",
+          "事实F007已隔离，未作为结论采用：metric number is absent from cited source: 赛格创业汇营业收入"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F008",
+            "text": "惠州赛格假日广场二期项目权益比例69.54%，预计总投资29,442万元，累计投资28,480万元，项目开发进度为在建。",
+            "subject_scope": "unclear",
+            "period": "2025-12-31",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [
+              {
+                "name": "惠州赛格假日广场二期项目权益比例",
+                "raw_value": "69.54%",
+                "value": "69.54",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025-12-31",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "具体房地产开发项目，枚举无项目类别"
+              },
+              {
+                "name": "惠州赛格假日广场二期项目预计总投资",
+                "raw_value": "29,442",
+                "value": "29442",
+                "unit": "万元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025-12-31",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "具体房地产开发项目，枚举无项目类别"
+              },
+              {
+                "name": "惠州赛格假日广场二期项目累计投资",
+                "raw_value": "28,480",
+                "value": "28480",
+                "unit": "万元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "unclear",
+                "period": "2025-12-31",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "具体房地产开发项目，枚举无项目类别"
+              }
+            ],
+            "uncertainty_reason": "具体房地产开发项目，枚举无项目类别"
+          },
+          {
+            "fact_id": "N018",
+            "text": "检验检测认证实验室已获得CNAS、CMA、ISTA、CPSC等国内外权威资质及特殊行业证书，并通过引进冲击响应谱、KM1.5热真空系统、X射线光电子能谱等设备提升检测分析能力。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N019",
+            "text": "新能源业务在投资端建立优中选优机制，在建设端推进分布式光伏电站项目，截至报告期末累计绿色电力贡献量突破1.8亿千瓦时；首个高压储能项目、首个超充场站落地，首个单体销售额超千万级BIPV项目完成交付，并为全运会赛事场馆提供低碳解决方案。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N020",
+            "text": "物业经营管理与城市服务推进智慧物业平台建设与应用，构建一站式、一体化运营管理体系，并以重点项目打造可复制推广的标杆示范项目。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N021",
+            "text": "房地产开发项目惠州赛格假日广场二期位于惠州，项目业态为商业、公寓，权益比例69.54%，开发进度为在建。",
+            "subject_scope": "unclear",
+            "period": "2025-12-31",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": "具体房地产开发项目，枚举无项目类别"
+          }
+        ],
+        "limitations": [
+          "未获取产能、产量、库存量、固定资产明细等运营量化数据；未读取财务报告附注。",
+          "指标格式隔离：事实F009未作为结论采用；metrics.0: Value error, metric qualifier must match original raw value；原内容保留在模型回执。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F010",
+            "text": "电子市场流通业务面向市场商户、采购商及自身运营管理，推进市场数智运营体系、数据驱动决策和“品牌出海”行动。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N022",
+            "text": "电子市场流通业务网络覆盖华南、华东、华中及西北地区，控股经营的市场包括深圳赛格电子市场、赛格通信市场、龙岗赛格、长沙赛格、吴江赛格、西安赛格及西安海荣赛格等。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N023",
+            "text": "检验检测认证已构建“一个总部、四个基地和十余个分支机构”的服务网络，服务半导体、新能源、航空航天、新一代信息技术、轨道交通、船舶、工程机械等国家战略性产业及关键供应链上下游产业，为众多行业龙头企业与科研院所提供服务。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N024",
+            "text": "房地产项目主要位于深圳、惠州及南通等地，公司按区域披露房地产市场情况；报告期未新增土地储备项目，累计土地储备情况为无。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未读取客户与供应商集中度章节，无法判断前五大客户/供应商及区域客户结构。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "N025",
+            "text": "营业收入同比下降的主要原因是物业经营管理与城市服务业务在管物业项目数量不及上年，该业务营业收入同比下降约10,400万元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N026",
+            "text": "利润总额同比增长的主要原因是本期出售华控赛格股票确认投资收益约3,700万元，同时按持有华控赛格股权比例确认的权益法核算投资收益同比减少约1,700万元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N027",
+            "text": "主要子公司变动原因包括：赛格宝华营业收入和净利润同比下降主要系出租率下降；赛格地产营业收入和净利润同比上升主要系业务开拓和出租率提升；赛格物业发展营业收入和净利润同比上升主要系业务拓展和成本管控；赛格物业管理净利润同比上升主要系成本管控。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N028",
+            "text": "深圳赛格龙焱营业收入和净利润同比下降主要系EPC工程业务同比减少；杭州赛格新能源营业收入和净利润同比下降主要系组件销售业务同比减少；八六三营业收入同比上升、净利润同比下降主要系试验订单同比增加但政府补助同比减少。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取按季度或按月经营数据；部分子公司变动原因仅有定性说明，未披露同比金额。",
+          "指标格式隔离：事实F011未作为结论采用；metrics.3: Value error, metric qualifier must match original raw value; metrics.4: Value error, metric qualifier must match original raw value；原内容保留在模型回执。",
+          "指标格式隔离：事实F012未作为结论采用；metrics.0: Value error, metric qualifier must match original raw value；原内容保留在模型回执。"
+        ]
+      },
+      "material_changes": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F014",
+            "text": "2025年12月26日，公司通过同一控制下企业合并取得深圳市八六三新材料技术有限责任公司81%股权，出资额9,752.40万元；该并购增加本期归属于上市公司股东的净利润686.35万元。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007",
+              "source-0010"
+            ],
+            "metrics": [
+              {
+                "name": "深圳市八六三新材料技术有限责任公司股权取得比例",
+                "raw_value": "81%",
+                "value": "81",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "深圳市八六三新材料技术有限责任公司股权取得出资额",
+                "raw_value": "9,752.40",
+                "value": "9752.40",
+                "unit": "万元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "并购八六三增加归属于上市公司股东的净利润",
+                "raw_value": "686.35",
+                "value": "686.35",
+                "unit": "万元",
+                "source_unit": null,
+                "currency": "CNY",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": "并购标的为八六三，净利润影响为上市公司合并层面"
+          },
+          {
+            "fact_id": "F015",
+            "text": "报告期内不再纳入合并范围的子公司包括湖南赛格新能源有限公司（注销）、苏州赛格数码广场管理有限公司（破产清算）、深圳赛格南京电子市场管理有限公司（破产清算）、佛山市顺德赛格电子市场管理有限公司（注销）。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "F016",
+            "text": "报告期内公司业务、产品或服务未发生重大变化或调整。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N029",
+            "text": "报告期内合并范围较上期增加1户、减少4户；新纳入合并范围的子公司为深圳市八六三新材料技术有限责任公司，不再纳入合并范围的子公司包括湖南赛格新能源有限公司、苏州赛格数码广场管理有限公司、深圳赛格南京电子市场管理有限公司、佛山市顺德赛格电子市场管理有限公司。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006",
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "N030",
+            "text": "公司通过同一控制下企业合并取得深圳市八六三新材料技术有限责任公司81%股权，股权取得时点为2025年12月26日，出资额9,752.40万元；该并购增加本期归属于上市公司股东的净利润686.35万元。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007",
+              "source-0010"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取处置子公司对价、损益影响明细及并购评估细节；仅披露方式及部分影响。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的主要业务"
+        ],
+        "physical_pages": [
+          10
+        ],
+        "source_spans": [
+          {
+            "page": 10,
+            "start": 158,
+            "end": 2323,
+            "quote": "一、报告期内公司从事的主要业务\n\n    面对复杂多变的外部环境，公司积极适应新形势、把握新要求，主动服务和融入国家发展大局，紧紧围绕公司“调\n主业经营结构，筑新兴产业基础”的“十四五”战略方针，坚持稳中求进工作总基调，以“客户至上、改革创新、服务\n提质、数字赋能”为关键抓手，传统产业发展焕发新活力，战略性新兴产业规模稳步提升，逐步推动产业结构优化升级，\n发挥国资国企带动拉动作用。公司主营业务包括以电子市场运营服务为核心的电子市场流通产业；以试验服务及试验设\n备研发制造为核心的检验检测认证产业；以提供专业化、定制化服务为核心的物业经营管理与城市服务产业；以分布式\n光伏产业链、建筑光伏一体化、综合能源管理等为核心的新能源产业。报告期内，公司围绕国家战略性新兴产业，加大\n在检验检测认证板块的布局，进一步拓宽新能源业务场景，并以数字化赋能推动电子市场流通、物业经营管理与城市服\n务的产业升级。\n    报告期内，公司完成营业收入             168,765 万元，同比减少       7,949 万元，下降幅度为        4.5%。主要原因是：物业经营管理与\n城市服务业务在管物业项目数量不及上年，营业收入同比下降约                            10,400 万元；报告期内实现利润总额             14,156 万元，同比\n增长  2,030 万元，增长幅度为        16.74%。主要原因是：1.公司本期出售华控赛格股票确认投资收益约                           3,700万元，2.公司本\n期根据持有华控赛格股权比例确认的权益法核算投资收益同比减少约                              1,700 万元。\n\n    （一）电子市场流通\n\n    公司深耕电子信息产业三十余载，始终致力于为电子信息产业流通领域提供专业化综合服务，有力推动国家电子信息\n产业高质量发展，为提升我国在全球电子信息产业链中的核心竞争力作出积极贡献。公司成功打造赛格电子市场和赛格通\n信市场两大知名品牌，通过控股、参股及授权等经营模式，业务网络覆盖华南、华东、华中及西北地区。目前控股经营的\n电子市场主要包括：深圳赛格电子市场、赛格通信市场、龙岗赛格、长沙赛格、吴江赛格、西安赛格及西安海荣赛格等。\n    报告期内，作为中国电子市场经营模式的创办者和业内著名品牌，公司深入贯彻党中央和国务院关于全国统一大市场\n建设，坚持实体经济为本、制造业当家的决策部署，积极落实商品和服务市场高水平统一工作要求，深度参与华强北全国\n“新质生产力策源第一街”建设，充分运用数智化手段、“品牌出海”行动，多维度赋能商户经营发展，不断提升市场管理\n效能和品牌全球影响力，加快推进“电子市场+”战略落地实施，当好服务实体经济的生力军。一是夯实实体市场运营基础，\n提升资产效能。公司通过优化营商环境、创新场景体验等措施，精准施策，实现业态的更新迭代与结构优化，有效提升收\n益稳定性，筑牢市场运营根基。公司旗下赛格电子市场凭借卓越的管理与服务，获评“深圳五星级电子专业市场”称号，\n为深圳首家获此殊荣的电子市场，体现出公司在助推商品交易市场制度创新、深化深圳社会信用体系建设等方面不断输送\n深赛格力量。二是深化数字化转型，构建智慧市场生态。公司全面升级市场数智运营体系，有效促进要素高效流通，并不\n断强化数据驱动决策机制，持续提升市场管理效能，加快推进产业智能化转型发展，切实解决市场商户、采购商以及自身\n运营管理的突出问题，逐步推动传统市场向智慧服务与生态协同模式转型。三是聚焦前沿产业，打造新质生产力创新策源\n地。公司紧密围绕政策导向与市场动态，深入挖掘市场需求潜力，着力推进无人机产业链上下游资源整合，系统构建从核\n心元器件到整机组装、从研发设计到生产制造的完整产业链，创新引领效应获得央视等权威媒体关注。同时依托平台集聚\n效应，积极培育新质生产力，重点孵化具有高成长潜力的企业，助力深圳“20+8”产业集群发展。\n\n    （二）检验检测认证\n    报告期内，检验检测认证的作用已然成为从传统的质量把关，转向了对技术创新的支撑、国际市场的适配和全产业\n链的赋能。检验检测认证作为国家质量基础设施的重要组成部分，是国家重点支持发展的高技术服务业、科技服务业和\n生产性服务业，在服务市场、提升产品质量、推动产业升级、促进经济社会高质量发展等方面发挥着重要作用。公司全\n力抢抓政策窗口期，加快检验检测认证产业布局，持续巩固提升行业竞争地位，区域布局方面：公司战略性布局长三角、\n粤港澳大湾区等重要经济区域，已构建覆盖全国、辐射关键产业的“一个总部、四个基地和十余个分支机构”的服务网\n络。公司实验室已获得中国合格评定国家认可委员会（CNAS）认可、检验检测机构资质认定（CMA）、国际安全运输协会\n（ISTA）、美国消费品安全委员会（CPSC）               等国内外权威资质及特殊行业证书，具有覆盖广泛、响应及时的技术服务能\n\n                                                    10"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的主要业务"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "source_spans": [
+          {
+            "page": 11,
+            "start": 0,
+            "end": 2504,
+            "quote": "                                                               深圳赛格股份有限公司              2025  年年度报告全文\n\n\n力。检测能力方面：公司以表面分析、性能测试、可靠性和失效分析、气候与力学环境试验、结构强度与可靠性试验等\n为核心，构建了全链条、跨领域的综合检测服务体系。同时，通过持续引进冲击响应谱（SRS）、KM1.5                                          热真空系统、X       射\n线光电子能谱（XPS）等一批国际先进水平的检测设备，公司显著提升了在高端及极端状况下的检测分析能力，为承接重\n大复杂项目奠定了坚实的硬件基础。服务领域方面：公司业务深度赋能半导体、新能源、航空航天、新一代信息技术、\n轨道交通、船舶、工程机械等国家战略性产业及关键供应链上下游产业，为众多行业龙头企业与科研院所提供服务。\n\n    （三）物业经营管理与城市服务\n\n    报告期内，公司始终坚持深圳国资国企“服务大局、服务城市、服务产业、服务民生”职责使命，以“小物业”服务\n“大民生”，切实提升城市生活空间品质，有效促进产业协同发展。一是深化客户导向，筑牢服务根基。公司持续夯实服务\n内核，筑牢高品质服务标准体系，客户满意度显著提升，荣获“优秀合作伙伴”“中国物业服务百强满意度领先企业”等多\n项称号。二是助力城市更新，惠及民生保障。公司重点协调推进老旧小区电梯加装及更新改造等民生工程，切实改善基础\n设施，提升人居环境及城市品质，将政策红利转化为惠民生的幸福体验。三是深化数智赋能，推动服务模式创新。公司全\n力推进智慧物业平台建设与应用，成功构建一站式、一体化运营管理体系，以重点项目为依托打造可复制推广的标杆示范\n项目，全面强化服务、管理及决策端的系统赋能，运营精细化水平显著提升，为深圳数字政府与智慧城市建设提供助力。\n\n    （四）新能源\n\n    报告期内，公司积极践行国家“双碳”战略，紧扣省市关于加快建设新型能源体系，推动经济社会发展全面绿色低碳\n转型的政策导向，立足深圳、辐射全国，持续发掘优质项目，不断扩大项目资源储备。在投资端，建立健全优中选优机制，\n严格把控项目质量与风险，确保投资的科学性和收益率；在建设端，加快推进分布式光伏电站项目建设，圆满完成政策关\n键时间节点的抢装工作，装机规模实现跨越式增长。截至报告期末，公司累计绿色电力贡献量已突破                                               1.8 亿千瓦时。此外，\n公司积极拓展业务边界，首个高压储能项目、首个超充场站顺利落地，成功打破新业务壁垒；首个单体销售额超千万级\nBIPV项目圆满交付，并为全运会赛事场馆提供低碳解决方案，在大型交通枢纽及体育场馆等多元场景实现突破，形成了\n可复制推广的标杆案例，助力建筑行业实现低碳转型、推进美丽中国建设。\n\n    （五）公司需遵守《深圳证券交易所上市公司自律监管指引第                             3号——行业信息披露》中房地产业的披露要求\n    1.房地产宏观经济与市场情况分析\n    2025年，房地产市场整体仍处于调整筑底过程中。中央明确定调“更大力度推动房地产市场止跌回稳”，政策密集加\n码，市场呈现出“销售整体承压、城市高度分化、新模式加速构建”的趋势。国家统计局数据显示，2025                                               年，新建商品房\n销售面积比上年下降          8.7%。其中，新建住宅销售面积同比下降                 9.2%，新建办公楼销售面积同比下降               6.2%，新建商业营业用\n房销售面积同比下降          9.5%。新建商品房销售额同比下降              12.6%，其中，新建住宅销售额同比下降                13.0%，新建办公楼销售额\n同比下降    9.3%，新建商业营业用房销售额同比下降                 11.7%。\n    2.主要项目所处区域市场分析\n    公司地产项目主要位于深圳、惠州及南通等地。\n    深圳地区：2025      年 9 月，深圳市住房和建设局、中国人民银行深圳市分行发布《关于进一步优化调整本市房地产政策\n措施的通知》，分区优化调整购买商品住房政策、优化调整个人住房信贷政策，市场呈现“活跃且稳定”的健康态势。但商\n业办公市场整体承压运营。多家专业机构统计数据显示，截至                             2025年年底，深圳甲级写字楼平均空置率在                   26%-31%，同比\n仍微升。平均租金同比下跌             11%左右。大湾区大宗交易市场主流需求转向小总价资产，单宗均价金额降至                                  5 亿元。\n    惠州地区：2025      年，惠州房地产政策多维度支持，通过房票安置、房贷利率下调、公积金优惠等激活市场需求，但整\n体市场仍面临下行压力。据中指云研究报告数据显示，2025                          年，惠州区域商品房销售面积同比下降                  38.8%。\n    南通地区：南通市人民政府公布数据显示，1-11                     月，全市商品房销售面积同比下降                3.3%，整体市场仍处于调整与复苏\n并存的阶段。\n    3.新增土地储备项目\n    无\n    4.累计土地储备情况\n    无\n                                                     11"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的主要业务"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "source_spans": [
+          {
+            "page": 12,
+            "start": 0,
+            "end": 3980,
+            "quote": "                                                                                                                                                         深圳赛格股份有限公司                      2025   年年度报告全文\n\n\n          5.主要项目开发情况\n      城市/                             所在                           权益                                开发        土地面积          规划计容建筑               本期竣工面             累计竣工面积               预计总投资            累计投资\n      区域           项目名称               位置         项目业态              比例             开工时间               进度         （㎡）           面积（㎡）                积（㎡）                 （㎡）                  金额             总金额\n                                                                                                                                                                                          （万元）            （万元）\n      惠州         惠州赛格假日               惠州        商业、公寓            69.54%       2020  年  4 月  1 日      在建          8,225            23,030                0                   0                  29,442         28,480\n                 广场二期项目\n\n          6.主要项目销售情况\n\n    城市/                         所在                               权益         计容建筑面             可售面积              累计预售            本期预售（销              本期预售（销              累计结算面           本期结算面            本期结算金\n    区域         项目名称             位置           项目业态                比例          积（㎡）              （㎡）          （销售）面积             售）面积（㎡）                 售）金额              积（㎡）            积（㎡）            额（万元）\n                                                                                                                 （㎡）                                   （万元）\n    深圳        赛格新城市             深圳       物流、商业、                61.12%         72,563           72,563          10,465.30          12,637.09               7,941.18       23,102.39       12,637.09          7,563.03\n               广场一期                      配套宿舍\n    深圳        赛格新城市             深圳       物流、办公、                61.12%         105,874          105,874         66,079.69            116.46                   272.84      66,079.69           116.46           259.84\n               广场二期                      商业、公寓\n    惠州        东方威尼斯             惠州       住宅                    69.54%         219,470          256,349         243,475.37               0                          0    243,429.82                  0                0\n              花园一二期\n    惠州        赛格假日广             惠州       商业                    69.54%         73,761           92,233          40,216.51             78.56                    16.72      39,216.02            78.56             15.92\n                 场一期\n    南通        南通赛格时             南通       商办                      100%       100,529.20       67,653.85         24,036.55                0                          0     23,755.62           149.38           142.88\n                 代广场\n    7.主要项目出租情况\n    公司自有物业出租情况已列示在电子市场流通业务板块中。\n    8.土地一级开发情况\n    □适用       不适用\n    9.融资途径\n\n\n       融资途径                  期末融资余额（万元）                      融资成本区间/平均融                                                                         期限结构\n                                                                资成本（万元）                            1 年之内                           1-2 年                         2-3 年                        3 年以上\n\n银行贷款                                          40,174.29             3.2%-4.2%                               3,025.71                      3,034.29                       8,034.29                     26,080.00\n其他                                             2,774.46                ——                                   2,774.46\n          合计                                  42,948.75             3.2%-4.2%                               5,800.17                      3,034.29                       8,034.29                     26,080.00\n                                                                                                            12"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的主要业务"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "source_spans": [
+          {
+            "page": 13,
+            "start": 0,
+            "end": 1187,
+            "quote": "                                                                      深圳赛格股份有限公司                  2025  年年度报告全文\n\n\n10.发展战略和未来一年经营计划\n\n\n计划增加土地储备情况                 计划开工情况            计划销售情况                                          相关融资安排\n\n无                          无                 1.赛格新城市销售计划：结合赛格新城市实际情况推                        根据实际工作需要。\n                                             进市场销售工作。\n\n                                             2.惠州赛格销售计划：推进赛格假日广场二期和一期\n                                             剩余房产销售及经营。\n\n                                             3.南通赛格销售计划：推进剩余房产销售。\n\n\n\n\n11.向商品房承购人因银行抵押贷款提供担保\n适用       □不适用\n\n                                                        实际发生日           实际担                                   是否       是否\n  担保对象名称              担保额度相关公              担保额度         期（协议签           保金额          担保类型            担保       履行       为关\n                        告披露日期              （万元）           署日）            （万                           期       完毕       联方\n                                                                         元）                                            担保\n赛格新城市购房客              2016 年  8月  4 日      30,000.00    2016年   5月      "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "四、主营业务分析"
+        ],
+        "physical_pages": [
+          19
+        ],
+        "source_spans": [
+          {
+            "page": 19,
+            "start": 250,
+            "end": 2060,
+            "quote": "四、主营业务分析\n\n1、概述\n\n参见“管理层讨论与分析”                      中的“一、报告期内公司从事的主要业务”                                   相关内容。\n\n2、收入与成本\n（1）      营业收入构成\n                                                                                                                                        单位：元\n                                              2025  年                                               2024  年                            同比增减\n                                    金额                 占营业收入比重                           金额                   占营业收入比重\n 营业收入合计                     1,687,654,147.69                          100%          1,767,139,190.28                         100%           -4.50%\n 分行业\n 电子市场流通                        537,136,387.61                      31.83%             535,007,485.15                      30.28%             0.40%\n 物业经营管理与                       797,853,542.58                      47.28%             902,227,037.16                      51.06%          -11.57%\n 城市服务\n 新能源                             72,476,286.11                      4.29%             113,558,281.42                       6.43%          -36.18%\n 检验检测认证                        200,371,151.83                      11.87%             212,111,480.36                      12.00%            -5.53%\n 房地产开发                           79,816,779.56                      4.73%                4,234,906.19                      0.24%         1784.74%\n 分产品\n 分地区\n 深圳市内                       1,159,341,636.36                       68.70%           1,181,442,488.78                      66.86%            -1.87%\n 深圳市外                          528,312,511.33                      31.30%             585,696,701.50                      33.14%            -9.80%\n 分销售模式\n                                                                         19"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "四、主营业务分析"
+        ],
+        "physical_pages": [
+          20
+        ],
+        "source_spans": [
+          {
+            "page": 20,
+            "start": 0,
+            "end": 3423,
+            "quote": "                                                                                     深圳赛格股份有限公司                       2025   年年度报告全文\n\n\n（2）     占公司营业收入或营业利润                      10%以上的行业、产品、地区、销售模式的情况\n\n\n适用      □不适用\n                                                                                                                                      单位：元\n                             营业收入                      营业成本                 毛利率          营业收入比上                营业成本比上               毛利率比上\n                                                                                           年同期增减                 年同期增减              年同期增减\n 分行业\n 电子市场流通                   537,136,387.61             244,777,653.63          54.43%                 0.40%                -4.89%            2.54%\n 物业经营管理                   797,853,542.58             725,357,379.67           9.09%              -11.57%               -13.11%             1.62%\n 与城市服务\n 新能源                        72,476,286.11             61,359,433.15          15.34%              -36.18%               -36.47%             0.40%\n 检验检测认证                   200,371,151.83             122,668,374.02          38.78%                -5.53%                 2.46%           -4.78%\n 房地产开发                      79,816,779.56             79,650,800.58           0.21%             1784.74%              2113.64%           -14.83%\n 分产品\n 分地区\n 深圳市内                   1,159,341,636.36             764,640,563.61          34.05%                -1.87%                -3.79%            3.10%\n 深圳市外                     528,312,511.33             469,173,077.44          11.19%                -9.80%                -5.48%           -4.06%\n 分销售模式\n\n公司主营业务数据统计口径在报告期发生调整的情况下，公司最近                                                    1 年按报告期末口径调整后的主营业务数据\n□适用      不适用\n\n\n（3）     公司实物销售收入是否大于劳务收入\n\n\n□是    否\n\n\n（4）     公司已签订的重大销售合同、重大采购合同截至本报告期的履行情况\n\n\n□适用      不适用\n\n\n（5）     营业成本构成\n\n\n行业分类\n\n                                                                                                                                      单位：元\n\n                                                                2025  年                                  2024  年\n      行业分类                       项目                       金额                占营业成                   金额                占营业成             同比增减\n                                                                             本比重                                       本比重\n 电子市场流通                  电子市场流通                      244,777,653.63            19.84%         257,365,584.19             19.61%           -4.89%\n 物业经营管理与                 物业经营管理与                     725,357,379.67            58.79%         834,828,826.70             63.63%          -13.11%\n 城市服务                    城市服务\n 新能源                     新能源                          61,359,433.15             4.97%           96,589,677.13             7.36%          -36.47%\n 检验检测认证                  检验检测认证                      122,668,374.02             9.94%         119,725,276.07              9.12%            2.46%\n 房地产开发                   房地产开发                        79,650,800.58             6.46%            3,598,184.94             0.27%        2113.64%\n\n\n（6）     报告期内合并范围是否发生变动\n\n\n是    □否\n\n本期纳入合并财务报表范围的主体较上期相比，增加                                         1 户，减少        4 户：\n1.本期新纳入合并范围的子公司、特殊目的主体、通过受托经营或承租等方式形成控制权的经营实体：\n\n                                                                        20"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "四、主营业务分析"
+        ],
+        "physical_pages": [
+          21
+        ],
+        "source_spans": [
+          {
+            "page": 21,
+            "start": 0,
+            "end": 992,
+            "quote": "                                                                          深圳赛格股份有限公司                   2025  年年度报告全文\n\n\n\n\n                   公司名称                               股权取得方式                  股权取得时点               出资额（万元）             出资比例\n\n   深圳市八六三新材料技术有限责任公司                              同一控制下企业合并                  2025  年  12 月  26 日       9,752.40           81%\n\n\n2.本期不再纳入合并范围的子公司、特殊目的主体、通过委托经营或出租等方式丧失控制权的经营实体：\n                               名称                                                            变更原因\n\n                    湖南赛格新能源有限公司                                                                 注销\n\n                苏州赛格数码广场管理有限公司                                                               破产清算\n\n              深圳赛格南京电子市场管理有限公司                                                               破产清算\n\n             佛山市顺德赛格电子市场管理有限公司                                                                  注销\n\n（7）    公司报告期内业务、产品或服务发生重大变化或调整有关情况\n\n□适用     不适用\n\n（8）    主要销售客户和主要供应商情况\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "九、主要控股参股公司分析"
+        ],
+        "physical_pages": [
+          28
+        ],
+        "source_spans": [
+          {
+            "page": 28,
+            "start": 2701,
+            "end": 4073,
+            "quote": "九、主要控股参股公司分析\n\n适用     □不适用\n主要子公司及对公司净利润影响达                      10%以上的参股公司情况\n\n                                                                                                                      单位：元\n\n  公司名称          公司类型           主要业务           注册资本           总资产            净资产          营业收入           营业利润            净利润\n\n                               电子市场\n  赛格创业            子公司          出租管理          10,000,00      523,773,4     358,526,0      199,700,5     101,988,7      76,027,58\n      汇                        服务；物             0.00          25.50          68.45         97.26          32.94          0.48\n                                业出租\n                               电子市场\n  赛格康乐            子公司          出租管理          5,000,000      107,573,4     38,678,52      76,510,02     39,695,91      29,694,51\n                               服务；物              .00          80.50          6.68           1.18          1.43           5.87\n                                业出租\n                               电子市场\n  赛格宝华            子公司          出租管理          61,617,60      189,101,7     134,432,9      62,681,12     36,935,30      27,721,98\n                               服务；物             0.00          30.17          10.00          1.94          5.58           4.08\n                                业出租\n\n                                                                28"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "九、主要控股参股公司分析"
+        ],
+        "physical_pages": [
+          29
+        ],
+        "source_spans": [
+          {
+            "page": 29,
+            "start": 0,
+            "end": 1556,
+            "quote": "                                                                                           深圳赛格股份有限公司                          2025   年年度报告全文\n\n\n\n  公司名称              公司类型              主要业务             注册资本                总资产              净资产              营业收入             营业利润               净利润\n\n  赛格物业                子公司             物业管理             5,000,000        68,646,17         20,438,77         63,703,26        13,876,03         10,582,88\n     发展                                                    .00              8.17              8.62              6.81             9.59              3.91\n\n  赛格物业                子公司             物业管理             33,330,00        300,123,9         154,611,6         271,495,8        25,083,51         18,780,32\n     管理                                                   0.00             91.86             09.16             91.59             5.20              5.14\n\n  赛格地产                子公司             物业出租             102,500,0        1,153,568         791,864,2         80,206,91        53,007,48         42,206,94\n                                         业务               00.00           ,982.89            91.67              7.64             4.11              7.44\n\n                                      房地产开             23,000,00                                 -                                  -                 -\n  惠州群星                子公司             发、物业                0.00          369,418,2         235,137,2         8,142,524        51,376,19         61,478,33\n                                      "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "报告期内取得和处置子公司的情况"
+        ],
+        "physical_pages": [
+          29
+        ],
+        "source_spans": [
+          {
+            "page": 29,
+            "start": 4581,
+            "end": 5286,
+            "quote": "报告期内取得和处置子公司的情况\n适用       □不适用\n\n                        公司名称                                  报告期内取得和处置子公司方式                                     对整体生产经营和业绩的影响\n 深圳市八六三新材料技术有限责任公司                                                              并购                         增加本期归属于上市公司股东的净利\n                                                                                                           润   686.35    万元\n 湖南赛格新能源有限公司                                                                    注销                         -\n\n 苏州赛格数码广场管理有限公司                                                              破产清算                          -\n                                                                             29"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "报告期内取得和处置子公司的情况"
+        ],
+        "physical_pages": [
+          30
+        ],
+        "source_spans": [
+          {
+            "page": 30,
+            "start": 0,
+            "end": 984,
+            "quote": "                                                             深圳赛格股份有限公司              2025  年年度报告全文\n\n\n                公司名称                      报告期内取得和处置子公司方式                    对整体生产经营和业绩的影响\n\n 深圳赛格南京电子市场管理有限公司                                   破产清算                -\n\n 佛山市顺德赛格电子市场管理有限公司                                    注销                -\n\n主要控股参股公司情况说明\n\n1.报告期内，赛格创业汇营业收入、净利润同比上升，主要系本期稳健经营所致。\n2.报告期内，赛格康乐营业收入同比持平、净利润同比下降，主要系上年同期确认出售股票投资收益，本期无此事项。\n3.报告期内，赛格宝华营业收入、净利润同比下降，主要系本期出租率下降所致。\n4.报告期内，赛格物业发展营业收入、净利润同比上升，主要系本期加强业务拓展、强化成本管控所致。\n5.报告期内，赛格物业管理营业收入同比持平、净利润同比上升，主要系强化成本管控所致。\n6.报告期内，赛格地产营业收入、净利润同比上升，主要系本期加强业务开拓，出租率提升所致。\n7.报告期内，惠州群星营业收入同比下降、净利润同比减亏，主要系本期出租率同比下降以及房产减值同比减少所致。\n8.报告期内，南通赛格营业收入同比下降、净利润同比减亏，主要系本期出租率同比下降以及本期根据仲裁裁决确认客\n户违约金收益所致。\n9.报告期内，深圳赛格龙焱营业收入、净利润同比下降，主要系本期                             EPC 工程业务同比减少所致。\n10.报告期内，杭州赛格新能源营业收入、净利润同比下降，主要系本期组件销售业务同比减少所致。\n11.报告期内，八六三营业收入同比上升、净利润同比下降，主要系试验订单同比增加但收到政府补助同比减少所致。\n12.报告期内，华控赛格营业收入、净利润同比下降，主要系本期因诉讼计提预计负债以及上年同期确认同方环境股份有\n限公司股权收益所致。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "仅基于选定章节形成公司画像，未读取行业背景、核心竞争力、客户与供应商、未来展望、治理资料及财务报告附注，不能据此判断全报告完整披露。",
+      "未获取分产品、分销售模式收入与成本明细；提供文本中部分子公司表行截断（如惠州群星），未采用不完整金额。",
+      "未获取完整利润表、现金流量表、审计意见及报告期后事项，相关分析不构成审计或投资结论。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-11-30.compact-core.v23",
+      "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+      "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-4959688f6dfaf12bae39fc48:workpaper:sections",
+        "request_hash": "f43fd808c7ab24008207234cef45dae681fc51f468ff9592f08d9d2a7e4357da",
+        "response_hash": "101076e471cb87508537ef396fab29683d08ced32415aa086bec74f723c2fbbd",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 21947,
+          "output_tokens": 5781,
+          "total_tokens": 27728
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 827,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0068",
+          "section-0069",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0085",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0095",
+          "section-0096",
+          "section-0097",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0252",
+          "section-0257",
+          "section-0258",
+          "section-0266",
+          "section-0273",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0544",
+          "section-0545",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0568",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0581",
+          "section-0582",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0600",
+          "section-0601",
+          "section-0602",
+          "section-0603",
+          "section-0604",
+          "section-0605",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0609",
+          "section-0610",
+          "section-0611",
+          "section-0612",
+          "section-0613",
+          "section-0614",
+          "section-0615",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0619",
+          "section-0620",
+          "section-0621",
+          "section-0627",
+          "section-0628",
+          "section-0629",
+          "section-0630",
+          "section-0631",
+          "section-0632",
+          "section-0633",
+          "section-0638",
+          "section-0639",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0657",
+          "section-0658",
+          "section-0661",
+          "section-0663",
+          "section-0664",
+          "section-0666",
+          "section-0670",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0681",
+          "section-0682",
+          "section-0686",
+          "section-0687",
+          "section-0688",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0701",
+          "section-0702",
+          "section-0703",
+          "section-0704",
+          "section-0705",
+          "section-0713",
+          "section-0714",
+          "section-0715",
+          "section-0716",
+          "section-0717",
+          "section-0718",
+          "section-0719",
+          "section-0722",
+          "section-0723",
+          "section-0724",
+          "section-0725",
+          "section-0726",
+          "section-0727",
+          "section-0728",
+          "section-0729",
+          "section-0733",
+          "section-0734",
+          "section-0735",
+          "section-0736",
+          "section-0737",
+          "section-0742",
+          "section-0750",
+          "section-0751",
+          "section-0752",
+          "section-0753",
+          "section-0754",
+          "section-0755",
+          "section-0756",
+          "section-0758",
+          "section-0759",
+          "section-0760",
+          "section-0761",
+          "section-0762",
+          "section-0763",
+          "section-0764",
+          "section-0765",
+          "section-0766",
+          "section-0767",
+          "section-0768",
+          "section-0769",
+          "section-0772",
+          "section-0775",
+          "section-0778",
+          "section-0779",
+          "section-0780",
+          "section-0781",
+          "section-0782",
+          "section-0783",
+          "section-0784",
+          "section-0785",
+          "section-0786",
+          "section-0787",
+          "section-0788",
+          "section-0789",
+          "section-0790",
+          "section-0791",
+          "section-0792",
+          "section-0793",
+          "section-0794",
+          "section-0795",
+          "section-0796",
+          "section-0797",
+          "section-0798",
+          "section-0799",
+          "section-0800",
+          "section-0803",
+          "section-0804",
+          "section-0808",
+          "section-0813",
+          "section-0818",
+          "section-0821",
+          "section-0827",
+          "section-0833",
+          "section-0837",
+          "section-0838",
+          "section-0842",
+          "section-0846",
+          "section-0849",
+          "section-0852",
+          "section-0855",
+          "section-0858",
+          "section-0859",
+          "section-0860",
+          "section-0865",
+          "section-0867",
+          "section-0868",
+          "section-0874",
+          "section-0875",
+          "section-0878",
+          "section-0879",
+          "section-0882",
+          "section-0883",
+          "section-0884",
+          "section-0888",
+          "section-0889",
+          "section-0893",
+          "section-0894",
+          "section-0895",
+          "section-0898",
+          "section-0899",
+          "section-0900",
+          "section-0901",
+          "section-0902",
+          "section-0905",
+          "section-0906",
+          "section-0909",
+          "section-0910",
+          "section-0911",
+          "section-0916",
+          "section-0917",
+          "section-0918",
+          "section-0919",
+          "section-0920",
+          "section-0921",
+          "section-0922",
+          "section-0923",
+          "section-0924",
+          "section-0925",
+          "section-0926",
+          "section-0927",
+          "section-0928",
+          "section-0929",
+          "section-0932",
+          "section-0933",
+          "section-0934",
+          "section-0939",
+          "section-0943",
+          "section-0947",
+          "section-0950",
+          "section-0951",
+          "section-0952",
+          "section-0955",
+          "section-0956",
+          "section-0957",
+          "section-0958",
+          "section-0959",
+          "section-0960",
+          "section-0963",
+          "section-0964",
+          "section-0965",
+          "section-0966",
+          "section-0967",
+          "section-0968",
+          "section-0969",
+          "section-0972",
+          "section-0973",
+          "section-0976",
+          "section-0977",
+          "section-0978",
+          "section-0979",
+          "section-0980",
+          "section-0981",
+          "section-0982",
+          "section-0983",
+          "section-0984",
+          "section-0985",
+          "section-0988",
+          "section-0989",
+          "section-0990",
+          "section-0991",
+          "section-0994",
+          "section-0995",
+          "section-0996",
+          "section-0997",
+          "section-0998",
+          "section-0999",
+          "section-1000",
+          "section-1001",
+          "section-1002",
+          "section-1003",
+          "section-1004",
+          "section-1006",
+          "section-1007",
+          "section-1008",
+          "section-1009",
+          "section-1010",
+          "section-1011",
+          "section-1012",
+          "section-1013",
+          "section-1016",
+          "section-1017",
+          "section-1018",
+          "section-1019",
+          "section-1020",
+          "section-1023",
+          "section-1024",
+          "section-1025",
+          "section-1028",
+          "section-1029",
+          "section-1030",
+          "section-1031",
+          "section-1032",
+          "section-1033",
+          "section-1034",
+          "section-1035",
+          "section-1036",
+          "section-1038",
+          "section-1039",
+          "section-1042",
+          "section-1043",
+          "section-1044",
+          "section-1045",
+          "section-1046",
+          "section-1047",
+          "section-1048",
+          "section-1049",
+          "section-1050",
+          "section-1051",
+          "section-1052",
+          "section-1053",
+          "section-1054",
+          "section-1059",
+          "section-1062",
+          "section-1063",
+          "section-1067",
+          "section-1068",
+          "section-1073",
+          "section-1074",
+          "section-1075",
+          "section-1076",
+          "section-1077",
+          "section-1079",
+          "section-1080",
+          "section-1083"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-4959688f6dfaf12bae39fc48:workpaper:extract",
+        "request_hash": "353468c656d175153f97ca44acf85f10c01d836b111634319e061da5e9758ca2",
+        "response_hash": "586f4f7d39b2a39271f39ace6ab893b66344f098f1959108703e83038033bd82",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 10930,
+          "output_tokens": 30349,
+          "total_tokens": 41279
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0018",
+          "section-0059",
+          "section-0102",
+          "section-0106"
+        ],
+        "physical_pages": [
+          10,
+          11,
+          12,
+          13,
+          19,
+          20,
+          21,
+          28,
+          29,
+          30
+        ]
+      }
+    },
+    "quality_review": null,
+    "standardization_notes": [
+      "指标格式隔离：事实F009未作为结论采用；metrics.0: Value error, metric qualifier must match original raw value；原内容保留在模型回执。",
+      "指标格式隔离：事实F011未作为结论采用；metrics.3: Value error, metric qualifier must match original raw value; metrics.4: Value error, metric qualifier must match original raw value；原内容保留在模型回执。",
+      "指标格式隔离：事实F012未作为结论采用；metrics.0: Value error, metric qualifier must match original raw value；原内容保留在模型回执。",
+      "事实F007已隔离，未作为结论采用：metric number is absent from cited source: 赛格创业汇营业收入"
+    ]
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-4959688f6dfaf12bae39fc48:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "f43fd808c7ab24008207234cef45dae681fc51f468ff9592f08d9d2a7e4357da",
+      "response_hash": "101076e471cb87508537ef396fab29683d08ced32415aa086bec74f723c2fbbd",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0018\",\"section-0059\",\"section-0102\",\"section-0106\"],\"rationale\":\"选择 section-0018：报告期内公司从事的主要业务，覆盖电子市场流通、检验检测认证、物业经营管理与城市服务、新能源及房地产业务披露，说明业务结构、产品/服务用途与经营模式。选择 section-0059：主营业务分析，含收入与成本，可取得公司期营业收入、成本及主要业务/产品收入构成，用于解释盈利来源与收入权重。选择 section-0102：主要控股参股公司分析，提供主要子公司经营规模与业绩，支撑业务规模及板块权重判断。选择 section-0106：报告期内取得和处置子公司情况，含主要子公司收入、净利润变化原因，补充本期经营驱动与实际变化。上述章节互补，且未同时选取祖先与子节。\",\"deferred\":[\"section-0043、section-0044、section-0049：行业发展与行业地位，属行业背景，非本次公司级经营与收入解释的必要补充。\",\"section-0054：核心竞争力分析，偏泛化竞争力描述，已由业务结构与收入分析覆盖。\",\"section-0120：未来展望与风险，含计划性信息，非本期已实现经营、收入与业务权重解释核心。\",\"section-0072、section-0073：客户与供应商情况属可选补充，当前业务、收入及子公司分析已能说明主要经营结构。\",\"section-0422 及财务报告附注：体量大且以会计政策、科目明细为主，非收入构成与业务模式解释的必要补充，未作全面扩读。\"],\"stop_reason\":\"核心业务结构、产品/服务、收入成本与主要业务权重、主要子公司规模及本期变化已覆盖；行业背景、泛化竞争力、治理资料和财报附注不属于本次公司级经营解释的必要范围，可在此停止。\"}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0018",
+          "section-0059",
+          "section-0102",
+          "section-0106"
+        ],
+        "rationale": "选择 section-0018：报告期内公司从事的主要业务，覆盖电子市场流通、检验检测认证、物业经营管理与城市服务、新能源及房地产业务披露，说明业务结构、产品/服务用途与经营模式。选择 section-0059：主营业务分析，含收入与成本，可取得公司期营业收入、成本及主要业务/产品收入构成，用于解释盈利来源与收入权重。选择 section-0102：主要控股参股公司分析，提供主要子公司经营规模与业绩，支撑业务规模及板块权重判断。选择 section-0106：报告期内取得和处置子公司情况，含主要子公司收入、净利润变化原因，补充本期经营驱动与实际变化。上述章节互补，且未同时选取祖先与子节。",
+        "deferred": [
+          "section-0043、section-0044、section-0049：行业发展与行业地位，属行业背景，非本次公司级经营与收入解释的必要补充。",
+          "section-0054：核心竞争力分析，偏泛化竞争力描述，已由业务结构与收入分析覆盖。",
+          "section-0120：未来展望与风险，含计划性信息，非本期已实现经营、收入与业务权重解释核心。",
+          "section-0072、section-0073：客户与供应商情况属可选补充，当前业务、收入及子公司分析已能说明主要经营结构。",
+          "section-0422 及财务报告附注：体量大且以会计政策、科目明细为主，非收入构成与业务模式解释的必要补充，未作全面扩读。"
+        ],
+        "stop_reason": "核心业务结构、产品/服务、收入成本与主要业务权重、主要子公司规模及本期变化已覆盖；行业背景、泛化竞争力、治理资料和财报附注不属于本次公司级经营解释的必要范围，可在此停止。"
+      },
+      "usage": {
+        "input_tokens": 21947,
+        "output_tokens": 5781,
+        "total_tokens": 27728
+      }
+    },
+    {
+      "request_id": "bp-work-4959688f6dfaf12bae39fc48:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "353468c656d175153f97ca44acf85f10c01d836b111634319e061da5e9758ca2",
+      "response_hash": "586f4f7d39b2a39271f39ace6ab893b66344f098f1959108703e83038033bd82",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"schema_version\":\"company_profile_workpaper_draft.v1\",\"elements\":{\"business_structure\":{\"status\":\"observed\",\"narrative_facts\":[{\"fact_id\":\"N001\",\"text\":\"公司主营业务包括以电子市场运营服务为核心的电子市场流通产业，以试验服务及试验设备研发制造为核心的检验检测认证产业，以专业化、定制化服务为核心的物业经营管理与城市服务产业，以及以分布式光伏产业链、建筑光伏一体化、综合能源管理等为核心的新能源产业；报告期另按房地产业披露要求说明房地产开发业务。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[]},{\"fact_id\":\"N002\",\"text\":\"电子市场流通业务以电子市场运营服务为核心，公司打造赛格电子市场和赛格通信市场品牌，通过控股、参股及授权等模式经营，业务网络覆盖华南、华东、华中及西北；控股经营的市场包括深圳赛格电子市场、赛格通信市场、龙岗赛格、长沙赛格、吴江赛格、西安赛格及西安海荣赛格等。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[]},{\"fact_id\":\"N003\",\"text\":\"检验检测认证产业以试验服务及试验设备研发制造为核心，公司战略性布局长三角、粤港澳大湾区等区域，构建覆盖全国、辐射关键产业的“一个总部、四个基地和十余个分支机构”服务网络；实验室取得CNAS、CMA、ISTA、CPSC等国内外权威资质及特殊行业证书。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"N004\",\"text\":\"物业经营管理与城市服务以提供专业化、定制化服务为核心，公司推进智慧物业平台建设，参与老旧小区电梯加装及更新改造等城市更新和民生工程。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"N005\",\"text\":\"新能源产业以分布式光伏产业链、建筑光伏一体化、综合能源管理等为核心，公司推进分布式光伏电站投资建设，并拓展高压储能、超充场站和BIPV等业务场景。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"N006\",\"text\":\"房地产开发业务主要项目位于深圳、惠州及南通等地，报告期按深交所行业信息披露要求披露房地产宏观经济、项目开发销售和出租等情况。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0002\"],\"metrics\":[]}],\"facts\":[{\"fact_id\":\"F001\",\"text\":\"2025年分行业营业收入：电子市场流通537,136,387.61元，占31.83%；物业经营管理与城市服务797,853,542.58元，占47.28%；新能源72,476,286.11元，占4.29%；检验检测认证200,371,151.83元，占11.87%；房地产开发79,816,779.56元，占4.73%。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[{\"name\":\"电子市场流通营业收入\",\"raw_value\":\"537,136,387.61\",\"value\":\"537136387.61\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"电子市场流通营业收入占营业收入比重\",\"raw_value\":\"31.83%\",\"value\":\"31.83\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"物业经营管理与城市服务营业收入\",\"raw_value\":\"797,853,542.58\",\"value\":\"797853542.58\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"物业经营管理与城市服务营业收入占营业收入比重\",\"raw_value\":\"47.28%\",\"value\":\"47.28\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"新能源营业收入\",\"raw_value\":\"72,476,286.11\",\"value\":\"72476286.11\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"新能源营业收入占营业收入比重\",\"raw_value\":\"4.29%\",\"value\":\"4.29\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"检验检测认证营业收入\",\"raw_value\":\"200,371,151.83\",\"value\":\"200371151.83\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"检验检测认证营业收入占营业收入比重\",\"raw_value\":\"11.87%\",\"value\":\"11.87\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"房地产开发营业收入\",\"raw_value\":\"79,816,779.56\",\"value\":\"79816779.56\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"房地产开发营业收入占营业收入比重\",\"raw_value\":\"4.73%\",\"value\":\"4.73\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"}]}],\"limitations\":[\"未读取行业背景与行业地位章节，不能据此判断各业务行业排名或竞争地位。\"]},\"products_services\":{\"status\":\"observed\",\"narrative_facts\":[{\"fact_id\":\"N007\",\"text\":\"检验检测认证能力覆盖表面分析、性能测试、可靠性和失效分析、气候与力学环境试验、结构强度与可靠性试验等，公司通过引进冲击响应谱、KM1.5热真空系统、X射线光电子能谱等设备提升高端及极端状况下的检测分析能力。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"N008\",\"text\":\"物业经营管理与城市服务围绕客户导向和品质服务标准体系建设，推进智慧物业平台应用，并以重点项目打造可复制推广的标杆示范项目。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"N009\",\"text\":\"新能源业务包括分布式光伏电站、建筑光伏一体化、综合能源管理，以及高压储能、超充场站等新业务场景；公司首个高压储能项目、首个超充场站顺利落地，首个单体销售额超千万级BIPV项目完成交付。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[]}],\"facts\":[{\"fact_id\":\"F002\",\"text\":\"公司房地产项目业态包括商业、公寓、住宅、物流、办公等，主要项目包括赛格新城市广场一期、二期、东方威尼斯花园一二期、赛格假日广场一期、二期、南通赛格时代广场。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[]}],\"limitations\":[\"未获取分产品收入与成本明细，无法拆分各具体产品或服务的收入贡献。\"]},\"revenue_model\":{\"status\":\"observed\",\"narrative_facts\":[{\"fact_id\":\"N011\",\"text\":\"电子市场流通业务通过电子市场运营服务及物业出租管理服务取得收入；公司自有物业出租情况列示在电子市场流通业务板块，相关子公司主要业务包括电子市场出租管理服务和物业出租。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0003\",\"source-0008\"],\"metrics\":[]},{\"fact_id\":\"N012\",\"text\":\"物业经营管理与城市服务业务通过物业管理及相关城市服务取得收入，主要子公司赛格物业发展和赛格物业管理的主要业务为物业管理。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0009\"],\"metrics\":[]},{\"fact_id\":\"N013\",\"text\":\"检验检测认证业务通过面向半导体、新能源、航空航天、新一代信息技术、轨道交通、船舶、工程机械等产业的试验和检测服务取得收入；并购的八六三本期试验订单同比增加。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\",\"source-0011\"],\"metrics\":[]},{\"fact_id\":\"N014\",\"text\":\"新能源业务通过分布式光伏电站、建筑光伏一体化、综合能源管理等项目取得收入；子公司深圳赛格龙焱涉及EPC工程业务，杭州赛格新能源涉及组件销售业务。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0011\"],\"metrics\":[]},{\"fact_id\":\"N015\",\"text\":\"房地产开发业务通过房地产项目销售取得收入，部分项目仍有在售和出租安排；公司房地产项目主要位于深圳、惠州及南通。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0003\"],\"metrics\":[]}],\"facts\":[{\"fact_id\":\"F003\",\"text\":\"2025年营业收入合计1,687,654,147.69元，同比下降4.50%；按年报概述口径同比减少7,949万元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0005\"],\"metrics\":[{\"name\":\"营业收入合计\",\"raw_value\":\"1,687,654,147.69\",\"value\":\"1687654147.69\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"},{\"name\":\"营业收入同比减少额\",\"raw_value\":\"7,949\",\"value\":\"7949\",\"unit\":\"万元\",\"currency\":\"CNY\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"},{\"name\":\"营业收入同比增减\",\"raw_value\":\"-4.50%\",\"value\":\"-4.50\",\"unit\":\"%\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"}]},{\"fact_id\":\"F004\",\"text\":\"2025年分行业毛利率：电子市场流通54.43%，物业经营管理与城市服务9.09%，新能源15.34%，检验检测认证38.78%，房地产开发0.21%。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0006\"],\"metrics\":[{\"name\":\"电子市场流通毛利率\",\"raw_value\":\"54.43%\",\"value\":\"54.43\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"物业经营管理与城市服务毛利率\",\"raw_value\":\"9.09%\",\"value\":\"9.09\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"新能源毛利率\",\"raw_value\":\"15.34%\",\"value\":\"15.34\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"检验检测认证毛利率\",\"raw_value\":\"38.78%\",\"value\":\"38.78\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"房地产开发毛利率\",\"raw_value\":\"0.21%\",\"value\":\"0.21\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"}]},{\"fact_id\":\"F005\",\"text\":\"2025年分行业营业收入同比：电子市场流通增长0.40%，物业经营管理与城市服务下降11.57%，新能源下降36.18%，检验检测认证下降5.53%，房地产开发增长1784.74%。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[{\"name\":\"电子市场流通营业收入同比增减\",\"raw_value\":\"0.40%\",\"value\":\"0.40\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"物业经营管理与城市服务营业收入同比增减\",\"raw_value\":\"-11.57%\",\"value\":\"-11.57\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"新能源营业收入同比增减\",\"raw_value\":\"-36.18%\",\"value\":\"-36.18\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"检验检测认证营业收入同比增减\",\"raw_value\":\"-5.53%\",\"value\":\"-5.53\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"},{\"name\":\"房地产开发营业收入同比增减\",\"raw_value\":\"1784.74%\",\"value\":\"1784.74\",\"unit\":\"%\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"}]}],\"limitations\":[\"未获取营业成本总额、分产品及分销售模式毛利明细；毛利率仅采用报告披露的分行业口径。\"]},\"scale_and_mix\":{\"status\":\"observed\",\"narrative_facts\":[{\"fact_id\":\"N016\",\"text\":\"公司主要子公司包括赛格创业汇、赛格康乐、赛格宝华、赛格物业发展、赛格物业管理、赛格地产等，分别从事电子市场出租管理服务、物业管理、物业出租等业务。\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0008\",\"source-0009\"],\"metrics\":[]},{\"fact_id\":\"N017\",\"text\":\"公司收入按地区分为深圳市内和深圳市外。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[]}],\"facts\":[{\"fact_id\":\"F006\",\"text\":\"2025年分地区营业收入：深圳市内1,159,341,636.36元，占68.70%；深圳市外528,312,511.33元，占31.30%。\",\"subject_scope\":\"unclear\",\"uncertainty_reason\":\"地区收入分部，枚举无地区类别\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[{\"name\":\"深圳市内营业收入\",\"raw_value\":\"1,159,341,636.36\",\"value\":\"1159341636.36\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"uncertainty_reason\":\"地区收入分部，枚举无地区类别\",\"period\":\"2025年度\"},{\"name\":\"深圳市内营业收入占营业收入比重\",\"raw_value\":\"68.70%\",\"value\":\"68.70\",\"unit\":\"%\",\"subject_scope\":\"unclear\",\"uncertainty_reason\":\"地区收入分部，枚举无地区类别\",\"period\":\"2025年度\"},{\"name\":\"深圳市外营业收入\",\"raw_value\":\"528,312,511.33\",\"value\":\"528312511.33\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"uncertainty_reason\":\"地区收入分部，枚举无地区类别\",\"period\":\"2025年度\"},{\"name\":\"深圳市外营业收入占营业收入比重\",\"raw_value\":\"31.30%\",\"value\":\"31.30\",\"unit\":\"%\",\"subject_scope\":\"unclear\",\"uncertainty_reason\":\"地区收入分部，枚举无地区类别\",\"period\":\"2025年度\"}]},{\"fact_id\":\"F007\",\"text\":\"主要子公司2025年经营数据：赛格创业汇营业收入199,700,597.26元、净利润76,027,580.48元；赛格物业管理营业收入271,495,891.59元、净利润18,780,325.14元；赛格地产营业收入80,206,917.64元、净利润42,206,947.44元。\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0008\",\"source-0009\"],\"metrics\":[{\"name\":\"赛格创业汇营业收入\",\"raw_value\":\"199,700,597.26\",\"value\":\"199700597.26\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\"},{\"name\":\"赛格创业汇净利润\",\"raw_value\":\"76,027,580.48\",\"value\":\"76027580.48\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\"},{\"name\":\"赛格物业管理营业收入\",\"raw_value\":\"271,495,891.59\",\"value\":\"271495891.59\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\"},{\"name\":\"赛格物业管理净利润\",\"raw_value\":\"18,780,325.14\",\"value\":\"18780325.14\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\"},{\"name\":\"赛格地产营业收入\",\"raw_value\":\"80,206,917.64\",\"value\":\"80206917.64\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\"},{\"name\":\"赛格地产净利润\",\"raw_value\":\"42,206,947.44\",\"value\":\"42206947.44\",\"unit\":\"元\",\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\"}]}],\"limitations\":[\"主要子公司表部分行在提供文本中截断（如惠州群星），未采用不完整金额；未获取全部子公司明细。\"]},\"operations_and_inputs\":{\"status\":\"observed\",\"narrative_facts\":[{\"fact_id\":\"N018\",\"text\":\"检验检测认证实验室已获得CNAS、CMA、ISTA、CPSC等国内外权威资质及特殊行业证书，并通过引进冲击响应谱、KM1.5热真空系统、X射线光电子能谱等设备提升检测分析能力。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"N019\",\"text\":\"新能源业务在投资端建立优中选优机制，在建设端推进分布式光伏电站项目，截至报告期末累计绿色电力贡献量突破1.8亿千瓦时；首个高压储能项目、首个超充场站落地，首个单体销售额超千万级BIPV项目完成交付，并为全运会赛事场馆提供低碳解决方案。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"N020\",\"text\":\"物业经营管理与城市服务推进智慧物业平台建设与应用，构建一站式、一体化运营管理体系，并以重点项目打造可复制推广的标杆示范项目。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"N021\",\"text\":\"房地产开发项目惠州赛格假日广场二期位于惠州，项目业态为商业、公寓，权益比例69.54%，开发进度为在建。\",\"subject_scope\":\"unclear\",\"uncertainty_reason\":\"具体房地产开发项目，枚举无项目类别\",\"period\":\"2025-12-31\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[]}],\"facts\":[{\"fact_id\":\"F008\",\"text\":\"惠州赛格假日广场二期项目权益比例69.54%，预计总投资29,442万元，累计投资28,480万元，项目开发进度为在建。\",\"subject_scope\":\"unclear\",\"uncertainty_reason\":\"具体房地产开发项目，枚举无项目类别\",\"period\":\"2025-12-31\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[{\"name\":\"惠州赛格假日广场二期项目权益比例\",\"raw_value\":\"69.54%\",\"value\":\"69.54\",\"unit\":\"%\",\"subject_scope\":\"unclear\",\"uncertainty_reason\":\"具体房地产开发项目，枚举无项目类别\",\"period\":\"2025-12-31\"},{\"name\":\"惠州赛格假日广场二期项目预计总投资\",\"raw_value\":\"29,442\",\"value\":\"29442\",\"unit\":\"万元\",\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"uncertainty_reason\":\"具体房地产开发项目，枚举无项目类别\",\"period\":\"2025-12-31\"},{\"name\":\"惠州赛格假日广场二期项目累计投资\",\"raw_value\":\"28,480\",\"value\":\"28480\",\"unit\":\"万元\",\"currency\":\"CNY\",\"subject_scope\":\"unclear\",\"uncertainty_reason\":\"具体房地产开发项目，枚举无项目类别\",\"period\":\"2025-12-31\"}]},{\"fact_id\":\"F009\",\"text\":\"截至报告期末，公司累计绿色电力贡献量已突破1.8亿千瓦时。\",\"subject_scope\":\"business_segment\",\"period\":\"截至2025-12-31\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[{\"name\":\"累计绿色电力贡献量\",\"raw_value\":\"1.8亿千瓦时\",\"value\":\"1.8\",\"unit\":\"亿千瓦时\",\"qualifier\":\"greater_than\",\"subject_scope\":\"business_segment\",\"period\":\"截至2025-12-31\"}]}],\"limitations\":[\"未获取产能、产量、库存量、固定资产明细等运营量化数据；未读取财务报告附注。\"]},\"customers_channels_markets\":{\"status\":\"observed\",\"narrative_facts\":[{\"fact_id\":\"N022\",\"text\":\"电子市场流通业务网络覆盖华南、华东、华中及西北地区，控股经营的市场包括深圳赛格电子市场、赛格通信市场、龙岗赛格、长沙赛格、吴江赛格、西安赛格及西安海荣赛格等。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[]},{\"fact_id\":\"N023\",\"text\":\"检验检测认证已构建“一个总部、四个基地和十余个分支机构”的服务网络，服务半导体、新能源、航空航天、新一代信息技术、轨道交通、船舶、工程机械等国家战略性产业及关键供应链上下游产业，为众多行业龙头企业与科研院所提供服务。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0002\"],\"metrics\":[]},{\"fact_id\":\"N024\",\"text\":\"房地产项目主要位于深圳、惠州及南通等地，公司按区域披露房地产市场情况；报告期未新增土地储备项目，累计土地储备情况为无。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0002\"],\"metrics\":[]}],\"facts\":[{\"fact_id\":\"F010\",\"text\":\"电子市场流通业务面向市场商户、采购商及自身运营管理，推进市场数智运营体系、数据驱动决策和“品牌出海”行动。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[]}],\"limitations\":[\"未读取客户与供应商集中度章节，无法判断前五大客户/供应商及区域客户结构。\"]},\"operating_drivers\":{\"status\":\"observed\",\"narrative_facts\":[{\"fact_id\":\"N025\",\"text\":\"营业收入同比下降的主要原因是物业经营管理与城市服务业务在管物业项目数量不及上年，该业务营业收入同比下降约10,400万元。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[]},{\"fact_id\":\"N026\",\"text\":\"利润总额同比增长的主要原因是本期出售华控赛格股票确认投资收益约3,700万元，同时按持有华控赛格股权比例确认的权益法核算投资收益同比减少约1,700万元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[]},{\"fact_id\":\"N027\",\"text\":\"主要子公司变动原因包括：赛格宝华营业收入和净利润同比下降主要系出租率下降；赛格地产营业收入和净利润同比上升主要系业务开拓和出租率提升；赛格物业发展营业收入和净利润同比上升主要系业务拓展和成本管控；赛格物业管理净利润同比上升主要系成本管控。\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0011\"],\"metrics\":[]},{\"fact_id\":\"N028\",\"text\":\"深圳赛格龙焱营业收入和净利润同比下降主要系EPC工程业务同比减少；杭州赛格新能源营业收入和净利润同比下降主要系组件销售业务同比减少；八六三营业收入同比上升、净利润同比下降主要系试验订单同比增加但政府补助同比减少。\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0011\"],\"metrics\":[]}],\"facts\":[{\"fact_id\":\"F011\",\"text\":\"报告期内公司实现利润总额14,156万元，同比增长2,030万元，增幅16.74%；主要因本期出售华控赛格股票确认投资收益约3,700万元，以及按持有华控赛格股权比例确认的权益法核算投资收益同比减少约1,700万元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[{\"name\":\"利润总额\",\"raw_value\":\"14,156\",\"value\":\"14156\",\"unit\":\"万元\",\"currency\":\"CNY\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"},{\"name\":\"利润总额同比增加额\",\"raw_value\":\"2,030\",\"value\":\"2030\",\"unit\":\"万元\",\"currency\":\"CNY\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"},{\"name\":\"利润总额同比增幅\",\"raw_value\":\"16.74%\",\"value\":\"16.74\",\"unit\":\"%\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"},{\"name\":\"出售华控赛格股票确认投资收益\",\"raw_value\":\"3,700\",\"value\":\"3700\",\"unit\":\"万元\",\"currency\":\"CNY\",\"qualifier\":\"approximate\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"},{\"name\":\"权益法核算投资收益同比减少额\",\"raw_value\":\"1,700\",\"value\":\"1700\",\"unit\":\"万元\",\"currency\":\"CNY\",\"qualifier\":\"approximate\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"}]},{\"fact_id\":\"F012\",\"text\":\"物业经营管理与城市服务业务在管物业项目数量不及上年，营业收入同比下降约10,400万元。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[{\"name\":\"物业经营管理与城市服务营业收入同比减少额\",\"raw_value\":\"10,400\",\"value\":\"10400\",\"unit\":\"万元\",\"currency\":\"CNY\",\"qualifier\":\"approximate\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\"}]}],\"limitations\":[\"未获取按季度或按月经营数据；部分子公司变动原因仅有定性说明，未披露同比金额。\"]},\"material_changes\":{\"status\":\"observed\",\"narrative_facts\":[{\"fact_id\":\"N029\",\"text\":\"报告期内合并范围较上期增加1户、减少4户；新纳入合并范围的子公司为深圳市八六三新材料技术有限责任公司，不再纳入合并范围的子公司包括湖南赛格新能源有限公司、苏州赛格数码广场管理有限公司、深圳赛格南京电子市场管理有限公司、佛山市顺德赛格电子市场管理有限公司。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0006\",\"source-0007\"],\"metrics\":[]},{\"fact_id\":\"N030\",\"text\":\"公司通过同一控制下企业合并取得深圳市八六三新材料技术有限责任公司81%股权，股权取得时点为2025年12月26日，出资额9,752.40万元；该并购增加本期归属于上市公司股东的净利润686.35万元。\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0007\",\"source-0010\"],\"metrics\":[]}],\"facts\":[{\"fact_id\":\"F014\",\"text\":\"2025年12月26日，公司通过同一控制下企业合并取得深圳市八六三新材料技术有限责任公司81%股权，出资额9,752.40万元；该并购增加本期归属于上市公司股东的净利润686.35万元。\",\"subject_scope\":\"named_subsidiary\",\"uncertainty_reason\":\"并购标的为八六三，净利润影响为上市公司合并层面\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0007\",\"source-0010\"],\"metrics\":[{\"name\":\"深圳市八六三新材料技术有限责任公司股权取得比例\",\"raw_value\":\"81%\",\"value\":\"81\",\"unit\":\"%\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\"},{\"name\":\"深圳市八六三新材料技术有限责任公司股权取得出资额\",\"raw_value\":\"9,752.40\",\"value\":\"9752.40\",\"unit\":\"万元\",\"currency\":\"CNY\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\"},{\"name\":\"并购八六三增加归属于上市公司股东的净利润\",\"raw_value\":\"686.35\",\"value\":\"686.35\",\"unit\":\"万元\",\"currency\":\"CNY\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\"}]},{\"fact_id\":\"F015\",\"text\":\"报告期内不再纳入合并范围的子公司包括湖南赛格新能源有限公司（注销）、苏州赛格数码广场管理有限公司（破产清算）、深圳赛格南京电子市场管理有限公司（破产清算）、佛山市顺德赛格电子市场管理有限公司（注销）。\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0007\"],\"metrics\":[]},{\"fact_id\":\"F016\",\"text\":\"报告期内公司业务、产品或服务未发生重大变化或调整。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0007\"],\"metrics\":[]}],\"limitations\":[\"未获取处置子公司对价、损益影响明细及并购评估细节；仅披露方式及部分影响。\"]}},\"limitations\":[\"仅基于选定章节形成公司画像，未读取行业背景、核心竞争力、客户与供应商、未来展望、治理资料及财务报告附注，不能据此判断全报告完整披露。\",\"未获取分产品、分销售模式收入与成本明细；提供文本中部分子公司表行截断（如惠州群星），未采用不完整金额。\",\"未获取完整利润表、现金流量表、审计意见及报告期后事项，相关分析不构成审计或投资结论。\"]}",
+      "response_payload": {
+        "schema_version": "company_profile_workpaper_draft.v1",
+        "elements": {
+          "business_structure": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "N001",
+                "text": "公司主营业务包括以电子市场运营服务为核心的电子市场流通产业，以试验服务及试验设备研发制造为核心的检验检测认证产业，以专业化、定制化服务为核心的物业经营管理与城市服务产业，以及以分布式光伏产业链、建筑光伏一体化、综合能源管理等为核心的新能源产业；报告期另按房地产业披露要求说明房地产开发业务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N002",
+                "text": "电子市场流通业务以电子市场运营服务为核心，公司打造赛格电子市场和赛格通信市场品牌，通过控股、参股及授权等模式经营，业务网络覆盖华南、华东、华中及西北；控股经营的市场包括深圳赛格电子市场、赛格通信市场、龙岗赛格、长沙赛格、吴江赛格、西安赛格及西安海荣赛格等。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N003",
+                "text": "检验检测认证产业以试验服务及试验设备研发制造为核心，公司战略性布局长三角、粤港澳大湾区等区域，构建覆盖全国、辐射关键产业的“一个总部、四个基地和十余个分支机构”服务网络；实验室取得CNAS、CMA、ISTA、CPSC等国内外权威资质及特殊行业证书。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N004",
+                "text": "物业经营管理与城市服务以提供专业化、定制化服务为核心，公司推进智慧物业平台建设，参与老旧小区电梯加装及更新改造等城市更新和民生工程。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N005",
+                "text": "新能源产业以分布式光伏产业链、建筑光伏一体化、综合能源管理等为核心，公司推进分布式光伏电站投资建设，并拓展高压储能、超充场站和BIPV等业务场景。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N006",
+                "text": "房地产开发业务主要项目位于深圳、惠州及南通等地，报告期按深交所行业信息披露要求披露房地产宏观经济、项目开发销售和出租等情况。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0002"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "F001",
+                "text": "2025年分行业营业收入：电子市场流通537,136,387.61元，占31.83%；物业经营管理与城市服务797,853,542.58元，占47.28%；新能源72,476,286.11元，占4.29%；检验检测认证200,371,151.83元，占11.87%；房地产开发79,816,779.56元，占4.73%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": [
+                  {
+                    "name": "电子市场流通营业收入",
+                    "raw_value": "537,136,387.61",
+                    "value": "537136387.61",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "电子市场流通营业收入占营业收入比重",
+                    "raw_value": "31.83%",
+                    "value": "31.83",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "物业经营管理与城市服务营业收入",
+                    "raw_value": "797,853,542.58",
+                    "value": "797853542.58",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "物业经营管理与城市服务营业收入占营业收入比重",
+                    "raw_value": "47.28%",
+                    "value": "47.28",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "新能源营业收入",
+                    "raw_value": "72,476,286.11",
+                    "value": "72476286.11",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "新能源营业收入占营业收入比重",
+                    "raw_value": "4.29%",
+                    "value": "4.29",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "检验检测认证营业收入",
+                    "raw_value": "200,371,151.83",
+                    "value": "200371151.83",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "检验检测认证营业收入占营业收入比重",
+                    "raw_value": "11.87%",
+                    "value": "11.87",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "房地产开发营业收入",
+                    "raw_value": "79,816,779.56",
+                    "value": "79816779.56",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "房地产开发营业收入占营业收入比重",
+                    "raw_value": "4.73%",
+                    "value": "4.73",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "未读取行业背景与行业地位章节，不能据此判断各业务行业排名或竞争地位。"
+            ]
+          },
+          "products_services": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "N007",
+                "text": "检验检测认证能力覆盖表面分析、性能测试、可靠性和失效分析、气候与力学环境试验、结构强度与可靠性试验等，公司通过引进冲击响应谱、KM1.5热真空系统、X射线光电子能谱等设备提升高端及极端状况下的检测分析能力。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N008",
+                "text": "物业经营管理与城市服务围绕客户导向和品质服务标准体系建设，推进智慧物业平台应用，并以重点项目打造可复制推广的标杆示范项目。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N009",
+                "text": "新能源业务包括分布式光伏电站、建筑光伏一体化、综合能源管理，以及高压储能、超充场站等新业务场景；公司首个高压储能项目、首个超充场站顺利落地，首个单体销售额超千万级BIPV项目完成交付。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "F002",
+                "text": "公司房地产项目业态包括商业、公寓、住宅、物流、办公等，主要项目包括赛格新城市广场一期、二期、东方威尼斯花园一二期、赛格假日广场一期、二期、南通赛格时代广场。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取分产品收入与成本明细，无法拆分各具体产品或服务的收入贡献。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "N011",
+                "text": "电子市场流通业务通过电子市场运营服务及物业出租管理服务取得收入；公司自有物业出租情况列示在电子市场流通业务板块，相关子公司主要业务包括电子市场出租管理服务和物业出租。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0003",
+                  "source-0008"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N012",
+                "text": "物业经营管理与城市服务业务通过物业管理及相关城市服务取得收入，主要子公司赛格物业发展和赛格物业管理的主要业务为物业管理。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N013",
+                "text": "检验检测认证业务通过面向半导体、新能源、航空航天、新一代信息技术、轨道交通、船舶、工程机械等产业的试验和检测服务取得收入；并购的八六三本期试验订单同比增加。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002",
+                  "source-0011"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N014",
+                "text": "新能源业务通过分布式光伏电站、建筑光伏一体化、综合能源管理等项目取得收入；子公司深圳赛格龙焱涉及EPC工程业务，杭州赛格新能源涉及组件销售业务。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0011"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N015",
+                "text": "房地产开发业务通过房地产项目销售取得收入，部分项目仍有在售和出租安排；公司房地产项目主要位于深圳、惠州及南通。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0003"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "F003",
+                "text": "2025年营业收入合计1,687,654,147.69元，同比下降4.50%；按年报概述口径同比减少7,949万元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0005"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入合计",
+                    "raw_value": "1,687,654,147.69",
+                    "value": "1687654147.69",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "营业收入同比减少额",
+                    "raw_value": "7,949",
+                    "value": "7949",
+                    "unit": "万元",
+                    "currency": "CNY",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "营业收入同比增减",
+                    "raw_value": "-4.50%",
+                    "value": "-4.50",
+                    "unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F004",
+                "text": "2025年分行业毛利率：电子市场流通54.43%，物业经营管理与城市服务9.09%，新能源15.34%，检验检测认证38.78%，房地产开发0.21%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "电子市场流通毛利率",
+                    "raw_value": "54.43%",
+                    "value": "54.43",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "物业经营管理与城市服务毛利率",
+                    "raw_value": "9.09%",
+                    "value": "9.09",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "新能源毛利率",
+                    "raw_value": "15.34%",
+                    "value": "15.34",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "检验检测认证毛利率",
+                    "raw_value": "38.78%",
+                    "value": "38.78",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "房地产开发毛利率",
+                    "raw_value": "0.21%",
+                    "value": "0.21",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F005",
+                "text": "2025年分行业营业收入同比：电子市场流通增长0.40%，物业经营管理与城市服务下降11.57%，新能源下降36.18%，检验检测认证下降5.53%，房地产开发增长1784.74%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": [
+                  {
+                    "name": "电子市场流通营业收入同比增减",
+                    "raw_value": "0.40%",
+                    "value": "0.40",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "物业经营管理与城市服务营业收入同比增减",
+                    "raw_value": "-11.57%",
+                    "value": "-11.57",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "新能源营业收入同比增减",
+                    "raw_value": "-36.18%",
+                    "value": "-36.18",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "检验检测认证营业收入同比增减",
+                    "raw_value": "-5.53%",
+                    "value": "-5.53",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "房地产开发营业收入同比增减",
+                    "raw_value": "1784.74%",
+                    "value": "1784.74",
+                    "unit": "%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "未获取营业成本总额、分产品及分销售模式毛利明细；毛利率仅采用报告披露的分行业口径。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "N016",
+                "text": "公司主要子公司包括赛格创业汇、赛格康乐、赛格宝华、赛格物业发展、赛格物业管理、赛格地产等，分别从事电子市场出租管理服务、物业管理、物业出租等业务。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008",
+                  "source-0009"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N017",
+                "text": "公司收入按地区分为深圳市内和深圳市外。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "F006",
+                "text": "2025年分地区营业收入：深圳市内1,159,341,636.36元，占68.70%；深圳市外528,312,511.33元，占31.30%。",
+                "subject_scope": "unclear",
+                "uncertainty_reason": "地区收入分部，枚举无地区类别",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": [
+                  {
+                    "name": "深圳市内营业收入",
+                    "raw_value": "1,159,341,636.36",
+                    "value": "1159341636.36",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "unclear",
+                    "uncertainty_reason": "地区收入分部，枚举无地区类别",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "深圳市内营业收入占营业收入比重",
+                    "raw_value": "68.70%",
+                    "value": "68.70",
+                    "unit": "%",
+                    "subject_scope": "unclear",
+                    "uncertainty_reason": "地区收入分部，枚举无地区类别",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "深圳市外营业收入",
+                    "raw_value": "528,312,511.33",
+                    "value": "528312511.33",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "unclear",
+                    "uncertainty_reason": "地区收入分部，枚举无地区类别",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "深圳市外营业收入占营业收入比重",
+                    "raw_value": "31.30%",
+                    "value": "31.30",
+                    "unit": "%",
+                    "subject_scope": "unclear",
+                    "uncertainty_reason": "地区收入分部，枚举无地区类别",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F007",
+                "text": "主要子公司2025年经营数据：赛格创业汇营业收入199,700,597.26元、净利润76,027,580.48元；赛格物业管理营业收入271,495,891.59元、净利润18,780,325.14元；赛格地产营业收入80,206,917.64元、净利润42,206,947.44元。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008",
+                  "source-0009"
+                ],
+                "metrics": [
+                  {
+                    "name": "赛格创业汇营业收入",
+                    "raw_value": "199,700,597.26",
+                    "value": "199700597.26",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "赛格创业汇净利润",
+                    "raw_value": "76,027,580.48",
+                    "value": "76027580.48",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "赛格物业管理营业收入",
+                    "raw_value": "271,495,891.59",
+                    "value": "271495891.59",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "赛格物业管理净利润",
+                    "raw_value": "18,780,325.14",
+                    "value": "18780325.14",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "赛格地产营业收入",
+                    "raw_value": "80,206,917.64",
+                    "value": "80206917.64",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "赛格地产净利润",
+                    "raw_value": "42,206,947.44",
+                    "value": "42206947.44",
+                    "unit": "元",
+                    "currency": "CNY",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "主要子公司表部分行在提供文本中截断（如惠州群星），未采用不完整金额；未获取全部子公司明细。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "N018",
+                "text": "检验检测认证实验室已获得CNAS、CMA、ISTA、CPSC等国内外权威资质及特殊行业证书，并通过引进冲击响应谱、KM1.5热真空系统、X射线光电子能谱等设备提升检测分析能力。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N019",
+                "text": "新能源业务在投资端建立优中选优机制，在建设端推进分布式光伏电站项目，截至报告期末累计绿色电力贡献量突破1.8亿千瓦时；首个高压储能项目、首个超充场站落地，首个单体销售额超千万级BIPV项目完成交付，并为全运会赛事场馆提供低碳解决方案。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N020",
+                "text": "物业经营管理与城市服务推进智慧物业平台建设与应用，构建一站式、一体化运营管理体系，并以重点项目打造可复制推广的标杆示范项目。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N021",
+                "text": "房地产开发项目惠州赛格假日广场二期位于惠州，项目业态为商业、公寓，权益比例69.54%，开发进度为在建。",
+                "subject_scope": "unclear",
+                "uncertainty_reason": "具体房地产开发项目，枚举无项目类别",
+                "period": "2025-12-31",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "F008",
+                "text": "惠州赛格假日广场二期项目权益比例69.54%，预计总投资29,442万元，累计投资28,480万元，项目开发进度为在建。",
+                "subject_scope": "unclear",
+                "uncertainty_reason": "具体房地产开发项目，枚举无项目类别",
+                "period": "2025-12-31",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": [
+                  {
+                    "name": "惠州赛格假日广场二期项目权益比例",
+                    "raw_value": "69.54%",
+                    "value": "69.54",
+                    "unit": "%",
+                    "subject_scope": "unclear",
+                    "uncertainty_reason": "具体房地产开发项目，枚举无项目类别",
+                    "period": "2025-12-31"
+                  },
+                  {
+                    "name": "惠州赛格假日广场二期项目预计总投资",
+                    "raw_value": "29,442",
+                    "value": "29442",
+                    "unit": "万元",
+                    "currency": "CNY",
+                    "subject_scope": "unclear",
+                    "uncertainty_reason": "具体房地产开发项目，枚举无项目类别",
+                    "period": "2025-12-31"
+                  },
+                  {
+                    "name": "惠州赛格假日广场二期项目累计投资",
+                    "raw_value": "28,480",
+                    "value": "28480",
+                    "unit": "万元",
+                    "currency": "CNY",
+                    "subject_scope": "unclear",
+                    "uncertainty_reason": "具体房地产开发项目，枚举无项目类别",
+                    "period": "2025-12-31"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F009",
+                "text": "截至报告期末，公司累计绿色电力贡献量已突破1.8亿千瓦时。",
+                "subject_scope": "business_segment",
+                "period": "截至2025-12-31",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": [
+                  {
+                    "name": "累计绿色电力贡献量",
+                    "raw_value": "1.8亿千瓦时",
+                    "value": "1.8",
+                    "unit": "亿千瓦时",
+                    "qualifier": "greater_than",
+                    "subject_scope": "business_segment",
+                    "period": "截至2025-12-31"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "未获取产能、产量、库存量、固定资产明细等运营量化数据；未读取财务报告附注。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "N022",
+                "text": "电子市场流通业务网络覆盖华南、华东、华中及西北地区，控股经营的市场包括深圳赛格电子市场、赛格通信市场、龙岗赛格、长沙赛格、吴江赛格、西安赛格及西安海荣赛格等。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N023",
+                "text": "检验检测认证已构建“一个总部、四个基地和十余个分支机构”的服务网络，服务半导体、新能源、航空航天、新一代信息技术、轨道交通、船舶、工程机械等国家战略性产业及关键供应链上下游产业，为众多行业龙头企业与科研院所提供服务。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0002"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N024",
+                "text": "房地产项目主要位于深圳、惠州及南通等地，公司按区域披露房地产市场情况；报告期未新增土地储备项目，累计土地储备情况为无。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0002"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "F010",
+                "text": "电子市场流通业务面向市场商户、采购商及自身运营管理，推进市场数智运营体系、数据驱动决策和“品牌出海”行动。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未读取客户与供应商集中度章节，无法判断前五大客户/供应商及区域客户结构。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "N025",
+                "text": "营业收入同比下降的主要原因是物业经营管理与城市服务业务在管物业项目数量不及上年，该业务营业收入同比下降约10,400万元。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N026",
+                "text": "利润总额同比增长的主要原因是本期出售华控赛格股票确认投资收益约3,700万元，同时按持有华控赛格股权比例确认的权益法核算投资收益同比减少约1,700万元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N027",
+                "text": "主要子公司变动原因包括：赛格宝华营业收入和净利润同比下降主要系出租率下降；赛格地产营业收入和净利润同比上升主要系业务开拓和出租率提升；赛格物业发展营业收入和净利润同比上升主要系业务拓展和成本管控；赛格物业管理净利润同比上升主要系成本管控。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N028",
+                "text": "深圳赛格龙焱营业收入和净利润同比下降主要系EPC工程业务同比减少；杭州赛格新能源营业收入和净利润同比下降主要系组件销售业务同比减少；八六三营业收入同比上升、净利润同比下降主要系试验订单同比增加但政府补助同比减少。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "F011",
+                "text": "报告期内公司实现利润总额14,156万元，同比增长2,030万元，增幅16.74%；主要因本期出售华控赛格股票确认投资收益约3,700万元，以及按持有华控赛格股权比例确认的权益法核算投资收益同比减少约1,700万元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": [
+                  {
+                    "name": "利润总额",
+                    "raw_value": "14,156",
+                    "value": "14156",
+                    "unit": "万元",
+                    "currency": "CNY",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "利润总额同比增加额",
+                    "raw_value": "2,030",
+                    "value": "2030",
+                    "unit": "万元",
+                    "currency": "CNY",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "利润总额同比增幅",
+                    "raw_value": "16.74%",
+                    "value": "16.74",
+                    "unit": "%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "出售华控赛格股票确认投资收益",
+                    "raw_value": "3,700",
+                    "value": "3700",
+                    "unit": "万元",
+                    "currency": "CNY",
+                    "qualifier": "approximate",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "权益法核算投资收益同比减少额",
+                    "raw_value": "1,700",
+                    "value": "1700",
+                    "unit": "万元",
+                    "currency": "CNY",
+                    "qualifier": "approximate",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F012",
+                "text": "物业经营管理与城市服务业务在管物业项目数量不及上年，营业收入同比下降约10,400万元。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": [
+                  {
+                    "name": "物业经营管理与城市服务营业收入同比减少额",
+                    "raw_value": "10,400",
+                    "value": "10400",
+                    "unit": "万元",
+                    "currency": "CNY",
+                    "qualifier": "approximate",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "未获取按季度或按月经营数据；部分子公司变动原因仅有定性说明，未披露同比金额。"
+            ]
+          },
+          "material_changes": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "N029",
+                "text": "报告期内合并范围较上期增加1户、减少4户；新纳入合并范围的子公司为深圳市八六三新材料技术有限责任公司，不再纳入合并范围的子公司包括湖南赛格新能源有限公司、苏州赛格数码广场管理有限公司、深圳赛格南京电子市场管理有限公司、佛山市顺德赛格电子市场管理有限公司。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006",
+                  "source-0007"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "N030",
+                "text": "公司通过同一控制下企业合并取得深圳市八六三新材料技术有限责任公司81%股权，股权取得时点为2025年12月26日，出资额9,752.40万元；该并购增加本期归属于上市公司股东的净利润686.35万元。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0007",
+                  "source-0010"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "F014",
+                "text": "2025年12月26日，公司通过同一控制下企业合并取得深圳市八六三新材料技术有限责任公司81%股权，出资额9,752.40万元；该并购增加本期归属于上市公司股东的净利润686.35万元。",
+                "subject_scope": "named_subsidiary",
+                "uncertainty_reason": "并购标的为八六三，净利润影响为上市公司合并层面",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0007",
+                  "source-0010"
+                ],
+                "metrics": [
+                  {
+                    "name": "深圳市八六三新材料技术有限责任公司股权取得比例",
+                    "raw_value": "81%",
+                    "value": "81",
+                    "unit": "%",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "深圳市八六三新材料技术有限责任公司股权取得出资额",
+                    "raw_value": "9,752.40",
+                    "value": "9752.40",
+                    "unit": "万元",
+                    "currency": "CNY",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "并购八六三增加归属于上市公司股东的净利润",
+                    "raw_value": "686.35",
+                    "value": "686.35",
+                    "unit": "万元",
+                    "currency": "CNY",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F015",
+                "text": "报告期内不再纳入合并范围的子公司包括湖南赛格新能源有限公司（注销）、苏州赛格数码广场管理有限公司（破产清算）、深圳赛格南京电子市场管理有限公司（破产清算）、佛山市顺德赛格电子市场管理有限公司（注销）。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0007"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "F016",
+                "text": "报告期内公司业务、产品或服务未发生重大变化或调整。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0007"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取处置子公司对价、损益影响明细及并购评估细节；仅披露方式及部分影响。"
+            ]
+          }
+        },
+        "limitations": [
+          "仅基于选定章节形成公司画像，未读取行业背景、核心竞争力、客户与供应商、未来展望、治理资料及财务报告附注，不能据此判断全报告完整披露。",
+          "未获取分产品、分销售模式收入与成本明细；提供文本中部分子公司表行截断（如惠州群星），未采用不完整金额。",
+          "未获取完整利润表、现金流量表、审计意见及报告期后事项，相关分析不构成审计或投资结论。"
+        ]
+      },
+      "usage": {
+        "input_tokens": 10930,
+        "output_tokens": 30349,
+        "total_tokens": 41279
+      }
+    }
+  ]
+}

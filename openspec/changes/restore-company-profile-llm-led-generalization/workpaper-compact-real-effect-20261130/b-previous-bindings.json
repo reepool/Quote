@@ -1,0 +1,42 @@
+{
+  "task": "6.GH",
+  "state": "current_predecessors_read_only",
+  "targets": [
+    {
+      "instrument_id": "601688.SH",
+      "before_profile_sha256": "b9d76e77ecd9f142be36f011a56c222ee553b4ebd91702f9455fbd57ec7edb1a",
+      "previous_root_work_id": "bp-work-b8de10a7267481afab6be704",
+      "previous_root_workpaper_sha256": "2a1a2300957c270d5973ff5537ab9172b14ab52765d3b6f5fe23b387191d889d",
+      "previous_reading_work_id": "bp-work-a569c78138d1d3fec6851758",
+      "previous_reading_workpaper_sha256": "c93fd63e9285890bd611b7c6bc73b9e9d68daeddf87d97ba562767fc5097e341"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "before_profile_sha256": "aa4eec9c050de1226ab54890f7abc7ac2b049061edd2c7b99912f7b8cb10a65e",
+      "previous_root_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+      "previous_root_workpaper_sha256": "1436033855af05182e8f547d021ab36961c789d4e2d490914f82ca20361631f5",
+      "previous_reading_work_id": "bp-work-5ed919ece1674c2eb70ecfdc",
+      "previous_reading_workpaper_sha256": "0f0f3921adbb97435d33c0b18a0b33d4b00d8583a3fb59d91799c7bc67f00955"
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "before_profile_sha256": "724b472492a5e5ed8214fc0f9124f37fd8c50c8409e61069650112d5ae98cebe",
+      "previous_root_work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+      "previous_root_workpaper_sha256": "2e6b269b4093ffd51b5e72b64593f68170cb1869605f1e40833f013e15a3e208",
+      "previous_reading_work_id": "bp-work-e32fc5e73d1dde7bd839a142",
+      "previous_reading_workpaper_sha256": "3dff6e6d476aec6a83807ed844ab1c11768c8b33156818aa213070804372f6f8"
+    },
+    {
+      "instrument_id": "600820.SH",
+      "before_profile_sha256": "12e1b2aed866761346fe8d1a3dda17acebc8a1116335859418a991b093c0624f",
+      "previous_root_work_id": "bp-work-3a8c07e85a6d191334361b73",
+      "previous_root_workpaper_sha256": "301dc47fe8d066489759cf77a5908bbd0c8c6dd13e1a5e4f569e3f80f5f2172a",
+      "previous_reading_work_id": "bp-work-ec3c1fae24fce63a89459fe4",
+      "previous_reading_workpaper_sha256": "51ea63178fa22a9d86c936d4e5ba65c0cbd0874f8f7a0671c1ffbd2c3583d04f"
+    }
+  ],
+  "model_calls": 0,
+  "main_writes": 0,
+  "b_plan_sha256": "80a52383320ea2d61cd3be322ea988a5df366d8d9aad4840d60eaf998d98b90b",
+  "publisher_sha256": "ddae79ab662050275cd9ffc602202ab5d17328b2764b4b011df361318a3fe8ed"
+}

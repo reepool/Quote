@@ -1,0 +1,66 @@
+{
+  "task": "6.GH",
+  "date": "2026-12-01",
+  "state": "local_delivery_and_code_complete_HTTP_reload_pending",
+  "original_research_files_unchanged": 544,
+  "original_GF_artifacts_unchanged": 404,
+  "current_run_originals_unchanged": 98,
+  "appended_safe_history_records": 8,
+  "known_wrong_fact_instances_source_only": 2,
+  "new_source_code_hashes_verified": true,
+  "model_calls_after_original_run": 0,
+  "code_review": {
+    "blocking_findings_remaining": [],
+    "fixed": [
+      "deep-heading navigation omission",
+      "repair authoring conflicts",
+      "source spelling false rejections",
+      "explicit API gaps"
+    ],
+    "nonblocking_deferred": [
+      "further schema reduction",
+      "optional field collection",
+      "unrelated pre-existing modifications"
+    ]
+  },
+  "checks": {
+    "B_direct": 23,
+    "B_related": 116,
+    "A_overlapping_challenge": 2,
+    "openspec_strict": "passed",
+    "git_diff_check": "passed"
+  },
+  "service_loading": {
+    "state": "blocked_by_OS_account_privileges",
+    "sudo": "password required",
+    "systemd": "Access denied",
+    "actual_restart": false,
+    "user_operator_action_requested": true
+  },
+  "cleanup": {
+    "runtime": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gh-b-run-2RonysY7",
+      "remaining_files_removed": 1,
+      "remaining_logical_bytes": 0,
+      "completed_run_lock_acquired": true,
+      "work_databases_removed": 4,
+      "source_and_persistent_proof_retained": true,
+      "previous_cleanup": "Four work DBs were removed on first pass; open NFS lock left directory until descriptor closed. Exact first-pass total was not persisted.",
+      "four_DB_last_observed_bytes": 4898816,
+      "first_pass_total_bytes": "unknown; do not claim exact released space"
+    },
+    "B_prepare_files": 233,
+    "B_prepare_bytes": 65152,
+    "B_fix_files": 58,
+    "B_fix_bytes": 3051432,
+    "A_scratch": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gh-a-E3SSC5mA",
+      "files": 14,
+      "logical_bytes": 3200961,
+      "removed_after_necessary_proof_and_isolated_staging": true
+    }
+  },
+  "business_result": "three earning-role targets not improved; original responsibility boundary correct in new first draft; no original E2 model detection; no formal-score recalculation",
+  "active_subagents": 0,
+  "pending_only": "quote-system reload by privileged operator then existing read-only verify_api.py http"
+}

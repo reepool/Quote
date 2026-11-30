@@ -1,0 +1,1151 @@
+{
+  "task": "6.GH",
+  "authorized": true,
+  "independent_source_audit_complete": true,
+  "approval_reference": "User approved four-case useful research delivery; A completed exact source audit with local restrictions; no production activation",
+  "b_plan_sha256": "80a52383320ea2d61cd3be322ea988a5df366d8d9aad4840d60eaf998d98b90b",
+  "publisher_sha256": "ddae79ab662050275cd9ffc602202ab5d17328b2764b4b011df361318a3fe8ed",
+  "original_run_seal_sha256": "538ebbed491f81575ecfeaec5361b190f7182b7333634d1c40174b6bc7d6d147",
+  "companies": [
+    {
+      "instrument_id": "601688.SH",
+      "before_profile_sha256": "b9d76e77ecd9f142be36f011a56c222ee553b4ebd91702f9455fbd57ec7edb1a",
+      "previous_root_work_id": "bp-work-b8de10a7267481afab6be704",
+      "previous_root_workpaper_sha256": "2a1a2300957c270d5973ff5537ab9172b14ab52765d3b6f5fe23b387191d889d",
+      "previous_reading_work_id": "bp-work-a569c78138d1d3fec6851758",
+      "previous_reading_workpaper_sha256": "c93fd63e9285890bd611b7c6bc73b9e9d68daeddf87d97ba562767fc5097e341",
+      "first_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/raw4/company_profile_common_core.v1/bp-work-208759215fed1989b6cdf8a1.json",
+      "first_record_sha256": "2156196536a3777fa0e4437ee6548e765d3ea2315d245fb5eea5bc35ecf11e78",
+      "automatic_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/raw4/company_profile_common_core.v1/bp-work-83002ac8c9565d752ecdc770.json",
+      "automatic_record_sha256": "fbfa7ccf00e24777407966f9e78722b2269dbff83fef19818a8b2a67b20b86e7",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-audit-601688.SH.json",
+      "audit_sha256": "9a6b6dd3c0265f7428e7e1067100c5a7828e2fb13909dacefa48d31c6784ef25",
+      "use_review": {
+        "report": {
+          "instrument_id": "601688.SH",
+          "report_id": "asset_4683ae38e9481bcf96f77a42dafab593",
+          "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+          "report_period": "2025-12-31",
+          "published_at": "2026-03-30T16:00:00+00:00",
+          "document_type": "annual_report"
+        },
+        "reviewer": "A main source-audited research-use decision",
+        "reference": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-audit-601688.SH.json",
+        "reference_sha256": "9a6b6dd3c0265f7428e7e1067100c5a7828e2fb13909dacefa48d31c6784ef25",
+        "decisions": [
+          {
+            "fact_id": "BS-F01",
+            "fact_sha256": "92d42e632dc4786a34ce87df6cc0650f8c03d746699b990ab7c8b67c03ba71d8",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "reason": "原PDF业务概要明确集团证券金融服务定位、境内外个人/企业/机构客户及四条主线；未将集团改成单体。"
+          },
+          {
+            "fact_id": "BS-N01",
+            "fact_sha256": "54bf962cd180cc355b382f2bd39ff29dc33c8527b3b4e93a2ffc3b3ceb247f15",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "reason": "33页分别明示华泰资管/华泰紫金全资关系、南方基金/华泰柏瑞非控股权益及华泰国际境外平台；正文保留各行动者和关系。事实级集团标签描述集团组织关系，不等于把所有被投资单位当集团全资。"
+          },
+          {
+            "fact_id": "PS-F01",
+            "fact_sha256": "cef66cc93298ab92ce02c62e4033ccdb292e9b48dca18fa1b2efe1befe3de20e",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "reason": "逐项核经纪/销售/基金投顾/融资融券/质押、投行/主经纪商/研究销售/投资交易；承销、托管基金服务、权益/FICC/场外衍生品及做市均有据。"
+          },
+          {
+            "fact_id": "PS-F02",
+            "fact_sha256": "1f74192246cf74c7ec526520354797b8cb0f97925f4829116a311fc5df519ac5",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "reason": "资管三类业务、境外运营主体与跨境金融/投行机构证券/新加坡证券交易企业融资服务均有据，未混为全由母公司开展。"
+          },
+          {
+            "fact_id": "PS-N01",
+            "fact_sha256": "eb4a33f48c0ad4bab58155946b18112b3a4a544b045d93ac674305d47b92f3b9",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0004",
+              "source-0005"
+            ],
+            "reason": "32页区分本集团及其他金融机构管理的代销产品、客户授权基金投顾；33页明确子公司经营与两基金公司非控股参与，正文关系合法。"
+          },
+          {
+            "fact_id": "RM-F01",
+            "fact_sha256": "63e680d0d712fdb5ce43f2e683c93febe10b98ded01eb25c7501f92a4e7eac92",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "reason": "32页逐业务列明财富手续费佣金与利息，投行承销保荐/财顾、托管服务、研究与机构服务、权益/FICC/衍生投资收入；不是仅列业务名称。"
+          },
+          {
+            "fact_id": "RM-F02",
+            "fact_sha256": "e24fc9d1e4f4a9c2ca01ee8a436616eb60d8ce54c770ff7d8be78b8f592edae4",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "reason": "33页明示资管管理费/投资收入与国际财富、投行、投资、资产管理收入；本条没有声称覆盖全部集团其他分部。"
+          },
+          {
+            "fact_id": "RM-N01",
+            "fact_sha256": "c99514daaac48a37664426e3ad334bfa34e88eddd3c3f1666f31b41089fc2dcf",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0003",
+              "source-0005",
+              "source-0006"
+            ],
+            "reason": "证券金融收费和投资收入由31–33页支持；37页明确财富/机构双轮驱动，国际和投资管理收入驱动在33页。RM-F01/02已保实际收费机制，本条是综合概括而非补出其他分部。",
+            "limitation": "未获取成功：其他分部的总部资金利息及参股联营权益赚钱角色。当前仅保四主要业务和其他金额；建议按本报告目录精读投资管理/分部业务定义相关子节，不据此称所有主要角色已完整。"
+          },
+          {
+            "fact_id": "SM-F01",
+            "fact_sha256": "b004dd2b5519130b09b76c89405b9605de64cecb8b65374bd7e1a5ced16ec110",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "reason": "51页集团合并口径总资产、归母权益、营业收入及归母净利和全部同比8项逐一相符；存量在2025年末、流量在2025年度，正文完整关系及各指标期间明确。"
+          },
+          {
+            "fact_id": "SM-F02",
+            "fact_sha256": "014b833a68c727f524dadc051b8ee79972ac775c908bd14dce5278d14303ee67",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "reason": "52页经营收入分析五类金额与比例逐行相符，10指标均核。其他313545.71万元是经营分析口径，不等同339页分部抵销前其他金额；本条未作该等同。"
+          },
+          {
+            "fact_id": "SM-F03",
+            "fact_sha256": "22d41eef54c48a2d95c8996ba733d07e96298a75b6dd647c142ee961b47f8753",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "reason": "52页分行业表五个毛利率逐项相符；四条业务指标为业务分部、合计为集团，未把分部率套集团。"
+          },
+          {
+            "fact_id": "SM-F04",
+            "fact_sha256": "c9f1c33c5a2786a192dc48846be98825cf7e16833e094c4def9688b3f35c1f54",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0010",
+              "source-0007",
+              "source-0001"
+            ],
+            "reason": "54页营业利润/利润总额/净利润/营业支出及变动均相符；24/51页现金流两期元金额、负号及2024/2025期间均核。归母净利润与集团净利润没有混写。"
+          },
+          {
+            "fact_id": "SM-N01",
+            "fact_sha256": "c45153fc353d52c233b9b0767d2e3ffc103daa6dc41013b4179d96d68f9cd501",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "reason": "52页支持五收入类别和财富占比相对高、投资管理毛利率相对高、其他毛利率相对低；只是原表可见比较，按重复摘要不新增独立评分对象。"
+          },
+          {
+            "fact_id": "OI-F01",
+            "fact_sha256": "dc0591d6da0542a6d061c1f1e2053edefe1114a4fa09e0be1f8d705be3ab78c6",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0004",
+              "source-0003",
+              "source-0006"
+            ],
+            "reason": "31/32页明示平台、分支及境外运营；37页实际披露AI涨乐、全球交易平台、FICC大象交易平台，均是报告期举措；没有把2026展望当2025实现。"
+          },
+          {
+            "fact_id": "OI-F02",
+            "fact_sha256": "64b2fbf6f3121870c29335ccc482e10139e07e216ada8db7c0dc3d7eb5f29222",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "reason": "25页表题明确母公司，净资本/净资产/风险覆盖率/净资本净资产比四项均核，正文及每项保持issuer。监管达标说明亦有据，不要求改为集团。"
+          },
+          {
+            "fact_id": "CM-F01",
+            "fact_sha256": "bb37133756e79ea09f2a9eccf4ab92ef1c642a1ae781da6e983161f6b93bdbd3",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004",
+              "source-0005"
+            ],
+            "reason": "31页客户三类，32页财富线上线下/境外联动及企业金融机构服务，33页香港依托及美国/欧洲/亚洲布局均有据。"
+          },
+          {
+            "fact_id": "CM-F02",
+            "fact_sha256": "2641779055e95ec6fbcf2de4137cfb0dbe3c39f711dc53a5bd4f8bde8406a8f2",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "reason": "修订后52页全部7个地区及全表总计逐项相符；全表合计不等于江苏与香港两行之和已明确。0–6号指标保区域unclear及原因、7号是集团全表合计，属于保真限用而非数值或主体错误。终核实际接受，本A另核全8指标。",
+            "limitation": "区域行0–6只按原地域切片使用，保unclear；第7项是全部地区合计，不与单独区域作同口径集团加总。"
+          },
+          {
+            "fact_id": "CM-N01",
+            "fact_sha256": "82aec752c3747f550a3bda3bbfe082ba2b3d6609b90abc6ee1569826a1640695",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0004",
+              "source-0006"
+            ],
+            "reason": "线上线下、跨境联动和跨市场全产品企业服务由32/33/37页支持；与CM-F01同一客户渠道描述作去重，不扩大准确率分母。"
+          },
+          {
+            "fact_id": "OD-F01",
+            "fact_sha256": "77412517522b27a7064da1f91347776732cdc5bc87c4ac9f6f79637899fa0ee2",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "reason": "52页明示财富交投/客户经营、机构投行与投资交易增长、投资管理估值提升三驱动；与OD-F02同机制去重，金额或同比有无不另造一个对象。"
+          },
+          {
+            "fact_id": "OD-F02",
+            "fact_sha256": "381bd37988186ff9a6fd9ca59ecc971b2e8c37d67f4ab50e8d51477eecab89d9",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "reason": "52页29.85%、42.42%、176.35%三变动和对应三原因均核，业务分部/2025年度/同比语义正确。"
+          },
+          {
+            "fact_id": "OD-N01",
+            "fact_sha256": "4c72cc7f4dd97f5ed94353b4ebff63ef242b3f58f382226d082abc4b3bec4d0d",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0008",
+              "source-0006"
+            ],
+            "reason": "52页三经营驱动及国际可比基数差异均有据；只是OD-F02、MC-F04等已有内容的综合摘要，不新增独立评分对象。"
+          },
+          {
+            "fact_id": "MC-F01",
+            "fact_sha256": "c051b0b680cfc7d23251ab3e7646befb0462d99b24346a0c11ee02e2ac3ecad0",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "reason": "24页明确2025-01-01变更标准仓单交易会计政策并追溯调整2023/2024同期报表；保政策生效与被重述期的区别。"
+          },
+          {
+            "fact_id": "MC-F02",
+            "fact_sha256": "acb41ba872f7c4d2f84e4ca2d76a52044c0114613352f555f16d383cc3778872",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0010",
+              "source-0011"
+            ],
+            "reason": "54页收入增长、业务管理费下降及营业利润增长原因均相符；55页明确不存在非主营导致利润重大变化，未扩大为没有一切业务变化。"
+          },
+          {
+            "fact_id": "MC-F03",
+            "fact_sha256": "f440b9a47e658359e70db2a86104d219bb80879be998f42427ab972f2b59bfc5",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "reason": "55页资产/负债/归母权益的32.31/39.84/7.96及对应原因均相符，三期末较期初比率已核，归母权益未当母公司单体。"
+          },
+          {
+            "fact_id": "MC-F04",
+            "fact_sha256": "637c46a6bb426e8a5a3ab6592f43117f7856b8723dd1479d127ec09fde23a751",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "reason": "52页国际业务收入、表列-46.75%及原文剔除上年处置一次性损益后+23.82%均核；两个同比保各自基数，未混写为同一未调整增速。"
+          },
+          {
+            "fact_id": "MC-N01",
+            "fact_sha256": "efb720b42eaab738973d83eac2923613aebb1dfda3b17a2c262dcace81fc573b",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0001",
+              "source-0008",
+              "source-0010",
+              "source-0011"
+            ],
+            "reason": "各页分别支持会计追溯、收入及费用、国际比较基数变化；本条明确不能并成单因果，作为已有MC-F01/02/04等的综合摘要去重。"
+          }
+        ]
+      }
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "before_profile_sha256": "aa4eec9c050de1226ab54890f7abc7ac2b049061edd2c7b99912f7b8cb10a65e",
+      "previous_root_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+      "previous_root_workpaper_sha256": "1436033855af05182e8f547d021ab36961c789d4e2d490914f82ca20361631f5",
+      "previous_reading_work_id": "bp-work-5ed919ece1674c2eb70ecfdc",
+      "previous_reading_workpaper_sha256": "0f0f3921adbb97435d33c0b18a0b33d4b00d8583a3fb59d91799c7bc67f00955",
+      "first_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/raw4/company_profile_common_core.v1/bp-work-e1113cc7233870682be21dbf.json",
+      "first_record_sha256": "2c031a00828a9c645e22f528589fa0f994cf15d0680e64b63c637e896edd4f9c",
+      "automatic_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/raw4/company_profile_common_core.v1/bp-work-1034adf618f093958be868b9.json",
+      "automatic_record_sha256": "d6725db0baa828cfb30f56faab712360739c337d354a36c119a938b7ca95ee3f",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-adjudication-000750.SZ.json",
+      "audit_sha256": "fa762d9dccc0e0d1d2c6dd027ae9a63e37410c47f05e5a3bc08e51375d6c1a52",
+      "use_review": {
+        "report": {
+          "instrument_id": "000750.SZ",
+          "report_id": "asset_0b80e676aff448e49e47cc497e986e46",
+          "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+          "report_period": "2025-12-31",
+          "published_at": "2026-03-27T16:00:00+00:00",
+          "document_type": "annual_report"
+        },
+        "reviewer": "A main source-audited research-use decision",
+        "reference": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-adjudication-000750.SZ.json",
+        "reference_sha256": "fa762d9dccc0e0d1d2c6dd027ae9a63e37410c47f05e5a3bc08e51375d6c1a52",
+        "decisions": [
+          {
+            "fact_id": "bs-1",
+            "fact_sha256": "210c5c82af3cc93b6b0f7738caca22fc32bf003392566bf130a815d7d8739775",
+            "evidence_ids": [
+              "source-0005",
+              "source-0008"
+            ],
+            "disposition": "source_only",
+            "reason": "业务体系及五条业务主线在PDF28—31页均真实存在；但当前只引source-0005(28)和source-0008(31)，缺少载有企业金融、销售交易及投资管理标题的29—30页。内容非虚构，完整证据绑定仍有局部缺口，不因模型checked而自动算全支持。"
+          },
+          {
+            "fact_id": "bs-n1",
+            "fact_sha256": "4481a03754cd99b014523d35ec12ad3bf6ea0f25bc0c99eb4b11d7392b2f3fe1",
+            "evidence_ids": [
+              "source-0005",
+              "source-0006",
+              "source-0007",
+              "source-0008"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF28页明确由单一经纪商成长为全国性综合金融服务企业，29—31页逐一载有控股/全资子公司开展期货、公募、私募及另类投资的关系；综合业务描述按政策13采用集团口径合理。"
+          },
+          {
+            "fact_id": "ps-1",
+            "fact_sha256": "deaa5781756804bceaba284d977b047c69aa5a25e30819e68de5c22c123b879e",
+            "evidence_ids": [
+              "source-0005",
+              "source-0006"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF28—29页逐项支持代理交易、投顾/理财/配置、专业投资者运营及风控服务、信用融资三类方式及国海良时期货的控股子公司身份；未将客户受托资金说成自有资金。"
+          },
+          {
+            "fact_id": "ps-2",
+            "fact_sha256": "d22562186b17d860c671686e061208969c77d0b75e68c6001f8e2979d7b09390",
+            "evidence_ids": [
+              "source-0006",
+              "source-0007",
+              "source-0008"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF29—31页支持企业股债融资/并购顾问、自有资金证券与衍生品投资、面向机构的做市/资本中介、资管/公募/私募及研究服务。是业务与用途描述，尚不构成各类手续费、管理费、信用利息和研究佣金的完整赚钱机制解释。"
+          },
+          {
+            "fact_id": "ps-n1",
+            "fact_sha256": "207435339257ebd269f86727bb097a4fa4e576451a81481cd1f3e0d1b166826c",
+            "evidence_ids": [
+              "source-0006",
+              "source-0007",
+              "source-0008"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF29—31页明确四个具名子公司及各自业务，控股与全资关系均保真。named_subsidiary是主体类型，并不自动表示只能有一家；完整句已逐一写清，不应仅因枚举不能表示四实体而判原事实错误。无金额，亦无子公司数值被合并加总。"
+          },
+          {
+            "fact_id": "rm-1",
+            "fact_sha256": "cc71ff61455bf62fc75aa4ff4182411781cae1a61ec805e168b328f09a8fb6bb",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF38页明示收入/支出主要来自所列四类，并在该表列示；文本保留“主要”和“表按四大列示”，没有断言全公司只有四业务或四行合计100%。本条仍仅回答收入类别，未解释收费/利息/投资回报机制。"
+          },
+          {
+            "fact_id": "rm-n1",
+            "fact_sha256": "8c22b707b5f7570ced08b45674d7ce88a2ed6568c17cd7a81f6cbe9132a8fc55",
+            "evidence_ids": [
+              "source-0008",
+              "source-0010"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF31页单列研究业务，38页所选收入构成表确实没有单列研究收入；只描述特定表未单列，不等于断言研究无收入。但所选61页已有公募佣金分仓信息，未被本条保留。",
+            "limitation": "未获取成功：信用融资利息和研究公募佣金/分仓的收入机制。研究佣金原文已读但未保留，信用利息附注未读；建议优先核已读研究段，再按目录定向补读利息收入子节。原复核incomplete，不冒称完整自动审核。"
+          },
+          {
+            "fact_id": "sm-1",
+            "fact_sha256": "04c3b50fa237cd7d025659e016ba49a705e29f58fee9f25f727222f8025dfc8b",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF20页合并主要会计数据全核：本年营业收入与7.22%增长使用2024调整后比较，归母净利及79.57%、扣非归母净利、资产、负债、归母净资产均为2025正确列。期间数与期末数分别存于metrics；正文扣非简称未改变指标名的归母含义。"
+          },
+          {
+            "fact_id": "sm-n1",
+            "fact_sha256": "ad48ea05a7dc06726c39d6cfd2578045897783eb08d87102e1a0a0baf2604c2e",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF38页财富管理48.23%、销售交易投资17.76%、投资管理20.82%显著高于企业金融2.01%；本年金额及占比方向确有分化。是定性权重摘要，不声称四行覆盖全部收入。"
+          },
+          {
+            "fact_id": "op-n1",
+            "fact_sha256": "65666a80075883931a562043fe184f202325935863dfa78587b8837ab94b842f",
+            "evidence_ids": [
+              "source-0040",
+              "source-0041"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF68页完整列出短期及长期融资渠道，并以LCR/NSFR为核心构建流动性管理；69页为公司相关管理措施。这里只陈述管理做法，未输出194.54%或172.71%的具体母公司监管比例，采用集团经营描述并未将该两指标升为合并值。"
+          },
+          {
+            "fact_id": "cm-1",
+            "fact_sha256": "9d9e2bec0fb066d28b716d9408e4efc1bb085101904d69c933e9ba0786a66675",
+            "evidence_ids": [
+              "source-0005",
+              "source-0020"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF28页零售财富营业网点109家/21省级区域/广西48家；47页融资融券规模115.85亿元、信用账户维持担保比例约259.01%。原文仅称公司、没有本条所述对象的明确更窄冲突，政策13默认集团合法；约数在原值及qualifier中保留。"
+          },
+          {
+            "fact_id": "cm-2",
+            "fact_sha256": "d3630c9818e9d9966b0361909e903b204d42a891cceee32b00598eab93305c67",
+            "evidence_ids": [
+              "source-0031"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF57页②经营举措以“控股子公司国海富兰克林”为主体，跨页58连续陈述旗下50只公募、10只专户计划、境内公募和专户924.27亿元及公募889.07亿元；58页同句“公司”承接该基金公司，不是毫无上下文的新国海集团口径。数值与具名子公司关系均有据。"
+          },
+          {
+            "fact_id": "od-1",
+            "fact_sha256": "6a47431c09fd0043793a655741ef7537a06ab8d0bc23bad3d4cc4c92803ebd93",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF40页财富管理业务行：收入同比29.89%，利润率比上年增加23.68个百分点；未把百分点当营业利润率绝对值或百分比增速。"
+          },
+          {
+            "fact_id": "od-2",
+            "fact_sha256": "bb54200e64be1f5f3bb67825b91611cf277f422065736e167b666b3e7035dde0",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF40页企业金融服务行：收入同比52.10%，本年营业利润率-31.63%；负号、列头和本年/同比区别均正确。"
+          },
+          {
+            "fact_id": "od-3",
+            "fact_sha256": "5f6a0b2409c8b29e9efd35beecdac36cb660cda2db9415d986caf06598db69f7",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF40页销售交易与投资行：收入同比-19.73%、营业支出同比-45.67%，正文均表达下降；未将成本下降写成收入增长。"
+          },
+          {
+            "fact_id": "od-4",
+            "fact_sha256": "3fe07acd2dd981978449ca731b10c17eb067ab15d6c831e81a6a1ea34740a6bd",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF40页投资管理行：营业收入同比0.74%，本年营业利润率26.11%；未把3.67个百分点利润率变化错认成本年利润率。"
+          },
+          {
+            "fact_id": "mc-1",
+            "fact_sha256": "51a366426390fe037bf5568ad52456c6e7907909eb26a29c017fe9bdca7a4e08",
+            "evidence_ids": [
+              "source-0002",
+              "source-0011",
+              "source-0012"
+            ],
+            "disposition": "source_checked",
+            "reason": "PDF20页标准仓单会计处理自2025-01-01执行并追溯可比数据；39页业务/产品/服务重大变动勾选不适用、经营现金净额426764.15万元与筹资流入同比952.92%；40页归因为本期发债收到975000.00万元。原科目单位及因果限定保留。"
+          },
+          {
+            "fact_id": "mc-n1",
+            "fact_sha256": "ade2e10308bdbf26d338c13b1510971ca20f94edc985f73465e4079d608b6ce6",
+            "evidence_ids": [
+              "source-0002",
+              "source-0011"
+            ],
+            "disposition": "source_only",
+            "reason": "原文仅对业务、产品或服务发生重大变化或调整有关情况勾选不适用；当前mc-n1写公司披露未发生重大变化或调整。适用性标记不能独立证明经济事件未发生，按同轮深赛格F016及既有合同一致处理，不用另一公司特例放宽。保留原会计政策等已支持内容在其他独立事实mc-1中，本条整体仅供原文参考。"
+          }
+        ]
+      }
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "before_profile_sha256": "724b472492a5e5ed8214fc0f9124f37fd8c50c8409e61069650112d5ae98cebe",
+      "previous_root_work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+      "previous_root_workpaper_sha256": "2e6b269b4093ffd51b5e72b64593f68170cb1869605f1e40833f013e15a3e208",
+      "previous_reading_work_id": "bp-work-e32fc5e73d1dde7bd839a142",
+      "previous_reading_workpaper_sha256": "3dff6e6d476aec6a83807ed844ab1c11768c8b33156818aa213070804372f6f8",
+      "first_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/raw4/company_profile_common_core.v1/bp-work-4959688f6dfaf12bae39fc48.json",
+      "first_record_sha256": "fdd7aa39d66d3135713b88f73ff734d8a8c71e757ab3b6fce8170d544e57c961",
+      "automatic_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/raw4/company_profile_common_core.v1/bp-work-091ed7d8dc63a40d399443b6.json",
+      "automatic_record_sha256": "5d87bddc955594a566d0af025c8893f3c72cf294527fe3f3b04c55815fcda9e3",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-audit-000058.SZ.json",
+      "audit_sha256": "2d9744c9df309e2dd63f1909d965b74b0f1f76c64927753fe81b74faf1a4b4da",
+      "use_review": {
+        "report": {
+          "instrument_id": "000058.SZ",
+          "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+          "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+          "report_period": "2025-12-31",
+          "published_at": "2026-03-26T16:00:00+00:00",
+          "document_type": "annual_report"
+        },
+        "reviewer": "A main source-audited research-use decision",
+        "reference": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-audit-000058.SZ.json",
+        "reference_sha256": "2d9744c9df309e2dd63f1909d965b74b0f1f76c64927753fe81b74faf1a4b4da",
+        "decisions": [
+          {
+            "fact_id": "F001",
+            "fact_sha256": "43de588f15b429c8e3b34dc38260e8695dae62731c31935f19dad6e2dce0f124",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "disposition": "source_checked",
+            "reason": "19页2025分行业五金额、占比与本期表头逐行相符，未说成公司总额。"
+          },
+          {
+            "fact_id": "N001",
+            "fact_sha256": "6b87f618dd2a5b21687ee3f8053dd0617e5f045da1a9b65a4226dd0b47c945d9",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "10页四主营支持；原首读仅引10页但地产披露要求在11页，首读引证不完整；自动补引11页后完整。"
+          },
+          {
+            "fact_id": "N002",
+            "fact_sha256": "d156fd45a6fb7e699b08d0cd86fcf0a2ccdd0cc1a0964af5fd42e366f5c93a45",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "disposition": "source_checked",
+            "reason": "10页品牌、控股参股授权方式、区域及控股市场名称对应。"
+          },
+          {
+            "fact_id": "N003",
+            "fact_sha256": "b4fa579edc4db1602d3eef0c8abe65d081088b4e9b8ec6a4ac0d730bee8a4203",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "10/11页服务网络与实验室资质对应，不把设备服务写成采购交易。"
+          },
+          {
+            "fact_id": "N004",
+            "fact_sha256": "cf15b59ef92a99fe5608c78a56cb657d4010e91f97a802db8947c57640420f0e",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "10/11页物业城市服务与电梯更新、智慧物业对应。"
+          },
+          {
+            "fact_id": "N005",
+            "fact_sha256": "035c60a3086d80fe224e9e7b8ce416a7a1898a2b22420d24e4be42b3f9feb95a",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "10/11页新能源投资建设/BIPV等场景对应，不据此补写未引电费机制。"
+          },
+          {
+            "fact_id": "N006",
+            "fact_sha256": "d5c3450f6bd73cec15a187e808685f664fd143335b80b848b03e304b7d26f88e",
+            "evidence_ids": [
+              "source-0002",
+              "source-0003"
+            ],
+            "disposition": "source_checked",
+            "reason": "11页区域/行业要求，开发销售出租表在12页；首读未引12页，自动补引并保出租板块限定后有据。"
+          },
+          {
+            "fact_id": "F002",
+            "fact_sha256": "f8ec081ff286ae2939b134da13e168b7ed183b2633518e17585d2e207594c9fd",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "disposition": "source_checked",
+            "reason": "12页主要开发及销售项目表的城市、项目名和业态对应。"
+          },
+          {
+            "fact_id": "N007",
+            "fact_sha256": "6b51a0b1e1cab73db4bc08eb92258ef266cb84aaede1c658536bfa4e57cda6f1",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "11页具体检测能力及引进设备对应，非行业常识生成。"
+          },
+          {
+            "fact_id": "N008",
+            "fact_sha256": "098213d1969993d3f29942fd1169a3a864fe94619ccc5d5dd118c42c8b837e32",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "11页智慧物业平台、客户导向及标杆项目对应。"
+          },
+          {
+            "fact_id": "N009",
+            "fact_sha256": "d74d8793f121880bf3b33c0cda60548042b632ca5cdd8e0bc213801ae4cd22bc",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "11页储能/超充/BIPV实际进展及超千万限定对应。"
+          },
+          {
+            "fact_id": "F003",
+            "fact_sha256": "4787cc624f71f3c71905f80cf156d91fa8af188e6c83691946991af2cc5d9ccd",
+            "evidence_ids": [
+              "source-0001",
+              "source-0005"
+            ],
+            "disposition": "source_checked",
+            "reason": "10页概述减少7949万元、19页合计1687654147.69元及-4.50%均保各自口径。"
+          },
+          {
+            "fact_id": "F004",
+            "fact_sha256": "be211d9f03e2946e7b7ffb5279b5c83d396c1431e1790cf67c0d5177d32e2c58",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "disposition": "source_checked",
+            "reason": "20页五行业毛利率54.43/9.09/15.34/38.78/0.21逐项核对。"
+          },
+          {
+            "fact_id": "F005",
+            "fact_sha256": "c392c722500006c14007b7c2e5127274c996f646c3f98d7a4dd0cd98834065ee",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "disposition": "source_checked",
+            "reason": "19页五行业收入同比0.40/-11.57/-36.18/-5.53/1784.74逐项核对，符号正确。"
+          },
+          {
+            "fact_id": "N011",
+            "fact_sha256": "673e8c7b17fd1830ab62d0beb3259e283278404cc4311e19f3a0a9797399db23",
+            "evidence_ids": [
+              "source-0001",
+              "source-0003",
+              "source-0008"
+            ],
+            "disposition": "source_checked",
+            "reason": "12页自有物业出租明确列电子市场流通板块，28页子公司主营及10页运营支持定性归纳。"
+          },
+          {
+            "fact_id": "N012",
+            "fact_sha256": "a5f95d62adec4eae4ce2eb4d433e8a831d9e24f57bec200fd883cfa5720843c6",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "disposition": "source_checked",
+            "reason": "29页两物业子公司主营和11页物业城市服务支持收费服务角色。"
+          },
+          {
+            "fact_id": "N013",
+            "fact_sha256": "3ad8c0c8b9db32f5ab98cc1f8a7dd346e214ba00beed7a1d244ae19be6304502",
+            "evidence_ids": [
+              "source-0002",
+              "source-0011"
+            ],
+            "disposition": "source_checked",
+            "reason": "11页检测领域/服务与30页八六三试验订单情况相符。"
+          },
+          {
+            "fact_id": "N014",
+            "fact_sha256": "6fb70dbea551cfeeecbfbd8e04ffa420ea606ea587a6dfca6abd89caf3b74cd2",
+            "evidence_ids": [
+              "source-0001",
+              "source-0011"
+            ],
+            "disposition": "source_checked",
+            "reason": "10/30页新能源项目、EPC工程和组件销售有据，但尚不解释电站售电/合同能源收入，作为部分变现说明。",
+            "limitation": "本次只保新能源项目/EPC/组件等已获取机制，电站售电/合同能源运营收入方式未获取；建议按报告目录定向补读收入确认子节。"
+          },
+          {
+            "fact_id": "N015",
+            "fact_sha256": "cb23cee43a24310e00c1e7778d0089d783116598f24198dbbaaf965231139de2",
+            "evidence_ids": [
+              "source-0003",
+              "source-0005"
+            ],
+            "disposition": "source_checked",
+            "reason": "首读把出租挂入地产开发，12页却将自有出租归电子市场流通；自动删除出租归类并补19页后销售机制有据。"
+          },
+          {
+            "fact_id": "F006",
+            "fact_sha256": "2e1db32bfbab6d12296abe0b8e894922ab2424222bbd3bbefee55daf1f5d1df8",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "disposition": "source_checked",
+            "reason": "19页深圳内外四金额/占比核对；保地理范围unclear及原因，不套业务分部。"
+          },
+          {
+            "fact_id": "N016",
+            "fact_sha256": "f4a72111d202c81a5d1913d57f46b77f65090098b072160dde9cf8618f1253ac",
+            "evidence_ids": [
+              "source-0008",
+              "source-0009"
+            ],
+            "disposition": "source_checked",
+            "reason": "28/29页子公司类型/主营业务逐项核对，不把注册资本等数冒作集团。"
+          },
+          {
+            "fact_id": "N017",
+            "fact_sha256": "c8f2ffb85dfa5fd0ff41653d515fa8120a3babeaf286b4e800ddb443202ff6b5",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "disposition": "source_checked",
+            "reason": "19页分地区深圳市内/外分类直接对应。"
+          },
+          {
+            "fact_id": "F008",
+            "fact_sha256": "5636cf611f6301395c0794190b07e0e112ea006c39c33063a6ff7489eb197790",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "disposition": "source_checked",
+            "reason": "12页项目权益69.54%、预计29442/累计28480万元及在建均核对；项目范围保unclear。"
+          },
+          {
+            "fact_id": "N018",
+            "fact_sha256": "444bebf8a29e7ff1f420a64edbe28b135c72baa6ca0579b5e6ac116779497ed0",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "10/11页实验室资质和设备能力对应。"
+          },
+          {
+            "fact_id": "N019",
+            "fact_sha256": "f7d6475dcecc2c76cc3342f093feeb1d23a0b4a5b0fd7ade65de989e8ef64aa8",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "11页投资建设、累计绿色电量突破1.8亿及储能/充电/BIPV进展保限定原文。"
+          },
+          {
+            "fact_id": "N020",
+            "fact_sha256": "8c04886f470d55b6ba16a236c6604d8b83f63ec4b665b15c195432cd171a3fd1",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "11页智慧物业一站式/一体化及标杆叙述对应。"
+          },
+          {
+            "fact_id": "N021",
+            "fact_sha256": "bbb44dba2a717b3522cbeeba65b67e3dc0c70ab70f5328dc529e2514392838ef",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "disposition": "source_checked",
+            "reason": "12页惠州二期位置、商业公寓、69.54%及在建相符，项目主体保unclear。"
+          },
+          {
+            "fact_id": "F010",
+            "fact_sha256": "b2e54256ec77111aa4a402775fbcbff4e1861b5bd832cc36ad29f0c9e4f2554b",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "disposition": "source_checked",
+            "reason": "10页数智运营解决商户、采购商及自身管理问题对应，未造具名交易客户。"
+          },
+          {
+            "fact_id": "N022",
+            "fact_sha256": "0fe42a4999603afbd402a9803b8615240031f115e87c2ef848f1835d31a8d91a",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "disposition": "duplicate",
+            "reason": "10页区域与市场名单对应，是N002同一业务地域/市场命题的重复投影。"
+          },
+          {
+            "fact_id": "N023",
+            "fact_sha256": "3a6a24285ebfb2721f080db81ce6a6b0dabb29613a27284484b203288023639c",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "10/11页服务网络及行业/科研院所客户领域对应，不推具名关系。"
+          },
+          {
+            "fact_id": "N024",
+            "fact_sha256": "a2a99c1ad0111a38c37f72f3561104ab512c86d42c85a973171962a26504d2f4",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "11页三个区域及新增/累计土地储备明确无，不把其他空栏当零。"
+          },
+          {
+            "fact_id": "N025",
+            "fact_sha256": "92d67d6d6fe466d784247dea3a56e016765b2ab2da9080ce5180587e5826b392",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "disposition": "source_checked",
+            "reason": "10页项目数量与约10400万元原因对应，保约；公司下降与业务分部原因关系完整，模型主体限用保留。"
+          },
+          {
+            "fact_id": "N026",
+            "fact_sha256": "4c3d989e5a8785a725c1f5a30272fe65e7f570142b29f459d975dc0e21f3fb72",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "disposition": "source_checked",
+            "reason": "10页约3700及约1700万元投资/权益法变动及方向对应，不等同公司净利润总额。"
+          },
+          {
+            "fact_id": "N027",
+            "fact_sha256": "1b34dc2525cdfdb0d840b6da670e0c7d1f980b7391549e3eeeacd095f622a4d8",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "disposition": "source_checked",
+            "reason": "30页子公司各原因逐项核对，没有把物业管理收入持平写成增长。"
+          },
+          {
+            "fact_id": "N028",
+            "fact_sha256": "025fcba9873173ba0e4e03ec788c6282865cf17408ab706fe03205a34cf2f831",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "disposition": "source_checked",
+            "reason": "30页EPC/组件/试验订单及补助的原因逐项核对。"
+          },
+          {
+            "fact_id": "F014",
+            "fact_sha256": "def25f377c80cc8935d3b0af79cb97b3b33fa9391ae4453c506a39cf5a91948c",
+            "evidence_ids": [
+              "source-0007",
+              "source-0010"
+            ],
+            "disposition": "source_checked",
+            "reason": "21页同控取得81%/9752.40万元/12月26日，29页归母净利影响686.35万元，事件对象与利润范围各有据；模型scope限用保留。"
+          },
+          {
+            "fact_id": "F015",
+            "fact_sha256": "cc63a73a03e56a76d95b601a798c7a71050bf0b5b2a6ab933510b0a0cf50111b",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "disposition": "source_checked",
+            "reason": "21页四家退出合并范围及注销/清算原因相符。"
+          },
+          {
+            "fact_id": "N029",
+            "fact_sha256": "db3efa01454ccb022271bb0462de74ac5f916e53a917ff899bbc143e40640a85",
+            "evidence_ids": [
+              "source-0006",
+              "source-0007"
+            ],
+            "disposition": "source_checked",
+            "reason": "20/21页合并增加1/减少4和主体名单相符，非按checkbox猜变动。"
+          },
+          {
+            "fact_id": "N030",
+            "fact_sha256": "19625223d0990a6a97391c67f2d46ed6a0c5de31a671d027c16d55b8c63fd97b",
+            "evidence_ids": [
+              "source-0007",
+              "source-0010"
+            ],
+            "disposition": "duplicate",
+            "reason": "与F014同一次81%/9752.40万元/12月26日/686.35万元并购断言重复，模型scope限制保留。"
+          }
+        ]
+      }
+    },
+    {
+      "instrument_id": "600820.SH",
+      "before_profile_sha256": "12e1b2aed866761346fe8d1a3dda17acebc8a1116335859418a991b093c0624f",
+      "previous_root_work_id": "bp-work-3a8c07e85a6d191334361b73",
+      "previous_root_workpaper_sha256": "301dc47fe8d066489759cf77a5908bbd0c8c6dd13e1a5e4f569e3f80f5f2172a",
+      "previous_reading_work_id": "bp-work-ec3c1fae24fce63a89459fe4",
+      "previous_reading_workpaper_sha256": "51ea63178fa22a9d86c936d4e5ba65c0cbd0874f8f7a0671c1ffbd2c3583d04f",
+      "first_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/raw4/company_profile_common_core.v1/bp-work-53b938fb48e28383db489f25.json",
+      "first_record_sha256": "aa56d9319b76d0f079a7077273f609652abaacdb4993ba83acffea0ea3319d04",
+      "automatic_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/raw4/company_profile_common_core.v1/bp-work-2a9b6cd552c64d1020e28ea2.json",
+      "automatic_record_sha256": "ca764bee8aed6b46a925984e800cb6c4349e16262bfd51f5d5a0aeafcd10f3a3",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-audit-600820.SH.json",
+      "audit_sha256": "71fb6173ff6f1f40b98795dfbb77991db45dd3ea3530862f162b536309496f7a",
+      "use_review": {
+        "report": {
+          "instrument_id": "600820.SH",
+          "report_id": "asset_a1448813733381029a5d57d5207de522",
+          "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+          "report_period": "2025-12-31",
+          "published_at": "2026-04-22T16:00:00+00:00",
+          "document_type": "annual_report"
+        },
+        "reviewer": "A main source-audited research-use decision",
+        "reference": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-audit-600820.SH.json",
+        "reference_sha256": "71fb6173ff6f1f40b98795dfbb77991db45dd3ea3530862f162b536309496f7a",
+        "decisions": [
+          {
+            "fact_id": "F-BS-01",
+            "fact_sha256": "0cc284a252e89467b37dbd88b75e9ad3f97a584c083e2661807143b4e21a8148",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "disposition": "source_checked",
+            "reason": "16页施工业2025收入45618057289.39元及79.23%与主要板块解释核对。"
+          },
+          {
+            "fact_id": "N-BS-01",
+            "fact_sha256": "68f871db13de6c272d681fa923ef09f215d6570a13d472d7ded543666808a2be",
+            "evidence_ids": [
+              "source-0001",
+              "source-0005"
+            ],
+            "disposition": "source_checked",
+            "reason": "9/11页公司七类经营范围及配套设备、产业金融、新兴业务对应，未误称仅施工。"
+          },
+          {
+            "fact_id": "N-BS-02",
+            "fact_sha256": "1a89914970d42f3a937d22beafb6043b61f9965b14fc1bb500d71ca04b613362",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002",
+              "source-0003",
+              "source-0004",
+              "source-0005"
+            ],
+            "disposition": "source_checked",
+            "reason": "9/10/11页各子板块与实施主体对应，没有把经营主体当产权。"
+          },
+          {
+            "fact_id": "F-PS-01",
+            "fact_sha256": "89f2b73a29748e47805db0b0703bfa47d0a8c7a6254d6988933a3801722dce75",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "disposition": "source_checked",
+            "reason": "9页目前已承建32项及累计约1053公里原量/限定正确；报期末作本年报披露基准，不推精确历史完成日。"
+          },
+          {
+            "fact_id": "F-PS-02",
+            "fact_sha256": "20efe7dc65d990d4650b70fb336d94f5063a7f5c2c9ed75d3f8f2731acb6877d",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "disposition": "source_checked",
+            "reason": "11页全资隧道装备的生产制造能力两档40/6台及口径核对，非公司实际产量。"
+          },
+          {
+            "fact_id": "N-PS-01",
+            "fact_sha256": "fe2d7acc47795a459353dfa302a26266b158bebd5c0185c2d5386db336e7dd11",
+            "evidence_ids": [
+              "source-0002",
+              "source-0003"
+            ],
+            "disposition": "source_checked",
+            "reason": "9/10页地下地上工程、工艺及管线施工范围对应。"
+          },
+          {
+            "fact_id": "N-PS-02",
+            "fact_sha256": "3f806d68fe8b35bdab15186eb89670eb62cf5b1c5a9e6ae3e4c78047fd77e7e7",
+            "evidence_ids": [
+              "source-0004",
+              "source-0005"
+            ],
+            "disposition": "source_checked",
+            "reason": "10/11页设计领域、数字产品/服务、设备及融资保理和资质对应，保各关系。"
+          },
+          {
+            "fact_id": "F-RM-01",
+            "fact_sha256": "d26e27ed47293811f09d4e052115f86379c43081672fb6b3960181a2994e70ed",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "disposition": "source_checked",
+            "reason": "14页新签订单1030.41亿元及0.02%直接对应，不等同确认收入。"
+          },
+          {
+            "fact_id": "N-RM-01",
+            "fact_sha256": "35fce2edab78b8d0fad294dd5e1186b0babfa2070a527e40fc7496f1983718e2",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "disposition": "source_checked",
+            "reason": "12页工程总承包含设计采购、施工总承包仅施工且设计采购属业主，首读已正确，不能记成复核检出旧E1。"
+          },
+          {
+            "fact_id": "N-RM-02",
+            "fact_sha256": "aa6a67af725949bfea16f1a7c7a8d28e89e37bdd167241c9faeddf005b86cd41",
+            "evidence_ids": [
+              "source-0005",
+              "source-0008"
+            ],
+            "disposition": "source_checked",
+            "reason": "首读仅引12页PPP条款却外推PPP/BOT责任且缺11页模式引证；自动补11页并只将项目筹建经营责任归PPP后成立。",
+            "limitation": "未获取成功：基础设施投资回报、融资租赁租金等具体收入产生方式；当前保PPP/BOT及租赁、保理、设备模式和分行业金额，承包责任边界已清楚。可按本报告目录定向补读收入政策子节，不强求合同条款或可选金额全齐。"
+          },
+          {
+            "fact_id": "F-SM-02",
+            "fact_sha256": "a8592ddda51d535547d616a39a9f00b24d5c49ac6783b730c17129042e47a5bb",
+            "evidence_ids": [
+              "source-0012"
+            ],
+            "disposition": "source_checked",
+            "reason": "15页年末总资产181804244902.78元、归母净资产40953058353.76元核对。"
+          },
+          {
+            "fact_id": "F-SM-03",
+            "fact_sha256": "018b582a71616c502723bca8db8d70fa334ba4743623a37c8680a228bd58e383",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "disposition": "source_checked",
+            "reason": "16页2025八行业金额及占比16指标逐行核对；模型fact-scope限用保留，各metric自己的行业行名称保留。"
+          },
+          {
+            "fact_id": "N-SM-01",
+            "fact_sha256": "28ef8e494bdc1b1ce2a44f951f91457a2ca06cee5bffa5acf4eeb6e23a0ded72",
+            "evidence_ids": [
+              "source-0013",
+              "source-0014"
+            ],
+            "disposition": "source_checked",
+            "reason": "16/17页施工收入主导、其他权重较小及成本收入变化对应。"
+          },
+          {
+            "fact_id": "F-OI-02",
+            "fact_sha256": "2cd13df4a85edbe701669478c25191e2e2b6c2a353fcd768119e1241007a2cc2",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "disposition": "source_checked",
+            "reason": "原文11页近年来项目58项被首读改为2025-12-31存量，首读期间过度确定；自动恢复近年来及原主体。"
+          },
+          {
+            "fact_id": "N-OI-01",
+            "fact_sha256": "5e446d8ea644cad5d1e161da7e5235c5adb7f529a9cb208502bbb617cb2412be",
+            "evidence_ids": [
+              "source-0015",
+              "source-0008",
+              "source-0009"
+            ],
+            "disposition": "source_checked",
+            "reason": "18页行业成本构成、12页盾构模式及13页管理行动对应；模型复合scope限用保留。"
+          },
+          {
+            "fact_id": "F-CC-01",
+            "fact_sha256": "64a1166f6ee6d44ae994f44ffcb3fbee9aeb55942f376e2a3a75744fc5484465",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "disposition": "source_checked",
+            "reason": "14页中标辉县至卫辉高速64.9亿元核对，非确认收入。"
+          },
+          {
+            "fact_id": "N-CC-01",
+            "fact_sha256": "300fb7ff5823a122ae9e3cd165615c14fd2a080b509c0d645f1cc90b77a0b696",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "disposition": "source_checked",
+            "reason": "14页原为公用事业局全工程基本竣工证书，首读省基本增强资格；自动完整恢复并保各地节点，成立。"
+          },
+          {
+            "fact_id": "N-CC-02",
+            "fact_sha256": "1e24975497a4d48347d00fd608fffb5614494d3ddf9c5215f244d1a701b974e5",
+            "evidence_ids": [
+              "source-0008",
+              "source-0005"
+            ],
+            "disposition": "source_checked",
+            "reason": "11/12页投标签约客户、租赁地域/产业链与保理客户范围；选定范围无客户集中度、无其地区收入明细，保范围。"
+          },
+          {
+            "fact_id": "F-OD-01",
+            "fact_sha256": "9ffe325a30d6ae33be08aa912e0aadfa39d0abe22e7e9b376c76a6784a394485",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "disposition": "source_checked",
+            "reason": "16页七个费用/现金流本期值及变动率14指标逐项核对，投资现金流负值及各方向保留。"
+          },
+          {
+            "fact_id": "N-OD-01",
+            "fact_sha256": "b887a1a5a16be2fff6a621f0bb33b830755237d8f63641498ba57bb1b1336524",
+            "evidence_ids": [
+              "source-0010",
+              "source-0013"
+            ],
+            "disposition": "source_checked",
+            "reason": "14/16页市场背景及收入、费用、现金流变动原因逐条核对。"
+          },
+          {
+            "fact_id": "F-MC-01",
+            "fact_sha256": "234dacf36c084b33c4c27d1668682d4e88c3383069fcb2c1770642e31c289904",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "disposition": "source_checked",
+            "reason": "14页10亿元认购及50亿元/165亿元发行已完成，金额单位及状态核对。"
+          },
+          {
+            "fact_id": "N-MC-01",
+            "fact_sha256": "661a1ee3dfe84e1476397ba288a848bb74c7d1a2b536743e7e855967cc24730c",
+            "evidence_ids": [
+              "source-0009",
+              "source-0013",
+              "source-0016"
+            ],
+            "disposition": "source_checked",
+            "reason": "13/16/19页保各披露项目不适用标记，未改写成未发生全部经济事件。"
+          },
+          {
+            "fact_id": "N-MC-02",
+            "fact_sha256": "2f33f74509bfa88e42fd782eb7599d0f7ca7d2dcdbcf6005fe6bb8487172a92e",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "disposition": "source_checked",
+            "reason": "14页REITs受理阶段、设立公司及数智盾构应用各状态、目的保留，未将受理说成发行。"
+          }
+        ]
+      }
+    }
+  ],
+  "old_GF_scores_changed": false,
+  "new_model_requests": 0
+}

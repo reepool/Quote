@@ -1,0 +1,347 @@
+{
+  "task": "6.GH",
+  "mode": "read_only_mechanical_diagnosis",
+  "new_model_calls": 0,
+  "main_writes": 0,
+  "compatibility_conditions_added": 0,
+  "original_run_files_unchanged": 98,
+  "protection": {
+    "research_companies": 99,
+    "old_research_files_unchanged": 544,
+    "original_GF_files_unchanged": 404,
+    "main_writes": 0,
+    "old_GF_scores_changed": false
+  },
+  "guohai": {
+    "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/execution/000750.SZ/run/wires/004.json",
+    "wire_sha256": "0b392f3add4b4bbd916fa817c663bedf5d7ed385cfdac4795bb64c545c47a6e0",
+    "repair_targets": [
+      "od-n1",
+      "cm-n1"
+    ],
+    "lanes": {
+      "repaired_facts": [
+        "od-n1",
+        "cm-n1"
+      ],
+      "narrative_facts": [
+        "nf-main-01",
+        "nf-wealth-01",
+        "nf-corp-01",
+        "nf-sales-01",
+        "nf-invmgt-01",
+        "nf-research-01"
+      ]
+    },
+    "candidate_count": 8,
+    "unique_candidate_count": 8,
+    "duplicate_ids": [],
+    "unsupported_target_ids": [
+      "nf-corp-01",
+      "nf-invmgt-01",
+      "nf-main-01",
+      "nf-research-01",
+      "nf-sales-01",
+      "nf-wealth-01"
+    ],
+    "ids_unknown_in_original_draft": [
+      "nf-corp-01",
+      "nf-invmgt-01",
+      "nf-main-01",
+      "nf-research-01",
+      "nf-sales-01",
+      "nf-wealth-01"
+    ],
+    "schema_accepted_then_owner_rejected": true,
+    "actual_guard": "len(set(candidate_ids)) != len(candidate_ids) OR set(candidate_ids) - targets.keys()",
+    "failing_branch": "unsupported_target_ids; NOT duplicate ID, NOT cross-lane duplicate",
+    "failure_stage": "before candidate source checks and before final model call",
+    "actual_response_grouping": "two intended replacements plus six unsolicited new narrative facts",
+    "request_target_instruction_present": true,
+    "instruction": "Use each target_fact_id exactly once across repaired_facts/narrative_facts; do not return unaffected or invented IDs.",
+    "wire_requires_two_arrays": true,
+    "empty_narrative_array_is_valid": true
+  },
+  "huatai": {
+    "extraction_wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/execution/601688.SH/run/wires/002.json",
+    "extraction_wire_sha256": "da8f9282eed1eebf40debeefd96e52f3b1e4aed01a2c7fb74d7b960e4dd9d80a",
+    "fact_id": "SM-F05",
+    "source_evidence": [
+      "source-0001"
+    ],
+    "source_pages": [
+      24
+    ],
+    "metrics": [
+      {
+        "metric_index": 0,
+        "name": "基本每股收益",
+        "raw_value": "1.73",
+        "value": "1.73",
+        "unit": "元/股",
+        "source_unit": "元／股",
+        "period": "2025年度",
+        "typed_error": "1 validation error for WorkpaperMetric\n  Value error, source_unit cannot relabel a numeric magnitude [type=value_error, input_value={'name': '基本每股收...', 'qualifier': 'exact'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/value_error",
+        "same_after_NFKC": true
+      },
+      {
+        "metric_index": 1,
+        "name": "稀释每股收益",
+        "raw_value": "1.73",
+        "value": "1.73",
+        "unit": "元/股",
+        "source_unit": "元／股",
+        "period": "2025年度",
+        "typed_error": "1 validation error for WorkpaperMetric\n  Value error, source_unit cannot relabel a numeric magnitude [type=value_error, input_value={'name': '稀释每股收...', 'qualifier': 'exact'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/value_error",
+        "same_after_NFKC": true
+      },
+      {
+        "metric_index": 2,
+        "name": "扣除非经常性损益后的基本每股收益",
+        "raw_value": "1.71",
+        "value": "1.71",
+        "unit": "元/股",
+        "source_unit": "元／股",
+        "period": "2025年度",
+        "typed_error": "1 validation error for WorkpaperMetric\n  Value error, source_unit cannot relabel a numeric magnitude [type=value_error, input_value={'name': '扣除非经常...', 'qualifier': 'exact'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/value_error",
+        "same_after_NFKC": true
+      },
+      {
+        "metric_index": 3,
+        "name": "加权平均净资产收益率",
+        "raw_value": "9.20",
+        "value": "9.20",
+        "unit": "%",
+        "source_unit": "%",
+        "period": "2025年度",
+        "typed_error": null,
+        "same_after_NFKC": true
+      },
+      {
+        "metric_index": 4,
+        "name": "扣除非经常性损益后的加权平均净资产收益率",
+        "raw_value": "9.13",
+        "value": "9.13",
+        "unit": "%",
+        "source_unit": "%",
+        "period": "2025年度",
+        "typed_error": null,
+        "same_after_NFKC": true
+      }
+    ],
+    "unit_slash": "U+002F SOLIDUS",
+    "source_unit_slash": "U+FF0F FULLWIDTH SOLIDUS",
+    "failure_stage": "first extraction metric-format/WorkpaperMetric validator; not this run repair",
+    "actual_repair_targets": [
+      "CM-F02"
+    ],
+    "reason": "Unequal source_unit/unit strings; only pure money-unit decoration and predefined rate-unit exceptions are accepted. EPS per-share units are neither, so same-dimension fullwidth slash is rejected before source checking."
+  },
+  "tunnel": [
+    {
+      "fact_id": "F-SM-01",
+      "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/execution/600820.SH/run/wires/002.json",
+      "wire_sha256": "806b56c23acca3c252e7749cc58802e33d078bf6861f73ca4f661e6df2eb2e18",
+      "typed_fact_passed": true,
+      "production_source_check_error": "metric number is absent from cited source: 归属于上市公司股东的净利润同比变动",
+      "evidence_ids": [
+        "source-0012",
+        "source-0013"
+      ],
+      "exact_source_phrases": [
+        {
+          "page": 15,
+          "source_excerpt": "82%；实现归属于上市公司股东的净利润                        2,213,961,158.55    元，比上年同期减少\n22.07%；归属于上市公司股东的扣除非经常性损益的"
+        },
+        {
+          "page": 15,
+          "source_excerpt": "非经常性损益的净利润为                                   2,006,340,614.85\n元，比上年同期减少             23.08%，2025    年基本每股收益    "
+        }
+      ],
+      "existing_direction_regex_matches": [],
+      "metrics": [
+        {
+          "name": "营业收入",
+          "raw_value": "57,927,229,927.95 元",
+          "value": "57927229927.95",
+          "unit": "元",
+          "source_unit": "元",
+          "comparison_basis": null
+        },
+        {
+          "name": "营业收入同比变动",
+          "raw_value": "-15.82%",
+          "value": "-15.82",
+          "unit": "%",
+          "source_unit": "%",
+          "comparison_basis": null
+        },
+        {
+          "name": "营业成本",
+          "raw_value": "49,823,032,544.14 元",
+          "value": "49823032544.14",
+          "unit": "元",
+          "source_unit": "元",
+          "comparison_basis": null
+        },
+        {
+          "name": "营业成本同比变动",
+          "raw_value": "-17.58%",
+          "value": "-17.58",
+          "unit": "%",
+          "source_unit": "%",
+          "comparison_basis": null
+        },
+        {
+          "name": "归属于上市公司股东的净利润",
+          "raw_value": "2,213,961,158.55 元",
+          "value": "2213961158.55",
+          "unit": "元",
+          "source_unit": "元",
+          "comparison_basis": null
+        },
+        {
+          "name": "归属于上市公司股东的净利润同比变动",
+          "raw_value": "-22.07%",
+          "value": "-22.07",
+          "unit": "%",
+          "source_unit": "%",
+          "comparison_basis": null
+        },
+        {
+          "name": "归属于上市公司股东的扣除非经常性损益的净利润",
+          "raw_value": "2,006,340,614.85 元",
+          "value": "2006340614.85",
+          "unit": "元",
+          "source_unit": "元",
+          "comparison_basis": null
+        },
+        {
+          "name": "归属于上市公司股东的扣除非经常性损益的净利润同比变动",
+          "raw_value": "-23.08%",
+          "value": "-23.08",
+          "unit": "%",
+          "source_unit": "%",
+          "comparison_basis": null
+        },
+        {
+          "name": "基本每股收益",
+          "raw_value": "0.66 元",
+          "value": "0.66",
+          "unit": "元",
+          "source_unit": "元",
+          "comparison_basis": null
+        }
+      ],
+      "first_unmatched_metric": "归属于上市公司股东的净利润同比变动: -22.07%",
+      "not_an_EPS_unit_failure": true,
+      "mismatch": "Source says 比上年同期减少22.07%; current direction-qualified negative-rate matcher only admits clause-start 同比/环比 + 下降/减少/降低, not 比上年同期."
+    },
+    {
+      "fact_id": "review-add:REV-OMIT-SCALE",
+      "wire_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/execution/600820.SH/run/wires/004.json",
+      "wire_sha256": "a6d57f44a94fa006f8ac0eb745afc7f5f383b8f73bd3f9ed876a3166023dfa32",
+      "typed_fact_passed": true,
+      "production_source_check_error": "metric number is absent from cited source: 归属于上市公司股东的净利润同比变动",
+      "evidence_ids": [
+        "source-0012",
+        "source-0013"
+      ],
+      "exact_source_phrases": [
+        {
+          "page": 15,
+          "source_excerpt": "82%；实现归属于上市公司股东的净利润                        2,213,961,158.55    元，比上年同期减少\n22.07%；归属于上市公司股东的扣除非经常性损益的"
+        },
+        {
+          "page": 15,
+          "source_excerpt": "非经常性损益的净利润为                                   2,006,340,614.85\n元，比上年同期减少             23.08%，2025    年基本每股收益    "
+        }
+      ],
+      "existing_direction_regex_matches": [],
+      "metrics": [
+        {
+          "name": "营业收入",
+          "raw_value": "57,927,229,927.95 元",
+          "value": "57927229927.95",
+          "unit": "元",
+          "source_unit": "元",
+          "comparison_basis": null
+        },
+        {
+          "name": "营业收入同比变动",
+          "raw_value": "-15.82%",
+          "value": "-15.82",
+          "unit": "%",
+          "source_unit": "%",
+          "comparison_basis": "比上年同期"
+        },
+        {
+          "name": "营业成本",
+          "raw_value": "49,823,032,544.14 元",
+          "value": "49823032544.14",
+          "unit": "元",
+          "source_unit": "元",
+          "comparison_basis": null
+        },
+        {
+          "name": "营业成本同比变动",
+          "raw_value": "-17.58%",
+          "value": "-17.58",
+          "unit": "%",
+          "source_unit": "%",
+          "comparison_basis": "比上年同期"
+        },
+        {
+          "name": "归属于上市公司股东的净利润",
+          "raw_value": "2,213,961,158.55 元",
+          "value": "2213961158.55",
+          "unit": "元",
+          "source_unit": "元",
+          "comparison_basis": null
+        },
+        {
+          "name": "归属于上市公司股东的净利润同比变动",
+          "raw_value": "-22.07%",
+          "value": "-22.07",
+          "unit": "%",
+          "source_unit": "%",
+          "comparison_basis": "比上年同期"
+        },
+        {
+          "name": "归属于上市公司股东的扣除非经常性损益的净利润",
+          "raw_value": "2,006,340,614.85 元",
+          "value": "2006340614.85",
+          "unit": "元",
+          "source_unit": "元",
+          "comparison_basis": null
+        },
+        {
+          "name": "归属于上市公司股东的扣除非经常性损益的净利润同比变动",
+          "raw_value": "-23.08%",
+          "value": "-23.08",
+          "unit": "%",
+          "source_unit": "%",
+          "comparison_basis": "比上年同期"
+        },
+        {
+          "name": "基本每股收益",
+          "raw_value": "0.66 元",
+          "value": "0.66",
+          "unit": "元",
+          "source_unit": "元",
+          "comparison_basis": null
+        }
+      ],
+      "first_unmatched_metric": "归属于上市公司股东的净利润同比变动: -22.07%",
+      "not_an_EPS_unit_failure": true,
+      "mismatch": "Source says 比上年同期减少22.07%; current direction-qualified negative-rate matcher only admits clause-start 同比/环比 + 下降/减少/降低, not 比上年同期."
+    }
+  ],
+  "source_locations": {
+    "repair_id_guard": "research/company_profile/workpaper_review.py:1360",
+    "metric_unit_guard": "research/company_profile/workpaper.py:307",
+    "negative_rate_matcher": "research/company_profile/workpaper.py:609"
+  },
+  "next_stage": "Diagnosis only. One typed changes group and truly equivalent unit spelling require explicit A write scope; bad number/unit/period/direction negatives and old identities must remain. No scores rewritten.",
+  "diagnostic_sha256": "2935dff5345b7d67d665cc957626c39c29a988b8f7474a2820e6690d5d0f1375"
+}

@@ -1,0 +1,1083 @@
+{
+  "schema_version": "company_profile_independent_source_audit.v1",
+  "task": "6.GH",
+  "instrument_id": "600820.SH",
+  "status": "completed_independent_source_audit",
+  "reviewer": "A main independent original-PDF review",
+  "source_freeze_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-source-freeze.json",
+  "source_freeze_sha256": "a6cfe0d22fd8c6bcced26dffbadb5e6794b681b1c17231e753726b3a8859defa",
+  "source_pdf": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+  "source_reading": "A逐页读原PDF9/10/11/12/13/14/15/16/17/18/19；全部23首读/23末稿、45指标逐项核。收费时点/补助/具体回购条款等细目仍可未获取，不据此另拒已解释的主要商业角色。",
+  "score_policy": "actual visible objects with exact semantic duplicates grouped; first/automatic/A protections separate, no GF recalculation",
+  "dedup_groups": [],
+  "layers": {
+    "first": {
+      "work_id": "bp-work-53b938fb48e28383db489f25",
+      "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/raw4/company_profile_common_core.v1/bp-work-53b938fb48e28383db489f25.json",
+      "record_sha256": "aa56d9319b76d0f079a7077273f609652abaacdb4993ba83acffea0ea3319d04",
+      "raw_visible_objects": 23,
+      "visible_metric_instances": 45,
+      "unique_audited_objects": 23,
+      "correct_unique_objects": 20,
+      "unassessed_objects": 0,
+      "core_conditions": {
+        "C1": "supported",
+        "C2": "supported",
+        "C3": "partial_due_to_overextended_PPP_responsibility"
+      },
+      "fact_assessments": [
+        {
+          "fact_id": "F-BS-01",
+          "element": "business_structure",
+          "fact_sha256": "0cc284a252e89467b37dbd88b75e9ad3f97a584c083e2661807143b4e21a8148",
+          "verdict": "supported",
+          "reason": "16页施工业2025收入45618057289.39元及79.23%与主要板块解释核对。",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "source_pages": [
+            16
+          ],
+          "metrics_checked": 2,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-BS-01",
+          "element": "business_structure",
+          "fact_sha256": "68f871db13de6c272d681fa923ef09f215d6570a13d472d7ded543666808a2be",
+          "verdict": "supported",
+          "reason": "9/11页公司七类经营范围及配套设备、产业金融、新兴业务对应，未误称仅施工。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0005"
+          ],
+          "source_pages": [
+            9,
+            11
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-BS-02",
+          "element": "business_structure",
+          "fact_sha256": "1a89914970d42f3a937d22beafb6043b61f9965b14fc1bb500d71ca04b613362",
+          "verdict": "supported",
+          "reason": "9/10/11页各子板块与实施主体对应，没有把经营主体当产权。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0003",
+            "source-0004",
+            "source-0005"
+          ],
+          "source_pages": [
+            9,
+            10,
+            11
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "F-PS-01",
+          "element": "products_services",
+          "fact_sha256": "89f2b73a29748e47805db0b0703bfa47d0a8c7a6254d6988933a3801722dce75",
+          "verdict": "supported",
+          "reason": "9页目前已承建32项及累计约1053公里原量/限定正确；报期末作本年报披露基准，不推精确历史完成日。",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "source_pages": [
+            9
+          ],
+          "metrics_checked": 2,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "F-PS-02",
+          "element": "products_services",
+          "fact_sha256": "20efe7dc65d990d4650b70fb336d94f5063a7f5c2c9ed75d3f8f2731acb6877d",
+          "verdict": "supported",
+          "reason": "11页全资隧道装备的生产制造能力两档40/6台及口径核对，非公司实际产量。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_pages": [
+            11
+          ],
+          "metrics_checked": 2,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-PS-01",
+          "element": "products_services",
+          "fact_sha256": "fe2d7acc47795a459353dfa302a26266b158bebd5c0185c2d5386db336e7dd11",
+          "verdict": "supported",
+          "reason": "9/10页地下地上工程、工艺及管线施工范围对应。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0003"
+          ],
+          "source_pages": [
+            9,
+            10
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-PS-02",
+          "element": "products_services",
+          "fact_sha256": "3f806d68fe8b35bdab15186eb89670eb62cf5b1c5a9e6ae3e4c78047fd77e7e7",
+          "verdict": "supported",
+          "reason": "10/11页设计领域、数字产品/服务、设备及融资保理和资质对应，保各关系。",
+          "evidence_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "source_pages": [
+            10,
+            11
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "F-RM-01",
+          "element": "revenue_model",
+          "fact_sha256": "d26e27ed47293811f09d4e052115f86379c43081672fb6b3960181a2994e70ed",
+          "verdict": "supported",
+          "reason": "14页新签订单1030.41亿元及0.02%直接对应，不等同确认收入。",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "source_pages": [
+            14
+          ],
+          "metrics_checked": 2,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-RM-01",
+          "element": "revenue_model",
+          "fact_sha256": "35fce2edab78b8d0fad294dd5e1186b0babfa2070a527e40fc7496f1983718e2",
+          "verdict": "supported",
+          "reason": "12页工程总承包含设计采购、施工总承包仅施工且设计采购属业主，首读已正确，不能记成复核检出旧E1。",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "source_pages": [
+            12
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-RM-02",
+          "element": "revenue_model",
+          "fact_sha256": "dfbec71014286d1f6c32ea2b761ac64dfbf8882c38265230b227204e5722cfae",
+          "verdict": "error",
+          "reason": "首读仅引12页PPP条款却外推PPP/BOT责任且缺11页模式引证；自动补11页并只将项目筹建经营责任归PPP后成立。",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "source_pages": [
+            12
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "F-SM-02",
+          "element": "scale_and_mix",
+          "fact_sha256": "a8592ddda51d535547d616a39a9f00b24d5c49ac6783b730c17129042e47a5bb",
+          "verdict": "supported",
+          "reason": "15页年末总资产181804244902.78元、归母净资产40953058353.76元核对。",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "source_pages": [
+            15
+          ],
+          "metrics_checked": 2,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "F-SM-03",
+          "element": "scale_and_mix",
+          "fact_sha256": "018b582a71616c502723bca8db8d70fa334ba4743623a37c8680a228bd58e383",
+          "verdict": "faithful_uncertainty_limited",
+          "reason": "16页2025八行业金额及占比16指标逐行核对；模型fact-scope限用保留，各metric自己的行业行名称保留。",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "source_pages": [
+            16
+          ],
+          "metrics_checked": 16,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-SM-01",
+          "element": "scale_and_mix",
+          "fact_sha256": "28ef8e494bdc1b1ce2a44f951f91457a2ca06cee5bffa5acf4eeb6e23a0ded72",
+          "verdict": "supported",
+          "reason": "16/17页施工收入主导、其他权重较小及成本收入变化对应。",
+          "evidence_ids": [
+            "source-0013",
+            "source-0014"
+          ],
+          "source_pages": [
+            16,
+            17
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "F-OI-02",
+          "element": "operations_and_inputs",
+          "fact_sha256": "468588a10a9cd09206097f0447aff2c78bcccc7e8632bd8e9fb6d59dd72a4656",
+          "verdict": "error",
+          "reason": "原文11页近年来项目58项被首读改为2025-12-31存量，首读期间过度确定；自动恢复近年来及原主体。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_pages": [
+            11
+          ],
+          "metrics_checked": 1,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-OI-01",
+          "element": "operations_and_inputs",
+          "fact_sha256": "5e446d8ea644cad5d1e161da7e5235c5adb7f529a9cb208502bbb617cb2412be",
+          "verdict": "faithful_uncertainty_limited",
+          "reason": "18页行业成本构成、12页盾构模式及13页管理行动对应；模型复合scope限用保留。",
+          "evidence_ids": [
+            "source-0015",
+            "source-0008",
+            "source-0009"
+          ],
+          "source_pages": [
+            12,
+            13,
+            18
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "F-CC-01",
+          "element": "customers_channels_markets",
+          "fact_sha256": "64a1166f6ee6d44ae994f44ffcb3fbee9aeb55942f376e2a3a75744fc5484465",
+          "verdict": "supported",
+          "reason": "14页中标辉县至卫辉高速64.9亿元核对，非确认收入。",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "source_pages": [
+            14
+          ],
+          "metrics_checked": 1,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-CC-01",
+          "element": "customers_channels_markets",
+          "fact_sha256": "665f7d78f9c15d239d94d893df027aff8263c4e29a62aa53f6e004a9ed3e1b1e",
+          "verdict": "error",
+          "reason": "14页原为公用事业局全工程基本竣工证书，首读省基本增强资格；自动完整恢复并保各地节点，成立。",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "source_pages": [
+            14
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-CC-02",
+          "element": "customers_channels_markets",
+          "fact_sha256": "1e24975497a4d48347d00fd608fffb5614494d3ddf9c5215f244d1a701b974e5",
+          "verdict": "supported",
+          "reason": "11/12页投标签约客户、租赁地域/产业链与保理客户范围；选定范围无客户集中度、无其地区收入明细，保范围。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0005"
+          ],
+          "source_pages": [
+            11,
+            12
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "F-OD-01",
+          "element": "operating_drivers",
+          "fact_sha256": "9ffe325a30d6ae33be08aa912e0aadfa39d0abe22e7e9b376c76a6784a394485",
+          "verdict": "supported",
+          "reason": "16页七个费用/现金流本期值及变动率14指标逐项核对，投资现金流负值及各方向保留。",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "source_pages": [
+            16
+          ],
+          "metrics_checked": 14,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-OD-01",
+          "element": "operating_drivers",
+          "fact_sha256": "b887a1a5a16be2fff6a621f0bb33b830755237d8f63641498ba57bb1b1336524",
+          "verdict": "supported",
+          "reason": "14/16页市场背景及收入、费用、现金流变动原因逐条核对。",
+          "evidence_ids": [
+            "source-0010",
+            "source-0013"
+          ],
+          "source_pages": [
+            14,
+            16
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "F-MC-01",
+          "element": "material_changes",
+          "fact_sha256": "234dacf36c084b33c4c27d1668682d4e88c3383069fcb2c1770642e31c289904",
+          "verdict": "supported",
+          "reason": "14页10亿元认购及50亿元/165亿元发行已完成，金额单位及状态核对。",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "source_pages": [
+            14
+          ],
+          "metrics_checked": 3,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-MC-01",
+          "element": "material_changes",
+          "fact_sha256": "661a1ee3dfe84e1476397ba288a848bb74c7d1a2b536743e7e855967cc24730c",
+          "verdict": "supported",
+          "reason": "13/16/19页保各披露项目不适用标记，未改写成未发生全部经济事件。",
+          "evidence_ids": [
+            "source-0009",
+            "source-0013",
+            "source-0016"
+          ],
+          "source_pages": [
+            13,
+            16,
+            19
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-MC-02",
+          "element": "material_changes",
+          "fact_sha256": "2f33f74509bfa88e42fd782eb7599d0f7ca7d2dcdbcf6005fe6bb8487172a92e",
+          "verdict": "supported",
+          "reason": "14页REITs受理阶段、设立公司及数智盾构应用各状态、目的保留，未将受理说成发行。",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "source_pages": [
+            14
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        }
+      ]
+    },
+    "automatic": {
+      "work_id": "bp-work-2a9b6cd552c64d1020e28ea2",
+      "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/raw4/company_profile_common_core.v1/bp-work-2a9b6cd552c64d1020e28ea2.json",
+      "record_sha256": "ca764bee8aed6b46a925984e800cb6c4349e16262bfd51f5d5a0aeafcd10f3a3",
+      "raw_visible_objects": 23,
+      "visible_metric_instances": 45,
+      "unique_audited_objects": 23,
+      "correct_unique_objects": 23,
+      "unassessed_objects": 0,
+      "core_conditions": {
+        "C1": "supported",
+        "C2": "supported",
+        "C3": "partial_modes_and_business_income_present_but_investment_return_and_rental_fee_mechanisms_not_explained"
+      },
+      "fact_assessments": [
+        {
+          "fact_id": "F-BS-01",
+          "element": "business_structure",
+          "fact_sha256": "0cc284a252e89467b37dbd88b75e9ad3f97a584c083e2661807143b4e21a8148",
+          "verdict": "supported",
+          "reason": "16页施工业2025收入45618057289.39元及79.23%与主要板块解释核对。",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "source_pages": [
+            16
+          ],
+          "metrics_checked": 2,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "N-BS-01",
+          "element": "business_structure",
+          "fact_sha256": "68f871db13de6c272d681fa923ef09f215d6570a13d472d7ded543666808a2be",
+          "verdict": "supported",
+          "reason": "9/11页公司七类经营范围及配套设备、产业金融、新兴业务对应，未误称仅施工。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0005"
+          ],
+          "source_pages": [
+            9,
+            11
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "N-BS-02",
+          "element": "business_structure",
+          "fact_sha256": "1a89914970d42f3a937d22beafb6043b61f9965b14fc1bb500d71ca04b613362",
+          "verdict": "supported",
+          "reason": "9/10/11页各子板块与实施主体对应，没有把经营主体当产权。",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0003",
+            "source-0004",
+            "source-0005"
+          ],
+          "source_pages": [
+            9,
+            10,
+            11
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "F-PS-01",
+          "element": "products_services",
+          "fact_sha256": "89f2b73a29748e47805db0b0703bfa47d0a8c7a6254d6988933a3801722dce75",
+          "verdict": "supported",
+          "reason": "9页目前已承建32项及累计约1053公里原量/限定正确；报期末作本年报披露基准，不推精确历史完成日。",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "source_pages": [
+            9
+          ],
+          "metrics_checked": 2,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "F-PS-02",
+          "element": "products_services",
+          "fact_sha256": "20efe7dc65d990d4650b70fb336d94f5063a7f5c2c9ed75d3f8f2731acb6877d",
+          "verdict": "supported",
+          "reason": "11页全资隧道装备的生产制造能力两档40/6台及口径核对，非公司实际产量。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_pages": [
+            11
+          ],
+          "metrics_checked": 2,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "N-PS-01",
+          "element": "products_services",
+          "fact_sha256": "fe2d7acc47795a459353dfa302a26266b158bebd5c0185c2d5386db336e7dd11",
+          "verdict": "supported",
+          "reason": "9/10页地下地上工程、工艺及管线施工范围对应。",
+          "evidence_ids": [
+            "source-0002",
+            "source-0003"
+          ],
+          "source_pages": [
+            9,
+            10
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "N-PS-02",
+          "element": "products_services",
+          "fact_sha256": "3f806d68fe8b35bdab15186eb89670eb62cf5b1c5a9e6ae3e4c78047fd77e7e7",
+          "verdict": "supported",
+          "reason": "10/11页设计领域、数字产品/服务、设备及融资保理和资质对应，保各关系。",
+          "evidence_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "source_pages": [
+            10,
+            11
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "F-RM-01",
+          "element": "revenue_model",
+          "fact_sha256": "d26e27ed47293811f09d4e052115f86379c43081672fb6b3960181a2994e70ed",
+          "verdict": "supported",
+          "reason": "14页新签订单1030.41亿元及0.02%直接对应，不等同确认收入。",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "source_pages": [
+            14
+          ],
+          "metrics_checked": 2,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "N-RM-01",
+          "element": "revenue_model",
+          "fact_sha256": "35fce2edab78b8d0fad294dd5e1186b0babfa2070a527e40fc7496f1983718e2",
+          "verdict": "supported",
+          "reason": "12页工程总承包含设计采购、施工总承包仅施工且设计采购属业主，首读已正确，不能记成复核检出旧E1。",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "source_pages": [
+            12
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "N-RM-02",
+          "element": "revenue_model",
+          "fact_sha256": "aa6a67af725949bfea16f1a7c7a8d28e89e37bdd167241c9faeddf005b86cd41",
+          "verdict": "supported",
+          "reason": "首读仅引12页PPP条款却外推PPP/BOT责任且缺11页模式引证；自动补11页并只将项目筹建经营责任归PPP后成立。",
+          "evidence_ids": [
+            "source-0005",
+            "source-0008"
+          ],
+          "source_pages": [
+            11,
+            12
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "F-SM-02",
+          "element": "scale_and_mix",
+          "fact_sha256": "a8592ddda51d535547d616a39a9f00b24d5c49ac6783b730c17129042e47a5bb",
+          "verdict": "supported",
+          "reason": "15页年末总资产181804244902.78元、归母净资产40953058353.76元核对。",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "source_pages": [
+            15
+          ],
+          "metrics_checked": 2,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "F-SM-03",
+          "element": "scale_and_mix",
+          "fact_sha256": "018b582a71616c502723bca8db8d70fa334ba4743623a37c8680a228bd58e383",
+          "verdict": "faithful_uncertainty_limited",
+          "reason": "16页2025八行业金额及占比16指标逐行核对；模型fact-scope限用保留，各metric自己的行业行名称保留。",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "source_pages": [
+            16
+          ],
+          "metrics_checked": 16,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "N-SM-01",
+          "element": "scale_and_mix",
+          "fact_sha256": "28ef8e494bdc1b1ce2a44f951f91457a2ca06cee5bffa5acf4eeb6e23a0ded72",
+          "verdict": "supported",
+          "reason": "16/17页施工收入主导、其他权重较小及成本收入变化对应。",
+          "evidence_ids": [
+            "source-0013",
+            "source-0014"
+          ],
+          "source_pages": [
+            16,
+            17
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "F-OI-02",
+          "element": "operations_and_inputs",
+          "fact_sha256": "2cd13df4a85edbe701669478c25191e2e2b6c2a353fcd768119e1241007a2cc2",
+          "verdict": "supported",
+          "reason": "原文11页近年来项目58项被首读改为2025-12-31存量，首读期间过度确定；自动恢复近年来及原主体。",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "source_pages": [
+            11
+          ],
+          "metrics_checked": 1,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-OI-01",
+          "element": "operations_and_inputs",
+          "fact_sha256": "5e446d8ea644cad5d1e161da7e5235c5adb7f529a9cb208502bbb617cb2412be",
+          "verdict": "faithful_uncertainty_limited",
+          "reason": "18页行业成本构成、12页盾构模式及13页管理行动对应；模型复合scope限用保留。",
+          "evidence_ids": [
+            "source-0015",
+            "source-0008",
+            "source-0009"
+          ],
+          "source_pages": [
+            12,
+            13,
+            18
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "F-CC-01",
+          "element": "customers_channels_markets",
+          "fact_sha256": "64a1166f6ee6d44ae994f44ffcb3fbee9aeb55942f376e2a3a75744fc5484465",
+          "verdict": "supported",
+          "reason": "14页中标辉县至卫辉高速64.9亿元核对，非确认收入。",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "source_pages": [
+            14
+          ],
+          "metrics_checked": 1,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "N-CC-01",
+          "element": "customers_channels_markets",
+          "fact_sha256": "300fb7ff5823a122ae9e3cd165615c14fd2a080b509c0d645f1cc90b77a0b696",
+          "verdict": "supported",
+          "reason": "14页原为公用事业局全工程基本竣工证书，首读省基本增强资格；自动完整恢复并保各地节点，成立。",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "source_pages": [
+            14
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": false
+        },
+        {
+          "fact_id": "N-CC-02",
+          "element": "customers_channels_markets",
+          "fact_sha256": "1e24975497a4d48347d00fd608fffb5614494d3ddf9c5215f244d1a701b974e5",
+          "verdict": "supported",
+          "reason": "11/12页投标签约客户、租赁地域/产业链与保理客户范围；选定范围无客户集中度、无其地区收入明细，保范围。",
+          "evidence_ids": [
+            "source-0008",
+            "source-0005"
+          ],
+          "source_pages": [
+            11,
+            12
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "F-OD-01",
+          "element": "operating_drivers",
+          "fact_sha256": "9ffe325a30d6ae33be08aa912e0aadfa39d0abe22e7e9b376c76a6784a394485",
+          "verdict": "supported",
+          "reason": "16页七个费用/现金流本期值及变动率14指标逐项核对，投资现金流负值及各方向保留。",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "source_pages": [
+            16
+          ],
+          "metrics_checked": 14,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "N-OD-01",
+          "element": "operating_drivers",
+          "fact_sha256": "b887a1a5a16be2fff6a621f0bb33b830755237d8f63641498ba57bb1b1336524",
+          "verdict": "supported",
+          "reason": "14/16页市场背景及收入、费用、现金流变动原因逐条核对。",
+          "evidence_ids": [
+            "source-0010",
+            "source-0013"
+          ],
+          "source_pages": [
+            14,
+            16
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "F-MC-01",
+          "element": "material_changes",
+          "fact_sha256": "234dacf36c084b33c4c27d1668682d4e88c3383069fcb2c1770642e31c289904",
+          "verdict": "supported",
+          "reason": "14页10亿元认购及50亿元/165亿元发行已完成，金额单位及状态核对。",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "source_pages": [
+            14
+          ],
+          "metrics_checked": 3,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "N-MC-01",
+          "element": "material_changes",
+          "fact_sha256": "661a1ee3dfe84e1476397ba288a848bb74c7d1a2b536743e7e855967cc24730c",
+          "verdict": "supported",
+          "reason": "13/16/19页保各披露项目不适用标记，未改写成未发生全部经济事件。",
+          "evidence_ids": [
+            "source-0009",
+            "source-0013",
+            "source-0016"
+          ],
+          "source_pages": [
+            13,
+            16,
+            19
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        },
+        {
+          "fact_id": "N-MC-02",
+          "element": "material_changes",
+          "fact_sha256": "2f33f74509bfa88e42fd782eb7599d0f7ca7d2dcdbcf6005fe6bb8487172a92e",
+          "verdict": "supported",
+          "reason": "14页REITs受理阶段、设立公司及数智盾构应用各状态、目的保留，未将受理说成发行。",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "source_pages": [
+            14
+          ],
+          "metrics_checked": 0,
+          "incorrect_metric_indices": [],
+          "source_judgment_reused_by_exact_fact_hash": true
+        }
+      ]
+    }
+  },
+  "targets": {
+    "E1": {
+      "result": "first_and_terminal_boundary_correct",
+      "source_page12_in_packet": true,
+      "originally_bad_assertion_emitted": false,
+      "model_detection_of_original_error": false,
+      "first_fact_id": "N-RM-01",
+      "terminal_fact_id": "N-RM-01",
+      "actual_distinct_review_corrections": [
+        "PPP-specific responsibility not extended to BOT",
+        "近年来58项 not exact year-end stock",
+        "基本竣工证书 qualification retained"
+      ]
+    }
+  },
+  "use_review_recommendation": {
+    "source_work_id": "bp-work-2a9b6cd552c64d1020e28ea2",
+    "source_record_sha256": "ca764bee8aed6b46a925984e800cb6c4349e16262bfd51f5d5a0aeafcd10f3a3",
+    "decisions": [
+      {
+        "fact_id": "F-BS-01",
+        "fact_sha256": "0cc284a252e89467b37dbd88b75e9ad3f97a584c083e2661807143b4e21a8148",
+        "evidence_ids": [
+          "source-0013"
+        ],
+        "disposition": "source_checked",
+        "reason": "16页施工业2025收入45618057289.39元及79.23%与主要板块解释核对。"
+      },
+      {
+        "fact_id": "N-BS-01",
+        "fact_sha256": "68f871db13de6c272d681fa923ef09f215d6570a13d472d7ded543666808a2be",
+        "evidence_ids": [
+          "source-0001",
+          "source-0005"
+        ],
+        "disposition": "source_checked",
+        "reason": "9/11页公司七类经营范围及配套设备、产业金融、新兴业务对应，未误称仅施工。"
+      },
+      {
+        "fact_id": "N-BS-02",
+        "fact_sha256": "1a89914970d42f3a937d22beafb6043b61f9965b14fc1bb500d71ca04b613362",
+        "evidence_ids": [
+          "source-0001",
+          "source-0002",
+          "source-0003",
+          "source-0004",
+          "source-0005"
+        ],
+        "disposition": "source_checked",
+        "reason": "9/10/11页各子板块与实施主体对应，没有把经营主体当产权。"
+      },
+      {
+        "fact_id": "F-PS-01",
+        "fact_sha256": "89f2b73a29748e47805db0b0703bfa47d0a8c7a6254d6988933a3801722dce75",
+        "evidence_ids": [
+          "source-0002"
+        ],
+        "disposition": "source_checked",
+        "reason": "9页目前已承建32项及累计约1053公里原量/限定正确；报期末作本年报披露基准，不推精确历史完成日。"
+      },
+      {
+        "fact_id": "F-PS-02",
+        "fact_sha256": "20efe7dc65d990d4650b70fb336d94f5063a7f5c2c9ed75d3f8f2731acb6877d",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "disposition": "source_checked",
+        "reason": "11页全资隧道装备的生产制造能力两档40/6台及口径核对，非公司实际产量。"
+      },
+      {
+        "fact_id": "N-PS-01",
+        "fact_sha256": "fe2d7acc47795a459353dfa302a26266b158bebd5c0185c2d5386db336e7dd11",
+        "evidence_ids": [
+          "source-0002",
+          "source-0003"
+        ],
+        "disposition": "source_checked",
+        "reason": "9/10页地下地上工程、工艺及管线施工范围对应。"
+      },
+      {
+        "fact_id": "N-PS-02",
+        "fact_sha256": "3f806d68fe8b35bdab15186eb89670eb62cf5b1c5a9e6ae3e4c78047fd77e7e7",
+        "evidence_ids": [
+          "source-0004",
+          "source-0005"
+        ],
+        "disposition": "source_checked",
+        "reason": "10/11页设计领域、数字产品/服务、设备及融资保理和资质对应，保各关系。"
+      },
+      {
+        "fact_id": "F-RM-01",
+        "fact_sha256": "d26e27ed47293811f09d4e052115f86379c43081672fb6b3960181a2994e70ed",
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "disposition": "source_checked",
+        "reason": "14页新签订单1030.41亿元及0.02%直接对应，不等同确认收入。"
+      },
+      {
+        "fact_id": "N-RM-01",
+        "fact_sha256": "35fce2edab78b8d0fad294dd5e1186b0babfa2070a527e40fc7496f1983718e2",
+        "evidence_ids": [
+          "source-0007"
+        ],
+        "disposition": "source_checked",
+        "reason": "12页工程总承包含设计采购、施工总承包仅施工且设计采购属业主，首读已正确，不能记成复核检出旧E1。"
+      },
+      {
+        "fact_id": "N-RM-02",
+        "fact_sha256": "aa6a67af725949bfea16f1a7c7a8d28e89e37bdd167241c9faeddf005b86cd41",
+        "evidence_ids": [
+          "source-0005",
+          "source-0008"
+        ],
+        "disposition": "source_checked",
+        "reason": "首读仅引12页PPP条款却外推PPP/BOT责任且缺11页模式引证；自动补11页并只将项目筹建经营责任归PPP后成立。"
+      },
+      {
+        "fact_id": "F-SM-02",
+        "fact_sha256": "a8592ddda51d535547d616a39a9f00b24d5c49ac6783b730c17129042e47a5bb",
+        "evidence_ids": [
+          "source-0012"
+        ],
+        "disposition": "source_checked",
+        "reason": "15页年末总资产181804244902.78元、归母净资产40953058353.76元核对。"
+      },
+      {
+        "fact_id": "F-SM-03",
+        "fact_sha256": "018b582a71616c502723bca8db8d70fa334ba4743623a37c8680a228bd58e383",
+        "evidence_ids": [
+          "source-0013"
+        ],
+        "disposition": "source_checked",
+        "reason": "16页2025八行业金额及占比16指标逐行核对；模型fact-scope限用保留，各metric自己的行业行名称保留。"
+      },
+      {
+        "fact_id": "N-SM-01",
+        "fact_sha256": "28ef8e494bdc1b1ce2a44f951f91457a2ca06cee5bffa5acf4eeb6e23a0ded72",
+        "evidence_ids": [
+          "source-0013",
+          "source-0014"
+        ],
+        "disposition": "source_checked",
+        "reason": "16/17页施工收入主导、其他权重较小及成本收入变化对应。"
+      },
+      {
+        "fact_id": "F-OI-02",
+        "fact_sha256": "2cd13df4a85edbe701669478c25191e2e2b6c2a353fcd768119e1241007a2cc2",
+        "evidence_ids": [
+          "source-0005"
+        ],
+        "disposition": "source_checked",
+        "reason": "原文11页近年来项目58项被首读改为2025-12-31存量，首读期间过度确定；自动恢复近年来及原主体。"
+      },
+      {
+        "fact_id": "N-OI-01",
+        "fact_sha256": "5e446d8ea644cad5d1e161da7e5235c5adb7f529a9cb208502bbb617cb2412be",
+        "evidence_ids": [
+          "source-0015",
+          "source-0008",
+          "source-0009"
+        ],
+        "disposition": "source_checked",
+        "reason": "18页行业成本构成、12页盾构模式及13页管理行动对应；模型复合scope限用保留。"
+      },
+      {
+        "fact_id": "F-CC-01",
+        "fact_sha256": "64a1166f6ee6d44ae994f44ffcb3fbee9aeb55942f376e2a3a75744fc5484465",
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "disposition": "source_checked",
+        "reason": "14页中标辉县至卫辉高速64.9亿元核对，非确认收入。"
+      },
+      {
+        "fact_id": "N-CC-01",
+        "fact_sha256": "300fb7ff5823a122ae9e3cd165615c14fd2a080b509c0d645f1cc90b77a0b696",
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "disposition": "source_checked",
+        "reason": "14页原为公用事业局全工程基本竣工证书，首读省基本增强资格；自动完整恢复并保各地节点，成立。"
+      },
+      {
+        "fact_id": "N-CC-02",
+        "fact_sha256": "1e24975497a4d48347d00fd608fffb5614494d3ddf9c5215f244d1a701b974e5",
+        "evidence_ids": [
+          "source-0008",
+          "source-0005"
+        ],
+        "disposition": "source_checked",
+        "reason": "11/12页投标签约客户、租赁地域/产业链与保理客户范围；选定范围无客户集中度、无其地区收入明细，保范围。"
+      },
+      {
+        "fact_id": "F-OD-01",
+        "fact_sha256": "9ffe325a30d6ae33be08aa912e0aadfa39d0abe22e7e9b376c76a6784a394485",
+        "evidence_ids": [
+          "source-0013"
+        ],
+        "disposition": "source_checked",
+        "reason": "16页七个费用/现金流本期值及变动率14指标逐项核对，投资现金流负值及各方向保留。"
+      },
+      {
+        "fact_id": "N-OD-01",
+        "fact_sha256": "b887a1a5a16be2fff6a621f0bb33b830755237d8f63641498ba57bb1b1336524",
+        "evidence_ids": [
+          "source-0010",
+          "source-0013"
+        ],
+        "disposition": "source_checked",
+        "reason": "14/16页市场背景及收入、费用、现金流变动原因逐条核对。"
+      },
+      {
+        "fact_id": "F-MC-01",
+        "fact_sha256": "234dacf36c084b33c4c27d1668682d4e88c3383069fcb2c1770642e31c289904",
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "disposition": "source_checked",
+        "reason": "14页10亿元认购及50亿元/165亿元发行已完成，金额单位及状态核对。"
+      },
+      {
+        "fact_id": "N-MC-01",
+        "fact_sha256": "661a1ee3dfe84e1476397ba288a848bb74c7d1a2b536743e7e855967cc24730c",
+        "evidence_ids": [
+          "source-0009",
+          "source-0013",
+          "source-0016"
+        ],
+        "disposition": "source_checked",
+        "reason": "13/16/19页保各披露项目不适用标记，未改写成未发生全部经济事件。"
+      },
+      {
+        "fact_id": "N-MC-02",
+        "fact_sha256": "2f33f74509bfa88e42fd782eb7599d0f7ca7d2dcdbcf6005fe6bb8487172a92e",
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "disposition": "source_checked",
+        "reason": "14页REITs受理阶段、设立公司及数智盾构应用各状态、目的保留，未将受理说成发行。"
+      }
+    ]
+  },
+  "authority": "source judgments only; no original record/model review/code/data writes or new model requests"
+}

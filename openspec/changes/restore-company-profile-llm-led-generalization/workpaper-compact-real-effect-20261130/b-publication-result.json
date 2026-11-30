@@ -1,0 +1,96 @@
+{
+  "task": "6.GH",
+  "state": "published",
+  "approval_sha256": "68cfa7a88ee22f756dc3cfac98d215d59e4e5c476b19005f65ec25b48c868d76",
+  "publisher_sha256": "ddae79ab662050275cd9ffc602202ab5d17328b2764b4b011df361318a3fe8ed",
+  "model_calls": 0,
+  "old544_files_unchanged": true,
+  "original_run_unchanged": true,
+  "deployed_HTTP": "A_decision_pending",
+  "companies": [
+    {
+      "instrument_id": "601688.SH",
+      "first_work_id": "bp-work-208759215fed1989b6cdf8a1",
+      "safe_work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+      "profile_sha256": "2f24b02b4481d798867963f52ee8cc2fce4bcb4202c0daaed0dbe1d8cf6f3da0",
+      "visible_facts": 26,
+      "visible_metrics": 51,
+      "exact_previous_links": true,
+      "local_query_export_fresh_equal": true
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "first_work_id": "bp-work-e1113cc7233870682be21dbf",
+      "safe_work_id": "bp-work-ea210c518cc31f445e5faaf6",
+      "profile_sha256": "33b94329a57d9f2ee526909565dcdf59c524fd3e375058cd13d9d56d54384aaa",
+      "visible_facts": 16,
+      "visible_metrics": 26,
+      "exact_previous_links": true,
+      "local_query_export_fresh_equal": true
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "first_work_id": "bp-work-4959688f6dfaf12bae39fc48",
+      "safe_work_id": "bp-work-8a09ce7a58df50b8215740f2",
+      "profile_sha256": "9ffddfb3972217204772269fce89cb787ff429ad80e3c547ebeb5a26f5c8225d",
+      "visible_facts": 37,
+      "visible_metrics": 33,
+      "exact_previous_links": true,
+      "local_query_export_fresh_equal": true
+    },
+    {
+      "instrument_id": "600820.SH",
+      "first_work_id": "bp-work-53b938fb48e28383db489f25",
+      "safe_work_id": "bp-work-09b44ff5d5ddebe6aae560be",
+      "profile_sha256": "02571cc3379f1f706602b62a389a9cf3a4be14daabd27ea36ff22620863c7a4e",
+      "visible_facts": 23,
+      "visible_metrics": 45,
+      "exact_previous_links": true,
+      "local_query_export_fresh_equal": true
+    }
+  ],
+  "appended": [
+    {
+      "work_id": "bp-work-208759215fed1989b6cdf8a1",
+      "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-208759215fed1989b6cdf8a1.json",
+      "sha256": "2156196536a3777fa0e4437ee6548e765d3ea2315d245fb5eea5bc35ecf11e78"
+    },
+    {
+      "work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+      "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-ce36c5691f1fa668ef4b304e.json",
+      "sha256": "cfcc5196a30a8af7b301773fe7a889dd6a8d6504de5a358268b9104fd138c768"
+    },
+    {
+      "work_id": "bp-work-e1113cc7233870682be21dbf",
+      "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-e1113cc7233870682be21dbf.json",
+      "sha256": "2c031a00828a9c645e22f528589fa0f994cf15d0680e64b63c637e896edd4f9c"
+    },
+    {
+      "work_id": "bp-work-ea210c518cc31f445e5faaf6",
+      "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-ea210c518cc31f445e5faaf6.json",
+      "sha256": "623af5af22a14b13645e3a03f201b8a73ee344be576a00fb5cc03008a351610d"
+    },
+    {
+      "work_id": "bp-work-4959688f6dfaf12bae39fc48",
+      "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-4959688f6dfaf12bae39fc48.json",
+      "sha256": "fdd7aa39d66d3135713b88f73ff734d8a8c71e757ab3b6fce8170d544e57c961"
+    },
+    {
+      "work_id": "bp-work-8a09ce7a58df50b8215740f2",
+      "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-8a09ce7a58df50b8215740f2.json",
+      "sha256": "c397f99a7453441fffcaab8c679cd8914442d71a9a1e9d8ed2ba01a530137b80"
+    },
+    {
+      "work_id": "bp-work-53b938fb48e28383db489f25",
+      "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-53b938fb48e28383db489f25.json",
+      "sha256": "aa56d9319b76d0f079a7077273f609652abaacdb4993ba83acffea0ea3319d04"
+    },
+    {
+      "work_id": "bp-work-09b44ff5d5ddebe6aae560be",
+      "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-09b44ff5d5ddebe6aae560be.json",
+      "sha256": "804811af4ab5356196e83361b6daec4c0c7b0f8c0f692be8c3a742dc200f6e15"
+    }
+  ],
+  "service_restart": false,
+  "model_metadata_removed": false
+}

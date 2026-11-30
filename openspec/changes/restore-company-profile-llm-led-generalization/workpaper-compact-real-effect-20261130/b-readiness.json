@@ -1,0 +1,75 @@
+{
+  "task": "6.GH",
+  "role": "B",
+  "state": "offline_ready_for_A_freeze_and_network_start",
+  "sample_type": "four_seen_company_developer_calibration_not_GF_GA_or_S2",
+  "companies": ["601688.SH", "000750.SZ", "000058.SZ", "600820.SH"],
+  "new_real_model_calls": 0,
+  "model_clients_constructed_during_preparation": 0,
+  "main_research_writes": 0,
+  "service_restart": false,
+  "configuration_changed_by_B": false,
+  "business_source_changed_by_B": false,
+  "commit_or_push_by_B": false,
+  "operator_sha256": "ad736eb66e68529ac415245cc160d4b06002639a68b31d5274c86349eac3a4e2",
+  "adapter_test_sha256": "c7af54db2005d52d488bf1a7cc2b0a5093cb460083160494a0cb494432d2461c",
+  "plan_sha256": "80a52383320ea2d61cd3be322ea988a5df366d8d9aad4840d60eaf998d98b90b",
+  "runtime_bundle_sha256": "0f077d64d00d0330de797699fd03217da4c59a340541aee8198e264e414788e6",
+  "source_freeze_sha256": "a6cfe0d22fd8c6bcced26dffbadb5e6794b681b1c17231e753726b3a8859defa",
+  "identity": {
+    "prompt": "company_profile_workpaper.2026-11-30.compact-core.v23",
+    "review": "company_profile_workpaper_review.v17.context-evidence",
+    "business_role": "source_business_roles.v3.independent-narratives"
+  },
+  "knowledge_cutoff": "2026-11-25",
+  "cutoff_limitation": "Explicitly retained from original FN frontier and both TaskService phases; not a Nov30 latest-available claim.",
+  "cached_physical_pages": {"601688.SH": 384, "000750.SZ": 317, "000058.SZ": 221, "600820.SH": 239},
+  "source_preparation": "Exact official metadata/PDF hashes/existing native parser caches only; no old navigation, workpapers or reviews loaded as model answers.",
+  "source_reference_contract": "Only a-source-freeze.json references path/hash index is consumed mechanically. Original GF reference JSON is never parsed by the adapter and never sent to the model.",
+  "shared_execution": {
+    "dispatcher": "original GA run, concurrency4; no GF first-four-strata gate",
+    "phases": "original FY shared_phases/run_company -> FN original_phases -> execute_published_task/TaskService",
+    "budget": "one original client, physical ledger and absolute deadline per stock across first_read and review_batch",
+    "disk_plan": "Original review-plan.json is atomically saved, read back, equality checked, and the original passed dictionary updated from disk before the second execute_published_task constructs its new service instance.",
+    "labels": "Group marker/progress/final receipt labels adapted to 6.GH/four; FY company allowance and FN request/reason prefixes retained only as historical helper provenance.",
+    "runtime_root": "A supplies a fresh empty direct QuoteBak mktemp company-profile-6gh-b-* root; plan bytes never change to inject it."
+  },
+  "limits": {
+    "company_seconds": 6000, "company_tokens": 1000000, "company_physical": 10,
+    "company_recoveries": 3, "per_logical_recovery": 1, "company_priced_cny": "10",
+    "review_physical_seconds": 1200, "logical_seconds": 2450, "flash_physical_seconds": 600,
+    "extract_output_tokens": 12000, "concurrency": 4,
+    "group_seconds": 7200, "group_tokens": 4000000, "group_physical": 40, "group_priced_cny": "40",
+    "fees_without_reliable_prices": "unknown"
+  },
+  "verification": {
+    "reused_GG_B_checks": 136,
+    "reused_GG_A_challenges": 2,
+    "GG_exact_source_hashes": "passed",
+    "GG_tests_repeated": 0,
+    "new_adapter_checks_passed": 13,
+    "new_adapter_checks_seconds": 24.01,
+    "new_adapter_checks_junit_seconds": 23.848,
+    "command": "source /home/python/Quote/scripts/quote_dev_env.sh\n/home/python/miniconda3/envs/Quote/bin/python -m pytest openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/b-offline-check.py -q --tb=short --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6gh-b-tYjrk8R8/pytest --junitxml=/home/python/Quote/data/QuoteBak/company-profile-6gh-b-tYjrk8R8/tests.xml -o cache_dir=/home/python/Quote/data/QuoteBak/company-profile-6gh-b-tYjrk8R8/cache",
+    "coverage": "Exact identity/profile/timeout/limit/scope, bad authority/fifth stock/limit and runtime/PDF/cache/plan/reference drift rejection, no parsing of A reference semantics, review-plan disk roundtrip, reused four-company dispatcher and repeat rejection.",
+    "actual_A_source_index_and_runtime_guard": "passed_without_model_or_group_marker",
+    "git_diff_check": "passed",
+    "initial_checks": "First pytest invocation disabled cacheprovider while repository required cache_dir, so no tests ran. First effective run had12 passes/1 test-only wrong v3 name; corrected to the actual constant before final13-pass run. No application behavior changed.",
+    "openspec_metadata": "Read active spec-driven change, pending6.GH tasks. OpenSpec CLI default telemetry attempted DNS and failed EAI_AGAIN before opt-out; subsequent metadata command used OPENSPEC_TELEMETRY=0. No supplier/client/model was contacted by B."
+  },
+  "protected": {"research_companies": 99, "research_files": 544, "original_GF_files": 404, "hash_checks": "passed", "old_scores_changed": false},
+  "review": {
+    "remaining_blockers_for_offline_handoff": [],
+    "material_adapter_corrections": ["Removed fixed20/504/version hard bindings through local parameters.", "Removed GF first-wave gating; direct four dispatch uses the original GA scheduler.", "A source index hashes original reference paths, without copying reference files.", "Original saved review plan is actually read from disk before the new service call."],
+    "publication_pending": "No main-root write until A independent audit. Exact reads.py publication successor lineage and v17 deployment compatibility must be checked on actual accepted output; do not delete metadata or restart the service silently."
+  },
+  "cleanup": {
+    "predevelopment": "No ended own GG/GF root remained; active A root preserved. Removed one empty accidental duplicate B mktemp directory.",
+    "root": "/home/python/Quote/data/QuoteBak/company-profile-6gh-b-tYjrk8R8",
+    "temporary_files": 233,
+    "temporary_file_bytes": 65152,
+    "state": "removed_and_absence_verified; only_A_active_root_remains",
+    "retained": "Single persistent operator/manifest/plan/baseline/checks/readiness; official PDFs/effective caches/original GF artifacts/current99 unchanged."
+  },
+  "efficiency": {"B_active_development_minutes": "approximately30; not precise active-time telemetry", "formal_retries": 0, "semantic_improvement": "not_measured"}
+}

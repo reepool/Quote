@@ -1,0 +1,8 @@
+{
+  "task": "6.GH",
+  "state": "failed",
+  "error_type": "FileNotFoundError",
+  "error": "[Errno 2] No such file or directory: 'openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-publication-approval.json'",
+  "publication_may_be_partial": false,
+  "automatic_retry": false
+}
