@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-11-30 [6.GG离线改进与约束减负完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-constraint-simplification-20261130/result.md)，不是新验收：18组通用要求分6硬/8语义/4指导，字段/if不混为必填条件。新v23/v17正文四阶段指令减49.1%、Schema保持，两保存响应局部消费/未知坏hash等负例及原TaskService接续成立，原99股544文件保持。工程回放不证明模型召回/准确率提升，不回算GF14/20、85%或99.48%。0新真实运行，后续只检验实际策略变化，不重复原样正式组或增加信息齐全门槛。
+
 2026-11-30 [6.GF正式20已评估完成、结论不通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution-result.md)：20一次入口，18完整/2合同不完整；完整链386/388＝99.48%达99%，自动可用14/20（距首18/终19差4/5）、正式核心51/60＝85%（距95差6条件）。末段全部可见428/430＝99.53%、内容核心57/60只作范围说明，两失败链按预冻记0，不用A保护回算。首读411/431＝95.36%诊断；纯补充157/153总体全查，不凑400。97物理/3703834账本/1 Schema恢复/4905.108业务秒/unknown费用，在已批限内，0热修/额外窗/换样。原writer20安全稿交99股API，478内容538指标、原79/504及运行404实物不改；真实HTTP/局部三读通过。到数结束、不再确认组/21/100/生产；已明确三类根因及后续最小修复方向，清理和Git同卡收口。
 
 2026-11-30用户已批准[6.GE固定20一次正式验收，6.GF执行接续](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-v3-prospective-acceptance-card.md)。名单/公开源/既有DeepSeek与Scorpio-Grok high、原95%/99%/18/19和一次有限资源/停止均沿已批卡，先全20独立参考及代码/预算freeze再发，四类并行读源、首波四类完整后余16。旧GA/S2及原79研究504保护，不再逐股请批、不追加窗/第21/第二组/100/生产；真实实际/独审和清理在同卡交付，不以批准或文档勾选当正式成绩。

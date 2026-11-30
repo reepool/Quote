@@ -1,0 +1,75 @@
+{
+  "task": "6.GG",
+  "date": "2026-11-30",
+  "mode": "offline_saved_responses_and_scripted_transport",
+  "business_model_calls": 0,
+  "changed_research_records": 0,
+  "old_GF_scores_changed": false,
+  "source_hashes": {
+    "research/company_profile/workpaper.py": "57256e8309e47e24f6c6ba6f13981eebcea9b8461cedc7df016d200586767461",
+    "research/company_profile/workpaper_llm.py": "26844e6735e8b2531cc941bff3df64e43c92cd1757a6eb8ba373f43ce430a063",
+    "research/company_profile/workpaper_review.py": "2dbff08ee004a71b6efab82d7946f93835a8496e2321569ae7825a22f13a4f8f",
+    "research/company_profile/workpaper_delivery.py": "e29711dc907a1e9c0a384e56bbf64193bad26fa72a087ed8f7c468e4a32d7c3c",
+    "research/company_profile/runtime.py": "206d718cbaa8c483aad1666a7f546bc1fe2a8a45731a5b39011ecd7a1db0e54e",
+    "tests/unit/test_research/test_company_profile_constraint_simplification.py": "c55f3ae259ed3ecfad672ffc1a7f649d625d993f85f358963c552356971b3ebc"
+  },
+  "B_reported_checks": [
+    {
+      "passed": 18,
+      "seconds": 11.47,
+      "command_base": "/home/python/miniconda3/envs/Quote/bin/python -m pytest tests/unit/test_research/test_company_profile_constraint_simplification.py -q -s --tb=short",
+      "history_note": "The file had 18 cases at execution; the TaskService case was added later. To reproduce just these cases on final source, add -k 'not test_original_task_first_read_saved_plan_fresh_service_review_batch'."
+    },
+    {
+      "passed": 1,
+      "seconds": 60.21,
+      "command_base": "/home/python/miniconda3/envs/Quote/bin/python -m pytest tests/unit/test_research/test_company_profile_constraint_simplification.py::test_original_task_first_read_saved_plan_fresh_service_review_batch -q --tb=short",
+      "behavior": "original TaskService first_read, disk-loaded plan, new service review_batch, query/export/fresh equality, no send on repeated consumption"
+    },
+    {
+      "passed": 117,
+      "seconds": 82.54,
+      "command_base": "/home/python/miniconda3/envs/Quote/bin/python -m pytest tests/unit/test_research/test_company_profile_independent_core_policy.py::test_gateway_task_service_writer_query_export_fresh_nonempty tests/unit/test_research/test_company_profile_model_subject_limits.py tests/unit/test_research/test_company_profile_review_metric_limits.py tests/unit/test_research/test_company_profile_qualitative_core_policy.py tests/unit/test_research/test_company_profile_business_role_review_policy.py -q --tb=short"
+    }
+  ],
+  "test_environment": "source scripts/quote_dev_env.sh; --basetemp under a fresh QuoteBak task root; original B temporary root removed after checks",
+  "B_captured_instruction_characters": {
+    "extraction": [16704, 6221],
+    "review": [17958, 9342],
+    "repair": [10433, 6040],
+    "final": [8880, 5853]
+  },
+  "schema_instruction_characters_unchanged": [7112, 3083, 4682, 923],
+  "A_review": {
+    "verdict": "finite_pass_for_implementation_not_formal_semantic_acceptance",
+    "blocking_findings_remaining": [],
+    "resolved_direct_callers": ["runtime review-policy allowlists", "delivery subject-limit evidence binding"],
+    "source_case_judgments": [
+      "600977 original hash is exact; additional same-packet context caused equality-only rejection; narrative/metric limits remain independent",
+      "000069 minor scope note is unresolved, not an economic fact or repair target; original scope limitations remain"
+    ],
+    "new_semantic_accuracy_or_recall": "not_measured"
+  },
+  "A_actual_challenge": {
+    "command_base": "/home/python/miniconda3/envs/Quote/bin/python -m pytest tests/unit/test_research/test_company_profile_constraint_simplification.py::test_actual_gateway_four_stage_contract_and_legacy_identity -q -s --tb=short",
+    "passed": 2,
+    "seconds": 6.22,
+    "overlaps_B_direct_checks": true,
+    "receipt": "a-wire-challenge.log",
+    "observed_instruction_counts_match_B": true,
+    "schema_unchanged": true,
+    "GF_and_research_module_fixture_hash_checks": "passed"
+  },
+  "A_research_protection": {"companies": 99, "files": 544, "sha256_check": "passed"},
+  "A_static_checks": {"openspec_strict": "passed", "git_diff_check": "passed"},
+  "after_source_footprint_five_modules": {"lines": 4505, "if_nodes": 503, "raise_sites": 160},
+  "cleanup": {
+    "B_files_removed": 77,
+    "B_logical_bytes_removed": 6607224,
+    "A_cleanup": "complete_after_isolated_documentation_staging",
+    "A_files_removed": 16,
+    "A_logical_bytes_removed": 3527904,
+    "A_B_task_roots_remaining": 0,
+    "protected_assets": "official PDF/effective caches, original GF artifacts and audits, current99 research files, pre-existing worktree edits"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "scope": "five source modules; actual GF outgoing wires only; no new model execution",
+  "count_caveat": "fields/schema paths/AST sites are engineering footprint, not independent business conditions; stages share definitions and must not be summed as unique rules",
+  "source_footprint": {
+    "research/company_profile/workpaper.py": {
+      "sha256": "21ede9bf621b566a21082bdd87dd08c4ea5d08b027934818f7abeaf930999174",
+      "lines": 1737,
+      "if_nodes_including_legacy_and_lifecycle": 200,
+      "raise_sites_including_legacy_and_lifecycle": 55,
+      "model_validator_methods_including_persisted_models": 12
+    },
+    "research/company_profile/workpaper_llm.py": {
+      "sha256": "f8cdb4725c0cc12ae1e0181cc805f63f6eb73bb2bafb92c8a5905848455b4e63",
+      "lines": 664,
+      "if_nodes_including_legacy_and_lifecycle": 56,
+      "raise_sites_including_legacy_and_lifecycle": 42,
+      "model_validator_methods_including_persisted_models": 0
+    },
+    "research/company_profile/workpaper_review.py": {
+      "sha256": "12185199c2d926ec57891154f93bb4a4388bf0ab9191941caa524b03158244d2",
+      "lines": 1383,
+      "if_nodes_including_legacy_and_lifecycle": 175,
+      "raise_sites_including_legacy_and_lifecycle": 51,
+      "model_validator_methods_including_persisted_models": 0
+    },
+    "research/company_profile/workpaper_metric_format.py": {
+      "sha256": "cbec8943722bfa05c4bf88a770f1cddba64225fbf2d894471be896a93d755df4",
+      "lines": 128,
+      "if_nodes_including_legacy_and_lifecycle": 19,
+      "raise_sites_including_legacy_and_lifecycle": 1,
+      "model_validator_methods_including_persisted_models": 0
+    },
+    "research/company_profile/workpaper_sections.py": {
+      "sha256": "6e00325bb6c5bde12944150206aed3c1c7519ef8e2bd23ea199320a8f0af2c5f",
+      "lines": 411,
+      "if_nodes_including_legacy_and_lifecycle": 39,
+      "raise_sites_including_legacy_and_lifecycle": 9,
+      "model_validator_methods_including_persisted_models": 0
+    }
+  },
+  "actual_gf_stages": {
+    "SectionSelection": {
+      "physical_wires": 20,
+      "instruction_characters_min": 2782,
+      "instruction_characters_max": 2782,
+      "representative": {
+        "path": "execution/000031.SZ/run/wires/001.json",
+        "instruction_characters": 2782,
+        "schema_instruction_characters": 613,
+        "schema": {
+          "root_fields": 4,
+          "root_required": 3,
+          "object_definitions": 1,
+          "property_declarations": 4,
+          "required_declarations": 3,
+          "minLength": 2,
+          "minItems": 1,
+          "enum_options": 0
+        },
+        "legacy_role_blocks": {
+          "[source_business_roles.v1]": 0,
+          "[source_business_roles.v2.qualitative-core]": 0,
+          "[source_business_roles.v3.independent-narratives]": 0
+        }
+      }
+    },
+    "WorkpaperDraftResponse": {
+      "physical_wires": 20,
+      "instruction_characters_min": 16704,
+      "instruction_characters_max": 16704,
+      "representative": {
+        "path": "execution/000031.SZ/run/wires/002.json",
+        "instruction_characters": 16704,
+        "schema_instruction_characters": 7112,
+        "schema": {
+          "root_fields": 5,
+          "root_required": 1,
+          "object_definitions": 8,
+          "property_declarations": 48,
+          "required_declarations": 27,
+          "enum_declarations": 6,
+          "minItems": 2,
+          "minLength": 14,
+          "maxItems": 1,
+          "const": 1,
+          "enum_options": 28
+        },
+        "legacy_role_blocks": {
+          "[source_business_roles.v1]": 1,
+          "[source_business_roles.v2.qualitative-core]": 1,
+          "[source_business_roles.v3.independent-narratives]": 1
+        }
+      }
+    },
+    "WorkpaperSubjectReviewResponse": {
+      "physical_wires": 21,
+      "instruction_characters_min": 17958,
+      "instruction_characters_max": 17958,
+      "representative": {
+        "path": "execution/000031.SZ/run/wires/003.json",
+        "instruction_characters": 17958,
+        "schema_instruction_characters": 3083,
+        "schema": {
+          "root_fields": 2,
+          "root_required": 1,
+          "object_definitions": 4,
+          "property_declarations": 19,
+          "required_declarations": 15,
+          "pattern": 2,
+          "minItems": 2,
+          "const": 4,
+          "enum_declarations": 3,
+          "minLength": 3,
+          "enum_options": 17
+        },
+        "legacy_role_blocks": {
+          "[source_business_roles.v1]": 1,
+          "[source_business_roles.v2.qualitative-core]": 1,
+          "[source_business_roles.v3.independent-narratives]": 1
+        }
+      }
+    },
+    "WorkpaperIndependentRepairResponse": {
+      "physical_wires": 18,
+      "instruction_characters_min": 10433,
+      "instruction_characters_max": 10433,
+      "representative": {
+        "path": "execution/000031.SZ/run/wires/004.json",
+        "instruction_characters": 10433,
+        "schema_instruction_characters": 4682,
+        "schema": {
+          "root_fields": 2,
+          "root_required": 2,
+          "object_definitions": 4,
+          "property_declarations": 27,
+          "required_declarations": 17,
+          "minItems": 2,
+          "minLength": 14,
+          "enum_declarations": 4,
+          "maxItems": 1,
+          "enum_options": 18
+        },
+        "legacy_role_blocks": {
+          "[source_business_roles.v1]": 1,
+          "[source_business_roles.v2.qualitative-core]": 1,
+          "[source_business_roles.v3.independent-narratives]": 1
+        }
+      }
+    },
+    "WorkpaperRepairVerificationResponse": {
+      "physical_wires": 18,
+      "instruction_characters_min": 8880,
+      "instruction_characters_max": 8880,
+      "representative": {
+        "path": "execution/000031.SZ/run/wires/005.json",
+        "instruction_characters": 8880,
+        "schema_instruction_characters": 923,
+        "schema": {
+          "root_fields": 2,
+          "root_required": 2,
+          "object_definitions": 2,
+          "property_declarations": 6,
+          "required_declarations": 6,
+          "minItems": 1,
+          "minLength": 2,
+          "enum_options": 0
+        },
+        "legacy_role_blocks": {
+          "[source_business_roles.v1]": 1,
+          "[source_business_roles.v2.qualitative-core]": 1,
+          "[source_business_roles.v3.independent-narratives]": 1
+        }
+      }
+    }
+  }
+}

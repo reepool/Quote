@@ -1,0 +1,21 @@
+Logging system initialized from config file
+  - Log level: INFO
+  - File logging: True
+  - Console logging: True
+  - Performance monitoring: True
+[INFO][2026-11-30 20:08:07][logging_manager.py:710] - Logging system initialized successfully
+[INFO][2026-11-30 20:08:07][logging_manager.py:391] - [ExchangeMapper.load_mappings] Starting operation
+[INFO][2026-11-30 20:08:07][logging_manager.py:397] - [ExchangeMapper.load_mappings] Operation completed in 0.00s
+[INFO][2026-11-30 20:08:08][aes.py:23] - libssl detected, it will be used for encryption
+[INFO][2026-11-30 20:08:08][tgbot.py:15] - [tgbot] Reading system configuration...
+6GG_CAPTURE {"old": false, "prompt_version": "company_profile_workpaper.2026-11-30.compact-core.v23", "review_version": "company_profile_workpaper_review.v17.context-evidence", "instruction_characters": [6221, 9342, 6040, 5853], "schema_instruction_characters": [7112, 3083, 4682, 923]}
+[32m.[0m6GG_CAPTURE {"old": true, "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22", "review_version": "company_profile_workpaper_review.v16", "instruction_characters": [16704, 17958, 10433, 8880], "schema_instruction_characters": [7112, 3083, 4682, 923]}
+[32m.[0m
+============================= slowest 10 durations =============================
+1.13s teardown tests/unit/test_research/test_company_profile_constraint_simplification.py::test_actual_gateway_four_stage_contract_and_legacy_identity[True]
+1.10s setup    tests/unit/test_research/test_company_profile_constraint_simplification.py::test_actual_gateway_four_stage_contract_and_legacy_identity[False]
+0.68s call     tests/unit/test_research/test_company_profile_constraint_simplification.py::test_actual_gateway_four_stage_contract_and_legacy_identity[True]
+0.39s call     tests/unit/test_research/test_company_profile_constraint_simplification.py::test_actual_gateway_four_stage_contract_and_legacy_identity[False]
+
+(2 durations < 0.005s hidden.  Use -vv to show these durations.)
+[33m[32m2 passed[0m, [33m[1m6 warnings[0m[33m in 6.22s[0m[0m

@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+[6.GG约束评估与共性减负已完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-constraint-simplification-20261130/result.md)：A核97实际wire，归并6硬/8语义/4指导共18组；B原owner新v23/v17已将正文四阶段指令减49.1%、Schema不改，两份保存响应可按已知上下文/未决scope消费，旧身份仍原行为。18直接、1原TaskService两阶段/新实例接续、117兼容通过，A2接点精确独验/99股544文件保护成立。0新真实模型/业务外传；GF失败及现API不改，新语义实效未测，下一应只验证主次和责任/主体是否真的改善，不原样重跑或新增字段门槛。必要证据一套后清本人垃圾及隔离普通Git，不自动20/100/生产。
+
 [6.GF整卡执行与研究交付已结束，正式失败保持](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution-result.md)：准确率完成链99.48%达到，正式核心85%/自动可用14未过；两局部源核合同拒绝影响全链、三主要变现缺口、两唯一源审漏检是下一共性优化依据。原20安全稿已交原API，目录99、批量20及四详情完整一致，旧79/504与首次原404实物保护；0额外调用/热修/服务重启。当前按研究等级使用，不再派同20/同股补金额或供应链卡；下一仅可对已测根因做最小离线改进与有据验证，不自动新20/100/生产。必要证据一套后清本人20运行库/脚本副本/临时数据及隔离Git同卡收口。
 
 当前执行6.GF：用户明确批准[6.GE固定20方案](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-v3-prospective-acceptance-card.md)，A原文全20独立源参考/末端独审，B仅原链新运行根/机械就绪，主线程获准联网环境统一真实发送。沿原预算四并发、首四类完成后余16，不热修/换样/加窗，实际输出和质量/资源给明确裁决，可靠研究稿与API同卡交付及清理，不逐字段请批。GE私有根已清，原79/504/旧分与既有dirty保护，100/生产未授权。

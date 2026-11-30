@@ -2,6 +2,29 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Structured extraction keeps a compact model contract and local review failures
+New processing identities MUST compose only the instructions applicable to their selected workpaper policy and stage. The three substantive business questions, source-bound facts, truthful uncertainty, typed structure, and independent final acceptance of changed repairs remain authoritative. Repeated historical policy explanations MUST NOT become additional mandatory information or duplicate instructions. Main earning roles, operating responsibility and each metric's own source scope remain model semantic judgments, not company-specific deterministic gates.
+
+#### Scenario: An exact review target has a different element hint
+- **WHEN** an initial opinion names a unique existing fact with exact current hash and source support but a different known element hint
+- **THEN** the original review owner may bind the hint to the fact's actual element, preserving the response and recording the mapping before local action validation
+- **AND** unknown IDs, stale hashes, incomplete evidence or incompatible actions do not acquire approval through that normalization; independent findings remain consumable and unresolved scope stays visible
+
+#### Scenario: Instruction simplification is measured without new model execution
+- **WHEN** repeated semantic instructions are consolidated for a new processing identity
+- **THEN** actual request boundaries must expose before/after instruction and schema burden, preserve optional features and uncertainty, and pass affected saved-response and negative checks
+- **AND** offline results MUST NOT revise historical scores, claim semantic improvement, publish changed business facts or create paid calls
+
+#### Scenario: A subject limitation cites additional supplied governing context
+- **WHEN** a new processing identity receives a subject-only opinion with an exact current fact hash, all original evidence IDs and additional known evidence from the same supplied packet
+- **THEN** the original owner may consume the opinion while retaining every citation and checking uniqueness, typed support and compatible action
+- **AND** missing original references, unknown sources, stale hashes and false narrative or period support still cannot approve the fact; old review-policy identities retain their frozen behavior
+
+#### Scenario: A minor scope suggestion does not become a new economic fact
+- **WHEN** a new-policy review contains a minor limitations-only possible-omission suggestion with no affected fact and only known source IDs
+- **THEN** the owner retains it as an unresolved scope note without a repair target or new fact, and complete checked-fact coverage may coexist with open scope findings
+- **AND** material omissions, invalid bindings or unchecked facts remain incomplete or unresolved under their original rules; the scope note cannot itself establish a new business assertion
+
 ### Requirement: Explicit model-authored independent narratives survive unrelated numeric failures
 An explicit independent-narratives policy MUST supply a separately named narrative_facts group alongside ordinary facts in the existing element wire, and alongside repaired_facts in a repair wire. Each narrative MUST be independently authored by the model, use an empty metrics array and retain its own fact identity, subject, period and supplied evidence. Programs MAY flatten those authored entries into the existing canonical fact collection but MUST NOT derive them by stripping numeric fields/text or rewriting rejected candidates. Invalid narrative metrics MUST NOT be silently cleared. Numeric/source failures in a different ordinary fact MUST NOT withdraw a valid independent narrative. Duplicate/unknown identities, repair allowlists, prose/source checks and content-bound final verification MUST remain enforced. Missing narratives MUST remain explicit gaps rather than manufactured completeness or rejection of unrelated valid content.
 

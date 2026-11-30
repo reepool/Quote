@@ -8,6 +8,7 @@ from collections.abc import Mapping
 from .workpaper import (
     CompanyProfileWorkpaper, WorkpaperUseReview, workpaper_elements, workpaper_fact_hash,
     WorkpaperMetricRestriction,
+    WORKPAPER_CONTEXT_EVIDENCE_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY,
 )
 
 DELIVERY_LABELS = {
@@ -126,7 +127,11 @@ def project_workpaper_delivery(paper: CompanyProfileWorkpaper) -> dict:
                     and review.subject_scope_limit_policy == "source_review_exact_subject_limits.v1"
                     and all(f.subject_scope_limit is not None
                             and f.subject_scope_limit.fact_sha256 == workpaper_fact_hash(fact)
-                            and f.element == element and set(f.evidence_ids) == set(fact.evidence_ids)
+                            and f.element == element and (
+                                set(fact.evidence_ids) <= set(f.evidence_ids)
+                                if (f.subject_scope_evidence_policy == WORKPAPER_CONTEXT_EVIDENCE_POLICY
+                                    and review.policy_version == WORKPAPER_CONTEXT_REVIEW_POLICY)
+                                else set(f.evidence_ids) == set(fact.evidence_ids))
                             for f in subject_limits))
                 if valid_subject_limits:
                     subject_gap_source = {
