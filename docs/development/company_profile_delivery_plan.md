@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+[6.GE准备包已交](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/result.md)：固定20/来源资格、原95%/99%/18/19及一次预算/停止、原两阶段薄适配器和5新离线接点已就绪，GD36同hash复用，0模型。全20独立源参考与实际执行freeze未作，下一只有收到新整组明确批准后A先连续全20读源冻结→同版一次运行→独审裁决/可靠API交付与清理；不逐公司/字段请批，不再磨宁沪或补供应链。旧GA/S2及原79/504保持，不自动100/生产，前后临时垃圾必要一套后清及隔离Git沿同卡。
+
 [6.GD合并卡已完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/result.md)：B v3独立叙述wire/原owner消费及36定向验证后，A一次宁沪原enrich真用8独立叙述，18事实/13指标全核、有用增量已交API，12修订/2主体unclear保留；actual详情/批量与原读取投影相等。旧79/503不退化，无服务重启、追加窗或整批重抽；必要证据一套后清理及隔离Git收尾。当前可继续研究使用，不再围宁沪金额或同股提示续卡。下一若需规模结论，须基于该结构实效另行前瞻冻结正式范围/版本/预算，不把本例当未见或旧分回算，不自动20/100/生产。
 
 [6.GC真实验证与两份增量交付完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/result.md)：光大金融市场/东财证券变现共26事实有源接API，原内容和模型局部限制保持；actual两详情/批量完整相等，0重启/新任务。宁沪v2目标未改善，旧稿不替、窗口结束；不再重抽三家或整批，不追可选数字/供应链。下一优化只针对必要业务说明与可选数字仍被模型捆绑这一根因，先保存响应验证，不自动新增真实范围。原79/501和GA401/旧分保护，临时库/重复副本必要一套后清、隔离Git同卡收尾，不自动启20/100/生产。

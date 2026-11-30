@@ -1,0 +1,104 @@
+{
+  "task": "6.GE",
+  "review_date": "2026-11-30",
+  "reviewer_role": "B independent limited adapter sidecar review",
+  "review_type": "Read-only source inspection and hashes of exact prepared dependencies; no adapter execution or new tests",
+  "head_at_review": "8dd8c447e61bac6882c0ee434d058efc3443e460",
+  "verdict": "No actual blocking defect identified in the reviewed preparation snapshot; proposal preparation only, not authorized or ready for model execution",
+  "blocking_findings": [],
+  "non_blocking_observations": [
+    {
+      "topic": "Expected pending source references and authority",
+      "evidence": "The prepared proposal is authorized:false with supplier_sends:0 and new_model_calls:0. No a-reference-*.json, a-execution-freeze.json or execution/group-started.json exists in the reviewed directory.",
+      "disposition": "Does not block review of this preparation proposal. After explicit group approval, A must independently read all20 sources and freeze all20 references before any company send. This review does not approve execution or assert source review is complete."
+    },
+    {
+      "topic": "Original helper labels and future runtime root",
+      "evidence": "GA/FY/FN task/reason/allowance labels remain inherited inside the reused helpers. The new6.GE proposal, group guard, source identities, paths and hashes identify the new contract. The proposal temporary root existed when inspected; A is separately closing and cleaning it.",
+      "disposition": "No label-only change requested. After approval and cleanup, A must prepare/freeze the actual fresh runtime root and current versions; this prepared JSON is not a resumable old allowance."
+    }
+  ],
+  "reviewed_behaviors": [
+    {
+      "behavior": "Reuse of original scheduler and semantic phases",
+      "status": "confirmed_by_source_inspection",
+      "evidence": "acceptance-operator.py:schedule binds the existing GA adapter, then patches only paths, identity, guard, protection, runtime binding and first-wave admission. GA.run still owns ThreadPoolExecutor/wait/dispatch. FY.shared_phases calls FN.original_phases, which dispatches original execute_published_task(first_read) followed by review_batch with one provider/client/budget/deadline. No new semantic business loop was found."
+    },
+    {
+      "behavior": "Explicit v3 and Nov25 binding",
+      "status": "confirmed_by_source_and_prepared_metadata",
+      "evidence": "Prepared runtime identity has source_business_roles.v3.independent-narratives, source_metric_unparsed_value_null.v3.grouped-decimal, subject limits and semantic_reuse:false. The new adapter passes identity into FY, which passes it to FN.original_phases. CUTOFF, typed plans, official metadata seed and both original TaskService phases use 2026-11-25. No Nov30-latest-source claim is made."
+    },
+    {
+      "behavior": "Unauthorised execution fails before network/client setup",
+      "status": "confirmed_by_control_flow_inspection_not_executed_by_B",
+      "evidence": "acceptance-operator.py:main calls guard(read(freeze)) before schedule().run. guard begins by requiring task6.GE, authorized is True and nonempty approval_reference. GA.run guards before configuration/preflight; the missing-authority path cannot reach DNS/TLS or model setup through this entry point."
+    },
+    {
+      "behavior": "All20 reference hashes and frozen dependencies before sends",
+      "status": "confirmed_guard_wiring_future_reference_content_not_reviewed",
+      "evidence": "acceptance-operator.py:107-120 checks plan/method/runtime hashes, full_group_source_references_frozen is True, and each of the20 source PDF hashes, typed-plan hashes and exact a-reference-<instrument>.json hashes. FY.GroupState.admit_send calls the rebound new guard; FY GuardedTransport invokes that admission before delegate.send, with per-company reference/PDF hash checks as well. FY.ready_reference separately requires source_frozen_before_new_model_input and matching report metadata before dispatch. A reference contents are not passed as provider input by these adapters."
+    },
+    {
+      "behavior": "Complete first four-class wave before remaining16",
+      "status": "confirmed_normal_completion_and_reported_failure_control_flow",
+      "evidence": "acceptance-operator.py:136-166 restricts available_reference to the four group_position1 issuers until the finished set equals that initial set. FY.run_company calls the rebound state.complete after its complete first_read/review_batch result. A first-wave result whose state is not completed causes first_four_complete_chain_failure_no_remaining_dispatch. GA's loop checks state before later admissions. This checks execution-chain completion, not independent semantic acceptance or a numeric accuracy threshold.",
+      "first_wave": [
+        {"instrument_id": "300750.SZ", "group": "manufacturing"},
+        {"instrument_id": "002739.SZ", "group": "services"},
+        {"instrument_id": "601688.SH", "group": "financial"},
+        {"instrument_id": "600820.SH", "group": "multiple_businesses"}
+      ]
+    }
+  ],
+  "snapshot_checks": {
+    "prepared_source_count": 20,
+    "typed_plan_hash_drift": [],
+    "prepared_runtime_file_hash_drift": [],
+    "gd_receipt_hash_matches_proposal": true,
+    "gd_receipt_tests": 36,
+    "gd_receipt_exit_code": 0,
+    "gd_tested_source_hash_drift": [],
+    "a_five_adapter_checks": "Reported passed by A and recorded in result.md; existing test_execution_adapter.py read for scope, not executed or expanded by B",
+    "new_or_repeated_tests_run_by_B": 0,
+    "candidate_or_history_rescan": false,
+    "source_references_present_at_review": 0,
+    "group_freeze_present_at_review": false,
+    "group_started_marker_present_at_review": false,
+    "current_execution_readiness": "not_ready_pending_explicit_group_approval_all20_independent_source_references_and_actual_runtime_freeze"
+  },
+  "files_sha256": {
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/acceptance-operator.py": "5300dead267c70c84a90a9768f100aa2f7740422e08762f30b229338a575e35d",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-execution-proposal.json": "c814883ed8e0f45012a4de9b4b41ea16b1decc6168f51603b03a9a4060f3118b",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-sample-manifest.json": "f88474f69d4d9003dfff3132cc1ff21255f09d703591d900eebc60167bb4af14",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/reference-and-audit-method.md": "019503ab4acfc85ee8de3d4349dac8c7f6c118b88118cdb8cd6e2734724fa6e3",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/test_execution_adapter.py": "15a97489d2378072b204de044916944b321e71e0ea462e5a628b7da849859953",
+    "openspec/changes/restore-company-profile-llm-led-generalization/company-profile-v3-prospective-acceptance-card.md": "ec7056e69e4d9f2f8d95286562805d7d2194b49f567390318489687153f5bfb0",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/b-complete-auto-operator.py": "e862fd37505f9d6f7b03a006622f31649d1ec32150536f93ed95ed9b898c9d5c",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/prospective20_operator.py": "d8e4aea0f1a933881d20de56bf9bb426f2b0de03bb292aa0836c80e6993ad962",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-current-version-acceptance-20261125/acceptance-operator-corrected.py": "66d91b91382ac66657cf4ba9f7c9dc8c64dee19987aa4dcc4745db771b7b4d3f",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-delivery-check-20261129/b-automatic-delivery-operator.py": "0c6586347fb3675dc9918f7d1f7a0355b376ff9fe8aa17e6164a32b454ff2b63",
+    "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/b-self-check.json": "decbfd1acd4d6fd1705f5524d28ed547c9270d46855bde52778fde8be02852b2"
+  },
+  "gd36_reused_source_sha256": {
+    "research/company_profile/workpaper.py": "21ede9bf621b566a21082bdd87dd08c4ea5d08b027934818f7abeaf930999174",
+    "research/company_profile/workpaper_llm.py": "f8cdb4725c0cc12ae1e0181cc805f63f6eb73bb2bafb92c8a5905848455b4e63",
+    "research/company_profile/workpaper_review.py": "12185199c2d926ec57891154f93bb4a4388bf0ab9191941caa524b03158244d2",
+    "research/company_profile/stage5_provider.py": "dbadb6eb4b9e5feda4b723cfda70dec6773b581a01b8976b0d7cbdb5ba4bec63",
+    "tests/unit/test_research/test_company_profile_independent_core_policy.py": "382d4d4d1d7c734be00bed7299973158471ff3a828ba8c7508dc5a9ad801cebf"
+  },
+  "actual_review_boundaries": {
+    "model_calls": 0,
+    "supplier_sends": 0,
+    "network_calls": 0,
+    "pdf_or_candidate_source_body_reads": 0,
+    "historical_model_answer_reads": 0,
+    "new_tests_or_code_changes": 0,
+    "adapter_prepare_or_run_invocations": 0,
+    "candidate_list_changes": 0,
+    "research_or_runtime_config_writes": 0,
+    "git_mutations": 0,
+    "only_output": "b-adapter-review.json",
+    "scope_limit": "Static review supports the recorded preparation snapshot only; it does not measure model quality, simulate a new company run, approve sends, freeze source references or claim production readiness."
+  }
+}

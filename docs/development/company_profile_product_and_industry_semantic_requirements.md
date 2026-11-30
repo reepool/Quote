@@ -7,6 +7,8 @@
 
 ## 0. 文档权威关系
 
+2026-11-30当前[6.GE正式验收包准备](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/result.md)已形成固定20/四类各5、沪深各9北2的未见元数据名单及原入口预算提案，5新离线接点通过、GD36同hash复用，0模型/业务写入。金融实际为3银行2证券，不声称保险覆盖。全20独立源参考与真实运行freeze尚未完成，须新整组批准后先全冻再发；旧GA失败/原79研究504保持，不把准备完成当验收通过，不自动20/100或生产，供应链/普通补充及有源特色取舍不变。
+
 2026-11-29 [6.GD业务主干独立保留完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/result.md)：v3独立narrative_facts wire/原四阶段消费、36定向验证及旧默认/v1/v2兼容成立；程序不删数/截句/猜意义，原type/source/canonical不改。一次宁沪真实enrich保留8条独立业务说明和10数字事实，A全核18/13指标，12口径修订经自己终核、2主体关系保unclear；增量原writer接API、actual详情/批量全等，无需重启。工程负例与真实采用新结构分列，不冒称单变量因果/未见达标或回算GA。仅5物理/143720账本/0恢复/660.978秒、费用unknown；窗口已用尽，原79/503与供应链可选及框架外特色能力保持，不自动20/100/生产。
 
 2026-11-29 [6.GC三家已见缺口实效验证结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/result.md)：目录定向补读实际补出了光大金融市场和东方财富证券变现信息，两份26条已逐条对原文，原模型局部主体/指标限制保留；两增量原writer接API，actual详情/批量200且完整投影等于原reader预演。宁沪v2真实核修仍未形成定性替代，数字/限定源拒绝继续吞掉主要候选，目标未改善、不替旧稿。三家11物理/383315账本/0恢复/约665.467业务秒，旧GA分及原79/501保持，不把两成功当新20/100达标；后续聚焦业务主干和可选数字分开表达，不追加本卡调用或追供应链细目。

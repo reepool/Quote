@@ -1,0 +1,25 @@
+{
+  "task": "6.GE",
+  "state": "offline_preparation_complete_not_authorized_for_sends",
+  "checks": {
+    "adapter_tests": 5,
+    "failures": 0,
+    "pytest_seconds": 5.03,
+    "suite_seconds": "4.604",
+    "command": "bash scripts/quote_dev_env.sh /home/python/miniconda3/envs/Quote/bin/python -B -m pytest -q openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/test_execution_adapter.py --basetemp=<privateQuoteBak>/pytest -o cache_dir=<privateQuoteBak>/cache --junitxml=<privateQuoteBak>/direct-tests.xml",
+    "script_sha256": "5300dead267c70c84a90a9768f100aa2f7740422e08762f30b229338a575e35d",
+    "test_sha256": "15a97489d2378072b204de044916944b321e71e0ea462e5a628b7da849859953",
+    "xml_sha256": "8338237fccf4160f0ef44a733016178fad4cc343bd1f615d1a9f50d152e5b287",
+    "prepare_exit_code": 0,
+    "supplier_sends": 0,
+    "GD36_same_source_reused": true,
+    "B_review_blocking": 0,
+    "strict": "passed",
+    "diff_check": "passed"
+  },
+  "real_source_reference_status": "not yet read/frozen; all20 required after explicit group authority and before any send",
+  "current_score": "no new semantic-quality score; GA and old failures unchanged",
+  "old_research_files_unchanged": 504,
+  "formal_execution_started": false,
+  "network_model_and_new_business_writes": 0
+}

@@ -1,5 +1,9 @@
 ## Context
 
+### 6.GE one bounded prospective decision after the v3 structural change
+
+GD's actual independent narratives establish known-case feasibility, not unseen acceptance. Prepare one explicit fixed20 contract under section5.1 with unchanged99%/95%/18/19 and stratification, real supplementary population handling, one cumulative per-company budget and a terminal verdict. Reuse the original first_read/review_batch owner and current v3 wire, with source references excluded from model inputs. No old score is rewritten or exhausted S2 window revived; new supplier scope requires separate group authority. Freeze metadata eligibility and source/version before sending, avoid repeated in-process API probes, retain partial research delivery, and prepare100 only after all stage criteria pass.
+
 ### 6.GD model-authored independent narratives, not programmatic numeric erasure
 
 GC demonstrated that merely permitting a narrower qualitative repair is insufficient. A new explicit v3 wire separates model-authored narrative_facts with empty metrics from ordinary numeric facts, including bounded repairs, then flattens only those authored objects into existing canonical facts. Source/type checks still apply per object, invalid prose is never rescued by deleting metrics, and final verification remains content-bound. This is structural isolation, not another semantic loop, mandatory numeric completeness or a new fact store. Old wires/defaults stay unchanged. The bounded known-case enrich and protected79/503 data are specified in company-profile-independent-core-card.md; no automatic acceptance-score rewrite or expansion follows.

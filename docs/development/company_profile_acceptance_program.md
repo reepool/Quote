@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-11-30 [6.GE正式验收包准备完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/result.md)：固定20/四类各5，沪深各9北2，金融3银行2证券无未见保险；20正式PDFhash/Nov25有效源/206实际seen身份无交集已核。原首次完整自动95%/99%/18/19与一次预算/退出不改，5新adapter接点通过、GD36同hash复用，执行提案authorized:false、0模型/新业务写入。全20独立源参考尚待新整组批准后先冻，不能称已完成源审/真实验收；旧GA/S2失败不重判、原79/504保持，到数明确裁决、无第21家/第二组，全部达标才准备100且另授权。清理/Review/隔离Git同卡收口。
+
 2026-11-29 [6.GD实现与一次已见实效验证完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/result.md)：新独立wire及36直接/兼容验证通过，一次宁沪原enrich真实返回8叙述/10数字事实，A全核18事实/13指标有源，12修订自己的终核通过、2主体unclear保留；API追加精确增量、actual详情/批量全等，原79/503保持。5物理/143720账本/0恢复/660.978秒、费用unknown，无超时/热修/追加窗。真实证明新结构实际被用且目标说明保留，坏数字隔离来自受控负例，未作未见或单变量因果声明。旧GA99.32%/93.33%/17不改，不自动新20/100/生产；缺精确建造金额/供应链不拒基础说明，清理/Git同卡收口。
 
 2026-11-29 [6.GC三家实效验证结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/result.md)：光大/东财目录定向enrich补出两项实质角色，26事实/50原指标A全查，模型两项指标限用保留；原writer追加两精确记录，原501及宁沪旧稿不改，actual API两详情/批量200、完整投影等原reader预演。宁沪v2真实核修仍数字/限定拒绝，定性主干目标未改善，不追加调用或替旧稿。11物理/383315账本/0恢复/unknown费用、约665.467组秒；评估完成≠三目标全过，不回算GA99.32%/93.33%/17、不启新20/100/生产。末端Review/清理与Git同卡收口；旧首次失败、局部不确定及剩余信息缺项保留。

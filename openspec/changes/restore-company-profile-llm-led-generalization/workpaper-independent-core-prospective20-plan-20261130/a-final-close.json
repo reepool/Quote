@@ -1,0 +1,43 @@
+{
+  "task": "6.GE",
+  "state": "preparation_complete; new20_authority_and_references_pending",
+  "source_manifest_sha256": "f88474f69d4d9003dfff3132cc1ff21255f09d703591d900eebc60167bb4af14",
+  "execution_proposal_sha256": "c814883ed8e0f45012a4de9b4b41ea16b1decc6168f51603b03a9a4060f3118b",
+  "old79_504_files_unchanged": true,
+  "new_model_calls": 0,
+  "real_batch_started": false,
+  "tests": {
+    "new_adapter": 5,
+    "GD_same_source_reused": 36,
+    "review_blocking_remaining": 0,
+    "strict": "passed",
+    "diff_check": "passed"
+  },
+  "cleanup": {
+    "A_root_removed": "/home/python/Quote/data/QuoteBak/company-profile-6ge-a-PpUxOQZR",
+    "A_files_removed": 36,
+    "A_file_bytes_removed": 4758395,
+    "B": {
+      "private_root": "/home/python/Quote/data/QuoteBak/company-profile-6ge-b-Le1ZxyTW",
+      "predevelopment_released_bytes": 0,
+      "previous_three_6gd_roots_absent": true,
+      "disposition": "After checking the two durable JSON files, remove this owned task root including script, baseline duplicate, scan indexes and isolated logs. Preserve A files and all official PDFs/caches.",
+      "completed": true,
+      "private_root_absence_verified": true,
+      "deleted_owned_files": 8,
+      "deleted_file_logical_bytes": 1524895,
+      "deleted_tree_du_sb_bytes": 1533087,
+      "open_file_check": "lsof +D found no open task files; only unrelated mqueue/hugepages stat warnings. All B script processes had exited.",
+      "preserved": "Only the two durable B JSON files retained; original official PDFs/useful caches, 79-company 504-file research baseline and all A/pre-existing/unknown files untouched."
+    },
+    "preserved": "One fixed metadata/source manifest, bounded eligibility witnesses, raw-free execution proposal/typed plans, test and review proof. Official PDFs/caches, original research and old failures preserved.",
+    "runtime_root_in_proposal": "Deleted rehearsal path; next authorized execution must prepare a fresh QuoteBak root and freeze. No old allowance resumes."
+  },
+  "git": {
+    "state": "only owned deltas staged; normal commit/push follows",
+    "baseline_head": "8dd8c447e61bac6882c0ee434d058efc3443e460",
+    "existing_dirty_not_reverted_or_submitted": true,
+    "history_rewritten": false
+  },
+  "next": "Seek one explicit group authorization for this fixed20; then independently freeze all20 source references before any send. No100 or production."
+}

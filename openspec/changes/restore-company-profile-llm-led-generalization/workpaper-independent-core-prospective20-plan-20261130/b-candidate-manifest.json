@@ -1,0 +1,3989 @@
+{
+  "task": "6.GE",
+  "state": "metadata_qualified_proposal_only_no_model_authority",
+  "execution_date": null,
+  "prepared_date": "2026-11-30",
+  "knowledge_cutoff": "2026-11-25",
+  "count": 20,
+  "fixed_denominator": 20,
+  "groups": {
+    "manufacturing": 5,
+    "services": 5,
+    "financial": 5,
+    "multiple_businesses": 5
+  },
+  "exchanges": {
+    "SZSE": 9,
+    "SSE": 9,
+    "BSE": 2
+  },
+  "companies": [
+    {
+      "instrument_id": "300750.SZ",
+      "asset_id": "asset_3b09f6c831975c7177b6bb3287cab781",
+      "content_hash": "c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225002214",
+      "published_at": "2026-03-09T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_c99a53df390f23839582d32582814e84",
+      "name": "宁德时代",
+      "company_names": [
+        "宁德时代"
+      ],
+      "group": "manufacturing",
+      "group_position": 1,
+      "exchange": "SZSE",
+      "industry_name": "C 制造业",
+      "industry": "C 制造业",
+      "sector": "",
+      "instrument_metadata_source": "szse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:35.710600",
+      "title": "2025年年度报告",
+      "announcement_id": "ann_f99ec2a1b59a8e544b9dce3902ae34db",
+      "source_url": "finalpage/2026-03-10/1225002214.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/c1/c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/c1/c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/c1/c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9.pdf",
+      "pdf_sha256": "c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9",
+      "document_version": "c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9",
+      "pdf_bytes": 2043710,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": 232,
+      "cache_paths": [
+        "/home/python/Quote/data/filings/announcements/blobs/c1/derived/business_profile_pdfium_recovery.v4/c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9_57e1dd4f16ef40ff.json.gz",
+        "/home/python/Quote/data/filings/announcements/blobs/c1/derived/business_profile_pdfium_recovery.v4/c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9_7845263d792e6682.json.gz",
+        "/home/python/Quote/data/filings/announcements/blobs/c1/derived/business_profile_pypdf.v2/c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9_74b8902a0abc9119.json.gz"
+      ],
+      "cache_metadata": [
+        {
+          "path": "/home/python/Quote/data/filings/announcements/blobs/c1/derived/business_profile_pdfium_recovery.v4/c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9_57e1dd4f16ef40ff.json.gz",
+          "sha256": "8f3493e0324a564ce34e6d5b3d779af6b3cedb87765892fb1fa7684e2b45ba8e",
+          "page_count": 232,
+          "source_content_hash": null,
+          "metadata_only": true,
+          "cache_pages_read": false
+        },
+        {
+          "path": "/home/python/Quote/data/filings/announcements/blobs/c1/derived/business_profile_pdfium_recovery.v4/c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9_7845263d792e6682.json.gz",
+          "sha256": "e458920ec2744e9e34c52f8aef0309941463b52c3f3239974eef13d208233d26",
+          "page_count": 232,
+          "source_content_hash": null,
+          "metadata_only": true,
+          "cache_pages_read": false
+        },
+        {
+          "path": "/home/python/Quote/data/filings/announcements/blobs/c1/derived/business_profile_pypdf.v2/c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9_74b8902a0abc9119.json.gz",
+          "sha256": "f59ad296d21bb0bb73461a7a4e2efcdafb828e6cd493c7c36d91b741cf585525",
+          "page_count": 232,
+          "source_content_hash": null,
+          "metadata_only": true,
+          "cache_pages_read": false
+        }
+      ],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "000625.SZ",
+      "asset_id": "asset_49386d68ed1e6fa08eb2d422b727dd20",
+      "content_hash": "3418328515d20826ac5c72bc3b0d6337e0ef82caf396ddd915cc5c3f6e86287c",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225093372",
+      "published_at": "2026-04-10T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_f43cf219d43d78fdfc7a736fb91a1b9e",
+      "name": "长安汽车",
+      "company_names": [
+        "长安汽车"
+      ],
+      "group": "manufacturing",
+      "group_position": 2,
+      "exchange": "SZSE",
+      "industry_name": "C 制造业",
+      "industry": "C 制造业",
+      "sector": "",
+      "instrument_metadata_source": "szse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:31.020026",
+      "title": "2025年年度报告",
+      "announcement_id": "ann_57e844d967e7ac6d52cf2d0693bebb49",
+      "source_url": "finalpage/2026-04-11/1225093372.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/34/3418328515d20826ac5c72bc3b0d6337e0ef82caf396ddd915cc5c3f6e86287c.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/34/3418328515d20826ac5c72bc3b0d6337e0ef82caf396ddd915cc5c3f6e86287c.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/34/3418328515d20826ac5c72bc3b0d6337e0ef82caf396ddd915cc5c3f6e86287c.pdf",
+      "pdf_sha256": "3418328515d20826ac5c72bc3b0d6337e0ef82caf396ddd915cc5c3f6e86287c",
+      "document_version": "3418328515d20826ac5c72bc3b0d6337e0ef82caf396ddd915cc5c3f6e86287c",
+      "pdf_bytes": 5392543,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "688981.SH",
+      "asset_id": "asset_49d8a86524a8bb73888f2e57e0942300",
+      "content_hash": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225037057",
+      "published_at": "2026-03-26T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_a14c11446f8dce3810c02cb9198c4101",
+      "name": "中芯国际",
+      "company_names": [
+        "中芯国际"
+      ],
+      "group": "manufacturing",
+      "group_position": 3,
+      "exchange": "SSE",
+      "industry_name": "制造业",
+      "industry": "制造业",
+      "sector": "star_market",
+      "instrument_metadata_source": "sse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:16.911122",
+      "title": "中芯国际2025年年度报告",
+      "announcement_id": "ann_28324a29979070b2e1ef83a8cedc5c5c",
+      "source_url": "finalpage/2026-03-27/1225037057.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/c0/c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/c0/c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/c0/c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531.pdf",
+      "pdf_sha256": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+      "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+      "pdf_bytes": 1697396,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": 232,
+      "cache_paths": [
+        "/home/python/Quote/data/filings/announcements/blobs/c0/derived/business_profile_pdfium_recovery.v4/c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531_7845263d792e6682.json.gz"
+      ],
+      "cache_metadata": [
+        {
+          "path": "/home/python/Quote/data/filings/announcements/blobs/c0/derived/business_profile_pdfium_recovery.v4/c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531_7845263d792e6682.json.gz",
+          "sha256": "33a2a265a20ab15a22fe4c896df8b49a6da272480badcd7f84de5bbe069892cf",
+          "page_count": 232,
+          "source_content_hash": null,
+          "metadata_only": true,
+          "cache_pages_read": false
+        }
+      ],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "920395.BJ",
+      "asset_id": "asset_7b35c3296656fe6f86c5bdfb4c94d090",
+      "content_hash": "103b835cef135dd3d7723c1be63dcbbf758f880a2573d5287fcc8c15a780816d",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225196200",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_aacc2f52ed3b355797dcdbc67a64fdfb",
+      "name": "朗鸿科技",
+      "company_names": [
+        "朗鸿科技"
+      ],
+      "group": "manufacturing",
+      "group_position": 4,
+      "exchange": "BSE",
+      "industry_name": "计算机、通信和其他电子设备制造业",
+      "industry": "计算机、通信和其他电子设备制造业",
+      "sector": "浙江省",
+      "instrument_metadata_source": "bse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:52.503578",
+      "title": "2025年年度报告",
+      "announcement_id": "ann_871ce36a88453460389a619b8e145f98",
+      "source_url": "finalpage/2026-04-24/1225196200.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/10/103b835cef135dd3d7723c1be63dcbbf758f880a2573d5287fcc8c15a780816d.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/10/103b835cef135dd3d7723c1be63dcbbf758f880a2573d5287fcc8c15a780816d.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/10/103b835cef135dd3d7723c1be63dcbbf758f880a2573d5287fcc8c15a780816d.pdf",
+      "pdf_sha256": "103b835cef135dd3d7723c1be63dcbbf758f880a2573d5287fcc8c15a780816d",
+      "document_version": "103b835cef135dd3d7723c1be63dcbbf758f880a2573d5287fcc8c15a780816d",
+      "pdf_bytes": 2346184,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "920371.BJ",
+      "asset_id": "asset_8c35360f95388b187f9970dc6c2258b2",
+      "content_hash": "d8c9df52462c24cc613eaf95918a3a7dd64b645904279e7702771d0370584dcb",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225191737",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_59bd8e454b8d831fb6cc0b902e639aba",
+      "name": "欧福蛋业",
+      "company_names": [
+        "欧福蛋业"
+      ],
+      "group": "manufacturing",
+      "group_position": 5,
+      "exchange": "BSE",
+      "industry_name": "农副食品加工业",
+      "industry": "农副食品加工业",
+      "sector": "江苏省",
+      "instrument_metadata_source": "bse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:52.488470",
+      "title": "2025年年度报告",
+      "announcement_id": "ann_849cea4d742810b7e170c6fbed839c8c",
+      "source_url": "finalpage/2026-04-24/1225191737.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/d8/d8c9df52462c24cc613eaf95918a3a7dd64b645904279e7702771d0370584dcb.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/d8/d8c9df52462c24cc613eaf95918a3a7dd64b645904279e7702771d0370584dcb.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/d8/d8c9df52462c24cc613eaf95918a3a7dd64b645904279e7702771d0370584dcb.pdf",
+      "pdf_sha256": "d8c9df52462c24cc613eaf95918a3a7dd64b645904279e7702771d0370584dcb",
+      "document_version": "d8c9df52462c24cc613eaf95918a3a7dd64b645904279e7702771d0370584dcb",
+      "pdf_bytes": 2268772,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "002739.SZ",
+      "asset_id": "asset_91d7e0a15f162acf089ed70b1bf85237",
+      "content_hash": "88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225188328",
+      "published_at": "2026-04-26T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_2e1fe4c6315a27bdc82b219a4cf1ae94",
+      "name": "儒意电影",
+      "company_names": [
+        "儒意电影"
+      ],
+      "group": "services",
+      "group_position": 1,
+      "exchange": "SZSE",
+      "industry_name": "R 文化传播",
+      "industry": "R 文化传播",
+      "sector": "",
+      "instrument_metadata_source": "szse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:33.523573",
+      "title": "2025年年度报告",
+      "announcement_id": "ann_597ac2385becfa1a86ad3189a4322a31",
+      "source_url": "finalpage/2026-04-27/1225188328.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/88/88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/88/88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/88/88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f.pdf",
+      "pdf_sha256": "88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f",
+      "document_version": "88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f",
+      "pdf_bytes": 4180648,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "000088.SZ",
+      "asset_id": "asset_6b86ececf7999ee89152eefc00dfd58c",
+      "content_hash": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225152142",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_1e7ae07a103155094f446c1bc80482b1",
+      "name": "盐 田 港",
+      "company_names": [
+        "盐 田 港"
+      ],
+      "group": "services",
+      "group_position": 2,
+      "exchange": "SZSE",
+      "industry_name": "G 运输仓储",
+      "industry": "G 运输仓储",
+      "sector": "",
+      "instrument_metadata_source": "szse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:30.731614",
+      "title": "2025年年度报告",
+      "announcement_id": "ann_038d4d0484784a4b9b370d0ff4018d97",
+      "source_url": "finalpage/2026-04-23/1225152142.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/c7/c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/c7/c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/c7/c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f.pdf",
+      "pdf_sha256": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+      "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+      "pdf_bytes": 1354004,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "600138.SH",
+      "asset_id": "asset_75b31038a5069c26690429fd23c18d3c",
+      "content_hash": "73144885c997a9eb9b62490b3d030cc58c47ba35bbe61645091b51e28f13083b",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225188439",
+      "published_at": "2026-04-24T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_b31324d387312d6a88871011d90fc099",
+      "name": "中青旅",
+      "company_names": [
+        "中青旅"
+      ],
+      "group": "services",
+      "group_position": 3,
+      "exchange": "SSE",
+      "industry_name": "租赁和商务服务业",
+      "industry": "租赁和商务服务业",
+      "sector": "main_board",
+      "instrument_metadata_source": "sse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:11.502441",
+      "title": "中青旅2025年年度报告",
+      "announcement_id": "ann_f957659983dc9c0ff3a071fa569f1e61",
+      "source_url": "finalpage/2026-04-25/1225188439.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/73/73144885c997a9eb9b62490b3d030cc58c47ba35bbe61645091b51e28f13083b.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/73/73144885c997a9eb9b62490b3d030cc58c47ba35bbe61645091b51e28f13083b.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/73/73144885c997a9eb9b62490b3d030cc58c47ba35bbe61645091b51e28f13083b.pdf",
+      "pdf_sha256": "73144885c997a9eb9b62490b3d030cc58c47ba35bbe61645091b51e28f13083b",
+      "document_version": "73144885c997a9eb9b62490b3d030cc58c47ba35bbe61645091b51e28f13083b",
+      "pdf_bytes": 1539941,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "603444.SH",
+      "asset_id": "asset_a707b402a6f2f5afa44402e68d2004ee",
+      "content_hash": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225034641",
+      "published_at": "2026-03-26T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_2033f889a924de34b9066b4514be9b50",
+      "name": "吉比特",
+      "company_names": [
+        "吉比特"
+      ],
+      "group": "services",
+      "group_position": 4,
+      "exchange": "SSE",
+      "industry_name": "信息传输、软件和信息技术服务业",
+      "industry": "信息传输、软件和信息技术服务业",
+      "sector": "main_board",
+      "instrument_metadata_source": "sse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:14.410250",
+      "title": "厦门吉比特网络技术股份有限公司2025年年度报告",
+      "announcement_id": "ann_f4573694c1c7845d943787fc76a6b308",
+      "source_url": "finalpage/2026-03-27/1225034641.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/b6/b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/b6/b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/b6/b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad.pdf",
+      "pdf_sha256": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+      "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+      "pdf_bytes": 5897029,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "600977.SH",
+      "asset_id": "asset_6b027eb5d57d32519ab559854003aa08",
+      "content_hash": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225121079",
+      "published_at": "2026-04-17T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_0f495d185d8c1d72b9c3a80e13673a55",
+      "name": "中国电影",
+      "company_names": [
+        "中国电影"
+      ],
+      "group": "services",
+      "group_position": 5,
+      "exchange": "SSE",
+      "industry_name": "文化、体育和娱乐业",
+      "industry": "文化、体育和娱乐业",
+      "sector": "main_board",
+      "instrument_metadata_source": "sse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:13.058212",
+      "title": "中国电影2025年年度报告",
+      "announcement_id": "ann_3aa55ddceb724f3771bea0c3de60fe2b",
+      "source_url": "finalpage/2026-04-18/1225121079.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/8f/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/8f/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/8f/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22.pdf",
+      "pdf_sha256": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "pdf_bytes": 1829968,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "601688.SH",
+      "asset_id": "asset_4683ae38e9481bcf96f77a42dafab593",
+      "content_hash": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225050753",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_4d8831d4515acfc939a642a4bcbb7d4f",
+      "name": "华泰证券",
+      "company_names": [
+        "华泰证券"
+      ],
+      "group": "financial",
+      "group_position": 1,
+      "exchange": "SSE",
+      "industry_name": "金融业",
+      "industry": "金融业",
+      "sector": "main_board",
+      "instrument_metadata_source": "sse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:13.444075",
+      "title": "华泰证券股份有限公司2025年年度报告",
+      "announcement_id": "ann_e811a085064768e3e89013d6ff3fa4fa",
+      "source_url": "finalpage/2026-03-31/1225050753.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf",
+      "pdf_sha256": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "pdf_bytes": 7530691,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {
+          "asset_id": {
+            "current": "asset_d7e9898b3c1f5a0b998c884317f57755",
+            "at_cutoff": "asset_4683ae38e9481bcf96f77a42dafab593"
+          }
+        },
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "002966.SZ",
+      "asset_id": "asset_7d35d3e7eb951db0f382fb0e52899d73",
+      "content_hash": "48c1836b8a049abf4f2d70417db7bd646df9325c2b6f73713ee7ec71faf9011b",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225240273",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_6e65149ba9c845729b5b8807033de339",
+      "name": "苏州银行",
+      "company_names": [
+        "苏州银行"
+      ],
+      "group": "financial",
+      "group_position": 2,
+      "exchange": "SZSE",
+      "industry_name": "J 金融业",
+      "industry": "J 金融业",
+      "sector": "",
+      "instrument_metadata_source": "szse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:33.992182",
+      "title": "2025年年度报告",
+      "announcement_id": "ann_bae7ed22d0ad68911c023172d94559d0",
+      "source_url": "finalpage/2026-04-29/1225240273.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/48/48c1836b8a049abf4f2d70417db7bd646df9325c2b6f73713ee7ec71faf9011b.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/48/48c1836b8a049abf4f2d70417db7bd646df9325c2b6f73713ee7ec71faf9011b.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/48/48c1836b8a049abf4f2d70417db7bd646df9325c2b6f73713ee7ec71faf9011b.pdf",
+      "pdf_sha256": "48c1836b8a049abf4f2d70417db7bd646df9325c2b6f73713ee7ec71faf9011b",
+      "document_version": "48c1836b8a049abf4f2d70417db7bd646df9325c2b6f73713ee7ec71faf9011b",
+      "pdf_bytes": 6662734,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "asset_id": "asset_0b80e676aff448e49e47cc497e986e46",
+      "content_hash": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225045328",
+      "published_at": "2026-03-27T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_a258c7842942a85edb9d128285c9dcd2",
+      "name": "国海证券",
+      "company_names": [
+        "国海证券"
+      ],
+      "group": "financial",
+      "group_position": 3,
+      "exchange": "SZSE",
+      "industry_name": "J 金融业",
+      "industry": "J 金融业",
+      "sector": "",
+      "instrument_metadata_source": "szse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:31.198119",
+      "title": "2025年年度报告",
+      "announcement_id": "ann_d498e05bd32c86eda882bdd3717124dc",
+      "source_url": "finalpage/2026-03-28/1225045328.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf",
+      "pdf_sha256": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "pdf_bytes": 2155128,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {
+          "asset_id": {
+            "current": "asset_ed89c3f0fb82b9fc0eaba0d170b98749",
+            "at_cutoff": "asset_0b80e676aff448e49e47cc497e986e46"
+          }
+        },
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "601009.SH",
+      "asset_id": "asset_da7a1c78af37568d16062fb2433708b3",
+      "content_hash": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225157414",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_d4a4ea167f2044f21b88a651887531ee",
+      "name": "南京银行",
+      "company_names": [
+        "南京银行"
+      ],
+      "group": "financial",
+      "group_position": 4,
+      "exchange": "SSE",
+      "industry_name": "金融业",
+      "industry": "金融业",
+      "sector": "main_board",
+      "instrument_metadata_source": "sse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:13.123214",
+      "title": "南京银行股份有限公司2025年年度报告",
+      "announcement_id": "ann_8e0a53da684d2d783ea3e34dde687972",
+      "source_url": "finalpage/2026-04-23/1225157414.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/b7/b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/b7/b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/b7/b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651.pdf",
+      "pdf_sha256": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+      "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+      "pdf_bytes": 8445389,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": 252,
+      "cache_paths": [
+        "/home/python/Quote/data/filings/announcements/blobs/b7/derived/business_profile_pdfium_recovery.v4/b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651_57e1dd4f16ef40ff.json.gz"
+      ],
+      "cache_metadata": [
+        {
+          "path": "/home/python/Quote/data/filings/announcements/blobs/b7/derived/business_profile_pdfium_recovery.v4/b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651_57e1dd4f16ef40ff.json.gz",
+          "sha256": "dd2ddb00ac70fd203c82549025a114eabe2e70417c65cf7389b03d878d192631",
+          "page_count": 252,
+          "source_content_hash": null,
+          "metadata_only": true,
+          "cache_pages_read": false
+        }
+      ],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {
+          "asset_id": {
+            "current": "asset_e5529203942ee8eeea7eb0dd504a9a03",
+            "at_cutoff": "asset_da7a1c78af37568d16062fb2433708b3"
+          }
+        },
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "601838.SH",
+      "asset_id": "asset_922420f018b8f9ae05fe593f336c1be1",
+      "content_hash": "8d0667415eb1dccb69034726221a0b92aeead3a2b7658d9a7856b66222ab4eb6",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225153907",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_299fda21f57a6fad1fb631309d977ab8",
+      "name": "成都银行",
+      "company_names": [
+        "成都银行"
+      ],
+      "group": "financial",
+      "group_position": 5,
+      "exchange": "SSE",
+      "industry_name": "金融业",
+      "industry": "金融业",
+      "sector": "main_board",
+      "instrument_metadata_source": "sse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:13.507138",
+      "title": "成都银行股份有限公司2025年年度报告",
+      "announcement_id": "ann_ecf553bb1e31892dd9d98de9d589cb4d",
+      "source_url": "finalpage/2026-04-23/1225153907.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/8d/8d0667415eb1dccb69034726221a0b92aeead3a2b7658d9a7856b66222ab4eb6.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/8d/8d0667415eb1dccb69034726221a0b92aeead3a2b7658d9a7856b66222ab4eb6.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/8d/8d0667415eb1dccb69034726221a0b92aeead3a2b7658d9a7856b66222ab4eb6.pdf",
+      "pdf_sha256": "8d0667415eb1dccb69034726221a0b92aeead3a2b7658d9a7856b66222ab4eb6",
+      "document_version": "8d0667415eb1dccb69034726221a0b92aeead3a2b7658d9a7856b66222ab4eb6",
+      "pdf_bytes": 2628400,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "600820.SH",
+      "asset_id": "asset_a1448813733381029a5d57d5207de522",
+      "content_hash": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225144064",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_99b6b5b55b371c5ddf65b9cb9c9cf92d",
+      "name": "隧道股份",
+      "company_names": [
+        "隧道股份"
+      ],
+      "group": "multiple_businesses",
+      "group_position": 1,
+      "exchange": "SSE",
+      "industry_name": "建筑业",
+      "industry": "建筑业",
+      "sector": "main_board",
+      "instrument_metadata_source": "sse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:12.801564",
+      "title": "上海隧道工程股份有限公司2025年年度报告",
+      "announcement_id": "ann_003ee6f03d19007209b4c6f9de67f389",
+      "source_url": "finalpage/2026-04-23/1225144064.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/b2/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/b2/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/b2/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc.pdf",
+      "pdf_sha256": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "pdf_bytes": 1683639,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "600606.SH",
+      "asset_id": "asset_de32f34e98a5bc2b0635399ec60bfa6c",
+      "content_hash": "314d9a8c68d3e198d4589acc1cb46f948e80cc43dc4299e726fb2a061bd5259d",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225249900",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_45b32c4d0346ada222f317a11b52e4b3",
+      "name": "绿地控股",
+      "company_names": [
+        "绿地控股"
+      ],
+      "group": "multiple_businesses",
+      "group_position": 2,
+      "exchange": "SSE",
+      "industry_name": "建筑业",
+      "industry": "建筑业",
+      "sector": "main_board",
+      "instrument_metadata_source": "sse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:12.367862",
+      "title": "绿地控股2025年年度报告",
+      "announcement_id": "ann_63463396b37426e5ad977641a4e9f58a",
+      "source_url": "finalpage/2026-04-29/1225249900.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/31/314d9a8c68d3e198d4589acc1cb46f948e80cc43dc4299e726fb2a061bd5259d.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/31/314d9a8c68d3e198d4589acc1cb46f948e80cc43dc4299e726fb2a061bd5259d.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/31/314d9a8c68d3e198d4589acc1cb46f948e80cc43dc4299e726fb2a061bd5259d.pdf",
+      "pdf_sha256": "314d9a8c68d3e198d4589acc1cb46f948e80cc43dc4299e726fb2a061bd5259d",
+      "document_version": "314d9a8c68d3e198d4589acc1cb46f948e80cc43dc4299e726fb2a061bd5259d",
+      "pdf_bytes": 2398672,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "000031.SZ",
+      "asset_id": "asset_42135f4317f96c43552c6a74045b4cc0",
+      "content_hash": "d7a38dbb0ff0121fca86338e698d59475f6df76a90caaaa8e26127fd92aaaacc",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225184895",
+      "published_at": "2026-04-24T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_8f5bd35639cdfa4b82fde186a80b3ab7",
+      "name": "大悦城",
+      "company_names": [
+        "大悦城"
+      ],
+      "group": "multiple_businesses",
+      "group_position": 3,
+      "exchange": "SZSE",
+      "industry_name": "K 房地产",
+      "industry": "K 房地产",
+      "sector": "",
+      "instrument_metadata_source": "szse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:30.676636",
+      "title": "2025年年度报告",
+      "announcement_id": "ann_fe5b8193543c0d5dd1ca24c6c0c51500",
+      "source_url": "finalpage/2026-04-25/1225184895.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/d7/d7a38dbb0ff0121fca86338e698d59475f6df76a90caaaa8e26127fd92aaaacc.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/d7/d7a38dbb0ff0121fca86338e698d59475f6df76a90caaaa8e26127fd92aaaacc.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/d7/d7a38dbb0ff0121fca86338e698d59475f6df76a90caaaa8e26127fd92aaaacc.pdf",
+      "pdf_sha256": "d7a38dbb0ff0121fca86338e698d59475f6df76a90caaaa8e26127fd92aaaacc",
+      "document_version": "d7a38dbb0ff0121fca86338e698d59475f6df76a90caaaa8e26127fd92aaaacc",
+      "pdf_bytes": 3063656,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "asset_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+      "content_hash": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225037485",
+      "published_at": "2026-03-26T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_edbc8e20d65412f3c91c7b75698010e1",
+      "name": "深 赛 格",
+      "company_names": [
+        "深 赛 格"
+      ],
+      "group": "multiple_businesses",
+      "group_position": 4,
+      "exchange": "SZSE",
+      "industry_name": "L 商务服务",
+      "industry": "L 商务服务",
+      "sector": "",
+      "instrument_metadata_source": "szse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:30.705700",
+      "title": "2025年年度报告",
+      "announcement_id": "ann_e19d270a60b66ee591bd8ec169b4599e",
+      "source_url": "finalpage/2026-03-27/1225037485.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/db/db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/db/db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/db/db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff.pdf",
+      "pdf_sha256": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "pdf_bytes": 1684692,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    },
+    {
+      "instrument_id": "000069.SZ",
+      "asset_id": "asset_8a301f33a5118b34c36c813927e77163",
+      "content_hash": "16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225062638",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "variant": "original",
+      "attachment_id": "att_59537198c551a03cf26efacafd562b43",
+      "name": "华侨城Ａ",
+      "company_names": [
+        "华侨城Ａ"
+      ],
+      "group": "multiple_businesses",
+      "group_position": 5,
+      "exchange": "SZSE",
+      "industry_name": "K 房地产",
+      "industry": "K 房地产",
+      "sector": "",
+      "instrument_metadata_source": "szse_official",
+      "instrument_metadata_updated_at": "2026-11-30 00:15:30.725059",
+      "title": "2025年年度报告",
+      "announcement_id": "ann_91dfa951fb749e87f3072c66ea654cad",
+      "source_url": "finalpage/2026-03-31/1225062638.PDF",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/16/16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab.pdf",
+      "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/16/16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab.pdf",
+      "archive_path": "/home/python/Quote/data/filings/announcements/blobs/16/16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab.pdf",
+      "pdf_sha256": "16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab",
+      "document_version": "16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab",
+      "pdf_bytes": 1682794,
+      "knowledge_cutoff": "2026-11-25",
+      "page_count": null,
+      "cache_paths": [],
+      "cache_metadata": [],
+      "qualification": {
+        "eligible": true,
+        "prior_semantic_or_attempt": false,
+        "main_database_execution_seen": false,
+        "inherited_exclusion": false,
+        "history_witnesses": [],
+        "model_answer_used": false,
+        "current_version_equals_cutoff_version": true,
+        "cutoff_metadata_differences": {},
+        "full_formal_2025_report": true,
+        "local_pdf_hash_matches": true
+      },
+      "qualified": true
+    }
+  ],
+  "selection_method": "One bounded 58-issuer metadata pool, fixed suggestions/fallback order before history scan; qualification then 9/9/2 exchange balance and issuer diversity. Final20 only; unused candidates are not a second batch.",
+  "model_sends_before_freeze": 0,
+  "new_model_calls": 0,
+  "network_calls": 0,
+  "history_method": "All main runtime report instrument/hash; persistent OpenSpec and project execution/checkpoint/raw runtime metadata; main DB attempted work items, semantic runs/artifact identities. Plans alone do not establish seen. No unknown QuoteBak databases searched.",
+  "source_reference_method": "Not prepared by B; A independently owns source-first reference and final a-sample-manifest.json.",
+  "insurance_scope": "No unseen independent insurance issuer qualified in bounded pool: China Life, Xinhua and PICC have prior runtime/attempt witnesses. Selected financial group is three banks and two securities firms; no insurance-coverage claim.",
+  "limitations": [
+    "Metadata/source eligibility only; no semantic quality or score measured.",
+    "Group allocation is a pre-run sampling category; A must independently confirm major businesses from source.",
+    "Knowledge cutoff is 2026-11-25, not 2026-11-30 latest-source coverage.",
+    "page_count is null where no existing cache header metadata was available; no PDF parsing/download was performed."
+  ],
+  "candidate_rejections": [
+    {
+      "instrument_id": "002415.SZ",
+      "name": "海康威视",
+      "group": "manufacturing",
+      "candidate_priority": 2,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research.db#business_profile_semantic_runs:bp-run-9dd8729295dedb93f8a0449a",
+          "kind": "main_database_semantic_attempt",
+          "instrument_ids": [
+            "002415.SZ"
+          ],
+          "document_hashes": [
+            "a805779efb81bea8158e119ad7c733c4669b8d492dc03c7613199970bfa4b8b2"
+          ]
+        },
+        {
+          "path": "data/research.db#business_profile_semantic_runs:bp-run-0a75250cd90cb3c10825c5a6",
+          "kind": "main_database_semantic_attempt",
+          "instrument_ids": [
+            "002415.SZ"
+          ],
+          "document_hashes": [
+            "a805779efb81bea8158e119ad7c733c4669b8d492dc03c7613199970bfa4b8b2"
+          ]
+        },
+        {
+          "path": "data/research.db#business_profile_semantic_runs:bp-run-66c56b13e193cb82cad49df8",
+          "kind": "main_database_semantic_attempt",
+          "instrument_ids": [
+            "002415.SZ"
+          ],
+          "document_hashes": [
+            "a805779efb81bea8158e119ad7c733c4669b8d492dc03c7613199970bfa4b8b2"
+          ]
+        },
+        {
+          "path": "data/research.db#business_profile_semantic_artifacts:bp-semantic-artifact-a9ff0286984fa8ffb14cecdd",
+          "kind": "main_database_semantic_attempt",
+          "instrument_ids": [
+            "002415.SZ"
+          ],
+          "document_hashes": [
+            "a805779efb81bea8158e119ad7c733c4669b8d492dc03c7613199970bfa4b8b2"
+          ]
+        },
+        {
+          "path": "data/research.db#business_profile_semantic_artifacts:bp-semantic-artifact-83a951fbd5a540e0c11bbb3d",
+          "kind": "main_database_semantic_attempt",
+          "instrument_ids": [
+            "002415.SZ"
+          ],
+          "document_hashes": [
+            "a805779efb81bea8158e119ad7c733c4669b8d492dc03c7613199970bfa4b8b2"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "a805779efb81bea8158e119ad7c733c4669b8d492dc03c7613199970bfa4b8b2",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "002241.SZ",
+      "name": "歌尔股份",
+      "group": "manufacturing",
+      "candidate_priority": 3,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-45bd6c01ea115e3a13a99382.json",
+          "sha256": "1e258add6c5165aaf40e8ca8e346bf4cbf0dc8f503e833378e341b1f32f61857",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002241.SZ"
+          ],
+          "document_hashes": [
+            "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-db5dc57c0aaf91aa3e73b64d.json",
+          "sha256": "a715797bf76929c6419a7cf49dce8bd37e720663751d85e695617400032e9b02",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002241.SZ"
+          ],
+          "document_hashes": [
+            "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-02ed5d89ded99f24df6a1a88.json",
+          "sha256": "dbf1a2d581031df1eef4566f011fe888dc500abc7d83cba151b753a4ef9582ea",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002241.SZ"
+          ],
+          "document_hashes": [
+            "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-45bd6c01ea115e3a13a99382.json",
+          "sha256": "1e258add6c5165aaf40e8ca8e346bf4cbf0dc8f503e833378e341b1f32f61857",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002241.SZ"
+          ],
+          "document_hashes": [
+            "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/checkpoints/bp-work-02ed5d89ded99f24df6a1a88.json",
+          "sha256": "b35c5fbbcf8286a12605c5d8ac54210b13e7f2a7ddf9ac40e5f8c4cef7365f21",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002241.SZ"
+          ],
+          "document_hashes": [
+            "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/checkpoints/bp-work-45bd6c01ea115e3a13a99382.json",
+          "sha256": "6fae48b6006e816198bf4929c3e61ad6ce1c918c9560820d57ea35bdc82832ac",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002241.SZ"
+          ],
+          "document_hashes": [
+            "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "a24f302ab34edf600402c10a2902c68cd9163052d31b4a3e1a23d2e7e31cd77d",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "920008.BJ",
+      "name": "成电光信",
+      "group": "manufacturing",
+      "candidate_priority": 4,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/920008/executions/6eu-920008-first_read/budget.json",
+          "sha256": "e7278884d58df91b64286b07665c1d65903e6358402d14c678f78e4de10e8cde",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/920008/executions/6eu-920008-first_read/result.json",
+          "sha256": "d0a80462f4b9b7dda72bcf5509b0a637343a889b2037c58358ef4ca62ad89f9f",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/920008/executions/6eu-920008-first_read/started.json",
+          "sha256": "3e5639c1cce1cc1b9b775f2c445bffaf0b93bc6d895e9d829741df41cee8ac49",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/920008/executions/6eu-920008-review_batch/budget.json",
+          "sha256": "bf4be26fe8157ae820c5a110620f1a19a3fbbd93802ae0ed0cbe7eaf5e224bbb",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/920008/executions/6eu-920008-review_batch/result.json",
+          "sha256": "4ee1d9ce2aa2b053e542036ca70dde58a2c3fca4918df2474417e8159fcaf737",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/920008/executions/6eu-920008-review_batch/started.json",
+          "sha256": "e36267a9b14d17572a01681db19db72af3e07ee698b755d0b84bee1baf708ce6",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/company_profile_common_core.v1/bp-work-e540ffe0c012ff23127fedcc.json",
+          "sha256": "1d1549b9ad0405a9fd86775076c0a09a6475969a9ceb7136eb946866d91392a9",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/company_profile_common_core.v1/bp-work-f6048b3ecbb3032e5833f602.json",
+          "sha256": "3ef79a7b9d1f398ba1f78dec43a8666951770e48dadf6370a4d7acb6344c7133",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/exports/920008.BJ_2025-12-31.json",
+          "sha256": "087d6adb80d134006a5b0c44b6e8f8b131107feedd2bdab1fca195d8cd296961",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/920008/company_profile_common_core.v1/bp-work-e540ffe0c012ff23127fedcc.json",
+          "sha256": "1d1549b9ad0405a9fd86775076c0a09a6475969a9ceb7136eb946866d91392a9",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/920008/company_profile_common_core.v1/bp-work-f6048b3ecbb3032e5833f602.json",
+          "sha256": "3ef79a7b9d1f398ba1f78dec43a8666951770e48dadf6370a4d7acb6344c7133",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/920008/company_profile_common_core.v1/checkpoints/bp-work-e540ffe0c012ff23127fedcc.json",
+          "sha256": "c2f1e59be322b1f1304ff040c2dd9731f3c0c3dbb4a50f57bc36ea5399dc9697",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/920008/company_profile_common_core.v1/checkpoints/bp-work-f6048b3ecbb3032e5833f602.json",
+          "sha256": "fdd0018165686570b54a5c475ff36ea9b26f6168949d82052ecc19db250836f8",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/company_profile_common_core.v1/bp-work-e540ffe0c012ff23127fedcc.json",
+          "sha256": "1d1549b9ad0405a9fd86775076c0a09a6475969a9ceb7136eb946866d91392a9",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/company_profile_common_core.v1/bp-work-f6048b3ecbb3032e5833f602.json",
+          "sha256": "3ef79a7b9d1f398ba1f78dec43a8666951770e48dadf6370a4d7acb6344c7133",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/delivery/920008.BJ_2025-12-31.json",
+          "sha256": "087d6adb80d134006a5b0c44b6e8f8b131107feedd2bdab1fca195d8cd296961",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/company_profile_common_core.v1/bp-work-e540ffe0c012ff23127fedcc.json",
+          "sha256": "1d1549b9ad0405a9fd86775076c0a09a6475969a9ceb7136eb946866d91392a9",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/company_profile_common_core.v1/bp-work-f6048b3ecbb3032e5833f602.json",
+          "sha256": "3ef79a7b9d1f398ba1f78dec43a8666951770e48dadf6370a4d7acb6344c7133",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/exports/920008.BJ_2025-12-31.json",
+          "sha256": "087d6adb80d134006a5b0c44b6e8f8b131107feedd2bdab1fca195d8cd296961",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920008.BJ"
+          ],
+          "document_hashes": [
+            "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "c7b0ad3f2fffe4746f505c08766acf51ce8d81eaf8f8f04bfeb6cbf3cc254ea3",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "920018.BJ",
+      "name": "宏远股份",
+      "group": "manufacturing",
+      "candidate_priority": 5,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-5d64208ec81debd2b66828ff.json",
+          "sha256": "b4467221eb8ca7899ac1f625d474f4278d7fb4f538c2c02d26878f958d0c0673",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920018.BJ"
+          ],
+          "document_hashes": [
+            "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-af6795293a4eff58ed173e83.json",
+          "sha256": "471877f140f24e7e9c616036fe73067537ad5e1667a98fd87ee1c83b2a499ea0",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920018.BJ"
+          ],
+          "document_hashes": [
+            "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-6e98bfb7e9a6858f24ce3fb7.json",
+          "sha256": "4d4814d1dd3eabf6a6c339a62138ed09553205c07b415a2c41e3a242fae2020d",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920018.BJ"
+          ],
+          "document_hashes": [
+            "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-af6795293a4eff58ed173e83.json",
+          "sha256": "471877f140f24e7e9c616036fe73067537ad5e1667a98fd87ee1c83b2a499ea0",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920018.BJ"
+          ],
+          "document_hashes": [
+            "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/checkpoints/bp-work-6e98bfb7e9a6858f24ce3fb7.json",
+          "sha256": "d3fafcf3b8effc3320fc3be199716f14468151bdde90d7e983608d5a035a9129",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920018.BJ"
+          ],
+          "document_hashes": [
+            "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/checkpoints/bp-work-af6795293a4eff58ed173e83.json",
+          "sha256": "0724d063ef1b61677f73ced3dd1f62fe85294684d83ec675529b2a1b958a8be3",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "920018.BJ"
+          ],
+          "document_hashes": [
+            "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "4a4e4971092b637b9a89ef92e4e8e1f2b378856049bbd3001c8aedb2c6d028d8",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "002475.SZ",
+      "name": "立讯精密",
+      "group": "manufacturing",
+      "candidate_priority": 8,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-713e79ca92f0395c7a5f557e.json",
+          "sha256": "405d66ca677335443d86648a7ea3ac154bca23ab6453cf403183342d2717e849",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002475.SZ"
+          ],
+          "document_hashes": [
+            "957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-afec780cb2dca943be7dc0a1.json",
+          "sha256": "299df0011f4cf64c56c28aff9e01639f2adefcf1d90dc36108a4c573e1501d0a",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002475.SZ"
+          ],
+          "document_hashes": [
+            "957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-abcf920e8513f4fe27ca55bc.json",
+          "sha256": "7584c64a6ab377f20b8fa4bfe8b411cb975bdb3153686e9c409263f421d007a5",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002475.SZ"
+          ],
+          "document_hashes": [
+            "957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-afec780cb2dca943be7dc0a1.json",
+          "sha256": "299df0011f4cf64c56c28aff9e01639f2adefcf1d90dc36108a4c573e1501d0a",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002475.SZ"
+          ],
+          "document_hashes": [
+            "957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/checkpoints/bp-work-abcf920e8513f4fe27ca55bc.json",
+          "sha256": "73a0f829a008eb2283abbd064a793fc4fbc3442c8c344250599b6bb7dd30056c",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002475.SZ"
+          ],
+          "document_hashes": [
+            "957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/checkpoints/bp-work-afec780cb2dca943be7dc0a1.json",
+          "sha256": "43551ab538cd41230bf56e208d8363ccb05818d653f0756b395109ef75413b9e",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002475.SZ"
+          ],
+          "document_hashes": [
+            "957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "957556c331a237cc3235b63659e884c7e1e877b6460f06d5039159f1598e4e46",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "600031.SH",
+      "name": "三一重工",
+      "group": "manufacturing",
+      "candidate_priority": 14,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-3fb6887422aa08f6a4d6b518.json",
+          "sha256": "928529caa9c6e3a3cc8d66f077fbf1eefa0f8c82fe453bd87e3c3fd5df725210",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600031.SH"
+          ],
+          "document_hashes": [
+            "d3f470600ec7d03ff9eb6257a74d1a07486406e02beb55b1f2bab5aaabb173e5"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-ab4401ab188b153222086f05.json",
+          "sha256": "e9809f485dbd1d2944e9cf6e6486a79bd77198d17780c8cd1e6c28c9c63e7739",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600031.SH"
+          ],
+          "document_hashes": [
+            "d3f470600ec7d03ff9eb6257a74d1a07486406e02beb55b1f2bab5aaabb173e5"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-b6148417c3487c0719d3fb8f.json",
+          "sha256": "588a549c11a7116f2efa07bb25938f86b30052ad35c750de7bf082ec38799e48",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600031.SH"
+          ],
+          "document_hashes": [
+            "d3f470600ec7d03ff9eb6257a74d1a07486406e02beb55b1f2bab5aaabb173e5"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-f1ae681b44fde7d68f10b8ff.json",
+          "sha256": "9c28469fba88daec09f87ff9b8d0504d2c4c8e7b483d80bbdb94956d989a4659",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600031.SH"
+          ],
+          "document_hashes": [
+            "d3f470600ec7d03ff9eb6257a74d1a07486406e02beb55b1f2bab5aaabb173e5"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-3fb6887422aa08f6a4d6b518.json",
+          "sha256": "fdbc0f16f29fca01c39b8d96fd8b0f51e57a182be854ae0856e60d3b7c3701ce",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600031.SH"
+          ],
+          "document_hashes": [
+            "d3f470600ec7d03ff9eb6257a74d1a07486406e02beb55b1f2bab5aaabb173e5"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-ab4401ab188b153222086f05.json",
+          "sha256": "b88f0bdb32df342952549a8bae2d48da041534e471070aeb4e9963ae2eef432b",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600031.SH"
+          ],
+          "document_hashes": [
+            "d3f470600ec7d03ff9eb6257a74d1a07486406e02beb55b1f2bab5aaabb173e5"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-b6148417c3487c0719d3fb8f.json",
+          "sha256": "ad9b067e01c7b3b5d5ebb8797d85e9f25ed6e41ef25e165bd6b777640c9ecb81",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600031.SH"
+          ],
+          "document_hashes": [
+            "d3f470600ec7d03ff9eb6257a74d1a07486406e02beb55b1f2bab5aaabb173e5"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-f1ae681b44fde7d68f10b8ff.json",
+          "sha256": "834910d4e8bec14721bd37a80795c17bce55476b2de68b0120270762e90b7a4d",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600031.SH"
+          ],
+          "document_hashes": [
+            "d3f470600ec7d03ff9eb6257a74d1a07486406e02beb55b1f2bab5aaabb173e5"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "d3f470600ec7d03ff9eb6257a74d1a07486406e02beb55b1f2bab5aaabb173e5",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "600009.SH",
+      "name": "上海机场",
+      "group": "services",
+      "candidate_priority": 1,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-ba8924e888bcd3878398ef9a.json",
+          "sha256": "0f919e33d84db41d9d622053e4b847289cdef5d7e1a82c1741412487b1026fee",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600009.SH"
+          ],
+          "document_hashes": [
+            "3f833967d515c5d967341ecc114aaf6d36133a36811b0c97c218bbbdac34365b"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-c5a6701e9d72fb8836337163.json",
+          "sha256": "008ce06209fff4bd213f7c77cf8644e6fa6f70baa3cebb9048c7a694f7de3ffb",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600009.SH"
+          ],
+          "document_hashes": [
+            "3f833967d515c5d967341ecc114aaf6d36133a36811b0c97c218bbbdac34365b"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-ba8924e888bcd3878398ef9a.json",
+          "sha256": "5d710713949b3d0a9a41606732e6567bb5e7ab569923f872856fbf44490aa12e",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600009.SH"
+          ],
+          "document_hashes": [
+            "3f833967d515c5d967341ecc114aaf6d36133a36811b0c97c218bbbdac34365b"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-c5a6701e9d72fb8836337163.json",
+          "sha256": "eadf682d4267ed6d55622a5c3a8e530adb8023070e9c6da6ee4a5e45dff81669",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600009.SH"
+          ],
+          "document_hashes": [
+            "3f833967d515c5d967341ecc114aaf6d36133a36811b0c97c218bbbdac34365b"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "3f833967d515c5d967341ecc114aaf6d36133a36811b0c97c218bbbdac34365b",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "601872.SH",
+      "name": "招商轮船",
+      "group": "services",
+      "candidate_priority": 2,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-a62efc2b380d6db237e8a489.json",
+          "sha256": "3fe569ae988cebb8416bebd011b2356edf00e1764e3e02667f34da3dc3fc29f3",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601872.SH"
+          ],
+          "document_hashes": [
+            "3fe6f99980f9f0c2ac241e2f826660141d118af2fe53eafab49e146ef9464a18"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-c5f9ab4bd5ad7613874faf67.json",
+          "sha256": "002b385c578ad51ab4b87cf839dcb35b0b3961d824e29fe2c388b13ce9cf9e71",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601872.SH"
+          ],
+          "document_hashes": [
+            "3fe6f99980f9f0c2ac241e2f826660141d118af2fe53eafab49e146ef9464a18"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/exports-6fo-20261126/601872.SH_2025-12-31.json",
+          "sha256": "c84da7fc21e32e2874445eadfcaba18943882e0cbcf4e52f046d1381b5cabdd7",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601872.SH"
+          ],
+          "document_hashes": [
+            "3fe6f99980f9f0c2ac241e2f826660141d118af2fe53eafab49e146ef9464a18"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/bp-work-a62efc2b380d6db237e8a489.json",
+          "sha256": "3fe569ae988cebb8416bebd011b2356edf00e1764e3e02667f34da3dc3fc29f3",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601872.SH"
+          ],
+          "document_hashes": [
+            "3fe6f99980f9f0c2ac241e2f826660141d118af2fe53eafab49e146ef9464a18"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/bp-work-c5f9ab4bd5ad7613874faf67.json",
+          "sha256": "002b385c578ad51ab4b87cf839dcb35b0b3961d824e29fe2c388b13ce9cf9e71",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601872.SH"
+          ],
+          "document_hashes": [
+            "3fe6f99980f9f0c2ac241e2f826660141d118af2fe53eafab49e146ef9464a18"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/checkpoints/bp-work-a62efc2b380d6db237e8a489.json",
+          "sha256": "42bde5a3936e47fd773c3e92d2da6015d35195b4bc48d270f706b10f8759a81d",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601872.SH"
+          ],
+          "document_hashes": [
+            "3fe6f99980f9f0c2ac241e2f826660141d118af2fe53eafab49e146ef9464a18"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/checkpoints/bp-work-c5f9ab4bd5ad7613874faf67.json",
+          "sha256": "fa0d9a4b1ad4e651d6b55ab80c9387d102610cc01982e28ebc2cefd1ae35c434",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601872.SH"
+          ],
+          "document_hashes": [
+            "3fe6f99980f9f0c2ac241e2f826660141d118af2fe53eafab49e146ef9464a18"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_delivery_20261125/company_profile_common_core.v1/bp-work-a62efc2b380d6db237e8a489.json",
+          "sha256": "3fe569ae988cebb8416bebd011b2356edf00e1764e3e02667f34da3dc3fc29f3",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601872.SH"
+          ],
+          "document_hashes": [
+            "3fe6f99980f9f0c2ac241e2f826660141d118af2fe53eafab49e146ef9464a18"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_delivery_20261125/company_profile_common_core.v1/bp-work-c5f9ab4bd5ad7613874faf67.json",
+          "sha256": "002b385c578ad51ab4b87cf839dcb35b0b3961d824e29fe2c388b13ce9cf9e71",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601872.SH"
+          ],
+          "document_hashes": [
+            "3fe6f99980f9f0c2ac241e2f826660141d118af2fe53eafab49e146ef9464a18"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "3fe6f99980f9f0c2ac241e2f826660141d118af2fe53eafab49e146ef9464a18",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "600754.SH",
+      "name": "锦江酒店",
+      "group": "services",
+      "candidate_priority": 3,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-3169eae2a749e9bf1ca9ff6a.json",
+          "sha256": "6d52a0e51630ec5c971f3019beb27e675f9c276bf00eca225bdcbd3d7bcfd4e8",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600754.SH"
+          ],
+          "document_hashes": [
+            "836803180b4f26c9fc35c64a80ff3fbc043b84a9640c98eb4eb758f19d105e30"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-8a79aad137905d90638f9dca.json",
+          "sha256": "97693a710499b060fa6b2f77ca86785d1e53fd45f31a477dedb88a1bcdc315d0",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600754.SH"
+          ],
+          "document_hashes": [
+            "836803180b4f26c9fc35c64a80ff3fbc043b84a9640c98eb4eb758f19d105e30"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/exports-6fo-20261126/600754.SH_2025-12-31.json",
+          "sha256": "d1d9bdac08204728eb122951ebab53fa1d08748848b3f0cf6aba4b67fe8cbb54",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600754.SH"
+          ],
+          "document_hashes": [
+            "836803180b4f26c9fc35c64a80ff3fbc043b84a9640c98eb4eb758f19d105e30"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/bp-work-3169eae2a749e9bf1ca9ff6a.json",
+          "sha256": "6d52a0e51630ec5c971f3019beb27e675f9c276bf00eca225bdcbd3d7bcfd4e8",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600754.SH"
+          ],
+          "document_hashes": [
+            "836803180b4f26c9fc35c64a80ff3fbc043b84a9640c98eb4eb758f19d105e30"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/bp-work-8a79aad137905d90638f9dca.json",
+          "sha256": "97693a710499b060fa6b2f77ca86785d1e53fd45f31a477dedb88a1bcdc315d0",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600754.SH"
+          ],
+          "document_hashes": [
+            "836803180b4f26c9fc35c64a80ff3fbc043b84a9640c98eb4eb758f19d105e30"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/checkpoints/bp-work-3169eae2a749e9bf1ca9ff6a.json",
+          "sha256": "4a5b12f6576c997f364cfd31c3ded8f7fc67e4b63e97113af2e7567ca594fa41",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600754.SH"
+          ],
+          "document_hashes": [
+            "836803180b4f26c9fc35c64a80ff3fbc043b84a9640c98eb4eb758f19d105e30"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/checkpoints/bp-work-8a79aad137905d90638f9dca.json",
+          "sha256": "74db42b533d439094c4eaaeef96660463d3a29ada414ef1e4c07f2d99c9881cb",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600754.SH"
+          ],
+          "document_hashes": [
+            "836803180b4f26c9fc35c64a80ff3fbc043b84a9640c98eb4eb758f19d105e30"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_delivery_20261125/company_profile_common_core.v1/bp-work-3169eae2a749e9bf1ca9ff6a.json",
+          "sha256": "6d52a0e51630ec5c971f3019beb27e675f9c276bf00eca225bdcbd3d7bcfd4e8",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600754.SH"
+          ],
+          "document_hashes": [
+            "836803180b4f26c9fc35c64a80ff3fbc043b84a9640c98eb4eb758f19d105e30"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_delivery_20261125/company_profile_common_core.v1/bp-work-8a79aad137905d90638f9dca.json",
+          "sha256": "97693a710499b060fa6b2f77ca86785d1e53fd45f31a477dedb88a1bcdc315d0",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600754.SH"
+          ],
+          "document_hashes": [
+            "836803180b4f26c9fc35c64a80ff3fbc043b84a9640c98eb4eb758f19d105e30"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "836803180b4f26c9fc35c64a80ff3fbc043b84a9640c98eb4eb758f19d105e30",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "000089.SZ",
+      "name": "深圳机场",
+      "group": "services",
+      "candidate_priority": 6,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/000089/executions/6eu-000089-first_read/budget.json",
+          "sha256": "354e18e158c0f06f53623ca7ba1bd17cd2bc0e46c34240d30a195daf1f546be2",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/000089/executions/6eu-000089-first_read/result.json",
+          "sha256": "f72719edb79a5cd01ed62b805cdfff7af33bfa9379fd9063350679c8df4c8bb9",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/000089/executions/6eu-000089-first_read/started.json",
+          "sha256": "6f0e168ebb262d4b4fa9a6d9b85fc622e06f95db96d733db210297acd60c00a8",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/000089/executions/6eu-000089-review_batch/budget.json",
+          "sha256": "9e7a7fdb007919c3d0b68b64b98db825ceda3622c338bcb56c4705d40bf490a9",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/000089/executions/6eu-000089-review_batch/result.json",
+          "sha256": "0b5104c5605d2cf8b904486e2306b00fc3b6e25126cb70d0f2e37879aa2a3176",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/000089/executions/6eu-000089-review_batch/started.json",
+          "sha256": "ca949f8585453ee1af503e5761657d12e84880a52e499b0c5392470e46c0b177",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/company_profile_common_core.v1/bp-work-37f47d2fe3307cc1723a78c5.json",
+          "sha256": "d94992078c759cb5f50fddf7121819f87083cc59b3a83950bd4ad54cd69bc458",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/company_profile_common_core.v1/bp-work-af712f3cfc13ce2c01da967f.json",
+          "sha256": "28d1df663aaad9369abe917ca201943c39ee07aa7dad60ba13ae11c56efb8532",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/exports/000089.SZ_2025-12-31.json",
+          "sha256": "3d53fc4b76f7b822742447f41cec0f8ed0f05611cfdc2b557f73596d961280b9",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/000089/company_profile_common_core.v1/bp-work-37f47d2fe3307cc1723a78c5.json",
+          "sha256": "d94992078c759cb5f50fddf7121819f87083cc59b3a83950bd4ad54cd69bc458",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/000089/company_profile_common_core.v1/bp-work-af712f3cfc13ce2c01da967f.json",
+          "sha256": "28d1df663aaad9369abe917ca201943c39ee07aa7dad60ba13ae11c56efb8532",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/000089/company_profile_common_core.v1/checkpoints/bp-work-37f47d2fe3307cc1723a78c5.json",
+          "sha256": "76417a2195b8ada74d505a14e5e480ae4565e4a29072a960d0433131f5e5fcf1",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/000089/company_profile_common_core.v1/checkpoints/bp-work-af712f3cfc13ce2c01da967f.json",
+          "sha256": "f1344f806b918c6a16fb91dabb6074a3a007aaa11764d50ba064289fcbf14c72",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/company_profile_common_core.v1/bp-work-37f47d2fe3307cc1723a78c5.json",
+          "sha256": "d94992078c759cb5f50fddf7121819f87083cc59b3a83950bd4ad54cd69bc458",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/company_profile_common_core.v1/bp-work-af712f3cfc13ce2c01da967f.json",
+          "sha256": "28d1df663aaad9369abe917ca201943c39ee07aa7dad60ba13ae11c56efb8532",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/delivery/000089.SZ_2025-12-31.json",
+          "sha256": "3d53fc4b76f7b822742447f41cec0f8ed0f05611cfdc2b557f73596d961280b9",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/company_profile_common_core.v1/bp-work-37f47d2fe3307cc1723a78c5.json",
+          "sha256": "d94992078c759cb5f50fddf7121819f87083cc59b3a83950bd4ad54cd69bc458",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/company_profile_common_core.v1/bp-work-af712f3cfc13ce2c01da967f.json",
+          "sha256": "28d1df663aaad9369abe917ca201943c39ee07aa7dad60ba13ae11c56efb8532",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/exports/000089.SZ_2025-12-31.json",
+          "sha256": "3d53fc4b76f7b822742447f41cec0f8ed0f05611cfdc2b557f73596d961280b9",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000089.SZ"
+          ],
+          "document_hashes": [
+            "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "5968d2bead752acb53d6a3cb2127e49319137bba39e074a691581c18299c4db4",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "600004.SH",
+      "name": "白云机场",
+      "group": "services",
+      "candidate_priority": 9,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-0f87b0bcfa1d8cedcaaac3d1.json",
+          "sha256": "bb4bf85eea12872d5e40c890934c63b3612b05cafec14c0ee1bf2745a3baa25d",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600004.SH"
+          ],
+          "document_hashes": [
+            "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-18f204243f8022e22d9d0c48.json",
+          "sha256": "06e4fba325752586d94bc2f698fa948a7db0e0d013e2a400040f4d84d8aaa41e",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600004.SH"
+          ],
+          "document_hashes": [
+            "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-5d1215f542d18b4d16ddd500.json",
+          "sha256": "389c45a37b1b26fc87436704fd9d1456cdcf87ae9a19ed664e3b76a53ed35faa",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600004.SH"
+          ],
+          "document_hashes": [
+            "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-946a0a5296c2144c1ebc161a.json",
+          "sha256": "1706e562cdb6e3ef28f59331694d1c559cc92f6b525a574c17253fb654239f1b",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600004.SH"
+          ],
+          "document_hashes": [
+            "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-b56e18aa8b41d20115d45f0b.json",
+          "sha256": "573bde28acb257377f0bbeb08038c92bddfc12fc765723fd5fa021af2d9987d6",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600004.SH"
+          ],
+          "document_hashes": [
+            "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-c5ddb89a2daeb7cf1ff35997.json",
+          "sha256": "1bd50b7b46e7474b650f9c0a36a602f85a390f44c33cb80c62dbb54fc7ce7bd4",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600004.SH"
+          ],
+          "document_hashes": [
+            "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-0f87b0bcfa1d8cedcaaac3d1.json",
+          "sha256": "56d0fc5e7ca7873c6479c35b420fdc279aa2b5bad4567c327c55ca62b3f7a9fd",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600004.SH"
+          ],
+          "document_hashes": [
+            "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-18f204243f8022e22d9d0c48.json",
+          "sha256": "221f5303252d8d38154d609dcd38107292e13f48b14477b006b26b77372e9209",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600004.SH"
+          ],
+          "document_hashes": [
+            "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-5d1215f542d18b4d16ddd500.json",
+          "sha256": "14febde91dfd7c72dcd2379ff7ca14500bbf352ba4cfe84ad91a86a8ff776f42",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600004.SH"
+          ],
+          "document_hashes": [
+            "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-946a0a5296c2144c1ebc161a.json",
+          "sha256": "bbf874b94f44761e3455c77e847bc07fffed4fcbe8bcd760ce742d6a2e6a7997",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600004.SH"
+          ],
+          "document_hashes": [
+            "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-b56e18aa8b41d20115d45f0b.json",
+          "sha256": "f7aac25ceab644b29223761cb8fa396f39da0e3df37b3f8c9b32950d68314248",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600004.SH"
+          ],
+          "document_hashes": [
+            "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-c5ddb89a2daeb7cf1ff35997.json",
+          "sha256": "8107c93b174d68fbc16e6e9c9a39eab416337cdafad40b715fd2dd39360201cb",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600004.SH"
+          ],
+          "document_hashes": [
+            "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "9e0985f918abc4ac54ab33597cb56723545f242dff5a8bd859504b699f441099",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "600012.SH",
+      "name": "皖通高速",
+      "group": "services",
+      "candidate_priority": 13,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-3257efd2e19d96015bb8114a.json",
+          "sha256": "38980ec13ee1e8bf76ee1f39c872f16344d26ba16f3ead56c843dfe67333e993",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600012.SH"
+          ],
+          "document_hashes": [
+            "9f21aba857a97b3567aa7a39dccbc35ec47cf691d805c3e06d14adcd1b8cf7a3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-8bd0f6671c0c8b146b49d0c4.json",
+          "sha256": "fbb6471da2d84200530b185c28b1b80b23f9a78d47d3a975399258ee510b1df0",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600012.SH"
+          ],
+          "document_hashes": [
+            "9f21aba857a97b3567aa7a39dccbc35ec47cf691d805c3e06d14adcd1b8cf7a3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-98628b77f79529a5ff3d35c0.json",
+          "sha256": "a22cde6947e5ed450914a95b63d42a61c6d507768ab1935c6a7ba826fa579e70",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600012.SH"
+          ],
+          "document_hashes": [
+            "9f21aba857a97b3567aa7a39dccbc35ec47cf691d805c3e06d14adcd1b8cf7a3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/bp-work-c3638b59717df4116fb46f14.json",
+          "sha256": "06fba71235dced1a3430f0a612598f96871e05dd926d6b22f9d6217840467b06",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600012.SH"
+          ],
+          "document_hashes": [
+            "9f21aba857a97b3567aa7a39dccbc35ec47cf691d805c3e06d14adcd1b8cf7a3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-3257efd2e19d96015bb8114a.json",
+          "sha256": "6dbbd92012adc935585f7e5a7e65b2fc80b614a2e6594aed065598f99d704f76",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600012.SH"
+          ],
+          "document_hashes": [
+            "9f21aba857a97b3567aa7a39dccbc35ec47cf691d805c3e06d14adcd1b8cf7a3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-8bd0f6671c0c8b146b49d0c4.json",
+          "sha256": "8d3fce12869bb7398ac69ca05e829d719da753445ff82123960645e107629312",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600012.SH"
+          ],
+          "document_hashes": [
+            "9f21aba857a97b3567aa7a39dccbc35ec47cf691d805c3e06d14adcd1b8cf7a3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-98628b77f79529a5ff3d35c0.json",
+          "sha256": "b4be337225ac58524cb4363ee9fa459dfa3f021868b86dd811b17f875d9779c7",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600012.SH"
+          ],
+          "document_hashes": [
+            "9f21aba857a97b3567aa7a39dccbc35ec47cf691d805c3e06d14adcd1b8cf7a3"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_common_core/company_profile_common_core.v1/checkpoints/bp-work-c3638b59717df4116fb46f14.json",
+          "sha256": "5aa893e3f92a16ed9545b774f2f6f472539fa4b3d9f4dc79639363ac0715a530",
+          "kind": "checkpoint_attempt",
+          "instrument_ids": [
+            "600012.SH"
+          ],
+          "document_hashes": [
+            "9f21aba857a97b3567aa7a39dccbc35ec47cf691d805c3e06d14adcd1b8cf7a3"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "9f21aba857a97b3567aa7a39dccbc35ec47cf691d805c3e06d14adcd1b8cf7a3",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "601288.SH",
+      "name": "农业银行",
+      "group": "financial",
+      "candidate_priority": 1,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601288/executions/6eu-601288-first_read/budget.json",
+          "sha256": "d7b2d8ff3e7ef9cb546018a6f23427a0aa95e4bd7c43b8992fa63148093e1f7c",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601288/executions/6eu-601288-first_read/result.json",
+          "sha256": "7f337e66309d9a0741d9b7934f4354b4880ea9c7a889a9c6f6829a16d633d2f8",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601288/executions/6eu-601288-first_read/started.json",
+          "sha256": "3d5c13a9052113d6459cc81cc7eddb14ab8f902b7e5ea6083d5f6d9abbf5b4a1",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601288/executions/6eu-601288-review_batch/budget.json",
+          "sha256": "253b053d2ba2d2ef0c27709a9b5503f9bb9e0e8caac0b0a6bc733d6a5a47cfd5",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601288/executions/6eu-601288-review_batch/result.json",
+          "sha256": "15012682981ba0a284fa34f54416a1fec601e2bc694dfeb6f3a5a882990b2e7a",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601288/executions/6eu-601288-review_batch/started.json",
+          "sha256": "e2acd4561208ec0661c0ca982fd63feb9a42e3bc5bab037b1bc7fe6271aa85a9",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/company_profile_common_core.v1/bp-work-6170f3946dfb9b4aea05cc44.json",
+          "sha256": "e1ede7e15db754ffc3d131a2cdb22bb9acf9da6d540a4461db373b6d1b9bd1fa",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/company_profile_common_core.v1/bp-work-a1d1b54a4df89564bd62712d.json",
+          "sha256": "18fbf3abef480f51d2d2d48850caa30ca1ca1d707a41d1b573484e4db80c10aa",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/exports/601288.SH_2025-12-31.json",
+          "sha256": "4c3d205a0353c4fd160d3f9b5198277c90c02b24317459c3b177e257e1a10818",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/601288/company_profile_common_core.v1/bp-work-6170f3946dfb9b4aea05cc44.json",
+          "sha256": "930f24dcfcdb26f1ea588cea1764d2f58fddd5e58892fbcffd388a0259909f42",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/601288/company_profile_common_core.v1/bp-work-a1d1b54a4df89564bd62712d.json",
+          "sha256": "18fbf3abef480f51d2d2d48850caa30ca1ca1d707a41d1b573484e4db80c10aa",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/601288/company_profile_common_core.v1/checkpoints/bp-work-6170f3946dfb9b4aea05cc44.json",
+          "sha256": "a3190a3129f5bc531b4d9c233ee31517e8c67b597884eac348b7c4cd1b01614d",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/601288/company_profile_common_core.v1/checkpoints/bp-work-a1d1b54a4df89564bd62712d.json",
+          "sha256": "ce0754809b3c063aea435d4448db801a58e4dee9c1abafd736de390a53a8e6ed",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/company_profile_common_core.v1/bp-work-6170f3946dfb9b4aea05cc44.json",
+          "sha256": "930f24dcfcdb26f1ea588cea1764d2f58fddd5e58892fbcffd388a0259909f42",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/company_profile_common_core.v1/bp-work-a1d1b54a4df89564bd62712d.json",
+          "sha256": "18fbf3abef480f51d2d2d48850caa30ca1ca1d707a41d1b573484e4db80c10aa",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/delivery/601288.SH_2025-12-31.json",
+          "sha256": "4c3d205a0353c4fd160d3f9b5198277c90c02b24317459c3b177e257e1a10818",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/company_profile_common_core.v1/bp-work-6170f3946dfb9b4aea05cc44.json",
+          "sha256": "930f24dcfcdb26f1ea588cea1764d2f58fddd5e58892fbcffd388a0259909f42",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/company_profile_common_core.v1/bp-work-a1d1b54a4df89564bd62712d.json",
+          "sha256": "18fbf3abef480f51d2d2d48850caa30ca1ca1d707a41d1b573484e4db80c10aa",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/exports/601288.SH_2025-12-31.json",
+          "sha256": "4c3d205a0353c4fd160d3f9b5198277c90c02b24317459c3b177e257e1a10818",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601288.SH"
+          ],
+          "document_hashes": [
+            "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "601628.SH",
+      "name": "中国人寿",
+      "group": "financial",
+      "candidate_priority": 3,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-258f35a5274cfd89f1fd04d0.json",
+          "sha256": "17df53627572dbac4757653b3040b51f2c10afdd95e9304858b323ebe8d0f23a",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601628.SH"
+          ],
+          "document_hashes": [
+            "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-7068e0776aa19710a81fb7c4.json",
+          "sha256": "5e72d7e08d333e711c4f6978dac0f566e518071680523e52b203dee7059f607c",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601628.SH"
+          ],
+          "document_hashes": [
+            "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/exports-6fo-20261126/601628.SH_2025-12-31.json",
+          "sha256": "65b01353c6ac1de68702bf6c0c72dfcc1834d89592aa1b5feb9c2cb0cde8baed",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601628.SH"
+          ],
+          "document_hashes": [
+            "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/bp-work-258f35a5274cfd89f1fd04d0.json",
+          "sha256": "17df53627572dbac4757653b3040b51f2c10afdd95e9304858b323ebe8d0f23a",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601628.SH"
+          ],
+          "document_hashes": [
+            "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/bp-work-7068e0776aa19710a81fb7c4.json",
+          "sha256": "5e72d7e08d333e711c4f6978dac0f566e518071680523e52b203dee7059f607c",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601628.SH"
+          ],
+          "document_hashes": [
+            "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/checkpoints/bp-work-258f35a5274cfd89f1fd04d0.json",
+          "sha256": "59d17be3238244bdc419ac77299026497ac9061094e2dd1bf5115dec32cd52e7",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601628.SH"
+          ],
+          "document_hashes": [
+            "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/checkpoints/bp-work-7068e0776aa19710a81fb7c4.json",
+          "sha256": "8e7a1c4247a7ddbd312d46d41f62e971d84257b3915170703037e492696e20c2",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601628.SH"
+          ],
+          "document_hashes": [
+            "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_delivery_20261125/company_profile_common_core.v1/bp-work-258f35a5274cfd89f1fd04d0.json",
+          "sha256": "17df53627572dbac4757653b3040b51f2c10afdd95e9304858b323ebe8d0f23a",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601628.SH"
+          ],
+          "document_hashes": [
+            "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_delivery_20261125/company_profile_common_core.v1/bp-work-7068e0776aa19710a81fb7c4.json",
+          "sha256": "5e72d7e08d333e711c4f6978dac0f566e518071680523e52b203dee7059f607c",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601628.SH"
+          ],
+          "document_hashes": [
+            "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "002142.SZ",
+      "name": "宁波银行",
+      "group": "financial",
+      "candidate_priority": 6,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_batch_reviewed_20261121/company_profile_common_core.v1/bp-work-b9c957eb2ed7cf1a2da0ca3e.json",
+          "sha256": "13d0b71da469a780ed934cda502363dd56540d582a476272593f29c571313538",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_galaxy_enriched_20261120/company_profile_common_core.v1/bp-work-b9c957eb2ed7cf1a2da0ca3e.json",
+          "sha256": "13d0b71da469a780ed934cda502363dd56540d582a476272593f29c571313538",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_galaxy_v7_20261120/company_profile_common_core.v1/bp-work-b9c957eb2ed7cf1a2da0ca3e.json",
+          "sha256": "13d0b71da469a780ed934cda502363dd56540d582a476272593f29c571313538",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_release_20261121/company_profile_common_core.v1/bp-work-b8845b7602e9c1dda0799704.json",
+          "sha256": "db940eebd586d3b02be45cc01d487147fe0eeacbad21c46a0995fa746bce4eb5",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_release_20261121/company_profile_common_core.v1/bp-work-cdd7fedb987f076a42eb461a.json",
+          "sha256": "d8c00e4c6e28ce9d35704718da0d7ac62b1165cd76c1c1f283ad518386a3050e",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_release_20261121/delivery/002142.SZ_2025-12-31.json",
+          "sha256": "2645228fc8bfdb02c6963466e901b4039c745ae4d5a41b71b7694a04eecf0d1a",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_reviewed_20261120/company_profile_common_core.v1/bp-work-b9c957eb2ed7cf1a2da0ca3e.json",
+          "sha256": "13d0b71da469a780ed934cda502363dd56540d582a476272593f29c571313538",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_s2_confirmation_20261119/company_profile_common_core.v1/bp-work-b9c957eb2ed7cf1a2da0ca3e.json",
+          "sha256": "13d0b71da469a780ed934cda502363dd56540d582a476272593f29c571313538",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_sf_reviewed_20261120/company_profile_common_core.v1/bp-work-b9c957eb2ed7cf1a2da0ca3e.json",
+          "sha256": "13d0b71da469a780ed934cda502363dd56540d582a476272593f29c571313538",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_two_phase_20261121/company_profile_common_core.v1/bp-work-b8845b7602e9c1dda0799704.json",
+          "sha256": "db940eebd586d3b02be45cc01d487147fe0eeacbad21c46a0995fa746bce4eb5",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_two_phase_20261121/company_profile_common_core.v1/bp-work-cdd7fedb987f076a42eb461a.json",
+          "sha256": "d8c00e4c6e28ce9d35704718da0d7ac62b1165cd76c1c1f283ad518386a3050e",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_two_phase_20261121/company_profile_common_core.v1/checkpoints/bp-work-b8845b7602e9c1dda0799704.json",
+          "sha256": "c52efe48c6c87b3517de785f35a1cb5b8365e4924687d55b17493eb379a492e8",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_two_phase_20261121/company_profile_common_core.v1/checkpoints/bp-work-cdd7fedb987f076a42eb461a.json",
+          "sha256": "60acd8859fa142ca88e23c92a6c065667695b77587effc50172776d9f5874596",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-confirmation-result-20261119/002142/runtime.json",
+          "sha256": "18f78541ef4c93c067d60688dcfb0e973fe9aa0e8341b92f590048e9754a548c",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "002142.SZ"
+          ],
+          "document_hashes": [
+            "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "6610078eb1d109465781dbd47d3256d4abbbe2f4ff1f8017e1724b3fadb35558",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "000001.SZ",
+      "name": "平安银行",
+      "group": "financial",
+      "candidate_priority": 7,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_six_regression_20261119/company_profile_common_core.v1/bp-work-2db1b766a44e7ef11adc3b0d.json",
+          "sha256": "9b5c3ad28754bbfe188a561012e16b817103f9404e149a346d14cdccaeb8b41e",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000001.SZ"
+          ],
+          "document_hashes": [
+            "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-six-issue-regression-20261119/000001/runtime.json",
+          "sha256": "0ca6cdeb7291cd191f1f222bfb39bb147842e90b51b368b2f374020376ac5c1e",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000001.SZ"
+          ],
+          "document_hashes": [
+            "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "601336.SH",
+      "name": "新华保险",
+      "group": "financial",
+      "candidate_priority": 14,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-333c540601b9ccb09a5647f1.json",
+          "sha256": "9aeeb4879dd14df5ab13bfd5321b25838298a43e50999735b1746d02efeec38b",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601336.SH"
+          ],
+          "document_hashes": [
+            "4a5d6ee54dc0a351acac6d9d3ce1d0eee6d4a388c4c36c1668a35d5ffd35c528"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-406e2ee2dd9631a69c4b76d8.json",
+          "sha256": "6264045f68ff8769ac2da196cea73569e480478ed316f56163aec3fa9492976a",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601336.SH"
+          ],
+          "document_hashes": [
+            "4a5d6ee54dc0a351acac6d9d3ce1d0eee6d4a388c4c36c1668a35d5ffd35c528"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/raw20/company_profile_common_core.v1/bp-work-406e2ee2dd9631a69c4b76d8.json",
+          "sha256": "6264045f68ff8769ac2da196cea73569e480478ed316f56163aec3fa9492976a",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601336.SH"
+          ],
+          "document_hashes": [
+            "4a5d6ee54dc0a351acac6d9d3ce1d0eee6d4a388c4c36c1668a35d5ffd35c528"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/raw20/company_profile_common_core.v1/bp-work-902387591f4553d15f15cfb5.json",
+          "sha256": "fd7109a1148045bc767c0865ae1a0105d3923251516821136df65c03813c4512",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601336.SH"
+          ],
+          "document_hashes": [
+            "4a5d6ee54dc0a351acac6d9d3ce1d0eee6d4a388c4c36c1668a35d5ffd35c528"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/raw20/company_profile_common_core.v1/checkpoints/bp-work-406e2ee2dd9631a69c4b76d8.json",
+          "sha256": "e185e9808ddc2d8bf6f658a450c65b0af07f84c8b59f8a1883ef5fc7e2609248",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601336.SH"
+          ],
+          "document_hashes": [
+            "4a5d6ee54dc0a351acac6d9d3ce1d0eee6d4a388c4c36c1668a35d5ffd35c528"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-prospective20-closeout-20261128/raw20/company_profile_common_core.v1/checkpoints/bp-work-902387591f4553d15f15cfb5.json",
+          "sha256": "4895943eebf938cf486c856403219e58d62e53de5fa3a11670dc51de97c296f9",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601336.SH"
+          ],
+          "document_hashes": [
+            "4a5d6ee54dc0a351acac6d9d3ce1d0eee6d4a388c4c36c1668a35d5ffd35c528"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "4a5d6ee54dc0a351acac6d9d3ce1d0eee6d4a388c4c36c1668a35d5ffd35c528",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "601319.SH",
+      "name": "中国人保",
+      "group": "financial",
+      "candidate_priority": 15,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-first_read/budget.json",
+          "sha256": "c4e43bd4a87051240c1af3da584aca496ef778f9a1f711e72d5fb5cd05d1fdda",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-first_read/result.json",
+          "sha256": "931a5126c45c34db8389563ad07ec326b273e32377ac4499c22d2e63739a8a30",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-first_read/started.json",
+          "sha256": "90c5591c17e6bdbedc62f108d34a7daa5b15420e130bcccc81f7a6d27aac558c",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-review_batch/budget.json",
+          "sha256": "5fd3933636c765078325605548955396de4b8aca15509fc1eddaa93b4aa15cd7",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-review_batch/result.json",
+          "sha256": "703b67284ac0236cbe4d08634d679e232d01cae9f777f61d79756b85ffd59811",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/601319/executions/6eu-601319-review_batch/started.json",
+          "sha256": "2be2978ed8407c89b39b53f7f2f1210827fcd89541dc3086568e0cd459881b79",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/company_profile_common_core.v1/bp-work-46742d3f87bc29c8d3afc798.json",
+          "sha256": "11873d0ae90f6514cfe4b85215bf3aa78576cbf5d63b0fc93b36acd7ebe308c4",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/company_profile_common_core.v1/bp-work-de39f8482299cb4412fafe32.json",
+          "sha256": "30d78e29e81688b951da84f0d800bf500dd19067c589e15d1feaa4539e9ef03b",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/exports/601319.SH_2025-12-31.json",
+          "sha256": "e954e9343a7bd24fc49c8f5d1f3616d91075f177b65701662544a368b121891b",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/601319/company_profile_common_core.v1/bp-work-46742d3f87bc29c8d3afc798.json",
+          "sha256": "11873d0ae90f6514cfe4b85215bf3aa78576cbf5d63b0fc93b36acd7ebe308c4",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/601319/company_profile_common_core.v1/bp-work-de39f8482299cb4412fafe32.json",
+          "sha256": "30d78e29e81688b951da84f0d800bf500dd19067c589e15d1feaa4539e9ef03b",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/601319/company_profile_common_core.v1/checkpoints/bp-work-46742d3f87bc29c8d3afc798.json",
+          "sha256": "2ab7528b55d73b5adb480c1a961077230a593388ffe7ace7de9c7c793fbe7cfc",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/601319/company_profile_common_core.v1/checkpoints/bp-work-de39f8482299cb4412fafe32.json",
+          "sha256": "2d1dba13afa9cdf0f3677f88aa6bf948ec00ff66ec9d3ba7c83073ce4763c99a",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/company_profile_common_core.v1/bp-work-46742d3f87bc29c8d3afc798.json",
+          "sha256": "11873d0ae90f6514cfe4b85215bf3aa78576cbf5d63b0fc93b36acd7ebe308c4",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/company_profile_common_core.v1/bp-work-de39f8482299cb4412fafe32.json",
+          "sha256": "30d78e29e81688b951da84f0d800bf500dd19067c589e15d1feaa4539e9ef03b",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/delivery/601319.SH_2025-12-31.json",
+          "sha256": "e954e9343a7bd24fc49c8f5d1f3616d91075f177b65701662544a368b121891b",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/company_profile_common_core.v1/bp-work-46742d3f87bc29c8d3afc798.json",
+          "sha256": "11873d0ae90f6514cfe4b85215bf3aa78576cbf5d63b0fc93b36acd7ebe308c4",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/company_profile_common_core.v1/bp-work-de39f8482299cb4412fafe32.json",
+          "sha256": "30d78e29e81688b951da84f0d800bf500dd19067c589e15d1feaa4539e9ef03b",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/exports/601319.SH_2025-12-31.json",
+          "sha256": "e954e9343a7bd24fc49c8f5d1f3616d91075f177b65701662544a368b121891b",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "601319.SH"
+          ],
+          "document_hashes": [
+            "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "c8e5ed5435197ff0c056ee9ad6aa630b6e7a655a47ba61e18d352e89745791fe",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "600170.SH",
+      "name": "上海建工",
+      "group": "multiple_businesses",
+      "candidate_priority": 2,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/600170/executions/6eu-600170-first_read/budget.json",
+          "sha256": "b5ef7e3c51aa97b9f29cc5ea481322d2131018db3ff12337c3ee4a88a25c7d73",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/600170/executions/6eu-600170-first_read/result.json",
+          "sha256": "1776bc20d329c5940842bdc69cff27f190e011ce383e33a784f642b571aaa329",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/600170/executions/6eu-600170-first_read/started.json",
+          "sha256": "d2e9ccae8983d9b2618042cec389cb8369543a83fe3ab68ba5d9ba6a647b119e",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/600170/executions/6eu-600170-review_batch/budget.json",
+          "sha256": "b803ca35eccfb02ee6e5d61962d54e954f6063a373f2499fb80cc8b0901f4412",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/600170/executions/6eu-600170-review_batch/result.json",
+          "sha256": "4ff77f3f70c411eef766e123624ba47e94d85bce4dd375824648f6bc25eb2e8a",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/checkpoints/company_profile_prospective20_20261122/600170/executions/6eu-600170-review_batch/started.json",
+          "sha256": "189f126475f334b1719564b304a97cefc3e5f1efdc6bb054922e303055ab1e83",
+          "kind": "execution_attempt",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": []
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/company_profile_common_core.v1/bp-work-427690950486e5183624654c.json",
+          "sha256": "568dfdb97169c20c2699ac6153186480cdac4ead9ac78b10d5ef6ebe2516e896",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/company_profile_common_core.v1/bp-work-bbd86a57590b1d128b035c7f.json",
+          "sha256": "a3abc784f02d3587bf917b6bf2d9070a921f0242d4e7494c97d4d506e24eb374",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_daily_release_20261122/exports/600170.SH_2025-12-31.json",
+          "sha256": "ae8c3f6ab37c2d3d2498ccbcb1f188f8a539e58eeba5914544efd5fea447c779",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/600170/company_profile_common_core.v1/bp-work-427690950486e5183624654c.json",
+          "sha256": "568dfdb97169c20c2699ac6153186480cdac4ead9ac78b10d5ef6ebe2516e896",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/600170/company_profile_common_core.v1/bp-work-bbd86a57590b1d128b035c7f.json",
+          "sha256": "a3abc784f02d3587bf917b6bf2d9070a921f0242d4e7494c97d4d506e24eb374",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/600170/company_profile_common_core.v1/checkpoints/bp-work-427690950486e5183624654c.json",
+          "sha256": "6bd049423b8700994a05441bca25beb2213dcecb4e89b0562d23737250f74c86",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_20261122/600170/company_profile_common_core.v1/checkpoints/bp-work-bbd86a57590b1d128b035c7f.json",
+          "sha256": "62d0bae707a3289940376ddd6fd892542b68cae306d61057ef3522802c74ca33",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/company_profile_common_core.v1/bp-work-427690950486e5183624654c.json",
+          "sha256": "568dfdb97169c20c2699ac6153186480cdac4ead9ac78b10d5ef6ebe2516e896",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/company_profile_common_core.v1/bp-work-bbd86a57590b1d128b035c7f.json",
+          "sha256": "a3abc784f02d3587bf917b6bf2d9070a921f0242d4e7494c97d4d506e24eb374",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_prospective20_release_20261122/delivery/600170.SH_2025-12-31.json",
+          "sha256": "ae8c3f6ab37c2d3d2498ccbcb1f188f8a539e58eeba5914544efd5fea447c779",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/company_profile_common_core.v1/bp-work-427690950486e5183624654c.json",
+          "sha256": "568dfdb97169c20c2699ac6153186480cdac4ead9ac78b10d5ef6ebe2516e896",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/company_profile_common_core.v1/bp-work-bbd86a57590b1d128b035c7f.json",
+          "sha256": "a3abc784f02d3587bf917b6bf2d9070a921f0242d4e7494c97d4d506e24eb374",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_saved_draft_release_20261122/exports/600170.SH_2025-12-31.json",
+          "sha256": "ae8c3f6ab37c2d3d2498ccbcb1f188f8a539e58eeba5914544efd5fea447c779",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600170.SH"
+          ],
+          "document_hashes": [
+            "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "d1fe87aa3337456df5bd4114352d6db7cc29751470255eb147c9ce88b46015e4",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "600705.SH",
+      "name": "中航产融",
+      "group": "multiple_businesses",
+      "candidate_priority": 4,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": false
+      },
+      "exclusion_reasons": [
+        "inactive_or_delisted",
+        "no_existing_effective_2025_asset"
+      ],
+      "exclusion_witnesses": [],
+      "availability": null,
+      "content_hash": null,
+      "status": "delisted",
+      "is_active": 0,
+      "delisted_date": "2025-05-27 00:00:00.000000",
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "000100.SZ",
+      "name": "TCL科技",
+      "group": "multiple_businesses",
+      "candidate_priority": 5,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-3e4e8e932100685b35e35fe9.json",
+          "sha256": "83e31a6833753fc61d588e9dce16e3d72cae1dfd22a918640e4ec092b6d2a715",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000100.SZ"
+          ],
+          "document_hashes": [
+            "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-bac3e51ac4670d06c195e2a8.json",
+          "sha256": "a7a2cc6cf5869568bcde9ca971bad2ad6d2a050a4ff6090b1f32ca27a9a37cec",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000100.SZ"
+          ],
+          "document_hashes": [
+            "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-bac3e51ac4670d06c195e2a8.json",
+          "sha256": "a7a2cc6cf5869568bcde9ca971bad2ad6d2a050a4ff6090b1f32ca27a9a37cec",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000100.SZ"
+          ],
+          "document_hashes": [
+            "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/bp-work-dbe7cd0ad6a71f3b62449e8d.json",
+          "sha256": "63a403f10f2f542a98ade91e1ea00bbf1fa64e281bedda3ee48b1b22c412abb2",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000100.SZ"
+          ],
+          "document_hashes": [
+            "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/checkpoints/bp-work-bac3e51ac4670d06c195e2a8.json",
+          "sha256": "4f2f6ddfb5863cc983102d77a80b40fae0ef4af54fba9326914230d0e9fb8165",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000100.SZ"
+          ],
+          "document_hashes": [
+            "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-complete-auto-prospective20-20261129/raw20/company_profile_common_core.v1/checkpoints/bp-work-dbe7cd0ad6a71f3b62449e8d.json",
+          "sha256": "2ab587732f633293126fb69aa431fe0d46089b5387246df7318a871b8fd2784d",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000100.SZ"
+          ],
+          "document_hashes": [
+            "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "d2c9f29a64cc6dc272e6e31bab22fc536f9398b3b77ec145e936a0d657817df1",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "000016.SZ",
+      "name": "*ST康佳A",
+      "group": "multiple_businesses",
+      "candidate_priority": 7,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": false
+      },
+      "exclusion_reasons": [
+        "inactive_or_delisted"
+      ],
+      "exclusion_witnesses": [],
+      "availability": "local_valid",
+      "content_hash": "db0c15f35d6d687696b568873a42e6966d9cfc8d8eae0e7ae9dd4e7c1d55876e",
+      "status": "delisted",
+      "is_active": 0,
+      "delisted_date": "2026-10-23 00:00:00.000000",
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "600153.SH",
+      "name": "建发股份",
+      "group": "multiple_businesses",
+      "candidate_priority": 12,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-862ee2f2a51376e353c98ed7.json",
+          "sha256": "5d8f2ade3f4f3a16a162f3bfce63263ca2363fceba1cd9f360382f80e3f7aafe",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600153.SH"
+          ],
+          "document_hashes": [
+            "470448a5b8073540b0a6a722e1dded1558ab9dc06fb44347d0e91d2948b72df2"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-fc3566d2cc59a5303e29916b.json",
+          "sha256": "b557929533de7ab6936eeaeb74e1c0cd0cfcda2c45c9910273208ddbff5c953c",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600153.SH"
+          ],
+          "document_hashes": [
+            "470448a5b8073540b0a6a722e1dded1558ab9dc06fb44347d0e91d2948b72df2"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_research_v1_20261123/exports-6fo-20261126/600153.SH_2025-12-31.json",
+          "sha256": "f84ab2f0e1aeb7dfcc43d2c9d6018d21cefb0fb148c7e692c1daaada522684b9",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600153.SH"
+          ],
+          "document_hashes": [
+            "470448a5b8073540b0a6a722e1dded1558ab9dc06fb44347d0e91d2948b72df2"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/bp-work-862ee2f2a51376e353c98ed7.json",
+          "sha256": "5d8f2ade3f4f3a16a162f3bfce63263ca2363fceba1cd9f360382f80e3f7aafe",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600153.SH"
+          ],
+          "document_hashes": [
+            "470448a5b8073540b0a6a722e1dded1558ab9dc06fb44347d0e91d2948b72df2"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/bp-work-fc3566d2cc59a5303e29916b.json",
+          "sha256": "b557929533de7ab6936eeaeb74e1c0cd0cfcda2c45c9910273208ddbff5c953c",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600153.SH"
+          ],
+          "document_hashes": [
+            "470448a5b8073540b0a6a722e1dded1558ab9dc06fb44347d0e91d2948b72df2"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/checkpoints/bp-work-862ee2f2a51376e353c98ed7.json",
+          "sha256": "5bda25ba18f5ec1c90b658dbcc707a9a5af9a63ae2d57b52c6c457a264a3a538",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600153.SH"
+          ],
+          "document_hashes": [
+            "470448a5b8073540b0a6a722e1dded1558ab9dc06fb44347d0e91d2948b72df2"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_20261125/company_profile_common_core.v1/checkpoints/bp-work-fc3566d2cc59a5303e29916b.json",
+          "sha256": "5491217da55cc8b04d6df8f00dfb4c9af15d88c96e28061f1802003ae45696b6",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600153.SH"
+          ],
+          "document_hashes": [
+            "470448a5b8073540b0a6a722e1dded1558ab9dc06fb44347d0e91d2948b72df2"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_delivery_20261125/company_profile_common_core.v1/bp-work-862ee2f2a51376e353c98ed7.json",
+          "sha256": "5d8f2ade3f4f3a16a162f3bfce63263ca2363fceba1cd9f360382f80e3f7aafe",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600153.SH"
+          ],
+          "document_hashes": [
+            "470448a5b8073540b0a6a722e1dded1558ab9dc06fb44347d0e91d2948b72df2"
+          ]
+        },
+        {
+          "path": "data/research/company_profile_v1_acceptance_delivery_20261125/company_profile_common_core.v1/bp-work-fc3566d2cc59a5303e29916b.json",
+          "sha256": "b557929533de7ab6936eeaeb74e1c0cd0cfcda2c45c9910273208ddbff5c953c",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "600153.SH"
+          ],
+          "document_hashes": [
+            "470448a5b8073540b0a6a722e1dded1558ab9dc06fb44347d0e91d2948b72df2"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "470448a5b8073540b0a6a722e1dded1558ab9dc06fb44347d0e91d2948b72df2",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    },
+    {
+      "instrument_id": "000009.SZ",
+      "name": "中国宝安",
+      "group": "multiple_businesses",
+      "candidate_priority": 14,
+      "selected": false,
+      "qualified": false,
+      "qualification": {
+        "eligible": false,
+        "prior_semantic_or_attempt": true
+      },
+      "exclusion_reasons": [
+        "actual_seen_or_attempted_in_persistent_metadata"
+      ],
+      "exclusion_witnesses": [
+        {
+          "path": "data/research/company_profile_s2_first_20261118/company_profile_common_core.v1/bp-work-9000e4b7087feba6ec7a177e.json",
+          "sha256": "5ca8860d1c69474d3472383e248584ea49142196b63fd6de9656160ca8ca6f2c",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000009.SZ"
+          ],
+          "document_hashes": [
+            "a72585593e269cc1d4ea07f7fe4199e405ab2f6f64a470344fedfbd642b221d4"
+          ]
+        },
+        {
+          "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-s2-first-result-20261118/000009/runtime.json",
+          "sha256": "a58dd1bf1987af05cddced30ef01fe42b7d985069da3c42bf0067628ccf9bd69",
+          "kind": "runtime_report",
+          "instrument_ids": [
+            "000009.SZ"
+          ],
+          "document_hashes": [
+            "a72585593e269cc1d4ea07f7fe4199e405ab2f6f64a470344fedfbd642b221d4"
+          ]
+        }
+      ],
+      "availability": "local_valid",
+      "content_hash": "a72585593e269cc1d4ea07f7fe4199e405ab2f6f64a470344fedfbd642b221d4",
+      "status": "active",
+      "is_active": 1,
+      "delisted_date": null,
+      "selected_cutoff_verified": false,
+      "not_selected_reason": "excluded_by_qualification"
+    }
+  ]
+}
