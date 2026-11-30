@@ -1,0 +1,158 @@
+{
+  "task": "6.GE",
+  "status": "financial_references_ready",
+  "reviewer_role": "A_independent_original_source_reviewer_not_B_self_assessment",
+  "scope": "financial_only_five_2025_formal_pdfs_source_reference_freeze",
+  "validated_at_utc": "2026-11-30T05:23:02Z",
+  "financial_ready": true,
+  "completed_companies": 5,
+  "remaining_financial_companies": 0,
+  "core_condition_count": 15,
+  "conditions_per_company": {"C1": 1, "C2": 1, "C3": 1},
+  "coverage": {"banks": 3, "securities": 2, "insurance": 0, "insurance_coverage_claim_allowed": false},
+  "manifest": {
+    "path": "a-sample-manifest.json",
+    "sha256": "f88474f69d4d9003dfff3132cc1ff21255f09d703591d900eebc60167bb4af14",
+    "knowledge_cutoff": "2026-11-25",
+    "changed": false
+  },
+  "method": {
+    "path": "reference-and-audit-method.md",
+    "sha256": "019503ab4acfc85ee8de3d4349dac8c7f6c118b88118cdb8cd6e2734724fa6e3"
+  },
+  "main_A_execution_freeze_binding": {
+    "path": "a-execution-freeze.json",
+    "sha256": "123987f4887e2b7a710cdddb9783a94cfef8bea5da10240d10f5faf3fe12763e",
+    "financial_reference_hashes_equal_freeze": true,
+    "matched_instruments": ["601688.SH", "002966.SZ", "000750.SZ", "601009.SH", "601838.SH"],
+    "matched_count": 5,
+    "all_twenty_reference_freeze_marker": true,
+    "reference_files_immutable_from_main_A_freeze": true,
+    "post_freeze_reference_edits": 0,
+    "future_reference_errors": "若发现参考事实错误，另交errata给主A，保留原判与原文件，不原地修措辞或shape。",
+    "verification_scope": "只读核验本5份与已冻结hash相等；本助手不启动run、不代主A判断全组执行结果。"
+  },
+  "source_judgment": "逐份先读本报告目录/标题，实际阅读集中业务、收入及必要机制原文，独立形成每股三问；C2/C3展开全部实质主要线。重要金额为证据，不逐收费明细扩必填；不依关键词、字段存在、模型自评或未来输出判断完整性。",
+  "references": [
+    {
+      "instrument_id": "601688.SH",
+      "name": "华泰证券",
+      "path": "a-reference-601688.SH.json",
+      "sha256": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79",
+      "pdf_sha256": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "source_judgment": "财富管理、机构服务、投资管理、国际及其他；经纪/投顾/承销等收费、融资利息、自营投资交易和管理费均有源。",
+      "key_qualifications": "集团/母公司、非控股基金权益、手续费毛净及分部抵销；国际收入同比受去年处置收益基数影响。",
+      "metadata_matches_manifest": true,
+      "pdf_hash_matches": true,
+      "core_conditions": 3
+    },
+    {
+      "instrument_id": "002966.SZ",
+      "name": "苏州银行",
+      "path": "a-reference-002966.SZ.json",
+      "sha256": "6a33627ca9064d549af938352356f2312e4108eb405793720f50a9d31f2cfbe8",
+      "pdf_sha256": "48c1836b8a049abf4f2d70417db7bd646df9325c2b6f73713ee7ec71faf9011b",
+      "source_judgment": "公司、零售、资金/金融市场与集团重要金融租赁；息差为主，投资交易与手续费为非息重要角色。",
+      "key_qualifications": "本行/集团、子公司租赁、受托理财/托管与自有资产不同；分部资产或利润占比不当收入占比。",
+      "metadata_matches_manifest": true,
+      "pdf_hash_matches": true,
+      "core_conditions": 3
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "name": "国海证券",
+      "path": "a-reference-000750.SZ.json",
+      "sha256": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849",
+      "pdf_sha256": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "source_judgment": "财富、企业金融、销售交易投资、投资管理与研究；收费、信用融资、投资回报、资管及研究佣金角色有源。",
+      "key_qualifications": "研究在其他分部，紧凑四行表不全100%；标准仓单金融工具差额核算，2024收入已追溯，保毛净和分部/科目差异。",
+      "metadata_matches_manifest": true,
+      "pdf_hash_matches": true,
+      "core_conditions": 3
+    },
+    {
+      "instrument_id": "601009.SH",
+      "name": "南京银行",
+      "path": "a-reference-601009.SH.json",
+      "sha256": "657193d1cde25ab257801f1f97923052c8e7ecdd3936120215feb48424d0af31",
+      "pdf_sha256": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+      "source_judgment": "公司、个人、资金/金融市场、理财基金及消费金融；净利息与金融投资交易、代理咨询/担保/承销/托管等收费主次清楚。",
+      "key_qualifications": "pypdf乱码已用同hash纯原文缓存恢复；本行/集团、联营租赁和客户资产分开；毛构成表比例不套净营业收入，资金负净利息不等于整体亏损。",
+      "metadata_matches_manifest": true,
+      "pdf_hash_matches": true,
+      "core_conditions": 3
+    },
+    {
+      "instrument_id": "601838.SH",
+      "name": "成都银行",
+      "path": "a-reference-601838.SH.json",
+      "sha256": "6344fbadaf1505c1788749ac3d8b22d0b52cb1cb5809cbfe49efe62eac4a4fa3",
+      "pdf_sha256": "8d0667415eb1dccb69034726221a0b92aeead3a2b7658d9a7856b66222ab4eb6",
+      "source_judgment": "公司、个人和金融市场；净利息为主，资金投资交易为重要补充，理财及中间服务收费较小，受托/代销/托管角色分开。",
+      "key_qualifications": "47,302,661千元毛构成合计不等于23,602,625千元净营业收入；集团/本行不同、内部资金定价不新增外部收入。",
+      "metadata_matches_manifest": true,
+      "pdf_hash_matches": true,
+      "core_conditions": 3
+    }
+  ],
+  "verification": {
+    "json_parse": "passed_all_five",
+    "manifest_report_metadata_exact_match": "passed_all_five_source_source_announcement_id_published_at_report_period_content_hash",
+    "pdf_path_document_version_and_sha256": "passed_all_five",
+    "three_conditions_and_required_numeric_qualifiers": "passed_all_five",
+    "independent_semantic_review": "actual_source_reading_recorded_in_each_reference_not_a_programmatic_score",
+    "source_reference_blockers": [],
+    "business_code_tests": "not_applicable_no_business_code_change",
+    "validation_entry": "临时verify.py只读核对JSON/metadata/hash/基本字段；核完清理，不作为通用审核程序或语义匹配器。"
+  },
+  "boundaries": {
+    "reference_sent_to_model": false,
+    "old_model_answers_read": false,
+    "business_model_requests": 0,
+    "business_network_requests": 0,
+    "code_list_budget_old_results_changed": false,
+    "production_or_database_writes": 0,
+    "execution_freeze_or_run_performed": false,
+    "must_wait_for_all_twenty_references": true,
+    "whole_group_readiness": "主A已通知全20验证并freeze，且只读确认全20参考冻结marker；本助手5/5hash与freeze相等，仅交financial源就绪，不代表真实验收通过。",
+    "future_output_audit": "尚未开展；后续真实新稿须另逐对象逐指标独立核原文，不按其输出反改本参考。"
+  },
+  "operational_deviations": [
+    {
+      "event": "unexpected_openspec_cli_telemetry_network_attempt",
+      "details": "读取技能要求的OpenSpec status/instructions时，虽设置OPENSPEC_TELEMETRY_DISABLED=1，CLI仍触发PostHog向edge.openspec.dev的遥测联网尝试；日志为DNS getaddrinfo EAI_AGAIN/fetch failed。已停止CLI，后续只本地文件/PDF/cache，未发业务或模型请求。",
+      "attempt_count": "unknown_cli_internal_retries",
+      "successful_external_transfer_observed": false,
+      "zero_network_attempt_contract_fully_met": false,
+      "disclosed_in_progress_update": true,
+      "scope_effect": "执行偏差如实保留；不冒称零联网尝试，不改变独立来源参考、名单、预算、旧结果或全组模型发送状态。"
+    }
+  ],
+  "cleanup": {
+    "status": "completed_owned_temporary_root_absent",
+    "completed_at_utc": "2026-11-30T05:25:00Z",
+    "6gf_financial_audit_closeout": {
+      "completed_at_utc": "2026-11-30T09:55:52Z",
+      "status": "no_owned_temporary_artifacts_remaining",
+      "paths_checked": ["/home/python/Quote/data/QuoteBak/a-financial-source-6GE-cvIC6liy"],
+      "additional_private_roots_found": [],
+      "owned_temporary_paths_created_during_audit": [],
+      "files_removed_this_round": 0,
+      "apparent_bytes_removed_this_round": 0,
+      "basis": "本轮实际金融审核只使用内联只读命令及会话内存编排，未落临时摘录、脚本或日志；前序本人6GE私有根已不存在，QuoteBak顶层本人金融6GF匹配根未发现。原7文件/3098366字节清理不重复计算。",
+      "preserved": "E全部原audit/ref、404sealed原run、正式PDF、shared有效cache、main及其他并行制品均保留；本次只补此清理记录，未再改审核/分数/源参考。",
+      "handoff": "正式notpassed及20份safeAPI/HTTP由主A完成；本助手清理收尾，Git由A处理，不再扩审、测试或模型调用。"
+    },
+    "owned_temporary_root": "/home/python/Quote/data/QuoteBak/a-financial-source-6GE-cvIC6liy",
+    "owned_files": 7,
+    "apparent_bytes_removed": 3098366,
+    "filesystem_allocation_bytes_released": null,
+    "space_measurement": "记录被删文件逻辑字节，未实测NFS物理空间释放量；不重复计算前序清理。",
+    "ownership_and_activity": "本助手mktemp新建，仅5份纯文本页索引和2个临时读取/核验脚本；相关进程已结束，无并行引用。",
+    "historical_cleanup": "开工盘点未发现本助手前序同任务私有根；QuoteBak其他financial目录归属/依赖不明，未删除，不重复计算释放量。",
+    "preserved": "正式PDF、同hash共享有效PDF解析缓存、既有合同/首次结果、模型记录及其他并行制品全部保留。",
+    "authoritative_evidence": "本目录5份参考及本readiness为本助手唯一持久源判入口；不留重复完整摘录。"
+  },
+  "git": {"commit": "not_performed_source_review_only_restricted_write_set", "push": "not_performed", "preexisting_changes": "基线master有既有dirty及未跟踪内容；本助手未修改、暂存、提交、还原或清理这些内容。"},
+  "audit_effort": {"active_minutes": null, "reason": "未独立精确计时，不将机器提取时间冒作活跃审核工时。"}
+}

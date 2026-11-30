@@ -1,0 +1,12 @@
+{
+  "instrument_id": "920371.BJ",
+  "asset_id": "asset_8c35360f95388b187f9970dc6c2258b2",
+  "document_version": "d8c9df52462c24cc613eaf95918a3a7dd64b645904279e7702771d0370584dcb",
+  "frontier_status": "pending",
+  "metadata_only": true,
+  "frozen_asset_id": "asset_8c35360f95388b187f9970dc6c2258b2",
+  "resolved_asset_id": "asset_8c35360f95388b187f9970dc6c2258b2",
+  "same_document_asset_alias": false,
+  "binding_basis": "exact stock/fiscal_year/report_period/announcement/published_at/document_hash",
+  "owner": "register_business_profile_shared_annual_report_asset"
+}

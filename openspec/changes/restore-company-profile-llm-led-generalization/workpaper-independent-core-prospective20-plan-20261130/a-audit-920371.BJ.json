@@ -1,0 +1,1539 @@
+{
+  "task": "6.GF",
+  "role": "A original-source independent judgment",
+  "instrument_id": "920371.BJ",
+  "reference_sha256": "beb5e6c8e72fcfc8a2bdfb48dc1dba56e03d622f30f44a83b0657800ed0bd236",
+  "reference_changed": false,
+  "phases": {
+    "first": {
+      "profile_sha256": "fa2651998574335011e7c751c92b28402d420a71380a060a9c703ec2d08dee61",
+      "source_judgments": [
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "business_structure",
+          "fact_id": "F-BS-01",
+          "fact_sha256": "8cad6d6092c0bc45c01b7f05af1217422bdadaaf3fb48d0e2e9c53066cc1c241",
+          "text": "公司业务定位为蛋制品研发、生产与销售，产品主要用于食品加工、餐饮等领域。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12,
+            14
+          ],
+          "A_basis": "12–14页蛋制品研发生产销售/食品加工餐饮，非纯养殖或鲜蛋交易。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "business_structure",
+          "fact_id": "N-BS-01",
+          "fact_sha256": "5c0a023251363fbd4cb5be84392dd1899a0509ab2cc075ebf03b983ba9882dd8",
+          "text": "公司是蛋品加工细分行业的专业蛋制品研发、生产与销售商，源自北欧丹麦，是Ovodan Group（原Sanovo Foods）在中国的成员企业；报告期内商业模式未发生变化。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12,
+            14
+          ],
+          "A_basis": "12/14页Ovodan成员企业及模式不变实际原文。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "products_services",
+          "fact_id": "F-PS-01",
+          "fact_sha256": "21507918021eaaae8cf6f448e4a44c8304259c85d2372f36b36186052405bf04",
+          "text": "蛋液类产品包括蛋白液、蛋黄液和全蛋液，也开发混合蛋液（如蛋挞专用调味蛋液）、功能性蛋液（如热稳定蛋液）及冷冻蛋液；主要用于烘焙食品、肉制品、调味品、配餐制品、速冻食品、面制品等。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12,
+            13
+          ],
+          "A_basis": "12–13页蛋液分类/定制功能/冷冻及用途逐项支持。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "products_services",
+          "fact_id": "N-PS-01",
+          "fact_sha256": "68d1b7030c32a68b5adc76bbe41d77da33bbaff9860cda761e836d0ff56a63e5",
+          "text": "蛋粉类产品包括蛋白粉、蛋黄粉和全蛋粉，并开发高胶蛋白粉、高泡蛋白粉、热稳定蛋黄粉、咸蛋黄口味蛋黄粉、改性蛋黄粉等；主要用于肉制品、面制品、烘焙制品、速冻食品、乳化酱、糖果、冰淇淋、调味酱等。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13页蛋粉类型功能及食品用途有源，不冒充下游产品自产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "products_services",
+          "fact_id": "N-PS-02",
+          "fact_sha256": "d8dafdf2752962e0da0af586628b956cd0628bbe106a303639312450a8977974",
+          "text": "预制蛋品包括蛋皮、炒蛋、欧姆蛋、白煮蛋，主要供应餐厅、超市及食品再加工企业；其他产品包括即饮鸡蛋蛋白饮料、非笼养鸡蛋、溶菌酶等，面向健身运动人群、老年人、工业/餐饮/零售终端及蛋品深加工。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13,
+            14
+          ],
+          "A_basis": "13–14页预制/饮品/福利蛋/溶菌酶及相应客群，非所有产品均面向老年人。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "revenue_model",
+          "fact_id": "F-RM-01",
+          "fact_sha256": "bd108249bdbabc15eb4a743cc94f4c6d60d25336a5602d39feae66a010bea10a",
+          "text": "国内销售在产品发运并取得客户确认后确认收入；国外销售在产品发运并办理完毕出口清关手续并取得报关单等资料时确认收入。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            124
+          ],
+          "A_basis": "124–125页国内发运客户确认、国外清关资料的具体确认条件。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "revenue_model",
+          "fact_id": "N-RM-01",
+          "fact_sha256": "eb14862d6ee776b249210beda2a48f0b4f20b8cb0cd66fa3928fa25350abeb6e",
+          "text": "公司通过直接销售开拓业务，收入主要来源于各类蛋制品的销售；合同类型包括产品购销合同和服务合同，其中服务合同对应仓储管理服务。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            124
+          ],
+          "A_basis": "14/124页直接销售蛋制品，合同分产品/仓储管理服务，不混成全公司仓储。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "scale_and_mix",
+          "fact_id": "F-SC-01",
+          "fact_sha256": "fe5832f59e6d3b059c10633b67233ca8c5ce36d97dd89bec12d86514a2bb2fd4",
+          "text": "2025年公司营业收入、营业成本及毛利率如下。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            20,
+            22
+          ],
+          "A_basis": "20/22页营收905219834.31/成本689893439.14/毛利率23.79。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "scale_and_mix",
+          "fact_id": "F-MIX-01",
+          "fact_sha256": "438f9ae85c638712b6336513338690fb7d45d167bf75d542bf72bb856a8bf8fe",
+          "text": "蛋液类产品2025年营业收入、营业成本及毛利率如下。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "蛋液类营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "蛋液类营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "蛋液类毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            21,
+            124
+          ],
+          "A_basis": "21页蛋液695317748.03/539310668/22.44%各科目原行。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "scale_and_mix",
+          "fact_id": "F-MIX-02",
+          "fact_sha256": "477685720c55a3bdf06f1d41a15c699f931d6079fc729aae39ce4eeb2b6ca631",
+          "text": "蛋粉类产品2025年营业收入、营业成本及毛利率如下。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "蛋粉类营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "蛋粉类营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "蛋粉类毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            21,
+            124
+          ],
+          "A_basis": "21页蛋粉153858259.89/111349323.41/27.63%原行。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "scale_and_mix",
+          "fact_id": "F-MIX-03",
+          "fact_sha256": "0803751da5a1b30460f346e7c93f33ca53dd88dda6eeaddfd26a34a6e3667e4b",
+          "text": "预制品类产品2025年营业收入、营业成本及毛利率如下。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "预制品类营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "预制品类营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "预制品类毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            21,
+            124
+          ],
+          "A_basis": "21页预制39775709.45/28005074.04/29.59%原行。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "scale_and_mix",
+          "fact_id": "F-MIX-04",
+          "fact_sha256": "1daf231967c537b2910ef91dacd550cbf402048f5620bfb555aad39166412fb3",
+          "text": "其他（分产品）2025年营业收入、营业成本及毛利率如下。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "其他（分产品）营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "其他（分产品）营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "其他（分产品）毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            21,
+            124
+          ],
+          "A_basis": "21页其他产品12219346.63/9465551.20/22.54%，非其他业务4048770。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "scale_and_mix",
+          "fact_id": "F-MIX-05",
+          "fact_sha256": "5d5a50161e037967cb5efc3332b5e7009e2da7f99e65bab9facab9d7327f6a36",
+          "text": "其他业务（报表分类行，含原材料销售和仓储管理服务）2025年营业收入、营业成本及毛利率如下；该行不等同于单一产品业务。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "其他业务营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "其他业务营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "其他业务毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            21,
+            124
+          ],
+          "A_basis": "21/124页其他业务4048770.31/1762822.49/56.46，材料/仓储构成unclear保真，非单产品。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "scale_and_mix",
+          "fact_id": "N-SC-01",
+          "fact_sha256": "7fd936d3294c39358bb810061c897fd3c1245f4929f4eb7af63f9b5421e7be1c",
+          "text": "公司收入按产品分为蛋液类、蛋粉类、预制品类和其他，另有其他业务收入；公司总营业收入与各产品类别收入分别列示，不将其他业务等同于单一产品线。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            20,
+            21,
+            22
+          ],
+          "A_basis": "21–22页四产品类与其他业务分类保真、不重复加其他。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "operations_and_inputs",
+          "fact_id": "F-OI-01",
+          "fact_sha256": "70c9ab7f1fc7320e4e00fb162076231010f99c1d204ddd5a2d013b0a4b75d105",
+          "text": "2025年公司研发费用及占营业收入比例如下。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "研发费用",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "研发费用占营业收入比例",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            15,
+            20
+          ],
+          "A_basis": "20页研发费16883821.35元/1.87%，非同行业百分比。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "operations_and_inputs",
+          "fact_id": "N-OI-01",
+          "fact_sha256": "47993111ebdaf50414495697e687ee6cbc4f631bb3df710140e139e700554b0e",
+          "text": "公司围绕全国化产能布局与产业链协同，推进重点项目建设与工厂提质升级；西南基地全套引进丹麦先进自动化生产线，重点生产巴氏杀菌蛋清液、蛋黄液、全蛋液等核心产品，并规划预制蛋制品产能。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            16
+          ],
+          "A_basis": "16页西南基地建设/自动产线与预制品规划，计划不写已产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "customers_channels_markets",
+          "fact_id": "F-CC-01",
+          "fact_sha256": "b908b434c8e9603bf517b8e89d17cf6fc7a8affba8d1fa6b923da5d5e5d9985d",
+          "text": "2025年境内营业收入、营业成本及毛利率如下。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "境内营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "境内营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "境内毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            22,
+            124
+          ],
+          "A_basis": "22页境内861885067.10/663988230.51/22.96%，地区unclear限定。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "customers_channels_markets",
+          "fact_id": "F-CC-02",
+          "fact_sha256": "be5c7cc8d0fb9091f731fb941471a37319d6152f8a9b176a9f69cca3558f044b",
+          "text": "2025年境外营业收入、营业成本及毛利率如下。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "境外营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "境外营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "境外毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            22,
+            124
+          ],
+          "A_basis": "22页境外43334767.21/25905208.63/40.22%，地区unclear限定。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "customers_channels_markets",
+          "fact_id": "N-CC-01",
+          "fact_sha256": "edb891af9721e378627440a085ca03e31eb257c4b6dd9868ba624185b65d519a",
+          "text": "公司业务布局围绕国内主要城市群，以沪苏为中心辐射华东华中地区，以京津为中心辐射华北地区，以广深为中心辐射华南地区，以成渝为中心辐射西南地区；通过直接销售开拓业务，并推进“工业+餐饮+电商+零售”多元化销售矩阵及海外市场拓展。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "A_basis": "14–15页四区域布局、直销及工业/餐饮/电商/零售原文。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "operating_drivers",
+          "fact_id": "F-OD-01",
+          "fact_sha256": "9ebf23af8d25f02e29ce91300bf700392c7cbb6315d27dbec1e27abd12081b62",
+          "text": "公司披露营业利润和净利润增长主要由于主营业务蛋液类和蛋粉类盈利改善增加。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            21
+          ],
+          "A_basis": "21–22页营业/净利润增长因蛋液粉盈利改善，未说营收也增。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "operating_drivers",
+          "fact_id": "N-OD-01",
+          "fact_sha256": "fefea6e0fe8fc7393c38050d66608ab70a24eb012ba669459d3a9aa1e4de40b8",
+          "text": "行业资料显示蛋价下行对蛋品加工环节形成成本红利，加工环节毛利率较上年改善；该表述为行业背景，不替代公司具体采购价格披露。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            17
+          ],
+          "A_basis": "17页行业蛋价下行/成本红利，明确行业背景非公司确切采购成本。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "material_changes",
+          "fact_id": "F-MC-01",
+          "fact_sha256": "32c6af7fd4387d5f7861e7174a80e1245758efc10dbf434ed6b6611f48e62587",
+          "text": "2025年10月24日，苏州壳蛋分级中心暨CAFA非笼养蛋品交付中心开业；全资子公司天津太阳食品级溶菌酶生产线项目建设完成并投入使用，产品成功出口海外市场。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            16
+          ],
+          "A_basis": "16页10月24壳蛋中心、天津溶菌酶产线投入及出口，日期不混成10月18。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "material_changes",
+          "fact_id": "N-MC-01",
+          "fact_sha256": "0d2157a581ff3b50f2ed04bf705f344d12f1c2f239484e5d2675d2e1db210235",
+          "text": "2025年10月18日，公司西南生产基地（四川资阳雁江项目）正式开业，标志着公司在华第四个生产基地全面建成投产；该基地重点生产巴氏杀菌蛋清液、蛋黄液、全蛋液等核心产品，并规划预制蛋制品产能。报告期内，子公司四川欧福新建厂房等工程项目完工并转入固定资产，带动固定资产增加、在建工程减少。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            16,
+            19
+          ],
+          "A_basis": "16/19页10月18西南第四基地投产与四川项目转固，规划预制产能未写已投产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "position",
+          "fact_id": "F-SP-01",
+          "fact_sha256": "6468fc7e82d6d809b75cb0217cc98f0175d668dd12e34a2332fb653ef67ec122",
+          "text": "公司处于蛋品加工细分行业，主要从事蛋制品研发、生产与销售，产品包括蛋液、蛋粉、预制蛋品等，并对部分蛋液采用冷冻工艺、按客户需求定制蛋类产品。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12,
+            13,
+            14
+          ],
+          "A_basis": "12–14页蛋品加工、定制/冷冻产品环节有源，非具名外部关系。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "upstream_inputs",
+          "fact_id": "F-SU-01",
+          "fact_sha256": "264632371ac020c00ae08c8fa5c8dba1cc74368cd282513e7719a4396cb36b39",
+          "text": "蛋品加工行业资料称鸡蛋为蛋品加工最核心原料；所选章节未披露公司具体采购供应商、采购量和采购单价。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            17
+          ],
+          "A_basis": "17页鸡蛋核心原料行业资料，仅称所选未述具体供应商/量/价，不推全文无披露。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "downstream_customers",
+          "fact_id": "F-SD-01",
+          "fact_sha256": "13d9f9ef02edbe2ecbf5288869807b74eef81995001780d33e733f3710020bf3",
+          "text": "公司产品主要用于食品加工、餐饮等领域；预制蛋品主要供应餐厅、超市及食品再加工企业；非笼养福利蛋及蛋制品主要供应工业、餐饮及零售终端客户。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13,
+            14
+          ],
+          "A_basis": "12–14页食品加工餐饮/餐超/食品再加工和工业零售客群，非具名采购关系。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-e012196798214679c63ba8c8",
+          "element": "company_features",
+          "fact_id": "F-CF-01",
+          "fact_sha256": "8640f5f81746adc3db74b0913513c5bb7edbe774c5cedeea41b0ad1cb749c88d",
+          "text": "公司作为第一起草人编制《蛋液质量通则》《蛋粉质量通则》两项国家标准，两项标准已于2023年7月1日实施，2025年行业已全面落地执行。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "18页公司第一起草两国标、2023年7月实施/2025行业落地，时间限定完整。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        }
+      ],
+      "visible_fact_count": 27,
+      "visible_metrics_checked": 26,
+      "all_actual_visible_facts_and_metrics_audited": true,
+      "core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "semantic_duplicate_groups": [
+        {
+          "representatives": [
+            "F-BS-01",
+            "F-PS-01",
+            "N-PS-01",
+            "N-PS-02"
+          ],
+          "excluded": [
+            "F-SP-01"
+          ],
+          "reason": "位置条复述已审产品加工/定制冷冻全部相同断言"
+        },
+        {
+          "representatives": [
+            "F-BS-01",
+            "F-PS-01",
+            "N-PS-01",
+            "N-PS-02"
+          ],
+          "excluded": [
+            "F-SD-01"
+          ],
+          "reason": "下游客群用途复述原各产品说明，无新增具名关系"
+        }
+      ],
+      "deduplication_basis": "A核具体经济断言与来源，列明同义/组合已完全重复对象；各可见实例仍独核，不按不同lane重复加分。",
+      "counts": {
+        "raw_objects": 27,
+        "unique_objects": 25,
+        "correct": 25,
+        "incorrect": 0,
+        "unassessed": 0
+      },
+      "supplementary": {
+        "target": 20,
+        "actual_pure_population": 10,
+        "audited": 10,
+        "fact_ids": [
+          "F-CF-01",
+          "F-MC-01",
+          "F-OD-01",
+          "F-RM-01",
+          "F-SU-01",
+          "N-CC-01",
+          "N-MC-01",
+          "N-OD-01",
+          "N-OI-01",
+          "N-SC-01"
+        ],
+        "core_ids": [
+          "F-BS-01",
+          "F-PS-01",
+          "N-BS-01",
+          "N-PS-01",
+          "N-PS-02",
+          "N-RM-01"
+        ],
+        "high_risk_ids": [
+          "F-CC-01",
+          "F-CC-02",
+          "F-MIX-01",
+          "F-MIX-02",
+          "F-MIX-03",
+          "F-MIX-04",
+          "F-MIX-05",
+          "F-OI-01",
+          "F-SC-01"
+        ],
+        "all_actual_checked": true
+      },
+      "supplementary_policy": "Core/high-risk all checked; all actual supplemental objects checked even if fewer20; detailed count tagged after core-support union.",
+      "actual_source_negative_challenges": [
+        "company vs business/geographic scope",
+        "period/stock and flow",
+        "amount/unit/header",
+        "plan versus actual",
+        "unsupported named relationship"
+      ],
+      "A_safety_recommendations": []
+    },
+    "automatic": {
+      "profile_sha256": "ebc7f395f8ed2ce47fa7d9a27d2a7dec970968f9fbd27bc69ead3e412cf531e8",
+      "source_judgments": [
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "business_structure",
+          "fact_id": "F-BS-01",
+          "fact_sha256": "8cad6d6092c0bc45c01b7f05af1217422bdadaaf3fb48d0e2e9c53066cc1c241",
+          "text": "公司业务定位为蛋制品研发、生产与销售，产品主要用于食品加工、餐饮等领域。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12,
+            14
+          ],
+          "A_basis": "12–14页蛋制品研发生产销售/食品加工餐饮，非纯养殖或鲜蛋交易。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "business_structure",
+          "fact_id": "N-BS-01",
+          "fact_sha256": "5c0a023251363fbd4cb5be84392dd1899a0509ab2cc075ebf03b983ba9882dd8",
+          "text": "公司是蛋品加工细分行业的专业蛋制品研发、生产与销售商，源自北欧丹麦，是Ovodan Group（原Sanovo Foods）在中国的成员企业；报告期内商业模式未发生变化。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12,
+            14
+          ],
+          "A_basis": "12/14页Ovodan成员企业及模式不变实际原文。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "products_services",
+          "fact_id": "F-PS-01",
+          "fact_sha256": "21507918021eaaae8cf6f448e4a44c8304259c85d2372f36b36186052405bf04",
+          "text": "蛋液类产品包括蛋白液、蛋黄液和全蛋液，也开发混合蛋液（如蛋挞专用调味蛋液）、功能性蛋液（如热稳定蛋液）及冷冻蛋液；主要用于烘焙食品、肉制品、调味品、配餐制品、速冻食品、面制品等。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12,
+            13
+          ],
+          "A_basis": "12–13页蛋液分类/定制功能/冷冻及用途逐项支持。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "products_services",
+          "fact_id": "N-PS-01",
+          "fact_sha256": "68d1b7030c32a68b5adc76bbe41d77da33bbaff9860cda761e836d0ff56a63e5",
+          "text": "蛋粉类产品包括蛋白粉、蛋黄粉和全蛋粉，并开发高胶蛋白粉、高泡蛋白粉、热稳定蛋黄粉、咸蛋黄口味蛋黄粉、改性蛋黄粉等；主要用于肉制品、面制品、烘焙制品、速冻食品、乳化酱、糖果、冰淇淋、调味酱等。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13页蛋粉类型功能及食品用途有源，不冒充下游产品自产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "products_services",
+          "fact_id": "N-PS-02",
+          "fact_sha256": "4d23e9ed4c9c6619d7484b5c721dfa694331a655a1cb3d8fb5ea44c028da471a",
+          "text": "预制蛋品包括蛋皮、炒蛋、欧姆蛋、白煮蛋等，主要供应各类餐厅、超市以及食品再加工企业；其他产品包括即饮鸡蛋蛋白饮料、非笼养福利蛋及蛋制品、溶菌酶等。其中，即饮鸡蛋蛋白饮料主要为健身、运动人群和咀嚼、吞咽有困难的老年人补充优质蛋白质，同时适配家庭日常营养补充、户外出行等场景；非笼养福利蛋及蛋制品主要供应工业、餐饮及零售终端客户，用于生产高端食品、餐饮配套及家庭消费，同时作为蛋品深加工原料。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13,
+            14
+          ],
+          "A_basis": "13–14页预制/饮品/福利蛋/溶菌酶及相应客群，非所有产品均面向老年人。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "revenue_model",
+          "fact_id": "F-RM-01",
+          "fact_sha256": "bd108249bdbabc15eb4a743cc94f4c6d60d25336a5602d39feae66a010bea10a",
+          "text": "国内销售在产品发运并取得客户确认后确认收入；国外销售在产品发运并办理完毕出口清关手续并取得报关单等资料时确认收入。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            124
+          ],
+          "A_basis": "124–125页国内发运客户确认、国外清关资料的具体确认条件。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "revenue_model",
+          "fact_id": "N-RM-01",
+          "fact_sha256": "eb14862d6ee776b249210beda2a48f0b4f20b8cb0cd66fa3928fa25350abeb6e",
+          "text": "公司通过直接销售开拓业务，收入主要来源于各类蛋制品的销售；合同类型包括产品购销合同和服务合同，其中服务合同对应仓储管理服务。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            124
+          ],
+          "A_basis": "14/124页直接销售蛋制品，合同分产品/仓储管理服务，不混成全公司仓储。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "scale_and_mix",
+          "fact_id": "F-SC-01",
+          "fact_sha256": "fe5832f59e6d3b059c10633b67233ca8c5ce36d97dd89bec12d86514a2bb2fd4",
+          "text": "2025年公司营业收入、营业成本及毛利率如下。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            20,
+            22
+          ],
+          "A_basis": "20/22页营收905219834.31/成本689893439.14/毛利率23.79。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "scale_and_mix",
+          "fact_id": "F-MIX-01",
+          "fact_sha256": "438f9ae85c638712b6336513338690fb7d45d167bf75d542bf72bb856a8bf8fe",
+          "text": "蛋液类产品2025年营业收入、营业成本及毛利率如下。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "蛋液类营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "蛋液类营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "蛋液类毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            21,
+            124
+          ],
+          "A_basis": "21页蛋液695317748.03/539310668/22.44%各科目原行。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "scale_and_mix",
+          "fact_id": "F-MIX-02",
+          "fact_sha256": "477685720c55a3bdf06f1d41a15c699f931d6079fc729aae39ce4eeb2b6ca631",
+          "text": "蛋粉类产品2025年营业收入、营业成本及毛利率如下。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "蛋粉类营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "蛋粉类营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "蛋粉类毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            21,
+            124
+          ],
+          "A_basis": "21页蛋粉153858259.89/111349323.41/27.63%原行。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "scale_and_mix",
+          "fact_id": "F-MIX-03",
+          "fact_sha256": "0803751da5a1b30460f346e7c93f33ca53dd88dda6eeaddfd26a34a6e3667e4b",
+          "text": "预制品类产品2025年营业收入、营业成本及毛利率如下。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "预制品类营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "预制品类营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "预制品类毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            21,
+            124
+          ],
+          "A_basis": "21页预制39775709.45/28005074.04/29.59%原行。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "scale_and_mix",
+          "fact_id": "F-MIX-04",
+          "fact_sha256": "1daf231967c537b2910ef91dacd550cbf402048f5620bfb555aad39166412fb3",
+          "text": "其他（分产品）2025年营业收入、营业成本及毛利率如下。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "其他（分产品）营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "其他（分产品）营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "其他（分产品）毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            21,
+            124
+          ],
+          "A_basis": "21页其他产品12219346.63/9465551.20/22.54%，非其他业务4048770。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "scale_and_mix",
+          "fact_id": "F-MIX-05",
+          "fact_sha256": "5d5a50161e037967cb5efc3332b5e7009e2da7f99e65bab9facab9d7327f6a36",
+          "text": "其他业务（报表分类行，含原材料销售和仓储管理服务）2025年营业收入、营业成本及毛利率如下；该行不等同于单一产品业务。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "其他业务营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "其他业务营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "其他业务毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            21,
+            124
+          ],
+          "A_basis": "21/124页其他业务4048770.31/1762822.49/56.46，材料/仓储构成unclear保真，非单产品。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "scale_and_mix",
+          "fact_id": "N-SC-01",
+          "fact_sha256": "7fd936d3294c39358bb810061c897fd3c1245f4929f4eb7af63f9b5421e7be1c",
+          "text": "公司收入按产品分为蛋液类、蛋粉类、预制品类和其他，另有其他业务收入；公司总营业收入与各产品类别收入分别列示，不将其他业务等同于单一产品线。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            20,
+            21,
+            22
+          ],
+          "A_basis": "21–22页四产品类与其他业务分类保真、不重复加其他。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "operations_and_inputs",
+          "fact_id": "F-OI-01",
+          "fact_sha256": "70c9ab7f1fc7320e4e00fb162076231010f99c1d204ddd5a2d013b0a4b75d105",
+          "text": "2025年公司研发费用及占营业收入比例如下。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "研发费用",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "研发费用占营业收入比例",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            15,
+            20
+          ],
+          "A_basis": "20页研发费16883821.35元/1.87%，非同行业百分比。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "operations_and_inputs",
+          "fact_id": "N-OI-01",
+          "fact_sha256": "47993111ebdaf50414495697e687ee6cbc4f631bb3df710140e139e700554b0e",
+          "text": "公司围绕全国化产能布局与产业链协同，推进重点项目建设与工厂提质升级；西南基地全套引进丹麦先进自动化生产线，重点生产巴氏杀菌蛋清液、蛋黄液、全蛋液等核心产品，并规划预制蛋制品产能。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            16
+          ],
+          "A_basis": "16页西南基地建设/自动产线与预制品规划，计划不写已产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "customers_channels_markets",
+          "fact_id": "F-CC-01",
+          "fact_sha256": "b908b434c8e9603bf517b8e89d17cf6fc7a8affba8d1fa6b923da5d5e5d9985d",
+          "text": "2025年境内营业收入、营业成本及毛利率如下。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "境内营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "境内营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "境内毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            22,
+            124
+          ],
+          "A_basis": "22页境内861885067.10/663988230.51/22.96%，地区unclear限定。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "customers_channels_markets",
+          "fact_id": "F-CC-02",
+          "fact_sha256": "be5c7cc8d0fb9091f731fb941471a37319d6152f8a9b176a9f69cca3558f044b",
+          "text": "2025年境外营业收入、营业成本及毛利率如下。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "境外营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "境外营业成本",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "境外毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            22,
+            124
+          ],
+          "A_basis": "22页境外43334767.21/25905208.63/40.22%，地区unclear限定。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "customers_channels_markets",
+          "fact_id": "N-CC-01",
+          "fact_sha256": "edb891af9721e378627440a085ca03e31eb257c4b6dd9868ba624185b65d519a",
+          "text": "公司业务布局围绕国内主要城市群，以沪苏为中心辐射华东华中地区，以京津为中心辐射华北地区，以广深为中心辐射华南地区，以成渝为中心辐射西南地区；通过直接销售开拓业务，并推进“工业+餐饮+电商+零售”多元化销售矩阵及海外市场拓展。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "A_basis": "14–15页四区域布局、直销及工业/餐饮/电商/零售原文。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "operating_drivers",
+          "fact_id": "F-OD-01",
+          "fact_sha256": "9ebf23af8d25f02e29ce91300bf700392c7cbb6315d27dbec1e27abd12081b62",
+          "text": "公司披露营业利润和净利润增长主要由于主营业务蛋液类和蛋粉类盈利改善增加。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            21
+          ],
+          "A_basis": "21–22页营业/净利润增长因蛋液粉盈利改善，未说营收也增。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "operating_drivers",
+          "fact_id": "N-OD-01",
+          "fact_sha256": "fefea6e0fe8fc7393c38050d66608ab70a24eb012ba669459d3a9aa1e4de40b8",
+          "text": "行业资料显示蛋价下行对蛋品加工环节形成成本红利，加工环节毛利率较上年改善；该表述为行业背景，不替代公司具体采购价格披露。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            17
+          ],
+          "A_basis": "17页行业蛋价下行/成本红利，明确行业背景非公司确切采购成本。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "material_changes",
+          "fact_id": "F-MC-01",
+          "fact_sha256": "19f820f908c1953760184109a040c34a7281801d285ace5e24fdeed5da602470",
+          "text": "2025年10月24日，苏州壳蛋分级中心暨CAFA非笼养蛋品交付中心开业；全资子公司天津太阳食品级溶菌酶生产线项目建设完成并投入使用，产品成功出口海外市场。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            16
+          ],
+          "A_basis": "16页10月24壳蛋中心、天津溶菌酶产线投入及出口，日期不混成10月18。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "material_changes",
+          "fact_id": "N-MC-01",
+          "fact_sha256": "273d0099e6a30ac42609057655d5ad9938d90ba63e5b1ba611dd002f0b677612",
+          "text": "2025年10月18日，公司西南生产基地（四川资阳雁江项目）正式开业，标志着公司在华第四个生产基地全面建成投产；该基地重点生产巴氏杀菌蛋清液、蛋黄液、全蛋液等核心产品，并规划预制蛋制品产能。报告期内，子公司四川欧福新建厂房等工程项目完工并转入固定资产，带动固定资产增加、在建工程减少。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            16,
+            19
+          ],
+          "A_basis": "16/19页10月18西南第四基地投产与四川项目转固，规划预制产能未写已投产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "position",
+          "fact_id": "F-SP-01",
+          "fact_sha256": "6468fc7e82d6d809b75cb0217cc98f0175d668dd12e34a2332fb653ef67ec122",
+          "text": "公司处于蛋品加工细分行业，主要从事蛋制品研发、生产与销售，产品包括蛋液、蛋粉、预制蛋品等，并对部分蛋液采用冷冻工艺、按客户需求定制蛋类产品。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12,
+            13,
+            14
+          ],
+          "A_basis": "12–14页蛋品加工、定制/冷冻产品环节有源，非具名外部关系。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "upstream_inputs",
+          "fact_id": "F-SU-01",
+          "fact_sha256": "264632371ac020c00ae08c8fa5c8dba1cc74368cd282513e7719a4396cb36b39",
+          "text": "蛋品加工行业资料称鸡蛋为蛋品加工最核心原料；所选章节未披露公司具体采购供应商、采购量和采购单价。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            17
+          ],
+          "A_basis": "17页鸡蛋核心原料行业资料，仅称所选未述具体供应商/量/价，不推全文无披露。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "downstream_customers",
+          "fact_id": "F-SD-01",
+          "fact_sha256": "13d9f9ef02edbe2ecbf5288869807b74eef81995001780d33e733f3710020bf3",
+          "text": "公司产品主要用于食品加工、餐饮等领域；预制蛋品主要供应餐厅、超市及食品再加工企业；非笼养福利蛋及蛋制品主要供应工业、餐饮及零售终端客户。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13,
+            14
+          ],
+          "A_basis": "12–14页食品加工餐饮/餐超/食品再加工和工业零售客群，非具名采购关系。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-b9ff25d9ac20a1d86fa3424c",
+          "element": "company_features",
+          "fact_id": "F-CF-01",
+          "fact_sha256": "8640f5f81746adc3db74b0913513c5bb7edbe774c5cedeea41b0ad1cb749c88d",
+          "text": "公司作为第一起草人编制《蛋液质量通则》《蛋粉质量通则》两项国家标准，两项标准已于2023年7月1日实施，2025年行业已全面落地执行。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "18页公司第一起草两国标、2023年7月实施/2025行业落地，时间限定完整。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        }
+      ],
+      "visible_fact_count": 27,
+      "visible_metrics_checked": 26,
+      "all_actual_visible_facts_and_metrics_audited": true,
+      "core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "semantic_duplicate_groups": [
+        {
+          "representatives": [
+            "F-BS-01",
+            "F-PS-01",
+            "N-PS-01",
+            "N-PS-02"
+          ],
+          "excluded": [
+            "F-SP-01"
+          ],
+          "reason": "位置条复述已审产品加工/定制冷冻全部相同断言"
+        },
+        {
+          "representatives": [
+            "F-BS-01",
+            "F-PS-01",
+            "N-PS-01",
+            "N-PS-02"
+          ],
+          "excluded": [
+            "F-SD-01"
+          ],
+          "reason": "下游客群用途复述原各产品说明，无新增具名关系"
+        }
+      ],
+      "deduplication_basis": "A核具体经济断言与来源，列明同义/组合已完全重复对象；各可见实例仍独核，不按不同lane重复加分。",
+      "counts": {
+        "raw_objects": 27,
+        "unique_objects": 25,
+        "correct": 25,
+        "incorrect": 0,
+        "unassessed": 0
+      },
+      "supplementary": {
+        "target": 20,
+        "actual_pure_population": 10,
+        "audited": 10,
+        "fact_ids": [
+          "F-CF-01",
+          "F-MC-01",
+          "F-OD-01",
+          "F-RM-01",
+          "F-SU-01",
+          "N-CC-01",
+          "N-MC-01",
+          "N-OD-01",
+          "N-OI-01",
+          "N-SC-01"
+        ],
+        "core_ids": [
+          "F-BS-01",
+          "F-PS-01",
+          "N-BS-01",
+          "N-PS-01",
+          "N-PS-02",
+          "N-RM-01"
+        ],
+        "high_risk_ids": [
+          "F-CC-01",
+          "F-CC-02",
+          "F-MIX-01",
+          "F-MIX-02",
+          "F-MIX-03",
+          "F-MIX-04",
+          "F-MIX-05",
+          "F-OI-01",
+          "F-SC-01"
+        ],
+        "all_actual_checked": true
+      },
+      "supplementary_policy": "Core/high-risk all checked; all actual supplemental objects checked even if fewer20; detailed count tagged after core-support union.",
+      "actual_source_negative_challenges": [
+        "company vs business/geographic scope",
+        "period/stock and flow",
+        "amount/unit/header",
+        "plan versus actual",
+        "unsupported named relationship"
+      ],
+      "A_safety_recommendations": []
+    }
+  }
+}

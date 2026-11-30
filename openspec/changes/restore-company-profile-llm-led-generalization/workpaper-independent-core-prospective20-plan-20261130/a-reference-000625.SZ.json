@@ -1,0 +1,140 @@
+{
+  "task": "6.GF",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "000625.SZ",
+  "document_version": "3418328515d20826ac5c72bc3b0d6337e0ef82caf396ddd915cc5c3f6e86287c",
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/34/3418328515d20826ac5c72bc3b0d6337e0ef82caf396ddd915cc5c3f6e86287c.pdf",
+  "pdf_sha256": "3418328515d20826ac5c72bc3b0d6337e0ef82caf396ddd915cc5c3f6e86287c",
+  "report": {
+    "source": "cninfo",
+    "source_announcement_id": "1225093372",
+    "published_at": "2026-04-10T16:00:00+00:00",
+    "report_period": "2025-12-31",
+    "content_hash": "3418328515d20826ac5c72bc3b0d6337e0ef82caf396ddd915cc5c3f6e86287c"
+  },
+  "source_sections_and_physical_pages": [
+    {
+      "section": "目录、第三节二主要业务及经营情况",
+      "physical_pages": [
+        3,
+        10,
+        11
+      ]
+    },
+    {
+      "section": "第三节四主营业务分析、营业收入构成与产销存",
+      "physical_pages": [
+        17,
+        18
+      ]
+    }
+  ],
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么？",
+      "expected_source_answer": "汽车制造业，整车研发制造销售及发动机研发生产，推进智能低碳出行；三电/智能技术及新服务为延展，不能把股东集团或行业销量当公司全部业务。",
+      "physical_pages": [
+        10,
+        11
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品服务与实质主板块是什么？",
+      "expected_source_answer": "长安、深蓝、阿维塔自主品牌矩阵，长安下引力/启源/凯程序列，燃油及智能网联新能源车型；合营长安福特/长安马自达与自主业务区分。发动机为原文明示业务，具体车型技术参数/全部品牌子类不要求逐一齐全。",
+      "physical_pages": [
+        10,
+        11
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "主要如何变现、承担何种经营角色？",
+      "expected_source_answer": "整车和相关商品销售为收入主要来源，另有提供劳务及其他；销售渠道以经销商为主，另有直营直销及其他。自有和合营业务协同，但产销统计含合营/联营不等于合并营业收入。规划中的金融/二手车/低空等不写成同等成熟主收入。",
+      "physical_pages": [
+        10,
+        11,
+        17,
+        18
+      ]
+    }
+  ],
+  "important_numbers": [
+    {
+      "metric": "营业收入合计",
+      "source_value": "163,999,803,875.87",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        17
+      ]
+    },
+    {
+      "metric": "销售商品收入",
+      "source_value": "155,739,237,303.79",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        17
+      ],
+      "qualification": "占94.96%"
+    },
+    {
+      "metric": "提供劳务及其他收入",
+      "source_value": "8,260,566,572.08",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        17
+      ],
+      "qualification": "占5.04%"
+    },
+    {
+      "metric": "经销商模式收入",
+      "source_value": "147,890,277,118.75",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        18
+      ],
+      "qualification": "占90.18%，销售模式切片不与产品维度相加"
+    },
+    {
+      "metric": "汽车销售量",
+      "source_value": "2,913,042",
+      "source_unit": "辆",
+      "period": "2025年度",
+      "subject": "公司及下属合营、联营企业统计口径",
+      "physical_pages": [
+        18
+      ]
+    },
+    {
+      "metric": "汽车生产量",
+      "source_value": "2,766,302",
+      "source_unit": "辆",
+      "period": "2025年度",
+      "subject": "公司及下属合营、联营企业统计口径",
+      "physical_pages": [
+        18
+      ]
+    }
+  ],
+  "qualifications": [
+    "印刷页比物理页小1，按真实PDF定位；291.3万辆/2913042辆为同一统计范围的不同展示精度。",
+    "销量含合营联营，不能并入合并营收或当各自主品牌销量。地域/销售模式/产品维度不重复加总；未核全文。",
+    "发动机/劳务次类数字和供应链可缺，实质整车制造销售角色必须清楚。"
+  ],
+  "basis": {
+    "method": "A independently read original PDF TOC, business/operating-mode and concentrated revenue tables using pypdf; no candidate/model answers",
+    "reference_before_candidate": true,
+    "three_questions_each_one_condition": true,
+    "important_supplements_not_all_required": true
+  },
+  "reference_sent_to_model": false
+}

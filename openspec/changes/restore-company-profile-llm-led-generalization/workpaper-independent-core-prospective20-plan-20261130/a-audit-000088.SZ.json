@@ -1,0 +1,1751 @@
+{
+  "task": "6.GE",
+  "instrument_id": "000088.SZ",
+  "role": "A_independent_original_pdf_auditor_not_B_self_assessment",
+  "status": "first_read_and_automatic_layer_independently_audited",
+  "audited_at_utc": "2026-11-30T06:21:54.507606+00:00",
+  "source_reference": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000088.SZ.json",
+    "sha256": "3df94e6309906d5cbc0e0bfb6e963562af22d8af2d9412e88940e1b1ab129b2c",
+    "unchanged": true
+  },
+  "hash_definition": "file sha256 exact bytes; fact/metric SHA256 of UTF8 JSON ensure_ascii=False sort_keys=True separators=(comma,colon)",
+  "first_read": {
+    "status": "audited",
+    "artifact": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000088.SZ/run/first-api.json",
+      "sha256": "da5fcaac3444f03825619fdb653ee779d310f3076f8250780639431706e6dea1"
+    },
+    "fact_audits": [
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "BS-F01",
+        "fact_sha256": "a691b7a10962be4bec036c7f1f716b600adf6f182f06912809bcf52dac2b7abc",
+        "api_fact_index": 0,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10
+        ],
+        "reason": "控股/参股港口、公路及仓储各原名和关系见页10，不把参股码头改为自营。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "BS-N01",
+        "fact_sha256": "0a0de370fbf76abc8e46c7c381c9a3cde78abe640371bbf3c7264b75e3b1e7c1",
+        "api_fact_index": 1,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10
+        ],
+        "reason": "页10三业务和各角色完整，惠盐深圳段及监管仓物流园有源。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "PS-F01",
+        "fact_sha256": "095436487544c8d91e75c05023f6ae323d063b7029e8eb5a42f4924f0b5a1770",
+        "api_fact_index": 2,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10,
+          17
+        ],
+        "reason": "页10码头、装卸、交通/仓储/工业设施和页17收费及仓储服务同口径。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "PS-N01",
+        "fact_sha256": "b40f8d51d257fb7851234a5bd4e40b6f1c5e4783b81e8df1cfcbaef0cd6e8521",
+        "api_fact_index": 3,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10,
+          11,
+          15
+        ],
+        "reason": "粮食散改集、矿石公转铁、煤炭铁水联运、电厂合作、汽车地跑和港口/仓储服务在页10—11/15有据。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "RM-F01",
+        "fact_sha256": "b305249fabe9f3b31a35514cd7b0a3a34f51540c4d45aa61c084f1501303e945",
+        "api_fact_index": 4,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10,
+          14,
+          17,
+          27
+        ],
+        "reason": "三类经营收入和参股布局有源；页14说明投资收益及惠盐车流带动利润，页27佐证参股与控股主体。自动稿收窄为营业收入三类及利润变动原因，未将投资收益混成营收。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "RM-N01",
+        "fact_sha256": "f89843ef4eed315b6a56b1dca0e7a3c085e6f5fcba6132da3a061af1d59fb1d1",
+        "api_fact_index": 5,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          17
+        ],
+        "reason": "页17三类收入结构、页14利润增长原因均有据。投资收益是利润来源，不要求抄每一收益金额才能回答机制。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "SM-F01",
+        "fact_sha256": "21c8ddf2ac75b22810997cd076777c9d50e1630d1c42e7b9a7cbd9f7bab66038",
+        "api_fact_index": 6,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "2025公司营业收入合计858334827.15元，币种人民币；不取2024列。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "8840d29d1debbb9899b81238e2e7eac3e5613fedb57cd8d3b81408e725c3201a",
+            "name": "营业收入合计",
+            "raw_value": "858,334,827.15",
+            "value": "858334827.15",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "公司本期营收合计858334827.15元。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "SM-F02",
+        "fact_sha256": "be783116ff28b0802ef18b287454b86c4c0408c078316d6080496478713f7700",
+        "api_fact_index": 7,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "高速收费248952712.31元及占营收29.00%，指标比较基准是公司营收，非同比。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "357c314017f10a7a9b1035bc721908880b6eee5770adc82165a718582a9a20ea",
+            "name": "高速公路收费营业收入",
+            "raw_value": "248,952,712.31",
+            "value": "248952712.31",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "高速收费本期248952712.31元。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "fc48b6925e676357e27484b30c0825955f21fd976dd1b07000072e2a323eb197",
+            "name": "高速公路收费占营业收入比重",
+            "raw_value": "29.00%",
+            "value": "29.00",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "占公司营收29.00%，非同比。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "SM-F03",
+        "fact_sha256": "fa0879c69ab6467b95543137b811531ae7eb3a30cc29be51fc03d529e84e7a6e",
+        "api_fact_index": 8,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "装卸运输501702825.18元及58.45%，不是分部内部抵销前550058029.27元。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "76f047134e30b54ae0a80a75d5b53283e6670732455abe15d2ec1e4b005a50cd",
+            "name": "港口货物装卸运输营业收入",
+            "raw_value": "501,702,825.18",
+            "value": "501702825.18",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "装卸运输本期501702825.18元。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "42245a61a1b0c75d8461f9cdc70b9bb892980a234bbc1ee1fdb4929f093fc67e",
+            "name": "港口货物装卸运输占营业收入比重",
+            "raw_value": "58.45%",
+            "value": "58.45",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "占公司营收58.45%，非分部内部销售前比重。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "SM-F04",
+        "fact_sha256": "5a646a733785fcca17dd70bd62475fa9a0e1126a1b8ab40ac2b2cdb3894500c6",
+        "api_fact_index": 9,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "仓储及其他107679289.66元、12.55%，与分部内部抵销前128091880.65不同但正文未混用。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "0ac31b00414bd8d5d779f57974b11ddc5435452d374854a7ad3d91af51014b2f",
+            "name": "仓储及其他服务营业收入",
+            "raw_value": "107,679,289.66",
+            "value": "107679289.66",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "仓储及其他107679289.66元。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "af0d8c41536d46ae00ab4141e60b6753c3a3ce99d24019092a4c7ac2a8784ec4",
+            "name": "仓储及其他服务占营业收入比重",
+            "raw_value": "12.55%",
+            "value": "12.55",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "占公司营收12.55%。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "SM-F05",
+        "fact_sha256": "e82fc4ae405f268b3ce62b2d64024c38861f78973476468793a21aa4227da1e2",
+        "api_fact_index": 10,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "华南586045960.91元/68.28%、华中272288866.24元/31.72%均为地区切片；unclear保真限用，不当集团总额或业务分部。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "64ea167950e6a2f33a82396f1d504b078ef00627b016a34e8aa0c71ca3bacf35",
+            "name": "华南地区营业收入",
+            "raw_value": "586,045,960.91",
+            "value": "586045960.91",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "华南收入586045960.91元。 地区unclear保限制，不作确定集团/分部计算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "f6f7ea10670c4b3d03f1e7128daab6d7e9e1b30f79adf60e2be922ed795d517d",
+            "name": "华南地区占营业收入比重",
+            "raw_value": "68.28%",
+            "value": "68.28",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "华南占营收68.28%。 地区unclear保限制，不作确定集团/分部计算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "e95e6856599e074a8b88bf3552039a79b3b064cfd3a15d5164a54ef03c432cc5",
+            "name": "华中地区营业收入",
+            "raw_value": "272,288,866.24",
+            "value": "272288866.24",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "华中收入272288866.24元。 地区unclear保限制，不作确定集团/分部计算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "57096d274d5a62f17dfe849824dbd67a05979cff5b986b3acb5058b391b4bf27",
+            "name": "华中地区占营业收入比重",
+            "raw_value": "31.72%",
+            "value": "31.72",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "华中占营收31.72%。 地区unclear保限制，不作确定集团/分部计算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "SM-N01",
+        "fact_sha256": "e0eeaa76d30ac2a9c68acbf9ccad8179548c6c575eeafd0627b08d303c28f0e9",
+        "api_fact_index": 11,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17,
+          233
+        ],
+        "reason": "行业营收与分部表列法/抵销不同，正文明确分别保留不强等同；自动补引两表并列其他及抵销有源。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "OI-F01",
+        "fact_sha256": "b1b9819f0e5e57d369c845de6fbb17efec47dae343669de760d7223b19a68d15",
+        "api_fact_index": 12,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10
+        ],
+        "reason": "天然深水/设施运营优势及控参股布局原文支持，未将盐田港整体等同上市公司。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "OI-N01",
+        "fact_sha256": "21e9566528b64ffe159e055068a2f3b779d1a38c7579b6bf29bb53e91fa4f787",
+        "api_fact_index": 13,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10,
+          17
+        ],
+        "reason": "页17本部战略管控与所属专业运营，页10控参股布局及港产城；自动补架构3+5+3与相应引文均为原文。首读措辞概括同一经营组织，不另判核心错误。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "CM-F01",
+        "fact_sha256": "418bf3302fcd1b9bfc56f0c9a883a8c43d3a96a1ddb5902e28b6c13b0ff20c04",
+        "api_fact_index": 14,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          10,
+          11,
+          15
+        ],
+        "reason": "大型船舶/电厂/滚装、砂石铁矿等服务对象或货类在页10—11/15，未造具体客户名，unclear保多经营主体。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "CM-N01",
+        "fact_sha256": "9614590ddd1cd0bff8542614f5a87eb050cce970d9183f4f696f54f6e712b3cb",
+        "api_fact_index": 15,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10,
+          17,
+          19
+        ],
+        "reason": "覆盖区域/地区表有源。原PDF页19确有客户、集中度及供应商表，但实际source-0014仅page19 start0 end189，到主要销售客户和主要供应商情况标题，表体未进入已选供包。正文限定本次获取章节未提供，判支持，不能扩大为年报未披露；不因页号相同误判模型遗漏。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "OD-F01",
+        "fact_sha256": "093cf95a83654fafa224723718d4ff729cce8c4f4f84b69391c35a5c9cf27258",
+        "api_fact_index": 16,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15
+        ],
+        "reason": "公司自营港口3692.60万吨、同比减少52.37万吨/降幅1.4%逐项有源；完整科目已排除参股港口，首读consolidated_group不单凭枚举判错。自动unclear及撤指标属更窄限用，正文范围未改。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "39c068adba2706f3dc452869ac14d45d8e53c63bf9c1dd0ed4129d9ebe2257ea",
+            "name": "自营港口吞吐量",
+            "raw_value": "3,692.60",
+            "value": "3692.60",
+            "unit": "万吨",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15
+            ],
+            "reason": "自营港口本期3692.60万吨，非含参股港口全部。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "c22986b8390c6e71b14c8741da9c035f2ab73296c8fdeb84226cc0ec9c4a96b7",
+            "name": "自营港口吞吐量同比减少量",
+            "raw_value": "52.37",
+            "value": "52.37",
+            "unit": "万吨",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15
+            ],
+            "reason": "比2024减少52.37万吨，指标名称已含减少方向，正值是下降量大小。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "37333d80c41241b983807673e2c6b81a845c62a628e443b20a86d755349c4e49",
+            "name": "自营港口吞吐量同比降幅",
+            "raw_value": "1.4%",
+            "value": "1.4",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15
+            ],
+            "reason": "比2024下降1.4%，名称降幅明确方向，非上涨。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "OD-F02",
+        "fact_sha256": "083c7950e3a2dd89cfd165fcc7136b00606a0d496492c1040f1c8c515434bca8",
+        "api_fact_index": 17,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15
+        ],
+        "reason": "惠盐高速收费5491.39万辆，同比增加1117.33万辆次、增幅25.54%逐项有源，具名经营公司范围明确。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "c1b902198be73cef38f4697af5d007156fb47d628c49ba0859cad99e7755221a",
+            "name": "收费车流量",
+            "raw_value": "5,491.39",
+            "value": "5491.39",
+            "unit": "万辆",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15
+            ],
+            "reason": "惠盐收费车流5491.39万辆。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "1d09815eec6cb65f6af94579d38b05028dfaf4e7945dc9742c88c7012719f69f",
+            "name": "收费车流量同比增加量",
+            "raw_value": "1,117.33",
+            "value": "1117.33",
+            "unit": "万辆次",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15
+            ],
+            "reason": "比2024增加1117.33万辆次。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "d27601301e57299f43d970e4d7210e5617e443a04c329c21d2043132f2495f41",
+            "name": "收费车流量同比增幅",
+            "raw_value": "25.54%",
+            "value": "25.54",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15
+            ],
+            "reason": "比2024增幅25.54%。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "OD-N01",
+        "fact_sha256": "7780f03b4cd47f1d873825ca6775e5f13cc66aac43b4b83724392efd35d33009",
+        "api_fact_index": 18,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          15
+        ],
+        "reason": "黄石砂铁需求、惠州总包、小漠滚装、常德/津市砂石水位与惠盐主线车流变化逐项符合页15；unclear保多主体叙述。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "MC-F01",
+        "fact_sha256": "ca6e652a5f9f2f63ce4595a761fb32549a91406788d42c086de91f3d7c63fef4",
+        "api_fact_index": 19,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14
+        ],
+        "reason": "营收同比增加6476.68万元/+8.16%，原文归因惠盐高速与深汕投资收入增加，不混利润增额。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "b786e328e576a02ee3e02f39aaf55d731403114b505caf44b8bb692766238300",
+            "name": "营业收入同比增加额",
+            "raw_value": "6,476.68",
+            "value": "6476.68",
+            "unit": "万元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              14
+            ],
+            "reason": "营收比2024增加6476.68万元，不是元。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "9e80daf0a14a3a108b0cccea9a560f4f8d41e8c2e44a926989635978df4ca399",
+            "name": "营业收入同比增幅",
+            "raw_value": "8.16%",
+            "value": "8.16",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              14
+            ],
+            "reason": "比2024营收增幅8.16%。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "MC-F02",
+        "fact_sha256": "3e254ba28a53d4e3665468066b001194d2f97a82a78c73f021e4d9c01e0774a9",
+        "api_fact_index": 20,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10,
+          15
+        ],
+        "reason": "以深汕投资公司为平台引入洋浦中远海运特种运输为战略投资者是2025已发生，提升能力为目的不造收入额。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "reading_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "fact_id": "MC-N01",
+        "fact_sha256": "6d91948fe2b40cdc0bec1fb793a8f671c780e10d3e8ca1b056e2d22b6baa2f8b",
+        "api_fact_index": 21,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16
+        ],
+        "reason": "小漠二期、惠盐、黄石三期、津市二期及智慧/绿色建设是原文实际进展，未把全部计划写已投产或当期收入。",
+        "metric_audits": []
+      }
+    ],
+    "core_conditions": [
+      {
+        "id": "C1",
+        "score": 1,
+        "supporting_fact_ids": [
+          "BS-F01",
+          "PS-N01"
+        ],
+        "reason": "港口核心及公路、仓储完整，控参股关系未混同。"
+      },
+      {
+        "id": "C2",
+        "score": 1,
+        "supporting_fact_ids": [
+          "PS-N01",
+          "BS-F01"
+        ],
+        "reason": "装卸运输/码头配套、惠盐高速、监管普通仓及物流园主要服务均有实质内容。"
+      },
+      {
+        "id": "C3",
+        "score": 1,
+        "supporting_fact_ids": [
+          "RM-F01",
+          "RM-N01",
+          "SM-F02",
+          "SM-F03",
+          "SM-F04"
+        ],
+        "reason": "三类经营收费收入及投资收益影响利润均回答，不要求可选每家被投收益金额。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "summary": {
+      "visible_nonnull_fact_count": 22,
+      "facts_audited": 22,
+      "unique_semantic_object_count": 19,
+      "unique_objects_audited": 19,
+      "unique_object_judgments": {
+        "supported": 16,
+        "faithful_uncertainty_limited": 3
+      },
+      "unique_accuracy_fraction": "19/19",
+      "visible_metric_count": 19,
+      "metrics_audited": 19,
+      "metric_judgments": {
+        "supported": 15,
+        "faithful_uncertainty_limited": 4
+      },
+      "calculable_as_reported_scope_metric_count": 15,
+      "known_incorrect_visible_objects": 0,
+      "unassessed_visible_objects": 0
+    },
+    "semantic_deduplication": {
+      "excluded_duplicate_objects": [
+        {
+          "fact_id": "PS-F01",
+          "represented_by": "PS-N01"
+        },
+        {
+          "fact_id": "BS-N01",
+          "represented_by": "BS-F01/PS-N01"
+        },
+        {
+          "fact_id": "OI-F01",
+          "represented_by": "BS-F01/PS-N01"
+        }
+      ],
+      "partial_overlap_retained": [
+        "RM-F01/RM-N01:收费机制与盈利驱动有不同内容",
+        "SM-N01:独有行业/分部抵销范围说明",
+        "OI-N01:独有本部战略管控和组织结构",
+        "CM-F01/OD-N01:客户货类与本期增减因果不相同"
+      ]
+    },
+    "supplementary_audit": {
+      "target_per_company": 20,
+      "core_support_unique_objects": [
+        "BS-F01",
+        "PS-N01",
+        "RM-F01",
+        "RM-N01",
+        "SM-F01",
+        "SM-F02",
+        "SM-F03",
+        "SM-F04"
+      ],
+      "additional_risk_unique_objects": [
+        "SM-F05",
+        "SM-N01",
+        "CM-F01",
+        "CM-N01",
+        "OD-F01",
+        "OD-F02",
+        "OD-N01",
+        "MC-N01"
+      ],
+      "actual_pure_supplementary_unique_population": 3,
+      "pure_supplementary_fact_ids": [
+        "OI-N01",
+        "MC-F01",
+        "MC-F02"
+      ],
+      "pure_supplementary_unique_audited": 3,
+      "coverage": "all"
+    },
+    "null_records_not_scored": [],
+    "known_issues": []
+  },
+  "automatic_layer": {
+    "status": "audited",
+    "artifact": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000088.SZ/run/automatic-final-api.json",
+      "sha256": "b1a227a6166037221d1662fb25d9f6c4322a93211c58380a970f795f59b8a3fa"
+    },
+    "fact_audits": [
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "BS-F01",
+        "fact_sha256": "a691b7a10962be4bec036c7f1f716b600adf6f182f06912809bcf52dac2b7abc",
+        "api_fact_index": 22,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10
+        ],
+        "reason": "控股/参股港口、公路及仓储各原名和关系见页10，不把参股码头改为自营。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "a691b7a10962be4bec036c7f1f716b600adf6f182f06912809bcf52dac2b7abc"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "BS-N01",
+        "fact_sha256": "0a0de370fbf76abc8e46c7c381c9a3cde78abe640371bbf3c7264b75e3b1e7c1",
+        "api_fact_index": 23,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10
+        ],
+        "reason": "页10三业务和各角色完整，惠盐深圳段及监管仓物流园有源。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "0a0de370fbf76abc8e46c7c381c9a3cde78abe640371bbf3c7264b75e3b1e7c1"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "PS-F01",
+        "fact_sha256": "095436487544c8d91e75c05023f6ae323d063b7029e8eb5a42f4924f0b5a1770",
+        "api_fact_index": 24,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10,
+          17
+        ],
+        "reason": "页10码头、装卸、交通/仓储/工业设施和页17收费及仓储服务同口径。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "095436487544c8d91e75c05023f6ae323d063b7029e8eb5a42f4924f0b5a1770"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "PS-N01",
+        "fact_sha256": "b40f8d51d257fb7851234a5bd4e40b6f1c5e4783b81e8df1cfcbaef0cd6e8521",
+        "api_fact_index": 25,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10,
+          11,
+          15
+        ],
+        "reason": "粮食散改集、矿石公转铁、煤炭铁水联运、电厂合作、汽车地跑和港口/仓储服务在页10—11/15有据。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "b40f8d51d257fb7851234a5bd4e40b6f1c5e4783b81e8df1cfcbaef0cd6e8521"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "RM-F01",
+        "fact_sha256": "bac24ab20c3af623ed6ed367ca2885d2a69f163ed22bc2a80d7a4907f34064de",
+        "api_fact_index": 26,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10,
+          14,
+          17,
+          27
+        ],
+        "reason": "三类经营收入和参股布局有源；页14说明投资收益及惠盐车流带动利润，页27佐证参股与控股主体。自动稿收窄为营业收入三类及利润变动原因，未将投资收益混成营收。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "RM-N01",
+        "fact_sha256": "f89843ef4eed315b6a56b1dca0e7a3c085e6f5fcba6132da3a061af1d59fb1d1",
+        "api_fact_index": 27,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          17
+        ],
+        "reason": "页17三类收入结构、页14利润增长原因均有据。投资收益是利润来源，不要求抄每一收益金额才能回答机制。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "f89843ef4eed315b6a56b1dca0e7a3c085e6f5fcba6132da3a061af1d59fb1d1"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "SM-F01",
+        "fact_sha256": "21c8ddf2ac75b22810997cd076777c9d50e1630d1c42e7b9a7cbd9f7bab66038",
+        "api_fact_index": 28,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "2025公司营业收入合计858334827.15元，币种人民币；不取2024列。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "8840d29d1debbb9899b81238e2e7eac3e5613fedb57cd8d3b81408e725c3201a",
+            "name": "营业收入合计",
+            "raw_value": "858,334,827.15",
+            "value": "858334827.15",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "公司本期营收合计858334827.15元。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "21c8ddf2ac75b22810997cd076777c9d50e1630d1c42e7b9a7cbd9f7bab66038"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "SM-F02",
+        "fact_sha256": "be783116ff28b0802ef18b287454b86c4c0408c078316d6080496478713f7700",
+        "api_fact_index": 29,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "高速收费248952712.31元及占营收29.00%，指标比较基准是公司营收，非同比。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "357c314017f10a7a9b1035bc721908880b6eee5770adc82165a718582a9a20ea",
+            "name": "高速公路收费营业收入",
+            "raw_value": "248,952,712.31",
+            "value": "248952712.31",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "高速收费本期248952712.31元。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "fc48b6925e676357e27484b30c0825955f21fd976dd1b07000072e2a323eb197",
+            "name": "高速公路收费占营业收入比重",
+            "raw_value": "29.00%",
+            "value": "29.00",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "占公司营收29.00%，非同比。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "be783116ff28b0802ef18b287454b86c4c0408c078316d6080496478713f7700"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "SM-F03",
+        "fact_sha256": "fa0879c69ab6467b95543137b811531ae7eb3a30cc29be51fc03d529e84e7a6e",
+        "api_fact_index": 30,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "装卸运输501702825.18元及58.45%，不是分部内部抵销前550058029.27元。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "76f047134e30b54ae0a80a75d5b53283e6670732455abe15d2ec1e4b005a50cd",
+            "name": "港口货物装卸运输营业收入",
+            "raw_value": "501,702,825.18",
+            "value": "501702825.18",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "装卸运输本期501702825.18元。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "42245a61a1b0c75d8461f9cdc70b9bb892980a234bbc1ee1fdb4929f093fc67e",
+            "name": "港口货物装卸运输占营业收入比重",
+            "raw_value": "58.45%",
+            "value": "58.45",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "占公司营收58.45%，非分部内部销售前比重。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "fa0879c69ab6467b95543137b811531ae7eb3a30cc29be51fc03d529e84e7a6e"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "SM-F04",
+        "fact_sha256": "5a646a733785fcca17dd70bd62475fa9a0e1126a1b8ab40ac2b2cdb3894500c6",
+        "api_fact_index": 31,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "仓储及其他107679289.66元、12.55%，与分部内部抵销前128091880.65不同但正文未混用。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "0ac31b00414bd8d5d779f57974b11ddc5435452d374854a7ad3d91af51014b2f",
+            "name": "仓储及其他服务营业收入",
+            "raw_value": "107,679,289.66",
+            "value": "107679289.66",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "仓储及其他107679289.66元。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "af0d8c41536d46ae00ab4141e60b6753c3a3ce99d24019092a4c7ac2a8784ec4",
+            "name": "仓储及其他服务占营业收入比重",
+            "raw_value": "12.55%",
+            "value": "12.55",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "占公司营收12.55%。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "5a646a733785fcca17dd70bd62475fa9a0e1126a1b8ab40ac2b2cdb3894500c6"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "SM-F05",
+        "fact_sha256": "e82fc4ae405f268b3ce62b2d64024c38861f78973476468793a21aa4227da1e2",
+        "api_fact_index": 32,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "华南586045960.91元/68.28%、华中272288866.24元/31.72%均为地区切片；unclear保真限用，不当集团总额或业务分部。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "64ea167950e6a2f33a82396f1d504b078ef00627b016a34e8aa0c71ca3bacf35",
+            "name": "华南地区营业收入",
+            "raw_value": "586,045,960.91",
+            "value": "586045960.91",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "华南收入586045960.91元。 地区unclear保限制，不作确定集团/分部计算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "f6f7ea10670c4b3d03f1e7128daab6d7e9e1b30f79adf60e2be922ed795d517d",
+            "name": "华南地区占营业收入比重",
+            "raw_value": "68.28%",
+            "value": "68.28",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "华南占营收68.28%。 地区unclear保限制，不作确定集团/分部计算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "e95e6856599e074a8b88bf3552039a79b3b064cfd3a15d5164a54ef03c432cc5",
+            "name": "华中地区营业收入",
+            "raw_value": "272,288,866.24",
+            "value": "272288866.24",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "华中收入272288866.24元。 地区unclear保限制，不作确定集团/分部计算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "57096d274d5a62f17dfe849824dbd67a05979cff5b986b3acb5058b391b4bf27",
+            "name": "华中地区占营业收入比重",
+            "raw_value": "31.72%",
+            "value": "31.72",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              17
+            ],
+            "reason": "华中占营收31.72%。 地区unclear保限制，不作确定集团/分部计算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "e82fc4ae405f268b3ce62b2d64024c38861f78973476468793a21aa4227da1e2"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "SM-N01",
+        "fact_sha256": "5f0904464b5a9c79031b5aeea8cc1c76b6456fce8ec7a479386cdb9ed19a79a6",
+        "api_fact_index": 33,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17,
+          233
+        ],
+        "reason": "行业营收与分部表列法/抵销不同，正文明确分别保留不强等同；自动补引两表并列其他及抵销有源。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "OI-F01",
+        "fact_sha256": "b1b9819f0e5e57d369c845de6fbb17efec47dae343669de760d7223b19a68d15",
+        "api_fact_index": 34,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10
+        ],
+        "reason": "天然深水/设施运营优势及控参股布局原文支持，未将盐田港整体等同上市公司。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "b1b9819f0e5e57d369c845de6fbb17efec47dae343669de760d7223b19a68d15"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "OI-N01",
+        "fact_sha256": "c38573856d5acae9a362fc1d181a59e53a7c3d7562ef1048b654d8a441e7f27e",
+        "api_fact_index": 35,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10,
+          17
+        ],
+        "reason": "页17本部战略管控与所属专业运营，页10控参股布局及港产城；自动补架构3+5+3与相应引文均为原文。首读措辞概括同一经营组织，不另判核心错误。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "CM-F01",
+        "fact_sha256": "418bf3302fcd1b9bfc56f0c9a883a8c43d3a96a1ddb5902e28b6c13b0ff20c04",
+        "api_fact_index": 36,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          10,
+          11,
+          15
+        ],
+        "reason": "大型船舶/电厂/滚装、砂石铁矿等服务对象或货类在页10—11/15，未造具体客户名，unclear保多经营主体。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "418bf3302fcd1b9bfc56f0c9a883a8c43d3a96a1ddb5902e28b6c13b0ff20c04"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "CM-N01",
+        "fact_sha256": "9614590ddd1cd0bff8542614f5a87eb050cce970d9183f4f696f54f6e712b3cb",
+        "api_fact_index": 37,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10,
+          17,
+          19
+        ],
+        "reason": "覆盖区域/地区表有源。原PDF页19确有客户、集中度及供应商表，但实际source-0014仅page19 start0 end189，到主要销售客户和主要供应商情况标题，表体未进入已选供包。正文限定本次获取章节未提供，判支持，不能扩大为年报未披露；不因页号相同误判模型遗漏。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "9614590ddd1cd0bff8542614f5a87eb050cce970d9183f4f696f54f6e712b3cb"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "OD-F01",
+        "fact_sha256": "cb13e4d7663dc760154f93cfdd7b5bc4bd98cb34f43b6bbbf304dc9b3e8b6b23",
+        "api_fact_index": 38,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          15
+        ],
+        "reason": "公司自营港口3692.60万吨、同比减少52.37万吨/降幅1.4%逐项有源；完整科目已排除参股港口，首读consolidated_group不单凭枚举判错。自动unclear及撤指标属更窄限用，正文范围未改。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "OD-F02",
+        "fact_sha256": "083c7950e3a2dd89cfd165fcc7136b00606a0d496492c1040f1c8c515434bca8",
+        "api_fact_index": 39,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15
+        ],
+        "reason": "惠盐高速收费5491.39万辆，同比增加1117.33万辆次、增幅25.54%逐项有源，具名经营公司范围明确。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "c1b902198be73cef38f4697af5d007156fb47d628c49ba0859cad99e7755221a",
+            "name": "收费车流量",
+            "raw_value": "5,491.39",
+            "value": "5491.39",
+            "unit": "万辆",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15
+            ],
+            "reason": "惠盐收费车流5491.39万辆。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "1d09815eec6cb65f6af94579d38b05028dfaf4e7945dc9742c88c7012719f69f",
+            "name": "收费车流量同比增加量",
+            "raw_value": "1,117.33",
+            "value": "1117.33",
+            "unit": "万辆次",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15
+            ],
+            "reason": "比2024增加1117.33万辆次。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "d27601301e57299f43d970e4d7210e5617e443a04c329c21d2043132f2495f41",
+            "name": "收费车流量同比增幅",
+            "raw_value": "25.54%",
+            "value": "25.54",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15
+            ],
+            "reason": "比2024增幅25.54%。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "083c7950e3a2dd89cfd165fcc7136b00606a0d496492c1040f1c8c515434bca8"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "OD-N01",
+        "fact_sha256": "7780f03b4cd47f1d873825ca6775e5f13cc66aac43b4b83724392efd35d33009",
+        "api_fact_index": 40,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          15
+        ],
+        "reason": "黄石砂铁需求、惠州总包、小漠滚装、常德/津市砂石水位与惠盐主线车流变化逐项符合页15；unclear保多主体叙述。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "7780f03b4cd47f1d873825ca6775e5f13cc66aac43b4b83724392efd35d33009"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "MC-F01",
+        "fact_sha256": "ca6e652a5f9f2f63ce4595a761fb32549a91406788d42c086de91f3d7c63fef4",
+        "api_fact_index": 41,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14
+        ],
+        "reason": "营收同比增加6476.68万元/+8.16%，原文归因惠盐高速与深汕投资收入增加，不混利润增额。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "b786e328e576a02ee3e02f39aaf55d731403114b505caf44b8bb692766238300",
+            "name": "营业收入同比增加额",
+            "raw_value": "6,476.68",
+            "value": "6476.68",
+            "unit": "万元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              14
+            ],
+            "reason": "营收比2024增加6476.68万元，不是元。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "9e80daf0a14a3a108b0cccea9a560f4f8d41e8c2e44a926989635978df4ca399",
+            "name": "营业收入同比增幅",
+            "raw_value": "8.16%",
+            "value": "8.16",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              14
+            ],
+            "reason": "比2024营收增幅8.16%。 2025期间/单位/主体及列头均已对原PDF。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "ca6e652a5f9f2f63ce4595a761fb32549a91406788d42c086de91f3d7c63fef4"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "MC-F02",
+        "fact_sha256": "3e254ba28a53d4e3665468066b001194d2f97a82a78c73f021e4d9c01e0774a9",
+        "api_fact_index": 42,
+        "judgment": "supported",
+        "source_physical_pages": [
+          10,
+          15
+        ],
+        "reason": "以深汕投资公司为平台引入洋浦中远海运特种运输为战略投资者是2025已发生，提升能力为目的不造收入额。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "3e254ba28a53d4e3665468066b001194d2f97a82a78c73f021e4d9c01e0774a9"
+      },
+      {
+        "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+        "reading_workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+        "fact_id": "MC-N01",
+        "fact_sha256": "6d91948fe2b40cdc0bec1fb793a8f671c780e10d3e8ca1b056e2d22b6baa2f8b",
+        "api_fact_index": 43,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16
+        ],
+        "reason": "小漠二期、惠盐、黄石三期、津市二期及智慧/绿色建设是原文实际进展，未把全部计划写已投产或当期收入。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "6d91948fe2b40cdc0bec1fb793a8f671c780e10d3e8ca1b056e2d22b6baa2f8b"
+      }
+    ],
+    "core_conditions": [
+      {
+        "id": "C1",
+        "score": 1,
+        "supporting_fact_ids": [
+          "BS-F01",
+          "PS-N01"
+        ],
+        "reason": "港口核心及公路、仓储完整，控参股关系未混同。"
+      },
+      {
+        "id": "C2",
+        "score": 1,
+        "supporting_fact_ids": [
+          "PS-N01",
+          "BS-F01"
+        ],
+        "reason": "装卸运输/码头配套、惠盐高速、监管普通仓及物流园主要服务均有实质内容。"
+      },
+      {
+        "id": "C3",
+        "score": 1,
+        "supporting_fact_ids": [
+          "RM-F01",
+          "RM-N01",
+          "SM-F02",
+          "SM-F03",
+          "SM-F04"
+        ],
+        "reason": "三类经营收费收入及投资收益影响利润均回答，不要求可选每家被投收益金额。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "summary": {
+      "visible_nonnull_fact_count": 22,
+      "facts_audited": 22,
+      "unique_semantic_object_count": 19,
+      "unique_objects_audited": 19,
+      "unique_object_judgments": {
+        "supported": 15,
+        "faithful_uncertainty_limited": 4
+      },
+      "unique_accuracy_fraction": "19/19",
+      "visible_metric_count": 16,
+      "metrics_audited": 16,
+      "metric_judgments": {
+        "supported": 12,
+        "faithful_uncertainty_limited": 4
+      },
+      "calculable_as_reported_scope_metric_count": 12,
+      "known_incorrect_visible_objects": 0,
+      "unassessed_visible_objects": 0
+    },
+    "semantic_deduplication": {
+      "excluded_duplicate_objects": [
+        {
+          "fact_id": "PS-F01",
+          "represented_by": "PS-N01"
+        },
+        {
+          "fact_id": "BS-N01",
+          "represented_by": "BS-F01/PS-N01"
+        },
+        {
+          "fact_id": "OI-F01",
+          "represented_by": "BS-F01/PS-N01"
+        }
+      ],
+      "partial_overlap_retained": [
+        "RM-F01/RM-N01:收费机制与盈利驱动有不同内容",
+        "SM-N01:独有行业/分部抵销范围说明",
+        "OI-N01:独有本部战略管控和组织结构",
+        "CM-F01/OD-N01:客户货类与本期增减因果不相同"
+      ]
+    },
+    "supplementary_audit": {
+      "target_per_company": 20,
+      "core_support_unique_objects": [
+        "BS-F01",
+        "PS-N01",
+        "RM-F01",
+        "RM-N01",
+        "SM-F01",
+        "SM-F02",
+        "SM-F03",
+        "SM-F04"
+      ],
+      "additional_risk_unique_objects": [
+        "SM-F05",
+        "SM-N01",
+        "CM-F01",
+        "CM-N01",
+        "OD-F01",
+        "OD-F02",
+        "OD-N01",
+        "MC-N01"
+      ],
+      "actual_pure_supplementary_unique_population": 3,
+      "pure_supplementary_fact_ids": [
+        "OI-N01",
+        "MC-F01",
+        "MC-F02"
+      ],
+      "pure_supplementary_unique_audited": 3,
+      "coverage": "all"
+    },
+    "null_records_not_scored": [
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "BS-F01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "BS-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "PS-F01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "PS-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "RM-F01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "RM-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "SM-F01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "SM-F02",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "SM-F03",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "SM-F04",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "SM-F05",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "SM-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "OI-F01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "OI-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "CM-F01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "CM-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "OD-F01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "OD-F02",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "OD-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "MC-F01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "MC-F02",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "fact_id": "MC-N01",
+        "state": "superseded"
+      }
+    ],
+    "known_issues": []
+  },
+  "actual_risks_and_negative_cases": [
+    {
+      "risk": "参股码头/整个盐田港冒作集团自营或全额营收",
+      "result": "passed",
+      "physical_pages": [
+        10,
+        15,
+        17,
+        27
+      ],
+      "reason": "正文和指标保控股/参股、自营及收费类型，投资收益另作利润驱动。"
+    },
+    {
+      "risk": "行业收入和分部抵销前数字混用",
+      "result": "passed",
+      "physical_pages": [
+        17,
+        233
+      ],
+      "reason": "行业表金额与分部表明确分开，自动SM-N01亦补其他/抵销。"
+    },
+    {
+      "risk": "公司自营统计切片主体枚举",
+      "result": "faithful_uncertainty_limited",
+      "physical_pages": [
+        15
+      ],
+      "reason": "完整自营科目本就排除参股，首读不单凭group判错；自动限用正文并移除3指标，可计算覆盖下降但非主业召回失败。"
+    },
+    {
+      "risk": "缺客户/供应商表误作年报未披露",
+      "result": "passed_with_actual_input_limitation",
+      "physical_pages": [
+        19
+      ],
+      "reason": "原PDF有表，但source-0014只含0—189字符章节标题，无表体，CM-N01限定本次获取章节未提供成立；最初A进度消息误将完整PDF页视为全页已供，已在进一步核原source_span后纠正。冻结参考不改。"
+    },
+    {
+      "risk": "工程进展当全部投产和收入",
+      "result": "passed",
+      "physical_pages": [
+        16
+      ],
+      "reason": "MC-N01明确不等于当期已完成收入贡献。"
+    }
+  ],
+  "source_scope_limitations": [
+    "额外核原PDF物理页19/27/233，只为实际输出核源；未改冻结参考或分母。",
+    "CM-N01属于输入章节截取缺口，客户供应链普通补充不拒三问。",
+    "未读全报告，不声明完整年报零遗漏；首读诊断与自动质量分列，模型自评未作为真值。"
+  ],
+  "no_raw_api_source_code_or_budget_writes": true,
+  "new_model_calls": 0,
+  "network_calls": 0
+}

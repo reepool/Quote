@@ -1,0 +1,478 @@
+{
+  "task": "6.GF",
+  "review_date": "2026-11-30",
+  "reviewer": "B read-only final publication sidecar",
+  "verdict": "The strict Python-versus-JSON boundary blocker is fixed; A publication and actual HTTP receipts passed. Original404 run files, old504 research files and frozen122 runtime hashes remain intact. Authorized B temporary cleanup is complete; no remaining blocker. Formal failed quality decision is unchanged.",
+  "blocking_findings": [],
+  "resolved_actual_blockers": [
+    {
+      "kind": "Strict RuntimeRecordV3 Python dict validation rejected JSON-mode arrays for tuple fields",
+      "location_before_fix": "publish_research.py safe=CompanyProfileRuntimeRecordV3.model_validate(payload)",
+      "location_after_fix": "publish_research.py:61",
+      "fix": "CompanyProfileRuntimeRecordV3.model_validate_json(json.dumps(payload,ensure_ascii=False))",
+      "reason": "payload is produced by model_dump(mode=json), so the existing disk JSON validation boundary is the appropriate strict-mode entry; JSON array-to-tuple handling is preserved without changing the payload semantics or relaxing the typed model.",
+      "first_attempt_main_writes": 0,
+      "first_attempt_main_writes_basis": "Explicit A execution report; B did not run the failed or corrected publisher.",
+      "initial_publisher_sha256": "39233f9c05a651aace599f473de15bbfffd0978ca9cf5eddb033f99b09161c6c",
+      "fixed_publisher_sha256": "772d5d6a59f1f2090364bc5b189013dca29b8bb7b83f1421b2b26c1aee8ab538",
+      "semantic_changes": 0,
+      "new_model_calls": 0,
+      "B_tests_or_publisher_executions": 0,
+      "status": "fixed_boundary_confirmed; A mechanical publication succeeded, with publication/actual HTTP receipt hashes retained in final_closure"
+    }
+  ],
+  "post_publication_verification": {
+    "state": "post_publication_originals_and_safe_bindings_checked",
+    "authority_original_run_seal": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-original-run-seal.json",
+      "sha256": "a7573a3e1c52c53347a7ed1a545433231c945cfd06802c53cf710d0330e8e387",
+      "checked_files": 404,
+      "drift": []
+    },
+    "old504": {
+      "baseline_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-protection-baseline.json",
+      "baseline_sha256": "e0e992d2494d61d8e3217f607e023f19829910a2d2b5fcbcbc4fca75bd387800",
+      "checked_files": 504,
+      "drift": []
+    },
+    "publication_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-publication.json",
+    "publication_sha256": "7b5aed3c42141aa151b453d04efcfd2ad981a9b8235952b2a68ba5501dceb44c",
+    "approval_sha256": "dcb07f2f206e02aeb2fb131b87c1f34efe441c50fee6ec0c74d14f578cfbfad7",
+    "quality_result_sha256": "d12823e6fd2144b15a31ee39786a0c4f2d3c4412ff52b2733a40e68615ff8a03",
+    "publisher_sha256": "772d5d6a59f1f2090364bc5b189013dca29b8bb7b83f1421b2b26c1aee8ab538",
+    "safe_companies": 20,
+    "first_byte_identical": 20,
+    "safe_workpaper_unchanged_except_UseReview": 20,
+    "source_only_instances": 3,
+    "A_reported_visible_facts": 478,
+    "A_reported_visible_metrics": 538,
+    "A_reported_total_companies": 99,
+    "actual_HTTP_owner": "A; result not asserted by this local review",
+    "safe_binding_checks": [
+      {
+        "instrument_id": "300750.SZ",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "4ecf20204c1f0e02e0a8f91f6aed0ff6b0ebb15f9cb0ba3ed289e43452b2f6ca",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "002739.SZ",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "594a45518831a2ffd8ed714401c8495031e609f7a7dd4f9e675470859c86bb9f",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "601688.SH",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "757e52f17ba562426807d118053b487e2869da2e2b9205d3fc8ad005b9c43f4b",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "600820.SH",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "87e5df63c4dbf0ecf5d01745470f4a1a5a0d817c7294d77e7c63c6a45f6c154b",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 2,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "000625.SZ",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "9716b22bfa8461329b6812beff784a32a5244c72e9fb8a73ce14ba3de8d8a8fb",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "000088.SZ",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "1abfa338e01df25078437f009f2145978775521d50ca6edf5c4a3f9ae2a76abc",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "002966.SZ",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "d93fef44dee46188101e3c732ab082c945ed7517b3c19f51733a553b5a2a0842",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "600606.SH",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "ce4b171271853d5c0f7c0cee62dd7d47d7285ec00fd92871dab676b2cb6d16c1",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "688981.SH",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "bdb299a506fd907f1a382b3ce8f0f1316c1ff9db7eb2112c5a22f2e8f16deb90",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "600138.SH",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "03cc3d05008cd2ee414ea8cae52a7b412bc6e24facacd01d62adf3d55891fefe",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "000750.SZ",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "74c01920d9b3dcd95bb4146aa761a36c1b9b0cf8d4e4bec2e0ba9f67277b173e",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 1,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "000031.SZ",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "58be699f1f99ed23b47bb3728339ee02b01ffe2888beb8c5448ee27a7ea82e7f",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "920395.BJ",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "bccad9e3f5f0ec29d00b6cb102ebebdcddc5d038ac086378fd57ed27090b4a70",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "603444.SH",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "4efaf235a5ca0ed2834c37353e3d9173901c0c67bd33f5791634e8fae4ab3d86",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "601009.SH",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "2dea38f92c1471c87df03274ed6c2a3da692b011ebfa327313c6f5a81201804d",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "000058.SZ",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "0bb375c8a21e68872d9dea223fe910deaa535b20e571ed477ed3e86ef8eaae94",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "920371.BJ",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "d5d1113502e114acdbcca88dc09e4d72b32d141f35f4d13e4305b93b4a5c0786",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "600977.SH",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "6c1f5e9e5fcdd971e6102265b075f4f6bfa53303c878ba19c5bc3352b3e54c83",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "601838.SH",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "87c31a8d55662683b82a06163e899aeda6f90a905c449aee5ffc8515a87e2370",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      },
+      {
+        "instrument_id": "000069.SZ",
+        "original_first_byte_identical": true,
+        "original_automatic_hash_unchanged": true,
+        "safe_record_sha256": "0d70642a7ca42c21eefb71b0730b0011bde9c6828d7c5289d750ef7091ca883e",
+        "workpaper_equal_except_use_review": true,
+        "source_only_decisions": 0,
+        "A_local_query_export_fresh_receipt": true
+      }
+    ],
+    "authorized_owned_script_cleanup": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX/check_source_boundary.py",
+        "sha256": "38fac32955f1838cde9e0bd30464d57977fa95ba33c35fba65df4d10b8f80d29",
+        "bytes": 5404
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX/collect_resources.py",
+        "sha256": "3c0e2940957695260ee512b345257f82de9848cd95f9c3542bf13e8b5a5ff7d0",
+        "bytes": 9273
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX/index_audits.py",
+        "sha256": "a230b19d7fa238763801406fab1ef72b32e367bcae4c34ac677f30dc48815053",
+        "bytes": 14160
+      }
+    ],
+    "cleanup_bytes": 28837,
+    "new_model_calls": 0,
+    "B_main_writes": 0,
+    "B_publisher_executions": 0,
+    "new_source_judgments": 0,
+    "cleanup": {
+      "freshroot_retained": true,
+      "remaining_regular_files": 27,
+      "remaining_logical_bytes": 24619158,
+      "remaining_database_files": 20,
+      "remaining_root_files": [
+        "run.lock",
+        "source-boundary.json",
+        "baseline.json",
+        "source-boundary-final.json"
+      ],
+      "remaining_log_files": [
+        "logs/task.log",
+        "logs/access.log",
+        "logs/sys.log"
+      ],
+      "deleted_owned_script_files": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX/check_source_boundary.py",
+          "sha256": "38fac32955f1838cde9e0bd30464d57977fa95ba33c35fba65df4d10b8f80d29",
+          "bytes": 5404
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX/collect_resources.py",
+          "sha256": "3c0e2940957695260ee512b345257f82de9848cd95f9c3542bf13e8b5a5ff7d0",
+          "bytes": 9273
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX/index_audits.py",
+          "sha256": "a230b19d7fa238763801406fab1ef72b32e367bcae4c34ac677f30dc48815053",
+          "bytes": 14160
+        }
+      ],
+      "deleted_script_bytes": 28837,
+      "deletion_authority": "User explicitly allowed source/metadata-stage personal QuoteBak scripts to be cleaned; freshroot and all database/snapshot/log/lock dependencies remain until A HTTP and final cleanup notice.",
+      "remaining_cleanup_authorized": false,
+      "open_files_at_precleanup_check": "lsof +D returned no open task files (exit1); only unrelated mqueue/hugepages stat warnings.",
+      "recovery": "Removed files were generated one-off B script sources; their needed metadata receipts and published b-postrun scripts remain in the evidence directory. No business data removed."
+    }
+  },
+  "final_closure": {
+    "state": "published_HTTP_verified_and_owned_temporary_cleanup_complete",
+    "remaining_blockers": 0,
+    "strict_JSON_boundary_fix": "Retained: RuntimeRecordV3.model_validate_json(json.dumps(payload,ensure_ascii=False)); no business/source/model-policy changes.",
+    "publisher_sha256": "772d5d6a59f1f2090364bc5b189013dca29b8bb7b83f1421b2b26c1aee8ab538",
+    "final_artifact_sha256": {
+      "publish_research.py": "772d5d6a59f1f2090364bc5b189013dca29b8bb7b83f1421b2b26c1aee8ab538",
+      "a-publication.json": "7b5aed3c42141aa151b453d04efcfd2ad981a9b8235952b2a68ba5501dceb44c",
+      "a-publication-approval.json": "dcb07f2f206e02aeb2fb131b87c1f34efe441c50fee6ec0c74d14f578cfbfad7",
+      "a-quality-result.json": "d12823e6fd2144b15a31ee39786a0c4f2d3c4412ff52b2733a40e68615ff8a03",
+      "a-http-result.json": "154b9e50fddd1040520913c77af415d85107edc68efc789618f37209de9ff627",
+      "a-original-run-seal.json": "a7573a3e1c52c53347a7ed1a545433231c945cfd06802c53cf710d0330e8e387",
+      "a-protection-baseline.json": "e0e992d2494d61d8e3217f607e023f19829910a2d2b5fcbcbc4fca75bd387800",
+      "b-original-run-seal.json": "a86a3899b5529934a573386860e67e829c8deed94a7aae0b29edc68751c81843",
+      "b-resource-summary.json": "9b86683d739defd2f6440c8f14ff15c79508cbe573ab0aa4245237b2f63ee839",
+      "b-audit-index-final.json": "174722edc6ceac360c5c0ab2e05f2d935cf1dfb0dfb9b19e55c8a005e1a08211",
+      "b-postrun-resource.py": "a72db7774b3ad5d7ab78aeaa9f51f9da690a924e1e4bcc6a16007119f64d94d5",
+      "b-postrun-audit.py": "5d780cfcfbef3a941fd67dca28b2cde7e0c394ac9a5b08fff1e17eac3e2ea177"
+    },
+    "publication": {
+      "state": "published",
+      "new_companies": 20,
+      "total_companies": 99,
+      "visible_facts": 478,
+      "visible_metrics": 538,
+      "source_only_instances": 3,
+      "model_calls": 0,
+      "all20_local_query_export_fresh_equal": true
+    },
+    "actual_HTTP": {
+      "state": "passed",
+      "catalog_status": 200,
+      "catalog_companies": 99,
+      "batch_status": 200,
+      "batch_profiles": 20,
+      "full_profiles_equal": true,
+      "new_model_calls": 0,
+      "tasks_submitted": 0,
+      "service_restarted": false
+    },
+    "original_seal404_hash_drift": [],
+    "old504_protection_hash_drift": [],
+    "frozen122_runtime_hash_drift": [],
+    "runtime_bundle_sha256": "f4f50217a5b9de5c6c11224126c86a112506c8bb6bc82c95eb461e6c894cf41a",
+    "formal_quality": "A's not_passed decision,18 complete/2 incomplete,formal51/60 and14 automatic usable companies unchanged. Safe99-company research publication/HTTP success does not recalculate automatic scores.",
+    "cleanup": {
+      "result_path": "b-cleanup-result.json",
+      "result_sha256": "3491a2d3143f635b2372d3c4578586dfb1862cfac271f09a10a0b53e4dda8143",
+      "root_removed": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX",
+      "root_absence_verified": true,
+      "final_root_regular_files_removed": 27,
+      "final_root_logical_bytes_removed": 24619158,
+      "previous_owned_scripts_removed": 3,
+      "previous_script_bytes_removed": 28837,
+      "cumulative_regular_files_removed": 30,
+      "cumulative_logical_bytes_removed": 24647995,
+      "additional_B_GF_roots_found": 0,
+      "persistent_evidence_and_sources_preserved": true,
+      "main_writes": 0,
+      "new_model_calls": 0,
+      "network_calls": 0,
+      "git_owner": "A"
+    }
+  },
+  "review_update": {
+    "scope": "Only inspect the publisher JSON-boundary change, update its hash, record the actual blocker/fix, and compare the frozen122 dependency hashes. No source judgment or expanded tests.",
+    "frozen_runtime_file_count": 122,
+    "frozen_runtime_hash_drift": [],
+    "publisher_is_in_frozen_runtime": false,
+    "publication_result_present_at_update": true,
+    "publication_result_interpretation": "Presence observed only; A owns publication result/content/HTTP verification. B did not execute publication.",
+    "source_run_facts_reported_by_A": {
+      "complete_chains": 18,
+      "incomplete_chains": 2,
+      "recovery": "One Suzhou schema recovery",
+      "network_timeout_attribution": false,
+      "formal_failed_quality_decision_unchanged": true
+    }
+  },
+  "non_blocking_observations": [
+    {
+      "topic": "Concrete approval binding not yet available",
+      "observation": "a-quality-result.json exists; no publication approval file or a-publication.json was present during this review. A must provide the actual independently reviewed companies/use_review payload. B did not manufacture or validate an absent approval, perform source judgment, execute the publisher, or claim actual HTTP equality."
+    },
+    {
+      "topic": "Research safe successor versus immutable automatic output",
+      "observation": "The current publisher deliberately creates a new safe work_id for every approved automatic record and attaches A UseReview; the original final remains in sealed raw20. This follows A's latest20 safe-UseReview publication plan. It does not rewrite the original automatic score or turn the failed formal cohort into a pass."
+    }
+  ],
+  "reviewed_behavior": {
+    "original_writer": {
+      "confirmed": true,
+      "location": "publish_research.py:25,37,61,73-74",
+      "basis": "Uses CompanyProfileResearchWriter for isolated per-company staging and main append. Main target paths are checked absent before persist; the original writer enforces namespace/writer/research-only production_authorization and legacy-writer contracts. B did not instantiate or execute the writer."
+    },
+    "UseReview_binding": {
+      "confirmed": true,
+      "location": "publish_research.py:40-59; workpaper_delivery.py:23; workpaper.py:1188",
+      "basis": "Exact original first/final record and audit hashes are checked; first and final ReportIdentity must match. Existing WorkpaperUseReview/CompanyProfileWorkpaper validators bind report, unique existing fact IDs, exact fact hashes, known evidence IDs and unique in-range metric restrictions. The script removes only use_review from the post-binding comparison and proves the remaining workpaper payload equals the original automatic workpaper. The legacy serializer omits an absent use_review, so this comparison is consistent."
+    },
+    "source_only_and_metric_limits": {
+      "confirmed": true,
+      "location": "publish_research.py:65-67; workpaper_delivery.py:176-225",
+      "basis": "The original delivery owner makes source_only/withheld facts invisible in the normal facts projection, and preserves their original raw facts. The staged profile asserts these exact IDs are absent from visible facts. Existing metric restrictions remove only specified metric positions from the delivery projection and expose metric gaps; they do not edit the original metric payload or guess replacement values. A supplies the actual three erroneous-instance decisions; B makes no new semantic decision."
+    },
+    "old504_and_raw_protection": {
+      "confirmed": true,
+      "location": "publish_research.py:34-35,40-47,73-74,83",
+      "basis": "The publisher verifies all504 protected original hashes before and after publication, checks original source record hashes and writes new first/safe work IDs after staged same-report validation. It has no write operation against raw20/execution or existing source files. B separately compared all504 originals and all450 sealed original run files: no drift."
+    },
+    "query_export_fresh": {
+      "confirmed_by_control_flow_only": true,
+      "location": "publish_research.py:60-71",
+      "basis": "Per-company isolated staging proves selected safe lineage and query/export/new-reader equality before that company's main append. It does not duplicate a whole79 reader. Actual publication, main-root consumption and HTTP deployment remain A's execution/verification work."
+    },
+    "zero_new_calls": {
+      "confirmed_by_source_inspection": true,
+      "basis": "The publisher invokes typed record validation, the original local use-review/delivery contracts, writer/read/export and local file operations. No LlmClient/provider/execute_published_task/transport/DNS/network invocation is present in its execution path. B did not execute or import publish_research.py."
+    }
+  },
+  "snapshot": {
+    "head": "7fe6c6ea6357feee00937d5bfdebb16d86360c44",
+    "publisher_sha256": "772d5d6a59f1f2090364bc5b189013dca29b8bb7b83f1421b2b26c1aee8ab538",
+    "files_sha256": {
+      "research/company_profile/runtime.py": "079f398bb0b635e6f927d54be819532653696b330d721162156d9790d69c50c4",
+      "research/company_profile/workpaper.py": "21ede9bf621b566a21082bdd87dd08c4ea5d08b027934818f7abeaf930999174",
+      "research/company_profile/workpaper_delivery.py": "28d38276f28b066c46c8eae08b9d5a05dc59c66dccfd242826dfeccccb9aefef",
+      "research/company_profile/reads.py": "245a6cab3d784c242263db5757512fb9b1218bfae771eef29bfe810465b68135",
+      "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-protection-baseline.json": "e0e992d2494d61d8e3217f607e023f19829910a2d2b5fcbcbc4fca75bd387800",
+      "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/b-original-run-seal.json": "a86a3899b5529934a573386860e67e829c8deed94a7aae0b29edc68751c81843"
+    },
+    "protected_original_files": 504,
+    "protected_original_hash_drift": [],
+    "sealed_original_run_files": 450,
+    "sealed_original_hash_drift": [],
+    "publication_result_present_at_review": false,
+    "concrete_publication_approval_present_at_review": false
+  },
+  "audit_index_handoff": {
+    "owner": "A",
+    "B_further_script_or_index_changes": false,
+    "current_cli": "No --once argument parser. The existing script performs one build by default and exits; it rejects an existing final index. A owns any refresh/replacement handling.",
+    "formal_quality_decision": "A's fixed-contract not_passed conclusion retained. Content-only coverage and complete-chain/formal denominators remain distinct; this publication review does not recalculate or promote automatic scores."
+  },
+  "temporary_cleanup_inventory": {
+    "root": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX",
+    "inventory_snapshot_stage": "Initial inventory before authorized cleanup; final deletion counts and preservation checks are in final_closure and b-cleanup-result.json.",
+    "root_removed": true,
+    "delete_now": false,
+    "required_retention": "A explicitly confirmed publication/HTTP completion and released this root for cleanup. The exact root has now been deleted and absence verified; no further deletion is pending.",
+    "per_company_directories": [
+      "000031.SZ", "000058.SZ", "000069.SZ", "000088.SZ", "000625.SZ",
+      "000750.SZ", "002739.SZ", "002966.SZ", "300750.SZ", "600138.SH",
+      "600606.SH", "600820.SH", "600977.SH", "601009.SH", "601688.SH",
+      "601838.SH", "603444.SH", "688981.SH", "920371.BJ", "920395.BJ"
+    ],
+    "per_company_database_files": 20,
+    "per_company_database_logical_bytes": 24494080,
+    "owned_diagnostics_and_lock": [
+      "baseline.json", "check_source_boundary.py", "collect_resources.py", "index_audits.py",
+      "source-boundary.json", "source-boundary-final.json", "logs/", "run.lock"
+    ],
+    "diagnostic_and_lock_files": 10,
+    "diagnostic_and_lock_logical_bytes": 153915,
+    "total_owned_files_at_review": 30,
+    "total_owned_logical_bytes_at_review": 24647995,
+    "future_cleanup_conditions": "At the explicit A cleanup time, recheck only this exact root's ownership, active file use and authoritative persistent evidence; remove the owned temporary databases/duplicates/logs/lock. Preserve official PDFs/useful shared caches, original raw/checkpoint/wires/seals, main research data, A directories and unknown objects."
+  },
+  "B_review_actions": {
+    "scope": "Initial read-only review actions; subsequent explicitly authorized temporary cleanup is recorded separately in final_closure.",
+    "publisher_executions": 0,
+    "new_tests_or_test_reruns": 0,
+    "new_source_or_semantic_judgments": 0,
+    "new_model_calls": 0,
+    "network_calls": 0,
+    "business_database_reads_or_dumps": 0,
+    "main_writes": 0,
+    "publisher_or_runtime_code_changes": 0,
+    "audit_script_or_index_changes_in_this_review": 0,
+    "temporary_deletions": 0,
+    "git_mutations": 0,
+    "only_output": "b-final-review.json"
+  }
+}

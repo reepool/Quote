@@ -1,0 +1,2374 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+  "report": {
+    "instrument_id": "000088.SZ",
+    "report_id": "asset_6b86ececf7999ee89152eefc00dfd58c",
+    "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-22T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "000088.SZ",
+      "report_id": "asset_6b86ececf7999ee89152eefc00dfd58c",
+      "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "000088.SZ",
+      "report_id": "asset_6b86ececf7999ee89152eefc00dfd58c",
+      "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2450,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "quality_review_profile": "semantic_extraction__scorpio_grok",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction__deepseek",
+        "review_max_output_tokens": 16384,
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_max_output_tokens": 12000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_review_execution": "deferred",
+        "workpaper_review_policy": "company_profile_workpaper_review.v16",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 1000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 61288,
+      "tokens_remaining": 938712
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "000088.SZ",
+      "report_id": "asset_6b86ececf7999ee89152eefc00dfd58c",
+      "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0005",
+          "section_path": [
+            "第二节 公司简介和主要财务指标"
+          ],
+          "start_page": 6,
+          "end_page": 10,
+          "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+        },
+        {
+          "section_id": "section-0016",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "start_page": 10,
+          "end_page": 11,
+          "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+        },
+        {
+          "section_id": "section-0025",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "start_page": 14,
+          "end_page": 18,
+          "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+        },
+        {
+          "section_id": "section-0038",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务"
+          ],
+          "start_page": 18,
+          "end_page": 19,
+          "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+        },
+        {
+          "section_id": "section-0069",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "九、主要控股参股公司分析"
+          ],
+          "start_page": 27,
+          "end_page": 27,
+          "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+        },
+        {
+          "section_id": "section-0790",
+          "section_path": [
+            "第八节 财务报告",
+            "十七、其他重要事项",
+            "1. 分部信息"
+          ],
+          "start_page": 233,
+          "end_page": 234,
+          "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+        }
+      ],
+      "unread_or_deferred": [
+        "第二节中的分季度指标、非经常性损益明细等零散财务子项，因总量指标已由公司简介和主要财务指标覆盖",
+        "行业情况、核心竞争力分析属于行业背景和泛化竞争力，优先级低于公司层面经营与收入结构",
+        "公司治理、董事薪酬、内控评价等章节与公司业务和收入解释关系较弱",
+        "未来发展的展望中的宏观展望和年度计划，本期实际经营变化已由主营业务分析覆盖，暂不扩读",
+        "第八节财务报告中除分部信息外的完整报表和大量会计政策、附注，因当前已有收入成本与分部信息，无需扩展到整份财务报告"
+      ],
+      "selection_rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。",
+      "stop_reason": "已覆盖公司业务与产品、经营模式、收入成本、主要业务构成、主要经营主体及分部收入结构，足以解释公司本期经营和收入来源；剩余内容多为行业背景、治理细节、未来计划或完整财务附注，继续扩读边际价值低，可在当前范围停止。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "BS-F01",
+            "text": "公司港口业务控股经营惠州荃湾煤炭港、深汕小漠港、黄石新港、常德港、津市港，参股经营盐田国际（一、二期）、盐田国际三期、西港区码头公司、曹妃甸港股份公司及海峡股份公司；高速公路业务控股经营惠盐高速公司；仓储业务控股经营盐田港3#区海关出口货物监管仓库、5#区普通仓库、黄石新港现代物流园，参股经营中远物流盐田港保税物流中心。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "BS-N01",
+            "text": "公司以港口业务为核心，同时经营高速公路和仓储业务，形成港口、高速公路、仓储三大板块；港口板块覆盖码头开发经营与货物装卸运输，高速公路板块运营惠盐高速深圳段，仓储板块提供出口监管仓、普通仓及物流园服务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未逐一展开所有参股港口的具体股权比例及运营安排。"
+        ]
+      },
+      "products_services": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "PS-F01",
+            "text": "公司报告期内主要从事码头开发与经营、货物装卸与运输、港口配套交通设施建设与经营、港口配套仓储及工业设施建设与经营，以及高速公路收费和仓储及其他服务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-N01",
+            "text": "公司港口服务包括码头开发经营、货物装卸与运输，并延伸到港口配套交通、仓储及工业设施；具体业务中，黄石新港开展粮食“散改集”、矿石“公转铁”、煤炭“铁水联运”，小漠港拓展汽车滚装和汽车地跑模式，惠州荃湾煤炭港开展铁路物流总包并与电厂客户合作，常德港采用商务联盟合作模式；高速公路业务为惠盐高速深圳段建设与运营管理，仓储业务包括出口监管仓、普通仓及物流园服务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006",
+              "source-0007",
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取各港口、仓储设施的服务能力、收费标准及细分产品收入。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "RM-F01",
+            "text": "公司通过控股港口、高速公路和仓储资产取得经营收入：港口业务收取货物装卸运输及相关港口服务收入，高速公路业务收取车辆通行费，仓储业务提供仓储及其他服务收入；参股港口和航运企业还形成投资收益。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N01",
+            "text": "公司收入主要来自港口货物装卸运输、高速公路收费和仓储及其他服务，其中港口业务是核心，高速公路收费和仓储服务是重要补充；利润增长还受到投资收益和惠盐高速车流量增加影响。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008",
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取分产品收入、成本明细及投资收益构成。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "SM-F01",
+            "text": "2025年公司营业收入合计858,334,827.15元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入合计",
+                "raw_value": "858,334,827.15",
+                "value": "858334827.15",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-F02",
+            "text": "分行业营业收入中，高速公路收费收入248,952,712.31元，占营业收入29.00%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "高速公路收费营业收入",
+                "raw_value": "248,952,712.31",
+                "value": "248952712.31",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "高速公路收费占营业收入比重",
+                "raw_value": "29.00%",
+                "value": "29.00",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "营业收入合计",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-F03",
+            "text": "分行业营业收入中，港口货物装卸运输收入501,702,825.18元，占营业收入58.45%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "港口货物装卸运输营业收入",
+                "raw_value": "501,702,825.18",
+                "value": "501702825.18",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "港口货物装卸运输占营业收入比重",
+                "raw_value": "58.45%",
+                "value": "58.45",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "营业收入合计",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-F04",
+            "text": "分行业营业收入中，仓储及其他服务收入107,679,289.66元，占营业收入12.55%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "仓储及其他服务营业收入",
+                "raw_value": "107,679,289.66",
+                "value": "107679289.66",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "仓储及其他服务占营业收入比重",
+                "raw_value": "12.55%",
+                "value": "12.55",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "营业收入合计",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-F05",
+            "text": "分地区营业收入中，华南地区586,045,960.91元、占68.28%，华中地区272,288,866.24元、占31.72%。",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "华南地区营业收入",
+                "raw_value": "586,045,960.91",
+                "value": "586045960.91",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+              },
+              {
+                "name": "华南地区占营业收入比重",
+                "raw_value": "68.28%",
+                "value": "68.28",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": "营业收入合计",
+                "qualifier": "exact",
+                "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+              },
+              {
+                "name": "华中地区营业收入",
+                "raw_value": "272,288,866.24",
+                "value": "272288866.24",
+                "unit": "元",
+                "source_unit": "元",
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+              },
+              {
+                "name": "华中地区占营业收入比重",
+                "raw_value": "31.72%",
+                "value": "31.72",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": "营业收入合计",
+                "qualifier": "exact",
+                "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+              }
+            ],
+            "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+          },
+          {
+            "fact_id": "SM-N01",
+            "text": "公司营业收入由港口货物装卸运输、高速公路收费和仓储及其他服务构成；分部信息另按高速公路收费、港口货物装卸运输、仓储及其他业务列示并含抵销，口径与营业收入构成表存在差异，本底稿分别保留，不将分部数强行等同于行业表数。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0016"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "分部信息中“其他”分部未在本次片段显示金额，抵销项单独列示；分部口径与行业表口径存在差异，未强行合并。未纳入毛利率、成本等补充指标。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "OI-F01",
+            "text": "公司港口业务披露的竞争优势包括盐田港天然深水条件、先进码头设施和运营能力；公司通过控股和参股方式布局惠州荃湾煤炭港、小漠港、黄石新港、常德港、津市港等港口，并控股经营惠盐高速及仓储设施。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OI-N01",
+            "text": "公司本部承担战略管控，所属企业负责专业运营；港口、高速公路和仓储资产由控股或参股企业运营，形成港口网络化布局和港产城融合的业务组织方式。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取港口泊位、设备、土地等资源的完整数量明细；本次获取的章节未提供主要原材料采购信息。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "CM-F01",
+            "text": "公司港口业务服务大型船舶、电厂、汽车滚装及建筑行业砂石/铁矿等客户或货类；惠州荃湾煤炭港与电厂客户合作，小漠港拓展汽车滚装，黄石新港受建筑行业砂石和铁矿需求影响；高速公路业务服务通行车辆，仓储业务服务出口监管和物流园客户。",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006",
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": "涉及多个港口及客户类型，非单一主体"
+          },
+          {
+            "fact_id": "CM-N01",
+            "text": "公司港口网络覆盖粤港澳大湾区、长江经济带等区域，分地区收入以华南和华中为主；本次获取的章节未提供具体客户名称、客户集中度、销售模式明细及主要供应商名称，客户和渠道结构仍需补充。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006",
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "具体客户名称、客户集中度、销售模式明细及主要供应商名称未获取成功，不能确认具体客户和供应商结构。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "OD-F01",
+            "text": "报告期内公司自营港口完成吞吐量3,692.60万吨，同比减少52.37万吨，降幅1.4%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [
+              {
+                "name": "自营港口吞吐量",
+                "raw_value": "3,692.60",
+                "value": "3692.60",
+                "unit": "万吨",
+                "source_unit": "万吨",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "自营港口吞吐量同比减少量",
+                "raw_value": "52.37",
+                "value": "52.37",
+                "unit": "万吨",
+                "source_unit": "万吨",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "2024年",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "自营港口吞吐量同比降幅",
+                "raw_value": "1.4%",
+                "value": "1.4",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "2024年",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OD-F02",
+            "text": "报告期内惠盐高速公司完成收费车流量5,491.39万辆，同比增加1,117.33万辆次，增幅25.54%。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [
+              {
+                "name": "收费车流量",
+                "raw_value": "5,491.39",
+                "value": "5491.39",
+                "unit": "万辆",
+                "source_unit": "万辆",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "收费车流量同比增加量",
+                "raw_value": "1,117.33",
+                "value": "1117.33",
+                "unit": "万辆次",
+                "source_unit": "万辆次",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": "2024年",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "收费车流量同比增幅",
+                "raw_value": "25.54%",
+                "value": "25.54",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": "2024年",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OD-N01",
+            "text": "港口业务变化受区域需求和新业务模式影响：黄石新港因建筑行业低迷、砂石和铁矿吞吐量不及预期；惠州荃湾煤炭港因铁路总包及联合营销模式推动业务量增长；小漠港拓展汽车滚装并新增内外贸滚装航线；常德港因机制砂合作线稳定运行和护坡工程带来抛江石产量上升；津市港受机制砂原料供应限制及一季度低水位影响。高速公路业务受惠盐高速改扩建后主线贯通、车流量提升影响。",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": "涉及多个港口及业务变化，非单一主体"
+          }
+        ],
+        "limitations": [
+          "未获取各港口吞吐量增减的完整量化归因；部分驱动为管理层解释，未拆分到收入贡献。"
+        ]
+      },
+      "material_changes": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "MC-F01",
+            "text": "报告期内公司营业收入同比增加6,476.68万元，增幅8.16%，主要是公司自营的惠盐高速公司以及深汕投资公司营收增加。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入同比增加额",
+                "raw_value": "6,476.68",
+                "value": "6476.68",
+                "unit": "万元",
+                "source_unit": "万元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "2024年",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业收入同比增幅",
+                "raw_value": "8.16%",
+                "value": "8.16",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "2024年",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "MC-F02",
+            "text": "2025年公司以深汕投资公司为平台，成功引进洋浦中远海运特种运输有限公司作为战略投资者，以提升“航运+港口+物流”一体化运营能力。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "MC-N01",
+            "text": "报告期内公司推进小漠国际物流港二期、惠盐高速改扩建、黄石新港三期及津市港二期等工程，并开展智慧港口和绿色港口建设；这些进展影响后续运营能力，不等同于当期已完成的收入贡献。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取全部在建项目投资额、进度金额及2026年计划；战略投资者持股比例未获取。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第二节 公司简介和主要财务指标"
+        ],
+        "physical_pages": [
+          6
+        ],
+        "source_spans": [
+          {
+            "page": 6,
+            "start": 130,
+            "end": 2300,
+            "quote": "第二节           公司简介和主要财务指标\n\n\n一、公司信息\n\n\n股票简称                          盐田港                            股票代码                          000088\n股票上市证券交易所                     深圳证券交易所\n公司的中文名称                       深圳市盐田港股份有限公司\n公司的中文简称                       盐田港\n公司的外文名称（如有）                   Shenzhen  Yan  Tian  Port Holdings   Co.,Ltd.\n公司的外文名称缩写（如                   YPH\n有）\n公司的法定代表人                      李雨田\n注册地址                          深圳市盐田区盐田港海港大厦十八层\n注册地址的邮政编码                     518081\n公司注册地址历史变更情况                  深圳市盐田区盐田港海港大厦十七层至二十层\n办公地址                          深圳市盐田区盐田港海港大厦十八层\n办公地址的邮政编码                     518081\n公司网址                          http://www.yantian-port.com\n电子信箱                          yph000088@ytport.com\n\n二、联系人和联系方式\n\n\n                                                      董事会秘书                                  证券事务代表\n姓名                                      罗静涛                                      曹茜\n联系地址                                    深圳市盐田区盐田港海港大厦十九层                         深圳市盐田区盐田港海港大厦十八层\n电话                                      （0755）25290180                           （0755）25290180\n传真                                      （0755）25290931                           （0755）25290931\n电子信箱                                    yph000088@ytport.com                     yph000088@ytport.com\n\n三、信息披露及备置地点\n\n\n公司披露年度报告的证券交易所网站                                             深圳证券交易所         www.szse.cn\n公司披露年度报告的媒体名称及网址                                             媒体名称：中国证券报、证券时报、上海证券报\n                                                             网址：www.cninfo.com.cn\n公司年度报告备置地点                                                   深圳市盐田港股份有限公司董事会秘书处\n\n四、注册变更情况\n\n\n统一社会信用代码                                                     914403002793630194\n                                                             1997 年  7月  21 日公司注册成立时主营业务范围为：码头\n公司上市以来主营业务的变化情况（如有）                                          的开发与经营；货物装卸与运输；港口配套交通设施建设\n                                                             与经营；港口配套仓储及工业设施建设与经营；港口配套\n                                                             生活服务设施的建设与经营；集装箱修理；转口贸易；在\n\n\n                                                      16"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第二节 公司简介和主要财务指标"
+        ],
+        "physical_pages": [
+          7
+        ],
+        "source_spans": [
+          {
+            "page": 7,
+            "start": 0,
+            "end": 3122,
+            "quote": "                                                            深圳市盐田港股份有限公司                       2025   年年度报告全文\n\n\n\n\n                                                                  合法取得土地使用权范围内从事房地产开发经营业务。\n                                                                  1999  年  7 月  19 日公司主营业务范围变更为：码头的开发\n                                                                  与经营；货物装卸与运输；港口配套交通设施建设与经\n                                                                  营；港口配套仓储及工业设施建设与经营；港口配套生活\n                                                                  服务设施的建设与经营；集装箱修理；转口贸易。2005                                   年\n                                                                  8 月  11 日公司主营业务范围变更为：码头的开发与经营；\n                                                                  货物装卸与运输；港口配套交通设施建设与经营；港口配\n                                                                  套仓储及工业设施建设与经营；港口配套生活服务设施的\n                                                                  建设与经营；集装箱修理；转口贸易；经营进出口业务。\n历次控股股东的变更情况（如有）                                                   无变更\n\n五、其他有关资料\n\n\n公司聘请的会计师事务所\n\n会计师事务所名称                                                          容诚会计师事务所(特殊普通合伙)\n会计师事务所办公地址                                                        北京市西城区阜成门外大街                   22 号  1 幢  10 层  1001-1  至\n                                                                  1001-26\n签字会计师姓名                                                           张莉萍、秦昌明\n\n公司聘请的报告期内履行持续督导职责的保荐机构\n□适用     不适用\n公司聘请的报告期内履行持续督导职责的财务顾问\n□适用     不适用\n\n六、主要会计数据和财务指标\n\n\n公司是否需追溯调整或重述以前年度会计数据\n□是    否\n\n                                  2025  年                    2024 年                本年比上年增减                        2023  年\n营业收入（元）                         858,334,827.15             793,567,994.50                        8.16%          893,206,853.49\n归属于上市公司股东                     1,447,533,202.29           1,349,328,627.36                        7.28%        1,108,328,112.53\n的净利润（元）\n归属于上市公司股东\n的扣除非经常性损益                     1,437,145,430.31           1,167,166,019.37                       23.13%          560,754,424.38\n的净利润（元）\n经营活动产生的现金                       404,494,208.45             282,374,033.59                       43.25%          472,191,232.29\n流量净额（元）\n基本每股收益（元/                                    0.28                       0.30                    -6.67%                       0.26\n股）\n稀释每股收益（元/                                    0.28                       0.30                    -6.67%                       0.26\n股）\n加权平均净资产收益                                   8.02%                     9.55%                     -1.53%                      8.67%\n率\n                                 2025 年末                   2024  年末             本年末比上年末增减                        2023 年末\n总资产（元）                       23,969,353,972.05         25,633,247,680.54                        -6.49%       22,017,675,381.16\n归属于上市公司股东                    18,066,713,306.08         17,867,691,726.47                         1.11%       13,300,291,410.79\n的净资产（元）\n\n公司最近三个会计年度扣除非经常性损益前后净利润孰低者均为负值，且最近一年审计报告显示公司持续经营能\n\n\n                                                           17"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第二节 公司简介和主要财务指标"
+        ],
+        "physical_pages": [
+          8
+        ],
+        "source_spans": [
+          {
+            "page": 8,
+            "start": 0,
+            "end": 1770,
+            "quote": "                                                        深圳市盐田港股份有限公司                      2025  年年度报告全文\n\n\n\n\n力存在不确定性\n□是   否\n公司报告期内经审计利润总额、净利润、扣除非经常性损益后的净利润三者孰低为负值\n□是   否\n\n七、境内外会计准则下会计数据差异\n\n1、同时按照国际会计准则与按照中国会计准则披露的财务报告中净利润和净资产差异情况\n\n\n□适用     不适用\n公司报告期不存在按照国际会计准则与按照中国会计准则披露的财务报告中净利润和净资产差异情况。\n\n2、同时按照境外会计准则与按照中国会计准则披露的财务报告中净利润和净资产差异情况\n\n\n□适用     不适用\n公司报告期不存在按照境外会计准则与按照中国会计准则披露的财务报告中净利润和净资产差异情况。\n\n八、分季度主要财务指标\n\n\n                                                                                                          单位：元\n\n                               第一季度                      第二季度                     第三季度                     第四季度\n营业收入                           170,955,847.73           217,591,927.60           227,594,917.37            242,192,134.45\n归属于上市公司股东                      312,837,469.60           340,471,101.08           417,749,928.83            376,474,702.78\n的净利润\n归属于上市公司股东\n的扣除非经常性损益                      312,817,149.98           340,842,514.69           417,420,705.47            366,065,060.17\n的净利润\n经营活动产生的现金                       34,899,342.92            77,031,173.27           134,825,906.09            157,737,786.17\n流量净额\n\n上述财务指标或其加总数是否与公司已披露季度报告、半年度报告相关财务指标存在重大差异\n□是   否\n\n九、非经常性损益项目及金额\n\n\n适用     □不适用\n\n                                                                                                          单位：元\n\n        项目                    2025 年金额                 2024 年金额                 2023  年金额                     说明\n非流动性资产处置损\n益（包括已计提资产                              -579.08          187,855,458.18                -19,885.06\n减值准备的冲销部\n分）\n计入当期损益的政府\n补助（与公司正常经\n营业务密切相关，符                       14,862,833.09            22,882,693.57             27,788,037.77\n合国家政策规定、按\n照确定的标准享有、\n\n\n                                                        18"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第二节 公司简介和主要财务指标"
+        ],
+        "physical_pages": [
+          9
+        ],
+        "source_spans": [
+          {
+            "page": 9,
+            "start": 0,
+            "end": 1181,
+            "quote": "                                                           深圳市盐田港股份有限公司                       2025  年年度报告全文\n\n\n\n\n对公司损益产生持续\n影响的政府补助除\n外）\n同一控制下企业合并\n产生的子公司期初至                                                                            563,922,656.12\n合并日的当期净损益\n除上述各项之外的其                           -551,645.50                564,741.12                 293,920.32\n他营业外收入和支出\n其他符合非经常性损                                                   -1,784,761.56            -15,367,867.31\n益定义的损益项目\n减：所得税影响额                           1,210,538.16             24,617,951.72             23,729,240.34\n    少数股东权益影                        2,712,298.37              2,737,571.60              5,313,933.35\n响额（税后）\n合计                               10,387,771.98            182,162,607.99             547,573,688.15                 --\n\n其他符合非经常性损益定义的损益项目的具体情况：\n□适用     不适用\n公司不存在其他符合非经常性损益定义的损益项目的具体情况。\n将《公开发行证券的公司信息披露解释性公告第                               1 号——非经常性损益》中列举的非经常性损益项目界定为经常\n性损益项目的情况说明\n□适用     不适用\n公司不存在将《公开发行证券的公司信息披露解释性公告第                                      1 号——非经常性损益》中列举的非经常性损益项目\n界定为经常性损益的项目的情形。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                           19"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第二节 公司简介和主要财务指标"
+        ],
+        "physical_pages": [
+          10
+        ],
+        "source_spans": [
+          {
+            "page": 10,
+            "start": 0,
+            "end": 120,
+            "quote": "                                                深圳市盐田港股份有限公司                2025 年年度报告全文\n\n\n\n                            "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的主要业务"
+        ],
+        "physical_pages": [
+          10
+        ],
+        "source_spans": [
+          {
+            "page": 10,
+            "start": 144,
+            "end": 1436,
+            "quote": "一、报告期内公司从事的主要业务\n\n\n\n    （一）报告期内公司所从事的主要业务\n\n    报告期内公司从事的主要业务包括：码头的开发与经营；货物装卸与运输；港口配套交通设施建设与经营；\n\n港口配套仓储及工业设施建设与经营等。港口行业方面，公司控股经营惠州荃湾煤炭港、深汕小漠港、黄石新港、\n\n常德港、津市港，参股经营盐田国际（一、二期）、盐田国际三期、西港区码头公司、曹妃甸港股份公司及海峡\n\n股份公司；高速公路行业方面，公司控股经营惠盐高速公司，对惠盐高速深圳段进行建设和运营管理；仓储业方\n\n面，公司控股经营盐田港           3#区海关出口货物监管仓库、5#区普通仓库，黄石新港现代物流园，参股经营中远物\n\n流盐田港保税物流中心。\n\n    （二）报告期内公司产品市场地位、竞争优势与劣势、主要的业绩驱动因素\n\n    公司立足盐田港，充分挖掘“一带一路”、粤港澳大湾区、长江经济带等国家战略契机，推进港口网络化\n\n布局和协同发展，夯实港口主业，促进港产城融合发展，建设世界一流的智慧、绿色港口企业。\n\n    竞争优势与劣势：优势：1.全球枢纽港地位稳固。盐田港凭借天然深水条件、先进的码头设施和突出的运\n\n营能力，成为大型船舶化时代船公司的首选良港、全球单体吞吐量最大的集装箱码头，是全球知名大港和全球枢\n\n纽港。2.国际一流港口品牌。盐田港坚持为客户创造价值，注重品牌与服务质量提升，多次荣获国内外行业殊荣，\n\n形成了国际一流港口品牌影响力。3.丰富的海港及内河码头运营经验。公司在粤港澳大湾区投资运营惠州荃湾煤\n\n炭港和小漠港，在长江经济带投资运营黄石新港、常德港、津市港，促进公司控参股企业港口资源协同发展，积\n\n累了丰富的港口建设管理运营经验。劣势：1.多元化人才储备不足。2.激励机制有待创新。\n\n    主要业绩驱动因素：1.宏观经济驱动：2025                 年，全球经济复苏缓慢，外部环境更趋复杂严峻，我国经济克\n\n服了多重不利因素影响，稳中有进，叠加内生动力增强、外贸结构优化，港口货物和集装箱吞吐量实现较快增长。\n\n2.战略投资驱动：近年来，公司加强港口投资布局，投资发展常德港、小漠港等项目，收购盐港运营公司                                               100%\n\n股权，2024   年设立深张港（江苏）港务有限公司，进一步布局长江经济带港口。3.资本运作驱动：2025                                       年以深\n\n汕投资公司为平台，成功引进洋浦中远海运特种运输有限公司作为战略投资者，提升“航运+港口+物流”一体化\n\n运营能力。4.创新业务模式驱动：公司控股的黄石新港创新粮食“散改集”、矿石“公转铁”、煤炭“铁水联运”\n\n集疏运模式改革，助力多式联运业务量和营收均创历史新高；惠州荃湾煤炭港创新“铁路物流总包”、与电厂客\n\n\n                                                20"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的主要业务"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "source_spans": [
+          {
+            "page": 11,
+            "start": 0,
+            "end": 201,
+            "quote": "                                                  深圳市盐田港股份有限公司                 2025  年年度报告全文\n\n\n\n\n\n\n户合作共建煤炭采制化设备模式，强化粤东和赣南地区电厂对港口合作粘性；小漠港创新汽车地跑模式，减少集\n\n港、转运成本，促进港厂联动；常德港创新商务联盟合作模式，减少区域港口竞争，促进吞吐量和营收双增长。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "四、主营业务分析"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "source_spans": [
+          {
+            "page": 14,
+            "start": 1274,
+            "end": 1743,
+            "quote": "四、主营业务分析\n\n\n    1、概述\n\n\n\n    2025 年，公司不断创新管理和业务模式，充分发挥港口作为国家战略资源、区域发展战略支撑的重要作用，\n\n持续夯实盐田港作为全球干线枢纽港的发展基础，立足粤港澳大湾区，着眼全国主要战略区域布局，统筹推进生\n\n产经营、项目投资建设、资本运作等各项工作，做强做精港口主业，较好完成了各项工作。\n\n    （1）主要经营指标\n\n    报告期内，公司完成营业收入               85,833.48 万元，同比增加         6,476.68 万元，增幅      8.16%，主要是公司自营的\n\n惠盐高速公司以及深汕投资公司营收增加；实现利润总额                              155,045.59 万元，同比增加         9,828.92 万元，增幅\n\n6.77%，主要是公司投资收益增加以及惠盐高速公司车流量增加。其中：\n\n\n\n                                                  24"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "四、主营业务分析"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 0,
+            "end": 1648,
+            "quote": "                                                   深圳市盐田港股份有限公司                   2025  年年度报告全文\n\n\n\n\n\n\n     港口业务方面：报告期内公司自营港口完成吞吐量                         3,692.60 万吨，同比下降         52.37 万吨，降幅      1.4%。具体\n\n如下：\n\n     ①报告期内黄石新港完成吞吐量                 2,027.41 万吨，同比减少         293.04 万吨，降幅      12.63%，主要是建筑行业持\n\n续低迷，砂石和铁矿吞吐量不及预期。\n\n     ②报告期内惠州荃湾煤炭港完成吞吐量                    919.86 万吨，同比增加        143.19 万吨，增幅      18.44%，主要是本年度\n\n创新铁路总包及联合营销模式，推动业务量增长。\n\n     ③小漠港全力拓展汽车滚装业务，新增                    5条内外贸滚装航线。报告期内完成吞吐量                     200.03 万吨，同比增加\n\n74.16万吨，增幅       58.92%，其中汽车滚装吞吐量            6.32 万辆，增幅      10.81%。\n\n     ④报告期内常德港完成吞吐量               262.22 万吨，同比增加         76.20万吨，增幅       40.96%，主要是德山机制砂合作线\n\n稳定运行促进砂石产量提升、护坡工程带来抛江石产量上升，推动业务量增加。\n\n     ⑤报告期内津市港完成吞吐量               283.08 万吨，同比减少         52.88万吨，降幅       15.74%，主要是津市机制砂因孟江\n\n垸采区原料供应限制产量减少，以及一季度水位较低，导致业务量不及预期。\n\n     高速公路业务方面：公司控股的惠盐高速公司实现荷坳互通主线进出深双方向导改，改扩建工程东西段达\n\n到预定可使用状态，道路通行能力大幅提升。报告期内完成收费车流量                                    5,491.39 万辆，同比增加        1,117.33  万辆\n\n次，增幅     25.54%，主要是路段主线已基本实现八车道贯通，车流量提升明显。\n\n     （2）分红及融资\n\n     ①持续做好分红工作：公司首次启动中期分红，全年派息                             11.33 亿元，分红频次与投资者回报力度进一步\n\n加大，有效提升投资者信心；②持续做好融资及财务管理工作：取得小漠港二期项目贷款、津市二期项目贷款，\n\n为项目建设提供资金支持；使用募集资金提前归还银行贷款，降低存量贷款及资金成本；分批次完成对全部控股\n\n企业的资金归集工作，优化资源配置并提升资金效益。\n\n     （3）投资发展\n\n     ①小漠港引战投工作：以深汕投资公司为平台，成功引进中远海运集团所属企业洋浦中远海运特种运输有\n\n限公司作为战略投资者，补齐运力、航线资源短板，“航运+港口+物流”一体化运营能力显著增强。②深张港项\n\n目：深张港项目稳步推进，与黄石新港联动业务量超额完成年度任务，长江中下游联动格局取得突破。③储备项\n\n目：国内泛粤港澳大湾区、长江经济带、琼州海峡及北部湾                              3 大组团，国外聚焦“一带一路”沿线区域，进一步\n\n丰富公司项目库，为公司可持续发展储备后续项目，为“十五五”发展积蓄动能。\n\n\n\n                                                   25"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "四、主营业务分析"
+        ],
+        "physical_pages": [
+          16
+        ],
+        "source_spans": [
+          {
+            "page": 16,
+            "start": 0,
+            "end": 1200,
+            "quote": "                                                 深圳市盐田港股份有限公司                 2025 年年度报告全文\n\n\n\n\n\n\n    （4）工程建设\n\n    ①小漠国际物流港二期工程：2              台岸桥设备完成交工验收，一次交验合格率达                     95.6%，完成后方陆域        32.7\n\n万平方米项目配套用地出让，水工主体实现开工建设，形象进度达                              40%。\n\n    ②惠盐高速改扩建工程：实现荷坳互通主线进出深双方向交通导改，主线瓶颈全面打通，东西段达到预定\n\n可使用状态，宝荷路跨线桥开放通行，道路通行能力大幅提升；荷坳服务区房建工程开工建设并完成主体结构及\n\n内部砌体施工。\n\n    ③黄石新港三期工程：三期智慧调度大楼正式投入使用，并先后获评黄石市、湖北省建筑优质工程，实现\n\n“资金+质量”双突破。\n\n    ④黄石新港粮食接卸中心项目：完成筒仓主体工程建设。\n\n    ⑤津市港二期工程：道路堆场完成交工验收，智能化、远程控制系统等配套工程完成施工。\n\n    （5）智慧港口建设\n\n    ①黄石新港“首台套”链斗式卸船机创新项目完成设备安装及单机调试；三期散货智慧化项目实现                                             5G 网络\n\n全港覆盖，港口全景数字孪生展现，设备物资信息化管理，全域可视化安防管理，斗轮机、装船机及出场皮带线\n\n远程操控作业，全力打造自动化、智慧化散货码头。\n\n    ②惠州荃湾煤炭港数字化建设一期项目生产、设备一体化管理平台、离岛运营一体化管理平台完成验收，\n\n实现生产流程线上化、设备全生命周期智能化管理。\n\n    ③小漠国际物流港         AGV 无人驳运创新项目进入实施阶段，打造“主机厂港口”全链路无人驳运标杆；商品\n\n车滚装生产系统完成验收评审；创新采用自动识别车架号技术，整体通关效率显著提升。\n\n    （6）绿色港口建设\n\n    ①黄石新港三期光伏车棚投用、散货陆域绿化工程完工，绿色港口建设成果显著，可持续发展能力进一步\n\n提升。\n\n    ②惠州荃湾煤炭港获得环境管理、能源管理体系                      ISO 双认证，完成四星级绿色港口认证。\n\n    ③小漠港取得零碳港口承诺性认证，完成零碳港口创建                          7项任务，光伏项目并网运行，获批首单绿色低碳\n\n港口信贷。\n\n    （7）公司治理及人才建设方面\n\n\n\n\n\n\n                                                26"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "四、主营业务分析"
+        ],
+        "physical_pages": [
+          17
+        ],
+        "source_spans": [
+          {
+            "page": 17,
+            "start": 0,
+            "end": 2402,
+            "quote": "                                                          深圳市盐田港股份有限公司                       2025  年年度报告全文\n\n\n\n\n\n\n     公司聚焦深化改革，扎实推进治理体系优化，通过优化治理体系、管控模式，提升组织效能与市场化机制\n\n建设，打造精简高效管理体系。形成“3                         个中心+5     个业务部门+3        个支持部门”的架构模式，实现公司本部战略\n\n管控与所属企业专业运营的有机协同。强化竞聘选拔，革新用人机制，有序推进各层级人岗适配工作。压缩管理\n\n层级，推进所属企业瘦身健体工作，释放组织效能。优化业绩考核体系，多维度升级考核模式，提升考核结果与\n\n企业绩效匹配度。\n\n     公司荣获       2024-2025  年度深交所信息披露评选“A”级(优秀)，连续                             16 年获深交所信息披露考核优秀，获\n\n中国上市公司协会“上市公司董事会最佳实践案例”“上市公司可持续发展最佳实践案例”等多项奖项，信息披\n\n露工作得到市场认可。\n\n     （8）安全生产工作\n\n     公司紧扣“治本攻坚三年行动”核心任务，以“风险防控、隐患清零”为目标，始终坚持“安全第一、预\n\n防为主、综合治理”方针，持续完善安全管理体系、强化责任落实、创新监管手段、提升应急能力。\n\n2、收入与成本\n\n（1）     营业收入构成\n\n\n                                                                                                              单位：元\n                                      2025 年                                     2024  年                         同比增减\n                            金额              占营业收入比重                     金额              占营业收入比重\n营业收入合计                 858,334,827.15                    100%      793,567,994.50                    100%                8.16%\n分行业\n高速公路收费                 248,952,712.31                  29.00%      204,021,331.91                 25.71%                22.02%\n港口货物装卸运                501,702,825.18                  58.45%      486,358,476.70                 61.29%                 3.15%\n输\n仓储及其他服务                107,679,289.66                  12.55%      103,188,185.89                 13.00%                 4.35%\n分产品\n主营业务收入                 858,334,827.15                100.00%       793,567,994.50                100.00%                 8.16%\n分地区\n华南地区                   586,045,960.91                  68.28%      513,357,248.85                 64.69%                14.16%\n华中地区                   272,288,866.24                  31.72%      280,210,745.65                 35.31%                -2.83%\n分销售模式\n\n\n（2）    占公司营业收入或营业利润                  10%以上的行业、产品、地区、销售模式的情况\n\n\n适用     □不适用\n                                                                                                              单位：元\n                     营业收入                营业成本                毛利率           营业收入比上            营业成本比上             毛利率比上年\n                                                                            年同期增减              年同期增减               同期增减\n\n\n\n                                                          27"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0012",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "四、主营业务分析"
+        ],
+        "physical_pages": [
+          18
+        ],
+        "source_spans": [
+          {
+            "page": 18,
+            "start": 0,
+            "end": 687,
+            "quote": "                                                                   深圳市盐田港股份有限公司                            2025   年年度报告全文\n\n\n\n\n\n分行业\n高速公路收费                248,952,712.           80,821,226.85                67.54%               22.02%                 9.59%                3.69%\n                                    31\n港口货物装卸                501,702,825.          435,883,344.06                13.12%                3.15%               -4.66%                 7.12%\n运输                                  18\n仓储及其他服                107,679,289.           76,240,365.88                29.20%                4.35%                 9.80%               -3.51%\n务                                   66\n分产品\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0013",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "主营业务"
+        ],
+        "physical_pages": [
+          18
+        ],
+        "source_spans": [
+          {
+            "page": 18,
+            "start": 687,
+            "end": 2968,
+            "quote": "主营业务                  858,334,827.          592,944,936.79                30.92%                8.16%               -1.24%                 6.58%\n                                    15\n分地区\n华南地区                  586,045,960.          346,624,100.91                40.85%               14.16%                 0.25%                8.20%\n                                    91\n华中地区                  272,288,866.          246,320,835.88                 9.54%               -2.83%               -3.27%                 0.41%\n                                    24\n分销售模式\n\n公司主营业务数据统计口径在报告期发生调整的情况下，公司最近                                                     1 年按报告期末口径调整后的主营业务数据\n□适用      不适用\n\n\n（3）     公司实物销售收入是否大于劳务收入\n\n\n□是    否\n\n\n（4）     公司已签订的重大销售合同、重大采购合同截至本报告期的履行情况\n\n\n□适用      不适用\n\n\n（5）     营业成本构成\n\n\n行业分类\n\n                                                                                                                              单位：元\n\n\n                                                          2025  年                                     2024  年\n   行业分类                    项目                                   占营业成本比                                                               同比增减\n                                                 金额                    重                    金额             占营业成本比重\n\n高速公路收费               惠盐高速公司                 80,821,226.8                  13.63%       73,746,864.1                    12.28%              9.59%\n                                                           5                                          9\n                     盐田港港航公\n港口货物装卸               司、惠深投控                 435,883,344.                  73.51%       457,197,997.                    76.15%             -4.66%\n运输                   公司、盐港运                               06                                         12\n                     营公司\n                     公司本部、物\n仓储及其他服               流事业部、盐                 76,240,365.8                               69,436,159.4\n务                    田港监管仓公                                8              12.86%                      1                11.57%              9.80%\n                     司、黄石物流\n                     园公司\n\n\n（6）     报告期内合并范围是否发生变动\n\n\n□是    否\n\n\n                                                                   28"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0014",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "主营业务"
+        ],
+        "physical_pages": [
+          19
+        ],
+        "source_spans": [
+          {
+            "page": 19,
+            "start": 0,
+            "end": 189,
+            "quote": "                                                           深圳市盐田港股份有限公司                       2025  年年度报告全文\n\n\n\n\n\n（7）    公司报告期内业务、产品或服务发生重大变化或调整有关情况\n\n\n□适用     不适用\n\n\n（8）    主要销售客户和主要供应商情况\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0015",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "九、主要控股参股公司分析"
+        ],
+        "physical_pages": [
+          27
+        ],
+        "source_spans": [
+          {
+            "page": 27,
+            "start": 164,
+            "end": 4191,
+            "quote": "九、主要控股参股公司分析\n\n\n适用       □不适用\n主要子公司及对公司净利润影响达                              10%以上的参股公司情况\n\n                                                                                                                                        单位：元\n\n 公司名称              公司类型             主要业务              注册资本                总资产               净资产             营业收入              营业利润                净利润\n深圳惠盐                                                                    4,246,399         1,319,301         248,952,7         133,129,8         99,001,11\n高速公路             子公司               交通运输              3,600    万元           ,643.51           ,636.95              12.31             05.89              3.43\n有限公司\n惠州深能                                                 33,333.33          2,563,007         883,218,0         234,327,9         19,091,27         19,117,40\n投资控股             子公司               基建投资              33  万元                ,578.64              82.39             34.95              0.68              4.16\n有限公司\n深圳市盐\n田港出口                               仓储及其                                 42,991,03         29,960,78         20,450,60         4,401,900         3,296,458\n货物监管             子公司               它服务               2,000    万元                8.12             6.23              0.04                .95               .69\n仓有限公\n司\n黄石新港                                                                                                                                      -                 -\n现代物流             子公司               仓储及其              15,000    万        220,802,3         123,868,0         60,397,13         1,966,299         1,992,556\n园股份有                               它服务               元                        36.07             92.16              2.68                .62               .50\n限公司\n盐田港港\n航发展              子公司               交通运输              224,832.4          4,211,008         3,028,984         239,588,3         7,727,314         1,971,584\n（湖北）                                                 7  万元                 ,617.30           ,585.06              17.83                .59               .56\n有限公司\n深圳市盐\n港港口运             子公司               商务服务              500   万元           6,168,824         5,218,508         76,141,77         768,562,6         762,846,5\n营有限公                                                                       ,582.43           ,694.42               6.49             76.25             65.48\n司\n曹妃甸港                               码头建设              257,397.4          20,207,34         4,253,845         2,323,735         186,457,9         94,831,38\n集团股份             参股公司              经营                632   万元             2,782.48           ,385.75           ,271.67              51.90              4.69\n有限公司\n盐田国际\n集装箱码             参股公司              码头建设              240,000     万      9,733,589         3,451,266         1,888,216         1,334,439         1,124,597\n头有限公                               经营                元港币                   ,954.00           ,144.00           ,033.00           ,549.00           ,322.00\n司\n海南海峡                                                 222,893.3          9,386,431         6,097,887         5,119,928         1,226,174         915,784,7\n航运股份             参股公司              交通运输              187   万元              ,935.87           ,661.10           ,391.07           ,157.97              56.27\n有限公司\n深圳盐田\n西港区码             参股公司              码头建设              234,330     万      4,040,256         3,887,405         1,475,587         974,201,6         710,125,6\n头有限公                               经营                元                     ,452.00           ,159.00           ,349.00              68.00             37.00\n司\n深圳市华\n舟海洋发             参股公司              交通运输              7,500    万元        936,178,8         791,165,6         469,559,8         92,878,60         70,600,39\n展股份有                                                                          59.46             31.20             67.16              8.63              1.75\n限公司\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0016",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第八节 财务报告",
+          "十七、其他重要事项",
+          "1. 分部信息"
+        ],
+        "physical_pages": [
+          233
+        ],
+        "source_spans": [
+          {
+            "page": 233,
+            "start": 158,
+            "end": 1510,
+            "quote": "1.     分部信息\n\n      （1）报告分部的确定依据与会计政策\n\n      根据本公司的内部组织结构、管理要求及内部报告制度，本公司的经营业务划分为                                                                        3 个报告分部。这些报告分部是以公司日常内\n部管理要求的财务信息为基础确定的。本公司的管理层定期评价这些报告分部的经营成果，以决定向其分配资源及评价其业绩。\n\n      本公司报告分部包括：高速公路收费业务、港口货物装卸运输业务、仓储及其他服务、其他。\n\n      分部报告信息根据各分部向管理层报告时采用的会计政策及计量标准披露，这些会计政策及计量基础与编制财务报表时的会计政\n策及计量基础保持一致。\n\n      （2）分部利润或亏损、资产及负债\n\n 2025  年度/2025     年         高速公路收费                港口货物装卸运输                   仓储及其他业务                         其他                       抵销                       合计\n     12  月  31 日\n营业收入                            248,952,712.31            550,058,029.27           128,091,880.65                                     -68,767,795.08          858,334,827.15\n营业成本                              80,888,154.31           464,002,271.71            82,382,881.04                                     -34,328,370.27          592,944,936.79\n资产总额                          4,246,399,643.51        12,942,840,778.37          7,610,584,854.02        11,947,331,563.33       -12,777,802,867.18        23,969,353,972.05\n\n负债总额                          2,927,098,006.56          3,812,129,416.50         2,407,237,621.50            46,651,358.02        -4,920,067,124.22         4,273,049,278.36\n\n\n\n\n\n\n\n\n\n                                                                                      243"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0017",
+        "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+        "section_path": [
+          "第八节 财务报告",
+          "十七、其他重要事项",
+          "1. 分部信息"
+        ],
+        "physical_pages": [
+          234
+        ],
+        "source_spans": [
+          {
+            "page": 234,
+            "start": 0,
+            "end": 133,
+            "quote": "                                                                                   深圳市盐田港股份有限公司                      2025  年年度报告全文\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "本底稿仅基于选定章节，未覆盖行业背景、治理、完整财务报表附注；具体客户、供应商、部分工程投资额及股权比例等未获取，相关空白不表示公司不存在该等事项。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+      "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+      "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-5d042cf87466a5a53b7d9ede:workpaper:sections",
+        "request_hash": "399c6c0000b18aba018f372746d7f9178724622fd70e47f2c33e8b1c0a58aa6e",
+        "response_hash": "d8033c2b81b7bb09856665854db1c00e82b032a5943ad63a55b1e768bc958793",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 15247,
+          "output_tokens": 2657,
+          "total_tokens": 17904
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 575,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0035",
+          "section-0038",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0096",
+          "section-0097",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0174",
+          "section-0176",
+          "section-0177",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0185",
+          "section-0186",
+          "section-0188",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0202",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0251",
+          "section-0252",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0266",
+          "section-0267",
+          "section-0268",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0279",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0435",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0445",
+          "section-0448",
+          "section-0449",
+          "section-0453",
+          "section-0462",
+          "section-0463",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0476",
+          "section-0482",
+          "section-0485",
+          "section-0488",
+          "section-0491",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0504",
+          "section-0507",
+          "section-0510",
+          "section-0514",
+          "section-0519",
+          "section-0525",
+          "section-0526",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0540",
+          "section-0543",
+          "section-0544",
+          "section-0547",
+          "section-0550",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0563",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0574",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0585",
+          "section-0586",
+          "section-0588",
+          "section-0591",
+          "section-0593",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0600",
+          "section-0601",
+          "section-0602",
+          "section-0603",
+          "section-0604",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0609",
+          "section-0610",
+          "section-0611",
+          "section-0613",
+          "section-0614",
+          "section-0617",
+          "section-0620",
+          "section-0621",
+          "section-0623",
+          "section-0626",
+          "section-0627",
+          "section-0629",
+          "section-0631",
+          "section-0633",
+          "section-0634",
+          "section-0640",
+          "section-0641",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0648",
+          "section-0650",
+          "section-0652",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0658",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0662",
+          "section-0663",
+          "section-0664",
+          "section-0666",
+          "section-0667",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0674",
+          "section-0675",
+          "section-0678",
+          "section-0679",
+          "section-0683",
+          "section-0684",
+          "section-0685",
+          "section-0686",
+          "section-0687",
+          "section-0688",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0699",
+          "section-0700",
+          "section-0701",
+          "section-0702",
+          "section-0703",
+          "section-0704",
+          "section-0705",
+          "section-0706",
+          "section-0707",
+          "section-0710",
+          "section-0711",
+          "section-0715",
+          "section-0716",
+          "section-0718",
+          "section-0719",
+          "section-0720",
+          "section-0722",
+          "section-0723",
+          "section-0724",
+          "section-0726",
+          "section-0729",
+          "section-0730",
+          "section-0731",
+          "section-0732",
+          "section-0733",
+          "section-0737",
+          "section-0740",
+          "section-0744",
+          "section-0745",
+          "section-0746",
+          "section-0747",
+          "section-0748",
+          "section-0752",
+          "section-0753",
+          "section-0756",
+          "section-0757",
+          "section-0758",
+          "section-0759",
+          "section-0760",
+          "section-0761",
+          "section-0762",
+          "section-0763",
+          "section-0765",
+          "section-0766",
+          "section-0768",
+          "section-0769",
+          "section-0773",
+          "section-0776",
+          "section-0777",
+          "section-0778",
+          "section-0779",
+          "section-0786",
+          "section-0787",
+          "section-0788",
+          "section-0789",
+          "section-0790",
+          "section-0793",
+          "section-0794",
+          "section-0797",
+          "section-0798",
+          "section-0799",
+          "section-0800",
+          "section-0803",
+          "section-0807",
+          "section-0808",
+          "section-0809",
+          "section-0810",
+          "section-0811",
+          "section-0812",
+          "section-0813",
+          "section-0814",
+          "section-0815",
+          "section-0816",
+          "section-0817",
+          "section-0818",
+          "section-0819",
+          "section-0823",
+          "section-0824",
+          "section-0825",
+          "section-0826",
+          "section-0827",
+          "section-0828",
+          "section-0829",
+          "section-0830",
+          "section-0831"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-5d042cf87466a5a53b7d9ede:workpaper:extract",
+        "request_hash": "f7e6b4c75fb4b4c86e6161194024a3ae965ca2e86c4b5890daa1e855f6c8f3a6",
+        "response_hash": "0e94f0309c461594e40c1eb19f96e82e83e7069b8d395ed91376470766dc6b73",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 14934,
+          "output_tokens": 28450,
+          "total_tokens": 43384
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0005",
+          "section-0016",
+          "section-0025",
+          "section-0038",
+          "section-0069",
+          "section-0790"
+        ],
+        "physical_pages": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          27,
+          233,
+          234
+        ]
+      }
+    },
+    "quality_review": null,
+    "standardization_notes": []
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-5d042cf87466a5a53b7d9ede:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "399c6c0000b18aba018f372746d7f9178724622fd70e47f2c33e8b1c0a58aa6e",
+      "response_hash": "d8033c2b81b7bb09856665854db1c00e82b032a5943ad63a55b1e768bc958793",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0005\",\"section-0016\",\"section-0025\",\"section-0038\",\"section-0069\",\"section-0790\"],\"rationale\":\"选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。\",\"deferred\":[\"第二节中的分季度指标、非经常性损益明细等零散财务子项，因总量指标已由公司简介和主要财务指标覆盖\",\"行业情况、核心竞争力分析属于行业背景和泛化竞争力，优先级低于公司层面经营与收入结构\",\"公司治理、董事薪酬、内控评价等章节与公司业务和收入解释关系较弱\",\"未来发展的展望中的宏观展望和年度计划，本期实际经营变化已由主营业务分析覆盖，暂不扩读\",\"第八节财务报告中除分部信息外的完整报表和大量会计政策、附注，因当前已有收入成本与分部信息，无需扩展到整份财务报告\"],\"stop_reason\":\"已覆盖公司业务与产品、经营模式、收入成本、主要业务构成、主要经营主体及分部收入结构，足以解释公司本期经营和收入来源；剩余内容多为行业背景、治理细节、未来计划或完整财务附注，继续扩读边际价值低，可在当前范围停止。\"}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0005",
+          "section-0016",
+          "section-0025",
+          "section-0038",
+          "section-0069",
+          "section-0790"
+        ],
+        "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。",
+        "deferred": [
+          "第二节中的分季度指标、非经常性损益明细等零散财务子项，因总量指标已由公司简介和主要财务指标覆盖",
+          "行业情况、核心竞争力分析属于行业背景和泛化竞争力，优先级低于公司层面经营与收入结构",
+          "公司治理、董事薪酬、内控评价等章节与公司业务和收入解释关系较弱",
+          "未来发展的展望中的宏观展望和年度计划，本期实际经营变化已由主营业务分析覆盖，暂不扩读",
+          "第八节财务报告中除分部信息外的完整报表和大量会计政策、附注，因当前已有收入成本与分部信息，无需扩展到整份财务报告"
+        ],
+        "stop_reason": "已覆盖公司业务与产品、经营模式、收入成本、主要业务构成、主要经营主体及分部收入结构，足以解释公司本期经营和收入来源；剩余内容多为行业背景、治理细节、未来计划或完整财务附注，继续扩读边际价值低，可在当前范围停止。"
+      },
+      "usage": {
+        "input_tokens": 15247,
+        "output_tokens": 2657,
+        "total_tokens": 17904
+      }
+    },
+    {
+      "request_id": "bp-work-5d042cf87466a5a53b7d9ede:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "f7e6b4c75fb4b4c86e6161194024a3ae965ca2e86c4b5890daa1e855f6c8f3a6",
+      "response_hash": "0e94f0309c461594e40c1eb19f96e82e83e7069b8d395ed91376470766dc6b73",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"schema_version\": \"company_profile_workpaper_draft.v1\",\n  \"elements\": {\n    \"business_structure\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"BS-F01\",\n          \"text\": \"公司港口业务控股经营惠州荃湾煤炭港、深汕小漠港、黄石新港、常德港、津市港，参股经营盐田国际（一、二期）、盐田国际三期、西港区码头公司、曹妃甸港股份公司及海峡股份公司；高速公路业务控股经营惠盐高速公司；仓储业务控股经营盐田港3#区海关出口货物监管仓库、5#区普通仓库、黄石新港现代物流园，参股经营中远物流盐田港保税物流中心。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0006\"],\n          \"metrics\": []\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"BS-N01\",\n          \"text\": \"公司以港口业务为核心，同时经营高速公路和仓储业务，形成港口、高速公路、仓储三大板块；港口板块覆盖码头开发经营与货物装卸运输，高速公路板块运营惠盐高速深圳段，仓储板块提供出口监管仓、普通仓及物流园服务。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0006\"],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\"未逐一展开所有参股港口的具体股权比例及运营安排。\"]\n    },\n    \"products_services\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"PS-F01\",\n          \"text\": \"公司报告期内主要从事码头开发与经营、货物装卸与运输、港口配套交通设施建设与经营、港口配套仓储及工业设施建设与经营，以及高速公路收费和仓储及其他服务。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0006\"],\n          \"metrics\": []\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"PS-N01\",\n          \"text\": \"公司港口服务包括码头开发经营、货物装卸与运输，并延伸到港口配套交通、仓储及工业设施；具体业务中，黄石新港开展粮食“散改集”、矿石“公转铁”、煤炭“铁水联运”，小漠港拓展汽车滚装和汽车地跑模式，惠州荃湾煤炭港开展铁路物流总包并与电厂客户合作，常德港采用商务联盟合作模式；高速公路业务为惠盐高速深圳段建设与运营管理，仓储业务包括出口监管仓、普通仓及物流园服务。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0006\", \"source-0007\", \"source-0009\"],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\"未获取各港口、仓储设施的服务能力、收费标准及细分产品收入。\"]\n    },\n    \"revenue_model\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"RM-F01\",\n          \"text\": \"公司通过控股港口、高速公路和仓储资产取得经营收入：港口业务收取货物装卸运输及相关港口服务收入，高速公路业务收取车辆通行费，仓储业务提供仓储及其他服务收入；参股港口和航运企业还形成投资收益。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0006\", \"source-0008\"],\n          \"metrics\": []\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"RM-N01\",\n          \"text\": \"公司收入主要来自港口货物装卸运输、高速公路收费和仓储及其他服务，其中港口业务是核心，高速公路收费和仓储服务是重要补充；利润增长还受到投资收益和惠盐高速车流量增加影响。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0008\", \"source-0011\"],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\"未获取分产品收入、成本明细及投资收益构成。\"]\n    },\n    \"scale_and_mix\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"SM-F01\",\n          \"text\": \"2025年公司营业收入合计858,334,827.15元。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0011\"],\n          \"metrics\": [\n            {\n              \"name\": \"营业收入合计\",\n              \"raw_value\": \"858,334,827.15\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"858334827.15\",\n              \"qualifier\": \"exact\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"SM-F02\",\n          \"text\": \"分行业营业收入中，高速公路收费收入248,952,712.31元，占营业收入29.00%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0011\"],\n          \"metrics\": [\n            {\n              \"name\": \"高速公路收费营业收入\",\n              \"raw_value\": \"248,952,712.31\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"248952712.31\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"高速公路收费占营业收入比重\",\n              \"raw_value\": \"29.00%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"29.00\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"营业收入合计\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"SM-F03\",\n          \"text\": \"分行业营业收入中，港口货物装卸运输收入501,702,825.18元，占营业收入58.45%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0011\"],\n          \"metrics\": [\n            {\n              \"name\": \"港口货物装卸运输营业收入\",\n              \"raw_value\": \"501,702,825.18\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"501702825.18\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"港口货物装卸运输占营业收入比重\",\n              \"raw_value\": \"58.45%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"58.45\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"营业收入合计\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"SM-F04\",\n          \"text\": \"分行业营业收入中，仓储及其他服务收入107,679,289.66元，占营业收入12.55%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0011\"],\n          \"metrics\": [\n            {\n              \"name\": \"仓储及其他服务营业收入\",\n              \"raw_value\": \"107,679,289.66\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"107679289.66\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"仓储及其他服务占营业收入比重\",\n              \"raw_value\": \"12.55%\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"12.55\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"营业收入合计\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"SM-F05\",\n          \"text\": \"分地区营业收入中，华南地区586,045,960.91元、占68.28%，华中地区272,288,866.24元、占31.72%。\",\n          \"subject_scope\": \"unclear\",\n          \"period\": \"2025年度\",\n          \"uncertainty_reason\": \"地区收入拆分，地域不是业务分部\",\n          \"evidence_ids\": [\"source-0011\"],\n          \"metrics\": [\n            {\n              \"name\": \"华南地区营业收入\",\n              \"raw_value\": \"586,045,960.91\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"586045960.91\",\n              \"qualifier\": \"exact\",\n              \"uncertainty_reason\": \"地区收入拆分，地域不是业务分部\"\n            },\n            {\n              \"name\": \"华南地区占营业收入比重\",\n              \"raw_value\": \"68.28%\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"68.28\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"营业收入合计\",\n              \"uncertainty_reason\": \"地区收入拆分，地域不是业务分部\"\n            },\n            {\n              \"name\": \"华中地区营业收入\",\n              \"raw_value\": \"272,288,866.24\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"元\",\n              \"unit\": \"元\",\n              \"value\": \"272288866.24\",\n              \"qualifier\": \"exact\",\n              \"uncertainty_reason\": \"地区收入拆分，地域不是业务分部\"\n            },\n            {\n              \"name\": \"华中地区占营业收入比重\",\n              \"raw_value\": \"31.72%\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"31.72\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"营业收入合计\",\n              \"uncertainty_reason\": \"地区收入拆分，地域不是业务分部\"\n            }\n          ]\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"SM-N01\",\n          \"text\": \"公司营业收入由港口货物装卸运输、高速公路收费和仓储及其他服务构成；分部信息另按高速公路收费、港口货物装卸运输、仓储及其他业务列示并含抵销，口径与营业收入构成表存在差异，本底稿分别保留，不将分部数强行等同于行业表数。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0016\"],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\"分部信息中“其他”分部未在本次片段显示金额，抵销项单独列示；分部口径与行业表口径存在差异，未强行合并。未纳入毛利率、成本等补充指标。\"]\n    },\n    \"operations_and_inputs\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"OI-F01\",\n          \"text\": \"公司港口业务披露的竞争优势包括盐田港天然深水条件、先进码头设施和运营能力；公司通过控股和参股方式布局惠州荃湾煤炭港、小漠港、黄石新港、常德港、津市港等港口，并控股经营惠盐高速及仓储设施。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0006\"],\n          \"metrics\": []\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"OI-N01\",\n          \"text\": \"公司本部承担战略管控，所属企业负责专业运营；港口、高速公路和仓储资产由控股或参股企业运营，形成港口网络化布局和港产城融合的业务组织方式。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0011\"],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\"未获取港口泊位、设备、土地等资源的完整数量明细；本次获取的章节未提供主要原材料采购信息。\"]\n    },\n    \"customers_channels_markets\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"CM-F01\",\n          \"text\": \"公司港口业务服务大型船舶、电厂、汽车滚装及建筑行业砂石/铁矿等客户或货类；惠州荃湾煤炭港与电厂客户合作，小漠港拓展汽车滚装，黄石新港受建筑行业砂石和铁矿需求影响；高速公路业务服务通行车辆，仓储业务服务出口监管和物流园客户。\",\n          \"subject_scope\": \"unclear\",\n          \"period\": \"2025年度\",\n          \"uncertainty_reason\": \"涉及多个港口及客户类型，非单一主体\",\n          \"evidence_ids\": [\"source-0006\", \"source-0009\"],\n          \"metrics\": []\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"CM-N01\",\n          \"text\": \"公司港口网络覆盖粤港澳大湾区、长江经济带等区域，分地区收入以华南和华中为主；本次获取的章节未提供具体客户名称、客户集中度、销售模式明细及主要供应商名称，客户和渠道结构仍需补充。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0006\", \"source-0011\"],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\"具体客户名称、客户集中度、销售模式明细及主要供应商名称未获取成功，不能确认具体客户和供应商结构。\"]\n    },\n    \"operating_drivers\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"OD-F01\",\n          \"text\": \"报告期内公司自营港口完成吞吐量3,692.60万吨，同比减少52.37万吨，降幅1.4%。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0009\"],\n          \"metrics\": [\n            {\n              \"name\": \"自营港口吞吐量\",\n              \"raw_value\": \"3,692.60\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"万吨\",\n              \"unit\": \"万吨\",\n              \"value\": \"3692.60\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"自营港口吞吐量同比减少量\",\n              \"raw_value\": \"52.37\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"万吨\",\n              \"unit\": \"万吨\",\n              \"value\": \"52.37\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年\"\n            },\n            {\n              \"name\": \"自营港口吞吐量同比降幅\",\n              \"raw_value\": \"1.4%\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"1.4\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"OD-F02\",\n          \"text\": \"报告期内惠盐高速公司完成收费车流量5,491.39万辆，同比增加1,117.33万辆次，增幅25.54%。\",\n          \"subject_scope\": \"named_subsidiary\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0009\"],\n          \"metrics\": [\n            {\n              \"name\": \"收费车流量\",\n              \"raw_value\": \"5,491.39\",\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"万辆\",\n              \"unit\": \"万辆\",\n              \"value\": \"5491.39\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"收费车流量同比增加量\",\n              \"raw_value\": \"1,117.33\",\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"万辆次\",\n              \"unit\": \"万辆次\",\n              \"value\": \"1117.33\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年\"\n            },\n            {\n              \"name\": \"收费车流量同比增幅\",\n              \"raw_value\": \"25.54%\",\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"25.54\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年\"\n            }\n          ]\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"OD-N01\",\n          \"text\": \"港口业务变化受区域需求和新业务模式影响：黄石新港因建筑行业低迷、砂石和铁矿吞吐量不及预期；惠州荃湾煤炭港因铁路总包及联合营销模式推动业务量增长；小漠港拓展汽车滚装并新增内外贸滚装航线；常德港因机制砂合作线稳定运行和护坡工程带来抛江石产量上升；津市港受机制砂原料供应限制及一季度低水位影响。高速公路业务受惠盐高速改扩建后主线贯通、车流量提升影响。\",\n          \"subject_scope\": \"unclear\",\n          \"period\": \"2025年度\",\n          \"uncertainty_reason\": \"涉及多个港口及业务变化，非单一主体\",\n          \"evidence_ids\": [\"source-0009\"],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\"未获取各港口吞吐量增减的完整量化归因；部分驱动为管理层解释，未拆分到收入贡献。\"]\n    },\n    \"material_changes\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"MC-F01\",\n          \"text\": \"报告期内公司营业收入同比增加6,476.68万元，增幅8.16%，主要是公司自营的惠盐高速公司以及深汕投资公司营收增加。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0008\"],\n          \"metrics\": [\n            {\n              \"name\": \"营业收入同比增加额\",\n              \"raw_value\": \"6,476.68\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"currency\": \"人民币\",\n              \"source_unit\": \"万元\",\n              \"unit\": \"万元\",\n              \"value\": \"6476.68\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年\"\n            },\n            {\n              \"name\": \"营业收入同比增幅\",\n              \"raw_value\": \"8.16%\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"currency\": null,\n              \"source_unit\": \"%\",\n              \"unit\": \"%\",\n              \"value\": \"8.16\",\n              \"qualifier\": \"exact\",\n              \"comparison_basis\": \"2024年\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"MC-F02\",\n          \"text\": \"2025年公司以深汕投资公司为平台，成功引进洋浦中远海运特种运输有限公司作为战略投资者，以提升“航运+港口+物流”一体化运营能力。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0006\"],\n          \"metrics\": []\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"MC-N01\",\n          \"text\": \"报告期内公司推进小漠国际物流港二期、惠盐高速改扩建、黄石新港三期及津市港二期等工程，并开展智慧港口和绿色港口建设；这些进展影响后续运营能力，不等同于当期已完成的收入贡献。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\"source-0010\"],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\"未获取全部在建项目投资额、进度金额及2026年计划；战略投资者持股比例未获取。\"]\n    }\n  },\n  \"company_features\": null,\n  \"supply_chain\": null,\n  \"limitations\": [\"本底稿仅基于选定章节，未覆盖行业背景、治理、完整财务报表附注；具体客户、供应商、部分工程投资额及股权比例等未获取，相关空白不表示公司不存在该等事项。\"]\n}",
+      "response_payload": {
+        "schema_version": "company_profile_workpaper_draft.v1",
+        "elements": {
+          "business_structure": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "BS-F01",
+                "text": "公司港口业务控股经营惠州荃湾煤炭港、深汕小漠港、黄石新港、常德港、津市港，参股经营盐田国际（一、二期）、盐田国际三期、西港区码头公司、曹妃甸港股份公司及海峡股份公司；高速公路业务控股经营惠盐高速公司；仓储业务控股经营盐田港3#区海关出口货物监管仓库、5#区普通仓库、黄石新港现代物流园，参股经营中远物流盐田港保税物流中心。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "BS-N01",
+                "text": "公司以港口业务为核心，同时经营高速公路和仓储业务，形成港口、高速公路、仓储三大板块；港口板块覆盖码头开发经营与货物装卸运输，高速公路板块运营惠盐高速深圳段，仓储板块提供出口监管仓、普通仓及物流园服务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未逐一展开所有参股港口的具体股权比例及运营安排。"
+            ]
+          },
+          "products_services": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "PS-F01",
+                "text": "公司报告期内主要从事码头开发与经营、货物装卸与运输、港口配套交通设施建设与经营、港口配套仓储及工业设施建设与经营，以及高速公路收费和仓储及其他服务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "PS-N01",
+                "text": "公司港口服务包括码头开发经营、货物装卸与运输，并延伸到港口配套交通、仓储及工业设施；具体业务中，黄石新港开展粮食“散改集”、矿石“公转铁”、煤炭“铁水联运”，小漠港拓展汽车滚装和汽车地跑模式，惠州荃湾煤炭港开展铁路物流总包并与电厂客户合作，常德港采用商务联盟合作模式；高速公路业务为惠盐高速深圳段建设与运营管理，仓储业务包括出口监管仓、普通仓及物流园服务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006",
+                  "source-0007",
+                  "source-0009"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取各港口、仓储设施的服务能力、收费标准及细分产品收入。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "RM-F01",
+                "text": "公司通过控股港口、高速公路和仓储资产取得经营收入：港口业务收取货物装卸运输及相关港口服务收入，高速公路业务收取车辆通行费，仓储业务提供仓储及其他服务收入；参股港口和航运企业还形成投资收益。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006",
+                  "source-0008"
+                ],
+                "metrics": []
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "RM-N01",
+                "text": "公司收入主要来自港口货物装卸运输、高速公路收费和仓储及其他服务，其中港口业务是核心，高速公路收费和仓储服务是重要补充；利润增长还受到投资收益和惠盐高速车流量增加影响。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008",
+                  "source-0011"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取分产品收入、成本明细及投资收益构成。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "SM-F01",
+                "text": "2025年公司营业收入合计858,334,827.15元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入合计",
+                    "raw_value": "858,334,827.15",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "858334827.15",
+                    "qualifier": "exact"
+                  }
+                ]
+              },
+              {
+                "fact_id": "SM-F02",
+                "text": "分行业营业收入中，高速公路收费收入248,952,712.31元，占营业收入29.00%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": [
+                  {
+                    "name": "高速公路收费营业收入",
+                    "raw_value": "248,952,712.31",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "248952712.31",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "高速公路收费占营业收入比重",
+                    "raw_value": "29.00%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "29.00",
+                    "qualifier": "exact",
+                    "comparison_basis": "营业收入合计"
+                  }
+                ]
+              },
+              {
+                "fact_id": "SM-F03",
+                "text": "分行业营业收入中，港口货物装卸运输收入501,702,825.18元，占营业收入58.45%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": [
+                  {
+                    "name": "港口货物装卸运输营业收入",
+                    "raw_value": "501,702,825.18",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "501702825.18",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "港口货物装卸运输占营业收入比重",
+                    "raw_value": "58.45%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "58.45",
+                    "qualifier": "exact",
+                    "comparison_basis": "营业收入合计"
+                  }
+                ]
+              },
+              {
+                "fact_id": "SM-F04",
+                "text": "分行业营业收入中，仓储及其他服务收入107,679,289.66元，占营业收入12.55%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": [
+                  {
+                    "name": "仓储及其他服务营业收入",
+                    "raw_value": "107,679,289.66",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "107679289.66",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "仓储及其他服务占营业收入比重",
+                    "raw_value": "12.55%",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "12.55",
+                    "qualifier": "exact",
+                    "comparison_basis": "营业收入合计"
+                  }
+                ]
+              },
+              {
+                "fact_id": "SM-F05",
+                "text": "分地区营业收入中，华南地区586,045,960.91元、占68.28%，华中地区272,288,866.24元、占31.72%。",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "uncertainty_reason": "地区收入拆分，地域不是业务分部",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": [
+                  {
+                    "name": "华南地区营业收入",
+                    "raw_value": "586,045,960.91",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "586045960.91",
+                    "qualifier": "exact",
+                    "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+                  },
+                  {
+                    "name": "华南地区占营业收入比重",
+                    "raw_value": "68.28%",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "68.28",
+                    "qualifier": "exact",
+                    "comparison_basis": "营业收入合计",
+                    "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+                  },
+                  {
+                    "name": "华中地区营业收入",
+                    "raw_value": "272,288,866.24",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "元",
+                    "unit": "元",
+                    "value": "272288866.24",
+                    "qualifier": "exact",
+                    "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+                  },
+                  {
+                    "name": "华中地区占营业收入比重",
+                    "raw_value": "31.72%",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "31.72",
+                    "qualifier": "exact",
+                    "comparison_basis": "营业收入合计",
+                    "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "SM-N01",
+                "text": "公司营业收入由港口货物装卸运输、高速公路收费和仓储及其他服务构成；分部信息另按高速公路收费、港口货物装卸运输、仓储及其他业务列示并含抵销，口径与营业收入构成表存在差异，本底稿分别保留，不将分部数强行等同于行业表数。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0016"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "分部信息中“其他”分部未在本次片段显示金额，抵销项单独列示；分部口径与行业表口径存在差异，未强行合并。未纳入毛利率、成本等补充指标。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "OI-F01",
+                "text": "公司港口业务披露的竞争优势包括盐田港天然深水条件、先进码头设施和运营能力；公司通过控股和参股方式布局惠州荃湾煤炭港、小漠港、黄石新港、常德港、津市港等港口，并控股经营惠盐高速及仓储设施。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "OI-N01",
+                "text": "公司本部承担战略管控，所属企业负责专业运营；港口、高速公路和仓储资产由控股或参股企业运营，形成港口网络化布局和港产城融合的业务组织方式。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取港口泊位、设备、土地等资源的完整数量明细；本次获取的章节未提供主要原材料采购信息。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "CM-F01",
+                "text": "公司港口业务服务大型船舶、电厂、汽车滚装及建筑行业砂石/铁矿等客户或货类；惠州荃湾煤炭港与电厂客户合作，小漠港拓展汽车滚装，黄石新港受建筑行业砂石和铁矿需求影响；高速公路业务服务通行车辆，仓储业务服务出口监管和物流园客户。",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "uncertainty_reason": "涉及多个港口及客户类型，非单一主体",
+                "evidence_ids": [
+                  "source-0006",
+                  "source-0009"
+                ],
+                "metrics": []
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "CM-N01",
+                "text": "公司港口网络覆盖粤港澳大湾区、长江经济带等区域，分地区收入以华南和华中为主；本次获取的章节未提供具体客户名称、客户集中度、销售模式明细及主要供应商名称，客户和渠道结构仍需补充。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006",
+                  "source-0011"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "具体客户名称、客户集中度、销售模式明细及主要供应商名称未获取成功，不能确认具体客户和供应商结构。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "OD-F01",
+                "text": "报告期内公司自营港口完成吞吐量3,692.60万吨，同比减少52.37万吨，降幅1.4%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": [
+                  {
+                    "name": "自营港口吞吐量",
+                    "raw_value": "3,692.60",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "万吨",
+                    "unit": "万吨",
+                    "value": "3692.60",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "自营港口吞吐量同比减少量",
+                    "raw_value": "52.37",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "万吨",
+                    "unit": "万吨",
+                    "value": "52.37",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年"
+                  },
+                  {
+                    "name": "自营港口吞吐量同比降幅",
+                    "raw_value": "1.4%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "1.4",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年"
+                  }
+                ]
+              },
+              {
+                "fact_id": "OD-F02",
+                "text": "报告期内惠盐高速公司完成收费车流量5,491.39万辆，同比增加1,117.33万辆次，增幅25.54%。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": [
+                  {
+                    "name": "收费车流量",
+                    "raw_value": "5,491.39",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "万辆",
+                    "unit": "万辆",
+                    "value": "5491.39",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "收费车流量同比增加量",
+                    "raw_value": "1,117.33",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "万辆次",
+                    "unit": "万辆次",
+                    "value": "1117.33",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年"
+                  },
+                  {
+                    "name": "收费车流量同比增幅",
+                    "raw_value": "25.54%",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "25.54",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "OD-N01",
+                "text": "港口业务变化受区域需求和新业务模式影响：黄石新港因建筑行业低迷、砂石和铁矿吞吐量不及预期；惠州荃湾煤炭港因铁路总包及联合营销模式推动业务量增长；小漠港拓展汽车滚装并新增内外贸滚装航线；常德港因机制砂合作线稳定运行和护坡工程带来抛江石产量上升；津市港受机制砂原料供应限制及一季度低水位影响。高速公路业务受惠盐高速改扩建后主线贯通、车流量提升影响。",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "uncertainty_reason": "涉及多个港口及业务变化，非单一主体",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取各港口吞吐量增减的完整量化归因；部分驱动为管理层解释，未拆分到收入贡献。"
+            ]
+          },
+          "material_changes": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "MC-F01",
+                "text": "报告期内公司营业收入同比增加6,476.68万元，增幅8.16%，主要是公司自营的惠盐高速公司以及深汕投资公司营收增加。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入同比增加额",
+                    "raw_value": "6,476.68",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "source_unit": "万元",
+                    "unit": "万元",
+                    "value": "6476.68",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年"
+                  },
+                  {
+                    "name": "营业收入同比增幅",
+                    "raw_value": "8.16%",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": null,
+                    "source_unit": "%",
+                    "unit": "%",
+                    "value": "8.16",
+                    "qualifier": "exact",
+                    "comparison_basis": "2024年"
+                  }
+                ]
+              },
+              {
+                "fact_id": "MC-F02",
+                "text": "2025年公司以深汕投资公司为平台，成功引进洋浦中远海运特种运输有限公司作为战略投资者，以提升“航运+港口+物流”一体化运营能力。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "MC-N01",
+                "text": "报告期内公司推进小漠国际物流港二期、惠盐高速改扩建、黄石新港三期及津市港二期等工程，并开展智慧港口和绿色港口建设；这些进展影响后续运营能力，不等同于当期已完成的收入贡献。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0010"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取全部在建项目投资额、进度金额及2026年计划；战略投资者持股比例未获取。"
+            ]
+          }
+        },
+        "company_features": null,
+        "supply_chain": null,
+        "limitations": [
+          "本底稿仅基于选定章节，未覆盖行业背景、治理、完整财务报表附注；具体客户、供应商、部分工程投资额及股权比例等未获取，相关空白不表示公司不存在该等事项。"
+        ]
+      },
+      "usage": {
+        "input_tokens": 14934,
+        "output_tokens": 28450,
+        "total_tokens": 43384
+      }
+    }
+  ]
+}

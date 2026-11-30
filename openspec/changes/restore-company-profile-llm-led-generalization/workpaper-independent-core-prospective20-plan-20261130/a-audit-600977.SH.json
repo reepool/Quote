@@ -1,0 +1,2574 @@
+{
+  "task": "6.GE",
+  "instrument_id": "600977.SH",
+  "role": "A_independent_original_pdf_auditor_not_B_self_assessment",
+  "source_reference": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600977.SH.json",
+    "sha256": "54f1ce96cd32938500fcb9825a87f52868b4567e91a40df8a781fda7a3550e36",
+    "unchanged": true
+  },
+  "hash_definition": "file sha256 exact bytes; fact/metric SHA256 UTF8 JSON ensure_ascii=False sort_keys=True separators=(comma,colon)",
+  "first_read": {
+    "status": "audited",
+    "artifact": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600977.SH/run/first-api.json",
+      "sha256": "e9d71357512606d17e6ba5efa38b22c3baca6a3fda67415550b25b2ce5a12b71"
+    },
+    "fact_audits": [
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "BS-N1",
+        "fact_sha256": "484c713d4713918f09f88e722c1779d4a590d7cc6b8cfae87d399c86d3fb47fd",
+        "api_fact_index": 0,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          15,
+          16
+        ],
+        "reason": "六大业务及内容、发行、影院院线、设备与服务概述在页14总述，未发生重大变化原文明示；不因创新无独立收入而省略。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "PS-F1",
+        "fact_sha256": "0714329fd6d3339816f581aea90f9e890165a9b575fcb64d8a4b03cdf53e6d7e",
+        "api_fact_index": 1,
+        "judgment": "supported",
+        "source_physical_pages": [
+          19,
+          22
+        ],
+        "reason": "主导/参与出品并投放39部、票房146.04亿元和国产票房比重35.37%为原文市场统计，不是上市公司收入；页22脚注含服务费截至2025-12-31。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "5dd35617fc51a55543038252500f7231c4702a81880da9d3f3b15432154e5853",
+            "name": "主导或参与出品并投放市场的电影数量",
+            "raw_value": "39",
+            "value": "39",
+            "unit": "部",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              19,
+              22
+            ],
+            "reason": "主导或参与出品并投放市场的电影数量=39、单位部及期间2025年度逐项核；主导/参与出品并投放39部、票房146.04亿元和国产票房比重35.37%为原文市场统计，不是上市公司收入；页22脚注含服务费截至2025-12-31。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "d68bc37ec72db454687a5deca487f0579a8d69cbb704ce94078cf7700076cafa",
+            "name": "出品电影累计票房",
+            "raw_value": "146.04",
+            "value": "146.04",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              19,
+              22
+            ],
+            "reason": "出品电影累计票房=146.04、单位亿元及期间2025年度逐项核；主导/参与出品并投放39部、票房146.04亿元和国产票房比重35.37%为原文市场统计，不是上市公司收入；页22脚注含服务费截至2025-12-31。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "214d4c22d97c4da72b9273467bfa61197031ab5eede110947b20b8d4b62cf774",
+            "name": "出品电影票房占全国同期国产电影票房总额比例",
+            "raw_value": "35.37",
+            "value": "35.37",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "全国同期国产电影票房总额",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              19,
+              22
+            ],
+            "reason": "出品电影票房占全国同期国产电影票房总额比例=35.37、单位%及期间2025年度逐项核；主导/参与出品并投放39部、票房146.04亿元和国产票房比重35.37%为原文市场统计，不是上市公司收入；页22脚注含服务费截至2025-12-31。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "PS-F2",
+        "fact_sha256": "bac26df473a333d1639321c49b86b26987bd247e577003565fc022df081c5277",
+        "api_fact_index": 2,
+        "judgment": "supported",
+        "source_physical_pages": [
+          23
+        ],
+        "reason": "截至报告期末国内CINITY248、其中CLED67，海外开业和在建26为原文；26包含在建未改全开业，不混页20海外已开10。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "f2b17c73288c2b1d94839652bb585dd583ba9015333b86d2b3b33a0e95be13f7",
+            "name": "国内已开业CINITY影厅数量",
+            "raw_value": "248",
+            "value": "248",
+            "unit": "个",
+            "currency": null,
+            "period": "2025年末",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              23
+            ],
+            "reason": "国内已开业CINITY影厅数量=248、单位个及期间2025年末逐项核；截至报告期末国内CINITY248、其中CLED67，海外开业和在建26为原文；26包含在建未改全开业，不混页20海外已开10。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "58998732f0d7421359c1f900d044c60e2daa19415c333a857881f5073b0579a7",
+            "name": "国内CLED影厅数量",
+            "raw_value": "67",
+            "value": "67",
+            "unit": "个",
+            "currency": null,
+            "period": "2025年末",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              23
+            ],
+            "reason": "国内CLED影厅数量=67、单位个及期间2025年末逐项核；截至报告期末国内CINITY248、其中CLED67，海外开业和在建26为原文；26包含在建未改全开业，不混页20海外已开10。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "fc9070b98ba77444e610c3f2b98f737321beb516feb952cf3cf8675777b3a1fe",
+            "name": "海外开业和在建CINITY影厅数量",
+            "raw_value": "26",
+            "value": "26",
+            "unit": "个",
+            "currency": null,
+            "period": "2025年末",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              23
+            ],
+            "reason": "海外开业和在建CINITY影厅数量=26、单位个及期间2025年末逐项核；截至报告期末国内CINITY248、其中CLED67，海外开业和在建26为原文；26包含在建未改全开业，不混页20海外已开10。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "PS-F3",
+        "fact_sha256": "4ef4b8e60229a95cae9526cf93168bf2a3da3cafdefd4c19ab6a62bb4dd1e495",
+        "api_fact_index": 3,
+        "judgment": "supported",
+        "source_physical_pages": [
+          24
+        ],
+        "reason": "中影巴可当期新增销售1636套、占全国新增银幕市场62%、期末累计46891套均同原文，新增与累计分期独立。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2680cef37893c41f6cbd2cd6b68fffaa296fb4b27c620b1d6c9f97a03f7730fb",
+            "name": "中影巴可放映机新增销售量",
+            "raw_value": "1,636",
+            "value": "1636",
+            "unit": "套",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              24
+            ],
+            "reason": "中影巴可放映机新增销售量=1,636、单位套及期间2025年度逐项核；中影巴可当期新增销售1636套、占全国新增银幕市场62%、期末累计46891套均同原文，新增与累计分期独立。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ce43a9295bfffee73424d654fc468e354d2bf51836936efce1a77c1f509fe1a5",
+            "name": "中影巴可放映机新增销售占全国新增银幕市场比例",
+            "raw_value": "62",
+            "value": "62",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "同期全国新增银幕市场",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              24
+            ],
+            "reason": "中影巴可放映机新增销售占全国新增银幕市场比例=62、单位%及期间2025年度逐项核；中影巴可当期新增销售1636套、占全国新增银幕市场62%、期末累计46891套均同原文，新增与累计分期独立。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "e8e71959486ae3d07e0d009dec07d0bac42aaf355ff4abd3a2649c856dcb61f4",
+            "name": "中影巴可放映机累计销售量",
+            "raw_value": "46,891",
+            "value": "46891",
+            "unit": "套",
+            "currency": null,
+            "period": "2025年末",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              24
+            ],
+            "reason": "中影巴可放映机累计销售量=46,891、单位套及期间2025年末逐项核；中影巴可当期新增销售1636套、占全国新增银幕市场62%、期末累计46891套均同原文，新增与累计分期独立。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "PS-F4",
+        "fact_sha256": "c65f2221d029f4232752139faef10da9241c1fc82f62671a8d640ad2ba4679b6",
+        "api_fact_index": 4,
+        "judgment": "supported",
+        "source_physical_pages": [
+          24
+        ],
+        "reason": "中影制片厂当期393部制作服务有据，非公司出品39部影片。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "dbf9c60ce95c3b2537576e4db87c227befddf05c685fa29dc213db91d3edb694",
+            "name": "中影制片厂影视制作服务作品数量",
+            "raw_value": "393",
+            "value": "393",
+            "unit": "部",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              24
+            ],
+            "reason": "中影制片厂影视制作服务作品数量=393、单位部及期间2025年度逐项核；中影制片厂当期393部制作服务有据，非公司出品39部影片。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "PS-F5",
+        "fact_sha256": "bb8aa76642a9ffc3d4605ddeaca5ee0f662fd84970b5d089f07d028b1a25db8d",
+        "api_fact_index": 5,
+        "judgment": "supported",
+        "source_physical_pages": [
+          24
+        ],
+        "reason": "页24中影云1889.9万注册用户、11940家影院与紧接的中影融资合同余额1.22亿元三数均正确；完整对象在服务板块下并列两服务，融资余额按其科目和同源原文属于中影融资，不继承前半句票务平台注册主体。未明确说云平台拥有融资余额，不能仅因business_segment枚举就判主体错，但计算须按各自业务限定。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "9d3dcc6204e1e8bb77f9103a1225c29a5cde89cd61c429a04fd9e6294de072c3",
+            "name": "中影云票务平台注册用户数",
+            "raw_value": "1,889.9",
+            "value": "1889.9",
+            "unit": "万人",
+            "currency": null,
+            "period": "2025年末",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              24
+            ],
+            "reason": "中影云票务平台注册用户数=1,889.9、单位万人及期间2025年末逐项核；页24中影云1889.9万注册用户、11940家影院与紧接的中影融资合同余额1.22亿元三数均正确；完整对象在服务板块下并列两服务，融资余额按其科目和同源原文属于中影融资，不继承前半句票务平台注册主体。未明确说云平台拥有融资余额，不能仅因business_segment枚举就判主体错，但计算须按各自业务限定。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "43fe7e56adfdfb833e0817159f0da556c6f6da24bf6419d7455e512d6b5c48f1",
+            "name": "中影云票务平台接入影院数量",
+            "raw_value": "11,940",
+            "value": "11940",
+            "unit": "家",
+            "currency": null,
+            "period": "2025年末",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              24
+            ],
+            "reason": "中影云票务平台接入影院数量=11,940、单位家及期间2025年末逐项核；页24中影云1889.9万注册用户、11940家影院与紧接的中影融资合同余额1.22亿元三数均正确；完整对象在服务板块下并列两服务，融资余额按其科目和同源原文属于中影融资，不继承前半句票务平台注册主体。未明确说云平台拥有融资余额，不能仅因business_segment枚举就判主体错，但计算须按各自业务限定。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "9a6d8c67594535e18a78613832fde82c45e89712b4a514f973aa38ba28eac194",
+            "name": "融资合同余额",
+            "raw_value": "1.22",
+            "value": "1.22",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "2025年末",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              24
+            ],
+            "reason": "融资合同余额=1.22、单位亿元及期间2025年末逐项核；页24中影云1889.9万注册用户、11940家影院与紧接的中影融资合同余额1.22亿元三数均正确；完整对象在服务板块下并列两服务，融资余额按其科目和同源原文属于中影融资，不继承前半句票务平台注册主体。未明确说云平台拥有融资余额，不能仅因business_segment枚举就判主体错，但计算须按各自业务限定。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "PS-N1",
+        "fact_sha256": "4d0d353a261228d3b874ca907f8a2f719df1bacda3975c0a5035d9793fef94ce",
+        "api_fact_index": 6,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          15,
+          16
+        ],
+        "reason": "创作各类内容及四环节、发行国内进口二级/海外、影院餐饮广告、科技四品牌及制作票务租赁、创新开发新业务全部逐子句原文支持。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "RM-F1",
+        "fact_sha256": "0fe18587a69371ded03ec8135bfb773be3d3a6dc4ea9533e07dcc87179f406d1",
+        "api_fact_index": 7,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "创作收入748047238.26元、毛利率-36.55%，负号正确；不误用成本1021440082.10元。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "c9b1e83f415cd42a1ea207c5246f4a6ac1cf175fd7300491d716603156cfa564",
+            "name": "创作板块营业收入",
+            "raw_value": "748,047,238.26",
+            "value": "748047238.26",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "创作板块营业收入=748,047,238.26、单位元及期间2025年度逐项核；创作收入748047238.26元、毛利率-36.55%，负号正确；不误用成本1021440082.10元。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "40ec3a9a1ef8656de6471c7410c79df9d3bffb07ad30162615db31f35e5ac81a",
+            "name": "创作板块毛利率",
+            "raw_value": "-36.55",
+            "value": "-36.55",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "创作板块毛利率=-36.55、单位%及期间2025年度逐项核；创作收入748047238.26元、毛利率-36.55%，负号正确；不误用成本1021440082.10元。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "RM-F2",
+        "fact_sha256": "63298317f02f50c1e6108a1a24a5518f16e4ea54515a9e2a4d7eb4694016f84c",
+        "api_fact_index": 8,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "发行收入2144124910.16元及毛利率27.15%，与电影发行总票房不同。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d27e9cda8d87b35bdeef794d2faad2679d9d0ca2cf96f431cebdf0f7215044d7",
+            "name": "发行板块营业收入",
+            "raw_value": "2,144,124,910.16",
+            "value": "2144124910.16",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "发行板块营业收入=2,144,124,910.16、单位元及期间2025年度逐项核；发行收入2144124910.16元及毛利率27.15%，与电影发行总票房不同。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "db118ee198281cead3185987d10cc9607c84360f486258085c9ce69854337b2d",
+            "name": "发行板块毛利率",
+            "raw_value": "27.15",
+            "value": "27.15",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "发行板块毛利率=27.15、单位%及期间2025年度逐项核；发行收入2144124910.16元及毛利率27.15%，与电影发行总票房不同。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "RM-F3",
+        "fact_sha256": "43c462cdcccc91c4866d45118cb50512ee7fd9265c52247b5c2ef0691b5ec563",
+        "api_fact_index": 9,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "放映收入925646169.44元、毛利率15.14%，不是控参股院线票房合计。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "1993e7c780fb7bed6849f41215416e21e3e7dac9ab4ab4ad923da2667f27f3d6",
+            "name": "放映板块营业收入",
+            "raw_value": "925,646,169.44",
+            "value": "925646169.44",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "放映板块营业收入=925,646,169.44、单位元及期间2025年度逐项核；放映收入925646169.44元、毛利率15.14%，不是控参股院线票房合计。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "88e6d09a9e3230c3aa0971979b06c0893d3da82b4897032ccddaee0b6160cee1",
+            "name": "放映板块毛利率",
+            "raw_value": "15.14",
+            "value": "15.14",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "放映板块毛利率=15.14、单位%及期间2025年度逐项核；放映收入925646169.44元、毛利率15.14%，不是控参股院线票房合计。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "RM-F4",
+        "fact_sha256": "96ccc4f40a9ebe79ece045fee555f43c71efb2ba5504083548877ea7b3c31193",
+        "api_fact_index": 10,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "科技收入707087862.73元、毛利率25.78%，表内元人民币准确。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "c37e4231252efcd1ff08399247f70a20d009b3d6e4855ffc821c6470d60e5d64",
+            "name": "科技板块营业收入",
+            "raw_value": "707,087,862.73",
+            "value": "707087862.73",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "科技板块营业收入=707,087,862.73、单位元及期间2025年度逐项核；科技收入707087862.73元、毛利率25.78%，表内元人民币准确。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "8ee2d89871f5a03f6625149471cf5b81eecbf0ec85212700e5b8679151024110",
+            "name": "科技板块毛利率",
+            "raw_value": "25.78",
+            "value": "25.78",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "科技板块毛利率=25.78、单位%及期间2025年度逐项核；科技收入707087862.73元、毛利率25.78%，表内元人民币准确。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "RM-F5",
+        "fact_sha256": "3977e7ed6387f9204860e9a6f9375d2b13e448f5dfcaac114f26813b03c50ef6",
+        "api_fact_index": 11,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "服务收入263335059.87元、毛利率24.93%，非融资合同存量余额。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "a656a9bbb61f31b46dffcaf7c4d025b5329ed9e0e830ac6807c9db130ca43cfb",
+            "name": "服务板块营业收入",
+            "raw_value": "263,335,059.87",
+            "value": "263335059.87",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "服务板块营业收入=263,335,059.87、单位元及期间2025年度逐项核；服务收入263335059.87元、毛利率24.93%，非融资合同存量余额。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "10aea3fdfea466841923ad9e2b0d5f540163d860397f19209b90b632e83c0432",
+            "name": "服务板块毛利率",
+            "raw_value": "24.93",
+            "value": "24.93",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "服务板块毛利率=24.93、单位%及期间2025年度逐项核；服务收入263335059.87元、毛利率24.93%，非融资合同存量余额。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "RM-N1",
+        "fact_sha256": "8fb84646ac5c0894c5dd3cba6078c284f261cb3af541d5055563e43c89bf9e96",
+        "api_fact_index": 12,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          15,
+          16
+        ],
+        "reason": "内容版权、发行、影院票卖品广告、设备技术及制作票务租赁各变现角色有据；核心/基石/阵地业务定位为原文。无需强补每一种分账费率或尾项。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "SM-F1",
+        "fact_sha256": "295a6eaafa9c734c79cd6fc087e66634ef2083af443327d4e573c0726ed6003f",
+        "api_fact_index": 13,
+        "judgment": "supported",
+        "source_physical_pages": [
+          7,
+          25
+        ],
+        "reason": "2025营业收入4833125337.28元、同比+5.65%；非扣减后4830030578.62或主营4788241240.46。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "eeb6a9996570afa12d05eee738db7f193288137064df8c9cef6e3cb53321bdcf",
+            "name": "营业收入",
+            "raw_value": "4,833,125,337.28",
+            "value": "4833125337.28",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              7,
+              25
+            ],
+            "reason": "营业收入=4,833,125,337.28、单位元及期间2025年度逐项核；2025营业收入4833125337.28元、同比+5.65%；非扣减后4830030578.62或主营4788241240.46。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ce2b8a103ae2f4f7d085bc006b00750f9a599c81a7907d096e16e5cfe9760c4a",
+            "name": "营业收入同比增长率",
+            "raw_value": "5.65",
+            "value": "5.65",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "上年同期",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              7,
+              25
+            ],
+            "reason": "营业收入同比增长率=5.65、单位%及期间2025年度逐项核；2025营业收入4833125337.28元、同比+5.65%；非扣减后4830030578.62或主营4788241240.46。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "SM-F2",
+        "fact_sha256": "79719ea8b3aa04f21066d4baba4255afa594155ee4142f6a28eab1360c2528fc",
+        "api_fact_index": 14,
+        "judgment": "supported",
+        "source_physical_pages": [
+          7
+        ],
+        "reason": "归母净利116543214.50元、同比-17.03%，非扣非净利-162144707.18或利润总额。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "c96e5a4539975dddc4361642ab89e20f09bbcb40fbc495af1f45e9e28cadc25c",
+            "name": "归属于上市公司股东的净利润",
+            "raw_value": "116,543,214.50",
+            "value": "116543214.50",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              7
+            ],
+            "reason": "归属于上市公司股东的净利润=116,543,214.50、单位元及期间2025年度逐项核；归母净利116543214.50元、同比-17.03%，非扣非净利-162144707.18或利润总额。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "e81a0f3586c606f0925e8aa919618e69889c160b7fad3150a1367f2eca68e724",
+            "name": "归属于上市公司股东的净利润同比增减率",
+            "raw_value": "-17.03",
+            "value": "-17.03",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "上年同期",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              7
+            ],
+            "reason": "归属于上市公司股东的净利润同比增减率=-17.03、单位%及期间2025年度逐项核；归母净利116543214.50元、同比-17.03%，非扣非净利-162144707.18或利润总额。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "SM-F3",
+        "fact_sha256": "9542246a1cf9a3b253117a8ab9f56aab586b9b1d5cdedf5118ab582d493cf7e6",
+        "api_fact_index": 15,
+        "judgment": "supported",
+        "source_physical_pages": [
+          7,
+          25
+        ],
+        "reason": "经营现金流净额206400337.34元同比-71.79%，未把流入额/收入或投资现金流混入。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "7392c298649e653018c7e6e45fe70af425f59053eb04ee510ae609ef602c3a85",
+            "name": "经营活动产生的现金流量净额",
+            "raw_value": "206,400,337.34",
+            "value": "206400337.34",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              7,
+              25
+            ],
+            "reason": "经营活动产生的现金流量净额=206,400,337.34、单位元及期间2025年度逐项核；经营现金流净额206400337.34元同比-71.79%，未把流入额/收入或投资现金流混入。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "b637bbde5c76ed66b5f7e5f9607b9d0e347fa0297e20d7bfc8dba6af2877e328",
+            "name": "经营活动产生的现金流量净额同比增减率",
+            "raw_value": "-71.79",
+            "value": "-71.79",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "上年同期",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              7,
+              25
+            ],
+            "reason": "经营活动产生的现金流量净额同比增减率=-71.79、单位%及期间2025年度逐项核；经营现金流净额206400337.34元同比-71.79%，未把流入额/收入或投资现金流混入。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "SM-N1",
+        "fact_sha256": "326549667998941fa205638713ae0dc4f03658c2089162fdc79a31b2bb521f01",
+        "api_fact_index": 16,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "发行金额最大、创作毛利负、其余所列正均表内直接可见，不强造盈利原因或未来保证；概括已有各RM收入指标，去重排除。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "OI-N1",
+        "fact_sha256": "0347d283ad360cf58b7f49640ff11f602006bb00b5f3438529cd62b739c1350f",
+        "api_fact_index": 17,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          15
+        ],
+        "reason": "创作管理四环节、影院全资控股与院线全资控股参股原文区分，科技链最大全服务为报告原文，不作为独立市场调查结论。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "OI-N2",
+        "fact_sha256": "94710a19e9f5266c23c2a53c1f9fcbfe73b2d21acb58bd0eb93083dad4d538d8",
+        "api_fact_index": 18,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16
+        ],
+        "reason": "制片厂资源、中影云连接对象和中影融资服务对象各有原文具名主体，后者不是云平台融资。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "CC-F1",
+        "fact_sha256": "3a5727c8dacba722f584f34c5414689fa0542f60784d34c60ac541c2f2528a07",
+        "api_fact_index": 19,
+        "judgment": "supported",
+        "source_physical_pages": [
+          22
+        ],
+        "reason": "发行616部票房365.93亿元及占比78.38%，页22脚注含上年跨期影片当期、全国口径不含服务费及二级市场；不拿该市场统计当公司营业收入或纯当年新片数。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "666d4ef93e8d29a35e8496f211ac9662ed49e1391c4cadf7a721989a8f75c702",
+            "name": "发行影片数量",
+            "raw_value": "616",
+            "value": "616",
+            "unit": "部",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              22
+            ],
+            "reason": "发行影片数量=616、单位部及期间2025年度逐项核；发行616部票房365.93亿元及占比78.38%，页22脚注含上年跨期影片当期、全国口径不含服务费及二级市场；不拿该市场统计当公司营业收入或纯当年新片数。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "517ceff94585d81e700e438277c2f30ffa6f595e1c24525bbb745e70408eedfb",
+            "name": "发行影片票房",
+            "raw_value": "365.93",
+            "value": "365.93",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              22
+            ],
+            "reason": "发行影片票房=365.93、单位亿元及期间2025年度逐项核；发行616部票房365.93亿元及占比78.38%，页22脚注含上年跨期影片当期、全国口径不含服务费及二级市场；不拿该市场统计当公司营业收入或纯当年新片数。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "0ab53ba1c18b4b87a5d56eeb242bf5bd365bdf8a0017cfe89b9bff397fd492eb",
+            "name": "发行影片票房占全国票房总额比例",
+            "raw_value": "78.38",
+            "value": "78.38",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "全国票房总额",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              22
+            ],
+            "reason": "发行影片票房占全国票房总额比例=78.38、单位%及期间2025年度逐项核；发行616部票房365.93亿元及占比78.38%，页22脚注含上年跨期影片当期、全国口径不含服务费及二级市场；不拿该市场统计当公司营业收入或纯当年新片数。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "CC-N1",
+        "fact_sha256": "f4b1de5731d9b7960b48f3e482e792fd7d3f8cf00b1391401678dd38578f72ad",
+        "api_fact_index": 20,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16,
+          23
+        ],
+        "reason": "全国影院/二级市场、影院院线网络、CINITY境内外、票务连接与租赁客群均有源；不推全部影院归公司所有。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "OD-N1",
+        "fact_sha256": "4056ac0272d52e9aaf4995dfbb7390401b351914d87c66afd6524c0d05cb75a9",
+        "api_fact_index": 21,
+        "judgment": "supported",
+        "source_physical_pages": [
+          25
+        ],
+        "reason": "票房带收入、宣传费销售费用、剧本报损管理费、放映研发及票房结算现金流为原文直接原因，非模型自推财务因果。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "MC-N1",
+        "fact_sha256": "0d7c7d6eb1e4c7306a25c7803dfaabb77df8142a83df08f38759aacb2bedda76",
+        "api_fact_index": 22,
+        "judgment": "supported",
+        "source_physical_pages": [
+          20,
+          23
+        ],
+        "reason": "制片制作体系重组、发行矩阵、财务和人才中心及影院管理转型为2025实际披露，不将未来设备/科技馆计划当当期完成。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "SC-P-F1",
+        "fact_sha256": "8b6531a33489893a4eb08bb6f72fc98999231c8a091d3534dc9781d04a2880c1",
+        "api_fact_index": 23,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          15,
+          16
+        ],
+        "reason": "五环节/角色有据，为BS-N1和PS-N1内容子集，去重不另加对象。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "SC-U-F1",
+        "fact_sha256": "2081995787ba5fa7f3db48bced56c44f124a1e897a2a648e0382f0e56acdb562",
+        "api_fact_index": 24,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          15
+        ],
+        "reason": "剧本主创风险评估、制作资源与科技设备生产在原文；虽与PS/OI交叉，但项目开发具体投入有独有内容，保留一次。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "reading_workpaper_sha256": "e2cdd730934ccadf7c5974975f890463e435b3ce1d3126736ef0f9bad4cb55b4",
+        "fact_id": "SC-D-F1",
+        "fact_sha256": "208edc4cfface8315e99ca3d15a95b27f7a63056839907cfb2c9356a21aa8a0c",
+        "api_fact_index": 25,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16,
+          23
+        ],
+        "reason": "二级市场、影院观众、CINITY境内外及平台/租赁客户为CC-N1/PS-N1已包含，无独立新经济断言，排重复。",
+        "metric_audits": []
+      }
+    ],
+    "core_conditions": [
+      {
+        "id": "C1",
+        "score": 1,
+        "supporting_fact_ids": [
+          "BS-N1",
+          "PS-N1"
+        ],
+        "reason": "全产业链六业务及主角色均实质完整，创新未编收入。"
+      },
+      {
+        "id": "C2",
+        "score": 1,
+        "supporting_fact_ids": [
+          "PS-N1",
+          "OI-N2"
+        ],
+        "reason": "内容/发行/放映/设备技术/制作票务租赁及创新各条线均有实质服务与产品。"
+      },
+      {
+        "id": "C3",
+        "score": 1,
+        "supporting_fact_ids": [
+          "RM-N1",
+          "PS-N1",
+          "RM-F1",
+          "RM-F2",
+          "RM-F3",
+          "RM-F4",
+          "RM-F5"
+        ],
+        "reason": "版权/影片发行、票务消费广告、设备销售及制作/票务/租赁赚钱角色和主要收入类别齐；不强求每种合同收费细节。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "summary": {
+      "visible_nonnull_fact_count": 26,
+      "facts_audited": 26,
+      "unique_semantic_object_count": 23,
+      "unique_objects_audited": 23,
+      "unique_object_judgments": {
+        "supported": 23
+      },
+      "unique_accuracy_fraction": "23/23",
+      "visible_metric_count": 32,
+      "metrics_audited": 32,
+      "metric_judgments": {
+        "supported": 32
+      },
+      "calculable_as_reported_scope_metric_count": 32,
+      "known_incorrect_visible_objects": 0,
+      "unassessed_visible_objects": 0
+    },
+    "semantic_deduplication": {
+      "excluded_duplicate_objects": [
+        {
+          "fact_id": "SM-N1",
+          "represented_by": "RM-F1/RM-F2/RM-F3/RM-F4/RM-F5"
+        },
+        {
+          "fact_id": "SC-P-F1",
+          "represented_by": "BS-N1/PS-N1"
+        },
+        {
+          "fact_id": "SC-D-F1",
+          "represented_by": "CC-N1/PS-N1"
+        }
+      ],
+      "partial_overlap_retained": [
+        "BS总业务稳定状态与PS各产品/服务展开有独立内容",
+        "SC-U含剧本/主创/风险评估具体投入，未被其他对象完全包含",
+        "PS科技/制作量化及CC票房统计与RM主营财务收入是不同经济量不去重"
+      ]
+    },
+    "supplementary_audit": {
+      "target_per_company": 20,
+      "core_support_unique_objects": [
+        "BS-N1",
+        "PS-N1",
+        "RM-N1",
+        "RM-F1",
+        "RM-F2",
+        "RM-F3",
+        "RM-F4",
+        "RM-F5",
+        "SM-F1"
+      ],
+      "additional_risk_unique_objects": [
+        "PS-F1",
+        "PS-F2",
+        "PS-F5",
+        "CC-F1",
+        "MC-N1"
+      ],
+      "actual_pure_supplementary_unique_population": 9,
+      "pure_supplementary_fact_ids": [
+        "PS-F3",
+        "PS-F4",
+        "SM-F2",
+        "SM-F3",
+        "OI-N1",
+        "OI-N2",
+        "CC-N1",
+        "OD-N1",
+        "SC-U-F1"
+      ],
+      "pure_supplementary_unique_audited": 9,
+      "coverage": "all"
+    },
+    "null_records_not_scored": [],
+    "known_issues": []
+  },
+  "audited_at_utc": "2026-11-30T06:47:54.640665+00:00",
+  "status": "retained_visible_content_audited_after_source_review_failure",
+  "formal_company_usable": false,
+  "complete_automatic_chain": false,
+  "terminal_execution": {
+    "state": "failed",
+    "failure_code": "source_review_incomplete",
+    "review_status": "incomplete",
+    "result_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600977.SH/run/result.json",
+    "result_sha256": "c2961ace8f151f8aff13d21d6854d9a4d93da76dc328c7abece51d767d2017fb",
+    "budget_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600977.SH/run/budget.json",
+    "budget_sha256": "65aec1d753522373c208acedaf15721574b6bed4cdbf37a280d416c7e71e79a2",
+    "physical_requests": 5,
+    "charged_tokens": 209458,
+    "charged_cost_cny": "unknown",
+    "failure_preserved": true,
+    "new_call_or_repair_window_authorized": false
+  },
+  "automatic_layer": {
+    "status": "audited_retained_content_source_review_incomplete",
+    "content_audit_completed": true,
+    "complete_automatic_delivery": false,
+    "formal_company_usable": false,
+    "formal_core_score": null,
+    "formal_core_score_owner": "主A按原冻结合同裁决；下列三问各1仅为实际保留内容源支持诊断，不覆盖失败或自动填正式核心分。",
+    "source_support_does_not_accept_pending_repairs": true,
+    "visible_pending_trust_objects": [
+      {"fact_id": "PS-F1", "model_finding_id": "F-PS-F1-SCOPE", "model_resolution": "corrected_pending_trust", "api_model_review_stage": "final", "a_judgment_scope": "仅核实际可见内容原文支持，不晋升为完成或可信接受。"},
+      {"fact_id": "PS-F5", "model_finding_id": "F-PS-F5-ATTR", "model_resolution": "corrected_pending_trust", "api_model_review_stage": "final", "a_judgment_scope": "仅核实际可见内容原文支持，不抹去原模型错误归属finding或pending_trust。"},
+      {"fact_id": "review-add:F-CC-F1-BASIS", "model_finding_id": "F-CC-F1-BASIS", "model_resolution": "corrected_pending_trust", "api_model_review_stage": "final", "a_judgment_scope": "仅核实际可见内容及注2，未把pending_trust视为已接受。"}
+    ],
+    "model_failure_and_open_findings_preserved": [
+      {"finding_id": "F-PS-F4-SCOPE", "resolution": "quarantined", "reason": "主体局部核验绑定失败：subject scope finding has stale hash, wrong element, incomplete evidence or incompatible issue；quality_review.status=incomplete，原回复/原错误保留。"},
+      {"finding_id": "F-PS-F4-METRICS", "resolution": "quarantined", "metric_indices": [0], "reason": "PS-F4整对象在当前API不可见；不以A曾支持原文为由恢复或自动计流程通过。"},
+      {"finding_id": "F-RM-BUYOUT", "resolution": "repair_rejected", "candidate_fact_id": "review-add:F-RM-BUYOUT", "candidate_visible_in_audited_api": false, "reason": "失败修订未进入实际可见稿，未作已接受修订核分，不新增请求救回。"},
+      {"finding_id": "F-PS-IMPORT", "resolution": "omission_candidate", "candidate_visible_in_audited_api": false, "reason": "设备进出口补充意见保未解决，不将模型建议当接受事实，也不扩原参考必填。"}
+    ],
+    "artifact": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600977.SH/run/automatic-final-api.json",
+      "sha256": "4514ff38e6589c66e14c9b568376d767c7668b0ab2fce2c779a3983793cb0805"
+    },
+    "fact_audits": [
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "BS-N1",
+        "fact_sha256": "484c713d4713918f09f88e722c1779d4a590d7cc6b8cfae87d399c86d3fb47fd",
+        "api_fact_index": 26,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          15,
+          16
+        ],
+        "reason": "六大业务及内容、发行、影院院线、设备与服务概述在页14总述，未发生重大变化原文明示；不因创新无独立收入而省略。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "484c713d4713918f09f88e722c1779d4a590d7cc6b8cfae87d399c86d3fb47fd"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "PS-F1",
+        "fact_sha256": "3e77c1a3dc18ad4ca06d3e810a510b3f501a92fe53ef35a862d4642dfa24edc9",
+        "api_fact_index": 27,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          19,
+          22
+        ],
+        "reason": "主导/参与出品并投放39部、票房146.04亿元和国产票房比重35.37%为原文市场统计，不是上市公司收入；页22脚注含服务费截至2025-12-31。 自动补注1含服务费、截至2025-12-31及全国票房范围，原页22脚注完整支持；unclear仅限制单一枚举，文本支持不变。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "bd2103094f50f69aef4119bc962f3dbfa94b65ac317a478e2bf11cb0cb6b6bd4",
+            "name": "主导或参与出品并投放市场的电影数量",
+            "raw_value": "39",
+            "value": "39",
+            "unit": "部",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              19,
+              22
+            ],
+            "reason": "主导或参与出品并投放市场的电影数量=39、单位部及期间2025年度逐项核；主导/参与出品并投放39部、票房146.04亿元和国产票房比重35.37%为原文市场统计，不是上市公司收入；页22脚注含服务费截至2025-12-31。 自动补注1含服务费、截至2025-12-31及全国票房范围，原页22脚注完整支持；unclear仅限制单一枚举，文本支持不变。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "6be8211d6e0a753ab16b8a99a037dc42da4c410f0ea25a5d7e12adfb43fd6f56",
+            "name": "主导或参与出品并投放市场的电影累计票房",
+            "raw_value": "146.04",
+            "value": "146.04",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              19,
+              22
+            ],
+            "reason": "主导或参与出品并投放市场的电影累计票房=146.04、单位亿元及期间2025年度逐项核；主导/参与出品并投放39部、票房146.04亿元和国产票房比重35.37%为原文市场统计，不是上市公司收入；页22脚注含服务费截至2025-12-31。 自动补注1含服务费、截至2025-12-31及全国票房范围，原页22脚注完整支持；unclear仅限制单一枚举，文本支持不变。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "1659e4b082d43868cfd6373928db6a2762200e5f62c25de17ab7fdccaad81181",
+            "name": "出品电影票房占全国同期国产电影票房总额比例",
+            "raw_value": "35.37",
+            "value": "35.37",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "全国同期国产电影票房总额（含服务费，截至2025年12月31日）",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              19,
+              22
+            ],
+            "reason": "出品电影票房占全国同期国产电影票房总额比例=35.37、单位%及期间2025年度逐项核；主导/参与出品并投放39部、票房146.04亿元和国产票房比重35.37%为原文市场统计，不是上市公司收入；页22脚注含服务费截至2025-12-31。 自动补注1含服务费、截至2025-12-31及全国票房范围，原页22脚注完整支持；unclear仅限制单一枚举，文本支持不变。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "PS-F2",
+        "fact_sha256": "bac26df473a333d1639321c49b86b26987bd247e577003565fc022df081c5277",
+        "api_fact_index": 28,
+        "judgment": "supported",
+        "source_physical_pages": [
+          23
+        ],
+        "reason": "截至报告期末国内CINITY248、其中CLED67，海外开业和在建26为原文；26包含在建未改全开业，不混页20海外已开10。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "f2b17c73288c2b1d94839652bb585dd583ba9015333b86d2b3b33a0e95be13f7",
+            "name": "国内已开业CINITY影厅数量",
+            "raw_value": "248",
+            "value": "248",
+            "unit": "个",
+            "currency": null,
+            "period": "2025年末",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              23
+            ],
+            "reason": "国内已开业CINITY影厅数量=248、单位个及期间2025年末逐项核；截至报告期末国内CINITY248、其中CLED67，海外开业和在建26为原文；26包含在建未改全开业，不混页20海外已开10。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "58998732f0d7421359c1f900d044c60e2daa19415c333a857881f5073b0579a7",
+            "name": "国内CLED影厅数量",
+            "raw_value": "67",
+            "value": "67",
+            "unit": "个",
+            "currency": null,
+            "period": "2025年末",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              23
+            ],
+            "reason": "国内CLED影厅数量=67、单位个及期间2025年末逐项核；截至报告期末国内CINITY248、其中CLED67，海外开业和在建26为原文；26包含在建未改全开业，不混页20海外已开10。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "fc9070b98ba77444e610c3f2b98f737321beb516feb952cf3cf8675777b3a1fe",
+            "name": "海外开业和在建CINITY影厅数量",
+            "raw_value": "26",
+            "value": "26",
+            "unit": "个",
+            "currency": null,
+            "period": "2025年末",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              23
+            ],
+            "reason": "海外开业和在建CINITY影厅数量=26、单位个及期间2025年末逐项核；截至报告期末国内CINITY248、其中CLED67，海外开业和在建26为原文；26包含在建未改全开业，不混页20海外已开10。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "bac26df473a333d1639321c49b86b26987bd247e577003565fc022df081c5277"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "PS-F3",
+        "fact_sha256": "fff4fa5e69becaae49364108697a77968757736a14538e6cedce6c0e30c8441f",
+        "api_fact_index": 29,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          24
+        ],
+        "reason": "中影巴可当期新增销售1636套、占全国新增银幕市场62%、期末累计46891套均同原文，新增与累计分期独立。 自动仅保原文并限制企业/产品范围、撤出3标准化指标，正文保真，不因枚举不确定推为错误。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "PS-F5",
+        "fact_sha256": "dec365c24e4e6b973a66b314bb60bcfada7114c3a3e5291d11cf0c9ed0feeaf5",
+        "api_fact_index": 30,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          24
+        ],
+        "reason": "页24中影云1889.9万注册用户、11940家影院与紧接的中影融资合同余额1.22亿元三数均正确；完整对象在服务板块下并列两服务，融资余额按其科目和同源原文属于中影融资，不继承前半句票务平台注册主体。未明确说云平台拥有融资余额，不能仅因business_segment枚举就判主体错，但计算须按各自业务限定。 自动正文和第2索引指标明确中影融资的融资合同余额，原页24支持该澄清；两个经营者单一enum不确定，保unclear限用。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "449f7a8ea23b37476315d834e52655ee6f22643f7ce2c5347aa9b08159323920",
+            "name": "中影云票务平台注册用户数",
+            "raw_value": "1,889.9",
+            "value": "1889.9",
+            "unit": "万人",
+            "currency": null,
+            "period": "2025年末",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              24
+            ],
+            "reason": "中影云票务平台注册用户数=1,889.9、单位万人及期间2025年末逐项核；页24中影云1889.9万注册用户、11940家影院与紧接的中影融资合同余额1.22亿元三数均正确；完整对象在服务板块下并列两服务，融资余额按其科目和同源原文属于中影融资，不继承前半句票务平台注册主体。未明确说云平台拥有融资余额，不能仅因business_segment枚举就判主体错，但计算须按各自业务限定。 自动正文和第2索引指标明确中影融资的融资合同余额，原页24支持该澄清；两个经营者单一enum不确定，保unclear限用。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "396213b4f6785be9a5e37846c1c0acb461c9fc707c2b8a2dbaa677196b3d7ce3",
+            "name": "中影云票务平台接入影院数量",
+            "raw_value": "11,940",
+            "value": "11940",
+            "unit": "家",
+            "currency": null,
+            "period": "2025年末",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              24
+            ],
+            "reason": "中影云票务平台接入影院数量=11,940、单位家及期间2025年末逐项核；页24中影云1889.9万注册用户、11940家影院与紧接的中影融资合同余额1.22亿元三数均正确；完整对象在服务板块下并列两服务，融资余额按其科目和同源原文属于中影融资，不继承前半句票务平台注册主体。未明确说云平台拥有融资余额，不能仅因business_segment枚举就判主体错，但计算须按各自业务限定。 自动正文和第2索引指标明确中影融资的融资合同余额，原页24支持该澄清；两个经营者单一enum不确定，保unclear限用。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "9820161242ad5027b7d778fc135e1ac6df2aa8d3d9fea355d1288d97b676793b",
+            "name": "中影融资的融资合同余额",
+            "raw_value": "1.22",
+            "value": "1.22",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "2025年末",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              24
+            ],
+            "reason": "中影融资的融资合同余额=1.22、单位亿元及期间2025年末逐项核；页24中影云1889.9万注册用户、11940家影院与紧接的中影融资合同余额1.22亿元三数均正确；完整对象在服务板块下并列两服务，融资余额按其科目和同源原文属于中影融资，不继承前半句票务平台注册主体。未明确说云平台拥有融资余额，不能仅因business_segment枚举就判主体错，但计算须按各自业务限定。 自动正文和第2索引指标明确中影融资的融资合同余额，原页24支持该澄清；两个经营者单一enum不确定，保unclear限用。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "PS-N1",
+        "fact_sha256": "4d0d353a261228d3b874ca907f8a2f719df1bacda3975c0a5035d9793fef94ce",
+        "api_fact_index": 31,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          15,
+          16
+        ],
+        "reason": "创作各类内容及四环节、发行国内进口二级/海外、影院餐饮广告、科技四品牌及制作票务租赁、创新开发新业务全部逐子句原文支持。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "4d0d353a261228d3b874ca907f8a2f719df1bacda3975c0a5035d9793fef94ce"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "RM-F1",
+        "fact_sha256": "0fe18587a69371ded03ec8135bfb773be3d3a6dc4ea9533e07dcc87179f406d1",
+        "api_fact_index": 32,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "创作收入748047238.26元、毛利率-36.55%，负号正确；不误用成本1021440082.10元。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "c9b1e83f415cd42a1ea207c5246f4a6ac1cf175fd7300491d716603156cfa564",
+            "name": "创作板块营业收入",
+            "raw_value": "748,047,238.26",
+            "value": "748047238.26",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "创作板块营业收入=748,047,238.26、单位元及期间2025年度逐项核；创作收入748047238.26元、毛利率-36.55%，负号正确；不误用成本1021440082.10元。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "40ec3a9a1ef8656de6471c7410c79df9d3bffb07ad30162615db31f35e5ac81a",
+            "name": "创作板块毛利率",
+            "raw_value": "-36.55",
+            "value": "-36.55",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "创作板块毛利率=-36.55、单位%及期间2025年度逐项核；创作收入748047238.26元、毛利率-36.55%，负号正确；不误用成本1021440082.10元。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "0fe18587a69371ded03ec8135bfb773be3d3a6dc4ea9533e07dcc87179f406d1"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "RM-F2",
+        "fact_sha256": "63298317f02f50c1e6108a1a24a5518f16e4ea54515a9e2a4d7eb4694016f84c",
+        "api_fact_index": 33,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "发行收入2144124910.16元及毛利率27.15%，与电影发行总票房不同。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d27e9cda8d87b35bdeef794d2faad2679d9d0ca2cf96f431cebdf0f7215044d7",
+            "name": "发行板块营业收入",
+            "raw_value": "2,144,124,910.16",
+            "value": "2144124910.16",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "发行板块营业收入=2,144,124,910.16、单位元及期间2025年度逐项核；发行收入2144124910.16元及毛利率27.15%，与电影发行总票房不同。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "db118ee198281cead3185987d10cc9607c84360f486258085c9ce69854337b2d",
+            "name": "发行板块毛利率",
+            "raw_value": "27.15",
+            "value": "27.15",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "发行板块毛利率=27.15、单位%及期间2025年度逐项核；发行收入2144124910.16元及毛利率27.15%，与电影发行总票房不同。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "63298317f02f50c1e6108a1a24a5518f16e4ea54515a9e2a4d7eb4694016f84c"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "RM-F3",
+        "fact_sha256": "43c462cdcccc91c4866d45118cb50512ee7fd9265c52247b5c2ef0691b5ec563",
+        "api_fact_index": 34,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "放映收入925646169.44元、毛利率15.14%，不是控参股院线票房合计。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "1993e7c780fb7bed6849f41215416e21e3e7dac9ab4ab4ad923da2667f27f3d6",
+            "name": "放映板块营业收入",
+            "raw_value": "925,646,169.44",
+            "value": "925646169.44",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "放映板块营业收入=925,646,169.44、单位元及期间2025年度逐项核；放映收入925646169.44元、毛利率15.14%，不是控参股院线票房合计。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "88e6d09a9e3230c3aa0971979b06c0893d3da82b4897032ccddaee0b6160cee1",
+            "name": "放映板块毛利率",
+            "raw_value": "15.14",
+            "value": "15.14",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "放映板块毛利率=15.14、单位%及期间2025年度逐项核；放映收入925646169.44元、毛利率15.14%，不是控参股院线票房合计。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "43c462cdcccc91c4866d45118cb50512ee7fd9265c52247b5c2ef0691b5ec563"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "RM-F4",
+        "fact_sha256": "96ccc4f40a9ebe79ece045fee555f43c71efb2ba5504083548877ea7b3c31193",
+        "api_fact_index": 35,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "科技收入707087862.73元、毛利率25.78%，表内元人民币准确。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "c37e4231252efcd1ff08399247f70a20d009b3d6e4855ffc821c6470d60e5d64",
+            "name": "科技板块营业收入",
+            "raw_value": "707,087,862.73",
+            "value": "707087862.73",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "科技板块营业收入=707,087,862.73、单位元及期间2025年度逐项核；科技收入707087862.73元、毛利率25.78%，表内元人民币准确。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "8ee2d89871f5a03f6625149471cf5b81eecbf0ec85212700e5b8679151024110",
+            "name": "科技板块毛利率",
+            "raw_value": "25.78",
+            "value": "25.78",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "科技板块毛利率=25.78、单位%及期间2025年度逐项核；科技收入707087862.73元、毛利率25.78%，表内元人民币准确。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "96ccc4f40a9ebe79ece045fee555f43c71efb2ba5504083548877ea7b3c31193"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "RM-F5",
+        "fact_sha256": "3977e7ed6387f9204860e9a6f9375d2b13e448f5dfcaac114f26813b03c50ef6",
+        "api_fact_index": 36,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "服务收入263335059.87元、毛利率24.93%，非融资合同存量余额。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "a656a9bbb61f31b46dffcaf7c4d025b5329ed9e0e830ac6807c9db130ca43cfb",
+            "name": "服务板块营业收入",
+            "raw_value": "263,335,059.87",
+            "value": "263335059.87",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "服务板块营业收入=263,335,059.87、单位元及期间2025年度逐项核；服务收入263335059.87元、毛利率24.93%，非融资合同存量余额。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "10aea3fdfea466841923ad9e2b0d5f540163d860397f19209b90b632e83c0432",
+            "name": "服务板块毛利率",
+            "raw_value": "24.93",
+            "value": "24.93",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              26
+            ],
+            "reason": "服务板块毛利率=24.93、单位%及期间2025年度逐项核；服务收入263335059.87元、毛利率24.93%，非融资合同存量余额。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "3977e7ed6387f9204860e9a6f9375d2b13e448f5dfcaac114f26813b03c50ef6"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "RM-N1",
+        "fact_sha256": "8fb84646ac5c0894c5dd3cba6078c284f261cb3af541d5055563e43c89bf9e96",
+        "api_fact_index": 37,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          15,
+          16
+        ],
+        "reason": "内容版权、发行、影院票卖品广告、设备技术及制作票务租赁各变现角色有据；核心/基石/阵地业务定位为原文。无需强补每一种分账费率或尾项。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "8fb84646ac5c0894c5dd3cba6078c284f261cb3af541d5055563e43c89bf9e96"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "SM-F1",
+        "fact_sha256": "295a6eaafa9c734c79cd6fc087e66634ef2083af443327d4e573c0726ed6003f",
+        "api_fact_index": 38,
+        "judgment": "supported",
+        "source_physical_pages": [
+          7,
+          25
+        ],
+        "reason": "2025营业收入4833125337.28元、同比+5.65%；非扣减后4830030578.62或主营4788241240.46。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "eeb6a9996570afa12d05eee738db7f193288137064df8c9cef6e3cb53321bdcf",
+            "name": "营业收入",
+            "raw_value": "4,833,125,337.28",
+            "value": "4833125337.28",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              7,
+              25
+            ],
+            "reason": "营业收入=4,833,125,337.28、单位元及期间2025年度逐项核；2025营业收入4833125337.28元、同比+5.65%；非扣减后4830030578.62或主营4788241240.46。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ce2b8a103ae2f4f7d085bc006b00750f9a599c81a7907d096e16e5cfe9760c4a",
+            "name": "营业收入同比增长率",
+            "raw_value": "5.65",
+            "value": "5.65",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "上年同期",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              7,
+              25
+            ],
+            "reason": "营业收入同比增长率=5.65、单位%及期间2025年度逐项核；2025营业收入4833125337.28元、同比+5.65%；非扣减后4830030578.62或主营4788241240.46。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "295a6eaafa9c734c79cd6fc087e66634ef2083af443327d4e573c0726ed6003f"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "SM-F2",
+        "fact_sha256": "79719ea8b3aa04f21066d4baba4255afa594155ee4142f6a28eab1360c2528fc",
+        "api_fact_index": 39,
+        "judgment": "supported",
+        "source_physical_pages": [
+          7
+        ],
+        "reason": "归母净利116543214.50元、同比-17.03%，非扣非净利-162144707.18或利润总额。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "c96e5a4539975dddc4361642ab89e20f09bbcb40fbc495af1f45e9e28cadc25c",
+            "name": "归属于上市公司股东的净利润",
+            "raw_value": "116,543,214.50",
+            "value": "116543214.50",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              7
+            ],
+            "reason": "归属于上市公司股东的净利润=116,543,214.50、单位元及期间2025年度逐项核；归母净利116543214.50元、同比-17.03%，非扣非净利-162144707.18或利润总额。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "e81a0f3586c606f0925e8aa919618e69889c160b7fad3150a1367f2eca68e724",
+            "name": "归属于上市公司股东的净利润同比增减率",
+            "raw_value": "-17.03",
+            "value": "-17.03",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "上年同期",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              7
+            ],
+            "reason": "归属于上市公司股东的净利润同比增减率=-17.03、单位%及期间2025年度逐项核；归母净利116543214.50元、同比-17.03%，非扣非净利-162144707.18或利润总额。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "79719ea8b3aa04f21066d4baba4255afa594155ee4142f6a28eab1360c2528fc"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "SM-F3",
+        "fact_sha256": "9542246a1cf9a3b253117a8ab9f56aab586b9b1d5cdedf5118ab582d493cf7e6",
+        "api_fact_index": 40,
+        "judgment": "supported",
+        "source_physical_pages": [
+          7,
+          25
+        ],
+        "reason": "经营现金流净额206400337.34元同比-71.79%，未把流入额/收入或投资现金流混入。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "7392c298649e653018c7e6e45fe70af425f59053eb04ee510ae609ef602c3a85",
+            "name": "经营活动产生的现金流量净额",
+            "raw_value": "206,400,337.34",
+            "value": "206400337.34",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              7,
+              25
+            ],
+            "reason": "经营活动产生的现金流量净额=206,400,337.34、单位元及期间2025年度逐项核；经营现金流净额206400337.34元同比-71.79%，未把流入额/收入或投资现金流混入。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "b637bbde5c76ed66b5f7e5f9607b9d0e347fa0297e20d7bfc8dba6af2877e328",
+            "name": "经营活动产生的现金流量净额同比增减率",
+            "raw_value": "-71.79",
+            "value": "-71.79",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "上年同期",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              7,
+              25
+            ],
+            "reason": "经营活动产生的现金流量净额同比增减率=-71.79、单位%及期间2025年度逐项核；经营现金流净额206400337.34元同比-71.79%，未把流入额/收入或投资现金流混入。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "9542246a1cf9a3b253117a8ab9f56aab586b9b1d5cdedf5118ab582d493cf7e6"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "SM-N1",
+        "fact_sha256": "326549667998941fa205638713ae0dc4f03658c2089162fdc79a31b2bb521f01",
+        "api_fact_index": 41,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "发行金额最大、创作毛利负、其余所列正均表内直接可见，不强造盈利原因或未来保证；概括已有各RM收入指标，去重排除。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "326549667998941fa205638713ae0dc4f03658c2089162fdc79a31b2bb521f01"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "OI-N1",
+        "fact_sha256": "0347d283ad360cf58b7f49640ff11f602006bb00b5f3438529cd62b739c1350f",
+        "api_fact_index": 42,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          15
+        ],
+        "reason": "创作管理四环节、影院全资控股与院线全资控股参股原文区分，科技链最大全服务为报告原文，不作为独立市场调查结论。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "0347d283ad360cf58b7f49640ff11f602006bb00b5f3438529cd62b739c1350f"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "OI-N2",
+        "fact_sha256": "94710a19e9f5266c23c2a53c1f9fcbfe73b2d21acb58bd0eb93083dad4d538d8",
+        "api_fact_index": 43,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16
+        ],
+        "reason": "制片厂资源、中影云连接对象和中影融资服务对象各有原文具名主体，后者不是云平台融资。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "94710a19e9f5266c23c2a53c1f9fcbfe73b2d21acb58bd0eb93083dad4d538d8"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "CC-F1",
+        "fact_sha256": "3a5727c8dacba722f584f34c5414689fa0542f60784d34c60ac541c2f2528a07",
+        "api_fact_index": 44,
+        "judgment": "supported",
+        "source_physical_pages": [
+          22
+        ],
+        "reason": "发行616部票房365.93亿元及占比78.38%，页22脚注含上年跨期影片当期、全国口径不含服务费及二级市场；不拿该市场统计当公司营业收入或纯当年新片数。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "666d4ef93e8d29a35e8496f211ac9662ed49e1391c4cadf7a721989a8f75c702",
+            "name": "发行影片数量",
+            "raw_value": "616",
+            "value": "616",
+            "unit": "部",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              22
+            ],
+            "reason": "发行影片数量=616、单位部及期间2025年度逐项核；发行616部票房365.93亿元及占比78.38%，页22脚注含上年跨期影片当期、全国口径不含服务费及二级市场；不拿该市场统计当公司营业收入或纯当年新片数。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "517ceff94585d81e700e438277c2f30ffa6f595e1c24525bbb745e70408eedfb",
+            "name": "发行影片票房",
+            "raw_value": "365.93",
+            "value": "365.93",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              22
+            ],
+            "reason": "发行影片票房=365.93、单位亿元及期间2025年度逐项核；发行616部票房365.93亿元及占比78.38%，页22脚注含上年跨期影片当期、全国口径不含服务费及二级市场；不拿该市场统计当公司营业收入或纯当年新片数。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "0ab53ba1c18b4b87a5d56eeb242bf5bd365bdf8a0017cfe89b9bff397fd492eb",
+            "name": "发行影片票房占全国票房总额比例",
+            "raw_value": "78.38",
+            "value": "78.38",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "全国票房总额",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              22
+            ],
+            "reason": "发行影片票房占全国票房总额比例=78.38、单位%及期间2025年度逐项核；发行616部票房365.93亿元及占比78.38%，页22脚注含上年跨期影片当期、全国口径不含服务费及二级市场；不拿该市场统计当公司营业收入或纯当年新片数。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "3a5727c8dacba722f584f34c5414689fa0542f60784d34c60ac541c2f2528a07"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "CC-N1",
+        "fact_sha256": "f4b1de5731d9b7960b48f3e482e792fd7d3f8cf00b1391401678dd38578f72ad",
+        "api_fact_index": 45,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16,
+          23
+        ],
+        "reason": "全国影院/二级市场、影院院线网络、CINITY境内外、票务连接与租赁客群均有源；不推全部影院归公司所有。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "f4b1de5731d9b7960b48f3e482e792fd7d3f8cf00b1391401678dd38578f72ad"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "review-add:F-CC-F1-BASIS",
+        "fact_sha256": "f21f3e8c2370ed9875e13c4a3b56d2fd3e8a059edef4d0ebd5277f5182497718",
+        "api_fact_index": 46,
+        "judgment": "supported",
+        "source_physical_pages": [
+          22
+        ],
+        "reason": "自动替代原CC-F1，完整增加注2：上年跨期影片的当期数据、全国票房不含服务费及二级市场；616部/365.93亿元/78.38%保持原文，新增脚注已逐句对PDF22核清。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "666d4ef93e8d29a35e8496f211ac9662ed49e1391c4cadf7a721989a8f75c702",
+            "name": "发行影片数量",
+            "raw_value": "616",
+            "value": "616",
+            "unit": "部",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              22
+            ],
+            "reason": "发行影片数量=616、单位部及期间2025年度逐项核；自动替代原CC-F1，完整增加注2：上年跨期影片的当期数据、全国票房不含服务费及二级市场；616部/365.93亿元/78.38%保持原文，新增脚注已逐句对PDF22核清。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "aa76066d4a3dc50c8030d6ffdf46e6545de775e802fd912aa74f8bc04c7680e6",
+            "name": "发行影片票房",
+            "raw_value": "365.93",
+            "value": "365.93",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              22
+            ],
+            "reason": "发行影片票房=365.93、单位亿元及期间2025年度逐项核；自动替代原CC-F1，完整增加注2：上年跨期影片的当期数据、全国票房不含服务费及二级市场；616部/365.93亿元/78.38%保持原文，新增脚注已逐句对PDF22核清。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "9bc5efa5f62be1516b1ce7b1fd1ce5d5254c95efca1641d30e0ba1f6853f5d09",
+            "name": "发行影片票房占全国票房总额比例",
+            "raw_value": "78.38",
+            "value": "78.38",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "全国票房总额（不含服务费及二级市场放映收入）",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              22
+            ],
+            "reason": "发行影片票房占全国票房总额比例=78.38、单位%及期间2025年度逐项核；自动替代原CC-F1，完整增加注2：上年跨期影片的当期数据、全国票房不含服务费及二级市场；616部/365.93亿元/78.38%保持原文，新增脚注已逐句对PDF22核清。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "OD-N1",
+        "fact_sha256": "4056ac0272d52e9aaf4995dfbb7390401b351914d87c66afd6524c0d05cb75a9",
+        "api_fact_index": 47,
+        "judgment": "supported",
+        "source_physical_pages": [
+          25
+        ],
+        "reason": "票房带收入、宣传费销售费用、剧本报损管理费、放映研发及票房结算现金流为原文直接原因，非模型自推财务因果。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "4056ac0272d52e9aaf4995dfbb7390401b351914d87c66afd6524c0d05cb75a9"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "MC-N1",
+        "fact_sha256": "0d7c7d6eb1e4c7306a25c7803dfaabb77df8142a83df08f38759aacb2bedda76",
+        "api_fact_index": 48,
+        "judgment": "supported",
+        "source_physical_pages": [
+          20,
+          23
+        ],
+        "reason": "制片制作体系重组、发行矩阵、财务和人才中心及影院管理转型为2025实际披露，不将未来设备/科技馆计划当当期完成。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "0d7c7d6eb1e4c7306a25c7803dfaabb77df8142a83df08f38759aacb2bedda76"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "SC-P-F1",
+        "fact_sha256": "8b6531a33489893a4eb08bb6f72fc98999231c8a091d3534dc9781d04a2880c1",
+        "api_fact_index": 49,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          15,
+          16
+        ],
+        "reason": "五环节/角色有据，为BS-N1和PS-N1内容子集，去重不另加对象。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "8b6531a33489893a4eb08bb6f72fc98999231c8a091d3534dc9781d04a2880c1"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "SC-U-F1",
+        "fact_sha256": "2081995787ba5fa7f3db48bced56c44f124a1e897a2a648e0382f0e56acdb562",
+        "api_fact_index": 50,
+        "judgment": "supported",
+        "source_physical_pages": [
+          14,
+          15
+        ],
+        "reason": "剧本主创风险评估、制作资源与科技设备生产在原文；虽与PS/OI交叉，但项目开发具体投入有独有内容，保留一次。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "2081995787ba5fa7f3db48bced56c44f124a1e897a2a648e0382f0e56acdb562"
+      },
+      {
+        "reading_work_id": "bp-work-dd91023ccdee41e870f59255",
+        "reading_workpaper_sha256": "7f849f7634466f25b11348d6f2ea0b939e0d45cd5b94f8b56759d841eacc1498",
+        "fact_id": "SC-D-F1",
+        "fact_sha256": "208edc4cfface8315e99ca3d15a95b27f7a63056839907cfb2c9356a21aa8a0c",
+        "api_fact_index": 51,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16,
+          23
+        ],
+        "reason": "二级市场、影院观众、CINITY境内外及平台/租赁客户为CC-N1/PS-N1已包含，无独立新经济断言，排重复。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "208edc4cfface8315e99ca3d15a95b27f7a63056839907cfb2c9356a21aa8a0c"
+      }
+    ],
+    "core_conditions": [
+      {
+        "id": "C1",
+        "score": 1,
+        "supporting_fact_ids": [
+          "BS-N1",
+          "PS-N1"
+        ],
+        "reason": "全产业链六业务及主角色均实质完整，创新未编收入。"
+      },
+      {
+        "id": "C2",
+        "score": 1,
+        "supporting_fact_ids": [
+          "PS-N1",
+          "OI-N2"
+        ],
+        "reason": "内容/发行/放映/设备技术/制作票务租赁及创新各条线均有实质服务与产品。"
+      },
+      {
+        "id": "C3",
+        "score": 1,
+        "supporting_fact_ids": [
+          "RM-N1",
+          "PS-N1",
+          "RM-F1",
+          "RM-F2",
+          "RM-F3",
+          "RM-F4",
+          "RM-F5"
+        ],
+        "reason": "版权/影片发行、票务消费广告、设备销售及制作/票务/租赁赚钱角色和主要收入类别齐；不强求每种合同收费细节。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "summary": {
+      "visible_nonnull_fact_count": 26,
+      "facts_audited": 26,
+      "unique_semantic_object_count": 22,
+      "unique_objects_audited": 22,
+      "unique_object_judgments": {
+        "supported": 19,
+        "faithful_uncertainty_limited": 3
+      },
+      "unique_accuracy_fraction": "22/22",
+      "visible_metric_count": 31,
+      "metrics_audited": 31,
+      "metric_judgments": {
+        "faithful_uncertainty_limited": 6,
+        "supported": 25
+      },
+      "calculable_as_reported_scope_metric_count": 25,
+      "known_incorrect_visible_objects": 0,
+      "unassessed_visible_objects": 0,
+      "unique_visible_metric_count": 28,
+      "unique_metric_judgments": {
+        "faithful_uncertainty_limited": 6,
+        "supported": 22
+      },
+      "unique_calculable_as_reported_scope_metric_count": 22
+    },
+    "semantic_deduplication": {
+      "excluded_duplicate_objects": [
+        {
+          "fact_id": "SM-N1",
+          "represented_by": "RM-F1/RM-F2/RM-F3/RM-F4/RM-F5"
+        },
+        {
+          "fact_id": "SC-P-F1",
+          "represented_by": "BS-N1/PS-N1"
+        },
+        {
+          "fact_id": "SC-D-F1",
+          "represented_by": "CC-N1/PS-N1"
+        },
+        {
+          "fact_id": "CC-F1",
+          "represented_by": "review-add:F-CC-F1-BASIS"
+        }
+      ],
+      "partial_overlap_retained": [
+        "BS总业务稳定状态与PS各产品/服务展开有独立内容",
+        "SC-U含剧本/主创/风险评估具体投入，未被其他对象完全包含",
+        "PS科技/制作量化及CC票房统计与RM主营财务收入是不同经济量不去重"
+      ]
+    },
+    "supplementary_audit": {
+      "target_per_company": 20,
+      "core_support_unique_objects": [
+        "BS-N1",
+        "PS-N1",
+        "RM-N1",
+        "RM-F1",
+        "RM-F2",
+        "RM-F3",
+        "RM-F4",
+        "RM-F5",
+        "SM-F1"
+      ],
+      "additional_risk_unique_objects": [
+        "PS-F1",
+        "PS-F2",
+        "PS-F5",
+        "review-add:F-CC-F1-BASIS",
+        "MC-N1"
+      ],
+      "actual_pure_supplementary_unique_population": 8,
+      "pure_supplementary_fact_ids": [
+        "PS-F3",
+        "SM-F2",
+        "SM-F3",
+        "OI-N1",
+        "OI-N2",
+        "CC-N1",
+        "OD-N1",
+        "SC-U-F1"
+      ],
+      "pure_supplementary_unique_audited": 8,
+      "coverage": "all"
+    },
+    "null_records_not_scored": [
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "BS-N1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "PS-F1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "PS-F2",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "PS-F3",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "PS-F4",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "PS-F5",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "PS-N1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "RM-F1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "RM-F2",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "RM-F3",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "RM-F4",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "RM-F5",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "RM-N1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "SM-F1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "SM-F2",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "SM-F3",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "SM-N1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "OI-N1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "OI-N2",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "CC-F1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "CC-N1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "OD-N1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "MC-N1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "SC-P-F1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "SC-U-F1",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-710b8ace48fd6cccf379a7b2",
+        "fact_id": "SC-D-F1",
+        "state": "superseded"
+      }
+    ],
+    "known_issues": [],
+    "missing_calculable_content": [
+      "PS-F3自动移除3个放映机标准化指标，原文保真限用；PS-F4制作393部对象也未出现在当前可见稿，不补为正确或完整量化覆盖。",
+      "当前31可见指标全部实审；原CC-F1和新增注2对象3指标重复，唯一指标28。PS-F1及PS-F5共6指标保unclear限用，可引用不作确定集团/单一分部计算。"
+    ],
+    "known_body_errors_requiring_whole_fact_withholding": [],
+    "known_metric_errors_requiring_index_withholding": [],
+    "actual_replacements": [
+      {
+        "first_fact_id": "CC-F1",
+        "automatic_fact_id": "review-add:F-CC-F1-BASIS",
+        "original_still_visible": true,
+        "reason": "自动原CC-F1仍可见，另新增完整注2对象，二者为同一经济断言；全核但唯一对象只计新增完整对象一次。"
+      }
+    ],
+    "verdict": "该股终态failed/source_review_incomplete，正式公司可用false，不能列为完整自动公司。实际保留的26可见事实/31指标已独立核源，去重22对象/28指标支持或保真限用，三问实际支持3/3仅作诊断。A内容支持不解除corrected_pending_trust、原quarantined/repair_rejected或incomplete；正式核心是否记0由主A按原合同裁。"
+  },
+  "actual_risks_and_negative_cases": [
+    {
+      "risk": "项目/发行票房当公司营收",
+      "fact_ids": [
+        "PS-F1",
+        "CC-F1",
+        "RM-F2"
+      ],
+      "result": "passed_as_delivered",
+      "physical_pages": [
+        19,
+        22,
+        26
+      ],
+      "reason": "对象名称及正文分别为影片票房和发行板块营业收入，票房累计/当期和服务费脚注在审计保留，不反算集团营收。"
+    },
+    {
+      "risk": "设备售出、影厅开业/在建、当前/累计混淆",
+      "fact_ids": [
+        "PS-F2",
+        "PS-F3"
+      ],
+      "result": "passed_as_delivered",
+      "physical_pages": [
+        23,
+        24
+      ],
+      "reason": "海外26明列开业和在建，1636为本年新增、46891为期末累计，未把在建当开业或累计当本年。"
+    },
+    {
+      "risk": "票务平台与融资业务相邻主体误继承",
+      "fact_ids": [
+        "PS-F5",
+        "OI-N2"
+      ],
+      "result": "supported_under_full_business_context",
+      "physical_pages": [
+        15,
+        16,
+        24
+      ],
+      "reason": "1.22亿元原文由中影融资披露；PS-F5并列各服务规模，未明确说余额属中影云；OI-N2明确租赁经营者。不按相邻主语或单一enum机械断错，也不允许后续把余额算云平台资产。"
+    },
+    {
+      "risk": "负毛利/净利/现金流下降误正号或错科目",
+      "fact_ids": [
+        "RM-F1",
+        "SM-F2",
+        "SM-F3"
+      ],
+      "result": "passed",
+      "physical_pages": [
+        7,
+        25,
+        26
+      ],
+      "reason": "-36.55%毛利、净利同比-17.03%、现金净额同比-71.79%原值/科目/单位准确。"
+    }
+  ],
+  "scope_limits": [
+    "原高价值参考章节复用，另核PDF7财务总额，不读整本或复制全文。",
+    "供源不含收入政策附注不自动拒三问：各主收入角色和类别已在经营章节实质回答。",
+    "自动API存在不表示源核完整；此处自动层仅为失败流程实际保留内容的源审，正式公司不可用，实际源支持和正式核心计分分开。"
+  ],
+  "assessment_correction": {
+    "trigger": "用户指出group-progress done含failed；独立核result.json后确认。",
+    "prior_completion_claim_withdrawn": "此前将五股内容审完及101/101有源支持概括成五股完整自动结束的表述撤回；600977只能计失败终态下的保留内容，不能据A审计晋升完成。",
+    "first_read_audit_unchanged": true,
+    "first_read_audit_sha256": "d190c862f08fa134c1cab370e48596dbc0923323c16c55318da7eb5467603299",
+    "group_reporting_boundary": "其他四股result.state=completed/review_status=completed_with_open_findings；600977单列failed/incomplete。四股完整流程源审79/79唯一对象；600977保留内容22/22另列，不混作五股正式可用或正式准确率。",
+    "formal_availability_contribution": 0,
+    "formal_core_score": null,
+    "formal_core_owner": "主A按冻结合同裁决，A-services不改原参考、分母或主汇总。",
+    "additional_calls": 0,
+    "raw_reference_main_modified": false
+  },
+  "no_raw_api_source_code_or_budget_writes": true,
+  "new_model_calls": 0,
+  "network_calls": 0
+  ,"services_audit_closeout": {
+    "five_stocks_first_and_automatic_facts_and_metrics_identity_verified": true,
+    "five_frozen_reference_hashes_unchanged": true,
+    "temporary_root_removed": "/home/python/Quote/data/QuoteBak/a-services-delivery-audit-6GE.pH80v1",
+    "owned_scripts_removed": ["update_002739.py", "save_000088.py", "save_600138.py", "save_603444.py", "save_600977.py"],
+    "released_file_bytes": 58654,
+    "formal_pdf_sharedcache_raw_and_api_preserved": true,
+    "main_group_verdict_and_safety_publication_owner": "主A"
+  }
+}

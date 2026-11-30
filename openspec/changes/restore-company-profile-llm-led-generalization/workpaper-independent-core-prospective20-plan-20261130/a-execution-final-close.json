@@ -1,0 +1,323 @@
+{
+  "task": "6.GF",
+  "state": "execution_evaluation_and_safe_research_delivery_complete",
+  "formal_acceptance": "not_passed",
+  "quality_result_sha256": "d12823e6fd2144b15a31ee39786a0c4f2d3c4412ff52b2733a40e68615ff8a03",
+  "complete_chains": 18,
+  "formal_available": 14,
+  "formal_core": "51/60=85%",
+  "completed_chain_accuracy": "386/388=99.48%",
+  "all_terminal_content": "428/430; core57/60, diagnostic only",
+  "resources": {
+    "physical_requests": 97,
+    "charged_tokens": 3703834,
+    "recoveries": 1,
+    "business_seconds": 4905.107646354998,
+    "cost": "unknown"
+  },
+  "research_delivery": {
+    "total_companies": 99,
+    "new_profiles": 20,
+    "visible_contents": 478,
+    "visible_metrics": 538,
+    "known_bad_fact_instances_excluded": 3,
+    "old504_files_unchanged": true,
+    "automatic404_sealed_originals_unchanged": true,
+    "actual_HTTP_and_local_query_export_fresh": "passed",
+    "service_restart": false,
+    "new_model_calls_for_publication": 0
+  },
+  "review": {
+    "remaining_delivery_blockers": 0,
+    "strict": "passed",
+    "diff_check": "passed",
+    "resolved_local_publisher_blocker": "strict Python tuples versus JSON arrays fixed before any main write;20 actual original-owner checks passed",
+    "new_business_or_production_code_hotfixes": 0,
+    "nonblocking_scope_not_expanded": true
+  },
+  "cleanup": {
+    "B": {
+      "task": "6.GF",
+      "state": "authorized_owned_temporary_cleanup_complete",
+      "date": "2026-11-30",
+      "authorization": "User explicitly authorized deletion after successful A publisher/actual HTTP closure; A owns Git/document handoff.",
+      "deleted_roots": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX",
+          "regular_files": 27,
+          "logical_bytes": 24619158,
+          "nested_directories": 21,
+          "root_directory_removed": true,
+          "absence_verified": true,
+          "symlinks": 0
+        }
+      ],
+      "deleted_regular_files_this_final_cleanup": 27,
+      "deleted_logical_bytes_this_final_cleanup": 24619158,
+      "earlier_owned_script_cleanup": {
+        "regular_files": 3,
+        "logical_bytes": 28837,
+        "names": [
+          "check_source_boundary.py",
+          "collect_resources.py",
+          "index_audits.py"
+        ],
+        "already_recorded_in": "b-final-review.json/post_publication_verification/cleanup",
+        "not_counted_twice_in_final_root_delete": true
+      },
+      "cumulative_GF_owned_temporary_regular_files_removed": 30,
+      "cumulative_GF_owned_temporary_logical_bytes_removed": 24647995,
+      "occupancy_check": {
+        "command": "lsof +D /home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX",
+        "exit_code": 1,
+        "open_task_files_listed": 0,
+        "warnings": "Only unrelated mqueue and hugepages filesystems could not be stat'ed; no task file handles were listed.",
+        "original_run_lock_exclusively_acquired_and_released_before_delete": true
+      },
+      "other_B_GF_temporary_roots": {
+        "bounded_inventory": "QuoteBak immediate child directories matching company-profile-6gf-b-* only",
+        "additional_owned_roots_found": [],
+        "unknown_or_A_roots_removed": false
+      },
+      "preservation_checks": {
+        "final_artifact_sha256": {
+          "publish_research.py": "772d5d6a59f1f2090364bc5b189013dca29b8bb7b83f1421b2b26c1aee8ab538",
+          "a-publication.json": "7b5aed3c42141aa151b453d04efcfd2ad981a9b8235952b2a68ba5501dceb44c",
+          "a-publication-approval.json": "dcb07f2f206e02aeb2fb131b87c1f34efe441c50fee6ec0c74d14f578cfbfad7",
+          "a-quality-result.json": "d12823e6fd2144b15a31ee39786a0c4f2d3c4412ff52b2733a40e68615ff8a03",
+          "a-http-result.json": "154b9e50fddd1040520913c77af415d85107edc68efc789618f37209de9ff627",
+          "a-original-run-seal.json": "a7573a3e1c52c53347a7ed1a545433231c945cfd06802c53cf710d0330e8e387",
+          "a-protection-baseline.json": "e0e992d2494d61d8e3217f607e023f19829910a2d2b5fcbcbc4fca75bd387800",
+          "b-original-run-seal.json": "a86a3899b5529934a573386860e67e829c8deed94a7aae0b29edc68751c81843",
+          "b-resource-summary.json": "9b86683d739defd2f6440c8f14ff15c79508cbe573ab0aa4245237b2f63ee839",
+          "b-audit-index-final.json": "174722edc6ceac360c5c0ab2e05f2d935cf1dfb0dfb9b19e55c8a005e1a08211",
+          "b-postrun-resource.py": "a72db7774b3ad5d7ab78aeaa9f51f9da690a924e1e4bcc6a16007119f64d94d5",
+          "b-postrun-audit.py": "5d780cfcfbef3a941fd67dca28b2cde7e0c394ac9a5b08fff1e17eac3e2ea177"
+        },
+        "original_seal_files": 404,
+        "original_seal_drift": [],
+        "old_protected_files": 504,
+        "old_protected_drift": [],
+        "runtime_files": 122,
+        "runtime_bundle_sha256": "f4f50217a5b9de5c6c11224126c86a112506c8bb6bc82c95eb461e6c894cf41a",
+        "runtime_drift": [],
+        "public_pdf_hashes_unchanged": 20,
+        "verified_useful_shared_caches_retained": 4,
+        "publication": {
+          "state": "published",
+          "new_companies": 20,
+          "total_companies": 99,
+          "visible_facts": 478,
+          "visible_metrics": 538,
+          "source_only_instances": 3,
+          "model_calls": 0,
+          "all20_local_query_export_fresh_equal": true
+        },
+        "actual_HTTP": {
+          "state": "passed",
+          "catalog_status": 200,
+          "catalog_companies": 99,
+          "batch_status": 200,
+          "batch_profiles": 20,
+          "full_profiles_equal": true,
+          "new_model_calls": 0,
+          "tasks_submitted": 0,
+          "service_restarted": false
+        },
+        "root_absent": true
+      },
+      "preserved_scope": "All persistent evidence-directory JSON originals (including source/audit/quality/approval/publication/HTTP/resource/index and both run seals), the404 sealed original run files, old504 protected research files, main99 safe publications, all20 official PDFs and useful shared caches. No database contents dumped.",
+      "recoverability": "Removed only isolated reconstructible task databases, short generated scripts, duplicate metadata snapshots, logs and run lock after authoritative source/raw/results and publication/HTTP receipts were persisted. No business/source asset removed.",
+      "actions": {
+        "new_models": 0,
+        "network_calls": 0,
+        "main_writes": 0,
+        "git_mutations": 0,
+        "new_tests": 0
+      }
+    },
+    "A_source_reviewers": {
+      "A-services-readiness.json": {
+        "preexisting_owned_services_artifacts": 0,
+        "temporary_root": "/home/python/Quote/data/QuoteBak/a-services-source-6GE-20261130.AS93cI",
+        "owned_temporary_files_removed": [
+          "read_pages.py"
+        ],
+        "released_file_bytes": 1013,
+        "excerpt_log_pdf_or_database_copies_created": 0,
+        "retained_evidence": "本readiness及五份独立参考为一套权威证据，引用原正式PDF；未复制或删除正式PDF/有效sharedcache。",
+        "unrelated_or_parallel_artifacts_removed": false
+      },
+      "A-financial-readiness.json": {
+        "status": "completed_owned_temporary_root_absent",
+        "completed_at_utc": "2026-11-30T05:25:00Z",
+        "6gf_financial_audit_closeout": {
+          "completed_at_utc": "2026-11-30T09:55:52Z",
+          "status": "no_owned_temporary_artifacts_remaining",
+          "paths_checked": [
+            "/home/python/Quote/data/QuoteBak/a-financial-source-6GE-cvIC6liy"
+          ],
+          "additional_private_roots_found": [],
+          "owned_temporary_paths_created_during_audit": [],
+          "files_removed_this_round": 0,
+          "apparent_bytes_removed_this_round": 0,
+          "basis": "本轮实际金融审核只使用内联只读命令及会话内存编排，未落临时摘录、脚本或日志；前序本人6GE私有根已不存在，QuoteBak顶层本人金融6GF匹配根未发现。原7文件/3098366字节清理不重复计算。",
+          "preserved": "E全部原audit/ref、404sealed原run、正式PDF、shared有效cache、main及其他并行制品均保留；本次只补此清理记录，未再改审核/分数/源参考。",
+          "handoff": "正式notpassed及20份safeAPI/HTTP由主A完成；本助手清理收尾，Git由A处理，不再扩审、测试或模型调用。"
+        },
+        "owned_temporary_root": "/home/python/Quote/data/QuoteBak/a-financial-source-6GE-cvIC6liy",
+        "owned_files": 7,
+        "apparent_bytes_removed": 3098366,
+        "filesystem_allocation_bytes_released": null,
+        "space_measurement": "记录被删文件逻辑字节，未实测NFS物理空间释放量；不重复计算前序清理。",
+        "ownership_and_activity": "本助手mktemp新建，仅5份纯文本页索引和2个临时读取/核验脚本；相关进程已结束，无并行引用。",
+        "historical_cleanup": "开工盘点未发现本助手前序同任务私有根；QuoteBak其他financial目录归属/依赖不明，未删除，不重复计算释放量。",
+        "preserved": "正式PDF、同hash共享有效PDF解析缓存、既有合同/首次结果、模型记录及其他并行制品全部保留。",
+        "authoritative_evidence": "本目录5份参考及本readiness为本助手唯一持久源判入口；不留重复完整摘录。"
+      },
+      "A-multiple-readiness.json": {
+        "status": "completed",
+        "private_temp_directory": "/home/python/Quote/data/QuoteBak/a-multiple-source-20261130-RDqUMW",
+        "ownership": "本轮mktemp新建，仅本人临时pypdf读取脚本，无PDF副本、数据库或共享缓存。",
+        "active_reader_processes_before_cleanup": 0,
+        "removed_files": 1,
+        "removed_file_bytes": 1316,
+        "removed_directory_logical_bytes_including_directory": 5412,
+        "method": "必要参考已持久后apply_patch删除本人读取脚本，再rmdir删除确认空的私有目录；未读／未知归属历史产物未删。",
+        "retained_temporary_artifacts": [],
+        "audit_closeout_6gf": {
+          "status": "completed_no_owned_audit_temp_remaining",
+          "checked_owned_path": "/home/python/Quote/data/QuoteBak/a-multiple-source-20261130-RDqUMW",
+          "path_exists": false,
+          "remaining_files": 0,
+          "remaining_file_bytes": 0,
+          "removed_files_this_closeout": 0,
+          "removed_file_bytes_this_closeout": 0,
+          "note": "本人6GF事实审计使用命令内联脚本及内存摘录，未另建磁盘摘录、脚本或日志；上述读源私有目录已于前次删除1脚本1316文件字节，本次不重复计释放。",
+          "unowned_path_untouched": "/home/python/Quote/data/QuoteBak/company-profile-6gf-a-ZpsJXApZ",
+          "protected": "官方PDF、sharedcache、E内audit/ref、404原run及main均保留；不再改审计、源参考或成绩，Git由主A统一收口。"
+        }
+      }
+    },
+    "regenerable_persistent_artifacts_removed": [
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/b-audit-index.json",
+        "file_bytes": 883370,
+        "sha256": "174722edc6ceac360c5c0ab2e05f2d935cf1dfb0dfb9b19e55c8a005e1a08211",
+        "reason": "obsolete provisional mechanical index; final exact source-audit index retained"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/603444.SH/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/601009.SH/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600138.SH/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600606.SH/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000625.SZ/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/300750.SZ/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000088.SZ/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/688981.SH/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600820.SH/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/601838.SH/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/920371.BJ/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/920395.BJ/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000058.SZ/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000031.SZ/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/601688.SH/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000750.SZ/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000069.SZ/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/002966.SZ/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600977.SH/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      },
+      {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/002739.SZ/reports/company_profile_research_publication.v1.lock",
+        "file_bytes": 0,
+        "reason": "closed task lock, no source/data content"
+      }
+    ],
+    "A_private_root_removed": "/home/python/Quote/data/QuoteBak/company-profile-6gf-a-ZpsJXApZ",
+    "A_private_files_removed": 29,
+    "A_private_file_bytes_removed": 4868650,
+    "preserved": "Original sources/useful shared caches, old504 files, frozen original404 run artifacts,20 source references/independent audits, final score/index/publication/HTTP evidence. No temporary DB backups retained."
+  },
+  "git": {
+    "state": "owned deltas staged; normal commit/push follows",
+    "baseline_head": "7fe6c6ea6357feee00937d5bfdebb16d86360c44",
+    "existing_dirty_not_reverted_or_submitted": true,
+    "B_reprepared_proposal_before_baseline_is_task_owned": true,
+    "history_rewritten": false
+  },
+  "next": "No extra model window/cohort/21st/100 or production. Further improvements must target the three measured causes with saved-response verification first."
+}

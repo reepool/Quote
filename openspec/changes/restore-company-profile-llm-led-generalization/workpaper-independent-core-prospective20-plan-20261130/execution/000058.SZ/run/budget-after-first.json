@@ -1,0 +1,80 @@
+{
+  "physical_requests": 2,
+  "charged_tokens": 76095,
+  "charged_cost_cny": "unknown",
+  "cost_status": "unknown",
+  "billing_mode": "development_unpriced",
+  "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+  "stopped_reason": null,
+  "denied_request": null,
+  "attempts": [
+    {
+      "sequence": 1,
+      "request_id": "f23cdcf3378f456d8ffc6f035550f8a3",
+      "logical_request_id": "8785ebc7457cb331a143dc51a0343205d8a8438d01873ff9e4c8568e143dc568",
+      "source_label": "deepseek:deepseek-flash",
+      "attempt": 1,
+      "profile": "semantic_extraction__deepseek",
+      "provider_resource": "deepseek",
+      "model": "deepseek-flash",
+      "reserved_input_tokens": 80773,
+      "reserved_output_tokens": 2500,
+      "charged_tokens": 31149,
+      "charged_cost_cny": "unknown",
+      "usage": {
+        "input_tokens": 21947,
+        "output_tokens": 9202,
+        "total_tokens": 31149
+      },
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "finish_reason": "stop",
+      "stream_summary": {
+        "event_count": 9203,
+        "content_fragments": 388,
+        "content_chars": 759,
+        "content_sha256": "847c565374f7b2a607becf8820b1cef3ddfe1779b64c154e4ec5a8fc5738f393",
+        "reasoning_present": true,
+        "reasoning_chars": 34947,
+        "finish_reason": "stop",
+        "done": true,
+        "usage_present": true
+      }
+    },
+    {
+      "sequence": 2,
+      "request_id": "af04e2b5fbb44ab4bf56c99e7f274cc3",
+      "logical_request_id": "746996ffd3f3a6fcc6a35e81f00c74304716f7757c9494d509ef29394f76275d",
+      "source_label": "deepseek:deepseek-flash",
+      "attempt": 1,
+      "profile": "semantic_extraction__deepseek",
+      "provider_resource": "deepseek",
+      "model": "deepseek-flash",
+      "reserved_input_tokens": 72205,
+      "reserved_output_tokens": 12000,
+      "charged_tokens": 44946,
+      "charged_cost_cny": "unknown",
+      "usage": {
+        "input_tokens": 13923,
+        "output_tokens": 31023,
+        "total_tokens": 44946
+      },
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "finish_reason": "stop",
+      "stream_summary": {
+        "event_count": 31024,
+        "content_fragments": 5627,
+        "content_chars": 15779,
+        "content_sha256": "3f81c91bb4b214e572479f7d061c76f8e55f7bf89f20f7b605f0c06f51b41beb",
+        "reasoning_present": true,
+        "reasoning_chars": 87437,
+        "finish_reason": "stop",
+        "done": true,
+        "usage_present": true
+      }
+    }
+  ]
+}

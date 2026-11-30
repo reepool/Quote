@@ -1,0 +1,68 @@
+{
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "600138.SH",
+  "name": "中青旅",
+  "group": "services",
+  "document_version": "73144885c997a9eb9b62490b3d030cc58c47ba35bbe61645091b51e28f13083b",
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/73/73144885c997a9eb9b62490b3d030cc58c47ba35bbe61645091b51e28f13083b.pdf",
+  "pdf_sha256": "73144885c997a9eb9b62490b3d030cc58c47ba35bbe61645091b51e28f13083b",
+  "report": {
+    "instrument_id": "600138.SH",
+    "fiscal_year": 2025,
+    "source": "cninfo",
+    "source_announcement_id": "1225188439",
+    "published_at": "2026-04-24T16:00:00+00:00",
+    "report_period": "2025-12-31",
+    "content_hash": "73144885c997a9eb9b62490b3d030cc58c47ba35bbe61645091b51e28f13083b"
+  },
+  "reference_author": "A_independent_original_pdf_services_reviewer",
+  "source_sections_and_physical_pages": [
+    {"section": "封面、重要提示及目录", "physical_pages": [1, 2, 3, 4], "purpose": "核2025年度正式年报和本报告章节边界"},
+    {"section": "第三节 管理层讨论与分析／一、业务情况；二、行业情况；三、经营情况讨论与分析", "physical_pages": [9, 10, 11, 12, 13], "purpose": "完整阅读文旅目的地、综合服务及策略性业务，保各子公司与景区主体"},
+    {"section": "第三节／五、主要经营情况／主营业务分析／收入成本分析及贸易业务披露", "physical_pages": [15, 16, 17, 18], "purpose": "核本期合并营业收入、分行业全部主要类别、IT销售贸易角色及续表单位和期间"},
+    {"section": "第三节／五、研发、现金流及非主营业务分析开头", "physical_pages": [19], "purpose": "实际读到的相邻页；不用现金流或研发数字替代核心收入"}
+  ],
+  "core_conditions": [
+    {
+      "id": "C1",
+      "question": "公司做什么",
+      "expected_answer": "公司经营文旅目的地投资运营管理与文旅综合服务，同时有重要的IT产品销售与技术服务及房屋租赁等策略性业务。文旅涵盖景区、旅行社、整合营销、酒店，不能只按旅行社或只按乌镇景区概括；IT业务是本期收入最大类别，不应因公司战略称文旅就忽略。",
+      "source_sections_and_physical_pages": [{"section": "第三节／一、业务情况；三、经营情况；五、收入构成", "physical_pages": [9, 11, 12, 13, 15, 16, 18]}]
+    },
+    {
+      "id": "C2",
+      "question": "主要板块、产品和服务",
+      "expected_answer": "文旅目的地以乌镇、古北水镇为代表，开发经营管理综合旅游目的地，并拓展策划、建设咨询及轻资产文旅运营服务；旅行社提供签证、出入境及国内游、定制主题与目的地服务；整合营销面向企业、政府、社团提供会展、营销传播、赛事演艺、博览会及场馆运营等；酒店运营管理提供住宿及精选服务。策略性业务包括IT产品销售与技术服务（有贸易业务）及中青旅大厦等房屋租赁，收入表另有小额房地产销售。应覆盖这些实质主线，房地产尾项不另升格必填。",
+      "source_sections_and_physical_pages": [{"section": "第三节／一、业务情况及三、各板块经营情况", "physical_pages": [9, 11, 12, 13]}, {"section": "五、分行业收入及贸易业务", "physical_pages": [15, 16, 18]}]
+    },
+    {
+      "id": "C3",
+      "question": "主要赚钱机制",
+      "expected_answer": "通过景区综合经营中的游览及餐饮、客房、商铺商品等旅游消费变现，并提供文旅全周期服务；旅行社销售旅游产品和签证等服务；整合营销承接机构客户会展及营销活动服务；酒店提供住宿等服务；IT业务依托产品销售贸易和技术服务取得收入，不能误称全为高毛利自研软件订阅；房屋对外出租取得租金，另有小额房地产销售。合并收入构成以IT产品销售与技术服务、旅游产品服务、整合营销服务、景区经营为主要类别，酒店及租赁虽规模较小仍是原文明示业务。",
+      "source_sections_and_physical_pages": [{"section": "第三节／一、业务情况及三、经营情况", "physical_pages": [9, 11, 12, 13]}, {"section": "五、分行业收入、成本构成和贸易业务", "physical_pages": [15, 16, 17, 18]}]
+    }
+  ],
+  "important_numbers": [
+    {"name": "营业收入", "value": "11337123905.49", "unit": "人民币元", "period": "2025年度", "subject": "公司合并营业收入", "physical_pages": [15]},
+    {"name": "IT产品销售与技术服务营业收入", "value": "5394920053.84", "unit": "人民币元", "period": "2025年度", "subject": "分行业营业收入，行业间内部销售收入已抵消", "physical_pages": [15, 16]},
+    {"name": "旅游产品服务营业收入", "value": "2046299942.08", "unit": "人民币元", "period": "2025年度", "subject": "分行业营业收入，内部销售已抵消", "physical_pages": [15, 16]},
+    {"name": "整合营销服务营业收入", "value": "1911499020.52", "unit": "人民币元", "period": "2025年度", "subject": "分行业营业收入，非中青博联单体概述数字", "physical_pages": [15, 16]},
+    {"name": "景区经营营业收入", "value": "1586676079.33", "unit": "人民币元", "period": "2025年度", "subject": "分行业营业收入，非乌镇与古北全部公司收入相加", "physical_pages": [15, 16]},
+    {"name": "酒店业务营业收入", "value": "255061355.30", "unit": "人民币元", "period": "2025年度", "subject": "公司分行业营业收入，非山水酒店单体概述数字", "physical_pages": [15, 16]},
+    {"name": "房屋租赁营业收入", "value": "125372126.54", "unit": "人民币元", "period": "2025年度", "subject": "公司分行业营业收入", "physical_pages": [16]},
+    {"name": "IT产品销售与技术服务贸易业务本期营业收入", "value": "536081.98", "unit": "人民币万元", "period": "2025年度", "subject": "贸易业务开展情况表口径，不替代分行业IT收入", "physical_pages": [18]},
+    {"name": "乌镇公司营业收入", "value": "16.12", "unit": "人民币亿元", "period": "2025年度", "subject": "乌镇公司概述口径，非集团景区收入", "physical_pages": [11]},
+    {"name": "古北水镇营业收入", "value": "4.05", "unit": "人民币亿元", "period": "2025年度", "subject": "古北水镇经营概述口径，不据此推其全部并表", "physical_pages": [11]}
+  ],
+  "qualifications": [
+    "PDF明确为2025年度年报，元数据逐字段沿manifest；只以本报告目录和标题确定阅读范围。",
+    "策略性IT产品销售与技术服务是本期最大收入类别，不能只写文旅。贸易开展表为536081.98万元、分行业表为5394920053.84元，创格科技概述为53.61亿元，各有主体/统计口径，不强行合一，不据近似数互相替换。",
+    "分行业表明确内部销售已抵消；跨物理页15—16保单位人民币元、本期营业收入、成本及毛利率列，不把相邻数黏连成一个值。",
+    "乌镇公司16.12亿元、古北水镇4.05亿元与合并分行业景区经营15.87亿元不能直接相加或替换；本轮未查完整合并范围/参股附注，不推定古北全部并表。中青博联及山水酒店数字同理保具名主体。",
+    "古北受暴雨灾害经营承压、乌镇公司受房产去化影响、酒店亏损是所读原文明示风险与状态；不把收入增长等同利润增长或未来保证。",
+    "没有扩读财务附注、全部会计收入确认细则、完整风险章节或全文；IT具体产品全清单、景区每项收费占比及所有客户/供应链细目未核，不称未披露，不作为额外必填。"
+  ],
+  "reference_sent_to_model": false,
+  "model_output_seen": false,
+  "historical_semantic_answers_used": false
+}

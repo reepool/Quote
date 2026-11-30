@@ -918,9 +918,9 @@
     "sha256": "decbfd1acd4d6fd1705f5524d28ed547c9270d46855bde52778fde8be02852b2",
     "cases": 36
   },
-  "single_run_lock": "/home/python/Quote/data/QuoteBak/company-profile-6ge-a-PpUxOQZR/run.lock",
+  "single_run_lock": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX/run.lock",
   "roots": {
-    "temporary_db": "/home/python/Quote/data/QuoteBak/company-profile-6ge-a-PpUxOQZR",
+    "temporary_db": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX",
     "output": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/raw20",
     "checkpoint": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution"
   },

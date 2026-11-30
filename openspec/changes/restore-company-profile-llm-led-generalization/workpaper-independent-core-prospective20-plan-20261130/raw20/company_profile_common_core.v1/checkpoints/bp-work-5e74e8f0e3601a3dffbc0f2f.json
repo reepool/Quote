@@ -1,0 +1,3493 @@
+{
+  "schema_version": "company_profile_scope_checkpoint.v3",
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "601009.SH",
+      "report_id": "asset_da7a1c78af37568d16062fb2433708b3",
+      "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0073",
+          "section_path": [
+            "第三节  主要会计数据和财务指标",
+            "二、 公司从事主要业务、经营模式情况"
+          ],
+          "start_page": 21,
+          "end_page": 21,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0078",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "四、 报告期公司经营情况综述"
+          ],
+          "start_page": 22,
+          "end_page": 22,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0083",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "1. 营业收入"
+          ],
+          "start_page": 24,
+          "end_page": 24,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0087",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "2. 利息净收入"
+          ],
+          "start_page": 25,
+          "end_page": 25,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0091",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "3. 生息资产、付息负债平均余额与平均利率情况"
+          ],
+          "start_page": 26,
+          "end_page": 26,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0093",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "4. 非利息净收入"
+          ],
+          "start_page": 26,
+          "end_page": 26,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0192",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "六、 报告期主营业务分析"
+          ],
+          "start_page": 46,
+          "end_page": 46,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0223",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "（三）金融市场多点突破，持续丰富创利增长点"
+          ],
+          "start_page": 50,
+          "end_page": 50,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        }
+      ],
+      "unread_or_deferred": [
+        "行业背景、发展战略与核心竞争力：属于背景或概括性内容，对理解公司当期业务与收入结构的边际信息低于已选经营和收入子节。",
+        "公司治理、党建、荣誉、董事监事高管、利润分配、股份与债券情况：与公司经营活动、产品服务和收入来源关系较弱。",
+        "重要事项及财务报告附注明细、分部报告：在已有营业收入、利息净收入、非利息净收入和主营业务分析的情况下，暂不扩读附注以满足核心阅读范围。",
+        "物理页21布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页22布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页24布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页25布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页26布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页46布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页50布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      ],
+      "selection_rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。",
+      "stop_reason": "已选足8个高相关子节，能够回答公司做什么、如何经营、收入来源与主要业务结构、资金资源和金融市场业务变化等核心问题；继续阅读将主要进入治理、行业背景或财务报表附注明细，超出当前公司经营与收入分析所需范围。",
+      "transcription_version": "shared-pdf-layout-with-native-fallback.structured-notes.v3"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "bs-f1",
+            "text": "公司于上海证券交易所主板上市，立足江苏、服务辐射长三角及北京地区；经营范围覆盖吸收公众存款、发放短中长期贷款、国内外结算、票据承兑与贴现、金融债券发行、政府债券代理发行兑付承销、同业拆借、外汇买卖、银行卡、信用证与担保、代理收付款及代理保险、保管箱等业务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "bs-n1",
+            "text": "公司为商业银行，主营业务主要包括公司银行业务、个人银行业务、资金业务和其他业务；报告期内经营模式、主营业务未发生重大变化，也不存在对利润产生重大影响的其他经营活动。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未读取完整业务分部报告和附注明细，业务分部收入与利润的完整拆分未覆盖。"
+        ]
+      },
+      "products_services": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "ps-f1",
+            "text": "金融市场自营业务涉及债券交易、贵金属交易、黄金询价做市、积存金夜盘、对公黄金租赁、柜台债券及金融债销售；资产托管业务覆盖公募基金、理财子公司、信托及保险客户；南银理财经营“珠联璧合”品牌及“瑞”系列产品。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "ps-n1",
+            "text": "公司面向公司、个人和同业客户提供存贷款、结算、票据、债券投资、外汇、银行卡、担保、代理收付、保险代理、保管箱及公募基金销售等银行产品与服务；金融市场板块还开展自营交易、资产托管和理财业务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取全部产品子类、各产品收入和客户明细。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "rv-f1",
+            "text": "报告期内公司实现营业收入555.42亿元，其中利息净收入349.02亿元、占比62.84%，非利息净收入206.40亿元、占比37.16%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入",
+                "raw_value": "555.42",
+                "value": "555.42",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "利息净收入",
+                "raw_value": "349.02",
+                "value": "349.02",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "利息净收入占营业收入比重",
+                "raw_value": "62.84",
+                "value": "62.84",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "非利息净收入",
+                "raw_value": "206.40",
+                "value": "206.40",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "非利息净收入占营业收入比重",
+                "raw_value": "37.16",
+                "value": "37.16",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rv-f2",
+            "text": "营业收入按业务类型划分，发放贷款和垫款利息收入占比最高，资金业务和其他项目收入次之，手续费及佣金收入也占一定比重，另有存放中央银行等利息收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [
+              {
+                "name": "发放贷款和垫款利息收入占比",
+                "raw_value": "56.68",
+                "value": "56.68",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "资金业务利息收入占比",
+                "raw_value": "20.33",
+                "value": "20.33",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "其他项目收入占比",
+                "raw_value": "15.00",
+                "value": "15.00",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "手续费及佣金收入占比",
+                "raw_value": "5.37",
+                "value": "5.37",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "存放中央银行利息收入占比",
+                "raw_value": "1.39",
+                "value": "1.39",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rv-f3",
+            "text": "非利息净收入构成中，投资收益是主要来源，公允价值变动收益为负值。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "投资收益占非利息净收入比重",
+                "raw_value": "88.90",
+                "value": "88.90",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "公允价值变动收益占非利息净收入比重",
+                "raw_value": "-12.17",
+                "value": "-12.17",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "rv-n1",
+            "text": "公司主要依靠生息资产获取利息净收入，同时通过手续费及佣金、投资收益、公允价值变动、汇兑、其他业务及资产处置等获取非利息收入，形成利息收入与非利息收入并重的收入结构。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004",
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取按业务分部完整列示的营业收入、利息净收入和非利息净收入；地区收入包含子公司，与业务类型口径不完全等同。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "sc-f1",
+            "text": "2025年末，公司资产总额30,218.20亿元，贷款总额14,243.56亿元，存款总额16,707.89亿元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年末",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [
+              {
+                "name": "资产总额",
+                "raw_value": "30,218.20",
+                "value": "30218.20",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "贷款总额",
+                "raw_value": "14,243.56",
+                "value": "14243.56",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "存款总额",
+                "raw_value": "16,707.89",
+                "value": "16707.89",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "sc-f2",
+            "text": "营业收入按地区分布，江苏地区营业收入51,504,809千元、占比92.73%，其他地区4,037,107千元、占比7.27%。",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [
+              {
+                "name": "江苏地区营业收入",
+                "raw_value": "51,504,809",
+                "value": "51504809",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部"
+              },
+              {
+                "name": "江苏地区营业收入占比",
+                "raw_value": "92.73",
+                "value": "92.73",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部"
+              },
+              {
+                "name": "其他地区营业收入",
+                "raw_value": "4,037,107",
+                "value": "4037107",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部"
+              },
+              {
+                "name": "其他地区营业收入占比",
+                "raw_value": "7.27",
+                "value": "7.27",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部"
+              }
+            ],
+            "uncertainty_reason": "地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部"
+          },
+          {
+            "fact_id": "sc-n1",
+            "text": "公司规模稳健增长，资产、贷款和存款均较上年末增加；收入结构以利息净收入为主、非利息净收入为辅，地区上以江苏地区为主。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0002",
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未读取分部报告附注，无法补充按产品、客户或更细地区的规模与收入拆分；地区收入含子公司。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "op-f1",
+            "text": "2025年生息资产平均余额2,418,436,360千元、平均利率3.59%；付息负债平均余额2,610,235,979千元、平均利率1.99%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [
+              {
+                "name": "生息资产平均余额",
+                "raw_value": "2,418,436,360",
+                "value": "2418436360",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "生息资产平均利率",
+                "raw_value": "3.59",
+                "value": "3.59",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "付息负债平均余额",
+                "raw_value": "2,610,235,979",
+                "value": "2610235979",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "付息负债平均利率",
+                "raw_value": "1.99",
+                "value": "1.99",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "op-n1",
+            "text": "作为商业银行，公司经营投入主要是存款、同业负债、向中央银行借款、已发行债券等资金来源，资金运用包括贷款、债券投资、存放同业、买入返售和拆放同业；服务渠道包括营业网点和数字平台。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005",
+              "source-0007",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未读取附注，未覆盖全部资产负债明细、租赁负债和资金成本拆解。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "cc-f1",
+            "text": "截至报告期末，公司营业网点总数289家；普惠型小微企业贷款余额1,578.55亿元、增幅17.46%，贷款户数52,253户。",
+            "subject_scope": "unclear",
+            "period": "2025年末",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [
+              {
+                "name": "营业网点总数",
+                "raw_value": "289",
+                "value": "289",
+                "unit": "家",
+                "source_unit": "家",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "普惠型小微企业贷款余额",
+                "raw_value": "1,578.55",
+                "value": "1578.55",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "普惠型小微企业贷款余额较上年末增幅",
+                "raw_value": "17.46",
+                "value": "17.46",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "普惠型小微企业贷款户数",
+                "raw_value": "52,253",
+                "value": "52253",
+                "unit": "户",
+                "source_unit": "户",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": "事实同时包含公司整体营业网点与普惠型小微企业贷款业务，无法用单一主体范围表示"
+          },
+          {
+            "fact_id": "cc-f2",
+            "text": "截至报告期末，对公贷款余额10,892.89亿元，对公存款余额10,730.93亿元。",
+            "subject_scope": "business_segment",
+            "period": "2025年末",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [
+              {
+                "name": "对公贷款余额",
+                "raw_value": "10,892.89",
+                "value": "10892.89",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "对公存款余额",
+                "raw_value": "10,730.93",
+                "value": "10730.93",
+                "unit": "亿元",
+                "source_unit": "亿元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "cc-f3",
+            "text": "金融市场板块境内已准入同业客户超3,300户，产品合作总数608个。",
+            "subject_scope": "business_segment",
+            "period": "2025年末",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "metrics": [
+              {
+                "name": "境内已准入同业客户数",
+                "raw_value": "超3,300",
+                "value": "3300",
+                "unit": "户",
+                "source_unit": "户",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "greater_than",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "同业产品合作总数",
+                "raw_value": "608",
+                "value": "608",
+                "unit": "个",
+                "source_unit": "个",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "cc-n1",
+            "text": "公司立足江苏，服务辐射长三角及北京地区；客户覆盖公司客户、个人客户、同业客户、小微客户、机构客户及理财客户等，渠道包括营业网点、对客服务平台和线上数字化平台。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0007",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取客户集中度、前五大客户、按行业或地区的客户结构及全部渠道收入贡献。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "od-f1",
+            "text": "报告期内，信贷资源向绿色金融、科技金融、普惠小微等重点领域倾斜，相关贷款余额较上年末增幅分别为30.08%、19.49%、17.46%；普惠型小微企业贷款加权平均利率为3.21%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [
+              {
+                "name": "绿色金融贷款余额较上年末增幅",
+                "raw_value": "30.08",
+                "value": "30.08",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "科技金融贷款余额较上年末增幅",
+                "raw_value": "19.49",
+                "value": "19.49",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "普惠小微贷款余额较上年末增幅",
+                "raw_value": "17.46",
+                "value": "17.46",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "普惠型小微企业贷款加权平均利率",
+                "raw_value": "3.21",
+                "value": "3.21",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "od-f2",
+            "text": "资产托管业务总规模3.90万亿元，较年初增幅14.37%。",
+            "subject_scope": "business_segment",
+            "period": "2025年末",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "metrics": [
+              {
+                "name": "资产托管业务总规模",
+                "raw_value": "3.90",
+                "value": "3.90",
+                "unit": "万亿元",
+                "source_unit": "万亿元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "资产托管业务总规模较年初增幅",
+                "raw_value": "14.37",
+                "value": "14.37",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "od-f3",
+            "text": "南银理财落地代销合作机构146家。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "metrics": [
+              {
+                "name": "南银理财代销合作机构数",
+                "raw_value": "146",
+                "value": "146",
+                "unit": "家",
+                "source_unit": "家",
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "od-n1",
+            "text": "报告期经营受区域经济、战略规划落地、重点领域信贷投放和金融市场波动共同影响；公司推动信贷资源向绿色金融、科技金融、普惠小微倾斜，金融市场板块通过自营交易、托管和理财等多元业务增收。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取绿色、科技、普惠贷款的具体余额、成本收入比及行业统计；未来计划和行业背景未作为当前公司事实使用。"
+        ]
+      },
+      "material_changes": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "mc-f1",
+            "text": "报告期内，利息净收入占营业收入比重同比上升9.88个百分点；非利息净收入同比下降12.71%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "利息净收入占营业收入比重同比上升幅度",
+                "raw_value": "9.88",
+                "value": "9.88",
+                "unit": "百分点",
+                "source_unit": "百分点",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "非利息净收入同比增减",
+                "raw_value": "-12.71",
+                "value": "-12.71",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "mc-f2",
+            "text": "金融市场板块增设贵金属业务部，落地贵金属期货和境外贵金属业务，上线积存金夜盘交易，推动对公黄金租赁业务落地开办。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "mc-n1",
+            "text": "报告期内公司经营模式、主营业务未发生重大变化，也不存在对利润产生重大影响的其他经营活动；业务变化主要体现在规模增长、收入结构变动和金融市场业务拓展。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002",
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取完整事件时间表及各项新业务对收入利润的量化影响；经营模式未发生重大变化的判断来自报告原文。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第三节  主要会计数据和财务指标",
+          "二、 公司从事主要业务、经营模式情况"
+        ],
+        "physical_pages": [
+          21
+        ],
+        "source_spans": [
+          {
+            "page": 21,
+            "start": 254,
+            "end": 759,
+            "quote": "二、 公司从事主要业务、经营模式情况\r\n南京银行是国内较早在上海证券交易所主板上市的商业银行。公司立足江苏，服务辐射长三角及北京地区，经过30\r\n年的经营发展，成长为一家公司治理科学、经营稳健、特色鲜明、质量优良、综合实力突出的商业银行。公司在\r\n经金融监管部门批准的经营范围内开展各项业务活动，主营业务主要包括公司银行业务、个人银行业务、资金业务\r\n和其他业务等。\r\n经营范围包括 ：吸收公众存款 ；发放短期、中期、和长期贷款 ；办理国内外结算 ；办理票据承兑与贴现 ；发行金融\r\n债券 ；代理发行、代理兑付、承销政府债券 ；买卖政府债券、金融债券 ；从事同业拆借 ；买卖、代理买卖外汇 ；从\r\n事银行卡业务 ；提供信用证服务及担保 ；代理收付款项及代理保险业务 ；提供保管箱服务 ；经中国银行业监督管理\r\n委员会批准的其它业务。（依法须经批准的项目，经相关部门批准后方可开展经营活动）\r\n许可项目 ：公募证券投资基金销售（依法须经批准的项目，经相关部门批准后方可开展经营活动，具体经营项目以\r\n审批结果为准）\r\n报告期内，公司经营模式、主营业务未发生重大变化，也不存在对利润产生重大影响的其他经营活动。\r\n"
+          }
+        ],
+        "table_context": "物理页21布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "四、 报告期公司经营情况综述"
+        ],
+        "physical_pages": [
+          22
+        ],
+        "source_spans": [
+          {
+            "page": 22,
+            "start": 1086,
+            "end": 1476,
+            "quote": "四、 报告期公司经营情况综述\r\n2025年是“十四五”规划收官之年，也是公司高质量发展的攻坚之年。公司牢牢把握金融工作的政治性、人民性，\r\n与区域经济发展同频共振，加快推动新五年战略规划落地实施，聚焦重点领域全面深化改革，不断激发新的发展活\r\n力动能，实现了规模、效益和质量的均衡协调发展，取得了稳中有进、向优向好的经营业绩，高质量发展成色更\r\n加彰显。\r\n经营规模稳健增长。2025年末，公司资产总额30,218.20亿元，较上年末增加4,304.20亿元，增幅16.61% ；贷\r\n款总额14,243.56亿元，较上年末增加1,679.58亿元，增幅13.37% ；负债总额为28,115.15亿元，较上年末增加\r\n4,120.72亿元，增幅17.17% ；存款总额16,707.89亿元，较上年末增加1,746.17亿元，增幅11.67%。\r\n20 南京银行股份有限公司\r\n"
+          }
+        ],
+        "table_context": "物理页22布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "1. 营业收入"
+        ],
+        "physical_pages": [
+          24
+        ],
+        "source_spans": [
+          {
+            "page": 24,
+            "start": 0,
+            "end": 910,
+            "quote": "1. 营业收入\r\n报告期内，公司实现营业收入555.42亿元，其中，利息净收入349.02亿元，在营业收入中占比62.84% ，同\r\n比上升9.88个百分点 ；非利息净收入206.40亿元，在营业收入中占比37.16% ，同比下降9.88个百分点。\r\n(1) 营业收入按业务类型划分的收入情况\r\n单位 ：人民币千元\r\n业务种类 2025年 2024年 数额同比增长\r\n(%)\r\n变动超过20%的项目\r\n金额 占比(%) 金额 占比(%) 原因说明\r\n发放贷款和垫款利息收入 61,824,061 56.68 58,109,159 55.02 6.39 –\r\n拆出资金利息收入 894,568 0.82 1,009,090 0.96 -11.35 –\r\n存放中央银行利息收入 1,511,990 1.39 1,486,706 1.41 1.70 –\r\n存放同业款项利息收入 445,688 0.41 361,712 0.34 23.22 存放同业款项收入增加\r\n资金业务利息收入 22,174,770 20.33 18,567,549 17.58 19.43 –\r\n其中 ：债券投资利息收入 21,041,527 19.29 16,265,010 15.40 29.37 债券投资收入增加\r\n其他利息收入 66 0.00 74 0.00 -10.81 –\r\n手续费及佣金收入 5,861,541 5.37 5,028,817 4.76 16.56 –\r\n其他项目收入 16,357,784 15.00 21,053,790 19.93 -22.30 公允价值变动收益减少\r\n(2) 营业收入按地区分布情况\r\n单位 ：人民币千元\r\n地区 营业收入 占比\r\n(%)\r\n营业利润 占比\r\n(%)\r\n江苏地区 51,504,809 92.73 24,307,870 92.99\r\n其他地区 4,037,107 7.27 1,832,358 7.01\r\n合计 55,541,916 100.00 26,140,228 100.00\r\n注： 营业收入按地区分布情况包含归属于该地区的子公司的营业收入。\r\n22 南京银行股份有限公司\r\n"
+          }
+        ],
+        "table_context": "物理页24布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "2. 利息净收入"
+        ],
+        "physical_pages": [
+          25
+        ],
+        "source_spans": [
+          {
+            "page": 25,
+            "start": 0,
+            "end": 1372,
+            "quote": "2. 利息净收入\r\n报告期内，公司利息净收入349.02亿元，较去年增加82.75亿元，同比增长31.08%。\r\n(1) 利息收入\r\n报告期内，利息收入868.51亿元，同比增长9.20%。发放贷款和垫款利息收入618.24亿元，同比增长\r\n6.39% ，其中公司贷款和垫款利息收入385.65亿元，同比增长6.12% ；个人贷款利息收入206.44亿元，\r\n同比增长6.47%。债券投资利息收入210.42亿元，同比增长29.37%。\r\n单位 ：人民币千元\r\n项目\r\n2025年 2024年\r\n同比增减\r\n(%)\r\n金额 占比\r\n(%)\r\n金额 占比\r\n(%)\r\n发放贷款和垫款 61,824,061 71.18 58,109,159 73.06 6.39\r\n其中 ：公司贷款和垫款 38,565,123 44.40 36,340,100 45.69 6.12\r\n个人贷款 20,644,165 23.77 19,389,891 24.38 6.47\r\n票据贴现 1,663,308 1.91 1,840,827 2.31 -9.64\r\n贸易融资 951,465 1.10 538,341 0.68 76.74\r\n存放同业款项 445,688 0.51 361,712 0.45 23.22\r\n存放中央银行 1,511,990 1.74 1,486,706 1.87 1.70\r\n拆出资金 894,568 1.03 1,009,090 1.27 -11.35\r\n买入返售金融资产 771,090 0.89 935,686 1.18 -17.59\r\n债券投资 21,041,527 24.23 16,265,010 20.45 29.37\r\n信托及资管计划 362,153 0.42 1,366,853 1.72 -73.50\r\n其他 66 0.00 74 0.00 -10.81\r\n合计 86,851,143 100.00 79,534,290 100.00 9.20\r\n(2) 利息支出\r\n报告期内，利息支出519.49亿元，同比下降1.81% ，其中 ：吸收存款利息支出315.76亿元，同比下降\r\n2.83% ，应付债券利息支出91.50亿元，同比下降4.08%。\r\n单位 ：人民币千元\r\n项目\r\n2025年 2024年\r\n同比增减\r\n(%)\r\n金额 占比\r\n(%)\r\n金额 占比\r\n(%)\r\n同业及其他金融机构存放款\r\n项 5,010,849 9.65 4,399,141 8.31 13.91\r\n向中央银行借款 3,195,681 6.15 3,646,000 6.89 -12.35\r\n拆入资金 1,659,123 3.19 1,889,099 3.57 -12.17\r\n吸收存款 31,575,996 60.78 32,494,254 61.42 -2.83\r\n卖出回购金融资产款 1,326,442 2.55 901,426 1.70 47.15\r\n应付债券 9,150,181 17.62 9,538,942 18.03 -4.08\r\n其他 31,020 0.06 38,745 0.07 -19.94\r\n合计 51,949,292 100.00 52,907,607 100.00 -1.81\r\n二零二五年度报告 23\r\n"
+          }
+        ],
+        "table_context": "物理页25布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "3. 生息资产、付息负债平均余额与平均利率情况"
+        ],
+        "physical_pages": [
+          26
+        ],
+        "source_spans": [
+          {
+            "page": 26,
+            "start": 0,
+            "end": 611,
+            "quote": "3. 生息资产、付息负债平均余额与平均利率情况\r\n单位 ：人民币千元\r\n2025年\r\n类别 平均余额 平均利率(%)\r\n生息资产 ： 2,418,436,360 3.59\r\n贷款 1,381,214,854 4.48\r\n其中 ：\r\n按贷款类型\r\n企业贷款 1,050,659,206 3.92\r\n零售贷款 330,555,648 6.25\r\n存放中央银行款项 108,752,908 1.39\r\n存放同业 37,464,812 1.19\r\n债券投资 807,396,960 2.65\r\n买入返售 48,316,653 1.60\r\n拆放同业 35,290,173 2.53\r\n付息负债 ： 2,610,235,979 1.99\r\n存款 1,641,998,365 2.04\r\n其中 ：\r\n按存款类型\r\n企业活期存款 300,926,016 0.44\r\n企业定期存款 788,735,072 2.33\r\n储蓄活期存款 51,335,340 0.06\r\n储蓄定期存款 501,001,937 2.74\r\n同业拆入 70,765,661 2.34\r\n已发行债券 453,933,277 2.02\r\n同业存放 192,663,679 1.61\r\n向中央银行借款 162,868,135 1.96\r\n卖出回购 86,952,660 1.53\r\n租赁负债 1,054,202 2.94\r\n注： 1. 已发行债券含发行的同业存单 ；\r\n "
+          }
+        ],
+        "table_context": "物理页26布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "4. 非利息净收入"
+        ],
+        "physical_pages": [
+          26
+        ],
+        "source_spans": [
+          {
+            "page": 26,
+            "start": 644,
+            "end": 1237,
+            "quote": "4. 非利息净收入\r\n报告期内，公司非利息净收入206.40亿元，较去年减少30.06亿元，同比下降12.71%。\r\n单位 ：人民币千元\r\n项目\r\n2025年 2024年\r\n同比增减\r\n(%)\r\n金额 占比\r\n(%)\r\n金额 占比\r\n(%)\r\n手续费及佣金净收入 4,282,281 20.75 2,592,597 10.96 65.17\r\n其中 ：手续费及佣金收入 5,861,541 28.40 5,028,817 21.27 16.56\r\n手续费及佣金支出 -1,579,260 -7.65 -2,436,220 -10.30 -35.18\r\n投资收益 18,348,667 88.90 13,617,837 57.59 34.74\r\n公允价值变动收益 -2,511,755 -12.17 7,376,521 31.20 -134.05\r\n汇兑收益 68,145 0.33 -596,026 -2.52 111.43\r\n其他业务收入 180,892 0.88 283,455 1.20 -36.18\r\n其他收益 215,804 1.04 371,937 1.57 -41.98\r\n资产处置收益 56,031 0.27 66 0.00 84,795.45\r\n合计 20,640,065 100.00 23,646,387 100.00 -12.71\r\n24 南京银行股份有限公司\r\n"
+          }
+        ],
+        "table_context": "物理页26布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "六、 报告期主营业务分析"
+        ],
+        "physical_pages": [
+          46
+        ],
+        "source_spans": [
+          {
+            "page": 46,
+            "start": 0,
+            "end": 1431,
+            "quote": "六、 报告期主营业务分析\r\n2025年，面对复杂多变的形势，公司上下坚决贯彻落实国家、上级党委政府和各级监管部门的决策部署，坚持稳\r\n中求进、以进促稳，加快战略规划落地执行，深化重点领域改革，高质量发展迈出更加坚实步伐。\r\n（ 一 ）公 司 金 融 强 化 协 同 ， 资 源 持 续 向 实 体 倾 斜\r\n报告期内，公司金融领域紧扣高质量发展主线，以新一轮组织架构改革为长效支撑，提升专业能力、强化协同效\r\n能、夯实服务根基，全面增强对区域经济发展的服务精准度与适配性。截至报告期末，对公贷款余额10,892.89亿\r\n元，较上年末增加1,530.85亿元，增幅16.35% ；对公存款余额10,730.93亿元，较上年末增长537.24亿元，增幅\r\n5.27%。报告期内，信贷资源持续向绿色金融、科技金融、普惠小微等重点领域倾斜，贷款余额较上年末增幅分\r\n别为30.08%、19.49%、17.46%。\r\n1.立足本源，精准服务实体经济。围绕产业化、数字化、生态化三维发力，持续完善高效赋能的实体经济服务体\r\n系。一是产业化推进行业金融。立足区域经济特色与产业禀赋，聚焦传统产业升级、新兴产业壮大、未来产业培\r\n育，严选十大重点产业赛道，不断迭代优化具有行业特征的全周期、全链条金融服务方案。二是数字化升级普惠金\r\n融。紧扣场景，持续完善普惠金融专业化经营体系，扎实落实小微企业融资协调机制，纵深推进科技赋能与场景\r\n生态共建，实现普惠金融更广覆盖、更优质效。报告期末“鑫e小微”系列产品累计触客超24万户。三是生态化服务\r\n区域金融。积极构建“金融+非金融”一体化综合服务生态，报告期内“智享+”对客服务平台实现全功能上线，企业\r\n智慧管家、对客权益平台、网银及鑫公司智能升级等四大数字化平台建设全面启动，在做优做强传统金融服务基础\r\n上，进一步延伸服务边界、丰富服务内涵。\r\n截至报告期末，公司营业网点总数达289家，小微金融服务覆盖面进一步扩大。监管全口径小微贷款余额3,517.99\r\n亿元，贷款户数56,385户。普惠型小微企业贷款余额1,578.55亿元，较上年末增长234.68亿元，增幅17.46% ，高\r\n于全行贷款平均增幅3.46个百分点。贷款户数52,253户，较上年末增长6,602户，实现金监局普惠型小微企业贷款\r\n余额增速不低于全行各项贷款增速目标。报告期内普惠型小微企业贷款加权平均利率为3.21% ，较2024年下降0.45\r\n个百分点。\r\n2.专业深耕，精进客户经营体系。立足自身资源禀赋与区域发展优势，持续优化服务体系，致力成为中小企业的\r\n主办银行、大型企业的特色服务银行。基础客户方面，优化迭代客户分层分类与权益体系建设，依托“获活提留\r\n访”“客户倍增”“鑫实体”等专项行动扩客增量，对公客户覆盖面持续拓宽，报告期末对公价值客户数较上年末增长\r\n19.04%。战略客户方面，系统重塑综合化经营体系，打造专属服务模式，以综合化经营、定制化服务为主线，\r\n创新整合“六大工作机制”与“四大支撑体系”，优化完善战略客户定制专属方案，确保服务始终贴近客户的发展与需\r\n求，与战略客户实现双向价值创造。机构客户方面，聚焦核心政务场景，加快重点业务资格突破，升级扩容“鑫e\r\n政务”全系产品，创新推出“军创平台”等民生场景解决方案，依托“政务+金融+产业”融合模式，协力构建数智政务\r\n新生态。\r\n44 南京银行股份有限公司\r\n"
+          }
+        ],
+        "table_context": "物理页46布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "（三）金融市场多点突破，持续丰富创利增长点"
+        ],
+        "physical_pages": [
+          50
+        ],
+        "source_spans": [
+          {
+            "page": 50,
+            "start": 0,
+            "end": 1590,
+            "quote": "（三）金融市场多点突破，持续丰富创利增长点\r\n2025年，国内外形势复杂多变，宏观政策加大逆周期和跨周期调节力度，债券市场面临调整压力。在此背景下，\r\n金融市场板块紧紧围绕新五年战略规划“多元创利、协同赋能、品牌引领”价值主张，坚持精益经营、深挖客群价\r\n值、强化协同赋能、夯实管理基础，为公司高质量发展提供了有力支撑，市场影响力和品牌形象也进一步提升。\r\n1. 自营业务多措并举增收，多元驱动深化经营布局\r\n报告期内，公司自营业务积极研判、有效把握市场波动节奏。精耕细作做厚做宽收益，同业业务前瞻性压降\r\n交易类占比，推进配置型策略落地，通过资产精细化管理和摆布，夯实盈利根基 ；债券交易精准施策，根据\r\n市场变化积极进行品种轮动 ；以流动性安全为首要原则，精准做好头寸匡算及流动性平盘，多方式、多渠道灵\r\n活吸收同业负债，实现量价兼优。不断丰富贵金属交易品种和策略，增设贵金属业务部，落地贵金属期货和\r\n境外贵金属业务。获得上海黄金交易所银行间黄金询价做市商候选机构资格，提升黄金询价做市力度。上线\r\n积存金夜盘交易，推动对公黄金租赁业务落地开办，并首次被评选为上海黄金交易所年度优秀特别会员。着\r\n力推动柜台债券业务发展，积极探索新品种新客群，落地多笔首单创新业务。有序推进金融债销售，夯实公\r\n司资本实力。再获银行间外汇市场做市商资格，积极履行本外币做市商和利率债承销商义务，获得外汇交易\r\n中心“浮息债活跃做市商”“债券借贷X-Lending活跃机构”“标债远期活跃机构”以及“政策性银行金融债优秀承销\r\n商”等多项荣誉。深化同业客群价值挖掘，大力推进“1234”同业客户综合营销体系建设，实现客群经营从扩面\r\n增量向提质增效转型。截至报告期末，境内已准入同业客户超3,300户，产品合作总数达608个。\r\n2. 资产托管业务稳健发展，多元服务效能持续提升\r\n报告期内，资产托管业务以客户为中心，积极把握市场机遇，通过深化内部协同与业务布局，激发创新动\r\n能，推动业务规模与服务质效同步提升，市场竞争力进一步增强。重点业务实现多维突破，公募基金持续深\r\n化与头部客户的经营，产品创新与策略布局能力不断增强 ；成功开拓他行理财子公司托管合作 ；落地信托首单\r\n司库创新业务 ；实现多家保险公司托管白名单，业务结构更趋多元均衡。客户服务生态持续优化，客户覆盖\r\n度与产品丰富度稳步提升，报告期末托管产品数量超1万只，构建覆盖多资产类别服务生态，与头部机构合作\r\n纽带持续增强。风险管控不断夯实，持续完善风控管理体系，提高投资监督及风险把控，增强风险研判与决\r\n策支持能力。科技赋能步伐加快，落地智能核算、智能分拣等应用，推动“业技”深度融合，运营支撑更加高\r\n效。截至报告期末，公司资产托管业务总规模达3.90万亿元，较年初增长0.49万亿元，增幅14.37%。\r\n3. 南银理财业务精准发力，多元产品激活发展动能\r\n报告期内，南银理财紧跟行业发展趋势，精准捕捉市场机遇，经营管理质效持续提升，品牌市场影响力进一\r\n步增强。持续优化产品体系，始终秉持“以客户为中心”的理念，深耕“珠联璧合”理财品牌，精心打造“瑞”系\r\n列产品体系，有效满足投资者日益多元化的财富管理需求。渠道拓展成效显著，落地代销合作机构146家，累\r\n计服务客户约800万户，服务客群覆盖全国主要省份。积极锻造投研能力，推动投研能力转型升级，凭借专业\r\n的投研团队和科学的投资策略，累计24个季度排名普益标准城商系理财机构收益能力第一名，在金牛资产管\r\n理研究中心 · 2025年度理财公司“固收+”投资能力综合排名中，位居城农商行理财子公司第一。品牌影响力稳\r\n步提升，位列IPE“2025全球资管机构500强”榜单第303位，荣获“金牛奖”“金理财”等多项业内荣誉。\r\n48 南京银行股份有限公司\r\n"
+          }
+        ],
+        "table_context": "物理页50布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      }
+    ],
+    "limitations": [
+      "仅依据选定章节和共享原生文本；物理页布局未恢复时未核定表格列关系，未读取财务报表附注、分部报告及未选章节。",
+      "对公、个人、资金业务等分部的完整收入、利润和客户集中度未在所选范围中获取；部分业务规模仅能按报告原文披露的口径列示。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+      "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+      "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-5e74e8f0e3601a3dffbc0f2f:workpaper:sections",
+        "request_hash": "aab497501a3af97af9116c4ce2552708147f434704761c756d05dd920ef2f8c9",
+        "response_hash": "261c37aa3aced688f7d786a08f3386313cea41fa63d64a53b60213e6a5ccc293",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 29265,
+          "output_tokens": 9455,
+          "total_tokens": 38720
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 1017,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0086",
+          "section-0087",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0106",
+          "section-0109",
+          "section-0113",
+          "section-0118",
+          "section-0120",
+          "section-0122",
+          "section-0123",
+          "section-0125",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0182",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0205",
+          "section-0208",
+          "section-0209",
+          "section-0214",
+          "section-0218",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0250",
+          "section-0251",
+          "section-0257",
+          "section-0261",
+          "section-0265",
+          "section-0271",
+          "section-0272",
+          "section-0278",
+          "section-0284",
+          "section-0285",
+          "section-0291",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0544",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0568",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0581",
+          "section-0582",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0600",
+          "section-0601",
+          "section-0602",
+          "section-0603",
+          "section-0604",
+          "section-0605",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0609",
+          "section-0610",
+          "section-0611",
+          "section-0612",
+          "section-0613",
+          "section-0614",
+          "section-0615",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0619",
+          "section-0620",
+          "section-0621",
+          "section-0622",
+          "section-0623",
+          "section-0624",
+          "section-0625",
+          "section-0626",
+          "section-0627",
+          "section-0628",
+          "section-0629",
+          "section-0630",
+          "section-0631",
+          "section-0632",
+          "section-0633",
+          "section-0634",
+          "section-0635",
+          "section-0636",
+          "section-0637",
+          "section-0638",
+          "section-0639",
+          "section-0640",
+          "section-0641",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0653",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0657",
+          "section-0658",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0662",
+          "section-0663",
+          "section-0664",
+          "section-0665",
+          "section-0666",
+          "section-0667",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0671",
+          "section-0672",
+          "section-0673",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0678",
+          "section-0679",
+          "section-0680",
+          "section-0681",
+          "section-0682",
+          "section-0683",
+          "section-0684",
+          "section-0685",
+          "section-0686",
+          "section-0687",
+          "section-0688",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0699",
+          "section-0700",
+          "section-0701",
+          "section-0702",
+          "section-0703",
+          "section-0704",
+          "section-0705",
+          "section-0706",
+          "section-0707",
+          "section-0708",
+          "section-0709",
+          "section-0710",
+          "section-0711",
+          "section-0712",
+          "section-0713",
+          "section-0714",
+          "section-0715",
+          "section-0716",
+          "section-0717",
+          "section-0718",
+          "section-0719",
+          "section-0720",
+          "section-0721",
+          "section-0722",
+          "section-0723",
+          "section-0724",
+          "section-0725",
+          "section-0726",
+          "section-0727",
+          "section-0728",
+          "section-0729",
+          "section-0730",
+          "section-0731",
+          "section-0732",
+          "section-0733",
+          "section-0734",
+          "section-0735",
+          "section-0742",
+          "section-0743",
+          "section-0744",
+          "section-0745",
+          "section-0746",
+          "section-0747",
+          "section-0748",
+          "section-0749",
+          "section-0750",
+          "section-0751",
+          "section-0752",
+          "section-0753",
+          "section-0754",
+          "section-0755",
+          "section-0756",
+          "section-0757",
+          "section-0758",
+          "section-0759",
+          "section-0760",
+          "section-0761",
+          "section-0762",
+          "section-0763",
+          "section-0764",
+          "section-0765",
+          "section-0766",
+          "section-0767",
+          "section-0768",
+          "section-0769",
+          "section-0770",
+          "section-0771",
+          "section-0772",
+          "section-0773",
+          "section-0774",
+          "section-0775",
+          "section-0776",
+          "section-0777",
+          "section-0778",
+          "section-0779",
+          "section-0780",
+          "section-0781",
+          "section-0782",
+          "section-0783",
+          "section-0784",
+          "section-0785",
+          "section-0786",
+          "section-0787",
+          "section-0788",
+          "section-0789",
+          "section-0790",
+          "section-0791",
+          "section-0792",
+          "section-0793",
+          "section-0794",
+          "section-0795",
+          "section-0796",
+          "section-0797",
+          "section-0798",
+          "section-0799",
+          "section-0800",
+          "section-0801",
+          "section-0802",
+          "section-0803",
+          "section-0804",
+          "section-0805",
+          "section-0806",
+          "section-0807",
+          "section-0808",
+          "section-0809",
+          "section-0810",
+          "section-0811",
+          "section-0812",
+          "section-0813",
+          "section-0814",
+          "section-0815",
+          "section-0816",
+          "section-0817",
+          "section-0818",
+          "section-0819",
+          "section-0820",
+          "section-0821",
+          "section-0822",
+          "section-0823",
+          "section-0824",
+          "section-0825",
+          "section-0826",
+          "section-0827",
+          "section-0828",
+          "section-0829",
+          "section-0830",
+          "section-0831",
+          "section-0832",
+          "section-0833",
+          "section-0834",
+          "section-0835",
+          "section-0836",
+          "section-0840",
+          "section-0841",
+          "section-0843",
+          "section-0844",
+          "section-0847",
+          "section-0848",
+          "section-0854",
+          "section-0855",
+          "section-0856",
+          "section-0857",
+          "section-0858",
+          "section-0859",
+          "section-0860",
+          "section-0861",
+          "section-0862",
+          "section-0865",
+          "section-0866",
+          "section-0867",
+          "section-0868",
+          "section-0869",
+          "section-0875",
+          "section-0876",
+          "section-0877",
+          "section-0878",
+          "section-0879",
+          "section-0880",
+          "section-0881",
+          "section-0882",
+          "section-0887",
+          "section-0888",
+          "section-0889",
+          "section-0891",
+          "section-0892",
+          "section-0894",
+          "section-0895",
+          "section-0896",
+          "section-0897",
+          "section-0898",
+          "section-0899",
+          "section-0901",
+          "section-0902",
+          "section-0904",
+          "section-0905",
+          "section-0906",
+          "section-0907",
+          "section-0908",
+          "section-0909",
+          "section-0910",
+          "section-0911",
+          "section-0912",
+          "section-0913",
+          "section-0914",
+          "section-0915",
+          "section-0917",
+          "section-0918",
+          "section-0921",
+          "section-0922",
+          "section-0925",
+          "section-0926",
+          "section-0928",
+          "section-0929",
+          "section-0930",
+          "section-0931",
+          "section-0932",
+          "section-0933",
+          "section-0934",
+          "section-0935",
+          "section-0936",
+          "section-0937",
+          "section-0938",
+          "section-0939",
+          "section-0940",
+          "section-0941",
+          "section-0942",
+          "section-0943",
+          "section-0944",
+          "section-0945",
+          "section-0946",
+          "section-0947",
+          "section-0948",
+          "section-0949",
+          "section-0950",
+          "section-0951",
+          "section-0952",
+          "section-0953",
+          "section-0956",
+          "section-0957",
+          "section-0959",
+          "section-0960",
+          "section-0963",
+          "section-0964",
+          "section-0965",
+          "section-0966",
+          "section-0967",
+          "section-0968",
+          "section-0969",
+          "section-0970",
+          "section-0971",
+          "section-0972",
+          "section-0973",
+          "section-0974",
+          "section-0976",
+          "section-0977",
+          "section-0981",
+          "section-0982",
+          "section-0983",
+          "section-0984",
+          "section-0985",
+          "section-0986",
+          "section-0987",
+          "section-0988",
+          "section-0989",
+          "section-0990",
+          "section-0991",
+          "section-0992",
+          "section-0993",
+          "section-0996",
+          "section-0997",
+          "section-0998",
+          "section-1000",
+          "section-1001",
+          "section-1003",
+          "section-1004",
+          "section-1006",
+          "section-1007",
+          "section-1010",
+          "section-1011",
+          "section-1014",
+          "section-1015",
+          "section-1018",
+          "section-1019",
+          "section-1020",
+          "section-1021",
+          "section-1022",
+          "section-1023",
+          "section-1024",
+          "section-1025",
+          "section-1026",
+          "section-1027",
+          "section-1028",
+          "section-1029",
+          "section-1030",
+          "section-1031",
+          "section-1032",
+          "section-1033",
+          "section-1034",
+          "section-1035",
+          "section-1036",
+          "section-1037",
+          "section-1038",
+          "section-1039",
+          "section-1040",
+          "section-1041",
+          "section-1042",
+          "section-1045",
+          "section-1046",
+          "section-1048",
+          "section-1049",
+          "section-1050",
+          "section-1051",
+          "section-1052",
+          "section-1053",
+          "section-1056",
+          "section-1057",
+          "section-1059",
+          "section-1060",
+          "section-1062",
+          "section-1063",
+          "section-1064",
+          "section-1065",
+          "section-1066",
+          "section-1067",
+          "section-1068",
+          "section-1069",
+          "section-1070",
+          "section-1071",
+          "section-1072",
+          "section-1073",
+          "section-1074",
+          "section-1075",
+          "section-1076",
+          "section-1077",
+          "section-1078",
+          "section-1079",
+          "section-1080",
+          "section-1081",
+          "section-1082",
+          "section-1083",
+          "section-1084",
+          "section-1085",
+          "section-1087",
+          "section-1088",
+          "section-1093",
+          "section-1094",
+          "section-1099",
+          "section-1100",
+          "section-1104",
+          "section-1105",
+          "section-1110",
+          "section-1111",
+          "section-1116",
+          "section-1117",
+          "section-1122",
+          "section-1123",
+          "section-1129",
+          "section-1130",
+          "section-1135",
+          "section-1136",
+          "section-1139",
+          "section-1140",
+          "section-1141",
+          "section-1142",
+          "section-1144",
+          "section-1145",
+          "section-1148",
+          "section-1149",
+          "section-1151",
+          "section-1152",
+          "section-1154",
+          "section-1155",
+          "section-1157",
+          "section-1158",
+          "section-1160",
+          "section-1161",
+          "section-1163",
+          "section-1164",
+          "section-1166",
+          "section-1167",
+          "section-1170",
+          "section-1171",
+          "section-1173",
+          "section-1174",
+          "section-1175",
+          "section-1178",
+          "section-1179",
+          "section-1181",
+          "section-1182",
+          "section-1184",
+          "section-1185",
+          "section-1188",
+          "section-1189",
+          "section-1191",
+          "section-1192",
+          "section-1194",
+          "section-1195",
+          "section-1199",
+          "section-1200",
+          "section-1201",
+          "section-1202",
+          "section-1203",
+          "section-1204",
+          "section-1206",
+          "section-1207",
+          "section-1208",
+          "section-1209",
+          "section-1210",
+          "section-1211",
+          "section-1212",
+          "section-1213",
+          "section-1214",
+          "section-1215",
+          "section-1216",
+          "section-1217",
+          "section-1218",
+          "section-1219",
+          "section-1221",
+          "section-1222",
+          "section-1225",
+          "section-1226",
+          "section-1228",
+          "section-1229",
+          "section-1231",
+          "section-1232",
+          "section-1233",
+          "section-1234",
+          "section-1235",
+          "section-1236",
+          "section-1237",
+          "section-1238"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-5e74e8f0e3601a3dffbc0f2f:workpaper:extract",
+        "request_hash": "545c9bfeb1d00b66fe2228e98f59bd32b40705267400e00658b25f7dd73ae1e6",
+        "response_hash": "713535b7e26da89d729af98a6442ecf01587906d4f41488e6fe729c7f31a5efb",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 12234,
+          "output_tokens": 28330,
+          "total_tokens": 40564
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0073",
+          "section-0078",
+          "section-0083",
+          "section-0087",
+          "section-0091",
+          "section-0093",
+          "section-0192",
+          "section-0223"
+        ],
+        "physical_pages": [
+          21,
+          22,
+          24,
+          25,
+          26,
+          46,
+          50
+        ]
+      }
+    },
+    "quality_review": null,
+    "standardization_notes": []
+  },
+  "workpaper_packet": {
+    "report": {
+      "instrument_id": "601009.SH",
+      "report_id": "asset_da7a1c78af37568d16062fb2433708b3",
+      "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0073",
+          "section_path": [
+            "第三节  主要会计数据和财务指标",
+            "二、 公司从事主要业务、经营模式情况"
+          ],
+          "start_page": 21,
+          "end_page": 21,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0078",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "四、 报告期公司经营情况综述"
+          ],
+          "start_page": 22,
+          "end_page": 22,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0083",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "1. 营业收入"
+          ],
+          "start_page": 24,
+          "end_page": 24,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0087",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "2. 利息净收入"
+          ],
+          "start_page": 25,
+          "end_page": 25,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0091",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "3. 生息资产、付息负债平均余额与平均利率情况"
+          ],
+          "start_page": 26,
+          "end_page": 26,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0093",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "4. 非利息净收入"
+          ],
+          "start_page": 26,
+          "end_page": 26,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0192",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "六、 报告期主营业务分析"
+          ],
+          "start_page": 46,
+          "end_page": 46,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        },
+        {
+          "section_id": "section-0223",
+          "section_path": [
+            "第四节  管理层讨论与分析",
+            "（三）金融市场多点突破，持续丰富创利增长点"
+          ],
+          "start_page": 50,
+          "end_page": 50,
+          "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。"
+        }
+      ],
+      "unread_or_deferred": [
+        "行业背景、发展战略与核心竞争力：属于背景或概括性内容，对理解公司当期业务与收入结构的边际信息低于已选经营和收入子节。",
+        "公司治理、党建、荣誉、董事监事高管、利润分配、股份与债券情况：与公司经营活动、产品服务和收入来源关系较弱。",
+        "重要事项及财务报告附注明细、分部报告：在已有营业收入、利息净收入、非利息净收入和主营业务分析的情况下，暂不扩读附注以满足核心阅读范围。",
+        "物理页21布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页22布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页24布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页25布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页26布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页46布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+        "物理页50布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      ],
+      "selection_rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。",
+      "stop_reason": "已选足8个高相关子节，能够回答公司做什么、如何经营、收入来源与主要业务结构、资金资源和金融市场业务变化等核心问题；继续阅读将主要进入治理、行业背景或财务报表附注明细，超出当前公司经营与收入分析所需范围。",
+      "transcription_version": "shared-pdf-layout-with-native-fallback.structured-notes.v3"
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第三节  主要会计数据和财务指标",
+          "二、 公司从事主要业务、经营模式情况"
+        ],
+        "physical_pages": [
+          21
+        ],
+        "source_spans": [
+          {
+            "page": 21,
+            "start": 254,
+            "end": 759,
+            "quote": "二、 公司从事主要业务、经营模式情况\r\n南京银行是国内较早在上海证券交易所主板上市的商业银行。公司立足江苏，服务辐射长三角及北京地区，经过30\r\n年的经营发展，成长为一家公司治理科学、经营稳健、特色鲜明、质量优良、综合实力突出的商业银行。公司在\r\n经金融监管部门批准的经营范围内开展各项业务活动，主营业务主要包括公司银行业务、个人银行业务、资金业务\r\n和其他业务等。\r\n经营范围包括 ：吸收公众存款 ；发放短期、中期、和长期贷款 ；办理国内外结算 ；办理票据承兑与贴现 ；发行金融\r\n债券 ；代理发行、代理兑付、承销政府债券 ；买卖政府债券、金融债券 ；从事同业拆借 ；买卖、代理买卖外汇 ；从\r\n事银行卡业务 ；提供信用证服务及担保 ；代理收付款项及代理保险业务 ；提供保管箱服务 ；经中国银行业监督管理\r\n委员会批准的其它业务。（依法须经批准的项目，经相关部门批准后方可开展经营活动）\r\n许可项目 ：公募证券投资基金销售（依法须经批准的项目，经相关部门批准后方可开展经营活动，具体经营项目以\r\n审批结果为准）\r\n报告期内，公司经营模式、主营业务未发生重大变化，也不存在对利润产生重大影响的其他经营活动。\r\n"
+          }
+        ],
+        "table_context": "物理页21布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "四、 报告期公司经营情况综述"
+        ],
+        "physical_pages": [
+          22
+        ],
+        "source_spans": [
+          {
+            "page": 22,
+            "start": 1086,
+            "end": 1476,
+            "quote": "四、 报告期公司经营情况综述\r\n2025年是“十四五”规划收官之年，也是公司高质量发展的攻坚之年。公司牢牢把握金融工作的政治性、人民性，\r\n与区域经济发展同频共振，加快推动新五年战略规划落地实施，聚焦重点领域全面深化改革，不断激发新的发展活\r\n力动能，实现了规模、效益和质量的均衡协调发展，取得了稳中有进、向优向好的经营业绩，高质量发展成色更\r\n加彰显。\r\n经营规模稳健增长。2025年末，公司资产总额30,218.20亿元，较上年末增加4,304.20亿元，增幅16.61% ；贷\r\n款总额14,243.56亿元，较上年末增加1,679.58亿元，增幅13.37% ；负债总额为28,115.15亿元，较上年末增加\r\n4,120.72亿元，增幅17.17% ；存款总额16,707.89亿元，较上年末增加1,746.17亿元，增幅11.67%。\r\n20 南京银行股份有限公司\r\n"
+          }
+        ],
+        "table_context": "物理页22布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "1. 营业收入"
+        ],
+        "physical_pages": [
+          24
+        ],
+        "source_spans": [
+          {
+            "page": 24,
+            "start": 0,
+            "end": 910,
+            "quote": "1. 营业收入\r\n报告期内，公司实现营业收入555.42亿元，其中，利息净收入349.02亿元，在营业收入中占比62.84% ，同\r\n比上升9.88个百分点 ；非利息净收入206.40亿元，在营业收入中占比37.16% ，同比下降9.88个百分点。\r\n(1) 营业收入按业务类型划分的收入情况\r\n单位 ：人民币千元\r\n业务种类 2025年 2024年 数额同比增长\r\n(%)\r\n变动超过20%的项目\r\n金额 占比(%) 金额 占比(%) 原因说明\r\n发放贷款和垫款利息收入 61,824,061 56.68 58,109,159 55.02 6.39 –\r\n拆出资金利息收入 894,568 0.82 1,009,090 0.96 -11.35 –\r\n存放中央银行利息收入 1,511,990 1.39 1,486,706 1.41 1.70 –\r\n存放同业款项利息收入 445,688 0.41 361,712 0.34 23.22 存放同业款项收入增加\r\n资金业务利息收入 22,174,770 20.33 18,567,549 17.58 19.43 –\r\n其中 ：债券投资利息收入 21,041,527 19.29 16,265,010 15.40 29.37 债券投资收入增加\r\n其他利息收入 66 0.00 74 0.00 -10.81 –\r\n手续费及佣金收入 5,861,541 5.37 5,028,817 4.76 16.56 –\r\n其他项目收入 16,357,784 15.00 21,053,790 19.93 -22.30 公允价值变动收益减少\r\n(2) 营业收入按地区分布情况\r\n单位 ：人民币千元\r\n地区 营业收入 占比\r\n(%)\r\n营业利润 占比\r\n(%)\r\n江苏地区 51,504,809 92.73 24,307,870 92.99\r\n其他地区 4,037,107 7.27 1,832,358 7.01\r\n合计 55,541,916 100.00 26,140,228 100.00\r\n注： 营业收入按地区分布情况包含归属于该地区的子公司的营业收入。\r\n22 南京银行股份有限公司\r\n"
+          }
+        ],
+        "table_context": "物理页24布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "2. 利息净收入"
+        ],
+        "physical_pages": [
+          25
+        ],
+        "source_spans": [
+          {
+            "page": 25,
+            "start": 0,
+            "end": 1372,
+            "quote": "2. 利息净收入\r\n报告期内，公司利息净收入349.02亿元，较去年增加82.75亿元，同比增长31.08%。\r\n(1) 利息收入\r\n报告期内，利息收入868.51亿元，同比增长9.20%。发放贷款和垫款利息收入618.24亿元，同比增长\r\n6.39% ，其中公司贷款和垫款利息收入385.65亿元，同比增长6.12% ；个人贷款利息收入206.44亿元，\r\n同比增长6.47%。债券投资利息收入210.42亿元，同比增长29.37%。\r\n单位 ：人民币千元\r\n项目\r\n2025年 2024年\r\n同比增减\r\n(%)\r\n金额 占比\r\n(%)\r\n金额 占比\r\n(%)\r\n发放贷款和垫款 61,824,061 71.18 58,109,159 73.06 6.39\r\n其中 ：公司贷款和垫款 38,565,123 44.40 36,340,100 45.69 6.12\r\n个人贷款 20,644,165 23.77 19,389,891 24.38 6.47\r\n票据贴现 1,663,308 1.91 1,840,827 2.31 -9.64\r\n贸易融资 951,465 1.10 538,341 0.68 76.74\r\n存放同业款项 445,688 0.51 361,712 0.45 23.22\r\n存放中央银行 1,511,990 1.74 1,486,706 1.87 1.70\r\n拆出资金 894,568 1.03 1,009,090 1.27 -11.35\r\n买入返售金融资产 771,090 0.89 935,686 1.18 -17.59\r\n债券投资 21,041,527 24.23 16,265,010 20.45 29.37\r\n信托及资管计划 362,153 0.42 1,366,853 1.72 -73.50\r\n其他 66 0.00 74 0.00 -10.81\r\n合计 86,851,143 100.00 79,534,290 100.00 9.20\r\n(2) 利息支出\r\n报告期内，利息支出519.49亿元，同比下降1.81% ，其中 ：吸收存款利息支出315.76亿元，同比下降\r\n2.83% ，应付债券利息支出91.50亿元，同比下降4.08%。\r\n单位 ：人民币千元\r\n项目\r\n2025年 2024年\r\n同比增减\r\n(%)\r\n金额 占比\r\n(%)\r\n金额 占比\r\n(%)\r\n同业及其他金融机构存放款\r\n项 5,010,849 9.65 4,399,141 8.31 13.91\r\n向中央银行借款 3,195,681 6.15 3,646,000 6.89 -12.35\r\n拆入资金 1,659,123 3.19 1,889,099 3.57 -12.17\r\n吸收存款 31,575,996 60.78 32,494,254 61.42 -2.83\r\n卖出回购金融资产款 1,326,442 2.55 901,426 1.70 47.15\r\n应付债券 9,150,181 17.62 9,538,942 18.03 -4.08\r\n其他 31,020 0.06 38,745 0.07 -19.94\r\n合计 51,949,292 100.00 52,907,607 100.00 -1.81\r\n二零二五年度报告 23\r\n"
+          }
+        ],
+        "table_context": "物理页25布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "3. 生息资产、付息负债平均余额与平均利率情况"
+        ],
+        "physical_pages": [
+          26
+        ],
+        "source_spans": [
+          {
+            "page": 26,
+            "start": 0,
+            "end": 611,
+            "quote": "3. 生息资产、付息负债平均余额与平均利率情况\r\n单位 ：人民币千元\r\n2025年\r\n类别 平均余额 平均利率(%)\r\n生息资产 ： 2,418,436,360 3.59\r\n贷款 1,381,214,854 4.48\r\n其中 ：\r\n按贷款类型\r\n企业贷款 1,050,659,206 3.92\r\n零售贷款 330,555,648 6.25\r\n存放中央银行款项 108,752,908 1.39\r\n存放同业 37,464,812 1.19\r\n债券投资 807,396,960 2.65\r\n买入返售 48,316,653 1.60\r\n拆放同业 35,290,173 2.53\r\n付息负债 ： 2,610,235,979 1.99\r\n存款 1,641,998,365 2.04\r\n其中 ：\r\n按存款类型\r\n企业活期存款 300,926,016 0.44\r\n企业定期存款 788,735,072 2.33\r\n储蓄活期存款 51,335,340 0.06\r\n储蓄定期存款 501,001,937 2.74\r\n同业拆入 70,765,661 2.34\r\n已发行债券 453,933,277 2.02\r\n同业存放 192,663,679 1.61\r\n向中央银行借款 162,868,135 1.96\r\n卖出回购 86,952,660 1.53\r\n租赁负债 1,054,202 2.94\r\n注： 1. 已发行债券含发行的同业存单 ；\r\n "
+          }
+        ],
+        "table_context": "物理页26布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "4. 非利息净收入"
+        ],
+        "physical_pages": [
+          26
+        ],
+        "source_spans": [
+          {
+            "page": 26,
+            "start": 644,
+            "end": 1237,
+            "quote": "4. 非利息净收入\r\n报告期内，公司非利息净收入206.40亿元，较去年减少30.06亿元，同比下降12.71%。\r\n单位 ：人民币千元\r\n项目\r\n2025年 2024年\r\n同比增减\r\n(%)\r\n金额 占比\r\n(%)\r\n金额 占比\r\n(%)\r\n手续费及佣金净收入 4,282,281 20.75 2,592,597 10.96 65.17\r\n其中 ：手续费及佣金收入 5,861,541 28.40 5,028,817 21.27 16.56\r\n手续费及佣金支出 -1,579,260 -7.65 -2,436,220 -10.30 -35.18\r\n投资收益 18,348,667 88.90 13,617,837 57.59 34.74\r\n公允价值变动收益 -2,511,755 -12.17 7,376,521 31.20 -134.05\r\n汇兑收益 68,145 0.33 -596,026 -2.52 111.43\r\n其他业务收入 180,892 0.88 283,455 1.20 -36.18\r\n其他收益 215,804 1.04 371,937 1.57 -41.98\r\n资产处置收益 56,031 0.27 66 0.00 84,795.45\r\n合计 20,640,065 100.00 23,646,387 100.00 -12.71\r\n24 南京银行股份有限公司\r\n"
+          }
+        ],
+        "table_context": "物理页26布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "六、 报告期主营业务分析"
+        ],
+        "physical_pages": [
+          46
+        ],
+        "source_spans": [
+          {
+            "page": 46,
+            "start": 0,
+            "end": 1431,
+            "quote": "六、 报告期主营业务分析\r\n2025年，面对复杂多变的形势，公司上下坚决贯彻落实国家、上级党委政府和各级监管部门的决策部署，坚持稳\r\n中求进、以进促稳，加快战略规划落地执行，深化重点领域改革，高质量发展迈出更加坚实步伐。\r\n（ 一 ）公 司 金 融 强 化 协 同 ， 资 源 持 续 向 实 体 倾 斜\r\n报告期内，公司金融领域紧扣高质量发展主线，以新一轮组织架构改革为长效支撑，提升专业能力、强化协同效\r\n能、夯实服务根基，全面增强对区域经济发展的服务精准度与适配性。截至报告期末，对公贷款余额10,892.89亿\r\n元，较上年末增加1,530.85亿元，增幅16.35% ；对公存款余额10,730.93亿元，较上年末增长537.24亿元，增幅\r\n5.27%。报告期内，信贷资源持续向绿色金融、科技金融、普惠小微等重点领域倾斜，贷款余额较上年末增幅分\r\n别为30.08%、19.49%、17.46%。\r\n1.立足本源，精准服务实体经济。围绕产业化、数字化、生态化三维发力，持续完善高效赋能的实体经济服务体\r\n系。一是产业化推进行业金融。立足区域经济特色与产业禀赋，聚焦传统产业升级、新兴产业壮大、未来产业培\r\n育，严选十大重点产业赛道，不断迭代优化具有行业特征的全周期、全链条金融服务方案。二是数字化升级普惠金\r\n融。紧扣场景，持续完善普惠金融专业化经营体系，扎实落实小微企业融资协调机制，纵深推进科技赋能与场景\r\n生态共建，实现普惠金融更广覆盖、更优质效。报告期末“鑫e小微”系列产品累计触客超24万户。三是生态化服务\r\n区域金融。积极构建“金融+非金融”一体化综合服务生态，报告期内“智享+”对客服务平台实现全功能上线，企业\r\n智慧管家、对客权益平台、网银及鑫公司智能升级等四大数字化平台建设全面启动，在做优做强传统金融服务基础\r\n上，进一步延伸服务边界、丰富服务内涵。\r\n截至报告期末，公司营业网点总数达289家，小微金融服务覆盖面进一步扩大。监管全口径小微贷款余额3,517.99\r\n亿元，贷款户数56,385户。普惠型小微企业贷款余额1,578.55亿元，较上年末增长234.68亿元，增幅17.46% ，高\r\n于全行贷款平均增幅3.46个百分点。贷款户数52,253户，较上年末增长6,602户，实现金监局普惠型小微企业贷款\r\n余额增速不低于全行各项贷款增速目标。报告期内普惠型小微企业贷款加权平均利率为3.21% ，较2024年下降0.45\r\n个百分点。\r\n2.专业深耕，精进客户经营体系。立足自身资源禀赋与区域发展优势，持续优化服务体系，致力成为中小企业的\r\n主办银行、大型企业的特色服务银行。基础客户方面，优化迭代客户分层分类与权益体系建设，依托“获活提留\r\n访”“客户倍增”“鑫实体”等专项行动扩客增量，对公客户覆盖面持续拓宽，报告期末对公价值客户数较上年末增长\r\n19.04%。战略客户方面，系统重塑综合化经营体系，打造专属服务模式，以综合化经营、定制化服务为主线，\r\n创新整合“六大工作机制”与“四大支撑体系”，优化完善战略客户定制专属方案，确保服务始终贴近客户的发展与需\r\n求，与战略客户实现双向价值创造。机构客户方面，聚焦核心政务场景，加快重点业务资格突破，升级扩容“鑫e\r\n政务”全系产品，创新推出“军创平台”等民生场景解决方案，依托“政务+金融+产业”融合模式，协力构建数智政务\r\n新生态。\r\n44 南京银行股份有限公司\r\n"
+          }
+        ],
+        "table_context": "物理页46布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+        "section_path": [
+          "第四节  管理层讨论与分析",
+          "（三）金融市场多点突破，持续丰富创利增长点"
+        ],
+        "physical_pages": [
+          50
+        ],
+        "source_spans": [
+          {
+            "page": 50,
+            "start": 0,
+            "end": 1590,
+            "quote": "（三）金融市场多点突破，持续丰富创利增长点\r\n2025年，国内外形势复杂多变，宏观政策加大逆周期和跨周期调节力度，债券市场面临调整压力。在此背景下，\r\n金融市场板块紧紧围绕新五年战略规划“多元创利、协同赋能、品牌引领”价值主张，坚持精益经营、深挖客群价\r\n值、强化协同赋能、夯实管理基础，为公司高质量发展提供了有力支撑，市场影响力和品牌形象也进一步提升。\r\n1. 自营业务多措并举增收，多元驱动深化经营布局\r\n报告期内，公司自营业务积极研判、有效把握市场波动节奏。精耕细作做厚做宽收益，同业业务前瞻性压降\r\n交易类占比，推进配置型策略落地，通过资产精细化管理和摆布，夯实盈利根基 ；债券交易精准施策，根据\r\n市场变化积极进行品种轮动 ；以流动性安全为首要原则，精准做好头寸匡算及流动性平盘，多方式、多渠道灵\r\n活吸收同业负债，实现量价兼优。不断丰富贵金属交易品种和策略，增设贵金属业务部，落地贵金属期货和\r\n境外贵金属业务。获得上海黄金交易所银行间黄金询价做市商候选机构资格，提升黄金询价做市力度。上线\r\n积存金夜盘交易，推动对公黄金租赁业务落地开办，并首次被评选为上海黄金交易所年度优秀特别会员。着\r\n力推动柜台债券业务发展，积极探索新品种新客群，落地多笔首单创新业务。有序推进金融债销售，夯实公\r\n司资本实力。再获银行间外汇市场做市商资格，积极履行本外币做市商和利率债承销商义务，获得外汇交易\r\n中心“浮息债活跃做市商”“债券借贷X-Lending活跃机构”“标债远期活跃机构”以及“政策性银行金融债优秀承销\r\n商”等多项荣誉。深化同业客群价值挖掘，大力推进“1234”同业客户综合营销体系建设，实现客群经营从扩面\r\n增量向提质增效转型。截至报告期末，境内已准入同业客户超3,300户，产品合作总数达608个。\r\n2. 资产托管业务稳健发展，多元服务效能持续提升\r\n报告期内，资产托管业务以客户为中心，积极把握市场机遇，通过深化内部协同与业务布局，激发创新动\r\n能，推动业务规模与服务质效同步提升，市场竞争力进一步增强。重点业务实现多维突破，公募基金持续深\r\n化与头部客户的经营，产品创新与策略布局能力不断增强 ；成功开拓他行理财子公司托管合作 ；落地信托首单\r\n司库创新业务 ；实现多家保险公司托管白名单，业务结构更趋多元均衡。客户服务生态持续优化，客户覆盖\r\n度与产品丰富度稳步提升，报告期末托管产品数量超1万只，构建覆盖多资产类别服务生态，与头部机构合作\r\n纽带持续增强。风险管控不断夯实，持续完善风控管理体系，提高投资监督及风险把控，增强风险研判与决\r\n策支持能力。科技赋能步伐加快，落地智能核算、智能分拣等应用，推动“业技”深度融合，运营支撑更加高\r\n效。截至报告期末，公司资产托管业务总规模达3.90万亿元，较年初增长0.49万亿元，增幅14.37%。\r\n3. 南银理财业务精准发力，多元产品激活发展动能\r\n报告期内，南银理财紧跟行业发展趋势，精准捕捉市场机遇，经营管理质效持续提升，品牌市场影响力进一\r\n步增强。持续优化产品体系，始终秉持“以客户为中心”的理念，深耕“珠联璧合”理财品牌，精心打造“瑞”系\r\n列产品体系，有效满足投资者日益多元化的财富管理需求。渠道拓展成效显著，落地代销合作机构146家，累\r\n计服务客户约800万户，服务客群覆盖全国主要省份。积极锻造投研能力，推动投研能力转型升级，凭借专业\r\n的投研团队和科学的投资策略，累计24个季度排名普益标准城商系理财机构收益能力第一名，在金牛资产管\r\n理研究中心 · 2025年度理财公司“固收+”投资能力综合排名中，位居城农商行理财子公司第一。品牌影响力稳\r\n步提升，位列IPE“2025全球资管机构500强”榜单第303位，荣获“金牛奖”“金理财”等多项业内荣誉。\r\n48 南京银行股份有限公司\r\n"
+          }
+        ],
+        "table_context": "物理页50布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+      }
+    ],
+    "transcription_version": "shared-pdf-layout-with-native-fallback.structured-notes.v3",
+    "limitations": [
+      "物理页21布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+      "物理页22布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+      "物理页24布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+      "物理页25布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+      "物理页26布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+      "物理页46布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。",
+      "物理页50布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+    ]
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-5e74e8f0e3601a3dffbc0f2f:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "aab497501a3af97af9116c4ce2552708147f434704761c756d05dd920ef2f8c9",
+      "response_hash": "261c37aa3aced688f7d786a08f3386313cea41fa63d64a53b60213e6a5ccc293",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0073\",\"section-0078\",\"section-0083\",\"section-0087\",\"section-0091\",\"section-0093\",\"section-0192\",\"section-0223\"],\"rationale\":\"选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。\",\"deferred\":[\"行业背景、发展战略与核心竞争力：属于背景或概括性内容，对理解公司当期业务与收入结构的边际信息低于已选经营和收入子节。\",\"公司治理、党建、荣誉、董事监事高管、利润分配、股份与债券情况：与公司经营活动、产品服务和收入来源关系较弱。\",\"重要事项及财务报告附注明细、分部报告：在已有营业收入、利息净收入、非利息净收入和主营业务分析的情况下，暂不扩读附注以满足核心阅读范围。\"],\"stop_reason\":\"已选足8个高相关子节，能够回答公司做什么、如何经营、收入来源与主要业务结构、资金资源和金融市场业务变化等核心问题；继续阅读将主要进入治理、行业背景或财务报表附注明细，超出当前公司经营与收入分析所需范围。\"}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0073",
+          "section-0078",
+          "section-0083",
+          "section-0087",
+          "section-0091",
+          "section-0093",
+          "section-0192",
+          "section-0223"
+        ],
+        "rationale": "选取公司从事主要业务与经营模式、报告期经营情况综述、营业收入、利息净收入、生息资产与付息负债平均余额及利率、非利息净收入、报告期主营业务分析、金融市场业务等8个信息密度较高的公司经营与收入子节。该组合覆盖公司业务结构、产品与服务、盈利来源与收入构成、资金资源/负债成本、主要业务线及报告期变化，且未选择上下级重叠章节，也未扩读整份财务报告。",
+        "deferred": [
+          "行业背景、发展战略与核心竞争力：属于背景或概括性内容，对理解公司当期业务与收入结构的边际信息低于已选经营和收入子节。",
+          "公司治理、党建、荣誉、董事监事高管、利润分配、股份与债券情况：与公司经营活动、产品服务和收入来源关系较弱。",
+          "重要事项及财务报告附注明细、分部报告：在已有营业收入、利息净收入、非利息净收入和主营业务分析的情况下，暂不扩读附注以满足核心阅读范围。"
+        ],
+        "stop_reason": "已选足8个高相关子节，能够回答公司做什么、如何经营、收入来源与主要业务结构、资金资源和金融市场业务变化等核心问题；继续阅读将主要进入治理、行业背景或财务报表附注明细，超出当前公司经营与收入分析所需范围。"
+      },
+      "usage": {
+        "input_tokens": 29265,
+        "output_tokens": 9455,
+        "total_tokens": 38720
+      }
+    },
+    {
+      "request_id": "bp-work-5e74e8f0e3601a3dffbc0f2f:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "545c9bfeb1d00b66fe2228e98f59bd32b40705267400e00658b25f7dd73ae1e6",
+      "response_hash": "713535b7e26da89d729af98a6442ecf01587906d4f41488e6fe729c7f31a5efb",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"schema_version\":\"company_profile_workpaper_draft.v1\",\"company_features\":null,\"supply_chain\":null,\"limitations\":[\"仅依据选定章节和共享原生文本；物理页布局未恢复时未核定表格列关系，未读取财务报表附注、分部报告及未选章节。\",\"对公、个人、资金业务等分部的完整收入、利润和客户集中度未在所选范围中获取；部分业务规模仅能按报告原文披露的口径列示。\"],\"elements\":{\"business_structure\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"bs-f1\",\"text\":\"公司于上海证券交易所主板上市，立足江苏、服务辐射长三角及北京地区；经营范围覆盖吸收公众存款、发放短中长期贷款、国内外结算、票据承兑与贴现、金融债券发行、政府债券代理发行兑付承销、同业拆借、外汇买卖、银行卡、信用证与担保、代理收付款及代理保险、保管箱等业务。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[]}],\"narrative_facts\":[{\"fact_id\":\"bs-n1\",\"text\":\"公司为商业银行，主营业务主要包括公司银行业务、个人银行业务、资金业务和其他业务；报告期内经营模式、主营业务未发生重大变化，也不存在对利润产生重大影响的其他经营活动。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[]}],\"limitations\":[\"未读取完整业务分部报告和附注明细，业务分部收入与利润的完整拆分未覆盖。\"]},\"products_services\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"ps-f1\",\"text\":\"金融市场自营业务涉及债券交易、贵金属交易、黄金询价做市、积存金夜盘、对公黄金租赁、柜台债券及金融债销售；资产托管业务覆盖公募基金、理财子公司、信托及保险客户；南银理财经营“珠联璧合”品牌及“瑞”系列产品。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0008\"],\"metrics\":[]}],\"narrative_facts\":[{\"fact_id\":\"ps-n1\",\"text\":\"公司面向公司、个人和同业客户提供存贷款、结算、票据、债券投资、外汇、银行卡、担保、代理收付、保险代理、保管箱及公募基金销售等银行产品与服务；金融市场板块还开展自营交易、资产托管和理财业务。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0008\"],\"metrics\":[]}],\"limitations\":[\"未获取全部产品子类、各产品收入和客户明细。\"]},\"revenue_model\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"rv-f1\",\"text\":\"报告期内公司实现营业收入555.42亿元，其中利息净收入349.02亿元、占比62.84%，非利息净收入206.40亿元、占比37.16%。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[{\"name\":\"营业收入\",\"raw_value\":\"555.42\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":\"人民币\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"value\":\"555.42\"},{\"name\":\"利息净收入\",\"raw_value\":\"349.02\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":\"人民币\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"value\":\"349.02\"},{\"name\":\"利息净收入占营业收入比重\",\"raw_value\":\"62.84\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"62.84\"},{\"name\":\"非利息净收入\",\"raw_value\":\"206.40\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":\"人民币\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"value\":\"206.40\"},{\"name\":\"非利息净收入占营业收入比重\",\"raw_value\":\"37.16\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"37.16\"}]},{\"fact_id\":\"rv-f2\",\"text\":\"营业收入按业务类型划分，发放贷款和垫款利息收入占比最高，资金业务和其他项目收入次之，手续费及佣金收入也占一定比重，另有存放中央银行等利息收入。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[{\"name\":\"发放贷款和垫款利息收入占比\",\"raw_value\":\"56.68\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"56.68\"},{\"name\":\"资金业务利息收入占比\",\"raw_value\":\"20.33\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"20.33\"},{\"name\":\"其他项目收入占比\",\"raw_value\":\"15.00\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"15.00\"},{\"name\":\"手续费及佣金收入占比\",\"raw_value\":\"5.37\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"5.37\"},{\"name\":\"存放中央银行利息收入占比\",\"raw_value\":\"1.39\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"1.39\"}]},{\"fact_id\":\"rv-f3\",\"text\":\"非利息净收入构成中，投资收益是主要来源，公允价值变动收益为负值。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0006\"],\"metrics\":[{\"name\":\"投资收益占非利息净收入比重\",\"raw_value\":\"88.90\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"88.90\"},{\"name\":\"公允价值变动收益占非利息净收入比重\",\"raw_value\":\"-12.17\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"-12.17\"}]}],\"narrative_facts\":[{\"fact_id\":\"rv-n1\",\"text\":\"公司主要依靠生息资产获取利息净收入，同时通过手续费及佣金、投资收益、公允价值变动、汇兑、其他业务及资产处置等获取非利息收入，形成利息收入与非利息收入并重的收入结构。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\",\"source-0004\",\"source-0006\"],\"metrics\":[]}],\"limitations\":[\"未获取按业务分部完整列示的营业收入、利息净收入和非利息净收入；地区收入包含子公司，与业务类型口径不完全等同。\"]},\"scale_and_mix\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"sc-f1\",\"text\":\"2025年末，公司资产总额30,218.20亿元，贷款总额14,243.56亿元，存款总额16,707.89亿元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年末\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[{\"name\":\"资产总额\",\"raw_value\":\"30,218.20\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年末\",\"currency\":\"人民币\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"value\":\"30218.20\"},{\"name\":\"贷款总额\",\"raw_value\":\"14,243.56\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年末\",\"currency\":\"人民币\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"value\":\"14243.56\"},{\"name\":\"存款总额\",\"raw_value\":\"16,707.89\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年末\",\"currency\":\"人民币\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"value\":\"16707.89\"}]},{\"fact_id\":\"sc-f2\",\"text\":\"营业收入按地区分布，江苏地区营业收入51,504,809千元、占比92.73%，其他地区4,037,107千元、占比7.27%。\",\"subject_scope\":\"unclear\",\"period\":\"2025年度\",\"uncertainty_reason\":\"地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[{\"name\":\"江苏地区营业收入\",\"raw_value\":\"51,504,809\",\"subject_scope\":\"unclear\",\"period\":\"2025年度\",\"uncertainty_reason\":\"地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"51504809\"},{\"name\":\"江苏地区营业收入占比\",\"raw_value\":\"92.73\",\"subject_scope\":\"unclear\",\"period\":\"2025年度\",\"uncertainty_reason\":\"地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"92.73\"},{\"name\":\"其他地区营业收入\",\"raw_value\":\"4,037,107\",\"subject_scope\":\"unclear\",\"period\":\"2025年度\",\"uncertainty_reason\":\"地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"4037107\"},{\"name\":\"其他地区营业收入占比\",\"raw_value\":\"7.27\",\"subject_scope\":\"unclear\",\"period\":\"2025年度\",\"uncertainty_reason\":\"地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"7.27\"}]}],\"narrative_facts\":[{\"fact_id\":\"sc-n1\",\"text\":\"公司规模稳健增长，资产、贷款和存款均较上年末增加；收入结构以利息净收入为主、非利息净收入为辅，地区上以江苏地区为主。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0002\",\"source-0003\"],\"metrics\":[]}],\"limitations\":[\"未读取分部报告附注，无法补充按产品、客户或更细地区的规模与收入拆分；地区收入含子公司。\"]},\"operations_and_inputs\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"op-f1\",\"text\":\"2025年生息资产平均余额2,418,436,360千元、平均利率3.59%；付息负债平均余额2,610,235,979千元、平均利率1.99%。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[{\"name\":\"生息资产平均余额\",\"raw_value\":\"2,418,436,360\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"2418436360\"},{\"name\":\"生息资产平均利率\",\"raw_value\":\"3.59\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"3.59\"},{\"name\":\"付息负债平均余额\",\"raw_value\":\"2,610,235,979\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"2610235979\"},{\"name\":\"付息负债平均利率\",\"raw_value\":\"1.99\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"1.99\"}]}],\"narrative_facts\":[{\"fact_id\":\"op-n1\",\"text\":\"作为商业银行，公司经营投入主要是存款、同业负债、向中央银行借款、已发行债券等资金来源，资金运用包括贷款、债券投资、存放同业、买入返售和拆放同业；服务渠道包括营业网点和数字平台。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0005\",\"source-0007\",\"source-0008\"],\"metrics\":[]}],\"limitations\":[\"未读取附注，未覆盖全部资产负债明细、租赁负债和资金成本拆解。\"]},\"customers_channels_markets\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"cc-f1\",\"text\":\"截至报告期末，公司营业网点总数289家；普惠型小微企业贷款余额1,578.55亿元、增幅17.46%，贷款户数52,253户。\",\"subject_scope\":\"unclear\",\"period\":\"2025年末\",\"uncertainty_reason\":\"事实同时包含公司整体营业网点与普惠型小微企业贷款业务，无法用单一主体范围表示\",\"evidence_ids\":[\"source-0007\"],\"metrics\":[{\"name\":\"营业网点总数\",\"raw_value\":\"289\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年末\",\"unit\":\"家\",\"source_unit\":\"家\",\"value\":\"289\"},{\"name\":\"普惠型小微企业贷款余额\",\"raw_value\":\"1,578.55\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"currency\":\"人民币\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"value\":\"1578.55\"},{\"name\":\"普惠型小微企业贷款余额较上年末增幅\",\"raw_value\":\"17.46\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"17.46\"},{\"name\":\"普惠型小微企业贷款户数\",\"raw_value\":\"52,253\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"unit\":\"户\",\"source_unit\":\"户\",\"value\":\"52253\"}]},{\"fact_id\":\"cc-f2\",\"text\":\"截至报告期末，对公贷款余额10,892.89亿元，对公存款余额10,730.93亿元。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"evidence_ids\":[\"source-0007\"],\"metrics\":[{\"name\":\"对公贷款余额\",\"raw_value\":\"10,892.89\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"currency\":\"人民币\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"value\":\"10892.89\"},{\"name\":\"对公存款余额\",\"raw_value\":\"10,730.93\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"currency\":\"人民币\",\"unit\":\"亿元\",\"source_unit\":\"亿元\",\"value\":\"10730.93\"}]},{\"fact_id\":\"cc-f3\",\"text\":\"金融市场板块境内已准入同业客户超3,300户，产品合作总数608个。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"evidence_ids\":[\"source-0008\"],\"metrics\":[{\"name\":\"境内已准入同业客户数\",\"raw_value\":\"超3,300\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"qualifier\":\"greater_than\",\"unit\":\"户\",\"source_unit\":\"户\",\"value\":\"3300\"},{\"name\":\"同业产品合作总数\",\"raw_value\":\"608\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"unit\":\"个\",\"source_unit\":\"个\",\"value\":\"608\"}]}],\"narrative_facts\":[{\"fact_id\":\"cc-n1\",\"text\":\"公司立足江苏，服务辐射长三角及北京地区；客户覆盖公司客户、个人客户、同业客户、小微客户、机构客户及理财客户等，渠道包括营业网点、对客服务平台和线上数字化平台。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0007\",\"source-0008\"],\"metrics\":[]}],\"limitations\":[\"未获取客户集中度、前五大客户、按行业或地区的客户结构及全部渠道收入贡献。\"]},\"operating_drivers\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"od-f1\",\"text\":\"报告期内，信贷资源向绿色金融、科技金融、普惠小微等重点领域倾斜，相关贷款余额较上年末增幅分别为30.08%、19.49%、17.46%；普惠型小微企业贷款加权平均利率为3.21%。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0007\"],\"metrics\":[{\"name\":\"绿色金融贷款余额较上年末增幅\",\"raw_value\":\"30.08\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"30.08\"},{\"name\":\"科技金融贷款余额较上年末增幅\",\"raw_value\":\"19.49\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"19.49\"},{\"name\":\"普惠小微贷款余额较上年末增幅\",\"raw_value\":\"17.46\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"17.46\"},{\"name\":\"普惠型小微企业贷款加权平均利率\",\"raw_value\":\"3.21\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"3.21\"}]},{\"fact_id\":\"od-f2\",\"text\":\"资产托管业务总规模3.90万亿元，较年初增幅14.37%。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"evidence_ids\":[\"source-0008\"],\"metrics\":[{\"name\":\"资产托管业务总规模\",\"raw_value\":\"3.90\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"currency\":\"人民币\",\"unit\":\"万亿元\",\"source_unit\":\"万亿元\",\"value\":\"3.90\"},{\"name\":\"资产托管业务总规模较年初增幅\",\"raw_value\":\"14.37\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"14.37\"}]},{\"fact_id\":\"od-f3\",\"text\":\"南银理财落地代销合作机构146家。\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0008\"],\"metrics\":[{\"name\":\"南银理财代销合作机构数\",\"raw_value\":\"146\",\"subject_scope\":\"named_subsidiary\",\"period\":\"2025年度\",\"unit\":\"家\",\"source_unit\":\"家\",\"value\":\"146\"}]}],\"narrative_facts\":[{\"fact_id\":\"od-n1\",\"text\":\"报告期经营受区域经济、战略规划落地、重点领域信贷投放和金融市场波动共同影响；公司推动信贷资源向绿色金融、科技金融、普惠小微倾斜，金融市场板块通过自营交易、托管和理财等多元业务增收。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0007\",\"source-0008\"],\"metrics\":[]}],\"limitations\":[\"未获取绿色、科技、普惠贷款的具体余额、成本收入比及行业统计；未来计划和行业背景未作为当前公司事实使用。\"]},\"material_changes\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"mc-f1\",\"text\":\"报告期内，利息净收入占营业收入比重同比上升9.88个百分点；非利息净收入同比下降12.71%。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0003\",\"source-0006\"],\"metrics\":[{\"name\":\"利息净收入占营业收入比重同比上升幅度\",\"raw_value\":\"9.88\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"百分点\",\"source_unit\":\"百分点\",\"value\":\"9.88\"},{\"name\":\"非利息净收入同比增减\",\"raw_value\":\"-12.71\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"-12.71\"}]},{\"fact_id\":\"mc-f2\",\"text\":\"金融市场板块增设贵金属业务部，落地贵金属期货和境外贵金属业务，上线积存金夜盘交易，推动对公黄金租赁业务落地开办。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0008\"],\"metrics\":[]}],\"narrative_facts\":[{\"fact_id\":\"mc-n1\",\"text\":\"报告期内公司经营模式、主营业务未发生重大变化，也不存在对利润产生重大影响的其他经营活动；业务变化主要体现在规模增长、收入结构变动和金融市场业务拓展。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年度\",\"evidence_ids\":[\"source-0001\",\"source-0002\",\"source-0008\"],\"metrics\":[]}],\"limitations\":[\"未获取完整事件时间表及各项新业务对收入利润的量化影响；经营模式未发生重大变化的判断来自报告原文。\"]}}}",
+      "response_payload": {
+        "schema_version": "company_profile_workpaper_draft.v1",
+        "company_features": null,
+        "supply_chain": null,
+        "limitations": [
+          "仅依据选定章节和共享原生文本；物理页布局未恢复时未核定表格列关系，未读取财务报表附注、分部报告及未选章节。",
+          "对公、个人、资金业务等分部的完整收入、利润和客户集中度未在所选范围中获取；部分业务规模仅能按报告原文披露的口径列示。"
+        ],
+        "elements": {
+          "business_structure": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "bs-f1",
+                "text": "公司于上海证券交易所主板上市，立足江苏、服务辐射长三角及北京地区；经营范围覆盖吸收公众存款、发放短中长期贷款、国内外结算、票据承兑与贴现、金融债券发行、政府债券代理发行兑付承销、同业拆借、外汇买卖、银行卡、信用证与担保、代理收付款及代理保险、保管箱等业务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "bs-n1",
+                "text": "公司为商业银行，主营业务主要包括公司银行业务、个人银行业务、资金业务和其他业务；报告期内经营模式、主营业务未发生重大变化，也不存在对利润产生重大影响的其他经营活动。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未读取完整业务分部报告和附注明细，业务分部收入与利润的完整拆分未覆盖。"
+            ]
+          },
+          "products_services": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "ps-f1",
+                "text": "金融市场自营业务涉及债券交易、贵金属交易、黄金询价做市、积存金夜盘、对公黄金租赁、柜台债券及金融债销售；资产托管业务覆盖公募基金、理财子公司、信托及保险客户；南银理财经营“珠联璧合”品牌及“瑞”系列产品。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008"
+                ],
+                "metrics": []
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "ps-n1",
+                "text": "公司面向公司、个人和同业客户提供存贷款、结算、票据、债券投资、外汇、银行卡、担保、代理收付、保险代理、保管箱及公募基金销售等银行产品与服务；金融市场板块还开展自营交易、资产托管和理财业务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0008"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取全部产品子类、各产品收入和客户明细。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "rv-f1",
+                "text": "报告期内公司实现营业收入555.42亿元，其中利息净收入349.02亿元、占比62.84%，非利息净收入206.40亿元、占比37.16%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入",
+                    "raw_value": "555.42",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "unit": "亿元",
+                    "source_unit": "亿元",
+                    "value": "555.42"
+                  },
+                  {
+                    "name": "利息净收入",
+                    "raw_value": "349.02",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "unit": "亿元",
+                    "source_unit": "亿元",
+                    "value": "349.02"
+                  },
+                  {
+                    "name": "利息净收入占营业收入比重",
+                    "raw_value": "62.84",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "62.84"
+                  },
+                  {
+                    "name": "非利息净收入",
+                    "raw_value": "206.40",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "unit": "亿元",
+                    "source_unit": "亿元",
+                    "value": "206.40"
+                  },
+                  {
+                    "name": "非利息净收入占营业收入比重",
+                    "raw_value": "37.16",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "37.16"
+                  }
+                ]
+              },
+              {
+                "fact_id": "rv-f2",
+                "text": "营业收入按业务类型划分，发放贷款和垫款利息收入占比最高，资金业务和其他项目收入次之，手续费及佣金收入也占一定比重，另有存放中央银行等利息收入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": [
+                  {
+                    "name": "发放贷款和垫款利息收入占比",
+                    "raw_value": "56.68",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "56.68"
+                  },
+                  {
+                    "name": "资金业务利息收入占比",
+                    "raw_value": "20.33",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "20.33"
+                  },
+                  {
+                    "name": "其他项目收入占比",
+                    "raw_value": "15.00",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "15.00"
+                  },
+                  {
+                    "name": "手续费及佣金收入占比",
+                    "raw_value": "5.37",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "5.37"
+                  },
+                  {
+                    "name": "存放中央银行利息收入占比",
+                    "raw_value": "1.39",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "1.39"
+                  }
+                ]
+              },
+              {
+                "fact_id": "rv-f3",
+                "text": "非利息净收入构成中，投资收益是主要来源，公允价值变动收益为负值。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "投资收益占非利息净收入比重",
+                    "raw_value": "88.90",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "88.90"
+                  },
+                  {
+                    "name": "公允价值变动收益占非利息净收入比重",
+                    "raw_value": "-12.17",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "-12.17"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "rv-n1",
+                "text": "公司主要依靠生息资产获取利息净收入，同时通过手续费及佣金、投资收益、公允价值变动、汇兑、其他业务及资产处置等获取非利息收入，形成利息收入与非利息收入并重的收入结构。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004",
+                  "source-0006"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取按业务分部完整列示的营业收入、利息净收入和非利息净收入；地区收入包含子公司，与业务类型口径不完全等同。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "sc-f1",
+                "text": "2025年末，公司资产总额30,218.20亿元，贷款总额14,243.56亿元，存款总额16,707.89亿元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": [
+                  {
+                    "name": "资产总额",
+                    "raw_value": "30,218.20",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年末",
+                    "currency": "人民币",
+                    "unit": "亿元",
+                    "source_unit": "亿元",
+                    "value": "30218.20"
+                  },
+                  {
+                    "name": "贷款总额",
+                    "raw_value": "14,243.56",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年末",
+                    "currency": "人民币",
+                    "unit": "亿元",
+                    "source_unit": "亿元",
+                    "value": "14243.56"
+                  },
+                  {
+                    "name": "存款总额",
+                    "raw_value": "16,707.89",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年末",
+                    "currency": "人民币",
+                    "unit": "亿元",
+                    "source_unit": "亿元",
+                    "value": "16707.89"
+                  }
+                ]
+              },
+              {
+                "fact_id": "sc-f2",
+                "text": "营业收入按地区分布，江苏地区营业收入51,504,809千元、占比92.73%，其他地区4,037,107千元、占比7.27%。",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "uncertainty_reason": "地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": [
+                  {
+                    "name": "江苏地区营业收入",
+                    "raw_value": "51,504,809",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "uncertainty_reason": "地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "51504809"
+                  },
+                  {
+                    "name": "江苏地区营业收入占比",
+                    "raw_value": "92.73",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "uncertainty_reason": "地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "92.73"
+                  },
+                  {
+                    "name": "其他地区营业收入",
+                    "raw_value": "4,037,107",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "uncertainty_reason": "地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "4037107"
+                  },
+                  {
+                    "name": "其他地区营业收入占比",
+                    "raw_value": "7.27",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "uncertainty_reason": "地区分布口径，包含归属于该地区的子公司，不能等同于集团整体或业务分部",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "7.27"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "sc-n1",
+                "text": "公司规模稳健增长，资产、贷款和存款均较上年末增加；收入结构以利息净收入为主、非利息净收入为辅，地区上以江苏地区为主。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0002",
+                  "source-0003"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未读取分部报告附注，无法补充按产品、客户或更细地区的规模与收入拆分；地区收入含子公司。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "op-f1",
+                "text": "2025年生息资产平均余额2,418,436,360千元、平均利率3.59%；付息负债平均余额2,610,235,979千元、平均利率1.99%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": [
+                  {
+                    "name": "生息资产平均余额",
+                    "raw_value": "2,418,436,360",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "2418436360"
+                  },
+                  {
+                    "name": "生息资产平均利率",
+                    "raw_value": "3.59",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "3.59"
+                  },
+                  {
+                    "name": "付息负债平均余额",
+                    "raw_value": "2,610,235,979",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "2610235979"
+                  },
+                  {
+                    "name": "付息负债平均利率",
+                    "raw_value": "1.99",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "1.99"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "op-n1",
+                "text": "作为商业银行，公司经营投入主要是存款、同业负债、向中央银行借款、已发行债券等资金来源，资金运用包括贷款、债券投资、存放同业、买入返售和拆放同业；服务渠道包括营业网点和数字平台。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005",
+                  "source-0007",
+                  "source-0008"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未读取附注，未覆盖全部资产负债明细、租赁负债和资金成本拆解。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "cc-f1",
+                "text": "截至报告期末，公司营业网点总数289家；普惠型小微企业贷款余额1,578.55亿元、增幅17.46%，贷款户数52,253户。",
+                "subject_scope": "unclear",
+                "period": "2025年末",
+                "uncertainty_reason": "事实同时包含公司整体营业网点与普惠型小微企业贷款业务，无法用单一主体范围表示",
+                "evidence_ids": [
+                  "source-0007"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业网点总数",
+                    "raw_value": "289",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年末",
+                    "unit": "家",
+                    "source_unit": "家",
+                    "value": "289"
+                  },
+                  {
+                    "name": "普惠型小微企业贷款余额",
+                    "raw_value": "1,578.55",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末",
+                    "currency": "人民币",
+                    "unit": "亿元",
+                    "source_unit": "亿元",
+                    "value": "1578.55"
+                  },
+                  {
+                    "name": "普惠型小微企业贷款余额较上年末增幅",
+                    "raw_value": "17.46",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "17.46"
+                  },
+                  {
+                    "name": "普惠型小微企业贷款户数",
+                    "raw_value": "52,253",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末",
+                    "unit": "户",
+                    "source_unit": "户",
+                    "value": "52253"
+                  }
+                ]
+              },
+              {
+                "fact_id": "cc-f2",
+                "text": "截至报告期末，对公贷款余额10,892.89亿元，对公存款余额10,730.93亿元。",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "evidence_ids": [
+                  "source-0007"
+                ],
+                "metrics": [
+                  {
+                    "name": "对公贷款余额",
+                    "raw_value": "10,892.89",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末",
+                    "currency": "人民币",
+                    "unit": "亿元",
+                    "source_unit": "亿元",
+                    "value": "10892.89"
+                  },
+                  {
+                    "name": "对公存款余额",
+                    "raw_value": "10,730.93",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末",
+                    "currency": "人民币",
+                    "unit": "亿元",
+                    "source_unit": "亿元",
+                    "value": "10730.93"
+                  }
+                ]
+              },
+              {
+                "fact_id": "cc-f3",
+                "text": "金融市场板块境内已准入同业客户超3,300户，产品合作总数608个。",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "evidence_ids": [
+                  "source-0008"
+                ],
+                "metrics": [
+                  {
+                    "name": "境内已准入同业客户数",
+                    "raw_value": "超3,300",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末",
+                    "qualifier": "greater_than",
+                    "unit": "户",
+                    "source_unit": "户",
+                    "value": "3300"
+                  },
+                  {
+                    "name": "同业产品合作总数",
+                    "raw_value": "608",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末",
+                    "unit": "个",
+                    "source_unit": "个",
+                    "value": "608"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "cc-n1",
+                "text": "公司立足江苏，服务辐射长三角及北京地区；客户覆盖公司客户、个人客户、同业客户、小微客户、机构客户及理财客户等，渠道包括营业网点、对客服务平台和线上数字化平台。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0007",
+                  "source-0008"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取客户集中度、前五大客户、按行业或地区的客户结构及全部渠道收入贡献。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "od-f1",
+                "text": "报告期内，信贷资源向绿色金融、科技金融、普惠小微等重点领域倾斜，相关贷款余额较上年末增幅分别为30.08%、19.49%、17.46%；普惠型小微企业贷款加权平均利率为3.21%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0007"
+                ],
+                "metrics": [
+                  {
+                    "name": "绿色金融贷款余额较上年末增幅",
+                    "raw_value": "30.08",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "30.08"
+                  },
+                  {
+                    "name": "科技金融贷款余额较上年末增幅",
+                    "raw_value": "19.49",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "19.49"
+                  },
+                  {
+                    "name": "普惠小微贷款余额较上年末增幅",
+                    "raw_value": "17.46",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "17.46"
+                  },
+                  {
+                    "name": "普惠型小微企业贷款加权平均利率",
+                    "raw_value": "3.21",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "3.21"
+                  }
+                ]
+              },
+              {
+                "fact_id": "od-f2",
+                "text": "资产托管业务总规模3.90万亿元，较年初增幅14.37%。",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "evidence_ids": [
+                  "source-0008"
+                ],
+                "metrics": [
+                  {
+                    "name": "资产托管业务总规模",
+                    "raw_value": "3.90",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末",
+                    "currency": "人民币",
+                    "unit": "万亿元",
+                    "source_unit": "万亿元",
+                    "value": "3.90"
+                  },
+                  {
+                    "name": "资产托管业务总规模较年初增幅",
+                    "raw_value": "14.37",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "14.37"
+                  }
+                ]
+              },
+              {
+                "fact_id": "od-f3",
+                "text": "南银理财落地代销合作机构146家。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008"
+                ],
+                "metrics": [
+                  {
+                    "name": "南银理财代销合作机构数",
+                    "raw_value": "146",
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度",
+                    "unit": "家",
+                    "source_unit": "家",
+                    "value": "146"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "od-n1",
+                "text": "报告期经营受区域经济、战略规划落地、重点领域信贷投放和金融市场波动共同影响；公司推动信贷资源向绿色金融、科技金融、普惠小微倾斜，金融市场板块通过自营交易、托管和理财等多元业务增收。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0007",
+                  "source-0008"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取绿色、科技、普惠贷款的具体余额、成本收入比及行业统计；未来计划和行业背景未作为当前公司事实使用。"
+            ]
+          },
+          "material_changes": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "mc-f1",
+                "text": "报告期内，利息净收入占营业收入比重同比上升9.88个百分点；非利息净收入同比下降12.71%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "利息净收入占营业收入比重同比上升幅度",
+                    "raw_value": "9.88",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "百分点",
+                    "source_unit": "百分点",
+                    "value": "9.88"
+                  },
+                  {
+                    "name": "非利息净收入同比增减",
+                    "raw_value": "-12.71",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "-12.71"
+                  }
+                ]
+              },
+              {
+                "fact_id": "mc-f2",
+                "text": "金融市场板块增设贵金属业务部，落地贵金属期货和境外贵金属业务，上线积存金夜盘交易，推动对公黄金租赁业务落地开办。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008"
+                ],
+                "metrics": []
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "mc-n1",
+                "text": "报告期内公司经营模式、主营业务未发生重大变化，也不存在对利润产生重大影响的其他经营活动；业务变化主要体现在规模增长、收入结构变动和金融市场业务拓展。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0002",
+                  "source-0008"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取完整事件时间表及各项新业务对收入利润的量化影响；经营模式未发生重大变化的判断来自报告原文。"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 12234,
+        "output_tokens": 28330,
+        "total_tokens": 40564
+      }
+    }
+  ],
+  "review_seed": null,
+  "review_resume": null,
+  "workpaper_extraction_resume": null,
+  "source_pdf_path": "/home/python/Quote/data/filings/announcements/blobs/b7/b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651.pdf",
+  "report_interpretation": null,
+  "work_id": "bp-work-5e74e8f0e3601a3dffbc0f2f",
+  "report": {
+    "instrument_id": "601009.SH",
+    "report_id": "asset_da7a1c78af37568d16062fb2433708b3",
+    "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-22T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "pages": [
+    {
+      "page": 21,
+      "text": "玄武湖\r\n管理层讨论\r\n与分析\r\n一、 公司所属行业发展情况\r\n2025年，面对复杂多变的内外部环境，我国经济运行总体平稳，宏观政策积极加力提效，一系列存量和增量政\r\n策取得了较好效果。中国银行业积极作为，深入挖掘社会有效需求，发挥支持实体经济的重要作用。整体来看，\r\n2025年中国银行业发展呈现较强韧性，信贷资产质量总体稳定，风险抵补能力整体充足，各家商业银行扎实贯彻\r\n落实党中央决策部署，深刻把握金融工作的政治性和人民性，统筹做好金融“五篇大文章”，为推动经济社会高质量\r\n发展提供坚实金融支撑。\r\n二、 公司从事主要业务、经营模式情况\r\n南京银行是国内较早在上海证券交易所主板上市的商业银行。公司立足江苏，服务辐射长三角及北京地区，经过30\r\n年的经营发展，成长为一家公司治理科学、经营稳健、特色鲜明、质量优良、综合实力突出的商业银行。公司在\r\n经金融监管部门批准的经营范围内开展各项业务活动，主营业务主要包括公司银行业务、个人银行业务、资金业务\r\n和其他业务等。\r\n经营范围包括 ：吸收公众存款 ；发放短期、中期、和长期贷款 ；办理国内外结算 ；办理票据承兑与贴现 ；发行金融\r\n债券 ；代理发行、代理兑付、承销政府债券 ；买卖政府债券、金融债券 ；从事同业拆借 ；买卖、代理买卖外汇 ；从\r\n事银行卡业务 ；提供信用证服务及担保 ；代理收付款项及代理保险业务 ；提供保管箱服务 ；经中国银行业监督管理\r\n委员会批准的其它业务。（依法须经批准的项目，经相关部门批准后方可开展经营活动）\r\n许可项目 ：公募证券投资基金销售（依法须经批准的项目，经相关部门批准后方可开展经营活动，具体经营项目以\r\n审批结果为准）\r\n报告期内，公司经营模式、主营业务未发生重大变化，也不存在对利润产生重大影响的其他经营活动。\r\n三、 发展战略与核心竞争力\r\n（一）战略定位\r\n公司将坚持“打造国内一流的区域综合金融服务商”的战略愿景。一是围绕“国内一流”要求，勇担全国系统重要性银\r\n行重要责任，以卓越的服务能力、精细的经营管理、持续的改革创新、有效的风险管控，铸就高质量发展的一流\r\n品牌 ；二是坚守“区域”定位，融入国家和地方战略、深耕本行经营区域，服务实体经济和城乡居民，成为助力区域\r\n发展的行业典范 ；三是锚定“综合金融服务商”目标，坚持以客户为中心，聚焦价值创造，综合多元金融能力，发挥\r\n集团协同优势，打造全方位满足客户需求的服务标杆。\r\n（二）核心竞争力分析\r\n依托优质经营区域，下沉深耕地方经济。公司所扎根的长三角地区和北京地区是中国经济发展最活跃、实体最具创\r\n造、民生最为普惠的区域之一。良好的区域经济培育出大量优质的市场主体客群，居民财富水平和消费能力雄厚，\r\n拥有丰厚的区域金融资源，存在广泛的金融需求，为商业银行经营发展提供了深厚的土壤和广阔的市场空间。公司\r\n积极融入国家战略布局和地方发展规划，深耕主要经营区域，做优做细金融服务，提升区域金融服务能力。\r\n二零二五年度报告 19\r\n第四节  管理层讨论与分析",
+      "readable": true,
+      "text_hash": "542ad8d44db6432818afa17c1f6c8371c479c9659af0e1c753ee6bf5fc580ffb",
+      "extraction_method": "shared-native-text-fallback.v1",
+      "layout_quality": "usable",
+      "layout_limitation": "物理页21布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+    },
+    {
+      "page": 22,
+      "text": "持续强化党建引领，公司治理科学规范。坚持党建引领的公司治理体系，将党的领导与建立现代金融企业制度有机\r\n结合，发挥党委把方向、管大局、保落实的领导作用。股东会、董事会、高管层公司治理架构规范运作，有效履\r\n职。股权结构科学合理，形成了国有股份、外资股份、民营股份及自然人股份共同组成的混合所有制股权结构。\r\n主要股东包括国际优秀大银行法国巴黎银行，省属、市属优质国企江苏交通控股有限公司、南京紫金投资集团有限\r\n责任公司和南京高科股份有限公司等。主要股东理念先进，立足长远，积极支持公司发展，与公司形成合作支持的\r\n良好局面。公司拥有八家股权投资机构，横向涵盖银行、基金、理财、资管、金融租赁、消费金融等领域，纵向\r\n渗透城商行、农商行和村镇银行，专营牌照和综合经营优势在城商行中较为明显。公司实施职业经理人制度，体制\r\n活力进一步激发。\r\n始终保持战略定力，高质量发展稳步推进。公司自成立以来始终保持战略定力，紧紧围绕战略规划确定的愿景和目\r\n标，奋力攻坚，积极作为，保持了稳定向上的良好态势。公司于2023年成功入选中国人民银行、国家金融监督管\r\n理总局认定的全国系统重要性银行，实现跨越式发展。立足新发展阶段，公司深入学习贯彻党的二十大和二十届历\r\n次全会精神以及中央经济工作会议精神和中央金融工作会议精神，公司在新五年战略规划的引领下，牢牢抓住发展\r\n机遇，积极面对困难挑战，敏锐响应市场变化，坚定推进改革转型，共同开创公司高质量发展的新篇章。\r\n加强人力资源管理，推动队伍能力焕新。公司始终坚持“事业汇聚人才，奋斗成就未来”的人才理念，聚焦价值创\r\n造，推动队伍能力持续提升，为公司高质量发展提供坚实的人才支撑。2025年，围绕干部选拔任用、交流轮岗、\r\n培养监督及领导班子建设等领域，制定出台10余项人事管理制度，构建了较为科学、规范的干部管理制度体系。\r\n建立客户经理“五营四队伍”人才生产线培养体系，促进一线队伍产能提升。优化人员考核激励体系，强化年度考核\r\n结果运用，激励担当作为。\r\n坚持核心价值导向，让金融的增益普惠社会。成立30年来，公司始终坚持将自身发展主动融入地方经济发展的大\r\n局，积极为支持公益事业、乡村振兴、助力低碳经济发展贡献金融力量，承担责任与担当。公司始终高度重视企\r\n业的ESG价值，将完善治理、服务实体、绿色发展、回报社会、科技创新等ESG理念融入公司发展战略和经营管\r\n理。公司持续践行“让金融的增益普惠社会”的企业使命，坚守“诚信、稳健、奋斗、尚义”的企业价值观，在实现\r\n自身价值增值的同时，促进企业与社会的和谐共赢。\r\n四、 报告期公司经营情况综述\r\n2025年是“十四五”规划收官之年，也是公司高质量发展的攻坚之年。公司牢牢把握金融工作的政治性、人民性，\r\n与区域经济发展同频共振，加快推动新五年战略规划落地实施，聚焦重点领域全面深化改革，不断激发新的发展活\r\n力动能，实现了规模、效益和质量的均衡协调发展，取得了稳中有进、向优向好的经营业绩，高质量发展成色更\r\n加彰显。\r\n经营规模稳健增长。2025年末，公司资产总额30,218.20亿元，较上年末增加4,304.20亿元，增幅16.61% ；贷\r\n款总额14,243.56亿元，较上年末增加1,679.58亿元，增幅13.37% ；负债总额为28,115.15亿元，较上年末增加\r\n4,120.72亿元，增幅17.17% ；存款总额16,707.89亿元，较上年末增加1,746.17亿元，增幅11.67%。\r\n20 南京银行股份有限公司\r\n第四节  管理层讨论与分析",
+      "readable": true,
+      "text_hash": "07f54e88a7342a8caeea789197fd0fd677c74eeb6fe430809127c1330d036925",
+      "extraction_method": "shared-native-text-fallback.v1",
+      "layout_quality": "usable",
+      "layout_limitation": "物理页22布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+    },
+    {
+      "page": 24,
+      "text": "1. 营业收入\r\n报告期内，公司实现营业收入555.42亿元，其中，利息净收入349.02亿元，在营业收入中占比62.84% ，同\r\n比上升9.88个百分点 ；非利息净收入206.40亿元，在营业收入中占比37.16% ，同比下降9.88个百分点。\r\n(1) 营业收入按业务类型划分的收入情况\r\n单位 ：人民币千元\r\n业务种类 2025年 2024年 数额同比增长\r\n(%)\r\n变动超过20%的项目\r\n金额 占比(%) 金额 占比(%) 原因说明\r\n发放贷款和垫款利息收入 61,824,061 56.68 58,109,159 55.02 6.39 –\r\n拆出资金利息收入 894,568 0.82 1,009,090 0.96 -11.35 –\r\n存放中央银行利息收入 1,511,990 1.39 1,486,706 1.41 1.70 –\r\n存放同业款项利息收入 445,688 0.41 361,712 0.34 23.22 存放同业款项收入增加\r\n资金业务利息收入 22,174,770 20.33 18,567,549 17.58 19.43 –\r\n其中 ：债券投资利息收入 21,041,527 19.29 16,265,010 15.40 29.37 债券投资收入增加\r\n其他利息收入 66 0.00 74 0.00 -10.81 –\r\n手续费及佣金收入 5,861,541 5.37 5,028,817 4.76 16.56 –\r\n其他项目收入 16,357,784 15.00 21,053,790 19.93 -22.30 公允价值变动收益减少\r\n(2) 营业收入按地区分布情况\r\n单位 ：人民币千元\r\n地区 营业收入 占比\r\n(%)\r\n营业利润 占比\r\n(%)\r\n江苏地区 51,504,809 92.73 24,307,870 92.99\r\n其他地区 4,037,107 7.27 1,832,358 7.01\r\n合计 55,541,916 100.00 26,140,228 100.00\r\n注： 营业收入按地区分布情况包含归属于该地区的子公司的营业收入。\r\n22 南京银行股份有限公司\r\n第四节  管理层讨论与分析",
+      "readable": true,
+      "text_hash": "4cd887abd4f07fd1681dc7d5c8cb0c543056bd0a4e0c2faa76c7355f66ed3d75",
+      "extraction_method": "shared-native-text-fallback.v1",
+      "layout_quality": "usable",
+      "layout_limitation": "物理页24布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+    },
+    {
+      "page": 25,
+      "text": "2. 利息净收入\r\n报告期内，公司利息净收入349.02亿元，较去年增加82.75亿元，同比增长31.08%。\r\n(1) 利息收入\r\n报告期内，利息收入868.51亿元，同比增长9.20%。发放贷款和垫款利息收入618.24亿元，同比增长\r\n6.39% ，其中公司贷款和垫款利息收入385.65亿元，同比增长6.12% ；个人贷款利息收入206.44亿元，\r\n同比增长6.47%。债券投资利息收入210.42亿元，同比增长29.37%。\r\n单位 ：人民币千元\r\n项目\r\n2025年 2024年\r\n同比增减\r\n(%)\r\n金额 占比\r\n(%)\r\n金额 占比\r\n(%)\r\n发放贷款和垫款 61,824,061 71.18 58,109,159 73.06 6.39\r\n其中 ：公司贷款和垫款 38,565,123 44.40 36,340,100 45.69 6.12\r\n个人贷款 20,644,165 23.77 19,389,891 24.38 6.47\r\n票据贴现 1,663,308 1.91 1,840,827 2.31 -9.64\r\n贸易融资 951,465 1.10 538,341 0.68 76.74\r\n存放同业款项 445,688 0.51 361,712 0.45 23.22\r\n存放中央银行 1,511,990 1.74 1,486,706 1.87 1.70\r\n拆出资金 894,568 1.03 1,009,090 1.27 -11.35\r\n买入返售金融资产 771,090 0.89 935,686 1.18 -17.59\r\n债券投资 21,041,527 24.23 16,265,010 20.45 29.37\r\n信托及资管计划 362,153 0.42 1,366,853 1.72 -73.50\r\n其他 66 0.00 74 0.00 -10.81\r\n合计 86,851,143 100.00 79,534,290 100.00 9.20\r\n(2) 利息支出\r\n报告期内，利息支出519.49亿元，同比下降1.81% ，其中 ：吸收存款利息支出315.76亿元，同比下降\r\n2.83% ，应付债券利息支出91.50亿元，同比下降4.08%。\r\n单位 ：人民币千元\r\n项目\r\n2025年 2024年\r\n同比增减\r\n(%)\r\n金额 占比\r\n(%)\r\n金额 占比\r\n(%)\r\n同业及其他金融机构存放款\r\n项 5,010,849 9.65 4,399,141 8.31 13.91\r\n向中央银行借款 3,195,681 6.15 3,646,000 6.89 -12.35\r\n拆入资金 1,659,123 3.19 1,889,099 3.57 -12.17\r\n吸收存款 31,575,996 60.78 32,494,254 61.42 -2.83\r\n卖出回购金融资产款 1,326,442 2.55 901,426 1.70 47.15\r\n应付债券 9,150,181 17.62 9,538,942 18.03 -4.08\r\n其他 31,020 0.06 38,745 0.07 -19.94\r\n合计 51,949,292 100.00 52,907,607 100.00 -1.81\r\n二零二五年度报告 23\r\n第四节  管理层讨论与分析",
+      "readable": true,
+      "text_hash": "8a604ba4ef253ad9ef46301280037c46c77306f096042744e82aafb3be839ccf",
+      "extraction_method": "shared-native-text-fallback.v1",
+      "layout_quality": "usable",
+      "layout_limitation": "物理页25布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+    },
+    {
+      "page": 26,
+      "text": "3. 生息资产、付息负债平均余额与平均利率情况\r\n单位 ：人民币千元\r\n2025年\r\n类别 平均余额 平均利率(%)\r\n生息资产 ： 2,418,436,360 3.59\r\n贷款 1,381,214,854 4.48\r\n其中 ：\r\n按贷款类型\r\n企业贷款 1,050,659,206 3.92\r\n零售贷款 330,555,648 6.25\r\n存放中央银行款项 108,752,908 1.39\r\n存放同业 37,464,812 1.19\r\n债券投资 807,396,960 2.65\r\n买入返售 48,316,653 1.60\r\n拆放同业 35,290,173 2.53\r\n付息负债 ： 2,610,235,979 1.99\r\n存款 1,641,998,365 2.04\r\n其中 ：\r\n按存款类型\r\n企业活期存款 300,926,016 0.44\r\n企业定期存款 788,735,072 2.33\r\n储蓄活期存款 51,335,340 0.06\r\n储蓄定期存款 501,001,937 2.74\r\n同业拆入 70,765,661 2.34\r\n已发行债券 453,933,277 2.02\r\n同业存放 192,663,679 1.61\r\n向中央银行借款 162,868,135 1.96\r\n卖出回购 86,952,660 1.53\r\n租赁负债 1,054,202 2.94\r\n注： 1. 已发行债券含发行的同业存单 ；\r\n 2. 债券投资含同业存单投资、以摊余成本计量的应收款项类投资。\r\n4. 非利息净收入\r\n报告期内，公司非利息净收入206.40亿元，较去年减少30.06亿元，同比下降12.71%。\r\n单位 ：人民币千元\r\n项目\r\n2025年 2024年\r\n同比增减\r\n(%)\r\n金额 占比\r\n(%)\r\n金额 占比\r\n(%)\r\n手续费及佣金净收入 4,282,281 20.75 2,592,597 10.96 65.17\r\n其中 ：手续费及佣金收入 5,861,541 28.40 5,028,817 21.27 16.56\r\n手续费及佣金支出 -1,579,260 -7.65 -2,436,220 -10.30 -35.18\r\n投资收益 18,348,667 88.90 13,617,837 57.59 34.74\r\n公允价值变动收益 -2,511,755 -12.17 7,376,521 31.20 -134.05\r\n汇兑收益 68,145 0.33 -596,026 -2.52 111.43\r\n其他业务收入 180,892 0.88 283,455 1.20 -36.18\r\n其他收益 215,804 1.04 371,937 1.57 -41.98\r\n资产处置收益 56,031 0.27 66 0.00 84,795.45\r\n合计 20,640,065 100.00 23,646,387 100.00 -12.71\r\n24 南京银行股份有限公司\r\n第四节  管理层讨论与分析",
+      "readable": true,
+      "text_hash": "ac8579dd4bce36bedc38ffb2bcb8ce09f1a8b3ecd4359a257e9de1b3913d7e1f",
+      "extraction_method": "shared-native-text-fallback.v1",
+      "layout_quality": "usable",
+      "layout_limitation": "物理页26布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+    },
+    {
+      "page": 46,
+      "text": "六、 报告期主营业务分析\r\n2025年，面对复杂多变的形势，公司上下坚决贯彻落实国家、上级党委政府和各级监管部门的决策部署，坚持稳\r\n中求进、以进促稳，加快战略规划落地执行，深化重点领域改革，高质量发展迈出更加坚实步伐。\r\n（ 一 ）公 司 金 融 强 化 协 同 ， 资 源 持 续 向 实 体 倾 斜\r\n报告期内，公司金融领域紧扣高质量发展主线，以新一轮组织架构改革为长效支撑，提升专业能力、强化协同效\r\n能、夯实服务根基，全面增强对区域经济发展的服务精准度与适配性。截至报告期末，对公贷款余额10,892.89亿\r\n元，较上年末增加1,530.85亿元，增幅16.35% ；对公存款余额10,730.93亿元，较上年末增长537.24亿元，增幅\r\n5.27%。报告期内，信贷资源持续向绿色金融、科技金融、普惠小微等重点领域倾斜，贷款余额较上年末增幅分\r\n别为30.08%、19.49%、17.46%。\r\n1.立足本源，精准服务实体经济。围绕产业化、数字化、生态化三维发力，持续完善高效赋能的实体经济服务体\r\n系。一是产业化推进行业金融。立足区域经济特色与产业禀赋，聚焦传统产业升级、新兴产业壮大、未来产业培\r\n育，严选十大重点产业赛道，不断迭代优化具有行业特征的全周期、全链条金融服务方案。二是数字化升级普惠金\r\n融。紧扣场景，持续完善普惠金融专业化经营体系，扎实落实小微企业融资协调机制，纵深推进科技赋能与场景\r\n生态共建，实现普惠金融更广覆盖、更优质效。报告期末“鑫e小微”系列产品累计触客超24万户。三是生态化服务\r\n区域金融。积极构建“金融+非金融”一体化综合服务生态，报告期内“智享+”对客服务平台实现全功能上线，企业\r\n智慧管家、对客权益平台、网银及鑫公司智能升级等四大数字化平台建设全面启动，在做优做强传统金融服务基础\r\n上，进一步延伸服务边界、丰富服务内涵。\r\n截至报告期末，公司营业网点总数达289家，小微金融服务覆盖面进一步扩大。监管全口径小微贷款余额3,517.99\r\n亿元，贷款户数56,385户。普惠型小微企业贷款余额1,578.55亿元，较上年末增长234.68亿元，增幅17.46% ，高\r\n于全行贷款平均增幅3.46个百分点。贷款户数52,253户，较上年末增长6,602户，实现金监局普惠型小微企业贷款\r\n余额增速不低于全行各项贷款增速目标。报告期内普惠型小微企业贷款加权平均利率为3.21% ，较2024年下降0.45\r\n个百分点。\r\n2.专业深耕，精进客户经营体系。立足自身资源禀赋与区域发展优势，持续优化服务体系，致力成为中小企业的\r\n主办银行、大型企业的特色服务银行。基础客户方面，优化迭代客户分层分类与权益体系建设，依托“获活提留\r\n访”“客户倍增”“鑫实体”等专项行动扩客增量，对公客户覆盖面持续拓宽，报告期末对公价值客户数较上年末增长\r\n19.04%。战略客户方面，系统重塑综合化经营体系，打造专属服务模式，以综合化经营、定制化服务为主线，\r\n创新整合“六大工作机制”与“四大支撑体系”，优化完善战略客户定制专属方案，确保服务始终贴近客户的发展与需\r\n求，与战略客户实现双向价值创造。机构客户方面，聚焦核心政务场景，加快重点业务资格突破，升级扩容“鑫e\r\n政务”全系产品，创新推出“军创平台”等民生场景解决方案，依托“政务+金融+产业”融合模式，协力构建数智政务\r\n新生态。\r\n44 南京银行股份有限公司\r\n第四节  管理层讨论与分析",
+      "readable": true,
+      "text_hash": "7a0f11038ee98914c0904805a802a42567cbadd6d529ef15cd716e05b8ba6a83",
+      "extraction_method": "shared-native-text-fallback.v1",
+      "layout_quality": "usable",
+      "layout_limitation": "物理页46布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+    },
+    {
+      "page": 50,
+      "text": "（三）金融市场多点突破，持续丰富创利增长点\r\n2025年，国内外形势复杂多变，宏观政策加大逆周期和跨周期调节力度，债券市场面临调整压力。在此背景下，\r\n金融市场板块紧紧围绕新五年战略规划“多元创利、协同赋能、品牌引领”价值主张，坚持精益经营、深挖客群价\r\n值、强化协同赋能、夯实管理基础，为公司高质量发展提供了有力支撑，市场影响力和品牌形象也进一步提升。\r\n1. 自营业务多措并举增收，多元驱动深化经营布局\r\n报告期内，公司自营业务积极研判、有效把握市场波动节奏。精耕细作做厚做宽收益，同业业务前瞻性压降\r\n交易类占比，推进配置型策略落地，通过资产精细化管理和摆布，夯实盈利根基 ；债券交易精准施策，根据\r\n市场变化积极进行品种轮动 ；以流动性安全为首要原则，精准做好头寸匡算及流动性平盘，多方式、多渠道灵\r\n活吸收同业负债，实现量价兼优。不断丰富贵金属交易品种和策略，增设贵金属业务部，落地贵金属期货和\r\n境外贵金属业务。获得上海黄金交易所银行间黄金询价做市商候选机构资格，提升黄金询价做市力度。上线\r\n积存金夜盘交易，推动对公黄金租赁业务落地开办，并首次被评选为上海黄金交易所年度优秀特别会员。着\r\n力推动柜台债券业务发展，积极探索新品种新客群，落地多笔首单创新业务。有序推进金融债销售，夯实公\r\n司资本实力。再获银行间外汇市场做市商资格，积极履行本外币做市商和利率债承销商义务，获得外汇交易\r\n中心“浮息债活跃做市商”“债券借贷X-Lending活跃机构”“标债远期活跃机构”以及“政策性银行金融债优秀承销\r\n商”等多项荣誉。深化同业客群价值挖掘，大力推进“1234”同业客户综合营销体系建设，实现客群经营从扩面\r\n增量向提质增效转型。截至报告期末，境内已准入同业客户超3,300户，产品合作总数达608个。\r\n2. 资产托管业务稳健发展，多元服务效能持续提升\r\n报告期内，资产托管业务以客户为中心，积极把握市场机遇，通过深化内部协同与业务布局，激发创新动\r\n能，推动业务规模与服务质效同步提升，市场竞争力进一步增强。重点业务实现多维突破，公募基金持续深\r\n化与头部客户的经营，产品创新与策略布局能力不断增强 ；成功开拓他行理财子公司托管合作 ；落地信托首单\r\n司库创新业务 ；实现多家保险公司托管白名单，业务结构更趋多元均衡。客户服务生态持续优化，客户覆盖\r\n度与产品丰富度稳步提升，报告期末托管产品数量超1万只，构建覆盖多资产类别服务生态，与头部机构合作\r\n纽带持续增强。风险管控不断夯实，持续完善风控管理体系，提高投资监督及风险把控，增强风险研判与决\r\n策支持能力。科技赋能步伐加快，落地智能核算、智能分拣等应用，推动“业技”深度融合，运营支撑更加高\r\n效。截至报告期末，公司资产托管业务总规模达3.90万亿元，较年初增长0.49万亿元，增幅14.37%。\r\n3. 南银理财业务精准发力，多元产品激活发展动能\r\n报告期内，南银理财紧跟行业发展趋势，精准捕捉市场机遇，经营管理质效持续提升，品牌市场影响力进一\r\n步增强。持续优化产品体系，始终秉持“以客户为中心”的理念，深耕“珠联璧合”理财品牌，精心打造“瑞”系\r\n列产品体系，有效满足投资者日益多元化的财富管理需求。渠道拓展成效显著，落地代销合作机构146家，累\r\n计服务客户约800万户，服务客群覆盖全国主要省份。积极锻造投研能力，推动投研能力转型升级，凭借专业\r\n的投研团队和科学的投资策略，累计24个季度排名普益标准城商系理财机构收益能力第一名，在金牛资产管\r\n理研究中心 · 2025年度理财公司“固收+”投资能力综合排名中，位居城农商行理财子公司第一。品牌影响力稳\r\n步提升，位列IPE“2025全球资管机构500强”榜单第303位，荣获“金牛奖”“金理财”等多项业内荣誉。\r\n48 南京银行股份有限公司\r\n第四节  管理层讨论与分析",
+      "readable": true,
+      "text_hash": "5e67e6b80720e41e033dd30800727b103a9e0148adcdb8bd1ad173a491a86bec",
+      "extraction_method": "shared-native-text-fallback.v1",
+      "layout_quality": "usable",
+      "layout_limitation": "物理页50布局未恢复；选中章节的布局边界为空或顺序异常；仅保留共享原生文本，表格列关系未核定，不猜列、金额或表头对应。"
+    }
+  ],
+  "accepted_records": [],
+  "evidence": {
+    "schema_version": "company_profile_common_core_evidence.v1",
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "601009.SH",
+      "report_id": "asset_da7a1c78af37568d16062fb2433708b3",
+      "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "spans": [],
+    "reused_facts": [],
+    "unresolved_field_ids": [],
+    "gaps": [],
+    "prepared_evidence": []
+  },
+  "chapters": [],
+  "completed_scopes": [],
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "601009.SH",
+      "report_id": "asset_da7a1c78af37568d16062fb2433708b3",
+      "document_version": "b7ed7b82689963ca038d635086d5a979e4fc35f5abfa9917dbf272361a554651",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2450,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "quality_review_profile": "semantic_extraction__scorpio_grok",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction__deepseek",
+        "review_max_output_tokens": 16384,
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_max_output_tokens": 12000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_review_execution": "deferred",
+        "workpaper_review_policy": "company_profile_workpaper_review.v16",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 1000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 79284,
+      "tokens_remaining": 920716
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  }
+}

@@ -1,0 +1,3483 @@
+{
+  "schema_version": "company_profile_research_api.v1",
+  "instrument_id": "000088.SZ",
+  "report": {
+    "instrument_id": "000088.SZ",
+    "report_id": "asset_6b86ececf7999ee89152eefc00dfd58c",
+    "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-22T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "base_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+  "latest_reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+  "readings": [
+    {
+      "work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+      "enrichment": null,
+      "origin": "llm_generated",
+      "review_execution": "deferred",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "reading_scope": {
+        "sections": [
+          {
+            "section_id": "section-0005",
+            "section_path": [
+              "第二节 公司简介和主要财务指标"
+            ],
+            "start_page": 6,
+            "end_page": 10,
+            "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+          },
+          {
+            "section_id": "section-0016",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ],
+            "start_page": 10,
+            "end_page": 11,
+            "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+          },
+          {
+            "section_id": "section-0025",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "start_page": 14,
+            "end_page": 18,
+            "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+          },
+          {
+            "section_id": "section-0038",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "主营业务"
+            ],
+            "start_page": 18,
+            "end_page": 19,
+            "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+          },
+          {
+            "section_id": "section-0069",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "九、主要控股参股公司分析"
+            ],
+            "start_page": 27,
+            "end_page": 27,
+            "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+          },
+          {
+            "section_id": "section-0790",
+            "section_path": [
+              "第八节 财务报告",
+              "十七、其他重要事项",
+              "1. 分部信息"
+            ],
+            "start_page": 233,
+            "end_page": 234,
+            "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+          }
+        ],
+        "unread_or_deferred": [
+          "第二节中的分季度指标、非经常性损益明细等零散财务子项，因总量指标已由公司简介和主要财务指标覆盖",
+          "行业情况、核心竞争力分析属于行业背景和泛化竞争力，优先级低于公司层面经营与收入结构",
+          "公司治理、董事薪酬、内控评价等章节与公司业务和收入解释关系较弱",
+          "未来发展的展望中的宏观展望和年度计划，本期实际经营变化已由主营业务分析覆盖，暂不扩读",
+          "第八节财务报告中除分部信息外的完整报表和大量会计政策、附注，因当前已有收入成本与分部信息，无需扩展到整份财务报告"
+        ],
+        "selection_rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。",
+        "stop_reason": "已覆盖公司业务与产品、经营模式、收入成本、主要业务构成、主要经营主体及分部收入结构，足以解释公司本期经营和收入来源；剩余内容多为行业背景、治理细节、未来计划或完整财务附注，继续扩读边际价值低，可在当前范围停止。",
+        "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+      },
+      "limitations": [
+        "本底稿仅基于选定章节，未覆盖行业背景、治理、完整财务报表附注；具体客户、供应商、部分工程投资额及股权比例等未获取，相关空白不表示公司不存在该等事项。"
+      ],
+      "generation": {
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-5d042cf87466a5a53b7d9ede:workpaper:sections",
+          "request_hash": "399c6c0000b18aba018f372746d7f9178724622fd70e47f2c33e8b1c0a58aa6e",
+          "response_hash": "d8033c2b81b7bb09856665854db1c00e82b032a5943ad63a55b1e768bc958793",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 15247,
+            "output_tokens": 2657,
+            "total_tokens": 17904
+          },
+          "scope_kind": "report_heading_index",
+          "heading_count": 575,
+          "section_ids": [
+            "section-0001",
+            "section-0002",
+            "section-0003",
+            "section-0004",
+            "section-0005",
+            "section-0006",
+            "section-0007",
+            "section-0008",
+            "section-0009",
+            "section-0010",
+            "section-0011",
+            "section-0012",
+            "section-0013",
+            "section-0014",
+            "section-0015",
+            "section-0016",
+            "section-0017",
+            "section-0018",
+            "section-0019",
+            "section-0020",
+            "section-0021",
+            "section-0022",
+            "section-0023",
+            "section-0024",
+            "section-0025",
+            "section-0026",
+            "section-0035",
+            "section-0038",
+            "section-0045",
+            "section-0046",
+            "section-0047",
+            "section-0048",
+            "section-0049",
+            "section-0050",
+            "section-0051",
+            "section-0052",
+            "section-0053",
+            "section-0054",
+            "section-0055",
+            "section-0056",
+            "section-0057",
+            "section-0058",
+            "section-0059",
+            "section-0060",
+            "section-0061",
+            "section-0062",
+            "section-0063",
+            "section-0066",
+            "section-0067",
+            "section-0068",
+            "section-0069",
+            "section-0070",
+            "section-0071",
+            "section-0072",
+            "section-0073",
+            "section-0074",
+            "section-0075",
+            "section-0076",
+            "section-0077",
+            "section-0078",
+            "section-0079",
+            "section-0080",
+            "section-0089",
+            "section-0090",
+            "section-0091",
+            "section-0092",
+            "section-0093",
+            "section-0096",
+            "section-0097",
+            "section-0100",
+            "section-0101",
+            "section-0102",
+            "section-0103",
+            "section-0104",
+            "section-0105",
+            "section-0106",
+            "section-0107",
+            "section-0108",
+            "section-0109",
+            "section-0110",
+            "section-0111",
+            "section-0112",
+            "section-0113",
+            "section-0114",
+            "section-0115",
+            "section-0116",
+            "section-0117",
+            "section-0118",
+            "section-0119",
+            "section-0120",
+            "section-0121",
+            "section-0122",
+            "section-0123",
+            "section-0124",
+            "section-0125",
+            "section-0126",
+            "section-0127",
+            "section-0128",
+            "section-0129",
+            "section-0130",
+            "section-0131",
+            "section-0132",
+            "section-0133",
+            "section-0134",
+            "section-0135",
+            "section-0136",
+            "section-0137",
+            "section-0138",
+            "section-0139",
+            "section-0140",
+            "section-0141",
+            "section-0142",
+            "section-0146",
+            "section-0147",
+            "section-0148",
+            "section-0149",
+            "section-0150",
+            "section-0157",
+            "section-0158",
+            "section-0159",
+            "section-0160",
+            "section-0161",
+            "section-0162",
+            "section-0163",
+            "section-0164",
+            "section-0165",
+            "section-0166",
+            "section-0167",
+            "section-0168",
+            "section-0169",
+            "section-0170",
+            "section-0171",
+            "section-0172",
+            "section-0174",
+            "section-0176",
+            "section-0177",
+            "section-0179",
+            "section-0180",
+            "section-0181",
+            "section-0182",
+            "section-0185",
+            "section-0186",
+            "section-0188",
+            "section-0190",
+            "section-0191",
+            "section-0192",
+            "section-0193",
+            "section-0194",
+            "section-0196",
+            "section-0197",
+            "section-0198",
+            "section-0199",
+            "section-0200",
+            "section-0202",
+            "section-0204",
+            "section-0205",
+            "section-0206",
+            "section-0207",
+            "section-0208",
+            "section-0209",
+            "section-0210",
+            "section-0211",
+            "section-0212",
+            "section-0213",
+            "section-0214",
+            "section-0215",
+            "section-0216",
+            "section-0217",
+            "section-0218",
+            "section-0219",
+            "section-0220",
+            "section-0221",
+            "section-0222",
+            "section-0223",
+            "section-0224",
+            "section-0225",
+            "section-0226",
+            "section-0227",
+            "section-0228",
+            "section-0229",
+            "section-0230",
+            "section-0231",
+            "section-0232",
+            "section-0233",
+            "section-0234",
+            "section-0235",
+            "section-0236",
+            "section-0237",
+            "section-0238",
+            "section-0239",
+            "section-0240",
+            "section-0241",
+            "section-0242",
+            "section-0243",
+            "section-0244",
+            "section-0245",
+            "section-0246",
+            "section-0247",
+            "section-0251",
+            "section-0252",
+            "section-0255",
+            "section-0256",
+            "section-0257",
+            "section-0258",
+            "section-0259",
+            "section-0260",
+            "section-0261",
+            "section-0262",
+            "section-0263",
+            "section-0264",
+            "section-0265",
+            "section-0266",
+            "section-0267",
+            "section-0268",
+            "section-0271",
+            "section-0272",
+            "section-0273",
+            "section-0274",
+            "section-0275",
+            "section-0276",
+            "section-0277",
+            "section-0279",
+            "section-0282",
+            "section-0283",
+            "section-0284",
+            "section-0285",
+            "section-0286",
+            "section-0287",
+            "section-0288",
+            "section-0289",
+            "section-0290",
+            "section-0291",
+            "section-0292",
+            "section-0293",
+            "section-0294",
+            "section-0295",
+            "section-0296",
+            "section-0297",
+            "section-0298",
+            "section-0299",
+            "section-0300",
+            "section-0301",
+            "section-0302",
+            "section-0303",
+            "section-0304",
+            "section-0305",
+            "section-0306",
+            "section-0307",
+            "section-0308",
+            "section-0309",
+            "section-0310",
+            "section-0311",
+            "section-0312",
+            "section-0313",
+            "section-0314",
+            "section-0315",
+            "section-0316",
+            "section-0317",
+            "section-0318",
+            "section-0319",
+            "section-0327",
+            "section-0328",
+            "section-0329",
+            "section-0336",
+            "section-0337",
+            "section-0338",
+            "section-0345",
+            "section-0346",
+            "section-0347",
+            "section-0348",
+            "section-0349",
+            "section-0350",
+            "section-0351",
+            "section-0352",
+            "section-0353",
+            "section-0354",
+            "section-0355",
+            "section-0356",
+            "section-0357",
+            "section-0358",
+            "section-0359",
+            "section-0360",
+            "section-0361",
+            "section-0362",
+            "section-0363",
+            "section-0364",
+            "section-0365",
+            "section-0366",
+            "section-0367",
+            "section-0368",
+            "section-0369",
+            "section-0370",
+            "section-0371",
+            "section-0372",
+            "section-0373",
+            "section-0374",
+            "section-0375",
+            "section-0376",
+            "section-0377",
+            "section-0378",
+            "section-0379",
+            "section-0380",
+            "section-0381",
+            "section-0382",
+            "section-0383",
+            "section-0384",
+            "section-0385",
+            "section-0386",
+            "section-0387",
+            "section-0388",
+            "section-0389",
+            "section-0390",
+            "section-0391",
+            "section-0392",
+            "section-0393",
+            "section-0394",
+            "section-0395",
+            "section-0396",
+            "section-0397",
+            "section-0398",
+            "section-0399",
+            "section-0400",
+            "section-0401",
+            "section-0402",
+            "section-0403",
+            "section-0404",
+            "section-0405",
+            "section-0406",
+            "section-0407",
+            "section-0408",
+            "section-0409",
+            "section-0410",
+            "section-0411",
+            "section-0412",
+            "section-0413",
+            "section-0414",
+            "section-0415",
+            "section-0416",
+            "section-0417",
+            "section-0418",
+            "section-0419",
+            "section-0420",
+            "section-0421",
+            "section-0422",
+            "section-0423",
+            "section-0424",
+            "section-0425",
+            "section-0426",
+            "section-0427",
+            "section-0428",
+            "section-0429",
+            "section-0430",
+            "section-0431",
+            "section-0435",
+            "section-0439",
+            "section-0440",
+            "section-0441",
+            "section-0442",
+            "section-0445",
+            "section-0448",
+            "section-0449",
+            "section-0453",
+            "section-0462",
+            "section-0463",
+            "section-0469",
+            "section-0470",
+            "section-0471",
+            "section-0476",
+            "section-0482",
+            "section-0485",
+            "section-0488",
+            "section-0491",
+            "section-0497",
+            "section-0498",
+            "section-0499",
+            "section-0504",
+            "section-0507",
+            "section-0510",
+            "section-0514",
+            "section-0519",
+            "section-0525",
+            "section-0526",
+            "section-0529",
+            "section-0530",
+            "section-0531",
+            "section-0532",
+            "section-0533",
+            "section-0536",
+            "section-0537",
+            "section-0538",
+            "section-0540",
+            "section-0543",
+            "section-0544",
+            "section-0547",
+            "section-0550",
+            "section-0553",
+            "section-0554",
+            "section-0555",
+            "section-0556",
+            "section-0557",
+            "section-0558",
+            "section-0559",
+            "section-0560",
+            "section-0561",
+            "section-0563",
+            "section-0565",
+            "section-0566",
+            "section-0567",
+            "section-0569",
+            "section-0570",
+            "section-0571",
+            "section-0572",
+            "section-0574",
+            "section-0577",
+            "section-0578",
+            "section-0579",
+            "section-0585",
+            "section-0586",
+            "section-0588",
+            "section-0591",
+            "section-0593",
+            "section-0596",
+            "section-0597",
+            "section-0598",
+            "section-0600",
+            "section-0601",
+            "section-0602",
+            "section-0603",
+            "section-0604",
+            "section-0606",
+            "section-0607",
+            "section-0608",
+            "section-0609",
+            "section-0610",
+            "section-0611",
+            "section-0613",
+            "section-0614",
+            "section-0617",
+            "section-0620",
+            "section-0621",
+            "section-0623",
+            "section-0626",
+            "section-0627",
+            "section-0629",
+            "section-0631",
+            "section-0633",
+            "section-0634",
+            "section-0640",
+            "section-0641",
+            "section-0642",
+            "section-0643",
+            "section-0644",
+            "section-0645",
+            "section-0648",
+            "section-0650",
+            "section-0652",
+            "section-0654",
+            "section-0655",
+            "section-0656",
+            "section-0658",
+            "section-0659",
+            "section-0660",
+            "section-0661",
+            "section-0662",
+            "section-0663",
+            "section-0664",
+            "section-0666",
+            "section-0667",
+            "section-0668",
+            "section-0669",
+            "section-0670",
+            "section-0674",
+            "section-0675",
+            "section-0678",
+            "section-0679",
+            "section-0683",
+            "section-0684",
+            "section-0685",
+            "section-0686",
+            "section-0687",
+            "section-0688",
+            "section-0689",
+            "section-0690",
+            "section-0691",
+            "section-0692",
+            "section-0693",
+            "section-0694",
+            "section-0696",
+            "section-0697",
+            "section-0698",
+            "section-0699",
+            "section-0700",
+            "section-0701",
+            "section-0702",
+            "section-0703",
+            "section-0704",
+            "section-0705",
+            "section-0706",
+            "section-0707",
+            "section-0710",
+            "section-0711",
+            "section-0715",
+            "section-0716",
+            "section-0718",
+            "section-0719",
+            "section-0720",
+            "section-0722",
+            "section-0723",
+            "section-0724",
+            "section-0726",
+            "section-0729",
+            "section-0730",
+            "section-0731",
+            "section-0732",
+            "section-0733",
+            "section-0737",
+            "section-0740",
+            "section-0744",
+            "section-0745",
+            "section-0746",
+            "section-0747",
+            "section-0748",
+            "section-0752",
+            "section-0753",
+            "section-0756",
+            "section-0757",
+            "section-0758",
+            "section-0759",
+            "section-0760",
+            "section-0761",
+            "section-0762",
+            "section-0763",
+            "section-0765",
+            "section-0766",
+            "section-0768",
+            "section-0769",
+            "section-0773",
+            "section-0776",
+            "section-0777",
+            "section-0778",
+            "section-0779",
+            "section-0786",
+            "section-0787",
+            "section-0788",
+            "section-0789",
+            "section-0790",
+            "section-0793",
+            "section-0794",
+            "section-0797",
+            "section-0798",
+            "section-0799",
+            "section-0800",
+            "section-0803",
+            "section-0807",
+            "section-0808",
+            "section-0809",
+            "section-0810",
+            "section-0811",
+            "section-0812",
+            "section-0813",
+            "section-0814",
+            "section-0815",
+            "section-0816",
+            "section-0817",
+            "section-0818",
+            "section-0819",
+            "section-0823",
+            "section-0824",
+            "section-0825",
+            "section-0826",
+            "section-0827",
+            "section-0828",
+            "section-0829",
+            "section-0830",
+            "section-0831"
+          ],
+          "physical_pages": []
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-5d042cf87466a5a53b7d9ede:workpaper:extract",
+          "request_hash": "f7e6b4c75fb4b4c86e6161194024a3ae965ca2e86c4b5890daa1e855f6c8f3a6",
+          "response_hash": "0e94f0309c461594e40c1eb19f96e82e83e7069b8d395ed91376470766dc6b73",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 14934,
+            "output_tokens": 28450,
+            "total_tokens": 43384
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0005",
+            "section-0016",
+            "section-0025",
+            "section-0038",
+            "section-0069",
+            "section-0790"
+          ],
+          "physical_pages": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            27,
+            233,
+            234
+          ]
+        }
+      },
+      "review_status": "not_reviewed",
+      "review_follow_up": {
+        "state": "not_needed",
+        "execution_started": false,
+        "next_purpose": null,
+        "resume_mode": null,
+        "retained_stages": [],
+        "candidate_ids": [],
+        "max_new_logical_requests": 0,
+        "original_draft_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "binding_status": "required_before_execution",
+        "requires": [
+          "original_draft_and_source_binding",
+          "preserve_current_use_restrictions",
+          "explicit_model_and_finite_budget",
+          "publication_write_permission"
+        ],
+        "reason": "superseded_by_review_successor"
+      },
+      "review_calls": [],
+      "evidence": [
+        {
+          "evidence_id": "source-0006",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "physical_pages": [
+            10
+          ],
+          "source_spans": [
+            {
+              "page": 10,
+              "start": 144,
+              "end": 1436,
+              "quote": "一、报告期内公司从事的主要业务\n\n\n\n    （一）报告期内公司所从事的主要业务\n\n    报告期内公司从事的主要业务包括：码头的开发与经营；货物装卸与运输；港口配套交通设施建设与经营；\n\n港口配套仓储及工业设施建设与经营等。港口行业方面，公司控股经营惠州荃湾煤炭港、深汕小漠港、黄石新港、\n\n常德港、津市港，参股经营盐田国际（一、二期）、盐田国际三期、西港区码头公司、曹妃甸港股份公司及海峡\n\n股份公司；高速公路行业方面，公司控股经营惠盐高速公司，对惠盐高速深圳段进行建设和运营管理；仓储业方\n\n面，公司控股经营盐田港           3#区海关出口货物监管仓库、5#区普通仓库，黄石新港现代物流园，参股经营中远物\n\n流盐田港保税物流中心。\n\n    （二）报告期内公司产品市场地位、竞争优势与劣势、主要的业绩驱动因素\n\n    公司立足盐田港，充分挖掘“一带一路”、粤港澳大湾区、长江经济带等国家战略契机，推进港口网络化\n\n布局和协同发展，夯实港口主业，促进港产城融合发展，建设世界一流的智慧、绿色港口企业。\n\n    竞争优势与劣势：优势：1.全球枢纽港地位稳固。盐田港凭借天然深水条件、先进的码头设施和突出的运\n\n营能力，成为大型船舶化时代船公司的首选良港、全球单体吞吐量最大的集装箱码头，是全球知名大港和全球枢\n\n纽港。2.国际一流港口品牌。盐田港坚持为客户创造价值，注重品牌与服务质量提升，多次荣获国内外行业殊荣，\n\n形成了国际一流港口品牌影响力。3.丰富的海港及内河码头运营经验。公司在粤港澳大湾区投资运营惠州荃湾煤\n\n炭港和小漠港，在长江经济带投资运营黄石新港、常德港、津市港，促进公司控参股企业港口资源协同发展，积\n\n累了丰富的港口建设管理运营经验。劣势：1.多元化人才储备不足。2.激励机制有待创新。\n\n    主要业绩驱动因素：1.宏观经济驱动：2025                 年，全球经济复苏缓慢，外部环境更趋复杂严峻，我国经济克\n\n服了多重不利因素影响，稳中有进，叠加内生动力增强、外贸结构优化，港口货物和集装箱吞吐量实现较快增长。\n\n2.战略投资驱动：近年来，公司加强港口投资布局，投资发展常德港、小漠港等项目，收购盐港运营公司                                               100%\n\n股权，2024   年设立深张港（江苏）港务有限公司，进一步布局长江经济带港口。3.资本运作驱动：2025                                       年以深\n\n汕投资公司为平台，成功引进洋浦中远海运特种运输有限公司作为战略投资者，提升“航运+港口+物流”一体化\n\n运营能力。4.创新业务模式驱动：公司控股的黄石新港创新粮食“散改集”、矿石“公转铁”、煤炭“铁水联运”\n\n集疏运模式改革，助力多式联运业务量和营收均创历史新高；惠州荃湾煤炭港创新“铁路物流总包”、与电厂客\n\n\n                                                20"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0007",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "physical_pages": [
+            11
+          ],
+          "source_spans": [
+            {
+              "page": 11,
+              "start": 0,
+              "end": 201,
+              "quote": "                                                  深圳市盐田港股份有限公司                 2025  年年度报告全文\n\n\n\n\n\n\n户合作共建煤炭采制化设备模式，强化粤东和赣南地区电厂对港口合作粘性；小漠港创新汽车地跑模式，减少集\n\n港、转运成本，促进港厂联动；常德港创新商务联盟合作模式，减少区域港口竞争，促进吞吐量和营收双增长。\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0008",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            14
+          ],
+          "source_spans": [
+            {
+              "page": 14,
+              "start": 1274,
+              "end": 1743,
+              "quote": "四、主营业务分析\n\n\n    1、概述\n\n\n\n    2025 年，公司不断创新管理和业务模式，充分发挥港口作为国家战略资源、区域发展战略支撑的重要作用，\n\n持续夯实盐田港作为全球干线枢纽港的发展基础，立足粤港澳大湾区，着眼全国主要战略区域布局，统筹推进生\n\n产经营、项目投资建设、资本运作等各项工作，做强做精港口主业，较好完成了各项工作。\n\n    （1）主要经营指标\n\n    报告期内，公司完成营业收入               85,833.48 万元，同比增加         6,476.68 万元，增幅      8.16%，主要是公司自营的\n\n惠盐高速公司以及深汕投资公司营收增加；实现利润总额                              155,045.59 万元，同比增加         9,828.92 万元，增幅\n\n6.77%，主要是公司投资收益增加以及惠盐高速公司车流量增加。其中：\n\n\n\n                                                  24"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0009",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            15
+          ],
+          "source_spans": [
+            {
+              "page": 15,
+              "start": 0,
+              "end": 1648,
+              "quote": "                                                   深圳市盐田港股份有限公司                   2025  年年度报告全文\n\n\n\n\n\n\n     港口业务方面：报告期内公司自营港口完成吞吐量                         3,692.60 万吨，同比下降         52.37 万吨，降幅      1.4%。具体\n\n如下：\n\n     ①报告期内黄石新港完成吞吐量                 2,027.41 万吨，同比减少         293.04 万吨，降幅      12.63%，主要是建筑行业持\n\n续低迷，砂石和铁矿吞吐量不及预期。\n\n     ②报告期内惠州荃湾煤炭港完成吞吐量                    919.86 万吨，同比增加        143.19 万吨，增幅      18.44%，主要是本年度\n\n创新铁路总包及联合营销模式，推动业务量增长。\n\n     ③小漠港全力拓展汽车滚装业务，新增                    5条内外贸滚装航线。报告期内完成吞吐量                     200.03 万吨，同比增加\n\n74.16万吨，增幅       58.92%，其中汽车滚装吞吐量            6.32 万辆，增幅      10.81%。\n\n     ④报告期内常德港完成吞吐量               262.22 万吨，同比增加         76.20万吨，增幅       40.96%，主要是德山机制砂合作线\n\n稳定运行促进砂石产量提升、护坡工程带来抛江石产量上升，推动业务量增加。\n\n     ⑤报告期内津市港完成吞吐量               283.08 万吨，同比减少         52.88万吨，降幅       15.74%，主要是津市机制砂因孟江\n\n垸采区原料供应限制产量减少，以及一季度水位较低，导致业务量不及预期。\n\n     高速公路业务方面：公司控股的惠盐高速公司实现荷坳互通主线进出深双方向导改，改扩建工程东西段达\n\n到预定可使用状态，道路通行能力大幅提升。报告期内完成收费车流量                                    5,491.39 万辆，同比增加        1,117.33  万辆\n\n次，增幅     25.54%，主要是路段主线已基本实现八车道贯通，车流量提升明显。\n\n     （2）分红及融资\n\n     ①持续做好分红工作：公司首次启动中期分红，全年派息                             11.33 亿元，分红频次与投资者回报力度进一步\n\n加大，有效提升投资者信心；②持续做好融资及财务管理工作：取得小漠港二期项目贷款、津市二期项目贷款，\n\n为项目建设提供资金支持；使用募集资金提前归还银行贷款，降低存量贷款及资金成本；分批次完成对全部控股\n\n企业的资金归集工作，优化资源配置并提升资金效益。\n\n     （3）投资发展\n\n     ①小漠港引战投工作：以深汕投资公司为平台，成功引进中远海运集团所属企业洋浦中远海运特种运输有\n\n限公司作为战略投资者，补齐运力、航线资源短板，“航运+港口+物流”一体化运营能力显著增强。②深张港项\n\n目：深张港项目稳步推进，与黄石新港联动业务量超额完成年度任务，长江中下游联动格局取得突破。③储备项\n\n目：国内泛粤港澳大湾区、长江经济带、琼州海峡及北部湾                              3 大组团，国外聚焦“一带一路”沿线区域，进一步\n\n丰富公司项目库，为公司可持续发展储备后续项目，为“十五五”发展积蓄动能。\n\n\n\n                                                   25"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0010",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            16
+          ],
+          "source_spans": [
+            {
+              "page": 16,
+              "start": 0,
+              "end": 1200,
+              "quote": "                                                 深圳市盐田港股份有限公司                 2025 年年度报告全文\n\n\n\n\n\n\n    （4）工程建设\n\n    ①小漠国际物流港二期工程：2              台岸桥设备完成交工验收，一次交验合格率达                     95.6%，完成后方陆域        32.7\n\n万平方米项目配套用地出让，水工主体实现开工建设，形象进度达                              40%。\n\n    ②惠盐高速改扩建工程：实现荷坳互通主线进出深双方向交通导改，主线瓶颈全面打通，东西段达到预定\n\n可使用状态，宝荷路跨线桥开放通行，道路通行能力大幅提升；荷坳服务区房建工程开工建设并完成主体结构及\n\n内部砌体施工。\n\n    ③黄石新港三期工程：三期智慧调度大楼正式投入使用，并先后获评黄石市、湖北省建筑优质工程，实现\n\n“资金+质量”双突破。\n\n    ④黄石新港粮食接卸中心项目：完成筒仓主体工程建设。\n\n    ⑤津市港二期工程：道路堆场完成交工验收，智能化、远程控制系统等配套工程完成施工。\n\n    （5）智慧港口建设\n\n    ①黄石新港“首台套”链斗式卸船机创新项目完成设备安装及单机调试；三期散货智慧化项目实现                                             5G 网络\n\n全港覆盖，港口全景数字孪生展现，设备物资信息化管理，全域可视化安防管理，斗轮机、装船机及出场皮带线\n\n远程操控作业，全力打造自动化、智慧化散货码头。\n\n    ②惠州荃湾煤炭港数字化建设一期项目生产、设备一体化管理平台、离岛运营一体化管理平台完成验收，\n\n实现生产流程线上化、设备全生命周期智能化管理。\n\n    ③小漠国际物流港         AGV 无人驳运创新项目进入实施阶段，打造“主机厂港口”全链路无人驳运标杆；商品\n\n车滚装生产系统完成验收评审；创新采用自动识别车架号技术，整体通关效率显著提升。\n\n    （6）绿色港口建设\n\n    ①黄石新港三期光伏车棚投用、散货陆域绿化工程完工，绿色港口建设成果显著，可持续发展能力进一步\n\n提升。\n\n    ②惠州荃湾煤炭港获得环境管理、能源管理体系                      ISO 双认证，完成四星级绿色港口认证。\n\n    ③小漠港取得零碳港口承诺性认证，完成零碳港口创建                          7项任务，光伏项目并网运行，获批首单绿色低碳\n\n港口信贷。\n\n    （7）公司治理及人才建设方面\n\n\n\n\n\n\n                                                26"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0011",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            17
+          ],
+          "source_spans": [
+            {
+              "page": 17,
+              "start": 0,
+              "end": 2402,
+              "quote": "                                                          深圳市盐田港股份有限公司                       2025  年年度报告全文\n\n\n\n\n\n\n     公司聚焦深化改革，扎实推进治理体系优化，通过优化治理体系、管控模式，提升组织效能与市场化机制\n\n建设，打造精简高效管理体系。形成“3                         个中心+5     个业务部门+3        个支持部门”的架构模式，实现公司本部战略\n\n管控与所属企业专业运营的有机协同。强化竞聘选拔，革新用人机制，有序推进各层级人岗适配工作。压缩管理\n\n层级，推进所属企业瘦身健体工作，释放组织效能。优化业绩考核体系，多维度升级考核模式，提升考核结果与\n\n企业绩效匹配度。\n\n     公司荣获       2024-2025  年度深交所信息披露评选“A”级(优秀)，连续                             16 年获深交所信息披露考核优秀，获\n\n中国上市公司协会“上市公司董事会最佳实践案例”“上市公司可持续发展最佳实践案例”等多项奖项，信息披\n\n露工作得到市场认可。\n\n     （8）安全生产工作\n\n     公司紧扣“治本攻坚三年行动”核心任务，以“风险防控、隐患清零”为目标，始终坚持“安全第一、预\n\n防为主、综合治理”方针，持续完善安全管理体系、强化责任落实、创新监管手段、提升应急能力。\n\n2、收入与成本\n\n（1）     营业收入构成\n\n\n                                                                                                              单位：元\n                                      2025 年                                     2024  年                         同比增减\n                            金额              占营业收入比重                     金额              占营业收入比重\n营业收入合计                 858,334,827.15                    100%      793,567,994.50                    100%                8.16%\n分行业\n高速公路收费                 248,952,712.31                  29.00%      204,021,331.91                 25.71%                22.02%\n港口货物装卸运                501,702,825.18                  58.45%      486,358,476.70                 61.29%                 3.15%\n输\n仓储及其他服务                107,679,289.66                  12.55%      103,188,185.89                 13.00%                 4.35%\n分产品\n主营业务收入                 858,334,827.15                100.00%       793,567,994.50                100.00%                 8.16%\n分地区\n华南地区                   586,045,960.91                  68.28%      513,357,248.85                 64.69%                14.16%\n华中地区                   272,288,866.24                  31.72%      280,210,745.65                 35.31%                -2.83%\n分销售模式\n\n\n（2）    占公司营业收入或营业利润                  10%以上的行业、产品、地区、销售模式的情况\n\n\n适用     □不适用\n                                                                                                              单位：元\n                     营业收入                营业成本                毛利率           营业收入比上            营业成本比上             毛利率比上年\n                                                                            年同期增减              年同期增减               同期增减\n\n\n\n                                                          27"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0016",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第八节 财务报告",
+            "十七、其他重要事项",
+            "1. 分部信息"
+          ],
+          "physical_pages": [
+            233
+          ],
+          "source_spans": [
+            {
+              "page": 233,
+              "start": 158,
+              "end": 1510,
+              "quote": "1.     分部信息\n\n      （1）报告分部的确定依据与会计政策\n\n      根据本公司的内部组织结构、管理要求及内部报告制度，本公司的经营业务划分为                                                                        3 个报告分部。这些报告分部是以公司日常内\n部管理要求的财务信息为基础确定的。本公司的管理层定期评价这些报告分部的经营成果，以决定向其分配资源及评价其业绩。\n\n      本公司报告分部包括：高速公路收费业务、港口货物装卸运输业务、仓储及其他服务、其他。\n\n      分部报告信息根据各分部向管理层报告时采用的会计政策及计量标准披露，这些会计政策及计量基础与编制财务报表时的会计政\n策及计量基础保持一致。\n\n      （2）分部利润或亏损、资产及负债\n\n 2025  年度/2025     年         高速公路收费                港口货物装卸运输                   仓储及其他业务                         其他                       抵销                       合计\n     12  月  31 日\n营业收入                            248,952,712.31            550,058,029.27           128,091,880.65                                     -68,767,795.08          858,334,827.15\n营业成本                              80,888,154.31           464,002,271.71            82,382,881.04                                     -34,328,370.27          592,944,936.79\n资产总额                          4,246,399,643.51        12,942,840,778.37          7,610,584,854.02        11,947,331,563.33       -12,777,802,867.18        23,969,353,972.05\n\n负债总额                          2,927,098,006.56          3,812,129,416.50         2,407,237,621.50            46,651,358.02        -4,920,067,124.22         4,273,049,278.36\n\n\n\n\n\n\n\n\n\n                                                                                      243"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        }
+      ]
+    },
+    {
+      "work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "workpaper_sha256": "967de4086e0b4de06df464418419cf3a73de67ab8a91a6dc0a7af9f2b20b570a",
+      "enrichment": null,
+      "origin": "llm_generated",
+      "review_recovery": {
+        "base_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+        "base_workpaper_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "plan_sha256": "b1f70a0ee9423324a51124c4be3eebd31b8c77ae4a8ac00c9861ae8253f07a99",
+        "report": {
+          "document_type": "annual_report",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "instrument_id": "000088.SZ",
+          "published_at": "2026-04-22T16:00:00+00:00",
+          "report_id": "asset_6b86ececf7999ee89152eefc00dfd58c",
+          "report_period": "2025-12-31"
+        },
+        "request_id": "6fn-review-000088-SZ"
+      },
+      "reading_scope": {
+        "sections": [
+          {
+            "section_id": "section-0005",
+            "section_path": [
+              "第二节 公司简介和主要财务指标"
+            ],
+            "start_page": 6,
+            "end_page": 10,
+            "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+          },
+          {
+            "section_id": "section-0016",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ],
+            "start_page": 10,
+            "end_page": 11,
+            "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+          },
+          {
+            "section_id": "section-0025",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "start_page": 14,
+            "end_page": 18,
+            "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+          },
+          {
+            "section_id": "section-0038",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "主营业务"
+            ],
+            "start_page": 18,
+            "end_page": 19,
+            "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+          },
+          {
+            "section_id": "section-0069",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "九、主要控股参股公司分析"
+            ],
+            "start_page": 27,
+            "end_page": 27,
+            "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+          },
+          {
+            "section_id": "section-0790",
+            "section_path": [
+              "第八节 财务报告",
+              "十七、其他重要事项",
+              "1. 分部信息"
+            ],
+            "start_page": 233,
+            "end_page": 234,
+            "rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。"
+          }
+        ],
+        "unread_or_deferred": [
+          "第二节中的分季度指标、非经常性损益明细等零散财务子项，因总量指标已由公司简介和主要财务指标覆盖",
+          "行业情况、核心竞争力分析属于行业背景和泛化竞争力，优先级低于公司层面经营与收入结构",
+          "公司治理、董事薪酬、内控评价等章节与公司业务和收入解释关系较弱",
+          "未来发展的展望中的宏观展望和年度计划，本期实际经营变化已由主营业务分析覆盖，暂不扩读",
+          "第八节财务报告中除分部信息外的完整报表和大量会计政策、附注，因当前已有收入成本与分部信息，无需扩展到整份财务报告"
+        ],
+        "selection_rationale": "选取公司简介和主要财务指标以获取公司口径的总量财务信息；选取“报告期内公司从事的主要业务”以说明公司业务结构、产品服务及经营驱动；选取“主营业务分析”以获取经营讨论、收入成本与本期变化；选取“主营业务”以补充公司主要业务收入构成；选取“主要控股参股公司分析”以解释主要经营主体和港口资产角色；选取“分部信息”以核对业务分部的收入权重和结构。上述章节均为实质经营或财务分析内容，且未同时选择父子层级。",
+        "stop_reason": "已覆盖公司业务与产品、经营模式、收入成本、主要业务构成、主要经营主体及分部收入结构，足以解释公司本期经营和收入来源；剩余内容多为行业背景、治理细节、未来计划或完整财务附注，继续扩读边际价值低，可在当前范围停止。",
+        "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+      },
+      "limitations": [
+        "本底稿仅基于选定章节，未覆盖行业背景、治理、完整财务报表附注；具体客户、供应商、部分工程投资额及股权比例等未获取，相关空白不表示公司不存在该等事项。"
+      ],
+      "generation": {
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-5d042cf87466a5a53b7d9ede:workpaper:sections",
+          "request_hash": "399c6c0000b18aba018f372746d7f9178724622fd70e47f2c33e8b1c0a58aa6e",
+          "response_hash": "d8033c2b81b7bb09856665854db1c00e82b032a5943ad63a55b1e768bc958793",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 15247,
+            "output_tokens": 2657,
+            "total_tokens": 17904
+          },
+          "scope_kind": "report_heading_index",
+          "heading_count": 575,
+          "section_ids": [
+            "section-0001",
+            "section-0002",
+            "section-0003",
+            "section-0004",
+            "section-0005",
+            "section-0006",
+            "section-0007",
+            "section-0008",
+            "section-0009",
+            "section-0010",
+            "section-0011",
+            "section-0012",
+            "section-0013",
+            "section-0014",
+            "section-0015",
+            "section-0016",
+            "section-0017",
+            "section-0018",
+            "section-0019",
+            "section-0020",
+            "section-0021",
+            "section-0022",
+            "section-0023",
+            "section-0024",
+            "section-0025",
+            "section-0026",
+            "section-0035",
+            "section-0038",
+            "section-0045",
+            "section-0046",
+            "section-0047",
+            "section-0048",
+            "section-0049",
+            "section-0050",
+            "section-0051",
+            "section-0052",
+            "section-0053",
+            "section-0054",
+            "section-0055",
+            "section-0056",
+            "section-0057",
+            "section-0058",
+            "section-0059",
+            "section-0060",
+            "section-0061",
+            "section-0062",
+            "section-0063",
+            "section-0066",
+            "section-0067",
+            "section-0068",
+            "section-0069",
+            "section-0070",
+            "section-0071",
+            "section-0072",
+            "section-0073",
+            "section-0074",
+            "section-0075",
+            "section-0076",
+            "section-0077",
+            "section-0078",
+            "section-0079",
+            "section-0080",
+            "section-0089",
+            "section-0090",
+            "section-0091",
+            "section-0092",
+            "section-0093",
+            "section-0096",
+            "section-0097",
+            "section-0100",
+            "section-0101",
+            "section-0102",
+            "section-0103",
+            "section-0104",
+            "section-0105",
+            "section-0106",
+            "section-0107",
+            "section-0108",
+            "section-0109",
+            "section-0110",
+            "section-0111",
+            "section-0112",
+            "section-0113",
+            "section-0114",
+            "section-0115",
+            "section-0116",
+            "section-0117",
+            "section-0118",
+            "section-0119",
+            "section-0120",
+            "section-0121",
+            "section-0122",
+            "section-0123",
+            "section-0124",
+            "section-0125",
+            "section-0126",
+            "section-0127",
+            "section-0128",
+            "section-0129",
+            "section-0130",
+            "section-0131",
+            "section-0132",
+            "section-0133",
+            "section-0134",
+            "section-0135",
+            "section-0136",
+            "section-0137",
+            "section-0138",
+            "section-0139",
+            "section-0140",
+            "section-0141",
+            "section-0142",
+            "section-0146",
+            "section-0147",
+            "section-0148",
+            "section-0149",
+            "section-0150",
+            "section-0157",
+            "section-0158",
+            "section-0159",
+            "section-0160",
+            "section-0161",
+            "section-0162",
+            "section-0163",
+            "section-0164",
+            "section-0165",
+            "section-0166",
+            "section-0167",
+            "section-0168",
+            "section-0169",
+            "section-0170",
+            "section-0171",
+            "section-0172",
+            "section-0174",
+            "section-0176",
+            "section-0177",
+            "section-0179",
+            "section-0180",
+            "section-0181",
+            "section-0182",
+            "section-0185",
+            "section-0186",
+            "section-0188",
+            "section-0190",
+            "section-0191",
+            "section-0192",
+            "section-0193",
+            "section-0194",
+            "section-0196",
+            "section-0197",
+            "section-0198",
+            "section-0199",
+            "section-0200",
+            "section-0202",
+            "section-0204",
+            "section-0205",
+            "section-0206",
+            "section-0207",
+            "section-0208",
+            "section-0209",
+            "section-0210",
+            "section-0211",
+            "section-0212",
+            "section-0213",
+            "section-0214",
+            "section-0215",
+            "section-0216",
+            "section-0217",
+            "section-0218",
+            "section-0219",
+            "section-0220",
+            "section-0221",
+            "section-0222",
+            "section-0223",
+            "section-0224",
+            "section-0225",
+            "section-0226",
+            "section-0227",
+            "section-0228",
+            "section-0229",
+            "section-0230",
+            "section-0231",
+            "section-0232",
+            "section-0233",
+            "section-0234",
+            "section-0235",
+            "section-0236",
+            "section-0237",
+            "section-0238",
+            "section-0239",
+            "section-0240",
+            "section-0241",
+            "section-0242",
+            "section-0243",
+            "section-0244",
+            "section-0245",
+            "section-0246",
+            "section-0247",
+            "section-0251",
+            "section-0252",
+            "section-0255",
+            "section-0256",
+            "section-0257",
+            "section-0258",
+            "section-0259",
+            "section-0260",
+            "section-0261",
+            "section-0262",
+            "section-0263",
+            "section-0264",
+            "section-0265",
+            "section-0266",
+            "section-0267",
+            "section-0268",
+            "section-0271",
+            "section-0272",
+            "section-0273",
+            "section-0274",
+            "section-0275",
+            "section-0276",
+            "section-0277",
+            "section-0279",
+            "section-0282",
+            "section-0283",
+            "section-0284",
+            "section-0285",
+            "section-0286",
+            "section-0287",
+            "section-0288",
+            "section-0289",
+            "section-0290",
+            "section-0291",
+            "section-0292",
+            "section-0293",
+            "section-0294",
+            "section-0295",
+            "section-0296",
+            "section-0297",
+            "section-0298",
+            "section-0299",
+            "section-0300",
+            "section-0301",
+            "section-0302",
+            "section-0303",
+            "section-0304",
+            "section-0305",
+            "section-0306",
+            "section-0307",
+            "section-0308",
+            "section-0309",
+            "section-0310",
+            "section-0311",
+            "section-0312",
+            "section-0313",
+            "section-0314",
+            "section-0315",
+            "section-0316",
+            "section-0317",
+            "section-0318",
+            "section-0319",
+            "section-0327",
+            "section-0328",
+            "section-0329",
+            "section-0336",
+            "section-0337",
+            "section-0338",
+            "section-0345",
+            "section-0346",
+            "section-0347",
+            "section-0348",
+            "section-0349",
+            "section-0350",
+            "section-0351",
+            "section-0352",
+            "section-0353",
+            "section-0354",
+            "section-0355",
+            "section-0356",
+            "section-0357",
+            "section-0358",
+            "section-0359",
+            "section-0360",
+            "section-0361",
+            "section-0362",
+            "section-0363",
+            "section-0364",
+            "section-0365",
+            "section-0366",
+            "section-0367",
+            "section-0368",
+            "section-0369",
+            "section-0370",
+            "section-0371",
+            "section-0372",
+            "section-0373",
+            "section-0374",
+            "section-0375",
+            "section-0376",
+            "section-0377",
+            "section-0378",
+            "section-0379",
+            "section-0380",
+            "section-0381",
+            "section-0382",
+            "section-0383",
+            "section-0384",
+            "section-0385",
+            "section-0386",
+            "section-0387",
+            "section-0388",
+            "section-0389",
+            "section-0390",
+            "section-0391",
+            "section-0392",
+            "section-0393",
+            "section-0394",
+            "section-0395",
+            "section-0396",
+            "section-0397",
+            "section-0398",
+            "section-0399",
+            "section-0400",
+            "section-0401",
+            "section-0402",
+            "section-0403",
+            "section-0404",
+            "section-0405",
+            "section-0406",
+            "section-0407",
+            "section-0408",
+            "section-0409",
+            "section-0410",
+            "section-0411",
+            "section-0412",
+            "section-0413",
+            "section-0414",
+            "section-0415",
+            "section-0416",
+            "section-0417",
+            "section-0418",
+            "section-0419",
+            "section-0420",
+            "section-0421",
+            "section-0422",
+            "section-0423",
+            "section-0424",
+            "section-0425",
+            "section-0426",
+            "section-0427",
+            "section-0428",
+            "section-0429",
+            "section-0430",
+            "section-0431",
+            "section-0435",
+            "section-0439",
+            "section-0440",
+            "section-0441",
+            "section-0442",
+            "section-0445",
+            "section-0448",
+            "section-0449",
+            "section-0453",
+            "section-0462",
+            "section-0463",
+            "section-0469",
+            "section-0470",
+            "section-0471",
+            "section-0476",
+            "section-0482",
+            "section-0485",
+            "section-0488",
+            "section-0491",
+            "section-0497",
+            "section-0498",
+            "section-0499",
+            "section-0504",
+            "section-0507",
+            "section-0510",
+            "section-0514",
+            "section-0519",
+            "section-0525",
+            "section-0526",
+            "section-0529",
+            "section-0530",
+            "section-0531",
+            "section-0532",
+            "section-0533",
+            "section-0536",
+            "section-0537",
+            "section-0538",
+            "section-0540",
+            "section-0543",
+            "section-0544",
+            "section-0547",
+            "section-0550",
+            "section-0553",
+            "section-0554",
+            "section-0555",
+            "section-0556",
+            "section-0557",
+            "section-0558",
+            "section-0559",
+            "section-0560",
+            "section-0561",
+            "section-0563",
+            "section-0565",
+            "section-0566",
+            "section-0567",
+            "section-0569",
+            "section-0570",
+            "section-0571",
+            "section-0572",
+            "section-0574",
+            "section-0577",
+            "section-0578",
+            "section-0579",
+            "section-0585",
+            "section-0586",
+            "section-0588",
+            "section-0591",
+            "section-0593",
+            "section-0596",
+            "section-0597",
+            "section-0598",
+            "section-0600",
+            "section-0601",
+            "section-0602",
+            "section-0603",
+            "section-0604",
+            "section-0606",
+            "section-0607",
+            "section-0608",
+            "section-0609",
+            "section-0610",
+            "section-0611",
+            "section-0613",
+            "section-0614",
+            "section-0617",
+            "section-0620",
+            "section-0621",
+            "section-0623",
+            "section-0626",
+            "section-0627",
+            "section-0629",
+            "section-0631",
+            "section-0633",
+            "section-0634",
+            "section-0640",
+            "section-0641",
+            "section-0642",
+            "section-0643",
+            "section-0644",
+            "section-0645",
+            "section-0648",
+            "section-0650",
+            "section-0652",
+            "section-0654",
+            "section-0655",
+            "section-0656",
+            "section-0658",
+            "section-0659",
+            "section-0660",
+            "section-0661",
+            "section-0662",
+            "section-0663",
+            "section-0664",
+            "section-0666",
+            "section-0667",
+            "section-0668",
+            "section-0669",
+            "section-0670",
+            "section-0674",
+            "section-0675",
+            "section-0678",
+            "section-0679",
+            "section-0683",
+            "section-0684",
+            "section-0685",
+            "section-0686",
+            "section-0687",
+            "section-0688",
+            "section-0689",
+            "section-0690",
+            "section-0691",
+            "section-0692",
+            "section-0693",
+            "section-0694",
+            "section-0696",
+            "section-0697",
+            "section-0698",
+            "section-0699",
+            "section-0700",
+            "section-0701",
+            "section-0702",
+            "section-0703",
+            "section-0704",
+            "section-0705",
+            "section-0706",
+            "section-0707",
+            "section-0710",
+            "section-0711",
+            "section-0715",
+            "section-0716",
+            "section-0718",
+            "section-0719",
+            "section-0720",
+            "section-0722",
+            "section-0723",
+            "section-0724",
+            "section-0726",
+            "section-0729",
+            "section-0730",
+            "section-0731",
+            "section-0732",
+            "section-0733",
+            "section-0737",
+            "section-0740",
+            "section-0744",
+            "section-0745",
+            "section-0746",
+            "section-0747",
+            "section-0748",
+            "section-0752",
+            "section-0753",
+            "section-0756",
+            "section-0757",
+            "section-0758",
+            "section-0759",
+            "section-0760",
+            "section-0761",
+            "section-0762",
+            "section-0763",
+            "section-0765",
+            "section-0766",
+            "section-0768",
+            "section-0769",
+            "section-0773",
+            "section-0776",
+            "section-0777",
+            "section-0778",
+            "section-0779",
+            "section-0786",
+            "section-0787",
+            "section-0788",
+            "section-0789",
+            "section-0790",
+            "section-0793",
+            "section-0794",
+            "section-0797",
+            "section-0798",
+            "section-0799",
+            "section-0800",
+            "section-0803",
+            "section-0807",
+            "section-0808",
+            "section-0809",
+            "section-0810",
+            "section-0811",
+            "section-0812",
+            "section-0813",
+            "section-0814",
+            "section-0815",
+            "section-0816",
+            "section-0817",
+            "section-0818",
+            "section-0819",
+            "section-0823",
+            "section-0824",
+            "section-0825",
+            "section-0826",
+            "section-0827",
+            "section-0828",
+            "section-0829",
+            "section-0830",
+            "section-0831"
+          ],
+          "physical_pages": []
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-5d042cf87466a5a53b7d9ede:workpaper:extract",
+          "request_hash": "f7e6b4c75fb4b4c86e6161194024a3ae965ca2e86c4b5890daa1e855f6c8f3a6",
+          "response_hash": "0e94f0309c461594e40c1eb19f96e82e83e7069b8d395ed91376470766dc6b73",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 14934,
+            "output_tokens": 28450,
+            "total_tokens": 43384
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0005",
+            "section-0016",
+            "section-0025",
+            "section-0038",
+            "section-0069",
+            "section-0790"
+          ],
+          "physical_pages": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            27,
+            233,
+            234
+          ]
+        }
+      },
+      "review_status": "completed_with_open_findings",
+      "review_follow_up": {
+        "state": "not_needed",
+        "execution_started": false,
+        "next_purpose": null,
+        "resume_mode": null,
+        "retained_stages": [],
+        "candidate_ids": [],
+        "max_new_logical_requests": 0,
+        "original_draft_sha256": "0d229b13758865f8a300bf5bb4ab5659fd0189adb72139fc9eec28b3a9e3ba65",
+        "binding_status": "required_before_execution",
+        "requires": [
+          "original_draft_and_source_binding",
+          "preserve_current_use_restrictions",
+          "explicit_model_and_finite_budget",
+          "publication_write_permission"
+        ],
+        "reason": "review_execution_completed"
+      },
+      "review_calls": [
+        {
+          "purpose": "review_profile_workpaper",
+          "request_id": "bp-work-fda2a880c4f77d20c3eb6b19:workpaper:review",
+          "request_hash": "631e282d602a0c085df5c23d89ab8b968260303a251effeab04637dbad18a6cb",
+          "response_hash": "4792e54a96ee5a3ec88deff525fc3e08ae4d0c4008aab7497c4af0c3b71b6bbd",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "semantic_extraction__scorpio_grok",
+          "logical_profile": "semantic_extraction__scorpio_grok",
+          "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 20664,
+            "output_tokens": 1116,
+            "total_tokens": 47994
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0005",
+            "section-0016",
+            "section-0025",
+            "section-0038",
+            "section-0069",
+            "section-0790"
+          ],
+          "physical_pages": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            27,
+            233,
+            234
+          ]
+        },
+        {
+          "purpose": "repair_profile_workpaper",
+          "request_id": "bp-work-fda2a880c4f77d20c3eb6b19:workpaper:repair",
+          "request_hash": "33a8c3f6de6257b1b09201c1a7edc0cf460bfd72e367e299a0c17cc6a1e7458e",
+          "response_hash": "2aa9c2011be77cf50b6680357bd8edb0ce52e1964c2c0c6a4b28ee79e06466df",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 12583,
+            "output_tokens": 8163,
+            "total_tokens": 20746
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0005",
+            "section-0016",
+            "section-0025",
+            "section-0038",
+            "section-0069",
+            "section-0790"
+          ],
+          "physical_pages": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            27,
+            233,
+            234
+          ]
+        },
+        {
+          "purpose": "verify_profile_workpaper_repair",
+          "request_id": "bp-work-fda2a880c4f77d20c3eb6b19:workpaper:repair-verify",
+          "request_hash": "3775bb850323bd8161793e1ec9acae0ba02f177c698567f8bb087d8186b64358",
+          "response_hash": "9e5e382b2c8bb9824ba676abe3ffbb372d50e1b155021f11d9202ac6e9aa9bac",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "selected_profile": "semantic_extraction__scorpio_grok",
+          "logical_profile": "semantic_extraction__scorpio_grok",
+          "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 14217,
+            "output_tokens": 426,
+            "total_tokens": 23128
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0005",
+            "section-0016",
+            "section-0025",
+            "section-0038",
+            "section-0069",
+            "section-0790"
+          ],
+          "physical_pages": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            27,
+            233,
+            234
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "source-0006",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "physical_pages": [
+            10
+          ],
+          "source_spans": [
+            {
+              "page": 10,
+              "start": 144,
+              "end": 1436,
+              "quote": "一、报告期内公司从事的主要业务\n\n\n\n    （一）报告期内公司所从事的主要业务\n\n    报告期内公司从事的主要业务包括：码头的开发与经营；货物装卸与运输；港口配套交通设施建设与经营；\n\n港口配套仓储及工业设施建设与经营等。港口行业方面，公司控股经营惠州荃湾煤炭港、深汕小漠港、黄石新港、\n\n常德港、津市港，参股经营盐田国际（一、二期）、盐田国际三期、西港区码头公司、曹妃甸港股份公司及海峡\n\n股份公司；高速公路行业方面，公司控股经营惠盐高速公司，对惠盐高速深圳段进行建设和运营管理；仓储业方\n\n面，公司控股经营盐田港           3#区海关出口货物监管仓库、5#区普通仓库，黄石新港现代物流园，参股经营中远物\n\n流盐田港保税物流中心。\n\n    （二）报告期内公司产品市场地位、竞争优势与劣势、主要的业绩驱动因素\n\n    公司立足盐田港，充分挖掘“一带一路”、粤港澳大湾区、长江经济带等国家战略契机，推进港口网络化\n\n布局和协同发展，夯实港口主业，促进港产城融合发展，建设世界一流的智慧、绿色港口企业。\n\n    竞争优势与劣势：优势：1.全球枢纽港地位稳固。盐田港凭借天然深水条件、先进的码头设施和突出的运\n\n营能力，成为大型船舶化时代船公司的首选良港、全球单体吞吐量最大的集装箱码头，是全球知名大港和全球枢\n\n纽港。2.国际一流港口品牌。盐田港坚持为客户创造价值，注重品牌与服务质量提升，多次荣获国内外行业殊荣，\n\n形成了国际一流港口品牌影响力。3.丰富的海港及内河码头运营经验。公司在粤港澳大湾区投资运营惠州荃湾煤\n\n炭港和小漠港，在长江经济带投资运营黄石新港、常德港、津市港，促进公司控参股企业港口资源协同发展，积\n\n累了丰富的港口建设管理运营经验。劣势：1.多元化人才储备不足。2.激励机制有待创新。\n\n    主要业绩驱动因素：1.宏观经济驱动：2025                 年，全球经济复苏缓慢，外部环境更趋复杂严峻，我国经济克\n\n服了多重不利因素影响，稳中有进，叠加内生动力增强、外贸结构优化，港口货物和集装箱吞吐量实现较快增长。\n\n2.战略投资驱动：近年来，公司加强港口投资布局，投资发展常德港、小漠港等项目，收购盐港运营公司                                               100%\n\n股权，2024   年设立深张港（江苏）港务有限公司，进一步布局长江经济带港口。3.资本运作驱动：2025                                       年以深\n\n汕投资公司为平台，成功引进洋浦中远海运特种运输有限公司作为战略投资者，提升“航运+港口+物流”一体化\n\n运营能力。4.创新业务模式驱动：公司控股的黄石新港创新粮食“散改集”、矿石“公转铁”、煤炭“铁水联运”\n\n集疏运模式改革，助力多式联运业务量和营收均创历史新高；惠州荃湾煤炭港创新“铁路物流总包”、与电厂客\n\n\n                                                20"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0007",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务"
+          ],
+          "physical_pages": [
+            11
+          ],
+          "source_spans": [
+            {
+              "page": 11,
+              "start": 0,
+              "end": 201,
+              "quote": "                                                  深圳市盐田港股份有限公司                 2025  年年度报告全文\n\n\n\n\n\n\n户合作共建煤炭采制化设备模式，强化粤东和赣南地区电厂对港口合作粘性；小漠港创新汽车地跑模式，减少集\n\n港、转运成本，促进港厂联动；常德港创新商务联盟合作模式，减少区域港口竞争，促进吞吐量和营收双增长。\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0008",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            14
+          ],
+          "source_spans": [
+            {
+              "page": 14,
+              "start": 1274,
+              "end": 1743,
+              "quote": "四、主营业务分析\n\n\n    1、概述\n\n\n\n    2025 年，公司不断创新管理和业务模式，充分发挥港口作为国家战略资源、区域发展战略支撑的重要作用，\n\n持续夯实盐田港作为全球干线枢纽港的发展基础，立足粤港澳大湾区，着眼全国主要战略区域布局，统筹推进生\n\n产经营、项目投资建设、资本运作等各项工作，做强做精港口主业，较好完成了各项工作。\n\n    （1）主要经营指标\n\n    报告期内，公司完成营业收入               85,833.48 万元，同比增加         6,476.68 万元，增幅      8.16%，主要是公司自营的\n\n惠盐高速公司以及深汕投资公司营收增加；实现利润总额                              155,045.59 万元，同比增加         9,828.92 万元，增幅\n\n6.77%，主要是公司投资收益增加以及惠盐高速公司车流量增加。其中：\n\n\n\n                                                  24"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0009",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            15
+          ],
+          "source_spans": [
+            {
+              "page": 15,
+              "start": 0,
+              "end": 1648,
+              "quote": "                                                   深圳市盐田港股份有限公司                   2025  年年度报告全文\n\n\n\n\n\n\n     港口业务方面：报告期内公司自营港口完成吞吐量                         3,692.60 万吨，同比下降         52.37 万吨，降幅      1.4%。具体\n\n如下：\n\n     ①报告期内黄石新港完成吞吐量                 2,027.41 万吨，同比减少         293.04 万吨，降幅      12.63%，主要是建筑行业持\n\n续低迷，砂石和铁矿吞吐量不及预期。\n\n     ②报告期内惠州荃湾煤炭港完成吞吐量                    919.86 万吨，同比增加        143.19 万吨，增幅      18.44%，主要是本年度\n\n创新铁路总包及联合营销模式，推动业务量增长。\n\n     ③小漠港全力拓展汽车滚装业务，新增                    5条内外贸滚装航线。报告期内完成吞吐量                     200.03 万吨，同比增加\n\n74.16万吨，增幅       58.92%，其中汽车滚装吞吐量            6.32 万辆，增幅      10.81%。\n\n     ④报告期内常德港完成吞吐量               262.22 万吨，同比增加         76.20万吨，增幅       40.96%，主要是德山机制砂合作线\n\n稳定运行促进砂石产量提升、护坡工程带来抛江石产量上升，推动业务量增加。\n\n     ⑤报告期内津市港完成吞吐量               283.08 万吨，同比减少         52.88万吨，降幅       15.74%，主要是津市机制砂因孟江\n\n垸采区原料供应限制产量减少，以及一季度水位较低，导致业务量不及预期。\n\n     高速公路业务方面：公司控股的惠盐高速公司实现荷坳互通主线进出深双方向导改，改扩建工程东西段达\n\n到预定可使用状态，道路通行能力大幅提升。报告期内完成收费车流量                                    5,491.39 万辆，同比增加        1,117.33  万辆\n\n次，增幅     25.54%，主要是路段主线已基本实现八车道贯通，车流量提升明显。\n\n     （2）分红及融资\n\n     ①持续做好分红工作：公司首次启动中期分红，全年派息                             11.33 亿元，分红频次与投资者回报力度进一步\n\n加大，有效提升投资者信心；②持续做好融资及财务管理工作：取得小漠港二期项目贷款、津市二期项目贷款，\n\n为项目建设提供资金支持；使用募集资金提前归还银行贷款，降低存量贷款及资金成本；分批次完成对全部控股\n\n企业的资金归集工作，优化资源配置并提升资金效益。\n\n     （3）投资发展\n\n     ①小漠港引战投工作：以深汕投资公司为平台，成功引进中远海运集团所属企业洋浦中远海运特种运输有\n\n限公司作为战略投资者，补齐运力、航线资源短板，“航运+港口+物流”一体化运营能力显著增强。②深张港项\n\n目：深张港项目稳步推进，与黄石新港联动业务量超额完成年度任务，长江中下游联动格局取得突破。③储备项\n\n目：国内泛粤港澳大湾区、长江经济带、琼州海峡及北部湾                              3 大组团，国外聚焦“一带一路”沿线区域，进一步\n\n丰富公司项目库，为公司可持续发展储备后续项目，为“十五五”发展积蓄动能。\n\n\n\n                                                   25"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0010",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            16
+          ],
+          "source_spans": [
+            {
+              "page": 16,
+              "start": 0,
+              "end": 1200,
+              "quote": "                                                 深圳市盐田港股份有限公司                 2025 年年度报告全文\n\n\n\n\n\n\n    （4）工程建设\n\n    ①小漠国际物流港二期工程：2              台岸桥设备完成交工验收，一次交验合格率达                     95.6%，完成后方陆域        32.7\n\n万平方米项目配套用地出让，水工主体实现开工建设，形象进度达                              40%。\n\n    ②惠盐高速改扩建工程：实现荷坳互通主线进出深双方向交通导改，主线瓶颈全面打通，东西段达到预定\n\n可使用状态，宝荷路跨线桥开放通行，道路通行能力大幅提升；荷坳服务区房建工程开工建设并完成主体结构及\n\n内部砌体施工。\n\n    ③黄石新港三期工程：三期智慧调度大楼正式投入使用，并先后获评黄石市、湖北省建筑优质工程，实现\n\n“资金+质量”双突破。\n\n    ④黄石新港粮食接卸中心项目：完成筒仓主体工程建设。\n\n    ⑤津市港二期工程：道路堆场完成交工验收，智能化、远程控制系统等配套工程完成施工。\n\n    （5）智慧港口建设\n\n    ①黄石新港“首台套”链斗式卸船机创新项目完成设备安装及单机调试；三期散货智慧化项目实现                                             5G 网络\n\n全港覆盖，港口全景数字孪生展现，设备物资信息化管理，全域可视化安防管理，斗轮机、装船机及出场皮带线\n\n远程操控作业，全力打造自动化、智慧化散货码头。\n\n    ②惠州荃湾煤炭港数字化建设一期项目生产、设备一体化管理平台、离岛运营一体化管理平台完成验收，\n\n实现生产流程线上化、设备全生命周期智能化管理。\n\n    ③小漠国际物流港         AGV 无人驳运创新项目进入实施阶段，打造“主机厂港口”全链路无人驳运标杆；商品\n\n车滚装生产系统完成验收评审；创新采用自动识别车架号技术，整体通关效率显著提升。\n\n    （6）绿色港口建设\n\n    ①黄石新港三期光伏车棚投用、散货陆域绿化工程完工，绿色港口建设成果显著，可持续发展能力进一步\n\n提升。\n\n    ②惠州荃湾煤炭港获得环境管理、能源管理体系                      ISO 双认证，完成四星级绿色港口认证。\n\n    ③小漠港取得零碳港口承诺性认证，完成零碳港口创建                          7项任务，光伏项目并网运行，获批首单绿色低碳\n\n港口信贷。\n\n    （7）公司治理及人才建设方面\n\n\n\n\n\n\n                                                26"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0011",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "四、主营业务分析"
+          ],
+          "physical_pages": [
+            17
+          ],
+          "source_spans": [
+            {
+              "page": 17,
+              "start": 0,
+              "end": 2402,
+              "quote": "                                                          深圳市盐田港股份有限公司                       2025  年年度报告全文\n\n\n\n\n\n\n     公司聚焦深化改革，扎实推进治理体系优化，通过优化治理体系、管控模式，提升组织效能与市场化机制\n\n建设，打造精简高效管理体系。形成“3                         个中心+5     个业务部门+3        个支持部门”的架构模式，实现公司本部战略\n\n管控与所属企业专业运营的有机协同。强化竞聘选拔，革新用人机制，有序推进各层级人岗适配工作。压缩管理\n\n层级，推进所属企业瘦身健体工作，释放组织效能。优化业绩考核体系，多维度升级考核模式，提升考核结果与\n\n企业绩效匹配度。\n\n     公司荣获       2024-2025  年度深交所信息披露评选“A”级(优秀)，连续                             16 年获深交所信息披露考核优秀，获\n\n中国上市公司协会“上市公司董事会最佳实践案例”“上市公司可持续发展最佳实践案例”等多项奖项，信息披\n\n露工作得到市场认可。\n\n     （8）安全生产工作\n\n     公司紧扣“治本攻坚三年行动”核心任务，以“风险防控、隐患清零”为目标，始终坚持“安全第一、预\n\n防为主、综合治理”方针，持续完善安全管理体系、强化责任落实、创新监管手段、提升应急能力。\n\n2、收入与成本\n\n（1）     营业收入构成\n\n\n                                                                                                              单位：元\n                                      2025 年                                     2024  年                         同比增减\n                            金额              占营业收入比重                     金额              占营业收入比重\n营业收入合计                 858,334,827.15                    100%      793,567,994.50                    100%                8.16%\n分行业\n高速公路收费                 248,952,712.31                  29.00%      204,021,331.91                 25.71%                22.02%\n港口货物装卸运                501,702,825.18                  58.45%      486,358,476.70                 61.29%                 3.15%\n输\n仓储及其他服务                107,679,289.66                  12.55%      103,188,185.89                 13.00%                 4.35%\n分产品\n主营业务收入                 858,334,827.15                100.00%       793,567,994.50                100.00%                 8.16%\n分地区\n华南地区                   586,045,960.91                  68.28%      513,357,248.85                 64.69%                14.16%\n华中地区                   272,288,866.24                  31.72%      280,210,745.65                 35.31%                -2.83%\n分销售模式\n\n\n（2）    占公司营业收入或营业利润                  10%以上的行业、产品、地区、销售模式的情况\n\n\n适用     □不适用\n                                                                                                              单位：元\n                     营业收入                营业成本                毛利率           营业收入比上            营业成本比上             毛利率比上年\n                                                                            年同期增减              年同期增减               同期增减\n\n\n\n                                                          27"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0016",
+          "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+          "section_path": [
+            "第八节 财务报告",
+            "十七、其他重要事项",
+            "1. 分部信息"
+          ],
+          "physical_pages": [
+            233
+          ],
+          "source_spans": [
+            {
+              "page": 233,
+              "start": 158,
+              "end": 1510,
+              "quote": "1.     分部信息\n\n      （1）报告分部的确定依据与会计政策\n\n      根据本公司的内部组织结构、管理要求及内部报告制度，本公司的经营业务划分为                                                                        3 个报告分部。这些报告分部是以公司日常内\n部管理要求的财务信息为基础确定的。本公司的管理层定期评价这些报告分部的经营成果，以决定向其分配资源及评价其业绩。\n\n      本公司报告分部包括：高速公路收费业务、港口货物装卸运输业务、仓储及其他服务、其他。\n\n      分部报告信息根据各分部向管理层报告时采用的会计政策及计量标准披露，这些会计政策及计量基础与编制财务报表时的会计政\n策及计量基础保持一致。\n\n      （2）分部利润或亏损、资产及负债\n\n 2025  年度/2025     年         高速公路收费                港口货物装卸运输                   仓储及其他业务                         其他                       抵销                       合计\n     12  月  31 日\n营业收入                            248,952,712.31            550,058,029.27           128,091,880.65                                     -68,767,795.08          858,334,827.15\n营业成本                              80,888,154.31           464,002,271.71            82,382,881.04                                     -34,328,370.27          592,944,936.79\n资产总额                          4,246,399,643.51        12,942,840,778.37          7,610,584,854.02        11,947,331,563.33       -12,777,802,867.18        23,969,353,972.05\n\n负债总额                          2,927,098,006.56          3,812,129,416.50         2,407,237,621.50            46,651,358.02        -4,920,067,124.22         4,273,049,278.36\n\n\n\n\n\n\n\n\n\n                                                                                      243"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "BS-F01",
+      "element": "business_structure",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "BS-N01",
+      "element": "business_structure",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "PS-F01",
+      "element": "products_services",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "PS-N01",
+      "element": "products_services",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006",
+        "source-0007",
+        "source-0009"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "RM-F01",
+      "element": "revenue_model",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006",
+        "source-0008"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "RM-N01",
+      "element": "revenue_model",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008",
+        "source-0011"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "SM-F01",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "SM-F02",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "SM-F03",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "SM-F04",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "SM-F05",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "地区收入拆分，地域不是业务分部"
+      ],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": null,
+      "prior_state": "limited",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "SM-N01",
+      "element": "scale_and_mix",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "OI-F01",
+      "element": "operations_and_inputs",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "OI-N01",
+      "element": "operations_and_inputs",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "CM-F01",
+      "element": "customers_channels_markets",
+      "state": "superseded",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "涉及多个港口及客户类型，非单一主体"
+      ],
+      "evidence_ids": [
+        "source-0006",
+        "source-0009"
+      ],
+      "fact": null,
+      "prior_state": "limited",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "CM-N01",
+      "element": "customers_channels_markets",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006",
+        "source-0011"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "OD-F01",
+      "element": "operating_drivers",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "OD-F02",
+      "element": "operating_drivers",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "OD-N01",
+      "element": "operating_drivers",
+      "state": "superseded",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "涉及多个港口及业务变化，非单一主体"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": null,
+      "prior_state": "limited",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "MC-F01",
+      "element": "material_changes",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "MC-F02",
+      "element": "material_changes",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "fact_id": "MC-N01",
+      "element": "material_changes",
+      "state": "superseded",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0010"
+      ],
+      "fact": null,
+      "prior_state": "pending",
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19"
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "BS-F01",
+      "element": "business_structure",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "BS-F01",
+        "text": "公司港口业务控股经营惠州荃湾煤炭港、深汕小漠港、黄石新港、常德港、津市港，参股经营盐田国际（一、二期）、盐田国际三期、西港区码头公司、曹妃甸港股份公司及海峡股份公司；高速公路业务控股经营惠盐高速公司；仓储业务控股经营盐田港3#区海关出口货物监管仓库、5#区普通仓库、黄石新港现代物流园，参股经营中远物流盐田港保税物流中心。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "BS-N01",
+      "element": "business_structure",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "BS-N01",
+        "text": "公司以港口业务为核心，同时经营高速公路和仓储业务，形成港口、高速公路、仓储三大板块；港口板块覆盖码头开发经营与货物装卸运输，高速公路板块运营惠盐高速深圳段，仓储板块提供出口监管仓、普通仓及物流园服务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "PS-F01",
+      "element": "products_services",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "PS-F01",
+        "text": "公司报告期内主要从事码头开发与经营、货物装卸与运输、港口配套交通设施建设与经营、港口配套仓储及工业设施建设与经营，以及高速公路收费和仓储及其他服务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "PS-N01",
+      "element": "products_services",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0006",
+        "source-0007",
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "PS-N01",
+        "text": "公司港口服务包括码头开发经营、货物装卸与运输，并延伸到港口配套交通、仓储及工业设施；具体业务中，黄石新港开展粮食“散改集”、矿石“公转铁”、煤炭“铁水联运”，小漠港拓展汽车滚装和汽车地跑模式，惠州荃湾煤炭港开展铁路物流总包并与电厂客户合作，常德港采用商务联盟合作模式；高速公路业务为惠盐高速深圳段建设与运营管理，仓储业务包括出口监管仓、普通仓及物流园服务。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006",
+          "source-0007",
+          "source-0009"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "RM-F01",
+      "element": "revenue_model",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "final",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0006",
+        "source-0008",
+        "source-0011"
+      ],
+      "fact": {
+        "fact_id": "RM-F01",
+        "text": "公司通过控股港口、高速公路和仓储资产开展经营，营业收入包括港口货物装卸运输、高速公路收费、仓储及其他服务；报告期内利润总额同比增长，主要原因是公司投资收益增加以及惠盐高速公司车流量增加。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006",
+          "source-0008",
+          "source-0011"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "RM-N01",
+      "element": "revenue_model",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0008",
+        "source-0011"
+      ],
+      "fact": {
+        "fact_id": "RM-N01",
+        "text": "公司收入主要来自港口货物装卸运输、高速公路收费和仓储及其他服务，其中港口业务是核心，高速公路收费和仓储服务是重要补充；利润增长还受到投资收益和惠盐高速车流量增加影响。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008",
+          "source-0011"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "SM-F01",
+      "element": "scale_and_mix",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": {
+        "fact_id": "SM-F01",
+        "text": "2025年公司营业收入合计858,334,827.15元。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [
+          {
+            "name": "营业收入合计",
+            "raw_value": "858,334,827.15",
+            "value": "858334827.15",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "SM-F02",
+      "element": "scale_and_mix",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": {
+        "fact_id": "SM-F02",
+        "text": "分行业营业收入中，高速公路收费收入248,952,712.31元，占营业收入29.00%。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [
+          {
+            "name": "高速公路收费营业收入",
+            "raw_value": "248,952,712.31",
+            "value": "248952712.31",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "高速公路收费占营业收入比重",
+            "raw_value": "29.00%",
+            "value": "29.00",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "SM-F03",
+      "element": "scale_and_mix",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": {
+        "fact_id": "SM-F03",
+        "text": "分行业营业收入中，港口货物装卸运输收入501,702,825.18元，占营业收入58.45%。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [
+          {
+            "name": "港口货物装卸运输营业收入",
+            "raw_value": "501,702,825.18",
+            "value": "501702825.18",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "港口货物装卸运输占营业收入比重",
+            "raw_value": "58.45%",
+            "value": "58.45",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "SM-F04",
+      "element": "scale_and_mix",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": {
+        "fact_id": "SM-F04",
+        "text": "分行业营业收入中，仓储及其他服务收入107,679,289.66元，占营业收入12.55%。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [
+          {
+            "name": "仓储及其他服务营业收入",
+            "raw_value": "107,679,289.66",
+            "value": "107679289.66",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "仓储及其他服务占营业收入比重",
+            "raw_value": "12.55%",
+            "value": "12.55",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "SM-F05",
+      "element": "scale_and_mix",
+      "state": "limited",
+      "label": "保真限用／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [
+        "地区收入拆分，地域不是业务分部"
+      ],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": {
+        "fact_id": "SM-F05",
+        "text": "分地区营业收入中，华南地区586,045,960.91元、占68.28%，华中地区272,288,866.24元、占31.72%。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [
+          {
+            "name": "华南地区营业收入",
+            "raw_value": "586,045,960.91",
+            "value": "586045960.91",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+          },
+          {
+            "name": "华南地区占营业收入比重",
+            "raw_value": "68.28%",
+            "value": "68.28",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+          },
+          {
+            "name": "华中地区营业收入",
+            "raw_value": "272,288,866.24",
+            "value": "272288866.24",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+          },
+          {
+            "name": "华中地区占营业收入比重",
+            "raw_value": "31.72%",
+            "value": "31.72",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": "营业收入合计",
+            "qualifier": "exact",
+            "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+          }
+        ],
+        "uncertainty_reason": "地区收入拆分，地域不是业务分部"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "SM-N01",
+      "element": "scale_and_mix",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "final",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0011",
+        "source-0016"
+      ],
+      "fact": {
+        "fact_id": "SM-N01",
+        "text": "公司营业收入按行业构成为：高速公路收费、港口货物装卸运输、仓储及其他服务。分部信息另按高速公路收费、港口货物装卸运输、仓储及其他业务列示，并包含其他及抵销，口径与营业收入构成表存在差异，本底稿分别保留，不将分部数强行等同于行业表数。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011",
+          "source-0016"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "OI-F01",
+      "element": "operations_and_inputs",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "OI-F01",
+        "text": "公司港口业务披露的竞争优势包括盐田港天然深水条件、先进码头设施和运营能力；公司通过控股和参股方式布局惠州荃湾煤炭港、小漠港、黄石新港、常德港、津市港等港口，并控股经营惠盐高速及仓储设施。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "OI-N01",
+      "element": "operations_and_inputs",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "final",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0011",
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "OI-N01",
+        "text": "公司形成“3个中心+5个业务部门+3个支持部门”的架构模式，实现公司本部战略管控与所属企业专业运营的有机协同；公司控股经营惠州荃湾煤炭港、深汕小漠港、黄石新港、常德港、津市港和惠盐高速公司，控股经营盐田港3#区海关出口货物监管仓库、5#区普通仓库及黄石新港现代物流园，并参股经营相关港口和仓储企业；公司立足盐田港，推进港口网络化布局和协同发展，促进港产城融合发展。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0011",
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "CM-F01",
+      "element": "customers_channels_markets",
+      "state": "limited",
+      "label": "保真限用／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [
+        "涉及多个港口及客户类型，非单一主体"
+      ],
+      "evidence_ids": [
+        "source-0006",
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "CM-F01",
+        "text": "公司港口业务服务大型船舶、电厂、汽车滚装及建筑行业砂石/铁矿等客户或货类；惠州荃湾煤炭港与电厂客户合作，小漠港拓展汽车滚装，黄石新港受建筑行业砂石和铁矿需求影响；高速公路业务服务通行车辆，仓储业务服务出口监管和物流园客户。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006",
+          "source-0009"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "涉及多个港口及客户类型，非单一主体"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "CM-N01",
+      "element": "customers_channels_markets",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0006",
+        "source-0011"
+      ],
+      "fact": {
+        "fact_id": "CM-N01",
+        "text": "公司港口网络覆盖粤港澳大湾区、长江经济带等区域，分地区收入以华南和华中为主；本次获取的章节未提供具体客户名称、客户集中度、销售模式明细及主要供应商名称，客户和渠道结构仍需补充。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006",
+          "source-0011"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "OD-F01",
+      "element": "operating_drivers",
+      "state": "limited",
+      "label": "保真限用／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [
+        "模型源核仅支持原描述及未受限指标；部分原指标已隔离，不能视为完整数值覆盖。",
+        "原文、期间与引用均支持“报告期内公司自营港口完成吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%”。但“自营港口”是控股自营港口经营合计，当地文已排除参股码头，不能由合并集团枚举忠实表达；consolidated_group会把统计对象扩成含参股港口的集团整体。本项只限制该事实的主体枚举，不改写叙述，也不据此认定指标范围。",
+        "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "OD-F01",
+        "text": "报告期内公司自营港口完成吞吐量3,692.60万吨，同比减少52.37万吨，降幅1.4%。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "原文、期间与引用均支持“报告期内公司自营港口完成吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%”。但“自营港口”是控股自营港口经营合计，当地文已排除参股码头，不能由合并集团枚举忠实表达；consolidated_group会把统计对象扩成含参股港口的集团整体。本项只限制该事实的主体枚举，不改写叙述，也不据此认定指标范围。"
+      },
+      "subject_scope_gap": {
+        "field": "subject_scope",
+        "state": "unclear",
+        "reason": "原文、期间与引用均支持“报告期内公司自营港口完成吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%”。但“自营港口”是控股自营港口经营合计，当地文已排除参股码头，不能由合并集团枚举忠实表达；consolidated_group会把统计对象扩成含参股港口的集团整体。本项只限制该事实的主体枚举，不改写叙述，也不据此认定指标范围。",
+        "consolidated_aggregation_allowed": false,
+        "usage_restriction": "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。",
+        "review_basis": "model_source_check",
+        "model_finding_ids": [
+          "REV-OD-F01-SCOPE"
+        ],
+        "model_reasons": [
+          "原文、期间与引用均支持“报告期内公司自营港口完成吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%”。但“自营港口”是控股自营港口经营合计，当地文已排除参股码头，不能由合并集团枚举忠实表达；consolidated_group会把统计对象扩成含参股港口的集团整体。本项只限制该事实的主体枚举，不改写叙述，也不据此认定指标范围。"
+        ]
+      },
+      "metric_gaps": [
+        {
+          "metric_index": 0,
+          "name": "自营港口吞吐量",
+          "state": "withheld",
+          "reason": "叙述、2025年度期间、下降方向与引用受source-0009支持：吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%，减少与降幅均被指标名称保留。原metrics第0、1、2位却一律标为consolidated_group。三指标的源对象都是“公司自营港口”，不是合并集团整体，也不能从事实枚举继承；金额、单位和比较方向本身未发现错误。本项只限制这些原始位置，不提供替换值。",
+          "review_basis": "model_source_check",
+          "model_finding_ids": [
+            "REV-OD-F01-METRICS"
+          ],
+          "model_reasons": [
+            "叙述、2025年度期间、下降方向与引用受source-0009支持：吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%，减少与降幅均被指标名称保留。原metrics第0、1、2位却一律标为consolidated_group。三指标的源对象都是“公司自营港口”，不是合并集团整体，也不能从事实枚举继承；金额、单位和比较方向本身未发现错误。本项只限制这些原始位置，不提供替换值。"
+          ]
+        },
+        {
+          "metric_index": 1,
+          "name": "自营港口吞吐量同比减少量",
+          "state": "withheld",
+          "reason": "叙述、2025年度期间、下降方向与引用受source-0009支持：吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%，减少与降幅均被指标名称保留。原metrics第0、1、2位却一律标为consolidated_group。三指标的源对象都是“公司自营港口”，不是合并集团整体，也不能从事实枚举继承；金额、单位和比较方向本身未发现错误。本项只限制这些原始位置，不提供替换值。",
+          "review_basis": "model_source_check",
+          "model_finding_ids": [
+            "REV-OD-F01-METRICS"
+          ],
+          "model_reasons": [
+            "叙述、2025年度期间、下降方向与引用受source-0009支持：吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%，减少与降幅均被指标名称保留。原metrics第0、1、2位却一律标为consolidated_group。三指标的源对象都是“公司自营港口”，不是合并集团整体，也不能从事实枚举继承；金额、单位和比较方向本身未发现错误。本项只限制这些原始位置，不提供替换值。"
+          ]
+        },
+        {
+          "metric_index": 2,
+          "name": "自营港口吞吐量同比降幅",
+          "state": "withheld",
+          "reason": "叙述、2025年度期间、下降方向与引用受source-0009支持：吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%，减少与降幅均被指标名称保留。原metrics第0、1、2位却一律标为consolidated_group。三指标的源对象都是“公司自营港口”，不是合并集团整体，也不能从事实枚举继承；金额、单位和比较方向本身未发现错误。本项只限制这些原始位置，不提供替换值。",
+          "review_basis": "model_source_check",
+          "model_finding_ids": [
+            "REV-OD-F01-METRICS"
+          ],
+          "model_reasons": [
+            "叙述、2025年度期间、下降方向与引用受source-0009支持：吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%，减少与降幅均被指标名称保留。原metrics第0、1、2位却一律标为consolidated_group。三指标的源对象都是“公司自营港口”，不是合并集团整体，也不能从事实枚举继承；金额、单位和比较方向本身未发现错误。本项只限制这些原始位置，不提供替换值。"
+          ]
+        }
+      ],
+      "metric_source_indices": []
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "OD-F02",
+      "element": "operating_drivers",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "OD-F02",
+        "text": "报告期内惠盐高速公司完成收费车流量5,491.39万辆，同比增加1,117.33万辆次，增幅25.54%。",
+        "subject_scope": "named_subsidiary",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "收费车流量",
+            "raw_value": "5,491.39",
+            "value": "5491.39",
+            "unit": "万辆",
+            "source_unit": "万辆",
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "收费车流量同比增加量",
+            "raw_value": "1,117.33",
+            "value": "1117.33",
+            "unit": "万辆次",
+            "source_unit": "万辆次",
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "收费车流量同比增幅",
+            "raw_value": "25.54%",
+            "value": "25.54",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "OD-N01",
+      "element": "operating_drivers",
+      "state": "limited",
+      "label": "保真限用／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [
+        "涉及多个港口及业务变化，非单一主体"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "OD-N01",
+        "text": "港口业务变化受区域需求和新业务模式影响：黄石新港因建筑行业低迷、砂石和铁矿吞吐量不及预期；惠州荃湾煤炭港因铁路总包及联合营销模式推动业务量增长；小漠港拓展汽车滚装并新增内外贸滚装航线；常德港因机制砂合作线稳定运行和护坡工程带来抛江石产量上升；津市港受机制砂原料供应限制及一季度低水位影响。高速公路业务受惠盐高速改扩建后主线贯通、车流量提升影响。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [],
+        "uncertainty_reason": "涉及多个港口及业务变化，非单一主体"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "MC-F01",
+      "element": "material_changes",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "fact": {
+        "fact_id": "MC-F01",
+        "text": "报告期内公司营业收入同比增加6,476.68万元，增幅8.16%，主要是公司自营的惠盐高速公司以及深汕投资公司营收增加。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0008"
+        ],
+        "metrics": [
+          {
+            "name": "营业收入同比增加额",
+            "raw_value": "6,476.68",
+            "value": "6476.68",
+            "unit": "万元",
+            "source_unit": "万元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "营业收入同比增幅",
+            "raw_value": "8.16%",
+            "value": "8.16",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "2024年",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "MC-F02",
+      "element": "material_changes",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "fact": {
+        "fact_id": "MC-F02",
+        "text": "2025年公司以深汕投资公司为平台，成功引进洋浦中远海运特种运输有限公司作为战略投资者，以提升“航运+港口+物流”一体化运营能力。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "fact_id": "MC-N01",
+      "element": "material_changes",
+      "state": "reviewed",
+      "label": "已核（研究用途，非正式接受）／模型源核",
+      "review_basis": "model_source_check",
+      "model_review_stage": "initial",
+      "reasons": [],
+      "evidence_ids": [
+        "source-0010"
+      ],
+      "fact": {
+        "fact_id": "MC-N01",
+        "text": "报告期内公司推进小漠国际物流港二期、惠盐高速改扩建、黄石新港三期及津市港二期等工程，并开展智慧港口和绿色港口建设；这些进展影响后续运营能力，不等同于当期已完成的收入贡献。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    }
+  ],
+  "information_gaps": [
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "element": "business_structure",
+      "status": "observed",
+      "reasons": [
+        "未逐一展开所有参股港口的具体股权比例及运营安排。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "element": "products_services",
+      "status": "observed",
+      "reasons": [
+        "未获取各港口、仓储设施的服务能力、收费标准及细分产品收入。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "element": "revenue_model",
+      "status": "observed",
+      "reasons": [
+        "未获取分产品收入、成本明细及投资收益构成。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "element": "scale_and_mix",
+      "status": "observed",
+      "reasons": [
+        "分部信息中“其他”分部未在本次片段显示金额，抵销项单独列示；分部口径与行业表口径存在差异，未强行合并。未纳入毛利率、成本等补充指标。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "element": "operations_and_inputs",
+      "status": "observed",
+      "reasons": [
+        "未获取港口泊位、设备、土地等资源的完整数量明细；本次获取的章节未提供主要原材料采购信息。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "element": "customers_channels_markets",
+      "status": "observed",
+      "reasons": [
+        "具体客户名称、客户集中度、销售模式明细及主要供应商名称未获取成功，不能确认具体客户和供应商结构。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "element": "operating_drivers",
+      "status": "observed",
+      "reasons": [
+        "未获取各港口吞吐量增减的完整量化归因；部分驱动为管理层解释，未拆分到收入贡献。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-5d042cf87466a5a53b7d9ede",
+      "active": false,
+      "superseded_by_review_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "element": "material_changes",
+      "status": "observed",
+      "reasons": [
+        "未获取全部在建项目投资额、进度金额及2026年计划；战略投资者持股比例未获取。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "superseded_by_review"
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "active": true,
+      "element": "business_structure",
+      "status": "observed",
+      "reasons": [
+        "未逐一展开所有参股港口的具体股权比例及运营安排。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "active": true,
+      "element": "products_services",
+      "status": "observed",
+      "reasons": [
+        "未获取各港口、仓储设施的服务能力、收费标准及细分产品收入。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "active": true,
+      "element": "revenue_model",
+      "status": "observed",
+      "reasons": [
+        "未获取分产品收入、成本明细及投资收益构成。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "active": true,
+      "element": "scale_and_mix",
+      "status": "observed",
+      "reasons": [
+        "分部信息中“其他”分部未在本次片段显示金额，抵销项单独列示；分部口径与行业表口径存在差异，未强行合并。未纳入毛利率、成本等补充指标。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "active": true,
+      "element": "operations_and_inputs",
+      "status": "observed",
+      "reasons": [
+        "未获取港口泊位、设备、土地等资源的完整数量明细；本次获取的章节未提供主要原材料采购信息。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "active": true,
+      "element": "customers_channels_markets",
+      "status": "observed",
+      "reasons": [
+        "具体客户名称、客户集中度、销售模式明细及主要供应商名称未获取成功，不能确认具体客户和供应商结构。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "active": true,
+      "element": "operating_drivers",
+      "status": "observed",
+      "reasons": [
+        "未获取各港口吞吐量增减的完整量化归因；部分驱动为管理层解释，未拆分到收入贡献。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "active": true,
+      "element": "material_changes",
+      "status": "observed",
+      "reasons": [
+        "未获取全部在建项目投资额、进度金额及2026年计划；战略投资者持股比例未获取。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "active": true,
+      "element": "operating_drivers",
+      "fact_id": "OD-F01",
+      "status": "unclear",
+      "metric_indices": [
+        0,
+        1,
+        2
+      ],
+      "metric_names": [
+        "自营港口吞吐量",
+        "自营港口吞吐量同比减少量",
+        "自营港口吞吐量同比降幅"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "reasons": [
+        "叙述、2025年度期间、下降方向与引用受source-0009支持：吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%，减少与降幅均被指标名称保留。原metrics第0、1、2位却一律标为consolidated_group。三指标的源对象都是“公司自营港口”，不是合并集团整体，也不能从事实枚举继承；金额、单位和比较方向本身未发现错误。本项只限制这些原始位置，不提供替换值。",
+        "叙述、2025年度期间、下降方向与引用受source-0009支持：吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%，减少与降幅均被指标名称保留。原metrics第0、1、2位却一律标为consolidated_group。三指标的源对象都是“公司自营港口”，不是合并集团整体，也不能从事实枚举继承；金额、单位和比较方向本身未发现错误。本项只限制这些原始位置，不提供替换值。",
+        "叙述、2025年度期间、下降方向与引用受source-0009支持：吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%，减少与降幅均被指标名称保留。原metrics第0、1、2位却一律标为consolidated_group。三指标的源对象都是“公司自营港口”，不是合并集团整体，也不能从事实枚举继承；金额、单位和比较方向本身未发现错误。本项只限制这些原始位置，不提供替换值。"
+      ],
+      "review_basis": "model_source_check",
+      "model_finding_ids": [
+        "REV-OD-F01-METRICS"
+      ],
+      "suggested_reading": "建议定向精读该事实的原业务章节，核对指标主体、方向、期间和表头；不推断替代值。",
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "active": true,
+      "element": "operating_drivers",
+      "fact_id": "OD-F01",
+      "status": "unclear",
+      "field": "subject_scope",
+      "state": "unclear",
+      "reason": "原文、期间与引用均支持“报告期内公司自营港口完成吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%”。但“自营港口”是控股自营港口经营合计，当地文已排除参股码头，不能由合并集团枚举忠实表达；consolidated_group会把统计对象扩成含参股港口的集团整体。本项只限制该事实的主体枚举，不改写叙述，也不据此认定指标范围。",
+      "consolidated_aggregation_allowed": false,
+      "usage_restriction": "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。",
+      "review_basis": "model_source_check",
+      "model_finding_ids": [
+        "REV-OD-F01-SCOPE"
+      ],
+      "model_reasons": [
+        "原文、期间与引用均支持“报告期内公司自营港口完成吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%”。但“自营港口”是控股自营港口经营合计，当地文已排除参股码头，不能由合并集团枚举忠实表达；consolidated_group会把统计对象扩成含参股港口的集团整体。本项只限制该事实的主体枚举，不改写叙述，也不据此认定指标范围。"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "reasons": [
+        "原文、期间与引用均支持“报告期内公司自营港口完成吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%”。但“自营港口”是控股自营港口经营合计，当地文已排除参股码头，不能由合并集团枚举忠实表达；consolidated_group会把统计对象扩成含参股港口的集团整体。本项只限制该事实的主体枚举，不改写叙述，也不据此认定指标范围。",
+        "不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    }
+  ],
+  "suggested_acquisitions": [
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "active": true,
+      "element": "operating_drivers",
+      "fact_id": "OD-F01",
+      "metric_indices": [
+        0,
+        1,
+        2
+      ],
+      "metric_names": [
+        "自营港口吞吐量",
+        "自营港口吞吐量同比减少量",
+        "自营港口吞吐量同比降幅"
+      ],
+      "severity": "material",
+      "reason": "建议定向精读该事实的原业务章节，核对指标主体、方向、期间和表头；不推断替代值。 叙述、2025年度期间、下降方向与引用受source-0009支持：吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%，减少与降幅均被指标名称保留。原metrics第0、1、2位却一律标为consolidated_group。三指标的源对象都是“公司自营港口”，不是合并集团整体，也不能从事实枚举继承；金额、单位和比较方向本身未发现错误。本项只限制这些原始位置，不提供替换值。；叙述、2025年度期间、下降方向与引用受source-0009支持：吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%，减少与降幅均被指标名称保留。原metrics第0、1、2位却一律标为consolidated_group。三指标的源对象都是“公司自营港口”，不是合并集团整体，也不能从事实枚举继承；金额、单位和比较方向本身未发现错误。本项只限制这些原始位置，不提供替换值。；叙述、2025年度期间、下降方向与引用受source-0009支持：吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%，减少与降幅均被指标名称保留。原metrics第0、1、2位却一律标为consolidated_group。三指标的源对象都是“公司自营港口”，不是合并集团整体，也不能从事实枚举继承；金额、单位和比较方向本身未发现错误。本项只限制这些原始位置，不提供替换值。",
+      "evidence_ids": [
+        "source-0009"
+      ]
+    },
+    {
+      "reading_work_id": "bp-work-fda2a880c4f77d20c3eb6b19",
+      "active": true,
+      "element": "operating_drivers",
+      "fact_id": "OD-F01",
+      "field": "subject_scope",
+      "severity": "material",
+      "reason": "建议按需定向精读原业务章节，区分经营主体、统计范围与资产所属；不猜替代主体。 原文、期间与引用均支持“报告期内公司自营港口完成吞吐量3692.60万吨、同比下降52.37万吨、降幅1.4%”。但“自营港口”是控股自营港口经营合计，当地文已排除参股码头，不能由合并集团枚举忠实表达；consolidated_group会把统计对象扩成含参股港口的集团整体。本项只限制该事实的主体枚举，不改写叙述，也不据此认定指标范围。；不得按事实主体作为合并口径加总或比较；指标须按各自主体及现有限制使用。",
+      "evidence_ids": [
+        "source-0009"
+      ]
+    }
+  ],
+  "coverage_assessment": "selected_scope_only",
+  "full_report_completeness": "not_assessed",
+  "cross_reading_reconciliation": "not_assessed",
+  "research_only": true,
+  "production_authorization": "not_authorized"
+}

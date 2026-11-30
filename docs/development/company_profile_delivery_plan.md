@@ -1,5 +1,9 @@
 # 公司画像交付路径与开发任务卡
 
+[6.GF整卡执行与研究交付已结束，正式失败保持](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution-result.md)：准确率完成链99.48%达到，正式核心85%/自动可用14未过；两局部源核合同拒绝影响全链、三主要变现缺口、两唯一源审漏检是下一共性优化依据。原20安全稿已交原API，目录99、批量20及四详情完整一致，旧79/504与首次原404实物保护；0额外调用/热修/服务重启。当前按研究等级使用，不再派同20/同股补金额或供应链卡；下一仅可对已测根因做最小离线改进与有据验证，不自动新20/100/生产。必要证据一套后清本人20运行库/脚本副本/临时数据及隔离Git同卡收口。
+
+当前执行6.GF：用户明确批准[6.GE固定20方案](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-v3-prospective-acceptance-card.md)，A原文全20独立源参考/末端独审，B仅原链新运行根/机械就绪，主线程获准联网环境统一真实发送。沿原预算四并发、首四类完成后余16，不热修/换样/加窗，实际输出和质量/资源给明确裁决，可靠研究稿与API同卡交付及清理，不逐字段请批。GE私有根已清，原79/504/旧分与既有dirty保护，100/生产未授权。
+
 [6.GE准备包已交](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/result.md)：固定20/来源资格、原95%/99%/18/19及一次预算/停止、原两阶段薄适配器和5新离线接点已就绪，GD36同hash复用，0模型。全20独立源参考与实际执行freeze未作，下一只有收到新整组明确批准后A先连续全20读源冻结→同版一次运行→独审裁决/可靠API交付与清理；不逐公司/字段请批，不再磨宁沪或补供应链。旧GA/S2及原79/504保持，不自动100/生产，前后临时垃圾必要一套后清及隔离Git沿同卡。
 
 [6.GD合并卡已完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/result.md)：B v3独立叙述wire/原owner消费及36定向验证后，A一次宁沪原enrich真用8独立叙述，18事实/13指标全核、有用增量已交API，12修订/2主体unclear保留；actual详情/批量与原读取投影相等。旧79/503不退化，无服务重启、追加窗或整批重抽；必要证据一套后清理及隔离Git收尾。当前可继续研究使用，不再围宁沪金额或同股提示续卡。下一若需规模结论，须基于该结构实效另行前瞻冻结正式范围/版本/预算，不把本例当未见或旧分回算，不自动20/100/生产。

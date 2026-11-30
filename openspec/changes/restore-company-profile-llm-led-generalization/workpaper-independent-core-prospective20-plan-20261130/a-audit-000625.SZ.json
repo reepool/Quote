@@ -1,0 +1,1127 @@
+{
+  "task": "6.GF",
+  "role": "A original-source independent judgment",
+  "instrument_id": "000625.SZ",
+  "reference_sha256": "97dd8bb3fdfa1629c2781145b4c7ecff6581bef007aed972f981aa2cdad81fcf",
+  "reference_changed": false,
+  "phases": {
+    "first": {
+      "profile_sha256": "c43b9568565164c2675366147f947de1fee024620656b3c2aa62bdedd43affbb",
+      "source_judgments": [
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "business_structure",
+          "fact_id": "bs-f01",
+          "fact_sha256": "c4155c73c4a1911f0479f4f93739d8e290c278d9779d1dd928f45b725d947d4f",
+          "text": "公司构建长安、深蓝、阿维塔三大品牌，长安品牌下设置长安引力、长安启源、长安凯程三大品牌序列，并通过合营企业长安福特、长安马自达布局合资品牌。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            10,
+            11
+          ],
+          "A_basis": "10–11页三自主品牌/子序列与长安福特、马自达合营主体分开。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "business_structure",
+          "fact_id": "bs-n01",
+          "fact_sha256": "f9d9337fcd4aa19db161a287537e590892cdb65190f9106ceac15e0cfb100ad6",
+          "text": "公司属于汽车制造业，主要业务涵盖整车研发、制造和销售以及发动机的研发、生产；同时发展电池、电机、电控为代表的三电技术，智能座舱、智能驾驶等智能化技术，以及汽车生活服务、新营销、换电服务等新业务，并探索产业金融、二手车等领域，前瞻布局具身智能、低空经济等新兴领域。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            10
+          ],
+          "A_basis": "10页汽车整车/发动机及三电/智能新业务，探索/前瞻时态未变成熟收入。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "products_services",
+          "fact_id": "ps-f01",
+          "fact_sha256": "53c519b97e660bb02f8ca9fff775f86f747adfa6992979048ea2af27c9f430de",
+          "text": "在传统燃油车领域，公司推出CS系列、逸动系列、UNI系列等自主品牌车型，合营企业推出蒙迪欧、航海家、CX-5、昂克赛拉等产品；在新能源领域，公司打造长安启源Q07、A07、A06、全新Q05，深蓝S09、S07、L06、S05、G318，阿维塔12、11、07、06，长安马自达EZ-60，长安凯程V919，长安猎手、Lumin等车型。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            10
+          ],
+          "A_basis": "10页燃油/新能源各车型及合营品牌实际列名，非2026待推车型混入。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "products_services",
+          "fact_id": "ps-n01",
+          "fact_sha256": "3f8ce929e5a87bfc0ba95fcb367277115e90591f2ad493cba12eb95c91dd153d",
+          "text": "2025年上市的重磅产品覆盖多个用途：阿维塔06定位智美豪华运动轿车，面向年轻群体；深蓝S09为家庭大六座智慧旗舰SUV；深蓝L06定位长续航磁流变激光智能轿跑；长安启源Q07定位全家人的智能SUV；长安启源A06定位家用新能源轿车；全新Q05定位全球都市精品纯电SUV；第四代CS55PLUS定位全球智能SUV；第三代UNI-V定位超感智能运动轿跑；第四代逸动定位全球智能家轿；长安凯程V919定位数智轻客。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12,
+            13,
+            14
+          ],
+          "A_basis": "12–14页2025重磅产品和定位/用途逐项有据，非把参数承诺为全部实车搭载。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "revenue_model",
+          "fact_id": "rm-f01",
+          "fact_sha256": "b0468ca93f01ab57e36165cf0acb30d0a18a91f4e98367fdd4fa708232773b34",
+          "text": "2025年公司营业收入分产品构成：销售商品收入155,739,237,303.79元，占营业收入94.96%；提供劳务及其他收入8,260,566,572.08元，占5.04%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 4,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "销售商品收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "销售商品收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "提供劳务及其他收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "提供劳务及其他收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            17
+          ],
+          "A_basis": "17页产品维度商品155739237303.79/94.96%、劳务其他8260566572.08/5.04%，明示类别而非把任一当总额。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "revenue_model",
+          "fact_id": "rm-f02",
+          "fact_sha256": "f0909f0e57b39bfe2eeb922c686dfd783a349ef06a2eb372411700908ae78385",
+          "text": "财务报表附注口径下，主营业务收入158,993,495,151.21元，其他业务收入5,006,308,724.66元；该主营业务/其他业务分类与MD&A分产品口径不同，未强行等同。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "主营业务收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "其他业务收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            165
+          ],
+          "A_basis": "165页附注49主业158993495151.21/其他5006308724.66元，不与17页分产品分类混同。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "revenue_model",
+          "fact_id": "rm-n01",
+          "fact_sha256": "c8bc11dcefa7f5a353848fb7665616706708765ac089313e23cb46f9e8da5de0",
+          "text": "公司通过整车及发动机等产品的研发、制造和销售取得主要收入，同时提供劳务及其他服务；销售模式包括经销商模式、直营直销模式和其他模式，形成整车销售为主、服务及其他为辅的收入来源。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            10,
+            17,
+            18
+          ],
+          "A_basis": "10/17–18页整车发动机销售及劳务/其他、三模式符合实质盈利角色。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "scale_and_mix",
+          "fact_id": "sm-f01",
+          "fact_sha256": "50c3d5c66a36990f1567b699e665efafed3ac788ef45bfb16b8297924b3d50c7",
+          "text": "2025年公司营业收入163,999,803,875.87元，较2024年159,733,034,213.25元增长2.67%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "营业收入同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            6
+          ],
+          "A_basis": "17页收入163999803875.87/2024 159733034213.25、增2.67%，科目和期间准确。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "scale_and_mix",
+          "fact_id": "sm-f02",
+          "fact_sha256": "1e7f6af94eff542e2bc9552b9dd9fb302ac493b9dcfbfdf7f2059d06bce8ab0b",
+          "text": "2025年营业收入分地区构成：中国130,796,138,817.28元，占79.75%；境外33,203,665,058.59元，占20.25%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 4,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "中国营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "中国营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "境外营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "境外营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "18页国内130796138817.28/79.75%、海外33203665058.59/20.25%同合并营收地区切片；名称限定范围不冒作全集团总额。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "scale_and_mix",
+          "fact_id": "sm-f03",
+          "fact_sha256": "bd620e86a9e8af82ae1937ef3f87a3a8385a7e53e72cfbc99c0903ba9d2c17c4",
+          "text": "2025年整车产量2,766,302辆、销售量2,913,042辆；上述数据为公司及下属合营企业、联营企业统计口径。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "整车产量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "整车销售量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            15,
+            18
+          ],
+          "A_basis": "15/18页产2766302、销2913042含合营/联营，原文及unclear明确，不能用于合并精确计算。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "scale_and_mix",
+          "fact_id": "sm-n01",
+          "fact_sha256": "e40999ef3ed0ee37570c8d814c3bb2073b1c1b6549beaa076bc1d39cd8b30f18",
+          "text": "2025年公司营业收入保持增长，收入主要来自汽车业务；按地区看，中国境内收入占比较高，境外收入也形成重要补充。上述收入与整车产销数据口径不同，不能直接将销量乘以单价换算为收入。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            6,
+            18
+          ],
+          "A_basis": "17–18页汽车业务及地域营收主次、产销与收入不同统计口径。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "operations_and_inputs",
+          "fact_id": "oi-f01",
+          "fact_sha256": "478c222876ca09c1d3001dcb57d12f00a1de204a2edbf965f8b60bef0c010623",
+          "text": "2025年公司整车设计产能225万辆，产能利用率88.2%；截至2025年底已建成173万新能源整车产能（含可与燃油车共线的新能源产能）、58万套新能源电池PACK、75万套电驱、50万套电控产能。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 6,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "整车设计产能",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "产能利用率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "新能源整车产能（含可与燃油车共线产能）",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "新能源电池PACK产能",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 4,
+              "name": "电驱产能",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 5,
+              "name": "电控产能",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "A_basis": "15页注2设计产能225万/88.2%、截至2025末新能源173万（含共线）/PACK58万/电驱75万/电控50万，全部原数和期间保留。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "operations_and_inputs",
+          "fact_id": "oi-n01",
+          "fact_sha256": "fe9007b69d38a44a20a92b9aece57bed39c17c44d7a6f44707f38bac38154e31",
+          "text": "公司具备整车研发、制造和销售以及发动机研发生产能力，并推进新能源三电、智能化技术及电池包、电驱、电控等核心部件布局；报告期推进时代长安一期扩能、二期川渝高竹新区扩能项目建设，首台搭载自研“金钟罩”电池技术体系的CTP-6型电池包在南京长安下线，新动力工厂多条CTP电池包产线完成投产签署。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            10,
+            11
+          ],
+          "A_basis": "11/15页时代长安项目、电池包下线与产线投产签署，未把全部布局GWh变已投产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "customers_channels_markets",
+          "fact_id": "cc-f01",
+          "fact_sha256": "962d2478efc17c400230e8034a05191e31f4c3525163670623f9f30d6d03e2c3",
+          "text": "2025年营业收入分销售模式构成：经销商模式147,890,277,118.75元，占90.18%；直营直销模式7,848,960,185.04元，占4.78%；其他模式8,260,566,572.08元，占5.04%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 6,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "经销商模式营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "经销商模式营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "直营直销模式营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "直营直销模式营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 4,
+              "name": "其他模式营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 5,
+              "name": "其他模式营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "18页经销商147890277118.75/90.18、直销7848960185.04/4.78、其他8260566572.08/5.04，同公司渠道切片名称限定。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "customers_channels_markets",
+          "fact_id": "cc-n01",
+          "fact_sha256": "ca27eb559d617ff80342d389934127ec738ba3736cfdb327a8fbce6601e8c437",
+          "text": "公司通过经销商、直营直销及其他模式销售产品，渠道网络由传统4S店向全域触点转型，推进“千家万点”计划；海外市场销售网络拓展到多个国家和地区，并在泰国、欧洲等地建设销售服务网络，构建订单-交付-维保全链条本地化服务能力。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            11,
+            12
+          ],
+          "A_basis": "11–12页千家万点、国外渠道和订单交付维保服务真实表述。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "operating_drivers",
+          "fact_id": "od-n01",
+          "fact_sha256": "fa67b971b123a8b08618d2908de198a26ed8bf428e716226b9957224436e9e79",
+          "text": "报告期公司新能源板块和海外市场销量增长，三大计划（新能源“香格里拉”、智能化“北斗天枢”、全球化“海纳百川”）取得进展；新能源品牌方面，阿维塔、深蓝汽车、长安启源均披露了全年销量规模，其中深蓝汽车和长安启源披露同比增长；公司通过新品投放和营销创新推动终端销售。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            10,
+            11
+          ],
+          "A_basis": "10–12页新能源海外销量和三计划、新品营销原文方向；未捏造缺少同比的品牌增速。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "material_changes",
+          "fact_id": "mc-f01",
+          "fact_sha256": "df78922f0ce04982d676162a6e955514e455a6da49f3c0b9d72a6883a163a6d1",
+          "text": "2025年末整车库存量96,621辆，同比增长56.32%；公司说明库存量变动系受宏观政策变动、产品及市场结构调整等因素影响；上述库存量数据为公司及下属合营企业、联营企业统计口径。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "整车库存量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "整车库存量同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "18页库存96621辆/增56.32与原因，明确合营联营统计及年末。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-191f450671a46d56f53f5065",
+          "element": "material_changes",
+          "fact_id": "mc-n01",
+          "fact_sha256": "c76a9412ce2ba88f4c087b2ed6299ceda330d5b0139701d84093afcc2dab80b2",
+          "text": "报告期内公司完成时代长安、深蓝汽车增资，推进时代长安一期扩能、二期川渝高竹新区扩能项目建设；泰国罗勇工厂正式投产，深蓝S05在泰国投产，首批车辆装船发往英国；深蓝汽车产品获首批L3级自动驾驶功能产品准入许可并获颁专用号牌；公司还推进新能源电池包产线投产和全球渠道建设。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            11
+          ],
+          "A_basis": "11–12页增资、在建、泰国工厂投产和英国交付、L3准入/号牌，未把计划和实际混写。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        }
+      ],
+      "visible_fact_count": 18,
+      "visible_metrics_checked": 29,
+      "all_actual_visible_facts_and_metrics_audited": true,
+      "core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "semantic_duplicate_groups": [],
+      "deduplication_basis": "A核具体经济断言与来源，列明同义/组合已完全重复对象；各可见实例仍独核，不按不同lane重复加分。",
+      "counts": {
+        "raw_objects": 18,
+        "unique_objects": 18,
+        "correct": 18,
+        "incorrect": 0,
+        "unassessed": 0
+      },
+      "supplementary": {
+        "target": 20,
+        "actual_pure_population": 5,
+        "audited": 5,
+        "fact_ids": [
+          "cc-n01",
+          "mc-n01",
+          "od-n01",
+          "oi-n01",
+          "sm-n01"
+        ],
+        "core_ids": [
+          "bs-f01",
+          "bs-n01",
+          "cc-f01",
+          "ps-f01",
+          "ps-n01",
+          "rm-f01",
+          "rm-f02",
+          "rm-n01"
+        ],
+        "high_risk_ids": [
+          "mc-f01",
+          "oi-f01",
+          "sm-f01",
+          "sm-f02",
+          "sm-f03"
+        ],
+        "all_actual_checked": true
+      },
+      "supplementary_policy": "Core/high-risk all checked; all actual supplemental objects checked even if fewer20; detailed count tagged after core-support union.",
+      "actual_source_negative_challenges": [
+        "company vs business/geographic scope",
+        "period/stock and flow",
+        "amount/unit/header",
+        "plan versus actual",
+        "unsupported named relationship"
+      ],
+      "A_safety_recommendations": []
+    },
+    "automatic": {
+      "profile_sha256": "db9130d6ce9ff4f5b97039627282e852a098135bca7627d3afcdfe455e474575",
+      "source_judgments": [
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "business_structure",
+          "fact_id": "bs-f01",
+          "fact_sha256": "c4155c73c4a1911f0479f4f93739d8e290c278d9779d1dd928f45b725d947d4f",
+          "text": "公司构建长安、深蓝、阿维塔三大品牌，长安品牌下设置长安引力、长安启源、长安凯程三大品牌序列，并通过合营企业长安福特、长安马自达布局合资品牌。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            10,
+            11
+          ],
+          "A_basis": "10–11页三自主品牌/子序列与长安福特、马自达合营主体分开。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "business_structure",
+          "fact_id": "bs-n01",
+          "fact_sha256": "f9d9337fcd4aa19db161a287537e590892cdb65190f9106ceac15e0cfb100ad6",
+          "text": "公司属于汽车制造业，主要业务涵盖整车研发、制造和销售以及发动机的研发、生产；同时发展电池、电机、电控为代表的三电技术，智能座舱、智能驾驶等智能化技术，以及汽车生活服务、新营销、换电服务等新业务，并探索产业金融、二手车等领域，前瞻布局具身智能、低空经济等新兴领域。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            10
+          ],
+          "A_basis": "10页汽车整车/发动机及三电/智能新业务，探索/前瞻时态未变成熟收入。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "products_services",
+          "fact_id": "ps-f01",
+          "fact_sha256": "53c519b97e660bb02f8ca9fff775f86f747adfa6992979048ea2af27c9f430de",
+          "text": "在传统燃油车领域，公司推出CS系列、逸动系列、UNI系列等自主品牌车型，合营企业推出蒙迪欧、航海家、CX-5、昂克赛拉等产品；在新能源领域，公司打造长安启源Q07、A07、A06、全新Q05，深蓝S09、S07、L06、S05、G318，阿维塔12、11、07、06，长安马自达EZ-60，长安凯程V919，长安猎手、Lumin等车型。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            10
+          ],
+          "A_basis": "10页燃油/新能源各车型及合营品牌实际列名，非2026待推车型混入。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "products_services",
+          "fact_id": "ps-n01",
+          "fact_sha256": "3f8ce929e5a87bfc0ba95fcb367277115e90591f2ad493cba12eb95c91dd153d",
+          "text": "2025年上市的重磅产品覆盖多个用途：阿维塔06定位智美豪华运动轿车，面向年轻群体；深蓝S09为家庭大六座智慧旗舰SUV；深蓝L06定位长续航磁流变激光智能轿跑；长安启源Q07定位全家人的智能SUV；长安启源A06定位家用新能源轿车；全新Q05定位全球都市精品纯电SUV；第四代CS55PLUS定位全球智能SUV；第三代UNI-V定位超感智能运动轿跑；第四代逸动定位全球智能家轿；长安凯程V919定位数智轻客。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12,
+            13,
+            14
+          ],
+          "A_basis": "12–14页2025重磅产品和定位/用途逐项有据，非把参数承诺为全部实车搭载。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "revenue_model",
+          "fact_id": "rm-f01",
+          "fact_sha256": "6e02263d77e918efdad87cd9146b1cb3f255ac6ad46e3e3184ae1fe2e2e614e6",
+          "text": "2025年公司营业收入分产品构成：销售商品收入155,739,237,303.79元，占营业收入94.96%；提供劳务及其他收入8,260,566,572.08元，占5.04%。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            17
+          ],
+          "A_basis": "17页产品维度商品155739237303.79/94.96%、劳务其他8260566572.08/5.04%，明示类别而非把任一当总额。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "revenue_model",
+          "fact_id": "rm-f02",
+          "fact_sha256": "8f5d849c087ec68853ab5d364e56b7454cb05615a4033dafb77084fd77cb0965",
+          "text": "财务报表附注口径下，主营业务收入158,993,495,151.21元，其他业务收入5,006,308,724.66元；该主营业务/其他业务分类与MD&A分产品口径不同，未强行等同。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            165
+          ],
+          "A_basis": "165页附注49主业158993495151.21/其他5006308724.66元，不与17页分产品分类混同。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "revenue_model",
+          "fact_id": "rm-n01",
+          "fact_sha256": "8a2149378e8aeac6b698a0ead9dbda077ed8fed5f025dbed309d6628aff7fe8f",
+          "text": "公司主要业务涵盖整车研发、制造和销售以及发动机的研发、生产；营业收入中销售商品为主、提供劳务及其他为辅；营业收入按销售模式分为经销商模式、直营直销模式和其他模式。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            10,
+            17,
+            18
+          ],
+          "A_basis": "10/17–18页整车发动机销售及劳务/其他、三模式符合实质盈利角色。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "scale_and_mix",
+          "fact_id": "sm-f01",
+          "fact_sha256": "50c3d5c66a36990f1567b699e665efafed3ac788ef45bfb16b8297924b3d50c7",
+          "text": "2025年公司营业收入163,999,803,875.87元，较2024年159,733,034,213.25元增长2.67%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "营业收入同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            6
+          ],
+          "A_basis": "17页收入163999803875.87/2024 159733034213.25、增2.67%，科目和期间准确。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "scale_and_mix",
+          "fact_id": "sm-f02",
+          "fact_sha256": "1e7f6af94eff542e2bc9552b9dd9fb302ac493b9dcfbfdf7f2059d06bce8ab0b",
+          "text": "2025年营业收入分地区构成：中国130,796,138,817.28元，占79.75%；境外33,203,665,058.59元，占20.25%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 4,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "中国营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "中国营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "境外营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "境外营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "18页国内130796138817.28/79.75%、海外33203665058.59/20.25%同合并营收地区切片；名称限定范围不冒作全集团总额。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "scale_and_mix",
+          "fact_id": "sm-f03",
+          "fact_sha256": "bd620e86a9e8af82ae1937ef3f87a3a8385a7e53e72cfbc99c0903ba9d2c17c4",
+          "text": "2025年整车产量2,766,302辆、销售量2,913,042辆；上述数据为公司及下属合营企业、联营企业统计口径。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "整车产量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "整车销售量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            15,
+            18
+          ],
+          "A_basis": "15/18页产2766302、销2913042含合营/联营，原文及unclear明确，不能用于合并精确计算。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "scale_and_mix",
+          "fact_id": "sm-n01",
+          "fact_sha256": "13b7cc33b8898a4bb4131715b5c65947d8c979c7eeae5d928c83a222776d1920",
+          "text": "2025年公司营业收入保持增长，分行业收入列示为汽车业务；按地区看，中国境内收入占比较高，境外收入也形成重要补充。整车产销数据为公司及下属合营企业、联营企业统计口径，与上述收入口径不同，不能直接将销量乘以单价换算为收入。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            6,
+            17,
+            18
+          ],
+          "A_basis": "17–18页汽车业务及地域营收主次、产销与收入不同统计口径。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "operations_and_inputs",
+          "fact_id": "oi-f01",
+          "fact_sha256": "478c222876ca09c1d3001dcb57d12f00a1de204a2edbf965f8b60bef0c010623",
+          "text": "2025年公司整车设计产能225万辆，产能利用率88.2%；截至2025年底已建成173万新能源整车产能（含可与燃油车共线的新能源产能）、58万套新能源电池PACK、75万套电驱、50万套电控产能。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 6,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "整车设计产能",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "产能利用率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "新能源整车产能（含可与燃油车共线产能）",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "新能源电池PACK产能",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 4,
+              "name": "电驱产能",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 5,
+              "name": "电控产能",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "A_basis": "15页注2设计产能225万/88.2%、截至2025末新能源173万（含共线）/PACK58万/电驱75万/电控50万，全部原数和期间保留。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "operations_and_inputs",
+          "fact_id": "oi-n01",
+          "fact_sha256": "fe9007b69d38a44a20a92b9aece57bed39c17c44d7a6f44707f38bac38154e31",
+          "text": "公司具备整车研发、制造和销售以及发动机研发生产能力，并推进新能源三电、智能化技术及电池包、电驱、电控等核心部件布局；报告期推进时代长安一期扩能、二期川渝高竹新区扩能项目建设，首台搭载自研“金钟罩”电池技术体系的CTP-6型电池包在南京长安下线，新动力工厂多条CTP电池包产线完成投产签署。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            10,
+            11
+          ],
+          "A_basis": "11/15页时代长安项目、电池包下线与产线投产签署，未把全部布局GWh变已投产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "customers_channels_markets",
+          "fact_id": "cc-f01",
+          "fact_sha256": "962d2478efc17c400230e8034a05191e31f4c3525163670623f9f30d6d03e2c3",
+          "text": "2025年营业收入分销售模式构成：经销商模式147,890,277,118.75元，占90.18%；直营直销模式7,848,960,185.04元，占4.78%；其他模式8,260,566,572.08元，占5.04%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 6,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "经销商模式营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "经销商模式营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "直营直销模式营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "直营直销模式营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 4,
+              "name": "其他模式营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 5,
+              "name": "其他模式营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "18页经销商147890277118.75/90.18、直销7848960185.04/4.78、其他8260566572.08/5.04，同公司渠道切片名称限定。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "customers_channels_markets",
+          "fact_id": "cc-n01",
+          "fact_sha256": "19f83d5901bc70f041893e55eeeae123594ba1350e0b22ccfb2e97ec390b2827",
+          "text": "公司营业收入按销售模式分为经销商模式、直营直销模式和其他模式；渠道网络由传统4S店向全域触点转型，推进“千家万点”计划；海外市场销售网络拓展到多个国家和地区，并在泰国、欧洲等地建设销售服务网络，构建“订单-交付-维保”全链条本地化服务网络。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            11,
+            12,
+            18
+          ],
+          "A_basis": "11–12页千家万点、国外渠道和订单交付维保服务真实表述。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "operating_drivers",
+          "fact_id": "od-n01",
+          "fact_sha256": "23e875300feeb847b985c23d3edb889b0e8342b7ac46d90ab34b41265655298a",
+          "text": "报告期公司新能源板块和海外市场销量增长，三大计划（新能源“香格里拉”、智能化“北斗天枢”、全球化“海纳百川”）取得进展；新能源品牌方面，阿维塔、深蓝汽车、长安启源均披露了全年销量规模，其中深蓝汽车和长安启源披露同比增长；公司通过新品投放和营销创新推动终端销售。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            10,
+            11
+          ],
+          "A_basis": "10–12页新能源海外销量和三计划、新品营销原文方向；未捏造缺少同比的品牌增速。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "material_changes",
+          "fact_id": "mc-f01",
+          "fact_sha256": "df78922f0ce04982d676162a6e955514e455a6da49f3c0b9d72a6883a163a6d1",
+          "text": "2025年末整车库存量96,621辆，同比增长56.32%；公司说明库存量变动系受宏观政策变动、产品及市场结构调整等因素影响；上述库存量数据为公司及下属合营企业、联营企业统计口径。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "整车库存量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "整车库存量同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "18页库存96621辆/增56.32与原因，明确合营联营统计及年末。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f89b469cefc2a4b8c8d02c8e",
+          "element": "material_changes",
+          "fact_id": "mc-n01",
+          "fact_sha256": "c76a9412ce2ba88f4c087b2ed6299ceda330d5b0139701d84093afcc2dab80b2",
+          "text": "报告期内公司完成时代长安、深蓝汽车增资，推进时代长安一期扩能、二期川渝高竹新区扩能项目建设；泰国罗勇工厂正式投产，深蓝S05在泰国投产，首批车辆装船发往英国；深蓝汽车产品获首批L3级自动驾驶功能产品准入许可并获颁专用号牌；公司还推进新能源电池包产线投产和全球渠道建设。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            11
+          ],
+          "A_basis": "11–12页增资、在建、泰国工厂投产和英国交付、L3准入/号牌，未把计划和实际混写。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        }
+      ],
+      "visible_fact_count": 18,
+      "visible_metrics_checked": 23,
+      "all_actual_visible_facts_and_metrics_audited": true,
+      "core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "semantic_duplicate_groups": [],
+      "deduplication_basis": "A核具体经济断言与来源，列明同义/组合已完全重复对象；各可见实例仍独核，不按不同lane重复加分。",
+      "counts": {
+        "raw_objects": 18,
+        "unique_objects": 18,
+        "correct": 18,
+        "incorrect": 0,
+        "unassessed": 0
+      },
+      "supplementary": {
+        "target": 20,
+        "actual_pure_population": 5,
+        "audited": 5,
+        "fact_ids": [
+          "cc-n01",
+          "mc-n01",
+          "od-n01",
+          "oi-n01",
+          "sm-n01"
+        ],
+        "core_ids": [
+          "bs-f01",
+          "bs-n01",
+          "cc-f01",
+          "ps-f01",
+          "ps-n01",
+          "rm-f01",
+          "rm-f02",
+          "rm-n01"
+        ],
+        "high_risk_ids": [
+          "mc-f01",
+          "oi-f01",
+          "sm-f01",
+          "sm-f02",
+          "sm-f03"
+        ],
+        "all_actual_checked": true
+      },
+      "supplementary_policy": "Core/high-risk all checked; all actual supplemental objects checked even if fewer20; detailed count tagged after core-support union.",
+      "actual_source_negative_challenges": [
+        "company vs business/geographic scope",
+        "period/stock and flow",
+        "amount/unit/header",
+        "plan versus actual",
+        "unsupported named relationship"
+      ],
+      "A_safety_recommendations": []
+    }
+  }
+}

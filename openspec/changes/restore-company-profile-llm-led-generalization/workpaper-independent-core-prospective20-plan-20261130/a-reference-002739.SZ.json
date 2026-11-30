@@ -1,0 +1,68 @@
+{
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "002739.SZ",
+  "name": "儒意电影",
+  "group": "services",
+  "document_version": "88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f",
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/88/88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f.pdf",
+  "pdf_sha256": "88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f",
+  "report": {
+    "instrument_id": "002739.SZ",
+    "fiscal_year": 2025,
+    "source": "cninfo",
+    "source_announcement_id": "1225188328",
+    "published_at": "2026-04-26T16:00:00+00:00",
+    "report_period": "2025-12-31",
+    "content_hash": "88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f"
+  },
+  "reference_author": "A_independent_original_pdf_services_reviewer",
+  "source_sections_and_physical_pages": [
+    {"section": "封面、目录、释义及公司信息", "physical_pages": [1, 2, 3, 4, 5, 6], "purpose": "核2025年年报、2025年1—12月报告期、原万达电影名称及公司含子公司定义"},
+    {"section": "第三节 管理层讨论与分析／一、报告期内公司从事的主要业务；二、报告期内公司主要经营情况", "physical_pages": [10, 11, 12, 13, 14, 15, 16], "purpose": "完整阅读五业务主线、产品服务及各自变现，含境内与Hoyts境外院线"},
+    {"section": "第三节／三、报告期内公司所处行业情况；四、核心竞争力分析（开头）", "physical_pages": [17, 18], "purpose": "区分行业与公司口径；非新增必填条件"},
+    {"section": "第三节／五、主营业务分析／2、收入与成本及列报口径说明", "physical_pages": [20, 21, 22, 23], "purpose": "核2025年收入构成及2024比较口径调整；不以成本、匿名客户或行业数冒充营业收入"},
+    {"section": "第八节 财务报告／39、营业收入和营业成本及分解信息", "physical_pages": [152, 153], "purpose": "针对其他收入及分部关系定向补读；续表保留前页业务列头与本期收入/成本区分"},
+    {"section": "第八节／41—44费用附注（续页）", "physical_pages": [154], "purpose": "实际读到的相邻续页，不作为核心条件"}
+  ],
+  "core_conditions": [
+    {
+      "id": "C1",
+      "question": "公司做什么",
+      "expected_answer": "公司以影院投资运营为核心，向影视内容投资制作发行、潮玩及IP衍生消费、战略股权投资和网络游戏发行运营延伸，形成从内容到影院终端及非票消费的娱乐业务组合；影院包括国内直营和澳洲Hoyts，不能只概括成影视制作公司。",
+      "source_sections_and_physical_pages": [{"section": "第三节／一、主要业务；二、主要经营情况", "physical_pages": [10, 11, 14, 15, 16]}]
+    },
+    {
+      "id": "C2",
+      "question": "主要板块、产品和服务",
+      "expected_answer": "主要业务有五条：院线业务提供电影放映、食品饮料及商品销售、屏幕与阵地广告；影视剧集业务开展电影及剧集投资、制作和发行；潮玩业务以联名IP合作及自有IP孵化开发主题杯桶、盲盒、毛绒玩具等，经线下影院和线上平台销售；战略投资选择与影院场景及产业链协同的企业；游戏业务发行运营网页游戏和移动网络游戏。影院商品与潮玩有业务交叉，不把五条文字主线机械当作互不重叠的五个财务收入分部。",
+      "source_sections_and_physical_pages": [{"section": "第三节／一、主要业务及二、各板块经营情况", "physical_pages": [10, 11, 13, 14, 15, 16]}, {"section": "五／收入构成及列报说明", "physical_pages": [20, 21]}]
+    },
+    {
+      "id": "C3",
+      "question": "主要赚钱机制",
+      "expected_answer": "影院依托放映、餐饮商品销售及屏幕/阵地广告变现，是收入主干，境内外影院均有贡献；影视电影投资制作发行获取票房分账、发行及衍生收入，剧集向电视台和新媒体平台出售版权并取得发行收入；潮玩通过IP授权/联名开发、自有IP及线上线下商品销售变现；游戏通过发行运营取得分成；战略股权投资兼顾影院消费协同和标的估值提升带来的资本增值。2025收入表主要类别为观影及餐饮商品、广告、影视剧制作发行及相关业务、游戏发行及相关业务、其他，其他保留原科目，不能擅归为战略投资收益或潮玩收入。",
+      "source_sections_and_physical_pages": [{"section": "第三节／一、主要业务", "physical_pages": [10]}, {"section": "二、潮玩、战略投资、游戏经营情况", "physical_pages": [15, 16]}, {"section": "五、收入构成及财报39分解", "physical_pages": [20, 21, 152, 153]}]
+    }
+  ],
+  "important_numbers": [
+    {"name": "营业收入合计", "value": "12646593418.10", "unit": "人民币元", "period": "2025-01-01/2025-12-31", "subject": "公司合并营业收入", "physical_pages": [20, 152]},
+    {"name": "观影及餐饮、商品销售收入", "value": "9324218801.34", "revenue_share": "73.73%", "unit": "人民币元", "period": "2025年度", "subject": "公司按产品分类收入，不是单独票房", "physical_pages": [20, 153]},
+    {"name": "广告业务收入", "value": "1118478590.48", "revenue_share": "8.84%", "unit": "人民币元", "period": "2025年度", "subject": "公司按产品分类收入", "physical_pages": [20, 153]},
+    {"name": "影视剧制作发行及相关业务收入", "value": "458114939.64", "revenue_share": "3.62%", "unit": "人民币元", "period": "2025年度", "subject": "公司按产品分类收入；不等于财报影视剧业务分部收入", "physical_pages": [20, 153]},
+    {"name": "游戏发行及相关业务收入", "value": "376672918.89", "revenue_share": "2.98%", "unit": "人民币元", "period": "2025年度", "subject": "公司按产品分类收入", "physical_pages": [20, 153]},
+    {"name": "其他", "value": "1369108167.75", "revenue_share": "10.83%", "unit": "人民币元", "period": "2025年度", "subject": "按产品分类其他收入；非附注主营/其他业务二分中的其他业务收入", "physical_pages": [20, 153]},
+    {"name": "国内直营影院票房", "value": "76.78", "unit": "人民币亿元，含服务费", "period": "2025年度", "subject": "国内直营影院经营统计票房，非公司合并营业收入", "physical_pages": [11]},
+    {"name": "Hoyts票房", "value": "3.01", "unit": "亿澳元", "period": "2025年度", "subject": "澳洲Hoyts院线经营统计票房，非人民币营业收入", "physical_pages": [14]}
+  ],
+  "qualifications": [
+    "按原PDF封面和释义确认2025年1—12月；公告元数据直接复制manifest，不据当前日期猜测年份。",
+    "2025年将电影放映与卖品收入合并列示；影视电影与电视剧分部也整合。2024比较表为调整后口径，不能拿旧类目或旧语义拆分2025收入。",
+    "第三节产品分类其他占10.83%；定向财报39已读，能确认其分布于影院等分部，但没有给出可据以完整命名的细目，保留其他及细分未知，不推断其等于投资或潮玩。财报其他业务22.96亿元与产品其他13.69亿元不是同一分类。",
+    "影院票房含服务费、影片全市场票房及Hoyts澳元票房都不等于公司合并人民币营业收入；不由投资影片总票房推公司收入。",
+    "页15—16的截至目前门店数和未来卡牌/新游戏计划不当作2025年末已运营或已经形成收入；战略投资资本增值机制不等于当期已实现收益金额。",
+    "仅独立读上述章节与定向附注，未读全文、完整风险章节及全部投资/游戏细项；没有核定其他细项未披露。供应链与次要产品明细不纳入额外核心条件。"
+  ],
+  "reference_sent_to_model": false,
+  "model_output_seen": false,
+  "historical_semantic_answers_used": false
+}

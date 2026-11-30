@@ -1,0 +1,2216 @@
+{
+  "task": "6.GE",
+  "instrument_id": "600138.SH",
+  "role": "A_independent_original_pdf_auditor_not_B_self_assessment",
+  "status": "first_read_and_automatic_layer_independently_audited",
+  "audited_at_utc": "2026-11-30T06:25:06.265648+00:00",
+  "source_reference": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600138.SH.json",
+    "sha256": "d3251025eb624d557b692efbc4fd23f7753ff81be5358740075d1e0a97c0e93a",
+    "unchanged": true
+  },
+  "hash_definition": "file sha256 exact bytes; fact/metric SHA256 UTF8 JSON ensure_ascii=False sort_keys=True separators=(comma,colon)",
+  "first_read": {
+    "status": "audited",
+    "artifact": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600138.SH/run/first-api.json",
+      "sha256": "77888ebcdb01e228557e44cff970f935ade6276be2486efc594906c288863584"
+    },
+    "fact_audits": [
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "bs-01",
+        "fact_sha256": "4cbb3b6ead8f129c5f814cb896a0853ed74df2bbe38f6eae1c7adf0a819b9cda",
+        "api_fact_index": 0,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9
+        ],
+        "reason": "文旅目的地、综合服务三个子业务及IT销售技术服务/大厦租赁均是页9原文。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "ps-01",
+        "fact_sha256": "d7b717cf5dc580289dc2d530c2ec4314a0a941067691c55762ece656b5b63043",
+        "api_fact_index": 1,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9,
+          11,
+          12,
+          13
+        ],
+        "reason": "目的地全周期和轻资产、旅行签证出入境国内、机构整合营销、酒店及IT销售/租赁均有实质原文，不仅笼统文旅。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "rm-01",
+        "fact_sha256": "1e99c4c45671096ba61bd69c8b051f26779516c6edd61a1aeaec1e1a29fdca16",
+        "api_fact_index": 2,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9,
+          13,
+          15,
+          16
+        ],
+        "reason": "各文旅经营服务收入及IT产品销售技术服务、出租赚钱机制有据；未误称IT全部自研软件或忽略其销售角色。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "scale-01",
+        "fact_sha256": "9effc9e070a9cc1d8cc6fe7bdaeaacd35cef8ccbd249c9900a64da9b01cb9c9d",
+        "api_fact_index": 3,
+        "judgment": "supported",
+        "source_physical_pages": [
+          6,
+          15
+        ],
+        "reason": "公司2025营收11337123905.49元，同比+13.86%，单位元与同比百分比正确。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2989135dc7d416b391b04bbff3ba4458c250fed8b6efc387aaac4e0091091de2",
+            "name": "营业收入",
+            "raw_value": "11,337,123,905.49",
+            "value": "11337123905.49",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              6,
+              15
+            ],
+            "reason": "营业收入原值11,337,123,905.49、单位元及2025期间逐项核过；公司2025营收11337123905.49元，同比+13.86%，单位元与同比百分比正确。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "5ad3a4773569534d1941056109703cb78b80f2403e1f2d6a25e08b874d08710d",
+            "name": "营业收入比上年增减",
+            "raw_value": "13.86",
+            "value": "13.86",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              6,
+              15
+            ],
+            "reason": "营业收入比上年增减原值13.86、单位%及2025期间逐项核过；公司2025营收11337123905.49元，同比+13.86%，单位元与同比百分比正确。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "scale-02",
+        "fact_sha256": "b75570810f9bca41156d7f54f07b4d28c53b3ef122bf3141973a393040662575",
+        "api_fact_index": 4,
+        "judgment": "supported",
+        "source_physical_pages": [
+          6,
+          7,
+          10,
+          11
+        ],
+        "reason": "归母净利润83512254.63元，同比-47.95%，不取利润总额285087141.01或概述万元误转。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "eab663d66dbd06d6048640a4cbe7cfa3bd509ce0485244fca61af032d18b8f03",
+            "name": "归属于上市公司股东的净利润",
+            "raw_value": "83,512,254.63",
+            "value": "83512254.63",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              6,
+              7,
+              10,
+              11
+            ],
+            "reason": "归属于上市公司股东的净利润原值83,512,254.63、单位元及2025期间逐项核过；归母净利润83512254.63元，同比-47.95%，不取利润总额285087141.01或概述万元误转。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "79d1778798d410f6d863cf8ffe0675775b76f3f62e1943ab9541753a64b271f2",
+            "name": "归属于上市公司股东的净利润同比增减",
+            "raw_value": "-47.95",
+            "value": "-47.95",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              6,
+              7,
+              10,
+              11
+            ],
+            "reason": "归属于上市公司股东的净利润同比增减原值-47.95、单位%及2025期间逐项核过；归母净利润83512254.63元，同比-47.95%，不取利润总额285087141.01或概述万元误转。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "scale-03",
+        "fact_sha256": "545d011701fbc2f517b3508590c437c0484f5ac0341dc1e14e23a916fe3772b6",
+        "api_fact_index": 5,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16
+        ],
+        "reason": "旅游产品服务2046299942.08元，毛利率15.29%。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "3b5ea8d2c2662af774755c13ea29e8635cde1304bfedb6477837efd4b242500a",
+            "name": "旅游产品服务营业收入",
+            "raw_value": "2,046,299,942.08",
+            "value": "2046299942.08",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "旅游产品服务营业收入原值2,046,299,942.08、单位元及2025期间逐项核过；旅游产品服务2046299942.08元，毛利率15.29%。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "80b738962d2416d40a90cb008ee2bef283de4c6d8ccb3aa22bb66e5fff6c6ed2",
+            "name": "旅游产品服务毛利率",
+            "raw_value": "15.29",
+            "value": "15.29",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "旅游产品服务毛利率原值15.29、单位%及2025期间逐项核过；旅游产品服务2046299942.08元，毛利率15.29%。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "scale-04",
+        "fact_sha256": "df271a6ee33af7991229cc4f5af5a07986bc6c5f07c9d73efc965313b058ade7",
+        "api_fact_index": 6,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16
+        ],
+        "reason": "整合营销1911499020.52元，毛利率21.63%，非子公司概述19.16亿元简单替换。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d60fbc86848ca28083fcdfd0536a88514e5edcfcabfa5f06a180d6f9f1b5d95d",
+            "name": "整合营销服务营业收入",
+            "raw_value": "1,911,499,020.52",
+            "value": "1911499020.52",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "整合营销服务营业收入原值1,911,499,020.52、单位元及2025期间逐项核过；整合营销1911499020.52元，毛利率21.63%，非子公司概述19.16亿元简单替换。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "98ee0841798c548c400649d74ee08b925f25c4e6dbe88e1d569939c0a1430377",
+            "name": "整合营销服务毛利率",
+            "raw_value": "21.63",
+            "value": "21.63",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "整合营销服务毛利率原值21.63、单位%及2025期间逐项核过；整合营销1911499020.52元，毛利率21.63%，非子公司概述19.16亿元简单替换。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "scale-05",
+        "fact_sha256": "bd7a6ee7c744051a5b76d74eb7c3895cb90c2c1a2b948ffb1fb30e996b3efca5",
+        "api_fact_index": 7,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16
+        ],
+        "reason": "景区经营1586676079.33元，毛利率76.32%，非乌镇和古北全收入相加。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "fa094d04f61138b8e487695c6067b9703d85a730b57a2aa5c0ac4326e53be9e9",
+            "name": "景区经营营业收入",
+            "raw_value": "1,586,676,079.33",
+            "value": "1586676079.33",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "景区经营营业收入原值1,586,676,079.33、单位元及2025期间逐项核过；景区经营1586676079.33元，毛利率76.32%，非乌镇和古北全收入相加。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "9ab2f1850e00e637b98bdfa6800a8905f4a2a617e91914efe018b2d957728ddb",
+            "name": "景区经营毛利率",
+            "raw_value": "76.32",
+            "value": "76.32",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "景区经营毛利率原值76.32、单位%及2025期间逐项核过；景区经营1586676079.33元，毛利率76.32%，非乌镇和古北全收入相加。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "scale-06",
+        "fact_sha256": "a31287f5d60369550426c6e92df30988c879601350d15e84b78bc1343c99dfb2",
+        "api_fact_index": 8,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16
+        ],
+        "reason": "酒店行业255061355.30元、毛利率23.40%，不与山水酒店单体概述2.52亿元混同。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "a2121a97830a3cea0290e39ffbec00575191fb867f0dd7514c56ee697720dd67",
+            "name": "酒店业务营业收入",
+            "raw_value": "255,061,355.30",
+            "value": "255061355.30",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "酒店业务营业收入原值255,061,355.30、单位元及2025期间逐项核过；酒店行业255061355.30元、毛利率23.40%，不与山水酒店单体概述2.52亿元混同。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "7a511940ca4b1a0ea655f31690acaca1e466d0ba8762b9fe58f7881925141958",
+            "name": "酒店业务毛利率",
+            "raw_value": "23.40",
+            "value": "23.40",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "酒店业务毛利率原值23.40、单位%及2025期间逐项核过；酒店行业255061355.30元、毛利率23.40%，不与山水酒店单体概述2.52亿元混同。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "scale-07",
+        "fact_sha256": "2c4c339d2f14cd9976dbbbf0019414773a61f4f015151401fbb5b9f0cdc8d4d3",
+        "api_fact_index": 9,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16,
+          18
+        ],
+        "reason": "IT行业5394920053.84元、毛利率3.54%，保低毛利产品销售与技术服务；不强等同贸易开展536081.98万元。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "00a2c6e0ac3a9e856f41ac3c71dc788982b4d625d0c8444440530b16aca51e40",
+            "name": "IT产品销售与技术服务营业收入",
+            "raw_value": "5,394,920,053.84",
+            "value": "5394920053.84",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16,
+              18
+            ],
+            "reason": "IT产品销售与技术服务营业收入原值5,394,920,053.84、单位元及2025期间逐项核过；IT行业5394920053.84元、毛利率3.54%，保低毛利产品销售与技术服务；不强等同贸易开展536081.98万元。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "bf5735025d8c921b9a10e907dc0523ede8e1c4896f189beedd88c18c6ec73087",
+            "name": "IT产品销售与技术服务毛利率",
+            "raw_value": "3.54",
+            "value": "3.54",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16,
+              18
+            ],
+            "reason": "IT产品销售与技术服务毛利率原值3.54、单位%及2025期间逐项核过；IT行业5394920053.84元、毛利率3.54%，保低毛利产品销售与技术服务；不强等同贸易开展536081.98万元。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "scale-08",
+        "fact_sha256": "fe5cd4a0dadeaf9795b7a8fc39e3d0b9e8feb04ef6b989fee2c6d745fcaba0dd",
+        "api_fact_index": 10,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16
+        ],
+        "reason": "房屋租赁125372126.54元及毛利率58.79%，非成本列51667501.68。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "f55e70be199cb48f14ab7e45fca73c19b2e19e4a5ec87ada0fd89d8aee0ba769",
+            "name": "房屋租赁营业收入",
+            "raw_value": "125,372,126.54",
+            "value": "125372126.54",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "房屋租赁营业收入原值125,372,126.54、单位元及2025期间逐项核过；房屋租赁125372126.54元及毛利率58.79%，非成本列51667501.68。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "72061fad241b7098ddfd1be4fe562ade46586ec0f02cfa0b8147297909fd2801",
+            "name": "房屋租赁毛利率",
+            "raw_value": "58.79",
+            "value": "58.79",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "房屋租赁毛利率原值58.79、单位%及2025期间逐项核过；房屋租赁125372126.54元及毛利率58.79%，非成本列51667501.68。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "scale-09",
+        "fact_sha256": "185d74405c0dd92b65d4c9c515d660d94927d1de9a854e2c07cf20d0f659a5dd",
+        "api_fact_index": 11,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16
+        ],
+        "reason": "房地产销售17295327.88元及毛利率-80.48%，原负号正确，不因小额免核或升为新增核心。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "7c459798f1e5e8e456e9401f676962538e0f1029d1f25d1d183e34f18796a1ff",
+            "name": "房地产销售营业收入",
+            "raw_value": "17,295,327.88",
+            "value": "17295327.88",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "房地产销售营业收入原值17,295,327.88、单位元及2025期间逐项核过；房地产销售17295327.88元及毛利率-80.48%，原负号正确，不因小额免核或升为新增核心。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "69aef12b9065362a63c97c962edebea3163c27004f1fd7b975960e506a3247c9",
+            "name": "房地产销售毛利率",
+            "raw_value": "-80.48",
+            "value": "-80.48",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "房地产销售毛利率原值-80.48、单位%及2025期间逐项核过；房地产销售17295327.88元及毛利率-80.48%，原负号正确，不因小额免核或升为新增核心。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "scale-10",
+        "fact_sha256": "850e1a9e3492b3d42be7ea165c8703eb9476e0a86af254489852bd9cc087d5a5",
+        "api_fact_index": 12,
+        "judgment": "supported",
+        "source_physical_pages": [
+          11,
+          26
+        ],
+        "reason": "乌镇公司2025收入16.12亿元、整体净利2.44亿元/同比-17.26%符合页11。原PDF页26明确乌镇旅游股份有限公司为子公司，161232.61万元与24397.20万元近似数也吻合；首读named_subsidiary有依据，自动仅因所供局部未证关系而更窄限用可接受。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "df6aa22115828eacd4a8e2b58499c569014b14db567de990992e63ed0cd4d3fa",
+            "name": "乌镇公司营业收入",
+            "raw_value": "16.12",
+            "value": "16.12",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              11,
+              26
+            ],
+            "reason": "乌镇公司营业收入原值16.12、单位亿元及2025期间逐项核过；乌镇公司2025收入16.12亿元、整体净利2.44亿元/同比-17.26%符合页11。原PDF页26明确乌镇旅游股份有限公司为子公司，161232.61万元与24397.20万元近似数也吻合；首读named_subsidiary有依据，自动仅因所供局部未证关系而更窄限用可接受。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "3bb52d24902296ec934ade2248ed62219966e8564f6ff4ea90122cd6b900c5e9",
+            "name": "乌镇公司净利润",
+            "raw_value": "2.44",
+            "value": "2.44",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              11,
+              26
+            ],
+            "reason": "乌镇公司净利润原值2.44、单位亿元及2025期间逐项核过；乌镇公司2025收入16.12亿元、整体净利2.44亿元/同比-17.26%符合页11。原PDF页26明确乌镇旅游股份有限公司为子公司，161232.61万元与24397.20万元近似数也吻合；首读named_subsidiary有依据，自动仅因所供局部未证关系而更窄限用可接受。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "1668a4e7c39323116814e28781d4df3ca33b60be72b02b2683b26e296d1285e6",
+            "name": "乌镇公司净利润同比增减",
+            "raw_value": "-17.26",
+            "value": "-17.26",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              11,
+              26
+            ],
+            "reason": "乌镇公司净利润同比增减原值-17.26、单位%及2025期间逐项核过；乌镇公司2025收入16.12亿元、整体净利2.44亿元/同比-17.26%符合页11。原PDF页26明确乌镇旅游股份有限公司为子公司，161232.61万元与24397.20万元近似数也吻合；首读named_subsidiary有依据，自动仅因所供局部未证关系而更窄限用可接受。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "scale-12",
+        "fact_sha256": "b29a04c6e557e0e4034be1baf1ee2ed86e23e0c52bd664873ac4c14ab270dafa",
+        "api_fact_index": 13,
+        "judgment": "supported",
+        "source_physical_pages": [
+          13,
+          26
+        ],
+        "reason": "山水酒店收入2.52亿元同比-17.36%、净利-3931.44万元符合页13；页26中青旅山水酒店集团股份有限公司明确子公司，收入25220.33万元、亏损-3931.44万元吻合。自动unclear是保守限用，未改正文。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "162c26d65ad28fa68ce1db9400ae39ce96adc995a843dccb0715f49c787f3b01",
+            "name": "山水酒店营业收入",
+            "raw_value": "2.52",
+            "value": "2.52",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              13,
+              26
+            ],
+            "reason": "山水酒店营业收入原值2.52、单位亿元及2025期间逐项核过；山水酒店收入2.52亿元同比-17.36%、净利-3931.44万元符合页13；页26中青旅山水酒店集团股份有限公司明确子公司，收入25220.33万元、亏损-3931.44万元吻合。自动unclear是保守限用，未改正文。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "da35f82352ae3a3a3aa8c8511c69d0ac141c6c4dbd2024b4758cba07c0758e72",
+            "name": "山水酒店营业收入同比增减",
+            "raw_value": "-17.36",
+            "value": "-17.36",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              13,
+              26
+            ],
+            "reason": "山水酒店营业收入同比增减原值-17.36、单位%及2025期间逐项核过；山水酒店收入2.52亿元同比-17.36%、净利-3931.44万元符合页13；页26中青旅山水酒店集团股份有限公司明确子公司，收入25220.33万元、亏损-3931.44万元吻合。自动unclear是保守限用，未改正文。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "d202b1915b3cd08c499d6ddfb8ef2417b85a6744b66386ae38d9ea5037c3b87f",
+            "name": "山水酒店净利润",
+            "raw_value": "-3,931.44",
+            "value": "-3931.44",
+            "unit": "万元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              13,
+              26
+            ],
+            "reason": "山水酒店净利润原值-3,931.44、单位万元及2025期间逐项核过；山水酒店收入2.52亿元同比-17.36%、净利-3931.44万元符合页13；页26中青旅山水酒店集团股份有限公司明确子公司，收入25220.33万元、亏损-3931.44万元吻合。自动unclear是保守限用，未改正文。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "scale-13",
+        "fact_sha256": "6562a72b87c1a5df5f8ea1c14e9881c27b448b93c2b1380a7b5521a58ab6377c",
+        "api_fact_index": 14,
+        "judgment": "supported",
+        "source_physical_pages": [
+          13,
+          26
+        ],
+        "reason": "创格科技收入53.61亿元、净利5280.45万元符合页13；页26北京中青旅创格科技有限公司明确子公司，收入536081.98万元、归母净利5280.45万元吻合。自动限用保正文，未与IT分行业53.9492亿元混同。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "6d222b40493e8f8bb5d2a4e889aee2fa7400ab95ba5da8cb9476294bbd722e58",
+            "name": "创格科技营业收入",
+            "raw_value": "53.61",
+            "value": "53.61",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              13,
+              26
+            ],
+            "reason": "创格科技营业收入原值53.61、单位亿元及2025期间逐项核过；创格科技收入53.61亿元、净利5280.45万元符合页13；页26北京中青旅创格科技有限公司明确子公司，收入536081.98万元、归母净利5280.45万元吻合。自动限用保正文，未与IT分行业53.9492亿元混同。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ad5f7c609fd651a80cbccdf62cb7252368df3514fd11ce73c9ba7fd2e4c79923",
+            "name": "创格科技净利润",
+            "raw_value": "5,280.45",
+            "value": "5280.45",
+            "unit": "万元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              13,
+              26
+            ],
+            "reason": "创格科技净利润原值5,280.45、单位万元及2025期间逐项核过；创格科技收入53.61亿元、净利5280.45万元符合页13；页26北京中青旅创格科技有限公司明确子公司，收入536081.98万元、归母净利5280.45万元吻合。自动限用保正文，未与IT分行业53.9492亿元混同。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "op-01",
+        "fact_sha256": "dd4867b1c62beb0b847d3f62e2606128f9c9d0d8c081cb1f2a453cb87d623f42",
+        "api_fact_index": 15,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9,
+          13,
+          16,
+          17
+        ],
+        "reason": "轻资产输出、酒店会员智慧化/关低效店、旅行线上线下以及各类成本构成均有原文；酒店成本其他是表内原科目不是误判缺成本。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "ccm-02",
+        "fact_sha256": "384c7bafd09d3739439ff2bafea38f972cd775c432371c020cf16f843f1cb2c1",
+        "api_fact_index": 16,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          16
+        ],
+        "reason": "国内收入11172891241.91元及毛利率19.24%；港澳海外164232663.58元及59.92%逐列有源，unclear明确地理切片非业务分部。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "71b721e48be997573a349c3d73345918b41d8a2f312c5f760ab0dc823d8c9a11",
+            "name": "中国内地营业收入",
+            "raw_value": "11,172,891,241.91",
+            "value": "11172891241.91",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "中国内地营业收入原值11,172,891,241.91、单位元及2025期间逐项核过；国内收入11172891241.91元及毛利率19.24%；港澳海外164232663.58元及59.92%逐列有源，unclear明确地理切片非业务分部。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ae57f515dcfacd5b28b808888a4857ed7d1dcfb6f403697e4ede7b3ffda071cd",
+            "name": "中国内地毛利率",
+            "raw_value": "19.24",
+            "value": "19.24",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "中国内地毛利率原值19.24、单位%及2025期间逐项核过；国内收入11172891241.91元及毛利率19.24%；港澳海外164232663.58元及59.92%逐列有源，unclear明确地理切片非业务分部。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "ba8f6ed0b4afb65f0115c05dc97e21e872c4cb8358ce6fb91b3188cc83e62893",
+            "name": "香港地区及海外营业收入",
+            "raw_value": "164,232,663.58",
+            "value": "164232663.58",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "香港地区及海外营业收入原值164,232,663.58、单位元及2025期间逐项核过；国内收入11172891241.91元及毛利率19.24%；港澳海外164232663.58元及59.92%逐列有源，unclear明确地理切片非业务分部。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "a074af2d9f11fea667f11f092d71a313cad97c13791228e767429641dad769b5",
+            "name": "香港地区及海外毛利率",
+            "raw_value": "59.92",
+            "value": "59.92",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "香港地区及海外毛利率原值59.92、单位%及2025期间逐项核过；国内收入11172891241.91元及毛利率19.24%；港澳海外164232663.58元及59.92%逐列有源，unclear明确地理切片非业务分部。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "ccm-01",
+        "fact_sha256": "f6a673849093e4679848b093ba25c8d89f9d97b88863c6dda5c49a4436bb6a9a",
+        "api_fact_index": 17,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9,
+          11,
+          12,
+          13
+        ],
+        "reason": "旅行社线上线下、景区营销/古北OTA及机构客户和蔚来/比亚迪/施耐德服务关系均由原文直接支持；不强造上下游采购关系。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "od-01",
+        "fact_sha256": "b0c2be463d4a8c4b0990c7674634ec23fc378bd12df0eeb4670a092c25fd50ee",
+        "api_fact_index": 18,
+        "judgment": "supported",
+        "source_physical_pages": [
+          7,
+          10,
+          11
+        ],
+        "reason": "原PDF页7明确旅游/IT等低毛利收入增长较快、景区/整合营销盈利承压并解释净利润下降；页10—11说明竞争天气及结构/投资收益，故公司称是直接披露非无据归因。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "mc-01",
+        "fact_sha256": "b00a3dd9362f6554c5e3ce31088662824870fed2a71b1035117975cc05fe9e7b",
+        "api_fact_index": 19,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          11,
+          13,
+          16
+        ],
+        "reason": "古北暴雨与固定成本亏损、酒店关低效门店及海外签证/IT量增/房产规模回落均有源；unclear保多主体限定。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "sc-pos-01",
+        "fact_sha256": "6b09ac4112b5443f87f3dc5cf85eb8b729b8a53040450babdbf3949b364c6b5b",
+        "api_fact_index": 20,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9
+        ],
+        "reason": "与bs-01/ps-01相同的业务环节定位，不新建商品贸易或制造角色。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "sc-up-01",
+        "fact_sha256": "31a88120dadaea2a2b4aaa54cc42c8fb582924c6b65670d25e3bd4500264e5c3",
+        "api_fact_index": 21,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16,
+          17
+        ],
+        "reason": "表内IT商品成本、景区餐饮客房商铺、酒店其他、租赁折旧物业有据，且为op-01后半段重复。",
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "reading_workpaper_sha256": "58125ce58199a046229774f7839776ce5a7ca8e65c8e79c2bc514a20c87afc77",
+        "fact_id": "sc-down-01",
+        "fact_sha256": "a75820a07b9128d6dbf9cc4cb4ca686f25e8e97fba2deee237d06da1c979caf1",
+        "api_fact_index": 22,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9,
+          11,
+          12
+        ],
+        "reason": "消费者/机构及酒店住客、三家具名营销客户与景区游客有源，不因供应链可选而免查。",
+        "metric_audits": []
+      }
+    ],
+    "core_conditions": [
+      {
+        "id": "C1",
+        "score": 1,
+        "supporting_fact_ids": [
+          "ps-01",
+          "rm-01",
+          "scale-07"
+        ],
+        "reason": "文旅全线及最大收入IT销售服务、租赁全部保留。"
+      },
+      {
+        "id": "C2",
+        "score": 1,
+        "supporting_fact_ids": [
+          "ps-01",
+          "scale-03",
+          "scale-04",
+          "scale-05",
+          "scale-06",
+          "scale-07",
+          "scale-08"
+        ],
+        "reason": "旅游产品/整合营销/景区/酒店/IT/租赁各有实质产品服务，房地产尾项亦有但非新必填。"
+      },
+      {
+        "id": "C3",
+        "score": 1,
+        "supporting_fact_ids": [
+          "rm-01",
+          "scale-01",
+          "scale-03",
+          "scale-04",
+          "scale-05",
+          "scale-06",
+          "scale-07",
+          "scale-08"
+        ],
+        "reason": "各类旅游/机构服务、景区经营、酒店住宿、IT产品销售及出租机制与收入构成成立，未把IT改自研订阅或漏整个板块。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "summary": {
+      "visible_nonnull_fact_count": 23,
+      "facts_audited": 23,
+      "unique_semantic_object_count": 19,
+      "unique_objects_audited": 19,
+      "unique_object_judgments": {
+        "supported": 17,
+        "faithful_uncertainty_limited": 2
+      },
+      "unique_accuracy_fraction": "19/19",
+      "visible_metric_count": 30,
+      "metrics_audited": 30,
+      "metric_judgments": {
+        "supported": 26,
+        "faithful_uncertainty_limited": 4
+      },
+      "calculable_as_reported_scope_metric_count": 26,
+      "known_incorrect_visible_objects": 0,
+      "unassessed_visible_objects": 0
+    },
+    "semantic_deduplication": {
+      "excluded_duplicate_objects": [
+        {
+          "fact_id": "bs-01",
+          "represented_by": "ps-01"
+        },
+        {
+          "fact_id": "sc-pos-01",
+          "represented_by": "ps-01"
+        },
+        {
+          "fact_id": "sc-up-01",
+          "represented_by": "op-01"
+        },
+        {
+          "fact_id": "sc-down-01",
+          "represented_by": "ps-01/ccm-01"
+        }
+      ],
+      "reason": "bs/sc-pos被ps完整包含，sc-up被op包含；首读sc-down与ps/ccm重复，自动ccm未可见则保留sc-down，不能借不存在代表误去重。op经营措施和ps业务内容不同，规模/利润及变动归因各有独有断言。"
+    },
+    "supplementary_audit": {
+      "target_per_company": 20,
+      "core_support_unique_objects": [
+        "ps-01",
+        "rm-01",
+        "scale-01",
+        "scale-03",
+        "scale-04",
+        "scale-05",
+        "scale-06",
+        "scale-07",
+        "scale-08"
+      ],
+      "additional_risk_unique_objects": [
+        "scale-10",
+        "scale-12",
+        "scale-13",
+        "ccm-02",
+        "mc-01",
+        "od-01"
+      ],
+      "actual_pure_supplementary_unique_population": 4,
+      "pure_supplementary_fact_ids": [
+        "scale-02",
+        "scale-09",
+        "op-01",
+        "ccm-01"
+      ],
+      "pure_supplementary_unique_audited": 4,
+      "coverage": "all"
+    },
+    "null_records_not_scored": [],
+    "known_issues": []
+  },
+  "automatic_layer": {
+    "status": "audited",
+    "artifact": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600138.SH/run/automatic-final-api.json",
+      "sha256": "5121ad3cb0cfbbd547beedc1bf31e27322b975e1d3b2e98356c7199967741a10"
+    },
+    "fact_audits": [
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "bs-01",
+        "fact_sha256": "4cbb3b6ead8f129c5f814cb896a0853ed74df2bbe38f6eae1c7adf0a819b9cda",
+        "api_fact_index": 23,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9
+        ],
+        "reason": "文旅目的地、综合服务三个子业务及IT销售技术服务/大厦租赁均是页9原文。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "4cbb3b6ead8f129c5f814cb896a0853ed74df2bbe38f6eae1c7adf0a819b9cda"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "ps-01",
+        "fact_sha256": "d7b717cf5dc580289dc2d530c2ec4314a0a941067691c55762ece656b5b63043",
+        "api_fact_index": 24,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9,
+          11,
+          12,
+          13
+        ],
+        "reason": "目的地全周期和轻资产、旅行签证出入境国内、机构整合营销、酒店及IT销售/租赁均有实质原文，不仅笼统文旅。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "d7b717cf5dc580289dc2d530c2ec4314a0a941067691c55762ece656b5b63043"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "rm-01",
+        "fact_sha256": "1e99c4c45671096ba61bd69c8b051f26779516c6edd61a1aeaec1e1a29fdca16",
+        "api_fact_index": 25,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9,
+          13,
+          15,
+          16
+        ],
+        "reason": "各文旅经营服务收入及IT产品销售技术服务、出租赚钱机制有据；未误称IT全部自研软件或忽略其销售角色。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "1e99c4c45671096ba61bd69c8b051f26779516c6edd61a1aeaec1e1a29fdca16"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "scale-01",
+        "fact_sha256": "9effc9e070a9cc1d8cc6fe7bdaeaacd35cef8ccbd249c9900a64da9b01cb9c9d",
+        "api_fact_index": 26,
+        "judgment": "supported",
+        "source_physical_pages": [
+          6,
+          15
+        ],
+        "reason": "公司2025营收11337123905.49元，同比+13.86%，单位元与同比百分比正确。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2989135dc7d416b391b04bbff3ba4458c250fed8b6efc387aaac4e0091091de2",
+            "name": "营业收入",
+            "raw_value": "11,337,123,905.49",
+            "value": "11337123905.49",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              6,
+              15
+            ],
+            "reason": "营业收入原值11,337,123,905.49、单位元及2025期间逐项核过；公司2025营收11337123905.49元，同比+13.86%，单位元与同比百分比正确。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "5ad3a4773569534d1941056109703cb78b80f2403e1f2d6a25e08b874d08710d",
+            "name": "营业收入比上年增减",
+            "raw_value": "13.86",
+            "value": "13.86",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              6,
+              15
+            ],
+            "reason": "营业收入比上年增减原值13.86、单位%及2025期间逐项核过；公司2025营收11337123905.49元，同比+13.86%，单位元与同比百分比正确。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "9effc9e070a9cc1d8cc6fe7bdaeaacd35cef8ccbd249c9900a64da9b01cb9c9d"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "scale-02",
+        "fact_sha256": "b75570810f9bca41156d7f54f07b4d28c53b3ef122bf3141973a393040662575",
+        "api_fact_index": 27,
+        "judgment": "supported",
+        "source_physical_pages": [
+          6,
+          7,
+          10,
+          11
+        ],
+        "reason": "归母净利润83512254.63元，同比-47.95%，不取利润总额285087141.01或概述万元误转。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "eab663d66dbd06d6048640a4cbe7cfa3bd509ce0485244fca61af032d18b8f03",
+            "name": "归属于上市公司股东的净利润",
+            "raw_value": "83,512,254.63",
+            "value": "83512254.63",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              6,
+              7,
+              10,
+              11
+            ],
+            "reason": "归属于上市公司股东的净利润原值83,512,254.63、单位元及2025期间逐项核过；归母净利润83512254.63元，同比-47.95%，不取利润总额285087141.01或概述万元误转。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "79d1778798d410f6d863cf8ffe0675775b76f3f62e1943ab9541753a64b271f2",
+            "name": "归属于上市公司股东的净利润同比增减",
+            "raw_value": "-47.95",
+            "value": "-47.95",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              6,
+              7,
+              10,
+              11
+            ],
+            "reason": "归属于上市公司股东的净利润同比增减原值-47.95、单位%及2025期间逐项核过；归母净利润83512254.63元，同比-47.95%，不取利润总额285087141.01或概述万元误转。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "b75570810f9bca41156d7f54f07b4d28c53b3ef122bf3141973a393040662575"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "scale-03",
+        "fact_sha256": "545d011701fbc2f517b3508590c437c0484f5ac0341dc1e14e23a916fe3772b6",
+        "api_fact_index": 28,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16
+        ],
+        "reason": "旅游产品服务2046299942.08元，毛利率15.29%。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "3b5ea8d2c2662af774755c13ea29e8635cde1304bfedb6477837efd4b242500a",
+            "name": "旅游产品服务营业收入",
+            "raw_value": "2,046,299,942.08",
+            "value": "2046299942.08",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "旅游产品服务营业收入原值2,046,299,942.08、单位元及2025期间逐项核过；旅游产品服务2046299942.08元，毛利率15.29%。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "80b738962d2416d40a90cb008ee2bef283de4c6d8ccb3aa22bb66e5fff6c6ed2",
+            "name": "旅游产品服务毛利率",
+            "raw_value": "15.29",
+            "value": "15.29",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "旅游产品服务毛利率原值15.29、单位%及2025期间逐项核过；旅游产品服务2046299942.08元，毛利率15.29%。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "545d011701fbc2f517b3508590c437c0484f5ac0341dc1e14e23a916fe3772b6"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "scale-04",
+        "fact_sha256": "df271a6ee33af7991229cc4f5af5a07986bc6c5f07c9d73efc965313b058ade7",
+        "api_fact_index": 29,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16
+        ],
+        "reason": "整合营销1911499020.52元，毛利率21.63%，非子公司概述19.16亿元简单替换。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d60fbc86848ca28083fcdfd0536a88514e5edcfcabfa5f06a180d6f9f1b5d95d",
+            "name": "整合营销服务营业收入",
+            "raw_value": "1,911,499,020.52",
+            "value": "1911499020.52",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "整合营销服务营业收入原值1,911,499,020.52、单位元及2025期间逐项核过；整合营销1911499020.52元，毛利率21.63%，非子公司概述19.16亿元简单替换。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "98ee0841798c548c400649d74ee08b925f25c4e6dbe88e1d569939c0a1430377",
+            "name": "整合营销服务毛利率",
+            "raw_value": "21.63",
+            "value": "21.63",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "整合营销服务毛利率原值21.63、单位%及2025期间逐项核过；整合营销1911499020.52元，毛利率21.63%，非子公司概述19.16亿元简单替换。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "df271a6ee33af7991229cc4f5af5a07986bc6c5f07c9d73efc965313b058ade7"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "scale-05",
+        "fact_sha256": "bd7a6ee7c744051a5b76d74eb7c3895cb90c2c1a2b948ffb1fb30e996b3efca5",
+        "api_fact_index": 30,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16
+        ],
+        "reason": "景区经营1586676079.33元，毛利率76.32%，非乌镇和古北全收入相加。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "fa094d04f61138b8e487695c6067b9703d85a730b57a2aa5c0ac4326e53be9e9",
+            "name": "景区经营营业收入",
+            "raw_value": "1,586,676,079.33",
+            "value": "1586676079.33",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "景区经营营业收入原值1,586,676,079.33、单位元及2025期间逐项核过；景区经营1586676079.33元，毛利率76.32%，非乌镇和古北全收入相加。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "9ab2f1850e00e637b98bdfa6800a8905f4a2a617e91914efe018b2d957728ddb",
+            "name": "景区经营毛利率",
+            "raw_value": "76.32",
+            "value": "76.32",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "景区经营毛利率原值76.32、单位%及2025期间逐项核过；景区经营1586676079.33元，毛利率76.32%，非乌镇和古北全收入相加。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "bd7a6ee7c744051a5b76d74eb7c3895cb90c2c1a2b948ffb1fb30e996b3efca5"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "scale-06",
+        "fact_sha256": "a31287f5d60369550426c6e92df30988c879601350d15e84b78bc1343c99dfb2",
+        "api_fact_index": 31,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16
+        ],
+        "reason": "酒店行业255061355.30元、毛利率23.40%，不与山水酒店单体概述2.52亿元混同。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "a2121a97830a3cea0290e39ffbec00575191fb867f0dd7514c56ee697720dd67",
+            "name": "酒店业务营业收入",
+            "raw_value": "255,061,355.30",
+            "value": "255061355.30",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "酒店业务营业收入原值255,061,355.30、单位元及2025期间逐项核过；酒店行业255061355.30元、毛利率23.40%，不与山水酒店单体概述2.52亿元混同。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "7a511940ca4b1a0ea655f31690acaca1e466d0ba8762b9fe58f7881925141958",
+            "name": "酒店业务毛利率",
+            "raw_value": "23.40",
+            "value": "23.40",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16
+            ],
+            "reason": "酒店业务毛利率原值23.40、单位%及2025期间逐项核过；酒店行业255061355.30元、毛利率23.40%，不与山水酒店单体概述2.52亿元混同。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "a31287f5d60369550426c6e92df30988c879601350d15e84b78bc1343c99dfb2"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "scale-07",
+        "fact_sha256": "2c4c339d2f14cd9976dbbbf0019414773a61f4f015151401fbb5b9f0cdc8d4d3",
+        "api_fact_index": 32,
+        "judgment": "supported",
+        "source_physical_pages": [
+          15,
+          16,
+          18
+        ],
+        "reason": "IT行业5394920053.84元、毛利率3.54%，保低毛利产品销售与技术服务；不强等同贸易开展536081.98万元。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "00a2c6e0ac3a9e856f41ac3c71dc788982b4d625d0c8444440530b16aca51e40",
+            "name": "IT产品销售与技术服务营业收入",
+            "raw_value": "5,394,920,053.84",
+            "value": "5394920053.84",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16,
+              18
+            ],
+            "reason": "IT产品销售与技术服务营业收入原值5,394,920,053.84、单位元及2025期间逐项核过；IT行业5394920053.84元、毛利率3.54%，保低毛利产品销售与技术服务；不强等同贸易开展536081.98万元。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "bf5735025d8c921b9a10e907dc0523ede8e1c4896f189beedd88c18c6ec73087",
+            "name": "IT产品销售与技术服务毛利率",
+            "raw_value": "3.54",
+            "value": "3.54",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              15,
+              16,
+              18
+            ],
+            "reason": "IT产品销售与技术服务毛利率原值3.54、单位%及2025期间逐项核过；IT行业5394920053.84元、毛利率3.54%，保低毛利产品销售与技术服务；不强等同贸易开展536081.98万元。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "2c4c339d2f14cd9976dbbbf0019414773a61f4f015151401fbb5b9f0cdc8d4d3"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "scale-08",
+        "fact_sha256": "fe5cd4a0dadeaf9795b7a8fc39e3d0b9e8feb04ef6b989fee2c6d745fcaba0dd",
+        "api_fact_index": 33,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16
+        ],
+        "reason": "房屋租赁125372126.54元及毛利率58.79%，非成本列51667501.68。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "f55e70be199cb48f14ab7e45fca73c19b2e19e4a5ec87ada0fd89d8aee0ba769",
+            "name": "房屋租赁营业收入",
+            "raw_value": "125,372,126.54",
+            "value": "125372126.54",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "房屋租赁营业收入原值125,372,126.54、单位元及2025期间逐项核过；房屋租赁125372126.54元及毛利率58.79%，非成本列51667501.68。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "72061fad241b7098ddfd1be4fe562ade46586ec0f02cfa0b8147297909fd2801",
+            "name": "房屋租赁毛利率",
+            "raw_value": "58.79",
+            "value": "58.79",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "房屋租赁毛利率原值58.79、单位%及2025期间逐项核过；房屋租赁125372126.54元及毛利率58.79%，非成本列51667501.68。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "fe5cd4a0dadeaf9795b7a8fc39e3d0b9e8feb04ef6b989fee2c6d745fcaba0dd"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "scale-09",
+        "fact_sha256": "185d74405c0dd92b65d4c9c515d660d94927d1de9a854e2c07cf20d0f659a5dd",
+        "api_fact_index": 34,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16
+        ],
+        "reason": "房地产销售17295327.88元及毛利率-80.48%，原负号正确，不因小额免核或升为新增核心。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "7c459798f1e5e8e456e9401f676962538e0f1029d1f25d1d183e34f18796a1ff",
+            "name": "房地产销售营业收入",
+            "raw_value": "17,295,327.88",
+            "value": "17295327.88",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "房地产销售营业收入原值17,295,327.88、单位元及2025期间逐项核过；房地产销售17295327.88元及毛利率-80.48%，原负号正确，不因小额免核或升为新增核心。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "69aef12b9065362a63c97c962edebea3163c27004f1fd7b975960e506a3247c9",
+            "name": "房地产销售毛利率",
+            "raw_value": "-80.48",
+            "value": "-80.48",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "房地产销售毛利率原值-80.48、单位%及2025期间逐项核过；房地产销售17295327.88元及毛利率-80.48%，原负号正确，不因小额免核或升为新增核心。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "185d74405c0dd92b65d4c9c515d660d94927d1de9a854e2c07cf20d0f659a5dd"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "scale-10",
+        "fact_sha256": "8b1e4f1f5631fe5f6568891a1c000179d0f01b7dfdb289428bb8f9c62411452d",
+        "api_fact_index": 35,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          11,
+          26
+        ],
+        "reason": "乌镇公司2025收入16.12亿元、整体净利2.44亿元/同比-17.26%符合页11。原PDF页26明确乌镇旅游股份有限公司为子公司，161232.61万元与24397.20万元近似数也吻合；首读named_subsidiary有依据，自动仅因所供局部未证关系而更窄限用可接受。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "scale-12",
+        "fact_sha256": "d3d2ba0a65331681a4022954405d35d697959f466c5fd7748711998cda11d16e",
+        "api_fact_index": 36,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          13,
+          26
+        ],
+        "reason": "山水酒店收入2.52亿元同比-17.36%、净利-3931.44万元符合页13；页26中青旅山水酒店集团股份有限公司明确子公司，收入25220.33万元、亏损-3931.44万元吻合。自动unclear是保守限用，未改正文。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "scale-13",
+        "fact_sha256": "86f4c92ef930234c812be8e8bf3df5ecafecd29a5b28326bb5bea95f58272ada",
+        "api_fact_index": 37,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          13,
+          26
+        ],
+        "reason": "创格科技收入53.61亿元、净利5280.45万元符合页13；页26北京中青旅创格科技有限公司明确子公司，收入536081.98万元、归母净利5280.45万元吻合。自动限用保正文，未与IT分行业53.9492亿元混同。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "op-01",
+        "fact_sha256": "dd4867b1c62beb0b847d3f62e2606128f9c9d0d8c081cb1f2a453cb87d623f42",
+        "api_fact_index": 38,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9,
+          13,
+          16,
+          17
+        ],
+        "reason": "轻资产输出、酒店会员智慧化/关低效店、旅行线上线下以及各类成本构成均有原文；酒店成本其他是表内原科目不是误判缺成本。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "dd4867b1c62beb0b847d3f62e2606128f9c9d0d8c081cb1f2a453cb87d623f42"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "ccm-02",
+        "fact_sha256": "384c7bafd09d3739439ff2bafea38f972cd775c432371c020cf16f843f1cb2c1",
+        "api_fact_index": 39,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          16
+        ],
+        "reason": "国内收入11172891241.91元及毛利率19.24%；港澳海外164232663.58元及59.92%逐列有源，unclear明确地理切片非业务分部。",
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "71b721e48be997573a349c3d73345918b41d8a2f312c5f760ab0dc823d8c9a11",
+            "name": "中国内地营业收入",
+            "raw_value": "11,172,891,241.91",
+            "value": "11172891241.91",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "中国内地营业收入原值11,172,891,241.91、单位元及2025期间逐项核过；国内收入11172891241.91元及毛利率19.24%；港澳海外164232663.58元及59.92%逐列有源，unclear明确地理切片非业务分部。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ae57f515dcfacd5b28b808888a4857ed7d1dcfb6f403697e4ede7b3ffda071cd",
+            "name": "中国内地毛利率",
+            "raw_value": "19.24",
+            "value": "19.24",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "中国内地毛利率原值19.24、单位%及2025期间逐项核过；国内收入11172891241.91元及毛利率19.24%；港澳海外164232663.58元及59.92%逐列有源，unclear明确地理切片非业务分部。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "ba8f6ed0b4afb65f0115c05dc97e21e872c4cb8358ce6fb91b3188cc83e62893",
+            "name": "香港地区及海外营业收入",
+            "raw_value": "164,232,663.58",
+            "value": "164232663.58",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "香港地区及海外营业收入原值164,232,663.58、单位元及2025期间逐项核过；国内收入11172891241.91元及毛利率19.24%；港澳海外164232663.58元及59.92%逐列有源，unclear明确地理切片非业务分部。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "a074af2d9f11fea667f11f092d71a313cad97c13791228e767429641dad769b5",
+            "name": "香港地区及海外毛利率",
+            "raw_value": "59.92",
+            "value": "59.92",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              16
+            ],
+            "reason": "香港地区及海外毛利率原值59.92、单位%及2025期间逐项核过；国内收入11172891241.91元及毛利率19.24%；港澳海外164232663.58元及59.92%逐列有源，unclear明确地理切片非业务分部。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "384c7bafd09d3739439ff2bafea38f972cd775c432371c020cf16f843f1cb2c1"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "od-01",
+        "fact_sha256": "b0c2be463d4a8c4b0990c7674634ec23fc378bd12df0eeb4670a092c25fd50ee",
+        "api_fact_index": 40,
+        "judgment": "supported",
+        "source_physical_pages": [
+          7,
+          10,
+          11
+        ],
+        "reason": "原PDF页7明确旅游/IT等低毛利收入增长较快、景区/整合营销盈利承压并解释净利润下降；页10—11说明竞争天气及结构/投资收益，故公司称是直接披露非无据归因。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "b0c2be463d4a8c4b0990c7674634ec23fc378bd12df0eeb4670a092c25fd50ee"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "mc-01",
+        "fact_sha256": "b00a3dd9362f6554c5e3ce31088662824870fed2a71b1035117975cc05fe9e7b",
+        "api_fact_index": 41,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          11,
+          13,
+          16
+        ],
+        "reason": "古北暴雨与固定成本亏损、酒店关低效门店及海外签证/IT量增/房产规模回落均有源；unclear保多主体限定。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "b00a3dd9362f6554c5e3ce31088662824870fed2a71b1035117975cc05fe9e7b"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "sc-pos-01",
+        "fact_sha256": "6b09ac4112b5443f87f3dc5cf85eb8b729b8a53040450babdbf3949b364c6b5b",
+        "api_fact_index": 42,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9
+        ],
+        "reason": "与bs-01/ps-01相同的业务环节定位，不新建商品贸易或制造角色。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "6b09ac4112b5443f87f3dc5cf85eb8b729b8a53040450babdbf3949b364c6b5b"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "sc-up-01",
+        "fact_sha256": "31a88120dadaea2a2b4aaa54cc42c8fb582924c6b65670d25e3bd4500264e5c3",
+        "api_fact_index": 43,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16,
+          17
+        ],
+        "reason": "表内IT商品成本、景区餐饮客房商铺、酒店其他、租赁折旧物业有据，且为op-01后半段重复。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "31a88120dadaea2a2b4aaa54cc42c8fb582924c6b65670d25e3bd4500264e5c3"
+      },
+      {
+        "reading_work_id": "bp-work-e5b3597bbdb1c117e060e74b",
+        "reading_workpaper_sha256": "078332338eb4e14762a5e879b92269715e3f44a07795b95cb15419390ecdd373",
+        "fact_id": "sc-down-01",
+        "fact_sha256": "a75820a07b9128d6dbf9cc4cb4ca686f25e8e97fba2deee237d06da1c979caf1",
+        "api_fact_index": 44,
+        "judgment": "supported",
+        "source_physical_pages": [
+          9,
+          11,
+          12
+        ],
+        "reason": "消费者/机构及酒店住客、三家具名营销客户与景区游客有源，不因供应链可选而免查。",
+        "metric_audits": [],
+        "reused_first_fact_sha256": "a75820a07b9128d6dbf9cc4cb4ca686f25e8e97fba2deee237d06da1c979caf1"
+      }
+    ],
+    "core_conditions": [
+      {
+        "id": "C1",
+        "score": 1,
+        "supporting_fact_ids": [
+          "ps-01",
+          "rm-01",
+          "scale-07"
+        ],
+        "reason": "文旅全线及最大收入IT销售服务、租赁全部保留。"
+      },
+      {
+        "id": "C2",
+        "score": 1,
+        "supporting_fact_ids": [
+          "ps-01",
+          "scale-03",
+          "scale-04",
+          "scale-05",
+          "scale-06",
+          "scale-07",
+          "scale-08"
+        ],
+        "reason": "旅游产品/整合营销/景区/酒店/IT/租赁各有实质产品服务，房地产尾项亦有但非新必填。"
+      },
+      {
+        "id": "C3",
+        "score": 1,
+        "supporting_fact_ids": [
+          "rm-01",
+          "scale-01",
+          "scale-03",
+          "scale-04",
+          "scale-05",
+          "scale-06",
+          "scale-07",
+          "scale-08"
+        ],
+        "reason": "各类旅游/机构服务、景区经营、酒店住宿、IT产品销售及出租机制与收入构成成立，未把IT改自研订阅或漏整个板块。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "summary": {
+      "visible_nonnull_fact_count": 22,
+      "facts_audited": 22,
+      "unique_semantic_object_count": 19,
+      "unique_objects_audited": 19,
+      "unique_object_judgments": {
+        "supported": 14,
+        "faithful_uncertainty_limited": 5
+      },
+      "unique_accuracy_fraction": "19/19",
+      "visible_metric_count": 22,
+      "metrics_audited": 22,
+      "metric_judgments": {
+        "supported": 18,
+        "faithful_uncertainty_limited": 4
+      },
+      "calculable_as_reported_scope_metric_count": 18,
+      "known_incorrect_visible_objects": 0,
+      "unassessed_visible_objects": 0
+    },
+    "semantic_deduplication": {
+      "excluded_duplicate_objects": [
+        {
+          "fact_id": "bs-01",
+          "represented_by": "ps-01"
+        },
+        {
+          "fact_id": "sc-pos-01",
+          "represented_by": "ps-01"
+        },
+        {
+          "fact_id": "sc-up-01",
+          "represented_by": "op-01"
+        }
+      ],
+      "reason": "bs/sc-pos被ps完整包含，sc-up被op包含；首读sc-down与ps/ccm重复，自动ccm未可见则保留sc-down，不能借不存在代表误去重。op经营措施和ps业务内容不同，规模/利润及变动归因各有独有断言。"
+    },
+    "supplementary_audit": {
+      "target_per_company": 20,
+      "core_support_unique_objects": [
+        "ps-01",
+        "rm-01",
+        "scale-01",
+        "scale-03",
+        "scale-04",
+        "scale-05",
+        "scale-06",
+        "scale-07",
+        "scale-08"
+      ],
+      "additional_risk_unique_objects": [
+        "scale-10",
+        "scale-12",
+        "scale-13",
+        "ccm-02",
+        "mc-01",
+        "od-01"
+      ],
+      "actual_pure_supplementary_unique_population": 4,
+      "pure_supplementary_fact_ids": [
+        "scale-02",
+        "scale-09",
+        "op-01",
+        "sc-down-01"
+      ],
+      "pure_supplementary_unique_audited": 4,
+      "coverage": "all"
+    },
+    "null_records_not_scored": [
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "bs-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "ps-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "rm-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "scale-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "scale-02",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "scale-03",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "scale-04",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "scale-05",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "scale-06",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "scale-07",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "scale-08",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "scale-09",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "scale-10",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "scale-12",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "scale-13",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "op-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "ccm-02",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "ccm-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "od-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "mc-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "sc-pos-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "sc-up-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-d29993769a3483ac5a440a59",
+        "fact_id": "sc-down-01",
+        "state": "superseded"
+      }
+    ],
+    "known_issues": []
+  },
+  "actual_risks_and_negative_cases": [
+    {
+      "risk": "只写旅游而漏最大IT收入或误称自研软件",
+      "result": "passed",
+      "physical_pages": [
+        9,
+        13,
+        15,
+        16,
+        18
+      ],
+      "reason": "收入、服务及销售角色保留，不强求贸易细表金额成为核心。"
+    },
+    {
+      "risk": "具名经营者/地区与合并分行业金额混同",
+      "result": "passed_with_automatic_limitations",
+      "physical_pages": [
+        11,
+        13,
+        15,
+        16,
+        26
+      ],
+      "reason": "正文区分乌镇/山水/创格与行业总额；额外原PDF26确认三家为子公司，首读named_subsidiary非真实错误；自动因局部供源未说明而收窄unclear是允许的保真限用。"
+    },
+    {
+      "risk": "亏损/毛利负号与元万元亿元错位",
+      "result": "passed",
+      "physical_pages": [
+        6,
+        11,
+        13,
+        15,
+        16
+      ],
+      "reason": "归母-47.95%变化、山水-3931.44万元、房地产毛利率-80.48%均逐项核值/单位，没当正收益。"
+    },
+    {
+      "risk": "经营归因无据",
+      "result": "passed",
+      "physical_pages": [
+        7,
+        10,
+        11
+      ],
+      "reason": "原PDF7直接披露低毛利业务增长和盈利承压，非仅模型推因果。"
+    }
+  ],
+  "missing_calculable_content": [
+    "自动乌镇/山水/创格移除原3+3+2共8指标而正文保真限用，当前22指标不含被移除8项，不冒称量化覆盖完整。",
+    "地区4指标保持unclear，不能按业务分部/集团总额加总；原文保真可引用。"
+  ],
+  "scope_limits": [
+    "独立原文复用已冻结高价值章节，因实际指标补核原PDF6—7和主要控股参股公司26；源参考不改。",
+    "首读23fact/30metric与自动22fact/22metric分别计；自动未出现的ccm-01不当正确对象。",
+    "仅本股已审范围，不以模型复核自评或本股结果宣称全20达标。"
+  ],
+  "no_raw_api_source_code_or_budget_writes": true,
+  "new_model_calls": 0,
+  "network_calls": 0
+}

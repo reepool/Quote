@@ -1,0 +1,139 @@
+{
+  "task": "6.GE",
+  "group": "services",
+  "status": "source_frozen_before_new_model_input",
+  "source_verdict": "ready_with_explicit_reading_scope_and_qualifications",
+  "independent_reviewer_role": "A_original_pdf_source_audit_not_B_self_assessment",
+  "verified_at_utc": "2026-11-30T05:18:30Z",
+  "manifest": "a-sample-manifest.json",
+  "manifest_sha256": "f88474f69d4d9003dfff3132cc1ff21255f09d703591d900eebc60167bb4af14",
+  "method": "reference-and-audit-method.md",
+  "method_sha256": "019503ab4acfc85ee8de3d4349dac8c7f6c118b88118cdb8cd6e2734724fa6e3",
+  "companies_required": 5,
+  "companies_source_frozen": 5,
+  "core_conditions_count": 15,
+  "condition_policy": "每股仅C1做什么、C2主要产品服务及板块、C3赚钱机制各一条件；各问展开实质主要业务，不把品牌、尾项金额或每个metric独立列为必填。",
+  "report_metadata_matches_manifest": true,
+  "pdf_sha256_matches_manifest": true,
+  "references": [
+    {
+      "instrument_id": "002739.SZ",
+      "file": "a-reference-002739.SZ.json",
+      "sha256": "ad06e8fdbc735e0d00a83c0a58d7fd6fdc6f696610aa778eea0ac7d0a3eaf82c",
+      "pdf_sha256": "88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f",
+      "source_verdict": "ready",
+      "physical_pages_read": 22,
+      "main_sections": "第三节主要业务与经营情况10—16、收入构成20—23；定向财报39及续页152—154（物理页）。",
+      "core_revenue_points": "影院观影餐饮商品93.24亿元、广告11.18亿元；影视剧集、潮玩、战略投资、游戏五主线均有源，合并营业收入126.47亿元。",
+      "actual_qualifications": "产品其他13.69亿元未完整细分命名；与财报其他业务不是同一分类。2025列报将观影与餐饮商品合并，不猜拆金额；票房非收入。"
+    },
+    {
+      "instrument_id": "000088.SZ",
+      "file": "a-reference-000088.SZ.json",
+      "sha256": "3df94e6309906d5cbc0e0bfb6e963562af22d8af2d9412e88940e1b1ab129b2c",
+      "pdf_sha256": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+      "source_verdict": "ready",
+      "physical_pages_read": 16,
+      "main_sections": "第三节主要业务及主营分析10—18，非主营投资收益23—24（物理页，目录印刷页偏移+10）。",
+      "core_revenue_points": "营业收入8.58亿元，港口装卸运输58.45%、高速收费29.00%、仓储及其他12.55%；权益法参股投资收益13.82亿元另列，是重要利润来源。",
+      "actual_qualifications": "控股自营、参股及整个盐田港港区范围不同；投资收益占利润总额89.14%，不能写营业收入占比或并入营收。"
+    },
+    {
+      "instrument_id": "600138.SH",
+      "file": "a-reference-600138.SH.json",
+      "sha256": "d3251025eb624d557b692efbc4fd23f7753ff81be5358740075d1e0a97c0e93a",
+      "pdf_sha256": "73144885c997a9eb9b62490b3d030cc58c47ba35bbe61645091b51e28f13083b",
+      "source_verdict": "ready",
+      "physical_pages_read": 14,
+      "main_sections": "第三节业务及经营讨论9—13、主营收入与贸易说明15—19（物理页）。",
+      "core_revenue_points": "合并收入113.37亿元；IT产品销售与技术服务53.95亿元为最大项，旅游产品20.46、整合营销19.11、景区15.87亿元，并有酒店及房屋租赁。",
+      "actual_qualifications": "IT包含贸易角色，不能只写旅游或自研软件；分行业IT、贸易业务及创格科技数字范围不同，乌镇/古北等经营数字也不可直接相加替代合并行业数。"
+    },
+    {
+      "instrument_id": "603444.SH",
+      "file": "a-reference-603444.SH.json",
+      "sha256": "f448d1bb82b6a44e76821db80e405314a832bc5194b573d4f3c9df3beb361471",
+      "pdf_sha256": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+      "source_verdict": "ready",
+      "physical_pages_read": 13,
+      "main_sections": "第三节主营及收费/运营模式16—17、已上线产品表20—21、收入构成32—34（物理页）。",
+      "core_revenue_points": "合并收入62.05亿元，游戏收入61.70亿元；以虚拟道具收费，自主38.93、联合19.97、授权2.80亿元，覆盖自研及代理、境内外。",
+      "actual_qualifications": "行业收费类型不全是公司主要收费；自研/代理与运营三模式不可混同；营业收入、主营业务收入及游戏收入不是同一总额。物理页1无可提取文本，标题在页2核实。"
+    },
+    {
+      "instrument_id": "600977.SH",
+      "file": "a-reference-600977.SH.json",
+      "sha256": "54f1ce96cd32938500fcb9825a87f52868b4567e91a40df8a781fda7a3550e36",
+      "pdf_sha256": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "source_verdict": "ready",
+      "physical_pages_read": 23,
+      "main_sections": "第三节六板块及经营讨论14—24、收入成本25—28；定向财报五34收入137—139（物理页）。",
+      "core_revenue_points": "营业收入48.33亿元，主营47.88亿元；发行21.44、放映9.26、创作7.48、科技7.07、服务2.63亿元。电影合同分账/版权、设备销售及制作/票务/租赁服务各保角色。",
+      "actual_qualifications": "六条文字主线只有五行主营收入，创新无单列金额不填零；影片票房及控参股院线票房不是公司收入，2026和披露日事项不改成2025实际。"
+    }
+  ],
+  "scope_limits": [
+    "仅对manifest固定services五份PDF独立读源并冻结15条件，不裁决其他15份参考或全20发送就绪。",
+    "来源按各PDF目录和正文标题集中阅读，页码仅定位；只有儒意电影其他收入及中国电影具体变现机制定向查附注，未读全文不标全文无遗漏。",
+    "金融组未读；未新增行业特例、小额品牌/数字必填、标准化推断或未来模型答案。",
+    "本文件不作为模型输入或新调用授权；由主A汇总全20参考hash并统一执行freeze后控制正式run。"
+  ],
+  "reference_sent_to_model": false,
+  "model_output_seen": false,
+  "historical_semantic_answers_used": false,
+  "new_model_calls": 0,
+  "network_calls": 0,
+  "business_writes": 0,
+  "code_roster_budget_or_old_results_modified": false,
+  "validation": "逐份JSON解析；report的instrument_id/fiscal_year/source/source_announcement_id/published_at/report_period/content_hash逐字段等于manifest；document_version/pdf/pdf_sha256与manifest及实际PDF SHA256一致；每份恰C1/C2/C3且均有独立原文章节/物理页。该验证证明结构和源身份，语义来自A实际阅读。",
+  "review": "只核当前五份参考的真实主线、科目/主体/期间、数值/单位和源身份；无阻塞性源缺失。已读疑点保留在各qualifications，不据此追加必填或扩大阅读。模型质量尚未评估。",
+  "cleanup": {
+    "preexisting_owned_services_artifacts": 0,
+    "temporary_root": "/home/python/Quote/data/QuoteBak/a-services-source-6GE-20261130.AS93cI",
+    "owned_temporary_files_removed": ["read_pages.py"],
+    "released_file_bytes": 1013,
+    "excerpt_log_pdf_or_database_copies_created": 0,
+    "retained_evidence": "本readiness及五份独立参考为一套权威证据，引用原正式PDF；未复制或删除正式PDF/有效sharedcache。",
+    "unrelated_or_parallel_artifacts_removed": false
+  },
+  "services_audit_closeout": {
+    "state": "closed_no_further_wait_or_calls",
+    "main_A_terminal_decision": "notpassed；20安全稿已由主A沿原API交付且actual HTTP通过，本助手不重判或改分。",
+    "actual_source_audit_scope": "5份独立正式PDF参考、每股3问已冻结；5股首读共120条非null事实/144个指标、终态保留稿共118条非null事实/126个指标均已逐对象核源并记录身份/hash、去重、实际补充总体及限制。4股完成源复核，600977为failed/source_review_incomplete，其保留内容审计不等于完整自动公司可用。原audit/ref及失败不改。",
+    "owned_temporary_roots": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/a-services-source-6GE-20261130.AS93cI",
+        "files_previously_removed": [{"name": "read_pages.py", "bytes": 1013}],
+        "file_bytes_previously_removed": 1013,
+        "root_absent_verified_at_closeout": true
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/a-services-audit-6GE-20261130.Sl2KxJ",
+        "files_previously_removed": [{"name": "audit_first_002739.py", "bytes": 23754}],
+        "file_bytes_previously_removed": 23754,
+        "root_absent_verified_at_closeout": true
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/a-services-delivery-audit-6GE.pH80v1",
+        "files_previously_removed": [
+          {"name": "update_002739.py", "bytes": 8064},
+          {"name": "save_000088.py", "bytes": 11491},
+          {"name": "save_600138.py", "bytes": 10978},
+          {"name": "save_603444.py", "bytes": 12602},
+          {"name": "save_600977.py", "bytes": 15519}
+        ],
+        "file_bytes_previously_removed": 58654,
+        "root_absent_verified_at_closeout": true
+      }
+    ],
+    "owned_files_previously_removed_total": 7,
+    "owned_file_bytes_previously_removed_total": 83421,
+    "new_files_deleted_this_closeout": 0,
+    "new_bytes_released_this_closeout": 0,
+    "remaining_owned_temporary_files": 0,
+    "cleanup_note": "本人三临时根均已在逐股交付时清除，本次复核不存在，不重复计为本次释放；未创建摘录、日志、PDF副本或数据库副本。",
+    "preserved": "E内原audit/ref及必要证据；404 sealed运行原件、正式PDF、有效sharedcache、raw/API/main及并行内容均未删除或修改。",
+    "additional_model_calls": 0,
+    "further_tasks_started": 0
+  }
+}

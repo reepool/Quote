@@ -1,0 +1,604 @@
+{
+  "task": "6.GF",
+  "evaluation_complete": true,
+  "formal_acceptance": "not_passed",
+  "fixed_company_denominator": 20,
+  "fixed_core_denominator": 60,
+  "first_read_diagnostic": {
+    "visible_instances": 482,
+    "unique_objects": 431,
+    "audited_unique": 431,
+    "correct_including_faithful_limited": 411,
+    "incorrect": 20,
+    "unassessed": 0,
+    "metrics": 568,
+    "metrics_incorrect": 9,
+    "metrics_unassessed": 0,
+    "audited_accuracy": 0.9535962877030162,
+    "content_core_supported": 57
+  },
+  "all_terminal_retained_content": {
+    "visible_instances": 481,
+    "unique_objects": 430,
+    "audited_unique": 430,
+    "correct_including_faithful_limited": 428,
+    "incorrect": 2,
+    "unassessed": 0,
+    "metrics": 540,
+    "metrics_incorrect": 2,
+    "metrics_unassessed": 0,
+    "audited_accuracy": 0.9953488372093023,
+    "content_core_supported": 57
+  },
+  "first_complete_automatic_quality": {
+    "visible_instances": 432,
+    "unique_objects": 388,
+    "audited_unique": 388,
+    "correct_including_faithful_limited": 386,
+    "incorrect": 2,
+    "unassessed": 0,
+    "metrics": 473,
+    "metrics_incorrect": 2,
+    "metrics_unassessed": 0,
+    "audited_accuracy": 0.9948453608247423,
+    "content_core_supported": 51,
+    "audited_companies": 18,
+    "formal_core_supported": 51,
+    "formal_core_recall": 0.85,
+    "failed_chains_count_zero_core": true,
+    "available_companies": 14,
+    "available_instrument_ids": [
+      "300750.SZ",
+      "002739.SZ",
+      "000625.SZ",
+      "000088.SZ",
+      "002966.SZ",
+      "600606.SH",
+      "688981.SH",
+      "600138.SH",
+      "000031.SZ",
+      "920395.BJ",
+      "603444.SH",
+      "601009.SH",
+      "920371.BJ",
+      "601838.SH"
+    ],
+    "source_accuracy_scope": "Only18 completed source-review chains; two incomplete terminal drafts reported separately, never silently counted reviewed.",
+    "first_read_99_gate": false
+  },
+  "content_core_vs_complete_chain": {
+    "all_terminal_source_supported_conditions": 57,
+    "all_terminal_content_recall": 0.95,
+    "not_formal_recall": "Incomplete reviews cannot be promoted by A source auditing."
+  },
+  "thresholds": {
+    "accuracy": 0.99,
+    "core_macro": 0.95,
+    "first_available": 18,
+    "final_available": 19,
+    "known_errors_external": 0
+  },
+  "gap": {
+    "core_conditions_to95": 6,
+    "first_available_missing": 4,
+    "final_available_missing": 5,
+    "accuracy_threshold_met_for_completed_chains": true
+  },
+  "companies": [
+    {
+      "instrument_id": "300750.SZ",
+      "group": "manufacturing",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 23,
+      "automatic_unique_audited": 23,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-300750.SZ.json",
+      "audit_sha256": "a24c9a5a71f5558f32770a48c46b4e426f4148b201bb2c1633dfaa42386c0301"
+    },
+    {
+      "instrument_id": "002739.SZ",
+      "group": "services",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 19,
+      "automatic_unique_audited": 19,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-002739.SZ.json",
+      "audit_sha256": "8849f49a66c89b7f0fdfd9e0fea81e96ebf65058fb51c174b685d689aa9dd0d3"
+    },
+    {
+      "instrument_id": "601688.SH",
+      "group": "financial",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 0
+      },
+      "content_core_supported": 2,
+      "formal_core_supported": 2,
+      "automatic_unique_correct": 26,
+      "automatic_unique_audited": 26,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": false,
+      "reason": "material earning-role gap",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-601688.SH.json",
+      "audit_sha256": "928483496125304435e3be225d4941b8cfab0c3db91ffea7763cd5ffe88e7670"
+    },
+    {
+      "instrument_id": "600820.SH",
+      "group": "multiple_businesses",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 22,
+      "automatic_unique_audited": 23,
+      "automatic_incorrect_unique": 1,
+      "automatic_formally_available": false,
+      "reason": "unhandled source error",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-600820.SH.json",
+      "audit_sha256": "83c1f211238a2805be65a56a1cb3cf77326d8f08a71ff94c4f7d89ad7e36e136"
+    },
+    {
+      "instrument_id": "000625.SZ",
+      "group": "manufacturing",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 18,
+      "automatic_unique_audited": 18,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-000625.SZ.json",
+      "audit_sha256": "63c574aa6fa007fb49cd73cc5e1dc47cbad6fd3a6603fedee3ec053ff9be1226"
+    },
+    {
+      "instrument_id": "000088.SZ",
+      "group": "services",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 19,
+      "automatic_unique_audited": 19,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-000088.SZ.json",
+      "audit_sha256": "5cb3530c522ea370cbe174a13ef62abfbfeb037e3ed08e51e34284075fa6fbd4"
+    },
+    {
+      "instrument_id": "002966.SZ",
+      "group": "financial",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 16,
+      "automatic_unique_audited": 16,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-002966.SZ.json",
+      "audit_sha256": "72a026d07e4db28f2499bb4e3b920b6e399ad08a7adeae01189a215a56ddfd3c"
+    },
+    {
+      "instrument_id": "600606.SH",
+      "group": "multiple_businesses",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 18,
+      "automatic_unique_audited": 18,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-600606.SH.json",
+      "audit_sha256": "340098410261ef71f442bbc7a84853ce51f50813251daa0d1366b63e871dc2cc"
+    },
+    {
+      "instrument_id": "688981.SH",
+      "group": "manufacturing",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 22,
+      "automatic_unique_audited": 22,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-688981.SH.json",
+      "audit_sha256": "d947933895ebb90adc29eb3e7ca9b01069404a77c73455f4b8f6ee94968738d0"
+    },
+    {
+      "instrument_id": "600138.SH",
+      "group": "services",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 19,
+      "automatic_unique_audited": 19,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-600138.SH.json",
+      "audit_sha256": "156ffada6d57aec6d2070242520b69450c97df0f74b4c5d6723ded8ca96e2252"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "group": "financial",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 0
+      },
+      "content_core_supported": 2,
+      "formal_core_supported": 2,
+      "automatic_unique_correct": 22,
+      "automatic_unique_audited": 23,
+      "automatic_incorrect_unique": 1,
+      "automatic_formally_available": false,
+      "reason": "material earning-role gap",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-000750.SZ.json",
+      "audit_sha256": "5b9eb09723e8107a1bd7b4c1e761fcd6503fc1d85f15e473981a38e29aec6807"
+    },
+    {
+      "instrument_id": "000031.SZ",
+      "group": "multiple_businesses",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 24,
+      "automatic_unique_audited": 24,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-000031.SZ.json",
+      "audit_sha256": "437d8870a9e7eb02d97bdc8a05f8c02601fc317718fa9e0226401a746faeaef3"
+    },
+    {
+      "instrument_id": "920395.BJ",
+      "group": "manufacturing",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 22,
+      "automatic_unique_audited": 22,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-920395.BJ.json",
+      "audit_sha256": "17bfcc808947eae981752baae44791b3c0a4ed7bed323fc5a8209f36e15a5635"
+    },
+    {
+      "instrument_id": "603444.SH",
+      "group": "services",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 22,
+      "automatic_unique_audited": 22,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-603444.SH.json",
+      "audit_sha256": "ebc310b65ee840a36795a6d07c88736b843299cd06e99e6c081a55ba6e497243"
+    },
+    {
+      "instrument_id": "601009.SH",
+      "group": "financial",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 23,
+      "automatic_unique_audited": 23,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-601009.SH.json",
+      "audit_sha256": "e7546cc0210327be1634c28299e1d87169169a6c1f67e28a9e48d8be7416eac0"
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "group": "multiple_businesses",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 0
+      },
+      "content_core_supported": 2,
+      "formal_core_supported": 2,
+      "automatic_unique_correct": 23,
+      "automatic_unique_audited": 23,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": false,
+      "reason": "material earning-role gap",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-000058.SZ.json",
+      "audit_sha256": "6d9d2a0116216503b27486cc778685789e3a63b574462139223b1dadb2a6d5e8"
+    },
+    {
+      "instrument_id": "920371.BJ",
+      "group": "manufacturing",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 25,
+      "automatic_unique_audited": 25,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-920371.BJ.json",
+      "audit_sha256": "506af9222664eda6ce1e06a0492901eeff563394d4f9c439acc3de29b565832e"
+    },
+    {
+      "instrument_id": "600977.SH",
+      "group": "services",
+      "complete_automatic_chain": false,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 0,
+      "automatic_unique_correct": 22,
+      "automatic_unique_audited": 22,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": false,
+      "reason": "source_review_incomplete; no paid retry window",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-600977.SH.json",
+      "audit_sha256": "5e762034c867747eaf3bd4a0e5598955056fd4984145fb5a393daf42b63457c5"
+    },
+    {
+      "instrument_id": "601838.SH",
+      "group": "financial",
+      "complete_automatic_chain": true,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 3,
+      "automatic_unique_correct": 23,
+      "automatic_unique_audited": 23,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": true,
+      "reason": "core/accuracy supported",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-601838.SH.json",
+      "audit_sha256": "9b2849e2ec3ae2e1a49d25e70e03cb5bb992007f164291b78a33eaccd92fbed1"
+    },
+    {
+      "instrument_id": "000069.SZ",
+      "group": "multiple_businesses",
+      "complete_automatic_chain": false,
+      "content_core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "content_core_supported": 3,
+      "formal_core_supported": 0,
+      "automatic_unique_correct": 20,
+      "automatic_unique_audited": 20,
+      "automatic_incorrect_unique": 0,
+      "automatic_formally_available": false,
+      "reason": "source_review_incomplete; no paid retry window",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-audit-000069.SZ.json",
+      "audit_sha256": "b94fa9dbee33073b8125f164f476dc0d1685803420439a2961f41376b20c4ee5"
+    }
+  ],
+  "strata": {
+    "manufacturing": {
+      "companies": 5,
+      "available": 5,
+      "formal_core_supported": 15,
+      "core_denominator": 15,
+      "actual_ending_content": {
+        "visible_instances": 121,
+        "unique_objects": 110,
+        "audited_unique": 110,
+        "correct_including_faithful_limited": 110,
+        "incorrect": 0,
+        "unassessed": 0,
+        "metrics": 118,
+        "metrics_incorrect": 0,
+        "metrics_unassessed": 0,
+        "audited_accuracy": 1.0,
+        "content_core_supported": 15
+      }
+    },
+    "services": {
+      "companies": 5,
+      "available": 4,
+      "formal_core_supported": 12,
+      "core_denominator": 15,
+      "actual_ending_content": {
+        "visible_instances": 118,
+        "unique_objects": 101,
+        "audited_unique": 101,
+        "correct_including_faithful_limited": 101,
+        "incorrect": 0,
+        "unassessed": 0,
+        "metrics": 126,
+        "metrics_incorrect": 0,
+        "metrics_unassessed": 0,
+        "audited_accuracy": 1.0,
+        "content_core_supported": 15
+      }
+    },
+    "financial": {
+      "companies": 5,
+      "available": 3,
+      "formal_core_supported": 13,
+      "core_denominator": 15,
+      "actual_ending_content": {
+        "visible_instances": 119,
+        "unique_objects": 111,
+        "audited_unique": 111,
+        "correct_including_faithful_limited": 110,
+        "incorrect": 1,
+        "unassessed": 0,
+        "metrics": 149,
+        "metrics_incorrect": 2,
+        "metrics_unassessed": 0,
+        "audited_accuracy": 0.990990990990991,
+        "content_core_supported": 13
+      }
+    },
+    "multiple_businesses": {
+      "companies": 5,
+      "available": 2,
+      "formal_core_supported": 11,
+      "core_denominator": 15,
+      "actual_ending_content": {
+        "visible_instances": 123,
+        "unique_objects": 108,
+        "audited_unique": 108,
+        "correct_including_faithful_limited": 107,
+        "incorrect": 1,
+        "unassessed": 0,
+        "metrics": 147,
+        "metrics_incorrect": 0,
+        "metrics_unassessed": 0,
+        "audited_accuracy": 0.9907407407407407,
+        "content_core_supported": 14
+      }
+    }
+  },
+  "supplementary": {
+    "first": {
+      "target": 400,
+      "known_actual_population": 157,
+      "known_audited": 157,
+      "partition_unknown": [],
+      "all_actual_objects_audited": true,
+      "no_objects_companies_or_metrics_added_to_pad_sample": true
+    },
+    "automatic": {
+      "target": 400,
+      "known_actual_population": 153,
+      "known_audited": 153,
+      "partition_unknown": [],
+      "all_actual_objects_audited": true,
+      "no_objects_companies_or_metrics_added_to_pad_sample": true
+    }
+  },
+  "main_causes": [
+    {
+      "cause": "Local high-order review opinion contract rejection kept two entire reviews incomplete",
+      "companies": [
+        "600977.SH",
+        "000069.SZ"
+      ],
+      "evidence": "quality_review.error stale/wrong-bound subject-limit or scope issue cannot add a fact to limitations; both all200/stop, not network timeout",
+      "impact": "2 failed chains,6 formal-core conditions counted0; no extra supplier window"
+    },
+    {
+      "cause": "Material earning mechanisms still omitted despite business/category names and amounts",
+      "companies": [
+        "601688.SH",
+        "000750.SZ",
+        "000058.SZ"
+      ],
+      "impact": "3 retained-content C3 gaps; not a requirement to fill all numeric tails or optional supply chain"
+    },
+    {
+      "cause": "Source review still missed local responsibility/metric-scope errors",
+      "companies": [
+        "600820.SH",
+        "000750.SZ"
+      ],
+      "impact": "2 unique wrong objects,3 actual fact instances; one two-metric scope defect and one duplicated responsibility assertion"
+    }
+  ],
+  "resources": {
+    "physical_requests": 97,
+    "charged_tokens": 3703834,
+    "business_seconds": 4905.107646354998,
+    "cost": "unknown",
+    "extra_paid_windows": 0
+  },
+  "historical_scores_changed": false,
+  "all_published_research_claimed_production": false,
+  "decision": "Finish this contract with safe research delivery. No second cohort/21st company/100/production. Later fixes must target measured causes; no blind repeat.",
+  "manual_extra_remedy": "A safety isolation only; source audit is normal evaluation, not a new model correction. Active extra-remedy time not precisely measured, so not claimed cost-pass."
+}

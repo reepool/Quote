@@ -1,0 +1,368 @@
+{
+  "task": "6.GF",
+  "execution_contract": "6.GE fixed20 once-only same-version contract approved by user; original task labels retained",
+  "state": "mechanical_preparation_complete_pending_A_all20_source_freeze",
+  "prepared_date": "2026-11-30",
+  "user_group_approval_received": true,
+  "B_supplier_send_authority": false,
+  "mechanical_blocking_findings": [],
+  "fresh_root": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX",
+  "fresh_root_exists_and_writable": true,
+  "single_run_lock": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX/run.lock",
+  "predevelopment_cleanup": {
+    "prior_GE_roots": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6ge-a-PpUxOQZR",
+        "absent": true
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6ge-b-Le1ZxyTW",
+        "absent": true
+      }
+    ],
+    "released_bytes": 0,
+    "unknown_or_parallel_roots_scanned": false
+  },
+  "proposal_preservation": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-preparation-proposal.json",
+    "sha256": "c814883ed8e0f45012a4de9b4b41ea16b1decc6168f51603b03a9a4060f3118b",
+    "original_json_exact_byte_copy": true,
+    "old_semantics_rewritten": false,
+    "original_runtime_root_was_closed": true
+  },
+  "fresh_execution_proposal": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-execution-proposal.json",
+    "sha256": "b64915262cace960220dfdb8b47976f539f812d80b9a8d40d0f5bde019569f2c",
+    "prepare_exit_code": 0,
+    "source_count": 20,
+    "typed_plan_hashes_valid": 20,
+    "changed_top_level_fields": [
+      "single_run_lock",
+      "roots"
+    ],
+    "unchanged_source_rows": true,
+    "runtime_bundle_sha256": "f4f50217a5b9de5c6c11224126c86a112506c8bb6bc82c95eb461e6c894cf41a",
+    "runtime_file_count": 122,
+    "profiles_sha256": "30071a9490fd8bf1016c48908655f5130a414c2f71a958d0d65bbf0235258597",
+    "runtime_and_profiles_equal_original_proposal": true,
+    "plan_authorized": false,
+    "planned_flag_explanation": "The user has approved the group. The adapter deliberately leaves the prepared proposal planned/authorized:false; A alone writes the exact authorized execution freeze after all20 source references exist. No new approval is requested."
+  },
+  "models": [
+    {
+      "profile": "semantic_extraction__deepseek",
+      "model": "deepseek-flash",
+      "physical_seconds": 600,
+      "logical_seconds": 2450,
+      "reasoning_effort": "high"
+    },
+    {
+      "profile": "semantic_extraction__scorpio_grok",
+      "model": "grok-4.7",
+      "physical_seconds": 1200,
+      "logical_seconds": 2450,
+      "reasoning_effort": "high"
+    }
+  ],
+  "identity": {
+    "semantic_policy": "company_profile_llm_led.v2",
+    "reading_strategy": "chapter_workpaper_v1",
+    "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+    "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+    "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+    "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+    "workpaper_format_recovery": "local_shape_before_retry.v3",
+    "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+    "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+    "execution_mode": "provider",
+    "semantic_reuse": false,
+    "max_section_characters": 160000,
+    "max_layout_characters": 500000,
+    "workpaper_max_output_tokens": 12000,
+    "logical_request_timeout_seconds": 2450,
+    "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+    "workpaper_review_policy": "company_profile_workpaper_review.v16",
+    "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+    "quality_review_profile": "semantic_extraction__scorpio_grok",
+    "repair_profile": "semantic_extraction__deepseek",
+    "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1",
+    "review_max_output_tokens": 16384
+  },
+  "limits": {
+    "company_seconds": 6000,
+    "company_tokens": 1000000,
+    "company_physical": 10,
+    "company_recoveries": 3,
+    "per_logical_recovery": 1,
+    "company_priced_cny": "10",
+    "group_seconds": 30600,
+    "group_tokens": 20000000,
+    "group_physical": 200,
+    "group_priced_cny": "200",
+    "concurrency": 4
+  },
+  "knowledge_cutoff": {
+    "value": "2026-11-25",
+    "new_adapter": true,
+    "typed_plans": true,
+    "unchanged_FN_hardcoded_call_sites": {
+      "original_phases": [
+        "2026-11-25"
+      ],
+      "seed_official_frontier": [
+        "2026-11-25"
+      ]
+    },
+    "not_claimed_Nov30_latest_source": true
+  },
+  "reused_verification": {
+    "GD36": {
+      "receipt": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/b-self-check.json",
+      "sha256": "decbfd1acd4d6fd1705f5524d28ed547c9270d46855bde52778fde8be02852b2",
+      "tests": 36,
+      "exit_code": 0,
+      "tested_source_hash_drift": [],
+      "repeated_tests": 0
+    },
+    "GE5": {
+      "receipt": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-readiness.json",
+      "receipt_sha256": "1c6d39a7c9d0a9dbb4a63a3d6596150ee0ddb7ab86ee9232b8d0d97ba8be0ef0",
+      "adapter_sha256": "5300dead267c70c84a90a9768f100aa2f7740422e08762f30b229338a575e35d",
+      "test_sha256": "15a97489d2378072b204de044916944b321e71e0ea462e5a628b7da849859953",
+      "junit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-adapter-tests.xml",
+      "junit_sha256": "8338237fccf4160f0ef44a733016178fad4cc343bd1f615d1a9f50d152e5b287",
+      "tests": 5,
+      "failures": 0,
+      "same_adapter_test_and_junit_hash": true,
+      "repeated_tests": 0
+    }
+  },
+  "first_four_source_boundary": {
+    "scope": "Actual frozen first-wave official metadata/PDF identities checked at Nov25, followed by the SAME shared ensure_archived_pdf_page_artifact and extract_selected_layout functions used by the existing source/workpaper chain. This did not execute TaskService/queue/frontier/model phases and did not replace or inject a page source. No A reference content or old semantic output was read.",
+    "ready": 4,
+    "initial_cache_hits": 1,
+    "initial_cache_creations": 3,
+    "final_cache_hits": 4,
+    "newly_created_caches_are_shared_useful_source_artifacts": true,
+    "layout_scope": "First two physical pages per issuer only, a structural adapter boundary check; business-selected chapters and their table semantics remain part of normal execution/A independent source review. No layout cache was invented.",
+    "checks": [
+      {
+        "instrument_id": "300750.SZ",
+        "group": "manufacturing",
+        "state": "ready_to_pdf_layout_boundary",
+        "knowledge_cutoff": "2026-11-25",
+        "pdf_sha256": "c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9",
+        "shared_owner": "ensure_archived_pdf_page_artifact / BusinessProfilePdfArtifactStore",
+        "layout_owner": "research.company_profile.workpaper_sections.extract_selected_layout",
+        "semantic_selection_or_model_run": false,
+        "pdf": "/home/python/Quote/data/filings/announcements/blobs/c1/c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9.pdf",
+        "cache_existed_before": true,
+        "cache_status": "hit",
+        "cache_path": "/home/python/Quote/data/filings/announcements/blobs/c1/derived/business_profile_pdfium_recovery.v4/c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9_57e1dd4f16ef40ff.json.gz",
+        "cache_sha256": "8f3493e0324a564ce34e6d5b3d779af6b3cedb87765892fb1fa7684e2b45ba8e",
+        "artifact_hash": "44356932adcca95012017fdfa3b131d6dbd324162a788e60897ade0e5a21c47b",
+        "extractor_version": "business_profile_pdfium_recovery.v4",
+        "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2",
+        "page_count": 232,
+        "native_pages": 232,
+        "readable_native_pages": 232,
+        "artifact_status": "parsed",
+        "layout_pages_requested": [
+          1,
+          2
+        ],
+        "layout_pages_returned": 2,
+        "layout_characters": 1459,
+        "layout_readable_pages": 2,
+        "layout_fallback_pages": [],
+        "timings": {
+          "hash_read_seconds": 0.00165,
+          "cache_read_seconds": 0.058514,
+          "extract_seconds": 0,
+          "write_seconds": 0,
+          "total_seconds": 0.060164
+        },
+        "elapsed_seconds": 0.640827
+      },
+      {
+        "instrument_id": "002739.SZ",
+        "group": "services",
+        "state": "ready_to_pdf_layout_boundary",
+        "knowledge_cutoff": "2026-11-25",
+        "pdf_sha256": "88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f",
+        "shared_owner": "ensure_archived_pdf_page_artifact / BusinessProfilePdfArtifactStore",
+        "layout_owner": "research.company_profile.workpaper_sections.extract_selected_layout",
+        "semantic_selection_or_model_run": false,
+        "pdf": "/home/python/Quote/data/filings/announcements/blobs/88/88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f.pdf",
+        "cache_existed_before": true,
+        "cache_status": "hit",
+        "cache_path": "/home/python/Quote/data/filings/announcements/blobs/88/derived/business_profile_pdfium_recovery.v4/88bbeb21ad179b347f587eb08802417197540a4beadfc4ff61397e14d58a8a0f_57e1dd4f16ef40ff.json.gz",
+        "cache_sha256": "e14f56b1ddb1c3c5d4c79f3a97713c01bf870e5e7b11ad0127c78bd804c61ae8",
+        "artifact_hash": "7af14c1b615d876dd8454401f0313d6de8cdb5c8080b48dba0a854c9d2fbdc49",
+        "extractor_version": "business_profile_pdfium_recovery.v4",
+        "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2",
+        "page_count": 202,
+        "native_pages": 202,
+        "readable_native_pages": 202,
+        "artifact_status": "parsed",
+        "layout_pages_requested": [
+          1,
+          2
+        ],
+        "layout_pages_returned": 2,
+        "layout_characters": 944,
+        "layout_readable_pages": 2,
+        "layout_fallback_pages": [],
+        "timings": {
+          "hash_read_seconds": 0.003298,
+          "cache_read_seconds": 0.037849,
+          "extract_seconds": 0,
+          "write_seconds": 0,
+          "total_seconds": 0.041148
+        },
+        "elapsed_seconds": 0.676997
+      },
+      {
+        "instrument_id": "601688.SH",
+        "group": "financial",
+        "state": "ready_to_pdf_layout_boundary",
+        "knowledge_cutoff": "2026-11-25",
+        "pdf_sha256": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+        "shared_owner": "ensure_archived_pdf_page_artifact / BusinessProfilePdfArtifactStore",
+        "layout_owner": "research.company_profile.workpaper_sections.extract_selected_layout",
+        "semantic_selection_or_model_run": false,
+        "pdf": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf",
+        "cache_existed_before": true,
+        "cache_status": "hit",
+        "cache_path": "/home/python/Quote/data/filings/announcements/blobs/21/derived/business_profile_pdfium_recovery.v4/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34_57e1dd4f16ef40ff.json.gz",
+        "cache_sha256": "d83a8fc580a6025847bba432d9e3217dda1c14c388446c920a7fb1e7b6d5af88",
+        "artifact_hash": "cfcd9361fa667e8e1d8e5f9bb6d3d8af6ccf669e9adffa6d8512793de411153e",
+        "extractor_version": "business_profile_pdfium_recovery.v4",
+        "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2",
+        "page_count": 384,
+        "native_pages": 384,
+        "readable_native_pages": 381,
+        "artifact_status": "parsed",
+        "layout_pages_requested": [
+          1,
+          2
+        ],
+        "layout_pages_returned": 2,
+        "layout_characters": 285,
+        "layout_readable_pages": 1,
+        "layout_fallback_pages": [
+          1
+        ],
+        "timings": {
+          "hash_read_seconds": 0.007057,
+          "cache_read_seconds": 0.147381,
+          "extract_seconds": 0,
+          "write_seconds": 0,
+          "total_seconds": 0.154438
+        },
+        "elapsed_seconds": 1.021244
+      },
+      {
+        "instrument_id": "600820.SH",
+        "group": "multiple_businesses",
+        "state": "ready_to_pdf_layout_boundary",
+        "knowledge_cutoff": "2026-11-25",
+        "pdf_sha256": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "shared_owner": "ensure_archived_pdf_page_artifact / BusinessProfilePdfArtifactStore",
+        "layout_owner": "research.company_profile.workpaper_sections.extract_selected_layout",
+        "semantic_selection_or_model_run": false,
+        "pdf": "/home/python/Quote/data/filings/announcements/blobs/b2/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc.pdf",
+        "cache_existed_before": true,
+        "cache_status": "hit",
+        "cache_path": "/home/python/Quote/data/filings/announcements/blobs/b2/derived/business_profile_pdfium_recovery.v4/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc_57e1dd4f16ef40ff.json.gz",
+        "cache_sha256": "a4101f860a7551132235212d906aa9559ba7c73bcf7658cf5be5b14ef2adba77",
+        "artifact_hash": "42008115d2b088bff5268a0888204f5e5167a9d2331bc3ee6bab3e387bef482f",
+        "extractor_version": "business_profile_pdfium_recovery.v4",
+        "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2",
+        "page_count": 239,
+        "native_pages": 239,
+        "readable_native_pages": 239,
+        "artifact_status": "parsed",
+        "layout_pages_requested": [
+          1,
+          2
+        ],
+        "layout_pages_returned": 2,
+        "layout_characters": 1284,
+        "layout_readable_pages": 2,
+        "layout_fallback_pages": [],
+        "timings": {
+          "hash_read_seconds": 0.000679,
+          "cache_read_seconds": 0.048502,
+          "extract_seconds": 0,
+          "write_seconds": 0,
+          "total_seconds": 0.049181
+        },
+        "elapsed_seconds": 0.360227
+      }
+    ]
+  },
+  "resolved_temporary_diagnostic_issue": {
+    "kind": "B scratch script multiprocessing main guard",
+    "observed_error_type": "RuntimeError",
+    "observed_error": "An attempt has been made to start a new process before the current process has finished its bootstrapping phase.",
+    "cause": "The first temporary boundary checker had operational statements at module scope; shared native parsing uses spawned workers, which imported that temporary script.",
+    "fix": "Wrapped the temporary script entry in main and if __name__ == __main__. No application/helper/operator code changed.",
+    "verification": "Rechecked the four already-produced immutable caches and layout boundaries: all4 cache hits, zero new extraction seconds, all4 boundary checks completed.",
+    "formal_entry_consumed": false,
+    "model_calls": 0,
+    "remaining_blocker": false
+  },
+  "non_blocking_limits": [
+    {
+      "instrument_id": "601688.SH",
+      "detail": "Shared native artifact has381 readable pages out of384. In the first-two-page layout check the cover/physical page1 uses the existing fallback and is unreadable; page2 is readable. This is recorded as a page limitation, not missing report/zero business or a whole-report semantic quality claim."
+    },
+    "Only the first4 native/layout boundary was exercised; remaining16 source metadata/PDF hashes were verified by original prepare without proactively parsing all16 reports.",
+    "This readiness is for A to finish all20 source references and freeze the exact same prepared plan; it does not attest that the currently unreviewed business source packets are semantically complete."
+  ],
+  "protection": {
+    "head_at_start": "7fe6c6ea6357feee00937d5bfdebb16d86360c44",
+    "head_at_receipt": "7fe6c6ea6357feee00937d5bfdebb16d86360c44",
+    "baseline_git_status": "## master...origin/master\n M docs/development/common_llm_gateway_architecture.md\n M docs/development/company_profile_acceptance_program.md\n M docs/development/company_profile_delivery_plan.md\n M docs/development/pdf_engine_evaluation_local_corpus_20260825.json\n D openspec/changes/narrow-reconciliation-candidate-construction/design.md\n D openspec/changes/narrow-reconciliation-candidate-construction/proposal.md\n D openspec/changes/narrow-reconciliation-candidate-construction/specs/financial-readiness-query-performance/spec.md\n D openspec/changes/narrow-reconciliation-candidate-construction/tasks.md\n M openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/design.md\n M openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/proposal.md\n M openspec/changes/prepare-company-profile-s1-s2-bounded-acceptance/tasks.md\n M openspec/changes/restore-company-profile-llm-led-generalization/b3-s1-execution-card.md\n M openspec/changes/restore-company-profile-llm-led-generalization/design.md\n M openspec/changes/restore-company-profile-llm-led-generalization/proposal.md\n M openspec/changes/restore-company-profile-llm-led-generalization/review-submission.md\n M openspec/changes/restore-company-profile-llm-led-generalization/tasks.md\n M research/company_profile/core_evidence_selection.py\n M research/company_profile/core_skeleton.py\n M tests/unit/test_research/test_company_profile_core_skeleton.py\n M tests/unit/test_research/test_company_profile_owned_page_facts.py\n?? .v2c/\n?? .video_agent/\n?? .zcode/\n?? docs/development/company_profile_manufacturing_materials_blind_review_submission.20260903.json\n?? docs/development/framework_audit_and_improvement_plan.md\n?? docs/development/pdf_parser_lab_handoff_600036_20260825.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828_recheck.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828_recheck2.md\n?? docs/development/shareholder_exposure_supply_chain_code_review_20260828_recheck3.md\n?? \"docs/\\345\\220\\216\\347\\253\\257\\346\\225\\260\\346\\215\\256\\351\\227\\256\\351\\242\\230\\344\\270\\216\\346\\224\\271\\351\\200\\240\\351\\234\\200\\346\\261\\202_20261109.md\"\n?? tests/unit/test_research/test_company_profile_6fy_shared_phases.py\n",
+    "original_dirty_files_touched_by_B": false,
+    "baseline_index_sha256": "bad109f1a37d7f76a0d086fe672a69d6f62ec04d931422af00b50d2ece6ae6b8",
+    "index_unchanged_at_receipt": false,
+    "parallel_dirty_differences": [
+      "docs/development/company_profile_acceptance_program.md",
+      "docs/development/company_profile_delivery_plan.md",
+      "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md"
+    ],
+    "original_research_companies": 79,
+    "original_research_files": 504,
+    "exact_original_file_set_and_all_sha256_match": true,
+    "authority_baseline_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-protection-baseline.json",
+    "authority_baseline_sha256": "e0e992d2494d61d8e3217f607e023f19829910a2d2b5fcbcbc4fca75bd387800",
+    "runtime_code_or_config_drift": [],
+    "business_source_or_config_changes_by_B": 0,
+    "manifest_sha256": "f88474f69d4d9003dfff3132cc1ff21255f09d703591d900eebc60167bb4af14",
+    "manifest_unchanged": true,
+    "operator_sha256": "5300dead267c70c84a90a9768f100aa2f7740422e08762f30b229338a575e35d",
+    "operator_unchanged": true
+  },
+  "resources": {
+    "B_model_calls": 0,
+    "B_supplier_sends": 0,
+    "B_network_calls": 0,
+    "blocked_network_attempts": [],
+    "formal_group_started": false,
+    "TaskService_company_execution_calls": 0,
+    "new_tests": 0,
+    "business_semantic_source_or_A_reference_inspection": false,
+    "persistent_business_data_writes": 0
+  },
+  "A_handoff": {
+    "next_action": "A completes the independently prepared all20 source references, records their exact hashes and the prepared plan/method/runtime binding in the single authorized freeze, then A alone runs in the approved network environment. The user group authorization already exists.",
+    "new_permission_needed": false,
+    "B_must_not_send": true,
+    "no_resume_or_second_window": true,
+    "first4_complete_chain_before_remaining16": true,
+    "pending_source_reference_contents_not_read_by_B": true,
+    "fresh_root_retention": "Keep this exact live root through the approved run: the plan lock and temporary per-company databases belong here. B diagnostic snapshots/short script/logs are retained only until A accepts readiness/run completes, then remove owned redundant diagnostics and temporary databases with the agreed cleanup sidecar; shared valid PDF caches remain useful."
+  }
+}

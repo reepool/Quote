@@ -1,0 +1,83 @@
+{
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "000031.SZ",
+  "name": "大悦城",
+  "group": "multiple_businesses",
+  "author_role": "A_independent_original_pdf_source_auditor",
+  "candidate_free": true,
+  "document_version": "d7a38dbb0ff0121fca86338e698d59475f6df76a90caaaa8e26127fd92aaaacc",
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/d7/d7a38dbb0ff0121fca86338e698d59475f6df76a90caaaa8e26127fd92aaaacc.pdf",
+  "pdf_sha256": "d7a38dbb0ff0121fca86338e698d59475f6df76a90caaaa8e26127fd92aaaacc",
+  "report": {
+    "source": "cninfo",
+    "source_announcement_id": "1225184895",
+    "published_at": "2026-04-24T16:00:00+00:00",
+    "report_period": "2025-12-31",
+    "content_hash": "d7a38dbb0ff0121fca86338e698d59475f6df76a90caaaa8e26127fd92aaaacc"
+  },
+  "source_sections_and_physical_pages": [
+    {"section": "重要提示、目录和备查文件目录", "physical_pages": [2, 3, 4], "purpose": "本报告目录定位；管理层讨论印刷页与物理页一致"},
+    {"section": "第三节 一、主要业务／战略、业务、经营概述及各业务板块", "physical_pages": [11, 12, 13, 14, 15], "purpose": "读取开发、购物中心、写字楼及产业、酒店长租和物业管理完整叙述"},
+    {"section": "第三节 一、项目情况表起始及选定后续表", "physical_pages": [16, 17, 18, 45, 46, 47], "purpose": "核项目表全口径／权益口径限定、一级土地开发及按揭模式；不将项目数改集团数"},
+    {"section": "第三节 三、核心竞争力尾段及四、主营业务分析／营业收入构成", "physical_pages": [49, 50, 51, 52], "purpose": "完整主收入构成及本期／上期；分行业、分产品同一断言不重复计数"},
+    {"section": "第三节 十一、未来发展／经营计划及可能面临风险；下一节边界", "physical_pages": [61, 62], "purpose": "分开2026计划与2025实际，核环境、市场、政策风险"},
+    {"section": "第八节 财务报告／附注三、27收入确认原则和计量方法", "physical_pages": [155, 156, 157], "purpose": "必要定向附注，核房地产销售、出租、物业及酒店收入确认；附注自身印刷31—33页不同于物理页"}
+  ],
+  "core_conditions": [
+    {
+      "condition_id": "C1", "question": "做什么", "max_points": 1,
+      "expected_answer": "中粮集团旗下融合住宅与商业地产的全业态房地产公司，主要开发、销售、出租及管理住宅和商用物业，覆盖部分产业地产；形成开发销售与持有经营并行，并有管理输出、物业服务。不能只写大悦城购物中心或只写商品房销售。",
+      "physical_pages": [11, 12, 13, 14, 15, 50],
+      "source_support": "公司从事的主要业务包括：房地产开发、经营、销售、出租及管理住宅、商用物业……经营业务包括购物中心、写字楼与产业地产、酒店与长租公寓。"
+    },
+    {
+      "condition_id": "C2", "question": "全部实质主要产品服务／板块", "max_points": 1,
+      "expected_answer": [
+        {"business": "开发销售", "content": "住宅及其他可售房产开发销售，财务收入行合称‘商品房销售及一级土地开发’；一级开发不能仅因合并行名而认定本年单独产生确定金额。", "physical_pages": [11, 12, 46, 50]},
+        {"business": "商业地产经营", "content": "大悦城、大悦汇等购物中心的招商、运营、服务；在营项目包括轻资产，不能把管理规模全当自有物业。", "physical_pages": [11, 13, 14]},
+        {"business": "写字楼及产业地产", "content": "办公及产业园区的持有、出租与运营，重、中、轻模式并行，含受托资产管理和管理输出。", "physical_pages": [11, 14, 15]},
+        {"business": "酒店和长租公寓", "content": "高端商务及度假酒店的投资开发、资产管理运营；北京、深圳长租公寓及租赁住房服务。", "physical_pages": [15]},
+        {"business": "管理输出与物业管理", "content": "购物中心／产业项目的品牌运营和资产管理输出；住宅、商业、写字楼、园区等物业管理服务。财务构成另列‘管理输出’及‘物业及其他’，不能被投资物业租金替代。", "physical_pages": [13, 14, 15, 50]}
+      ],
+      "coverage_rule": "一个C2条件内展开主要产品与业务；小于5%但原文实质列示的酒店、管理输出、物业仍保留，不追逐所有项目或普通尾项。"
+    },
+    {
+      "condition_id": "C3", "question": "怎么赚钱", "max_points": 1,
+      "expected_answer": [
+        {"role": "地产开发销售", "mechanism": "开发可售物业后销售，主要收入是商品房销售及一级土地开发合并科目。符合期间履约条件的按进度；其余完工验收、满足合同交付及付款证明、控制权转移时确认；销售签约／回款不等于本年结算收入。", "physical_pages": [12, 46, 47, 50, 157]},
+        {"role": "投资物业持有运营", "mechanism": "购物中心、写字楼、产业园和长租公寓通过出租与相关增值服务形成收入；物业出租按租赁期直线法或其他系统合理方法确认租金。购物中心商户销售额和客流是运营统计，不能当集团收入。", "physical_pages": [13, 14, 15, 50, 157]},
+        {"role": "酒店经营", "mechanism": "运营高端商务及度假酒店提供住宿等酒店服务；会计上酒店经营及管理于相关服务提供时确认。不是把酒店全部经营说成房屋租赁。", "physical_pages": [15, 50, 157]},
+        {"role": "轻资产管理输出", "mechanism": "为非必然自有的商业／产业项目提供运营与资产管理服务，取得管理输出收入；原文明确受托管理及资产管理协议，不能把被管理资产全部认定为公司产权。", "physical_pages": [13, 14, 50]},
+        {"role": "物业管理及其他服务", "mechanism": "管理住宅、商业、写字楼、产业园并提供物业代理、管理服务，在服务提供时确认相关收入，与自有物业出租分开。", "physical_pages": [15, 50, 157]}
+      ],
+      "coverage_rule": "C3固定一分，回答出售、出租、酒店、管理输出及物业服务的不同经济角色；不要求固定收费率或附注尾项全齐。"
+    }
+  ],
+  "important_numbers": [
+    {"metric": "营业收入合计及分行业构成", "unit": "元", "currency": "人民币（附注通用币种）", "period": "2025年度", "subject": "公司营业收入构成（报告默认集团）；分项非集团总额", "share_unit": "%", "physical_pages": [50], "rows": [
+      {"business": "营业收入合计", "revenue": "30,892,372,928.84", "reported_share": "100"},
+      {"business": "商品房销售及一级土地开发", "revenue": "23,274,273,006.90", "reported_share": "75.34"},
+      {"business": "投资物业及相关服务", "revenue": "5,336,246,137.33", "reported_share": "17.27"},
+      {"business": "酒店经营", "revenue": "887,843,670.70", "reported_share": "2.88"},
+      {"business": "管理输出", "revenue": "249,997,796.41", "reported_share": "0.81"},
+      {"business": "物业及其他", "revenue": "1,025,459,459.07", "reported_share": "3.32"},
+      {"business": "其他业务", "revenue": "118,552,858.43", "reported_share": "0.38"}
+    ], "qualifier": "分行业和分产品表为相同构成，不相加；2024列是比较期。"},
+    {"metric": "销售型业务全口径签约金额", "value": "160", "unit": "亿元", "period": "2025年度", "subject": "销售型业务全口径", "physical_pages": [12], "qualifier": "全口径、签约，非合并确认营业收入"},
+    {"metric": "购物中心销售额", "value": "463.7", "unit": "亿元", "period": "2025年度", "subject": "公司购物中心运营统计，项目含轻资产", "physical_pages": [13], "qualifier": "购物中心销售额，非上市公司租金或营业收入；不与308.92亿元营收相加"},
+    {"metric": "购物中心在营项目数", "value": "37", "unit": "个", "period": "2025-12-31", "subject": "公司商业项目运营统计（含轻资产和非标准化产品）", "physical_pages": [13], "qualifier": "商业全国布局44个包含在建筹备，不能以44替在营37或认定均为自有"}
+  ],
+  "qualifications": {
+    "source_risks": ["第61页：宏观及地缘环境、市场调整与购房预期、地产政策制度变化风险；第12页指出结算资源减少及部分项目减值。"],
+    "semantic_cautions": [
+      "项目表第16页总说明包含公司、子公司及合营联营企业，除权益数据外为全口径；不得将项目表合计等同上市公司合并收入或按项目持股比例随意折算。",
+      "第46页一级开发项目存在累计收入4,000.00万元及本期横杠；不得把累计值搬为2025收入，也不把横杠自行写成确定零。",
+      "购物中心销售额、全口径签约、会计结算和集团收入各保原指标。",
+      "受托管理、轻资产项目、资产产权及REITs底层资产是不同关系；2024发行REITs和2026规划不改成2025新发行或全部自有。"
+    ],
+    "actually_read": "完整读取所列业务章节、收入表、必要表头脚注与定向收入附注。项目表仅读列明页，未将所有项目逐一展开。",
+    "not_read": "其余项目销售明细、分部及关联交易附注、供应链尾项和全文其他章节未全读；未读不等于未披露。",
+    "scope_limit": "候选无关的发送前源参考，共C1/C2/C3三条件各一分；无模型稿或全报告评分。"
+  },
+  "reference_sent_to_model": false
+}

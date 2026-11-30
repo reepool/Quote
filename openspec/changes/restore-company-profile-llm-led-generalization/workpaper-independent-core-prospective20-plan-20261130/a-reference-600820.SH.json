@@ -1,0 +1,85 @@
+{
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "600820.SH",
+  "name": "隧道股份",
+  "group": "multiple_businesses",
+  "author_role": "A_independent_original_pdf_source_auditor",
+  "candidate_free": true,
+  "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/b2/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc.pdf",
+  "pdf_sha256": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+  "report": {
+    "source": "cninfo",
+    "source_announcement_id": "1225144064",
+    "published_at": "2026-04-22T16:00:00+00:00",
+    "report_period": "2025-12-31",
+    "content_hash": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc"
+  },
+  "source_sections_and_physical_pages": [
+    {"section": "目录", "physical_pages": [4], "purpose": "定位本报告管理层讨论与财务报告；本报告印刷页与物理页一致"},
+    {"section": "第三节 一、报告期内公司从事的业务情况／主要业务、经营模式", "physical_pages": [9, 10, 11, 12, 13], "purpose": "完整读取业务分类及经营模式，非按关键词命中认定覆盖"},
+    {"section": "第三节 三、经营情况讨论与分析；五、主要经营情况及（一）主营业务分析／收入和成本分析", "physical_pages": [14, 15, 16, 17, 18, 19], "purpose": "核公司总收入、各主营行业收入及构成、经营期间；成本和客户尾项不作业务推断"},
+    {"section": "第三节 五、主要经营情况／其他说明／重大项目定价、回款及特许经营", "physical_pages": [25], "purpose": "必要补读：区分工程款、BT回购、BOT/PPP运营及补助等收入角色"},
+    {"section": "第三节 六、未来发展讨论／经营计划、可能面对的风险", "physical_pages": [30, 31], "purpose": "分开未来计划与实际业务；保留风险限定"},
+    {"section": "第八节 财务报告／重要会计政策34、收入", "physical_pages": [109, 110], "purpose": "必要定向附注：工程、养护、设计、商品与PPP/BOT/BT的收入确认差异"}
+  ],
+  "core_conditions": [
+    {
+      "condition_id": "C1", "question": "做什么", "max_points": 1,
+      "expected_answer": "公司是城市基础设施投资、设计、施工、运营维保及城市公共空间物业服务的综合经营者，施工仍是收入主业；覆盖隧道、轨道交通、路桥、燃气及新能源、水务环境、地下空间等，并有数字信息、配套盾构设备制造及产业相关融资租赁、保理等业务，不能概括为仅挖隧道或仅施工。",
+      "physical_pages": [9, 10, 11, 12, 16],
+      "source_support": "公司主要从事……城市基础设施的投资、设计、施工、运营养护和物业管理业务；基础设施建设业务包括工程施工和工程设计两大子板块。"
+    },
+    {
+      "condition_id": "C2", "question": "全部实质主要产品服务／板块", "max_points": 1,
+      "expected_answer": [
+        {"business": "工程施工", "content": "地下隧道、轨道交通、水务、能源、地下空间工程，以及地上高速公路、铁路、道路桥梁、房建等。", "physical_pages": [9, 10]},
+        {"business": "工程设计咨询", "content": "城建设计集团和上能院开展轨交、市政、燃气、地下空间等勘察设计和咨询，并延伸城市更新、数字化及综合能源相关服务。", "physical_pages": [10]},
+        {"business": "基建投资", "content": "PPP、BOT等城市基础设施投资建设运营，包含BT项目；须与单纯施工承包、轻资产维保区分。", "physical_pages": [11, 25]},
+        {"business": "城市运营维保与物业", "content": "PPP等重资产运营，以及设施维保、应急抢险、智慧管养、运营咨询等轻资产服务；瑞锦诚为人居、工作、公建环境等公共空间提供物业服务。", "physical_pages": [11]},
+        {"business": "数字信息", "content": "数字集团提供基础设施全生命周期数字化解决方案、软硬件及系统集成，涵盖智慧基建、交通、环境、数字孪生等。", "physical_pages": [11, 12]},
+        {"business": "设备制造", "content": "隧道装备开展盾构掘进机制造及配套服务，数字盾构技术创新中心开展智能掘进技术；收入政策还列预制构件销售。", "physical_pages": [11, 12, 110]},
+        {"business": "融资租赁、保理及产业金融", "content": "元晟融资租赁开展直租、售后回租、经营租赁；晟元保理开展正向及反向供应链保理。业务总述另明示产业基金，不把其虚构成独立已披露收入行。", "physical_pages": [9, 11, 12, 31]}
+      ],
+      "coverage_rule": "以上共同展开一个C2的一分条件；不是每个产品、子公司或数字各增一分。"
+    },
+    {
+      "condition_id": "C3", "question": "怎么赚钱", "max_points": 1,
+      "expected_answer": [
+        {"role": "承包与设计服务", "mechanism": "通过工程总承包、施工总承包、专业承包及设计服务合同收取工程／设计对价；工程和设计按履约进度确认，具体回款有预付款、进度款及质保金安排。", "physical_pages": [12, 25, 109]},
+        {"role": "基建投资与特许经营", "mechanism": "BT建成移交后按合同收回业主回购款；BOT/PPP由项目公司在特许期运营。具体项目有车辆通行费、服务区及广告经营、可行性缺口补助或城市维护专项资金补贴，不能全部写成纯收费公路或普通工程款。建设、运营、维护义务及融资成分按合同区分。", "physical_pages": [25, 110]},
+        {"role": "轻资产运营及物业服务", "mechanism": "以设施维保、应急保障、智慧管养、咨询、物业等专业服务取得收入；高速隧道养护劳务按履约进度确认。", "physical_pages": [11, 109]},
+        {"role": "数字项目、产品和运营", "mechanism": "以合同项目模式为主，为需求方开发交付指定项目；还包括自有通用产品及持续使用产品／服务的运营模式。", "physical_pages": [11, 12]},
+        {"role": "设备制造及配套", "mechanism": "盾构以销定产、投标签购买合同后设计采购制造、测试安装移交，并提供培训维护；按各履约义务和合同条款在履约期或控制权转移时确认，预制构件逐批逐期审核确认。", "physical_pages": [12, 110]},
+        {"role": "租赁与保理金融服务", "mechanism": "直租、售后回租、经营租赁取得约定租金；保理以应收账款转让为前提提供融资、催收、管理、坏账担保等服务。不得把租赁100%表列毛利率解释成零资金成本或把保理当货品贸易。", "physical_pages": [11, 12, 17, 110]}
+      ],
+      "coverage_rule": "收入机制须实质覆盖各主线；允许同义有源归纳，不以字段存在或数字数量代替。"
+    }
+  ],
+  "important_numbers": [
+    {"metric": "营业收入", "value": "57,927,229,927.95", "unit": "元", "currency": "人民币", "period": "2025年度", "subject": "公司年度总体营业收入（报告默认集团口径）", "physical_pages": [15, 16]},
+    {"metric": "主营业务分行业营业收入及原表年度占比", "period": "2025年度", "subject": "主营业务分行业统计，各行非集团总额", "unit": "元", "currency": "人民币", "share_unit": "%", "physical_pages": [16, 17], "rows": [
+      {"business": "施工业", "revenue": "45,618,057,289.39", "reported_share": "79.23"},
+      {"business": "设计服务", "revenue": "2,364,430,477.83", "reported_share": "4.11"},
+      {"business": "基础设施运营业务", "revenue": "4,975,599,463.13", "reported_share": "8.64"},
+      {"business": "机械加工及制造", "revenue": "276,698,859.48", "reported_share": "0.48"},
+      {"business": "融资租赁", "revenue": "680,192,841.49", "reported_share": "1.18"},
+      {"business": "投资业务", "revenue": "2,653,585,518.63", "reported_share": "4.61"},
+      {"business": "数字信息", "revenue": "949,396,856.81", "reported_share": "1.65"},
+      {"business": "其他业务", "revenue": "59,789,637.44", "reported_share": "0.10"}
+    ], "qualifier": "保留原表2025年度占比；其正文明确为主营构成，不改称集团营业收入占比，不与2023/2024列串用。"}
+  ],
+  "qualifications": {
+    "source_risks": ["建筑业市场竞争；基础设施投资模式变化及资金控制；施工安全；合同法律；海外经营风险（物理30—31页）。"],
+    "semantic_cautions": [
+      "投资业务收入、基础设施运营收入、施工业收入为不同披露行；同一项目建设、融资和运营阶段不能重复当集团新增收入。",
+      "项目通行费、补助由原文具名项目公司取得，不能把项目公司的金额或收费方式无条件扩大为所有投资项目。",
+      "规划、新业务探索与2025年实际收入不同；第18页‘主营业务收入逐年上升’的概括与第16页同比下降不可用来断言2025年增长。",
+      "第19页贸易业务适用状态不用于否认或推断全部商业角色；业务判断来自完整经营叙述。"
+    ],
+    "actually_read": "逐页读取以上列明原物理页，目录先行；109—110页仅定向收入政策，未以全文词项扫描当阅读覆盖。",
+    "not_read": "其余财报、项目清单、所有子公司／金融尾项和供应链附注未逐页核读；未读不等于未披露。",
+    "scope_limit": "这是发送前、与候选答案无关的三个核心条件参考；未作模型稿准确率、全报告召回或生产可用评分。"
+  },
+  "reference_sent_to_model": false
+}

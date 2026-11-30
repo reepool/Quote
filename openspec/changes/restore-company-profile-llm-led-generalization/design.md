@@ -1,5 +1,13 @@
 ## Context
 
+### 6.GF terminal verdict and scoped research release
+
+The20 fixed entries ended18 complete/2 review-contract incomplete,97 physical requests/3703834 accounted tokens/one schema recovery/4905.108 business seconds. Independent audits give386/388=99.48% on completed chains, but51/60 formal core after failed-chain zeros and14 available companies: acceptance fails. Retained content57/60 and428/430 across all terminal drafts are separate diagnostics. Preserve the404 sealed run artifacts and old79/504, append only20 exact source-checked research successors, and withhold3 actual wrong fact instances without rewriting model content/review or scores. All20 actual HTTP profiles and four details match local original-owner projections. The next smallest improvements must address actual local review-contract isolation, material earning-role omissions and responsibility/metric-scope review failures; no new cohort/window/100 or production is implied.
+
+### 6.GF execute the explicitly approved fixed20 contract
+
+The user approved the complete6.GE proposal. Independent A source readers prepare all20 references before any send; they never reach the model. B rebinds only fresh private roots and verifies the existing original source path, profiles and unchanged v3 runtime. The main agent alone starts the approved-network group once, preserves the first/automatic outputs and budgets, and independently assesses all actual assertions/metrics before research release. The original79/504 and historical failed scores remain immutable. No hotfix, replacement company, extra window, new100 or production follows this authority.
+
 ### 6.GE one bounded prospective decision after the v3 structural change
 
 GD's actual independent narratives establish known-case feasibility, not unseen acceptance. Prepare one explicit fixed20 contract under section5.1 with unchanged99%/95%/18/19 and stratification, real supplementary population handling, one cumulative per-company budget and a terminal verdict. Reuse the original first_read/review_batch owner and current v3 wire, with source references excluded from model inputs. No old score is rewritten or exhausted S2 window revived; new supplier scope requires separate group authority. Freeze metadata eligibility and source/version before sending, avoid repeated in-process API probes, retain partial research delivery, and prepare100 only after all stage criteria pass.

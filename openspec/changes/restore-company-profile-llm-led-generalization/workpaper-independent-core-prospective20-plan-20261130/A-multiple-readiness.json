@@ -1,0 +1,117 @@
+{
+  "task": "6.GE",
+  "status": "multiple_businesses_source_reference_ready",
+  "frozen_at": "2026-11-30T13:21:18+08:00",
+  "group": "multiple_businesses",
+  "author_role": "A_independent_original_pdf_source_auditor",
+  "candidate_free": true,
+  "company_count": 5,
+  "core_condition_count": 15,
+  "core_condition_contract": "每股固定C1做什么、C2全部实质主要产品服务／板块、C3怎么赚钱，各一分；主线展开但不增加计分条件，不根据后续模型稿重定分母。",
+  "scoring_interpretation": {
+    "authority": "用户本轮进一步明确的独立评估取舍；尚未读取实际模型稿。",
+    "unit": "每股仅C1、C2、C3三问各0或1分，共15个条件；expected_answer数组用于展开同一个条件，不把数组长度作为分母。",
+    "substantive_test": "依据原文判断做什么、实质主要产品服务／板块及主要赚钱角色是否得到清楚有据的回答，接受语义等价的概括。",
+    "supporting_detail_not_individual_gate": "详细收入确认政策、具体城市／项目、举例及小额子类只是解释和核源证据，不逐项成为硬门槛；未逐字写全合同条件、未列举全部城市项目或普通尾项，不能单凭此将整问计零。",
+    "material_boundary": "主要施工、投资、地产出售、商业出租运营、文旅服务及其他会改变公司主要业务理解的实质角色仍需判断；已输出的数字、主体、期间和机制错误按实际事实独立审查，不因细节可选而豁免。",
+    "denominator_immutable": "保留五份发送前源参考及其原hash，不按实际输出补改分母，不将后续源审发现冒称发送前已冻条件。"
+  },
+  "sample_manifest": "a-sample-manifest.json",
+  "sample_manifest_sha256": "f88474f69d4d9003dfff3132cc1ff21255f09d703591d900eebc60167bb4af14",
+  "audit_method": "reference-and-audit-method.md",
+  "audit_method_sha256": "019503ab4acfc85ee8de3d4349dac8c7f6c118b88118cdb8cd6e2734724fa6e3",
+  "reference_files": [
+    {
+      "instrument_id": "600820.SH",
+      "file": "a-reference-600820.SH.json",
+      "sha256": "8f1629d24cfdd8fecaac6dc8d4b40bad2190399a05ddfe002fffc6d45f046153",
+      "pdf_page_count": 239,
+      "main_lines": "施工、设计、基建投资、重／轻资产运营维保及物业、数字信息、盾构制造、融资租赁及保理。",
+      "audit_caution": "BT回购与BOT/PPP运营回款分开；主营构成原占比不改为集团营业收入占比。"
+    },
+    {
+      "instrument_id": "600606.SH",
+      "file": "a-reference-600606.SH.json",
+      "sha256": "d0c18cc513a71456a4c51ef780974bb9027ef4bccd00ea6db72d1b1778d884b3",
+      "pdf_page_count": 391,
+      "main_lines": "房地产销售／出租运营、大基建设计施工等、金融、能源煤炭流通、商贸、酒店旅游会展、汽车经销出口。",
+      "audit_caution": "主营收入有内部抵销且不同于全部营业收入；贸易适用勾选与明示经营并存，不用勾选否定原文；金融细项无自造收费或金额。"
+    },
+    {
+      "instrument_id": "000031.SZ",
+      "file": "a-reference-000031.SZ.json",
+      "sha256": "a86110e7cdba0fcacc4d633c1a39404ab08eeb2848c15979c3a28a459476ca88",
+      "pdf_page_count": 273,
+      "main_lines": "地产开发销售、购物中心、写字楼和产业园运营出租、酒店长租公寓、管理输出和物业服务。",
+      "audit_caution": "购物中心销售额、全口径签约、集团确认收入不同；受托管理非产权，一级开发累计数不搬到本期。"
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "file": "a-reference-000058.SZ.json",
+      "sha256": "fc2dd405ee7938c92013e739650e02f5345072ab543f9dd38a5450011082ca2b",
+      "pdf_page_count": 221,
+      "main_lines": "电子市场运营出租、检验检测及设备、物业城市服务、光伏产品／工程／电费、地产开发及存量出售。",
+      "audit_caution": "总述四类不抹去收入表第五类房地产；市场商户货品非公司自产；电力累计贡献量非本年发电量。"
+    },
+    {
+      "instrument_id": "000069.SZ",
+      "file": "a-reference-000069.SZ.json",
+      "sha256": "2265cd411409754e431f5369fc976204581517629277c40118ea7b7fb00d21df",
+      "pdf_page_count": 199,
+      "main_lines": "文旅公园景区、酒店旅行、商业出租运营、地产出售、物业及轻资产代建／运营服务。",
+      "audit_caution": "旅游综合行业金额未拆成纯门票酒店；旅游综合可售物业与地产签约／结转区别保留；PDF物理页比正文印刷页多2。"
+    }
+  ],
+  "combined_reference_hash": {
+    "algorithm": "sha256",
+    "preimage": "按reference_files数组顺序，将每条file + 一个ASCII空格 + sha256 + LF拼接为UTF-8字节；末行也有LF。仅五份参考，不包含本ready文件自身。",
+    "value": "b4004ac8b815521a761371232b3cdf09eac877ab894691bac13c18f56bfd1be7"
+  },
+  "verification": {
+    "all_five_original_pdf_sha256_match_manifest": true,
+    "all_five_reference_metadata_exactly_match_manifest": true,
+    "report_fields_checked": ["source", "source_announcement_id", "published_at", "report_period", "content_hash"],
+    "json_parse_and_three_condition_contract": "passed_5_of_5",
+    "one_based_physical_page_bounds": "passed_5_of_5",
+    "source_reading": "pypdf直接读取固定正式PDF；本报告目录／标题先行，经营与收入构成集中阅读，收入机制疑点才定向附注；未安装其他解析依赖。",
+    "independent_review": "五份主要业务与赚钱角色、已录重要数、主体期间单位和已发现疑点对照本轮已读原文；未发现阻塞源参考冻结的问题。各股限制保持，不追尾项。",
+    "model_outputs_or_old_answers_read": false,
+    "model_calls": 0,
+    "network_calls": 0,
+    "reference_sent_to_model": false,
+    "run_invoked": false,
+    "all_twenty_references_ready_asserted": false,
+    "next_step": "由主A合并全20份发送前参考及执行freeze后统一运行；本助手不发模型。后续同五真稿另按实际对象及每个metric独立源审。"
+  },
+  "scope_protection": {
+    "persistent_write_set": ["a-reference-600820.SH.json", "a-reference-600606.SH.json", "a-reference-000031.SZ.json", "a-reference-000058.SZ.json", "a-reference-000069.SZ.json", "A-multiple-readiness.json"],
+    "roster_code_budget_old_scores_unchanged_by_this_auditor": true,
+    "formal_pdfs_shared_cache_preexisting_or_parallel_changes_untouched": true,
+    "git_stage_commit_push_performed": false,
+    "git_note": "本轮是限六文件的独立源审交接；证据目录被既有Git忽略规则匹配，不改忽略规则、不强制暂存或联网推送，交主A统一收口。"
+  },
+  "cleanup": {
+    "status": "completed",
+    "private_temp_directory": "/home/python/Quote/data/QuoteBak/a-multiple-source-20261130-RDqUMW",
+    "ownership": "本轮mktemp新建，仅本人临时pypdf读取脚本，无PDF副本、数据库或共享缓存。",
+    "active_reader_processes_before_cleanup": 0,
+    "removed_files": 1,
+    "removed_file_bytes": 1316,
+    "removed_directory_logical_bytes_including_directory": 5412,
+    "method": "必要参考已持久后apply_patch删除本人读取脚本，再rmdir删除确认空的私有目录；未读／未知归属历史产物未删。",
+    "retained_temporary_artifacts": [],
+    "audit_closeout_6gf": {
+      "status": "completed_no_owned_audit_temp_remaining",
+      "checked_owned_path": "/home/python/Quote/data/QuoteBak/a-multiple-source-20261130-RDqUMW",
+      "path_exists": false,
+      "remaining_files": 0,
+      "remaining_file_bytes": 0,
+      "removed_files_this_closeout": 0,
+      "removed_file_bytes_this_closeout": 0,
+      "note": "本人6GF事实审计使用命令内联脚本及内存摘录，未另建磁盘摘录、脚本或日志；上述读源私有目录已于前次删除1脚本1316文件字节，本次不重复计释放。",
+      "unowned_path_untouched": "/home/python/Quote/data/QuoteBak/company-profile-6gf-a-ZpsJXApZ",
+      "protected": "官方PDF、sharedcache、E内audit/ref、404原run及main均保留；不再改审计、源参考或成绩，Git由主A统一收口。"
+    }
+  },
+  "reference_sent_to_model": false
+}

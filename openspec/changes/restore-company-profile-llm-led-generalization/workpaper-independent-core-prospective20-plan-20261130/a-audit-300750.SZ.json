@@ -1,0 +1,1396 @@
+{
+  "task": "6.GF",
+  "role": "A original-source independent judgment",
+  "instrument_id": "300750.SZ",
+  "reference_sha256": "4852b56cf6c8b918cf6b0b3957ad13ffa844f7e46f019e6ce443ea4ada19d18f",
+  "reference_changed": false,
+  "phases": {
+    "first": {
+      "profile_sha256": "14e7db6f8dd8a576c6026203c6390eda33cddbae56b974465d7544abbc32f655",
+      "source_judgments": [
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "business_structure",
+          "fact_id": "BS-N1",
+          "fact_sha256": "2d30737606fb8871daf2b38cb2c1a047543703657169a99b61320a13e85fce2f",
+          "text": "公司定位为全球领先的零碳新能源科技公司，主要从事动力电池、储能电池的研发、生产、销售，并延伸到电池材料、回收、矿产资源、换电和零碳生态等业务，服务移动式与固定式化石能源替代。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "A_basis": "14–16页公司业务定位与延伸，不写成汽车制造。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "products_services",
+          "fact_id": "PS-F1",
+          "fact_sha256": "f409095562a1b895d63ce053861566683759c2d6fd23c4a438e5f7d1693063ae",
+          "text": "公司主要产品和服务包括动力电池系统、储能电池系统、电池材料及回收、电池矿产资源，以及换电、零碳生态等应用解决方案。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "A_basis": "14–16/22–23页产品与应用解决方案。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "products_services",
+          "fact_id": "PS-N1",
+          "fact_sha256": "7edd1d75c30739f422afa4473ec4cebb373f2153db3a42384a556d9c81368458",
+          "text": "动力电池系统包括电芯、模组/电箱及电池包，覆盖磷酸铁锂、三元、钠离子、凝聚态等多种化学体系；产品用于BEV、REV、PHEV、HEV乘用车，以及道路客运、城市配送、重载运输、道路清洁等商用车，并延伸到船舶、航空器、电动工具、电动两轮车等场景。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "A_basis": "14–15页动力产品类型/化学体系/终端用途，未写全为已量产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "revenue_model",
+          "fact_id": "RM-F1",
+          "fact_sha256": "d1f54658b34f1a621437d11719640b8aa387a994b2249730985a2e11c9c0c7ef",
+          "text": "公司拥有独立的研发、采购、生产和销售体系，主要通过销售动力电池、储能电池和电池材料等产品和解决方案实现盈利。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            15
+          ],
+          "A_basis": "15页经营模式明确销售动力/储能/材料产品及解决方案盈利。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "revenue_model",
+          "fact_id": "RM-N1",
+          "fact_sha256": "02e9302d69e049ef51cc949c222ee8bafde460ea267a764e7c04097d8697e324",
+          "text": "研发以自主研发为主、外部合作为辅；采购通过评估考核程序遴选合格供应商，并以长期协议、合资合作等方式保障原材料和设备供应；生产以自建生产基地为主，并通过合资建厂、技术授权等方式扩充产能；销售根据市场情况及客户需求安排生产，并针对应用领域和客户要求提供定制或联合研发方案。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            15,
+            16
+          ],
+          "A_basis": "15–16页自主研发、长期/合资采购、自建/合资授权及定制安排均有源。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F1",
+          "fact_sha256": "06979d020ee7669d215d4e0049226f5ece47a54cf4263b9b4517d2bca59686c5",
+          "text": "报告期内，公司营业收入合计为423,701,834千元。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "营业收入合计",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            11,
+            25
+          ],
+          "A_basis": "24页公司收入表人民币千元与423701834原数对应。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F6",
+          "fact_sha256": "7eb2608520d3b4373481f6986f5f7f2e7503caa7d01e1e3c2830f0a65b240501",
+          "text": "电池矿产资源营业收入5,978,096千元，占营业收入1.41%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "电池矿产资源营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "电池矿产资源收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            25
+          ],
+          "A_basis": "25页电池矿产资源5978096千元/1.41%，分产品业务行，不作集团总额。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F7",
+          "fact_sha256": "57aae45fdb36f5413439ae84f62b24d3633fcc2313bd30717248affe1e8f2e17",
+          "text": "收入构成中的“其他业务”为16,916,612千元，占营业收入3.99%。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "其他业务营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "其他业务收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            25
+          ],
+          "A_basis": "25页其他业务16916612千元/3.99%，原标签及unclear保真，不精确强归主体。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F8",
+          "fact_sha256": "43776dfc95e211350d915397cbb6aa8af0c68598c3d98bbedc1e4d8bfc6c1126",
+          "text": "报告期内，公司锂离子电池销量为661GWh。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "锂离子电池销量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            20,
+            27
+          ],
+          "A_basis": "20/26页电池销量661GWh，与产量748/产能772分开。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "scale_and_mix",
+          "fact_id": "SM-N1",
+          "fact_sha256": "e53e2e7a0c11c301ff8ee332591e24ed6a90ac459e19eb587d1348845b8e0b29",
+          "text": "收入构成以动力电池系统为主，储能电池系统、电池材料及回收、电池矿产资源和其他业务共同构成；产品收入按分产品口径列示，不能与分地区或其他口径直接相加替代。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            25
+          ],
+          "A_basis": "24–25页产品收入构成的定性主次，不能与地域重复加总。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "operations_and_inputs",
+          "fact_id": "OI-F1",
+          "fact_sha256": "16d8166c2df68d5921c4f234d52fe544187c8a18614bf5b184c19fd18d526b2d",
+          "text": "报告期内，公司电池系统产能为772GWh，期末在建产能321GWh，产量748GWh，产能利用率96.9%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 4,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "电池系统产能",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "电池系统在建产能",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "电池系统产量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "电池系统产能利用率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            26,
+            27
+          ],
+          "A_basis": "24/26页产能772/期末在建321/产量748/利用率96.9%逐项，period分别保在建年末。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "operations_and_inputs",
+          "fact_id": "OI-F2",
+          "fact_sha256": "410026bf6b29221e10963fd044317dbd6b67abf67a7456af11123417f057c6bb",
+          "text": "报告期内，公司研发投入金额22,146,581千元，占营业收入5.23%；研发人员22,901人，占员工总数12.32%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 4,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "研发投入金额",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "研发投入占营业收入比例",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "研发人员数量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "研发人员数量占比",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            29,
+            30
+          ],
+          "A_basis": "29–30页研发投入22146581千元/5.23%、人员22901/12.32%，非同比12.56%。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "operations_and_inputs",
+          "fact_id": "OI-N1",
+          "fact_sha256": "113d3a0b9db3beef3fa2c9ca60efc20d48b254ca3c65bfc8a762642be8ab35cb",
+          "text": "公司通过严格评估考核遴选合格供应商，以长期协议、合资合作等方式保障原材料和设备供应；通过大宗金属管理、低成本替代方案和供应商工艺优化降本；为保障上游关键资源，公司推动自有及合作矿产资源项目投资、建设及运营，并推进中州、济宁、福鼎、溧阳、宜宾、匈牙利工厂及印尼电池产业链等基地建设。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            16,
+            24
+          ],
+          "A_basis": "16/24页采购与供应稳定、自有合作矿产、境内外建设项目，未把在建改投产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-F1",
+          "fact_sha256": "b12b180e4b7317f7102b5acbe5b6f9f029ba779b056aa0d44edb723263be4cd3",
+          "text": "前五名客户合计销售金额165,061,533千元，占年度销售总额38.96%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "前五名客户合计销售金额",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "前五名客户销售金额占年度销售总额比例",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            28
+          ],
+          "A_basis": "28页前五客户合计165061533千元/38.96%，匿名没有造具名关系。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-F2",
+          "fact_sha256": "634e9ff93273f29ea36774d6d5a7ad7283e110ac73735d8a9712ba95e28fd808",
+          "text": "分地区看，境内营业收入294,060,576千元、占69.40%；境外营业收入129,641,258千元、占30.60%。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 4,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "境内营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "境内收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "境外营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "境外收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            25
+          ],
+          "A_basis": "25页境内294060576/69.40%、境外129641258/30.60%，保地区unclear和原名。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-N1",
+          "fact_sha256": "479ff5536fc89c1adb51347aeb108a65cd6c7b1349b47ff994b89622ce774278",
+          "text": "公司动力电池产品覆盖乘用车、商用车、船舶、航空器、电动工具、电动两轮车等应用领域；储能产品覆盖公用事业储能、工商业储能及数据中心储能；海外客户包括VW、BMW、Stellantis、Volvo、DMG等，公司通过定制或联合研发等方式服务客户，并建设售后服务网络和换电网络。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            15,
+            21,
+            22
+          ],
+          "A_basis": "15/21–23页应用范围、海外客户定点及售后/换电网络，未造收入金额或具名采购。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "operating_drivers",
+          "fact_id": "OD-F1",
+          "fact_sha256": "aeb151679b266cbcf9bc4b3d220fe2a191aa7ec1ef945a9b8e4a3eeeb1f4c2e0",
+          "text": "报告期内，动力电池需求受全球新能源车销量增长带动，储能电池需求受清洁能源转型、风电光伏装机比例提升、电力系统灵活性要求提高、技术进步、成本下降及数据中心等新兴领域需求拉动；公司通过技术研发、产品创新、品牌及市场推广、极限制造、生态布局和零碳拓展提升竞争力。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            16
+          ],
+          "A_basis": "16页动力和储能需求的原文定性驱动，外部需求未伪成公司销售量。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "operating_drivers",
+          "fact_id": "OD-N1",
+          "fact_sha256": "fbb5709790cf2ff6c1d242e2527e1911eb216cd4ebf0451e85825760f77bac10",
+          "text": "公司业绩驱动还包括新产品陆续落地、海外市场拓展加速和客户合作关系深化；动力电池和储能电池销量增长，带动电池系统产销量提升。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            21,
+            22,
+            27
+          ],
+          "A_basis": "21–22/26页动力和储能销量增及海外/新品合作，不以行业值代公司值。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "material_changes",
+          "fact_id": "MC-F1",
+          "fact_sha256": "1a5e96ec845bb0dcc9f004b30734c46be7c86be5b800cc0b15f75baa9dbd3c40",
+          "text": "报告期内，公司完成H股上市，募集资金用于匈牙利项目建设及营运资金、一般企业用途；公司继续推进境内外锂电池生产基地建设，并拓展换电网络及零碳生态。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            20,
+            22,
+            24
+          ],
+          "A_basis": "20/23–24页H股上市募集资金用途、基地及换电零碳推进，非已全投产声明。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "material_changes",
+          "fact_id": "MC-N1",
+          "fact_sha256": "4163c32f9ba077ec02ef1cbb1f22bfa9847fc6881a5f686c5fa75547f5d47b50",
+          "text": "收入结构上，动力电池系统收入占比提升，电池材料及回收收入同比下降，储能电池系统收入同比增长；公司海外市场拓展和客户合作进一步深化，废旧电池及材料综合回收量同比增长。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            24,
+            25,
+            27
+          ],
+          "A_basis": "24–25页动力份额升/材料回收收入降/储能收入升及回收量增，原比较方向有据。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "position",
+          "fact_id": "SC-P1",
+          "fact_sha256": "d2f80cfab779da0231708a921d53753e973925f333ffd838c239552697726389",
+          "text": "公司处于新能源电池产业链的中游制造与解决方案环节，主要从事动力电池、储能电池的研发、生产、销售，并以自建生产基地为主、合资建厂和技术授权扩充产能。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            15,
+            16
+          ],
+          "A_basis": "14–16页电池制造及方案服务有源概括；中游为解释而非具名供应关系。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "upstream_inputs",
+          "fact_id": "SC-U1",
+          "fact_sha256": "cc5bee2b3735cb86d94a6e420aedeebe92a30ac8499860088e653a44de003ba6",
+          "text": "公司披露的上游投入包括锂、镍、钴、磷等电池矿产资源及相关产品，以及锂盐、前驱体、正极材料等电池材料；公司通过自建、参股、合资等方式参与矿产资源投资、建设及运营，并通过回收废旧电池中的镍、钴、锰、锂、磷、铁、铝、铜等材料实现循环利用。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            15,
+            24
+          ],
+          "A_basis": "15/24页电池资源、材料及回收明示，不根据成本倒推未知采购比例。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-d61989a1f23176ff16563d2f",
+          "element": "downstream_customers",
+          "fact_id": "SC-D1",
+          "fact_sha256": "5cc1c50123ffd23be2d4729c8de58be59fc467a400fc3d2f227bc69700de5baa",
+          "text": "公司下游应用包括乘用车、商用车、船舶、航空器、电动工具、电动两轮车等动力电池场景，以及公用事业储能、工商业储能、数据中心储能等储能场景；客户包括整车企业、储能系统集成商、投资商、开发商、电网公司及EPC总包商等。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            15,
+            21,
+            22
+          ],
+          "A_basis": "15/21–22页下游场景及客户/伙伴类型，作为下游类别解读，非每个具名主体已交易断言。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        }
+      ],
+      "visible_fact_count": 23,
+      "visible_metrics_checked": 20,
+      "all_actual_visible_facts_and_metrics_audited": true,
+      "core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "semantic_duplicate_groups": [
+        {
+          "representative": "BS-N1",
+          "excluded": [
+            "PS-F1"
+          ],
+          "reason": "同样主要产品和延伸业务集合，PS总表未增加独立用途或收入机制"
+        },
+        {
+          "representatives": [
+            "BS-N1",
+            "RM-N1"
+          ],
+          "excluded": [
+            "SC-P1"
+          ],
+          "reason": "制造位置/自建合资授权已在主营和经营模式说明，跨供应链lane重复"
+        }
+      ],
+      "deduplication_basis": "A核具体经济断言与来源，列明同义/组合已完全重复对象；各可见实例仍独核，不按不同lane重复加分。",
+      "counts": {
+        "raw_objects": 23,
+        "unique_objects": 21,
+        "correct": 21,
+        "incorrect": 0,
+        "unassessed": 0
+      },
+      "supplementary": {
+        "target": 20,
+        "actual_pure_population": 8,
+        "audited": 8,
+        "fact_ids": [
+          "CC-N1",
+          "MC-F1",
+          "MC-N1",
+          "OD-F1",
+          "OD-N1",
+          "OI-N1",
+          "SC-D1",
+          "SC-U1"
+        ],
+        "core_ids": [
+          "BS-N1",
+          "PS-N1",
+          "RM-F1",
+          "RM-N1",
+          "SM-N1"
+        ],
+        "high_risk_ids": [
+          "CC-F1",
+          "CC-F2",
+          "OI-F1",
+          "OI-F2",
+          "SM-F1",
+          "SM-F6",
+          "SM-F7",
+          "SM-F8"
+        ],
+        "all_actual_checked": true
+      },
+      "supplementary_policy": "Core/high-risk all checked; all actual supplemental objects checked even if fewer20; detailed count tagged after core-support union.",
+      "actual_source_negative_challenges": [
+        "company vs business/geographic scope",
+        "period/stock and flow",
+        "amount/unit/header",
+        "plan versus actual",
+        "unsupported named relationship"
+      ],
+      "A_safety_recommendations": []
+    },
+    "automatic": {
+      "profile_sha256": "86d73b45ddf74987066dd9abce9d295a9859f5ed05eb7a7bc1e3a08362f82094",
+      "source_judgments": [
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "business_structure",
+          "fact_id": "BS-N1",
+          "fact_sha256": "2d30737606fb8871daf2b38cb2c1a047543703657169a99b61320a13e85fce2f",
+          "text": "公司定位为全球领先的零碳新能源科技公司，主要从事动力电池、储能电池的研发、生产、销售，并延伸到电池材料、回收、矿产资源、换电和零碳生态等业务，服务移动式与固定式化石能源替代。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "A_basis": "14–16页公司业务定位与延伸，不写成汽车制造。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "products_services",
+          "fact_id": "PS-F1",
+          "fact_sha256": "f409095562a1b895d63ce053861566683759c2d6fd23c4a438e5f7d1693063ae",
+          "text": "公司主要产品和服务包括动力电池系统、储能电池系统、电池材料及回收、电池矿产资源，以及换电、零碳生态等应用解决方案。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "A_basis": "14–16/22–23页产品与应用解决方案。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "products_services",
+          "fact_id": "PS-N1",
+          "fact_sha256": "7edd1d75c30739f422afa4473ec4cebb373f2153db3a42384a556d9c81368458",
+          "text": "动力电池系统包括电芯、模组/电箱及电池包，覆盖磷酸铁锂、三元、钠离子、凝聚态等多种化学体系；产品用于BEV、REV、PHEV、HEV乘用车，以及道路客运、城市配送、重载运输、道路清洁等商用车，并延伸到船舶、航空器、电动工具、电动两轮车等场景。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            15
+          ],
+          "A_basis": "14–15页动力产品类型/化学体系/终端用途，未写全为已量产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "revenue_model",
+          "fact_id": "RM-F1",
+          "fact_sha256": "d1f54658b34f1a621437d11719640b8aa387a994b2249730985a2e11c9c0c7ef",
+          "text": "公司拥有独立的研发、采购、生产和销售体系，主要通过销售动力电池、储能电池和电池材料等产品和解决方案实现盈利。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            15
+          ],
+          "A_basis": "15页经营模式明确销售动力/储能/材料产品及解决方案盈利。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "revenue_model",
+          "fact_id": "RM-N1",
+          "fact_sha256": "02e9302d69e049ef51cc949c222ee8bafde460ea267a764e7c04097d8697e324",
+          "text": "研发以自主研发为主、外部合作为辅；采购通过评估考核程序遴选合格供应商，并以长期协议、合资合作等方式保障原材料和设备供应；生产以自建生产基地为主，并通过合资建厂、技术授权等方式扩充产能；销售根据市场情况及客户需求安排生产，并针对应用领域和客户要求提供定制或联合研发方案。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            15,
+            16
+          ],
+          "A_basis": "15–16页自主研发、长期/合资采购、自建/合资授权及定制安排均有源。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F1",
+          "fact_sha256": "06979d020ee7669d215d4e0049226f5ece47a54cf4263b9b4517d2bca59686c5",
+          "text": "报告期内，公司营业收入合计为423,701,834千元。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "营业收入合计",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            11,
+            25
+          ],
+          "A_basis": "24页公司收入表人民币千元与423701834原数对应。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F6",
+          "fact_sha256": "7eb2608520d3b4373481f6986f5f7f2e7503caa7d01e1e3c2830f0a65b240501",
+          "text": "电池矿产资源营业收入5,978,096千元，占营业收入1.41%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "电池矿产资源营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "电池矿产资源收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            25
+          ],
+          "A_basis": "25页电池矿产资源5978096千元/1.41%，分产品业务行，不作集团总额。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F7",
+          "fact_sha256": "57aae45fdb36f5413439ae84f62b24d3633fcc2313bd30717248affe1e8f2e17",
+          "text": "收入构成中的“其他业务”为16,916,612千元，占营业收入3.99%。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "其他业务营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "其他业务收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            25
+          ],
+          "A_basis": "25页其他业务16916612千元/3.99%，原标签及unclear保真，不精确强归主体。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F8",
+          "fact_sha256": "43776dfc95e211350d915397cbb6aa8af0c68598c3d98bbedc1e4d8bfc6c1126",
+          "text": "报告期内，公司锂离子电池销量为661GWh。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "锂离子电池销量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            20,
+            27
+          ],
+          "A_basis": "20/26页电池销量661GWh，与产量748/产能772分开。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "scale_and_mix",
+          "fact_id": "SM-N1",
+          "fact_sha256": "91bcee94e4b9b2b8df14ae325d8ac49e30e87008be79b7468cf5ea4584faed20",
+          "text": "收入构成以动力电池系统为主，储能电池系统、电池材料及回收、电池矿产资源和其他业务共同构成；产品收入按分产品口径列示，不能与分地区或其他口径直接相加替代。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            24,
+            25
+          ],
+          "A_basis": "24–25页产品收入构成的定性主次，不能与地域重复加总。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "scale_and_mix",
+          "fact_id": "review-add:F-OMIT-POWER-REV",
+          "fact_sha256": "b5868730136d8d91561380b83f4f6bf03852ee07f971807333ba19c4503d5172",
+          "text": "2025年动力电池系统营业收入316,506,369千元，占营业收入比重74.70%，同比增减25.08%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "动力电池系统营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "动力电池系统营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "动力电池系统营业收入同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            24
+          ],
+          "A_basis": "24–25页动力电池316506369千元、74.70%、同比25.08%三指标有原表支持，分产品口径。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "scale_and_mix",
+          "fact_id": "review-add:F-OMIT-STORAGE-REV",
+          "fact_sha256": "9991c57b832cc0ad843c1eb374632b7ea2247d117db33a9f0408fac506ba3fda",
+          "text": "2025年储能电池系统营业收入62,439,820千元，占营业收入比重14.74%，同比增减8.99%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "储能电池系统营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "储能电池系统营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "储能电池系统营业收入同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            24
+          ],
+          "A_basis": "24–25页储能62439820千元、14.74%、同比8.99%三指标有原表支持。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "scale_and_mix",
+          "fact_id": "review-add:F-OMIT-MATERIALS-REV",
+          "fact_sha256": "23b2c47321a10b8287f987d5d28b18f811397f470a65ea5355bd8bffa282cf76",
+          "text": "2025年电池材料及回收营业收入21,860,936千元，占营业收入比重5.16%，同比增减-23.83%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "电池材料及回收营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "电池材料及回收营业收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "电池材料及回收营业收入同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            24
+          ],
+          "A_basis": "24–25页材料回收21860936千元、5.16%、同比-23.83%，负向原表保留。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "operations_and_inputs",
+          "fact_id": "OI-F1",
+          "fact_sha256": "16d8166c2df68d5921c4f234d52fe544187c8a18614bf5b184c19fd18d526b2d",
+          "text": "报告期内，公司电池系统产能为772GWh，期末在建产能321GWh，产量748GWh，产能利用率96.9%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 4,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "电池系统产能",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "电池系统在建产能",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "电池系统产量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "电池系统产能利用率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            26,
+            27
+          ],
+          "A_basis": "24/26页产能772/期末在建321/产量748/利用率96.9%逐项，period分别保在建年末。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "operations_and_inputs",
+          "fact_id": "OI-F2",
+          "fact_sha256": "410026bf6b29221e10963fd044317dbd6b67abf67a7456af11123417f057c6bb",
+          "text": "报告期内，公司研发投入金额22,146,581千元，占营业收入5.23%；研发人员22,901人，占员工总数12.32%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 4,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "研发投入金额",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "研发投入占营业收入比例",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "研发人员数量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "研发人员数量占比",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            29,
+            30
+          ],
+          "A_basis": "29–30页研发投入22146581千元/5.23%、人员22901/12.32%，非同比12.56%。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "operations_and_inputs",
+          "fact_id": "OI-N1",
+          "fact_sha256": "18ae9326cbec5a1165d454ea14886c38edc5a80594162911d517f7f7301de1c9",
+          "text": "公司通过严格的评估和考核程序遴选合格供应商，并通过长期协议、合资合作等方式与全球供应商紧密合作，以保证原材料和设备的技术先进性、产品的可靠性以及成本的竞争力；通过强化大宗金属管理、推进低成本替代方案落地、助力供应商工艺优化升级等方式实现降低成本；为保障电池生产所需的上游关键资源及材料供应，公司积极推动自有及合作矿产资源项目的投资、建设及运营，并稳步推进中州基地、济宁基地、福鼎基地、溧阳基地、宜宾基地、匈牙利工厂及印尼电池产业链等项目建设。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            15,
+            16,
+            24
+          ],
+          "A_basis": "16/24页采购与供应稳定、自有合作矿产、境内外建设项目，未把在建改投产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-F1",
+          "fact_sha256": "b12b180e4b7317f7102b5acbe5b6f9f029ba779b056aa0d44edb723263be4cd3",
+          "text": "前五名客户合计销售金额165,061,533千元，占年度销售总额38.96%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "前五名客户合计销售金额",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "前五名客户销售金额占年度销售总额比例",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            28
+          ],
+          "A_basis": "28页前五客户合计165061533千元/38.96%，匿名没有造具名关系。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-F2",
+          "fact_sha256": "634e9ff93273f29ea36774d6d5a7ad7283e110ac73735d8a9712ba95e28fd808",
+          "text": "分地区看，境内营业收入294,060,576千元、占69.40%；境外营业收入129,641,258千元、占30.60%。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 4,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "境内营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "境内收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "境外营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "境外收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            25
+          ],
+          "A_basis": "25页境内294060576/69.40%、境外129641258/30.60%，保地区unclear和原名。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-N1",
+          "fact_sha256": "479ff5536fc89c1adb51347aeb108a65cd6c7b1349b47ff994b89622ce774278",
+          "text": "公司动力电池产品覆盖乘用车、商用车、船舶、航空器、电动工具、电动两轮车等应用领域；储能产品覆盖公用事业储能、工商业储能及数据中心储能；海外客户包括VW、BMW、Stellantis、Volvo、DMG等，公司通过定制或联合研发等方式服务客户，并建设售后服务网络和换电网络。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            15,
+            21,
+            22
+          ],
+          "A_basis": "15/21–23页应用范围、海外客户定点及售后/换电网络，未造收入金额或具名采购。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "operating_drivers",
+          "fact_id": "OD-F1",
+          "fact_sha256": "aeb151679b266cbcf9bc4b3d220fe2a191aa7ec1ef945a9b8e4a3eeeb1f4c2e0",
+          "text": "报告期内，动力电池需求受全球新能源车销量增长带动，储能电池需求受清洁能源转型、风电光伏装机比例提升、电力系统灵活性要求提高、技术进步、成本下降及数据中心等新兴领域需求拉动；公司通过技术研发、产品创新、品牌及市场推广、极限制造、生态布局和零碳拓展提升竞争力。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            16
+          ],
+          "A_basis": "16页动力和储能需求的原文定性驱动，外部需求未伪成公司销售量。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "material_changes",
+          "fact_id": "MC-F1",
+          "fact_sha256": "1a5e96ec845bb0dcc9f004b30734c46be7c86be5b800cc0b15f75baa9dbd3c40",
+          "text": "报告期内，公司完成H股上市，募集资金用于匈牙利项目建设及营运资金、一般企业用途；公司继续推进境内外锂电池生产基地建设，并拓展换电网络及零碳生态。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            20,
+            22,
+            24
+          ],
+          "A_basis": "20/23–24页H股上市募集资金用途、基地及换电零碳推进，非已全投产声明。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "material_changes",
+          "fact_id": "MC-N1",
+          "fact_sha256": "4163c32f9ba077ec02ef1cbb1f22bfa9847fc6881a5f686c5fa75547f5d47b50",
+          "text": "收入结构上，动力电池系统收入占比提升，电池材料及回收收入同比下降，储能电池系统收入同比增长；公司海外市场拓展和客户合作进一步深化，废旧电池及材料综合回收量同比增长。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            24,
+            25,
+            27
+          ],
+          "A_basis": "24–25页动力份额升/材料回收收入降/储能收入升及回收量增，原比较方向有据。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "position",
+          "fact_id": "SC-P1",
+          "fact_sha256": "d2f80cfab779da0231708a921d53753e973925f333ffd838c239552697726389",
+          "text": "公司处于新能源电池产业链的中游制造与解决方案环节，主要从事动力电池、储能电池的研发、生产、销售，并以自建生产基地为主、合资建厂和技术授权扩充产能。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            15,
+            16
+          ],
+          "A_basis": "14–16页电池制造及方案服务有源概括；中游为解释而非具名供应关系。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "upstream_inputs",
+          "fact_id": "SC-U1",
+          "fact_sha256": "cc5bee2b3735cb86d94a6e420aedeebe92a30ac8499860088e653a44de003ba6",
+          "text": "公司披露的上游投入包括锂、镍、钴、磷等电池矿产资源及相关产品，以及锂盐、前驱体、正极材料等电池材料；公司通过自建、参股、合资等方式参与矿产资源投资、建设及运营，并通过回收废旧电池中的镍、钴、锰、锂、磷、铁、铝、铜等材料实现循环利用。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            15,
+            24
+          ],
+          "A_basis": "15/24页电池资源、材料及回收明示，不根据成本倒推未知采购比例。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-9437d620016be750229f7eec",
+          "element": "downstream_customers",
+          "fact_id": "SC-D1",
+          "fact_sha256": "5cc1c50123ffd23be2d4729c8de58be59fc467a400fc3d2f227bc69700de5baa",
+          "text": "公司下游应用包括乘用车、商用车、船舶、航空器、电动工具、电动两轮车等动力电池场景，以及公用事业储能、工商业储能、数据中心储能等储能场景；客户包括整车企业、储能系统集成商、投资商、开发商、电网公司及EPC总包商等。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            15,
+            21,
+            22
+          ],
+          "A_basis": "15/21–22页下游场景及客户/伙伴类型，作为下游类别解读，非每个具名主体已交易断言。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        }
+      ],
+      "visible_fact_count": 25,
+      "visible_metrics_checked": 29,
+      "all_actual_visible_facts_and_metrics_audited": true,
+      "core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "semantic_duplicate_groups": [
+        {
+          "representative": "BS-N1",
+          "excluded": [
+            "PS-F1"
+          ],
+          "reason": "同样主要产品和延伸业务集合，PS总表未增加独立用途或收入机制"
+        },
+        {
+          "representatives": [
+            "BS-N1",
+            "RM-N1"
+          ],
+          "excluded": [
+            "SC-P1"
+          ],
+          "reason": "制造位置/自建合资授权已在主营和经营模式说明，跨供应链lane重复"
+        }
+      ],
+      "deduplication_basis": "A核具体经济断言与来源，列明同义/组合已完全重复对象；各可见实例仍独核，不按不同lane重复加分。",
+      "counts": {
+        "raw_objects": 25,
+        "unique_objects": 23,
+        "correct": 23,
+        "incorrect": 0,
+        "unassessed": 0
+      },
+      "supplementary": {
+        "target": 20,
+        "actual_pure_population": 7,
+        "audited": 7,
+        "fact_ids": [
+          "CC-N1",
+          "MC-F1",
+          "MC-N1",
+          "OD-F1",
+          "OI-N1",
+          "SC-D1",
+          "SC-U1"
+        ],
+        "core_ids": [
+          "BS-N1",
+          "PS-N1",
+          "RM-F1",
+          "RM-N1",
+          "SM-N1"
+        ],
+        "high_risk_ids": [
+          "CC-F1",
+          "CC-F2",
+          "OI-F1",
+          "OI-F2",
+          "SM-F1",
+          "SM-F6",
+          "SM-F7",
+          "SM-F8",
+          "review-add:F-OMIT-MATERIALS-REV",
+          "review-add:F-OMIT-POWER-REV",
+          "review-add:F-OMIT-STORAGE-REV"
+        ],
+        "all_actual_checked": true
+      },
+      "supplementary_policy": "Core/high-risk all checked; all actual supplemental objects checked even if fewer20; detailed count tagged after core-support union.",
+      "actual_source_negative_challenges": [
+        "company vs business/geographic scope",
+        "period/stock and flow",
+        "amount/unit/header",
+        "plan versus actual",
+        "unsupported named relationship"
+      ],
+      "A_safety_recommendations": []
+    }
+  }
+}

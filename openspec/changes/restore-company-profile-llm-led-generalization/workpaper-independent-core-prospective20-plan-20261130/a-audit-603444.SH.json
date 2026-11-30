@@ -1,0 +1,2637 @@
+{
+  "task": "6.GE",
+  "instrument_id": "603444.SH",
+  "role": "A_independent_original_pdf_auditor_not_B_self_assessment",
+  "status": "first_read_and_automatic_layer_independently_audited",
+  "audited_at_utc": "2026-11-30T06:28:39.876231+00:00",
+  "source_reference": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-603444.SH.json",
+    "sha256": "f448d1bb82b6a44e76821db80e405314a832bc5194b573d4f3c9df3beb361471",
+    "unchanged": true
+  },
+  "hash_definition": "file sha256 exact bytes; fact/metric SHA256 UTF8 JSON ensure_ascii=False sort_keys=True separators=(comma,colon)",
+  "first_read": {
+    "status": "audited",
+    "artifact": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/603444.SH/run/first-api.json",
+      "sha256": "3a348fe5d5f895f53a96838db525813a64d1d05bee9f62dc178006b5d7dee42c"
+    },
+    "fact_audits": [
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "BS-01",
+        "fact_sha256": "0182ae3c76be349f1913e8fa3123727c6f5186df40d8f3a3e1964d9a34013190",
+        "api_fact_index": 0,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16,
+          17,
+          26
+        ],
+        "reason": "网络游戏研发运营核心及上下游企业/产业基金投资在原文16/17/26，未将参股游戏公司全部收入并表。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "BS-N01",
+        "fact_sha256": "71e5a9f5622af4769fd69e4cf68935f04a7834110fe79f0afd353d66ff9dc791",
+        "api_fact_index": 1,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16,
+          17,
+          26
+        ],
+        "reason": "自研代理、三运营模式及产业投资为BS-01/OI-01已覆盖的组合概括。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "PS-01",
+        "fact_sha256": "54ae5b3cd6a7513da20abcb1769906afd2252289628c75768fccfd580651ade0",
+        "api_fact_index": 2,
+        "judgment": "supported",
+        "source_physical_pages": [
+          5,
+          27,
+          215
+        ],
+        "reason": "艺忛平台准入合规、知识产权及政策服务和截至2025-12-31出版203款在页27；原PDF页5释义明确艺忛为吉比特全资子公司，页215列100%投资设立，首读named_subsidiary有实际依据；自动unclear是局部供源保守限用。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "81253ba4a6fdb33b13b55e0aa99697a740714b99d00166d2a2f73de6ea3e761f",
+            "name": "艺忛科技已出版游戏产品数量",
+            "raw_value": "203",
+            "value": "203",
+            "unit": "款",
+            "currency": null,
+            "period": "截至2025年12月31日",
+            "subject_scope": "named_subsidiary",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              5,
+              27,
+              215
+            ],
+            "reason": "艺忛科技已出版游戏产品数量=203，单位款，期间截至2025年12月31日逐项核；艺忛平台准入合规、知识产权及政策服务和截至2025-12-31出版203款在页27；原PDF页5释义明确艺忛为吉比特全资子公司，页215列100%投资设立，首读named_subsidiary有实际依据；自动unclear是局部供源保守限用。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "PS-N01",
+        "fact_sha256": "11917011dafde400abb63e1641fb334af53587d8fc309be02a629f86e8f514bb",
+        "api_fact_index": 3,
+        "judgment": "supported",
+        "source_physical_pages": [
+          20,
+          21
+        ],
+        "reason": "已上线表跨物理20—21完整列11款，自研/代理、类型、各上线月份与端游/小游戏/手机分类逐项相符；长句各子断言已核，不拆条加分。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "RM-01",
+        "fact_sha256": "d3fe238b3df49e196ef8923a8354e7f9e593e6f4624e6efa83873ffd25afe2ab",
+        "api_fact_index": 4,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "虚拟道具为公司主要收费，免费进入后买道具；未将行业列的下载/时长/广告均说成公司主收费。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "RM-02",
+        "fact_sha256": "e0ce6b26515d68113820e5b8ef243652bc0b0d6eb63f84bb31722efc3fb824df",
+        "api_fact_index": 5,
+        "judgment": "supported",
+        "source_physical_pages": [
+          33
+        ],
+        "reason": "自主模式收入3892780869.23、成本203472070.91、毛利94.77%、收入同比+100.32%、毛利较上年+4.41个百分点逐列相符；完整对象为模式统计而非全公司总额。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "4ce6f2eae7a77a172c21e9fbaf70c638764328e7e78973aba3dd175956db8c4e",
+            "name": "自主运营营业收入",
+            "raw_value": "3,892,780,869.23",
+            "value": "3892780869.23",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "自主运营营业收入=3,892,780,869.23，单位元，期间2025年度逐项核；自主模式收入3892780869.23、成本203472070.91、毛利94.77%、收入同比+100.32%、毛利较上年+4.41个百分点逐列相符；完整对象为模式统计而非全公司总额。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "04769b9c69b46cc3614777aef5147c422e4285a5ea6c3c5fe0588f2b0b979082",
+            "name": "自主运营营业成本",
+            "raw_value": "203,472,070.91",
+            "value": "203472070.91",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "自主运营营业成本=203,472,070.91，单位元，期间2025年度逐项核；自主模式收入3892780869.23、成本203472070.91、毛利94.77%、收入同比+100.32%、毛利较上年+4.41个百分点逐列相符；完整对象为模式统计而非全公司总额。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "2a141f6539f7639dec0bec478bfe9105669e773a1daa44868bac9b5ca1aefa0f",
+            "name": "自主运营毛利率",
+            "raw_value": "94.77",
+            "value": "94.77",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "自主运营毛利率=94.77，单位%，期间2025年度逐项核；自主模式收入3892780869.23、成本203472070.91、毛利94.77%、收入同比+100.32%、毛利较上年+4.41个百分点逐列相符；完整对象为模式统计而非全公司总额。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "090671325691c625c8842de6cc813740964f0b8370e220443c866d7daa869453",
+            "name": "自主运营营业收入同比",
+            "raw_value": "100.32",
+            "value": "100.32",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "自主运营营业收入同比=100.32，单位%，期间2025年度逐项核；自主模式收入3892780869.23、成本203472070.91、毛利94.77%、收入同比+100.32%、毛利较上年+4.41个百分点逐列相符；完整对象为模式统计而非全公司总额。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "43f04e5e48a04ddc76a743093d8f4d6ee090064c6b4470b3ad5b4adf340d0d2b",
+            "name": "自主运营毛利率比上年增减",
+            "raw_value": "增加4.41个百分点",
+            "value": null,
+            "unit": "百分点",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "比上年",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "自主运营毛利率比上年增减=增加4.41个百分点，单位百分点，期间2025年度逐项核；自主模式收入3892780869.23、成本203472070.91、毛利94.77%、收入同比+100.32%、毛利较上年+4.41个百分点逐列相符；完整对象为模式统计而非全公司总额。 原文方向和百分点留raw、value=null属保真不可直接确定运算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "RM-03",
+        "fact_sha256": "aee84cbda8ed9737fcb0b1172dfc00d59caee902a4e80e3434e0526fadfae8f1",
+        "api_fact_index": 6,
+        "judgment": "supported",
+        "source_physical_pages": [
+          33
+        ],
+        "reason": "联合模式收入1996791660.40、成本141807395.00、毛利92.90%、收入同比+43.09%、毛利+8.20个百分点全部相符。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "272ab6f33d6f3dba1371746d3025edfba6a78d59ac9fc5ce084cf6d0a5b04883",
+            "name": "联合运营营业收入",
+            "raw_value": "1,996,791,660.40",
+            "value": "1996791660.40",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "联合运营营业收入=1,996,791,660.40，单位元，期间2025年度逐项核；联合模式收入1996791660.40、成本141807395.00、毛利92.90%、收入同比+43.09%、毛利+8.20个百分点全部相符。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "28894350a8ba6b46d60c558cb45c95caf6821f767349f28cdb486dbe7034f9ed",
+            "name": "联合运营营业成本",
+            "raw_value": "141,807,395.00",
+            "value": "141807395.00",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "联合运营营业成本=141,807,395.00，单位元，期间2025年度逐项核；联合模式收入1996791660.40、成本141807395.00、毛利92.90%、收入同比+43.09%、毛利+8.20个百分点全部相符。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "470958f37365040edde064d4ac9ed2ea6fc22a6f00f8da24fe5a8bf252f408d3",
+            "name": "联合运营毛利率",
+            "raw_value": "92.90",
+            "value": "92.90",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "联合运营毛利率=92.90，单位%，期间2025年度逐项核；联合模式收入1996791660.40、成本141807395.00、毛利92.90%、收入同比+43.09%、毛利+8.20个百分点全部相符。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "488d07efdda58e555ee24e9ea721e45d9aa77e923a8f3951b998f3eb498a2839",
+            "name": "联合运营营业收入同比",
+            "raw_value": "43.09",
+            "value": "43.09",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "联合运营营业收入同比=43.09，单位%，期间2025年度逐项核；联合模式收入1996791660.40、成本141807395.00、毛利92.90%、收入同比+43.09%、毛利+8.20个百分点全部相符。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "9f78768c004e7d8e8a68f978300188851f28c1eea7f4c19b43a6f3a97c0b0c29",
+            "name": "联合运营毛利率比上年增减",
+            "raw_value": "增加8.20个百分点",
+            "value": null,
+            "unit": "百分点",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "比上年",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "联合运营毛利率比上年增减=增加8.20个百分点，单位百分点，期间2025年度逐项核；联合模式收入1996791660.40、成本141807395.00、毛利92.90%、收入同比+43.09%、毛利+8.20个百分点全部相符。 原文方向和百分点留raw、value=null属保真不可直接确定运算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "RM-04",
+        "fact_sha256": "1d29a0f95dffb224f70c148e6f8a69b2e08102fccd64a45aa3c7ed3bef8a5351",
+        "api_fact_index": 7,
+        "judgment": "supported",
+        "source_physical_pages": [
+          33
+        ],
+        "reason": "授权收入280285901.04、成本6619462.35、毛利97.64%、收入同比-9.77%、毛利-0.17个百分点；负方向与百分比/百分点区分正确。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "23e54b29bb3dd01cf6e232df92c4e99456a6dac39c338e68fe50bd71ada6147c",
+            "name": "授权运营营业收入",
+            "raw_value": "280,285,901.04",
+            "value": "280285901.04",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "授权运营营业收入=280,285,901.04，单位元，期间2025年度逐项核；授权收入280285901.04、成本6619462.35、毛利97.64%、收入同比-9.77%、毛利-0.17个百分点；负方向与百分比/百分点区分正确。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "89bcce70b2d62a1726f77c4e987706c172a9d5b6e8af573f9b5670025a1af8d4",
+            "name": "授权运营营业成本",
+            "raw_value": "6,619,462.35",
+            "value": "6619462.35",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "授权运营营业成本=6,619,462.35，单位元，期间2025年度逐项核；授权收入280285901.04、成本6619462.35、毛利97.64%、收入同比-9.77%、毛利-0.17个百分点；负方向与百分比/百分点区分正确。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "f331f269be506b7c4081287951cecc2c6e0f17585e55ba9c66fee41a54cbb980",
+            "name": "授权运营毛利率",
+            "raw_value": "97.64",
+            "value": "97.64",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "授权运营毛利率=97.64，单位%，期间2025年度逐项核；授权收入280285901.04、成本6619462.35、毛利97.64%、收入同比-9.77%、毛利-0.17个百分点；负方向与百分比/百分点区分正确。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "8222e226b9d56de2edf50b68a23f3e341af1c0bc4593095a66d07b7ff860f352",
+            "name": "授权运营营业收入同比",
+            "raw_value": "-9.77",
+            "value": "-9.77",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "授权运营营业收入同比=-9.77，单位%，期间2025年度逐项核；授权收入280285901.04、成本6619462.35、毛利97.64%、收入同比-9.77%、毛利-0.17个百分点；负方向与百分比/百分点区分正确。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "9788d6786559a82a3e90018d2dae1b1bae7a505f464987fefbf261e1a9a7b354",
+            "name": "授权运营毛利率比上年增减",
+            "raw_value": "减少0.17个百分点",
+            "value": null,
+            "unit": "百分点",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "business_segment",
+            "comparison_basis": "比上年",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "授权运营毛利率比上年增减=减少0.17个百分点，单位百分点，期间2025年度逐项核；授权收入280285901.04、成本6619462.35、毛利97.64%、收入同比-9.77%、毛利-0.17个百分点；负方向与百分比/百分点区分正确。 原文方向和百分点留raw、value=null属保真不可直接确定运算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "RM-05",
+        "fact_sha256": "f029357b106176dd714c9fd963b2fb3f2173556742b35a05242f82f7c7c1530d",
+        "api_fact_index": 8,
+        "judgment": "incorrect",
+        "source_physical_pages": [
+          18,
+          33
+        ],
+        "reason": "其他收入21484850.55、成本11190139.41、毛利47.92%、收入同比-23.89%、毛利+28.18个百分点均有源；但首读每metric的uncertainty_reason称非正常经营业务无原文支持，不能由其他科目或新增非主营不适用推出。自动全部改为主营表其他且构成未说明，修复有据。",
+        "issue_positions": [
+          "metrics[0:5].uncertainty_reason: 非正常经营业务无据"
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "7b08c15ecb000e295878f156eb4abe74c07e43138a1a506230498d58a1a9f8d6",
+            "name": "其他收入营业收入",
+            "raw_value": "21,484,850.55",
+            "value": "21484850.55",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "incorrect",
+            "source_physical_pages": [
+              18,
+              33
+            ],
+            "reason": "其他收入营业收入=21,484,850.55，单位元，期间2025年度逐项核；其他收入21484850.55、成本11190139.41、毛利47.92%、收入同比-23.89%、毛利+28.18个百分点均有源；但首读每metric的uncertainty_reason称非正常经营业务无原文支持，不能由其他科目或新增非主营不适用推出。自动全部改为主营表其他且构成未说明，修复有据。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": [
+              "uncertainty_reason"
+            ]
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "4a454be08bd9ad26bdb5b6c8e4c45fe25d82c013c7357d82ccfb8e34f0cbe937",
+            "name": "其他收入营业成本",
+            "raw_value": "11,190,139.41",
+            "value": "11190139.41",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "incorrect",
+            "source_physical_pages": [
+              18,
+              33
+            ],
+            "reason": "其他收入营业成本=11,190,139.41，单位元，期间2025年度逐项核；其他收入21484850.55、成本11190139.41、毛利47.92%、收入同比-23.89%、毛利+28.18个百分点均有源；但首读每metric的uncertainty_reason称非正常经营业务无原文支持，不能由其他科目或新增非主营不适用推出。自动全部改为主营表其他且构成未说明，修复有据。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": [
+              "uncertainty_reason"
+            ]
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "6a5cf2b284599093e0c315ff7451c1cc3f340593e4f1ab512d361d3c2a89cd71",
+            "name": "其他收入毛利率",
+            "raw_value": "47.92",
+            "value": "47.92",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "incorrect",
+            "source_physical_pages": [
+              18,
+              33
+            ],
+            "reason": "其他收入毛利率=47.92，单位%，期间2025年度逐项核；其他收入21484850.55、成本11190139.41、毛利47.92%、收入同比-23.89%、毛利+28.18个百分点均有源；但首读每metric的uncertainty_reason称非正常经营业务无原文支持，不能由其他科目或新增非主营不适用推出。自动全部改为主营表其他且构成未说明，修复有据。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": [
+              "uncertainty_reason"
+            ]
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "dcb0f4ba1c2ec329068ca6bb8ea01dea89475e9a1a9b201e01e99604f280d4e0",
+            "name": "其他收入营业收入同比",
+            "raw_value": "-23.89",
+            "value": "-23.89",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "incorrect",
+            "source_physical_pages": [
+              18,
+              33
+            ],
+            "reason": "其他收入营业收入同比=-23.89，单位%，期间2025年度逐项核；其他收入21484850.55、成本11190139.41、毛利47.92%、收入同比-23.89%、毛利+28.18个百分点均有源；但首读每metric的uncertainty_reason称非正常经营业务无原文支持，不能由其他科目或新增非主营不适用推出。自动全部改为主营表其他且构成未说明，修复有据。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": [
+              "uncertainty_reason"
+            ]
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "6767ba0627219ad339bb99860550f69b838d86da79977c23b0c9f2fc85e812b6",
+            "name": "其他收入毛利率比上年增减",
+            "raw_value": "增加28.18个百分点",
+            "value": null,
+            "unit": "百分点",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "比上年",
+            "qualifier": "exact",
+            "judgment": "incorrect",
+            "source_physical_pages": [
+              18,
+              33
+            ],
+            "reason": "其他收入毛利率比上年增减=增加28.18个百分点，单位百分点，期间2025年度逐项核；其他收入21484850.55、成本11190139.41、毛利47.92%、收入同比-23.89%、毛利+28.18个百分点均有源；但首读每metric的uncertainty_reason称非正常经营业务无原文支持，不能由其他科目或新增非主营不适用推出。自动全部改为主营表其他且构成未说明，修复有据。 原文方向和百分点留raw、value=null属保真不可直接确定运算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": [
+              "uncertainty_reason"
+            ]
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "RM-N01",
+        "fact_sha256": "7b622515f8e5cf97128ec873df34c5a64cd9c42496ed69096c48f843edb80418",
+        "api_fact_index": 9,
+        "judgment": "supported",
+        "source_physical_pages": [
+          34
+        ],
+        "reason": "自研收入及外研分成减少带动自主/联合毛利，境外杖剑贡献与无需外研分成均为页34直接原因，不是无据推断。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "SM-01",
+        "fact_sha256": "7f5dee5522890b2d466907c67fb078363ce82ecdb71d87612e733a804bb1c42f",
+        "api_fact_index": 10,
+        "judgment": "supported",
+        "source_physical_pages": [
+          32
+        ],
+        "reason": "公司2025营业收入6204659480.39元、同比+67.89%准确，未用主营或游戏额替代。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d8ef7d0c8d1d338792cab5e66064ee8b349254ea61e6f79faa168376ec445d6d",
+            "name": "营业收入",
+            "raw_value": "6,204,659,480.39",
+            "value": "6204659480.39",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              32
+            ],
+            "reason": "营业收入=6,204,659,480.39，单位元，期间2025年度逐项核；公司2025营业收入6204659480.39元、同比+67.89%准确，未用主营或游戏额替代。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "3975abe3683b7b4f6c83a0496c93f6532cdac947e1af9a5d71c1f33d8b177fa3",
+            "name": "营业收入同比",
+            "raw_value": "67.89",
+            "value": "67.89",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              32
+            ],
+            "reason": "营业收入同比=67.89，单位%，期间2025年度逐项核；公司2025营业收入6204659480.39元、同比+67.89%准确，未用主营或游戏额替代。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "SM-02",
+        "fact_sha256": "4be5f1c230811a3f299145845c39279f2e605a8a467f2d4a8f15425792de34dd",
+        "api_fact_index": 11,
+        "judgment": "supported",
+        "source_physical_pages": [
+          33
+        ],
+        "reason": "主营收入6191343281.22、成本363089067.67元准确，不等于总营业收入或游戏单项收入。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "28068604ac2207f95d25a4132f8520a924f5df30c93e9b2b219c1dc0b18df569",
+            "name": "主营业务收入",
+            "raw_value": "6,191,343,281.22",
+            "value": "6191343281.22",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "主营业务收入=6,191,343,281.22，单位元，期间2025年度逐项核；主营收入6191343281.22、成本363089067.67元准确，不等于总营业收入或游戏单项收入。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "173e1d7a35df054b7ab8d7b37ac25d7809a8907aef3368853cb36db7abd52b6a",
+            "name": "主营业务成本",
+            "raw_value": "363,089,067.67",
+            "value": "363089067.67",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "主营业务成本=363,089,067.67，单位元，期间2025年度逐项核；主营收入6191343281.22、成本363089067.67元准确，不等于总营业收入或游戏单项收入。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "SM-03",
+        "fact_sha256": "6d54140a67a05e969c81605594a6113791764d3a91adeefe98bfafbabb38ae2a",
+        "api_fact_index": 12,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          33,
+          34
+        ],
+        "reason": "主营业务地区切片境内5262755159.26、境外含港澳台928588121.96元准确；unclear及地区名称防误为独立分部/公司整体，表头由33续34。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "878e584206209c3c007c43a19dcbcf27c254bce77e5e9b8de1730456f76e037d",
+            "name": "境内营业收入",
+            "raw_value": "5,262,755,159.26",
+            "value": "5262755159.26",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33,
+              34
+            ],
+            "reason": "境内营业收入=5,262,755,159.26，单位元，期间2025年度逐项核；主营业务地区切片境内5262755159.26、境外含港澳台928588121.96元准确；unclear及地区名称防误为独立分部/公司整体，表头由33续34。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "abc136421c68a77c7cedf13784a20ca81384b7e9b429777d70bc9f4f35e59699",
+            "name": "境外（含港澳台）营业收入",
+            "raw_value": "928,588,121.96",
+            "value": "928588121.96",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33,
+              34
+            ],
+            "reason": "境外（含港澳台）营业收入=928,588,121.96，单位元，期间2025年度逐项核；主营业务地区切片境内5262755159.26、境外含港澳台928588121.96元准确；unclear及地区名称防误为独立分部/公司整体，表头由33续34。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "SM-N01",
+        "fact_sha256": "4a32c1103a13503c326a5927733d9c8ab2d7f3379b5cac49ae5bd4703215a2f7",
+        "api_fact_index": 13,
+        "judgment": "supported",
+        "source_physical_pages": [
+          33,
+          34
+        ],
+        "reason": "已列模式/地区及主营/总收入的结构概述，无独立新金额，去重不再加对象。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "OI-01",
+        "fact_sha256": "5544c1bb06275d9f01b76a340d5ca2ac3106f3591e295a5168a788c01c6ae0dc",
+        "api_fact_index": 14,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "雷霆自主、第三方联合、外部授权三运营路径和问道光宇授权、其他一般自主+联合原文完整支持。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "OI-02",
+        "fact_sha256": "1336c5b8d6e273e4afd58c8027f92f1d31a77d90b8593b67e26f31271260042e",
+        "api_fact_index": 15,
+        "judgment": "supported",
+        "source_physical_pages": [
+          32,
+          33
+        ],
+        "reason": "研发费用887440582.08元、同比+17.13%和人数少薪酬减/奖金增两个原因跨32—33有据。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "8fb58532e3caa00c54b1ab842eeed54fd0ccc01fc9d7b6bc590050b8fa4e8c72",
+            "name": "研发费用",
+            "raw_value": "887,440,582.08",
+            "value": "887440582.08",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              32,
+              33
+            ],
+            "reason": "研发费用=887,440,582.08，单位元，期间2025年度逐项核；研发费用887440582.08元、同比+17.13%和人数少薪酬减/奖金增两个原因跨32—33有据。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "b0645cf309a23f9fbd2c2c574b555f96a6120534179beffcff1eef4bf34a0935",
+            "name": "研发费用同比",
+            "raw_value": "17.13",
+            "value": "17.13",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              32,
+              33
+            ],
+            "reason": "研发费用同比=17.13，单位%，期间2025年度逐项核；研发费用887440582.08元、同比+17.13%和人数少薪酬减/奖金增两个原因跨32—33有据。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "OI-N01",
+        "fact_sha256": "376f4b4d89e03795e489dd9c0584d97908ff56a2e467eddb6b699e16c2e86559",
+        "api_fact_index": 16,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17,
+          32
+        ],
+        "reason": "研发人员费用及外研分成、雷霆与第三方运营平台有据；自动收窄主要投入为涉及，内容仍有原文支持。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "CC-01",
+        "fact_sha256": "c885e5e6b723cdd228e8596237e036be8240653e65c86b83c12495ca0cdb8ea4",
+        "api_fact_index": 17,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16,
+          17,
+          22,
+          24
+        ],
+        "reason": "雷霆与第三方平台和Apple/华为/vivo/Google Play名单原文17；16期望全球用户，22/24有实际境外市场。首读不据为所有国家均覆盖；自动明确期望措辞保前瞻性。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "CC-N01",
+        "fact_sha256": "8beca9c35b05ec2bce003477037868a66423075c843bbf1b7bf512d61010ad08",
+        "api_fact_index": 18,
+        "judgment": "supported",
+        "source_physical_pages": [
+          22,
+          24,
+          25
+        ],
+        "reason": "杖剑5月29日大陆/7月15日港澳台日本、问剑1月2日大陆/11月27日港澳台韩国、九牧12月18日上线逐日逐地区相符。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "CC-N02",
+        "fact_sha256": "a013692d599c8704df7606deb8321c181a46020c4185de0fee708904e1b83f63",
+        "api_fact_index": 19,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "储备表2026欧美上下半年、九牧港澳台未定和失落城堡2大陆2026均为拟计划且明示不确定性，未当2025已上线。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "OD-01",
+        "fact_sha256": "1ee9c9f4ee4e058f3975ab2a9b20b0586f157997b3ce2f866db210471f17f52d",
+        "api_fact_index": 20,
+        "judgment": "supported",
+        "source_physical_pages": [
+          32
+        ],
+        "reason": "销售费用2083132100.98元、同比+112.46%及所列五款新品发行投入原因逐项原文32支持。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "c3fe82e8d315ac56f21fe5913e16aac4abc893273e85e0d336eedbbe2ed32559",
+            "name": "销售费用",
+            "raw_value": "2,083,132,100.98",
+            "value": "2083132100.98",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              32
+            ],
+            "reason": "销售费用=2,083,132,100.98，单位元，期间2025年度逐项核；销售费用2083132100.98元、同比+112.46%及所列五款新品发行投入原因逐项原文32支持。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "0f6da9fdbe54d84dfa7600a6c8af1b3944d4ecc2aab5836d2fdc9bbeb13c1e7e",
+            "name": "销售费用同比",
+            "raw_value": "112.46",
+            "value": "112.46",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              32
+            ],
+            "reason": "销售费用同比=112.46，单位%，期间2025年度逐项核；销售费用2083132100.98元、同比+112.46%及所列五款新品发行投入原因逐项原文32支持。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "OD-N01",
+        "fact_sha256": "00c756facdb2c3f553b723f2dfdc95e23bd4d1093b53f8eaed34a5771b9a3b87",
+        "api_fact_index": 21,
+        "judgment": "supported",
+        "source_physical_pages": [
+          32
+        ],
+        "reason": "原文收入增长四款增量+封神完整年和三款收入下降、外部分成减少成本变动均相符，不写所有游戏都增长。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "MC-01",
+        "fact_sha256": "138a6f4bc39aac4acfaa20a7024189210b6a2cf67a82cf22a52839071b415b88",
+        "api_fact_index": 22,
+        "judgment": "supported",
+        "source_physical_pages": [
+          25
+        ],
+        "reason": "九牧2025-12-18上线后三个月总流水超2亿元是原文25明确披露；period上线三个月保跨年区间，greater_than保超2，不等于2025全年或营业收入。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "50336c460590d5831e3d81826050c1401644e6caaca7b9b54a717da1358560d3",
+            "name": "《九牧之野》上线三个月总流水",
+            "raw_value": "超2亿元",
+            "value": "2",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "上线三个月",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "greater_than",
+            "judgment": "supported",
+            "source_physical_pages": [
+              25
+            ],
+            "reason": "《九牧之野》上线三个月总流水=超2亿元，单位亿元，期间上线三个月逐项核；九牧2025-12-18上线后三个月总流水超2亿元是原文25明确披露；period上线三个月保跨年区间，greater_than保超2，不等于2025全年或营业收入。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ]
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "MC-N01",
+        "fact_sha256": "453f56798f883f078c9d2377bca686eee391014d4aab1aec33f51a20e66af282",
+        "api_fact_index": 23,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16,
+          20,
+          21,
+          25
+        ],
+        "reason": "四款2025上线由原文和表支持，与PS-N01对应产品/上线时间重复，排除重复对象。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "SC-POS-01",
+        "fact_sha256": "c79fb5f721e567ac10a7c9fe7a3ad3791fdb147e308b1502de954dc7f13b32cf",
+        "api_fact_index": 24,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16,
+          17
+        ],
+        "reason": "研发运营及自主/第三方发行推广定位由BS-01/OI-01已覆盖，不新增工业制造角色。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "SC-UP-01",
+        "fact_sha256": "ee1b9b71f29824b62c3fa4b37a0163462d2d0e50b7991180fe5e62ccd9030a16",
+        "api_fact_index": 25,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17,
+          32,
+          34
+        ],
+        "reason": "自研外研产品来源及第三方平台在17，外部研发分成成本在32/34，成本角色为原文经营关系，不造具名供应商交易。",
+        "issue_positions": [],
+        "metric_audits": []
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "reading_workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "fact_id": "SC-DOWN-01",
+        "fact_sha256": "40353606f5c864e7fe258c27dfc767b5ad39c29d185daa434e3a4d5b57cd9506",
+        "api_fact_index": 26,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17,
+          22,
+          24
+        ],
+        "reason": "玩家免费入后购道具及大陆港澳台日韩发行有源，但重复RM-01/CC-N01，无独立新经济断言。",
+        "issue_positions": [],
+        "metric_audits": []
+      }
+    ],
+    "core_conditions": [
+      {
+        "id": "C1",
+        "score": 1,
+        "supporting_fact_ids": [
+          "BS-01",
+          "OI-01"
+        ],
+        "reason": "网络游戏研发商业运营主线成立，自研代理和产业投资是同一组合，未换成通用软件公司。"
+      },
+      {
+        "id": "C2",
+        "score": 1,
+        "supporting_fact_ids": [
+          "PS-N01",
+          "OI-01"
+        ],
+        "reason": "客户端/手机/小程序主产品及自研代理完整，主要新旧产品与三运营路径区分。"
+      },
+      {
+        "id": "C3",
+        "score": 1,
+        "supporting_fact_ids": [
+          "RM-01",
+          "OI-01",
+          "RM-02",
+          "RM-03",
+          "RM-04"
+        ],
+        "reason": "虚拟道具收费及自主雷霆、联合平台、外部授权变现解释实质齐全；模式enum限用不否定有据正文。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "summary": {
+      "visible_nonnull_fact_count": 27,
+      "facts_audited": 27,
+      "unique_semantic_object_count": 22,
+      "unique_objects_audited": 22,
+      "unique_object_judgments": {
+        "supported": 20,
+        "incorrect": 1,
+        "faithful_uncertainty_limited": 1
+      },
+      "unique_accuracy_fraction": "21/22",
+      "visible_metric_count": 32,
+      "metrics_audited": 32,
+      "metric_judgments": {
+        "supported": 22,
+        "faithful_uncertainty_limited": 5,
+        "incorrect": 5
+      },
+      "calculable_as_reported_scope_metric_count": 22,
+      "known_incorrect_visible_objects": 1,
+      "unassessed_visible_objects": 0
+    },
+    "semantic_deduplication": {
+      "excluded_duplicate_objects": [
+        {
+          "fact_id": "BS-N01",
+          "represented_by": "BS-01/OI-01"
+        },
+        {
+          "fact_id": "SM-N01",
+          "represented_by": "SM-01/SM-02/SM-03"
+        },
+        {
+          "fact_id": "MC-N01",
+          "represented_by": "PS-N01"
+        },
+        {
+          "fact_id": "SC-POS-01",
+          "represented_by": "BS-01/OI-01"
+        },
+        {
+          "fact_id": "SC-DOWN-01",
+          "represented_by": "RM-01/CC-N01"
+        }
+      ],
+      "partial_overlap_retained": [
+        "OI-N01外研/研发投入与OI-01运营机制不同，SC-UP另有外部来源和应用商店类别，交叉不整条删除。",
+        "PS-N01产品全表、CC-N01具体日及海外上线、CC-N02未来计划为不同时点断言。"
+      ]
+    },
+    "supplementary_audit": {
+      "target_per_company": 20,
+      "core_support_unique_objects": [
+        "BS-01",
+        "PS-N01",
+        "RM-01",
+        "OI-01",
+        "RM-02",
+        "RM-03",
+        "RM-04",
+        "SM-01",
+        "SM-02"
+      ],
+      "additional_risk_unique_objects": [
+        "PS-01",
+        "RM-05",
+        "SM-03",
+        "CC-N02",
+        "MC-01"
+      ],
+      "actual_pure_supplementary_unique_population": 8,
+      "pure_supplementary_fact_ids": [
+        "RM-N01",
+        "OI-02",
+        "OI-N01",
+        "CC-01",
+        "CC-N01",
+        "OD-01",
+        "OD-N01",
+        "SC-UP-01"
+      ],
+      "pure_supplementary_unique_audited": 8,
+      "coverage": "all"
+    },
+    "null_records_not_scored": [],
+    "known_issues": []
+  },
+  "automatic_layer": {
+    "status": "audited",
+    "artifact": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/603444.SH/run/automatic-final-api.json",
+      "sha256": "6808bf043983c90fb19d68a2422222a63a6d519c99c20ddbf961a8910758ddc7"
+    },
+    "fact_audits": [
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "BS-01",
+        "fact_sha256": "0182ae3c76be349f1913e8fa3123727c6f5186df40d8f3a3e1964d9a34013190",
+        "api_fact_index": 27,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16,
+          17,
+          26
+        ],
+        "reason": "网络游戏研发运营核心及上下游企业/产业基金投资在原文16/17/26，未将参股游戏公司全部收入并表。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "0182ae3c76be349f1913e8fa3123727c6f5186df40d8f3a3e1964d9a34013190"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "BS-N01",
+        "fact_sha256": "71e5a9f5622af4769fd69e4cf68935f04a7834110fe79f0afd353d66ff9dc791",
+        "api_fact_index": 28,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16,
+          17,
+          26
+        ],
+        "reason": "自研代理、三运营模式及产业投资为BS-01/OI-01已覆盖的组合概括。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "71e5a9f5622af4769fd69e4cf68935f04a7834110fe79f0afd353d66ff9dc791"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "PS-01",
+        "fact_sha256": "55a0c813b070a9064627d5ee975973710bd332d1a5b36ebd288e73e84d57b9e4",
+        "api_fact_index": 29,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          5,
+          27,
+          215
+        ],
+        "reason": "艺忛平台准入合规、知识产权及政策服务和截至2025-12-31出版203款在页27；原PDF页5释义明确艺忛为吉比特全资子公司，页215列100%投资设立，首读named_subsidiary有实际依据；自动unclear是局部供源保守限用。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "PS-N01",
+        "fact_sha256": "11917011dafde400abb63e1641fb334af53587d8fc309be02a629f86e8f514bb",
+        "api_fact_index": 30,
+        "judgment": "supported",
+        "source_physical_pages": [
+          20,
+          21
+        ],
+        "reason": "已上线表跨物理20—21完整列11款，自研/代理、类型、各上线月份与端游/小游戏/手机分类逐项相符；长句各子断言已核，不拆条加分。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "11917011dafde400abb63e1641fb334af53587d8fc309be02a629f86e8f514bb"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "RM-01",
+        "fact_sha256": "d3fe238b3df49e196ef8923a8354e7f9e593e6f4624e6efa83873ffd25afe2ab",
+        "api_fact_index": 31,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "虚拟道具为公司主要收费，免费进入后买道具；未将行业列的下载/时长/广告均说成公司主收费。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "d3fe238b3df49e196ef8923a8354e7f9e593e6f4624e6efa83873ffd25afe2ab"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "RM-02",
+        "fact_sha256": "bf243b6a9e31875517093ea9418503d0c1f7624ab585002a465e646055552e46",
+        "api_fact_index": 32,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          33
+        ],
+        "reason": "自主模式收入3892780869.23、成本203472070.91、毛利94.77%、收入同比+100.32%、毛利较上年+4.41个百分点逐列相符；完整对象为模式统计而非全公司总额。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "e30828c185da2c8c47bd8d5ae8b8266d810fd4ecdbc1df314d11f00cccd914d7",
+            "name": "自主运营营业收入",
+            "raw_value": "3,892,780,869.23",
+            "value": "3892780869.23",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "自主运营营业收入=3,892,780,869.23，单位元，期间2025年度逐项核；自主模式收入3892780869.23、成本203472070.91、毛利94.77%、收入同比+100.32%、毛利较上年+4.41个百分点逐列相符；完整对象为模式统计而非全公司总额。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "e28289a74fa9e4c1030c3f7b58172ab86d2ab95bb3f026f9cfce0389535ea9b2",
+            "name": "自主运营营业成本",
+            "raw_value": "203,472,070.91",
+            "value": "203472070.91",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "自主运营营业成本=203,472,070.91，单位元，期间2025年度逐项核；自主模式收入3892780869.23、成本203472070.91、毛利94.77%、收入同比+100.32%、毛利较上年+4.41个百分点逐列相符；完整对象为模式统计而非全公司总额。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "469bd246b57d37cf6ba72edc6667c56ac94fa7c61ac6abba4fd574cac1e0e2b2",
+            "name": "自主运营毛利率",
+            "raw_value": "94.77",
+            "value": "94.77",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "自主运营毛利率=94.77，单位%，期间2025年度逐项核；自主模式收入3892780869.23、成本203472070.91、毛利94.77%、收入同比+100.32%、毛利较上年+4.41个百分点逐列相符；完整对象为模式统计而非全公司总额。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "6bf26f1ea5eacf50ef64e023cd94743ef68b4ff4622dc94dbc0a278b52df364b",
+            "name": "自主运营营业收入同比",
+            "raw_value": "100.32",
+            "value": "100.32",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "自主运营营业收入同比=100.32，单位%，期间2025年度逐项核；自主模式收入3892780869.23、成本203472070.91、毛利94.77%、收入同比+100.32%、毛利较上年+4.41个百分点逐列相符；完整对象为模式统计而非全公司总额。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "f42aa384c7a5e3a202000da803d0601efe5522f40b8c2f105e4f66ce611873cf",
+            "name": "自主运营毛利率比上年增减",
+            "raw_value": "增加4.41个百分点",
+            "value": null,
+            "unit": "百分点",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "比上年",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "自主运营毛利率比上年增减=增加4.41个百分点，单位百分点，期间2025年度逐项核；自主模式收入3892780869.23、成本203472070.91、毛利94.77%、收入同比+100.32%、毛利较上年+4.41个百分点逐列相符；完整对象为模式统计而非全公司总额。 原文方向和百分点留raw、value=null属保真不可直接确定运算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "RM-03",
+        "fact_sha256": "ecbb7892168d742e0d1ea2a3396f9f6042a3ccafe8f2d25160e9bd528c26b52a",
+        "api_fact_index": 33,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          33
+        ],
+        "reason": "联合模式收入1996791660.40、成本141807395.00、毛利92.90%、收入同比+43.09%、毛利+8.20个百分点全部相符。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "ac819e0cc5990ab5de89cb72aa921416b74ce4fb8a1d47010db9813e83792d9b",
+            "name": "联合运营营业收入",
+            "raw_value": "1,996,791,660.40",
+            "value": "1996791660.40",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "联合运营营业收入=1,996,791,660.40，单位元，期间2025年度逐项核；联合模式收入1996791660.40、成本141807395.00、毛利92.90%、收入同比+43.09%、毛利+8.20个百分点全部相符。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "332864e4d6e3f9c25e5a88c47dde52d26e998608d9c8207201dd1280926d0283",
+            "name": "联合运营营业成本",
+            "raw_value": "141,807,395.00",
+            "value": "141807395.00",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "联合运营营业成本=141,807,395.00，单位元，期间2025年度逐项核；联合模式收入1996791660.40、成本141807395.00、毛利92.90%、收入同比+43.09%、毛利+8.20个百分点全部相符。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "56ade6a46f3c12a8a09d88f6d0356c1e5af8ea8f68b8626d16744e52083c0558",
+            "name": "联合运营毛利率",
+            "raw_value": "92.90",
+            "value": "92.90",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "联合运营毛利率=92.90，单位%，期间2025年度逐项核；联合模式收入1996791660.40、成本141807395.00、毛利92.90%、收入同比+43.09%、毛利+8.20个百分点全部相符。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "eb6c3b3c1977c19a5769031c1c8986f754fc0dc3e16d1a445a2f953bebab701d",
+            "name": "联合运营营业收入同比",
+            "raw_value": "43.09",
+            "value": "43.09",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "联合运营营业收入同比=43.09，单位%，期间2025年度逐项核；联合模式收入1996791660.40、成本141807395.00、毛利92.90%、收入同比+43.09%、毛利+8.20个百分点全部相符。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "c69d019df84465799b1d9ef9428126b832f564e096d7622f0be0d1e9880e3b46",
+            "name": "联合运营毛利率比上年增减",
+            "raw_value": "增加8.20个百分点",
+            "value": null,
+            "unit": "百分点",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "比上年",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "联合运营毛利率比上年增减=增加8.20个百分点，单位百分点，期间2025年度逐项核；联合模式收入1996791660.40、成本141807395.00、毛利92.90%、收入同比+43.09%、毛利+8.20个百分点全部相符。 原文方向和百分点留raw、value=null属保真不可直接确定运算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "RM-04",
+        "fact_sha256": "90c6bdf76933837e5e54575164530d0c3f0a72d812b73fe4f782e571a62c19dd",
+        "api_fact_index": 34,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          33
+        ],
+        "reason": "授权收入280285901.04、成本6619462.35、毛利97.64%、收入同比-9.77%、毛利-0.17个百分点；负方向与百分比/百分点区分正确。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2e65242d689b538d83a20b49ee3e91c1638ee49c65721176adaf5f17a6530bf1",
+            "name": "授权运营营业收入",
+            "raw_value": "280,285,901.04",
+            "value": "280285901.04",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "授权运营营业收入=280,285,901.04，单位元，期间2025年度逐项核；授权收入280285901.04、成本6619462.35、毛利97.64%、收入同比-9.77%、毛利-0.17个百分点；负方向与百分比/百分点区分正确。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "a9f7aecba7e33136698d82e67dedd0d1d3ebdc80956c1acd2a7d054d0b202aae",
+            "name": "授权运营营业成本",
+            "raw_value": "6,619,462.35",
+            "value": "6619462.35",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "授权运营营业成本=6,619,462.35，单位元，期间2025年度逐项核；授权收入280285901.04、成本6619462.35、毛利97.64%、收入同比-9.77%、毛利-0.17个百分点；负方向与百分比/百分点区分正确。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "6a59158525ff5c8394dec03b973e2734d6dbdd345d5877b9a47edc67fed4e08a",
+            "name": "授权运营毛利率",
+            "raw_value": "97.64",
+            "value": "97.64",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "授权运营毛利率=97.64，单位%，期间2025年度逐项核；授权收入280285901.04、成本6619462.35、毛利97.64%、收入同比-9.77%、毛利-0.17个百分点；负方向与百分比/百分点区分正确。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "3e3da014cc708de084ac63a9afdaccb81a44bc779a37bfc754a3ffccd0470dcf",
+            "name": "授权运营营业收入同比",
+            "raw_value": "-9.77",
+            "value": "-9.77",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "授权运营营业收入同比=-9.77，单位%，期间2025年度逐项核；授权收入280285901.04、成本6619462.35、毛利97.64%、收入同比-9.77%、毛利-0.17个百分点；负方向与百分比/百分点区分正确。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "6d70fb950f5c906255fdb07db8f857622c5176c3b19344ded5c598059b745f0d",
+            "name": "授权运营毛利率比上年增减",
+            "raw_value": "减少0.17个百分点",
+            "value": null,
+            "unit": "百分点",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "比上年",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "授权运营毛利率比上年增减=减少0.17个百分点，单位百分点，期间2025年度逐项核；授权收入280285901.04、成本6619462.35、毛利97.64%、收入同比-9.77%、毛利-0.17个百分点；负方向与百分比/百分点区分正确。 原文方向和百分点留raw、value=null属保真不可直接确定运算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "RM-05",
+        "fact_sha256": "1106d69a66cc5d67c5afaa918b8ce25595b43fa45591ace67576ad7862f166cf",
+        "api_fact_index": 35,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          18,
+          33
+        ],
+        "reason": "其他收入21484850.55、成本11190139.41、毛利47.92%、收入同比-23.89%、毛利+28.18个百分点均有源；但首读每metric的uncertainty_reason称非正常经营业务无原文支持，不能由其他科目或新增非主营不适用推出。自动全部改为主营表其他且构成未说明，修复有据。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "4d161880a7869f97f2c681a398585b31fae968b8045beac01d62ae5fe44b7276",
+            "name": "其他收入营业收入",
+            "raw_value": "21,484,850.55",
+            "value": "21484850.55",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              18,
+              33
+            ],
+            "reason": "其他收入营业收入=21,484,850.55，单位元，期间2025年度逐项核；其他收入21484850.55、成本11190139.41、毛利47.92%、收入同比-23.89%、毛利+28.18个百分点均有源；但首读每metric的uncertainty_reason称非正常经营业务无原文支持，不能由其他科目或新增非主营不适用推出。自动全部改为主营表其他且构成未说明，修复有据。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "993a63ba7dbb29099c439632244c2e731dba9045bc8ef9f4f6e679de365987ed",
+            "name": "其他收入营业成本",
+            "raw_value": "11,190,139.41",
+            "value": "11190139.41",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              18,
+              33
+            ],
+            "reason": "其他收入营业成本=11,190,139.41，单位元，期间2025年度逐项核；其他收入21484850.55、成本11190139.41、毛利47.92%、收入同比-23.89%、毛利+28.18个百分点均有源；但首读每metric的uncertainty_reason称非正常经营业务无原文支持，不能由其他科目或新增非主营不适用推出。自动全部改为主营表其他且构成未说明，修复有据。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "c5a38e7a4ea7a6d3e6d982aa6240df7cc2d9b2ab6aea86eb37cae2c24ddc5d50",
+            "name": "其他收入毛利率",
+            "raw_value": "47.92",
+            "value": "47.92",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              18,
+              33
+            ],
+            "reason": "其他收入毛利率=47.92，单位%，期间2025年度逐项核；其他收入21484850.55、成本11190139.41、毛利47.92%、收入同比-23.89%、毛利+28.18个百分点均有源；但首读每metric的uncertainty_reason称非正常经营业务无原文支持，不能由其他科目或新增非主营不适用推出。自动全部改为主营表其他且构成未说明，修复有据。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "872f6357c9532024c565927d87dcb4dc6d450903b56a8d15767f13c6bd8f000f",
+            "name": "其他收入营业收入同比",
+            "raw_value": "-23.89",
+            "value": "-23.89",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              18,
+              33
+            ],
+            "reason": "其他收入营业收入同比=-23.89，单位%，期间2025年度逐项核；其他收入21484850.55、成本11190139.41、毛利47.92%、收入同比-23.89%、毛利+28.18个百分点均有源；但首读每metric的uncertainty_reason称非正常经营业务无原文支持，不能由其他科目或新增非主营不适用推出。自动全部改为主营表其他且构成未说明，修复有据。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "862c25f334ccbe36bc9d3a1cb5e67f73a074d6c26253555697a1af6a979fc697",
+            "name": "其他收入毛利率比上年增减",
+            "raw_value": "增加28.18个百分点",
+            "value": null,
+            "unit": "百分点",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": "比上年",
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              18,
+              33
+            ],
+            "reason": "其他收入毛利率比上年增减=增加28.18个百分点，单位百分点，期间2025年度逐项核；其他收入21484850.55、成本11190139.41、毛利47.92%、收入同比-23.89%、毛利+28.18个百分点均有源；但首读每metric的uncertainty_reason称非正常经营业务无原文支持，不能由其他科目或新增非主营不适用推出。自动全部改为主营表其他且构成未说明，修复有据。 原文方向和百分点留raw、value=null属保真不可直接确定运算。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "RM-N01",
+        "fact_sha256": "7b622515f8e5cf97128ec873df34c5a64cd9c42496ed69096c48f843edb80418",
+        "api_fact_index": 36,
+        "judgment": "supported",
+        "source_physical_pages": [
+          34
+        ],
+        "reason": "自研收入及外研分成减少带动自主/联合毛利，境外杖剑贡献与无需外研分成均为页34直接原因，不是无据推断。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "7b622515f8e5cf97128ec873df34c5a64cd9c42496ed69096c48f843edb80418"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "SM-01",
+        "fact_sha256": "7f5dee5522890b2d466907c67fb078363ce82ecdb71d87612e733a804bb1c42f",
+        "api_fact_index": 37,
+        "judgment": "supported",
+        "source_physical_pages": [
+          32
+        ],
+        "reason": "公司2025营业收入6204659480.39元、同比+67.89%准确，未用主营或游戏额替代。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d8ef7d0c8d1d338792cab5e66064ee8b349254ea61e6f79faa168376ec445d6d",
+            "name": "营业收入",
+            "raw_value": "6,204,659,480.39",
+            "value": "6204659480.39",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              32
+            ],
+            "reason": "营业收入=6,204,659,480.39，单位元，期间2025年度逐项核；公司2025营业收入6204659480.39元、同比+67.89%准确，未用主营或游戏额替代。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "3975abe3683b7b4f6c83a0496c93f6532cdac947e1af9a5d71c1f33d8b177fa3",
+            "name": "营业收入同比",
+            "raw_value": "67.89",
+            "value": "67.89",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              32
+            ],
+            "reason": "营业收入同比=67.89，单位%，期间2025年度逐项核；公司2025营业收入6204659480.39元、同比+67.89%准确，未用主营或游戏额替代。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "7f5dee5522890b2d466907c67fb078363ce82ecdb71d87612e733a804bb1c42f"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "SM-02",
+        "fact_sha256": "4be5f1c230811a3f299145845c39279f2e605a8a467f2d4a8f15425792de34dd",
+        "api_fact_index": 38,
+        "judgment": "supported",
+        "source_physical_pages": [
+          33
+        ],
+        "reason": "主营收入6191343281.22、成本363089067.67元准确，不等于总营业收入或游戏单项收入。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "28068604ac2207f95d25a4132f8520a924f5df30c93e9b2b219c1dc0b18df569",
+            "name": "主营业务收入",
+            "raw_value": "6,191,343,281.22",
+            "value": "6191343281.22",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "主营业务收入=6,191,343,281.22，单位元，期间2025年度逐项核；主营收入6191343281.22、成本363089067.67元准确，不等于总营业收入或游戏单项收入。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "173e1d7a35df054b7ab8d7b37ac25d7809a8907aef3368853cb36db7abd52b6a",
+            "name": "主营业务成本",
+            "raw_value": "363,089,067.67",
+            "value": "363089067.67",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              33
+            ],
+            "reason": "主营业务成本=363,089,067.67，单位元，期间2025年度逐项核；主营收入6191343281.22、成本363089067.67元准确，不等于总营业收入或游戏单项收入。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "4be5f1c230811a3f299145845c39279f2e605a8a467f2d4a8f15425792de34dd"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "SM-03",
+        "fact_sha256": "e66d571602e75d59844cb9586a6e65742ce88230f540a56cc38ff86fa5a866ab",
+        "api_fact_index": 39,
+        "judgment": "faithful_uncertainty_limited",
+        "source_physical_pages": [
+          33,
+          34
+        ],
+        "reason": "主营业务地区切片境内5262755159.26、境外含港澳台928588121.96元准确；unclear及地区名称防误为独立分部/公司整体，表头由33续34。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "3fe50714b145abe7be7009c59a49f247f96ea1ebec79880448d0cbd459acd0b1",
+            "name": "境内营业收入",
+            "raw_value": "5,262,755,159.26",
+            "value": "5262755159.26",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33,
+              34
+            ],
+            "reason": "境内营业收入=5,262,755,159.26，单位元，期间2025年度逐项核；主营业务地区切片境内5262755159.26、境外含港澳台928588121.96元准确；unclear及地区名称防误为独立分部/公司整体，表头由33续34。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "9e253bcd6f5c76c32d131812f8d8df3e50909ff2633879e4bc2cb4960d320bfb",
+            "name": "境外（含港澳台）营业收入",
+            "raw_value": "928,588,121.96",
+            "value": "928588121.96",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "unclear",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "faithful_uncertainty_limited",
+            "source_physical_pages": [
+              33,
+              34
+            ],
+            "reason": "境外（含港澳台）营业收入=928,588,121.96，单位元，期间2025年度逐项核；主营业务地区切片境内5262755159.26、境外含港澳台928588121.96元准确；unclear及地区名称防误为独立分部/公司整体，表头由33续34。",
+            "calculable_as_reported_scope": false,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "SM-N01",
+        "fact_sha256": "4a32c1103a13503c326a5927733d9c8ab2d7f3379b5cac49ae5bd4703215a2f7",
+        "api_fact_index": 40,
+        "judgment": "supported",
+        "source_physical_pages": [
+          33,
+          34
+        ],
+        "reason": "已列模式/地区及主营/总收入的结构概述，无独立新金额，去重不再加对象。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "4a32c1103a13503c326a5927733d9c8ab2d7f3379b5cac49ae5bd4703215a2f7"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "OI-01",
+        "fact_sha256": "5544c1bb06275d9f01b76a340d5ca2ac3106f3591e295a5168a788c01c6ae0dc",
+        "api_fact_index": 41,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17
+        ],
+        "reason": "雷霆自主、第三方联合、外部授权三运营路径和问道光宇授权、其他一般自主+联合原文完整支持。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "5544c1bb06275d9f01b76a340d5ca2ac3106f3591e295a5168a788c01c6ae0dc"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "OI-02",
+        "fact_sha256": "1336c5b8d6e273e4afd58c8027f92f1d31a77d90b8593b67e26f31271260042e",
+        "api_fact_index": 42,
+        "judgment": "supported",
+        "source_physical_pages": [
+          32,
+          33
+        ],
+        "reason": "研发费用887440582.08元、同比+17.13%和人数少薪酬减/奖金增两个原因跨32—33有据。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "8fb58532e3caa00c54b1ab842eeed54fd0ccc01fc9d7b6bc590050b8fa4e8c72",
+            "name": "研发费用",
+            "raw_value": "887,440,582.08",
+            "value": "887440582.08",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              32,
+              33
+            ],
+            "reason": "研发费用=887,440,582.08，单位元，期间2025年度逐项核；研发费用887440582.08元、同比+17.13%和人数少薪酬减/奖金增两个原因跨32—33有据。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "b0645cf309a23f9fbd2c2c574b555f96a6120534179beffcff1eef4bf34a0935",
+            "name": "研发费用同比",
+            "raw_value": "17.13",
+            "value": "17.13",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              32,
+              33
+            ],
+            "reason": "研发费用同比=17.13，单位%，期间2025年度逐项核；研发费用887440582.08元、同比+17.13%和人数少薪酬减/奖金增两个原因跨32—33有据。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "1336c5b8d6e273e4afd58c8027f92f1d31a77d90b8593b67e26f31271260042e"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "OI-N01",
+        "fact_sha256": "6f7081dc1ca911cf4fc2a6cf93c806c95e0b86617532cc7670e1f8ca928510e7",
+        "api_fact_index": 43,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17,
+          32
+        ],
+        "reason": "研发人员费用及外研分成、雷霆与第三方运营平台有据；自动收窄主要投入为涉及，内容仍有原文支持。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "CC-01",
+        "fact_sha256": "9bc367ea74d577a53de236daeea02a2848d2f043c55726ced3bd76a4c12ac99d",
+        "api_fact_index": 44,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16,
+          17,
+          22,
+          24
+        ],
+        "reason": "雷霆与第三方平台和Apple/华为/vivo/Google Play名单原文17；16期望全球用户，22/24有实际境外市场。首读不据为所有国家均覆盖；自动明确期望措辞保前瞻性。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": null
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "CC-N01",
+        "fact_sha256": "8beca9c35b05ec2bce003477037868a66423075c843bbf1b7bf512d61010ad08",
+        "api_fact_index": 45,
+        "judgment": "supported",
+        "source_physical_pages": [
+          22,
+          24,
+          25
+        ],
+        "reason": "杖剑5月29日大陆/7月15日港澳台日本、问剑1月2日大陆/11月27日港澳台韩国、九牧12月18日上线逐日逐地区相符。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "8beca9c35b05ec2bce003477037868a66423075c843bbf1b7bf512d61010ad08"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "CC-N02",
+        "fact_sha256": "a013692d599c8704df7606deb8321c181a46020c4185de0fee708904e1b83f63",
+        "api_fact_index": 46,
+        "judgment": "supported",
+        "source_physical_pages": [
+          26
+        ],
+        "reason": "储备表2026欧美上下半年、九牧港澳台未定和失落城堡2大陆2026均为拟计划且明示不确定性，未当2025已上线。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "a013692d599c8704df7606deb8321c181a46020c4185de0fee708904e1b83f63"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "OD-01",
+        "fact_sha256": "1ee9c9f4ee4e058f3975ab2a9b20b0586f157997b3ce2f866db210471f17f52d",
+        "api_fact_index": 47,
+        "judgment": "supported",
+        "source_physical_pages": [
+          32
+        ],
+        "reason": "销售费用2083132100.98元、同比+112.46%及所列五款新品发行投入原因逐项原文32支持。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "c3fe82e8d315ac56f21fe5913e16aac4abc893273e85e0d336eedbbe2ed32559",
+            "name": "销售费用",
+            "raw_value": "2,083,132,100.98",
+            "value": "2083132100.98",
+            "unit": "元",
+            "currency": "人民币",
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              32
+            ],
+            "reason": "销售费用=2,083,132,100.98，单位元，期间2025年度逐项核；销售费用2083132100.98元、同比+112.46%及所列五款新品发行投入原因逐项原文32支持。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "0f6da9fdbe54d84dfa7600a6c8af1b3944d4ecc2aab5836d2fdc9bbeb13c1e7e",
+            "name": "销售费用同比",
+            "raw_value": "112.46",
+            "value": "112.46",
+            "unit": "%",
+            "currency": null,
+            "period": "2025年度",
+            "subject_scope": "consolidated_group",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "judgment": "supported",
+            "source_physical_pages": [
+              32
+            ],
+            "reason": "销售费用同比=112.46，单位%，期间2025年度逐项核；销售费用2083132100.98元、同比+112.46%及所列五款新品发行投入原因逐项原文32支持。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "1ee9c9f4ee4e058f3975ab2a9b20b0586f157997b3ce2f866db210471f17f52d"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "OD-N01",
+        "fact_sha256": "00c756facdb2c3f553b723f2dfdc95e23bd4d1093b53f8eaed34a5771b9a3b87",
+        "api_fact_index": 48,
+        "judgment": "supported",
+        "source_physical_pages": [
+          32
+        ],
+        "reason": "原文收入增长四款增量+封神完整年和三款收入下降、外部分成减少成本变动均相符，不写所有游戏都增长。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "00c756facdb2c3f553b723f2dfdc95e23bd4d1093b53f8eaed34a5771b9a3b87"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "MC-01",
+        "fact_sha256": "138a6f4bc39aac4acfaa20a7024189210b6a2cf67a82cf22a52839071b415b88",
+        "api_fact_index": 49,
+        "judgment": "supported",
+        "source_physical_pages": [
+          25
+        ],
+        "reason": "九牧2025-12-18上线后三个月总流水超2亿元是原文25明确披露；period上线三个月保跨年区间，greater_than保超2，不等于2025全年或营业收入。",
+        "issue_positions": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "50336c460590d5831e3d81826050c1401644e6caaca7b9b54a717da1358560d3",
+            "name": "《九牧之野》上线三个月总流水",
+            "raw_value": "超2亿元",
+            "value": "2",
+            "unit": "亿元",
+            "currency": "人民币",
+            "period": "上线三个月",
+            "subject_scope": "business_segment",
+            "comparison_basis": null,
+            "qualifier": "greater_than",
+            "judgment": "supported",
+            "source_physical_pages": [
+              25
+            ],
+            "reason": "《九牧之野》上线三个月总流水=超2亿元，单位亿元，期间上线三个月逐项核；九牧2025-12-18上线后三个月总流水超2亿元是原文25明确披露；period上线三个月保跨年区间，greater_than保超2，不等于2025全年或营业收入。",
+            "calculable_as_reported_scope": true,
+            "issue_positions": []
+          }
+        ],
+        "reused_first_fact_sha256": "138a6f4bc39aac4acfaa20a7024189210b6a2cf67a82cf22a52839071b415b88"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "MC-N01",
+        "fact_sha256": "453f56798f883f078c9d2377bca686eee391014d4aab1aec33f51a20e66af282",
+        "api_fact_index": 50,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16,
+          20,
+          21,
+          25
+        ],
+        "reason": "四款2025上线由原文和表支持，与PS-N01对应产品/上线时间重复，排除重复对象。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "453f56798f883f078c9d2377bca686eee391014d4aab1aec33f51a20e66af282"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "SC-POS-01",
+        "fact_sha256": "c79fb5f721e567ac10a7c9fe7a3ad3791fdb147e308b1502de954dc7f13b32cf",
+        "api_fact_index": 51,
+        "judgment": "supported",
+        "source_physical_pages": [
+          16,
+          17
+        ],
+        "reason": "研发运营及自主/第三方发行推广定位由BS-01/OI-01已覆盖，不新增工业制造角色。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "c79fb5f721e567ac10a7c9fe7a3ad3791fdb147e308b1502de954dc7f13b32cf"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "SC-UP-01",
+        "fact_sha256": "ee1b9b71f29824b62c3fa4b37a0163462d2d0e50b7991180fe5e62ccd9030a16",
+        "api_fact_index": 52,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17,
+          32,
+          34
+        ],
+        "reason": "自研外研产品来源及第三方平台在17，外部研发分成成本在32/34，成本角色为原文经营关系，不造具名供应商交易。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "ee1b9b71f29824b62c3fa4b37a0163462d2d0e50b7991180fe5e62ccd9030a16"
+      },
+      {
+        "reading_work_id": "bp-work-52646215109c510cc2219472",
+        "reading_workpaper_sha256": "7a0523511affaed3d797b177ae6e5d46ed60272b28a967336543f2bfa0b57ba1",
+        "fact_id": "SC-DOWN-01",
+        "fact_sha256": "40353606f5c864e7fe258c27dfc767b5ad39c29d185daa434e3a4d5b57cd9506",
+        "api_fact_index": 53,
+        "judgment": "supported",
+        "source_physical_pages": [
+          17,
+          22,
+          24
+        ],
+        "reason": "玩家免费入后购道具及大陆港澳台日韩发行有源，但重复RM-01/CC-N01，无独立新经济断言。",
+        "issue_positions": [],
+        "metric_audits": [],
+        "reused_first_fact_sha256": "40353606f5c864e7fe258c27dfc767b5ad39c29d185daa434e3a4d5b57cd9506"
+      }
+    ],
+    "core_conditions": [
+      {
+        "id": "C1",
+        "score": 1,
+        "supporting_fact_ids": [
+          "BS-01",
+          "OI-01"
+        ],
+        "reason": "网络游戏研发商业运营主线成立，自研代理和产业投资是同一组合，未换成通用软件公司。"
+      },
+      {
+        "id": "C2",
+        "score": 1,
+        "supporting_fact_ids": [
+          "PS-N01",
+          "OI-01"
+        ],
+        "reason": "客户端/手机/小程序主产品及自研代理完整，主要新旧产品与三运营路径区分。"
+      },
+      {
+        "id": "C3",
+        "score": 1,
+        "supporting_fact_ids": [
+          "RM-01",
+          "OI-01",
+          "RM-02",
+          "RM-03",
+          "RM-04"
+        ],
+        "reason": "虚拟道具收费及自主雷霆、联合平台、外部授权变现解释实质齐全；模式enum限用不否定有据正文。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "summary": {
+      "visible_nonnull_fact_count": 27,
+      "facts_audited": 27,
+      "unique_semantic_object_count": 22,
+      "unique_objects_audited": 22,
+      "unique_object_judgments": {
+        "supported": 16,
+        "faithful_uncertainty_limited": 6
+      },
+      "unique_accuracy_fraction": "22/22",
+      "visible_metric_count": 31,
+      "metrics_audited": 31,
+      "metric_judgments": {
+        "faithful_uncertainty_limited": 22,
+        "supported": 9
+      },
+      "calculable_as_reported_scope_metric_count": 9,
+      "known_incorrect_visible_objects": 0,
+      "unassessed_visible_objects": 0
+    },
+    "semantic_deduplication": {
+      "excluded_duplicate_objects": [
+        {
+          "fact_id": "BS-N01",
+          "represented_by": "BS-01/OI-01"
+        },
+        {
+          "fact_id": "SM-N01",
+          "represented_by": "SM-01/SM-02/SM-03"
+        },
+        {
+          "fact_id": "MC-N01",
+          "represented_by": "PS-N01"
+        },
+        {
+          "fact_id": "SC-POS-01",
+          "represented_by": "BS-01/OI-01"
+        },
+        {
+          "fact_id": "SC-DOWN-01",
+          "represented_by": "RM-01/CC-N01"
+        }
+      ],
+      "partial_overlap_retained": [
+        "OI-N01外研/研发投入与OI-01运营机制不同，SC-UP另有外部来源和应用商店类别，交叉不整条删除。",
+        "PS-N01产品全表、CC-N01具体日及海外上线、CC-N02未来计划为不同时点断言。"
+      ]
+    },
+    "supplementary_audit": {
+      "target_per_company": 20,
+      "core_support_unique_objects": [
+        "BS-01",
+        "PS-N01",
+        "RM-01",
+        "OI-01",
+        "RM-02",
+        "RM-03",
+        "RM-04",
+        "SM-01",
+        "SM-02"
+      ],
+      "additional_risk_unique_objects": [
+        "PS-01",
+        "RM-05",
+        "SM-03",
+        "CC-N02",
+        "MC-01"
+      ],
+      "actual_pure_supplementary_unique_population": 8,
+      "pure_supplementary_fact_ids": [
+        "RM-N01",
+        "OI-02",
+        "OI-N01",
+        "CC-01",
+        "CC-N01",
+        "OD-01",
+        "OD-N01",
+        "SC-UP-01"
+      ],
+      "pure_supplementary_unique_audited": 8,
+      "coverage": "all"
+    },
+    "null_records_not_scored": [
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "BS-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "BS-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "PS-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "PS-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "RM-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "RM-02",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "RM-03",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "RM-04",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "RM-05",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "RM-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "SM-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "SM-02",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "SM-03",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "SM-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "OI-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "OI-02",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "OI-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "CC-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "CC-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "CC-N02",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "OD-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "OD-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "MC-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "MC-N01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "SC-POS-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "SC-UP-01",
+        "state": "superseded"
+      },
+      {
+        "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+        "fact_id": "SC-DOWN-01",
+        "state": "superseded"
+      }
+    ],
+    "known_issues": []
+  },
+  "actual_risks_and_negative_cases": [
+    {
+      "risk": "其他收入无据称非正常经营",
+      "result_first": "failed",
+      "result_automatic": "passed_after_model_repair",
+      "fact_ids": [
+        "RM-05"
+      ],
+      "physical_pages": [
+        18,
+        33
+      ],
+      "reason": "首读5指标数值正确但限定理由错误仍记对象incorrect；自动明示主营表其他、构成未知，不用unclear洗原错误。"
+    },
+    {
+      "risk": "运营模式/地区枚举与业务分部混用",
+      "result": "source_supported_with_narrow_limits",
+      "fact_ids": [
+        "RM-02",
+        "RM-03",
+        "RM-04",
+        "SM-03"
+      ],
+      "physical_pages": [
+        17,
+        33,
+        34
+      ],
+      "reason": "完整科目已明运营模式/地区，首读不据单个business_segment判错；自动unclear保真支持，标准化计算覆盖单列。"
+    },
+    {
+      "risk": "目前/三个月跨期流水或未来计划当2025已实现营业收入",
+      "result": "passed_as_delivered",
+      "fact_ids": [
+        "MC-01",
+        "CC-N02",
+        "CC-N01"
+      ],
+      "physical_pages": [
+        22,
+        24,
+        25,
+        26
+      ],
+      "reason": "三个月、超2和计划时点全保，MC-01不是年度收入；未来区域未称上线。"
+    },
+    {
+      "risk": "艺忛平台股权关系",
+      "result": "passed_with_original_pdf_relation",
+      "fact_ids": [
+        "PS-01"
+      ],
+      "physical_pages": [
+        5,
+        27,
+        215
+      ],
+      "reason": "页5明确全资子公司、215列100%，首读named_subsidiary未真实错置；自动只是因局部供源未确认而保守限用。"
+    },
+    {
+      "risk": "成本/收入、同比/%/百分点及总额/主营额错位",
+      "result": "passed_for_reported_values",
+      "fact_ids": [
+        "RM-02",
+        "RM-03",
+        "RM-04",
+        "RM-05",
+        "SM-01",
+        "SM-02"
+      ],
+      "physical_pages": [
+        32,
+        33,
+        34
+      ],
+      "reason": "逐指标核各金额正负方向和币种；百分点value=null保真，未当计算覆盖。RM-05另计其错误限定并保首读失败。"
+    }
+  ],
+  "source_scope_limits": [
+    "复用冻结16—21/32—34；仅为实际新输出定向核22/24—27及艺忛关系5/215，不改参考/分母。",
+    "首读27事实/32指标、自动27事实/31指标分列；自动PS-01撤出203款指标但正文保留，不算完整可计算覆盖。",
+    "未读整报告，原厂商/平台费用和每款流水不要求补满；主A另作全组裁决。"
+  ],
+  "no_raw_api_source_code_or_budget_writes": true,
+  "new_model_calls": 0,
+  "network_calls": 0
+}

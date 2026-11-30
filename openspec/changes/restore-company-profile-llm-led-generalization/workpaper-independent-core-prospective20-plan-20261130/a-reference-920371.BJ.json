@@ -1,0 +1,147 @@
+{
+  "task": "6.GF",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "920371.BJ",
+  "document_version": "d8c9df52462c24cc613eaf95918a3a7dd64b645904279e7702771d0370584dcb",
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/d8/d8c9df52462c24cc613eaf95918a3a7dd64b645904279e7702771d0370584dcb.pdf",
+  "pdf_sha256": "d8c9df52462c24cc613eaf95918a3a7dd64b645904279e7702771d0370584dcb",
+  "report": {
+    "source": "cninfo",
+    "source_announcement_id": "1225191737",
+    "published_at": "2026-04-23T16:00:00+00:00",
+    "report_period": "2025-12-31",
+    "content_hash": "d8c9df52462c24cc613eaf95918a3a7dd64b645904279e7702771d0370584dcb"
+  },
+  "source_sections_and_physical_pages": [
+    {
+      "section": "目录、第四节一业务概要/产品用途和销售方式",
+      "physical_pages": [
+        3,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "section": "第四节二经营回顾/项目与收入构成",
+      "physical_pages": [
+        15,
+        16,
+        21,
+        22
+      ]
+    }
+  ],
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么？",
+      "expected_source_answer": "专业蛋制品研发、生产与销售商，对鸡蛋进行深加工，面向食品加工和餐饮等客户，不是只做鲜蛋养殖销售或纯品牌代理。",
+      "physical_pages": [
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品服务与实质主板块是什么？",
+      "expected_source_answer": "蛋液（蛋白/黄/全蛋及功能混合液）、蛋粉及预制蛋品三主类，另有非笼养蛋、即饮蛋白饮品、溶菌酶等其他产品；用于烘焙、肉制品、调味/餐饮食品再加工等。全部细分配方和小额其他品种不要求穷尽。",
+      "physical_pages": [
+        12,
+        13,
+        14,
+        22
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "主要如何变现、承担何种经营角色？",
+      "expected_source_answer": "以直接销售开拓业务，主要收入来自各类蛋制品销售，蛋液及蛋粉为收入主类；围绕工业/餐饮/电商/零售渠道经营，原料鸡蛋价格影响毛利，但不能据此推定无源采购比例。鲜鸡蛋材料销售与仓租只是其他业务，小额不拒基本画像。",
+      "physical_pages": [
+        14,
+        15,
+        21,
+        22
+      ]
+    }
+  ],
+  "important_numbers": [
+    {
+      "metric": "营业收入",
+      "source_value": "905,219,834.31",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        22
+      ]
+    },
+    {
+      "metric": "主营业务收入",
+      "source_value": "901,171,064.00",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        21
+      ]
+    },
+    {
+      "metric": "蛋液收入",
+      "source_value": "695,317,748.03",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        21
+      ],
+      "qualification": "占76.81%（物理22）"
+    },
+    {
+      "metric": "蛋粉收入",
+      "source_value": "153,858,259.89",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        21
+      ],
+      "qualification": "占17.00%"
+    },
+    {
+      "metric": "预制品收入",
+      "source_value": "39,775,709.45",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        21
+      ],
+      "qualification": "占4.39%"
+    },
+    {
+      "metric": "其他产品收入",
+      "source_value": "12,219,346.63",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        21
+      ],
+      "qualification": "与其他业务4048770.31元不同"
+    }
+  ],
+  "qualifications": [
+    "北交所有效代码920371，非预选建议920018；公司产品“其他”和其他业务不混。",
+    "报告期归母利润增89.79%不冒充营收增长；营收同比下降0.13%。原料鸡蛋价格下行是原文解释，不推全部成本弹性。",
+    "预制品虽低于5%仍原文明示主要产品；款式细目和供应链可选。未核全152页。"
+  ],
+  "basis": {
+    "method": "A independently read original PDF TOC, business/operating-mode and concentrated revenue tables using pypdf; no candidate/model answers",
+    "reference_before_candidate": true,
+    "three_questions_each_one_condition": true,
+    "important_supplements_not_all_required": true
+  },
+  "reference_sent_to_model": false
+}

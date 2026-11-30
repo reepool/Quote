@@ -1,0 +1,4077 @@
+{
+  "schema_version": "independent_original_source_audit.v1",
+  "instrument_id": "600820.SH",
+  "auditor_role": "A_independent_original_pdf_source_auditor",
+  "status": "first_and_automatic_independently_audited",
+  "reference": {
+    "file": "a-reference-600820.SH.json",
+    "sha256": "8f1629d24cfdd8fecaac6dc8d4b40bad2190399a05ddfe002fffc6d45f046153",
+    "frozen_conditions": 3,
+    "modified": false
+  },
+  "source_pdf": {
+    "path": "/home/python/Quote/data/filings/announcements/blobs/b2/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc.pdf",
+    "sha256": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+    "physical_pages_re_read_this_audit": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      16,
+      17
+    ]
+  },
+  "hash_method": "fact/metric/evidence hash = sha256(JSON UTF-8 ensure_ascii=false, sort_keys=true, separators=(',',':')); file hashes = exact original bytes.",
+  "scoring_policy": "C1/C2/C3各0或1，按实质主要板块和赚钱角色；合同政策、城市项目、小额子类不逐项设门槛。参考与原分母不变；首读只作诊断，不代替自动层正式成绩。",
+  "first": {
+    "status": "audited_all_nonnull_visible_objects",
+    "api_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600820.SH/run/first-api.json",
+    "api_sha256": "47b5bc6380c7678977e2cd817cb85bd7ea6a966f8beba4e88b17079e8f549642",
+    "raw_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/raw20/company_profile_common_core.v1/bp-work-3a8c07e85a6d191334361b73.json",
+    "raw_sha256_at_audit": "9dc3e46995996350eeea14fcced059d382c1cc16f1c72379e7d227ae289a460e",
+    "work_id": "bp-work-3a8c07e85a6d191334361b73",
+    "workpaper_sha256_from_api": "301dc47fe8d066489759cf77a5908bbd0c8c6dd13e1a5e4f569e3f80f5f2172a",
+    "report": {
+      "instrument_id": "600820.SH",
+      "report_id": "asset_a1448813733381029a5d57d5207de522",
+      "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "receipts": [
+      {
+        "request_id": "bp-work-3a8c07e85a6d191334361b73:workpaper:sections",
+        "purpose": "select_profile_sections",
+        "request_hash": "5811d01a41d1e1ddae47bc56b9688f3dcdc29c055f7e99631fcdd476f88ff057",
+        "response_hash": "a167d2e39a020de166aa8576becf976266856493c7efb17debe72983153cff98",
+        "model": "deepseek-flash",
+        "source_label": "deepseek:deepseek-flash",
+        "reasoning_effort": "high",
+        "usage": {
+          "input_tokens": 24921,
+          "output_tokens": 4724,
+          "total_tokens": 29645
+        },
+        "contract_status": "accepted"
+      },
+      {
+        "request_id": "bp-work-3a8c07e85a6d191334361b73:workpaper:extract",
+        "purpose": "extract_profile_workpaper",
+        "request_hash": "d39c8145a6b248c614731471c8bad9f6827b17618b77552e3b82ba7cd1eb779f",
+        "response_hash": "65cd46b617e6cb2c52b389477bbf419c14a0b19c67483eb5872e870281a6c322",
+        "model": "deepseek-flash",
+        "source_label": "deepseek:deepseek-flash",
+        "reasoning_effort": "high",
+        "usage": {
+          "input_tokens": 13885,
+          "output_tokens": 28040,
+          "total_tokens": 41925
+        },
+        "contract_status": "accepted"
+      }
+    ],
+    "evidence_bindings": [
+      {
+        "evidence_id": "source-0001",
+        "physical_pages": [
+          9
+        ],
+        "sha256": "585cad5d05f939bd8322b6da7cd7635b4a4447eb18fffc75dfefeb0c3e7502bf",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0002",
+        "physical_pages": [
+          9
+        ],
+        "sha256": "ae70d7b8462eaac5b42e47d96e35692a951888ff8eaa610a0a8d8454271529c8",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0003",
+        "physical_pages": [
+          10
+        ],
+        "sha256": "d7fd55d99fdfe978733ae30da92a67e14fad7f568428ad27336475db8fe8e03e",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0004",
+        "physical_pages": [
+          10
+        ],
+        "sha256": "76925f318f6e98df0191e9d49c929ef11a5eb4e94e6c0e4ae6b4f77dd44fba3a",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0005",
+        "physical_pages": [
+          11
+        ],
+        "sha256": "760cd74a5dba646cc58359e9eb4b5f533e6e478cf631db0c405b57f188479140",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0006",
+        "physical_pages": [
+          12
+        ],
+        "sha256": "5df13e702d1b4e78b656633b4791a7c0e482d8257b9b54af84f4a1fc679fa867",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0007",
+        "physical_pages": [
+          12
+        ],
+        "sha256": "3f79867ac902e8a1d6b4338856402ca46a20bdb6ef0b2b93b70d7c043c636e6e",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0008",
+        "physical_pages": [
+          12
+        ],
+        "sha256": "31cfc022416166a706b53adc2441355a225cc9da6097b6dbd37fc20a468325e1",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0009",
+        "physical_pages": [
+          13
+        ],
+        "sha256": "b88c82a9d9ef9e4ab95857b5f0a606cd9a0a770d01065703f4c0954a5d9bff39",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0010",
+        "physical_pages": [
+          14
+        ],
+        "sha256": "cac1b61b6ec0d9329e1edfb75965ed6cad7d57b01efaabf90503b356a14c7be9",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0011",
+        "physical_pages": [
+          15
+        ],
+        "sha256": "5cba4540dea62c54c8ea118c2ce8dd89721440fc3079a7f85dcc7f31285d06fc",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0012",
+        "physical_pages": [
+          16
+        ],
+        "sha256": "f36aeea5aed1fd948fcbccf11e55cbe520c391ef708c09ee7ead487c987c5b5e",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0013",
+        "physical_pages": [
+          17
+        ],
+        "sha256": "3db6241f2c43bbadc034efe76ec2681d6c473bf32dac67aeceb5473dcca5833c",
+        "source_span_count": 1
+      },
+      {
+        "evidence_id": "source-0014",
+        "physical_pages": [
+          17
+        ],
+        "sha256": "f125fc9567d8ba3b40ff952920b04c7a680899d6bfbcad0b664d915fa2f23e36",
+        "source_span_count": 1
+      }
+    ],
+    "population": {
+      "main_facts": 23,
+      "supply_chain_facts": 3,
+      "visible_nonnull_fact_instances": 26,
+      "metrics": 25,
+      "audited_fact_instances": 26,
+      "audited_metrics": 25,
+      "unassessed_fact_instances": 0,
+      "unassessed_metrics": 0
+    },
+    "fact_audits": [
+      {
+        "api_index": 0,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "BS-01",
+        "fact_sha256": "418b618ebb1f1f936b07206f3a27db4e3584a2ffdeb0a1b01755d078e8e68926",
+        "element": "business_structure",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          9,
+          11
+        ],
+        "reason": "业务总述及六类业务展开直接支持；产业基金与新兴业务为涉足，不擅自量化为收入。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "BS-01",
+          "text": "公司业务板块包括基础设施建设（工程施工、工程设计）、基建投资、城市运营维保及城市公共空间物业管理、数字信息、盾构设备制造、融资租赁和保理等，并涉足产业基金、智慧城市、智能交通、低空经济等新兴业务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "core_support"
+      },
+      {
+        "api_index": 1,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "BS-N01",
+        "fact_sha256": "f633e7ec0046b2a5a63cc0ed110ad22aedbddc4b3642a1eef51992fdeb8a182e",
+        "element": "business_structure",
+        "api_state": "pending",
+        "verdict": "incorrect",
+        "physical_pages": [
+          9,
+          10,
+          11
+        ],
+        "reason": "p11仅轻资产运营由城市运营集团、城盾隧安、瑞锦诚三家主要负责，另有PPP重资产运营。首读将城市运营整体主要经营者列为这三家，扩大了原文经营主体适用范围。其余板块对应关系有据；未写‘主要’或简称本身不按排他性错判，但该重／轻资产范围错置是实质错误。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "BS-N01",
+          "text": "基础设施建设业务包括工程施工和工程设计两个子板块；工程设计咨询主要通过城建设计集团和上能院开展；基建投资主要由上海隧道、上海基建、城建投资、市政集团等子公司开展；城市运营主要由上海城建城市运营(集团)、城盾隧安、上海瑞锦诚物业开展，数字信息由上海城建数字产业集团开展，盾构装备由上海城建隧道装备负责，融资租赁由上海元晟融资租赁开展，保理由上海晟元商业保理开展。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0004",
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "core_support"
+      },
+      {
+        "api_index": 2,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "PS-01",
+        "fact_sha256": "c4bcb23a184480ddb0f16caed7d3a654d244e97f1381b65a3faebefbf70f7c27",
+        "element": "products_services",
+        "api_state": "limited",
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          9
+        ],
+        "reason": "32项为已承建累计项目，约1053公里保留近似与累计限定；不解释为2025新增里程或精确1053。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "PS-01",
+          "text": "截至报告期末，公司已承建14米以上超大直径隧道工程项目32项；轨道交通方面累计推进里程约1053公里。",
+          "subject_scope": "consolidated_group",
+          "period": "截至报告期末",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [
+            {
+              "name": "14米以上超大直径隧道工程项目数",
+              "raw_value": "32",
+              "value": "32",
+              "unit": "项",
+              "source_unit": "项",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "截至报告期末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "轨道交通累计推进里程",
+              "raw_value": "约1053",
+              "value": "1053",
+              "unit": "公里",
+              "source_unit": "公里",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "截至报告期末",
+              "comparison_basis": null,
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "cfcdf6b0e6cd72bb0f667bdc8aa2d3f1c80444f006aa1069fe5755e034490ebf",
+            "verdict": "supported",
+            "physical_pages": [
+              9
+            ],
+            "reason": "32项、项、累计至报告期末，集团报告默认口径正确。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "69b5790d193d9a3df6bf41c0716e9b08d73c0a9ffbb43d667bc82239aa6a9534",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              9
+            ],
+            "reason": "原文‘约1053公里’，raw_value与approximate保留；value=1053仅近似代表值，不能精确计算。"
+          }
+        ],
+        "counting_partition": "pure_supplementary"
+      },
+      {
+        "api_index": 3,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "PS-02",
+        "fact_sha256": "45c77082a723292a4abac4ecabb4439c2c976ec6164db1511653c4513ee87ead",
+        "element": "products_services",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          11
+        ],
+        "reason": "原文为具名全资子公司每年40台／6台的生产制造能力，正文保留‘具有……能力’；完整断言不是2025实际产量。metric独立使用须继承此能力口径。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "PS-02",
+          "text": "公司盾构设备业务由全资子公司上海城建隧道装备有限公司负责，具有年产量Φ8米以下盾构40台、Φ10米～Φ16米大盾构6台的生产制造能力。",
+          "subject_scope": "named_subsidiary",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "Φ8米以下盾构年产量",
+              "raw_value": "40",
+              "value": "40",
+              "unit": "台",
+              "source_unit": "台",
+              "currency": null,
+              "subject_scope": "named_subsidiary",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "Φ10米～Φ16米大盾构年产量",
+              "raw_value": "6",
+              "value": "6",
+              "unit": "台",
+              "source_unit": "台",
+              "currency": null,
+              "subject_scope": "named_subsidiary",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "39d4a1b2b654782424f0d04d921d966b954755d3329f5fff762ed7647ce5abe0",
+            "verdict": "supported",
+            "physical_pages": [
+              11
+            ],
+            "reason": "40台对应上海城建隧道装备Φ8米以下盾构年度制造能力；须随正文‘能力’读取，非实际产出。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "f6f75ad92d62294bb45165fa3f2247d2108f00f8cd55161106fb2dcebd7564d2",
+            "verdict": "supported",
+            "physical_pages": [
+              11
+            ],
+            "reason": "6台对应同具名子公司Φ10米～Φ16米大盾构年度制造能力；非2025实际产量。"
+          }
+        ],
+        "counting_partition": "high_risk"
+      },
+      {
+        "api_index": 4,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "PS-N01",
+        "fact_sha256": "c1139f75ac8ef7c6d27eb00565006b4bedd02a2c3a4723f94dc0993075f16514",
+        "element": "products_services",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          9,
+          10,
+          11
+        ],
+        "reason": "施工、设计、维保物业、数字软硬件、盾构用途和租赁保理服务均有原文；业务角色和具名设计单位分工正确。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "PS-N01",
+          "text": "公司工程施工覆盖隧道、轨道交通、水务、能源、地下空间、高速公路、铁路、道路、桥梁和房屋建筑等；工程设计咨询覆盖城市轨道交通、隧道、市政工程、燃气管网、加氢站、天然气储气站、地下管廊、人防设计等，城建设计集团拓展城市更新、低空经济、车联网、无人驾驶、城市生命线、数据治理、智慧水务等，上能院拓展储能、光伏、风能、节能环保、智慧管网、碳中和、能源咨询、资源再利用、深海经济、ESG等；城市运营提供设施维保、应急保障、智慧管养、隧道及轨道交通应急抢险、安全运维管养和物业服务；数字信息提供基于CIM的数字化解决方案、软硬件产品和系统集成；盾构产品用于大型越江公路隧道、轨道交通、人行通道、综合管廊等工程；融资租赁和保理围绕产业链上下游提供金融服务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0003",
+            "source-0004",
+            "source-0005",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "core_support"
+      },
+      {
+        "api_index": 5,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "RM-01",
+        "fact_sha256": "7b19cc98b049ad10f931ac168af5c7cfef762348afe102f5f7a8070215f4c2bd",
+        "element": "revenue_model",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          12,
+          16
+        ],
+        "reason": "承包、设计、PPP/BOT投资运营角色在本报告有据；原文p12为行业模式叙述，未据此断言公司每个项目均含设计采购。BOT具体依据p11，API所列source-0007/0008/0012未覆盖这一词，列为引文完整性提示，不伪称所列片段全部支持。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "RM-01",
+          "text": "工程施工及设计业务主要采用工程总承包、施工总承包、专业承包等经营模式；基建投资业务主要以PPP、BOT等方式参与国内城市基础设施建设投资和运营，对应形成工程施工、设计、投资运营等收入来源。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008",
+            "source-0012"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "core_support"
+      },
+      {
+        "api_index": 6,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "RM-N01",
+        "fact_sha256": "3a3f1d3d3779472ae5fb0d3a8e48204f65673d1c73a5dbba476263e1da6f6b5f",
+        "element": "revenue_model",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          12,
+          16
+        ],
+        "reason": "以销定产投标、三类租赁、正反保理、数字项目／产品／运营及其收入角色有据；不是将租赁保理视为货品贸易。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "RM-N01",
+          "text": "盾构制造以销定产，通过投标获取订单并按生产量采购材料、安排生产；融资租赁提供直接租赁、售后回租和经营性租赁，保理提供正向和反向（供应链）保理；数字信息业务采用合同项目、通用产品和运营模式，对应形成设备销售、租赁及保理服务、数字项目等收入来源。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0008",
+            "source-0012"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "core_support"
+      },
+      {
+        "api_index": 7,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "SM-01",
+        "fact_sha256": "084ab2375d901680cfe84831f28b35f13367ed024d5d85c4bde56b352fbfabd5",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          16
+        ],
+        "reason": "本期公司营业收入元／人民币／2025列正确，与分行业构成区别保留。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-01",
+          "text": "2025年公司营业收入为57,927,229,927.95元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入",
+              "raw_value": "57,927,229,927.95",
+              "value": "57927229927.95",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "0fb018a5d9697e3fc2ca4a65f3a35f0ccaf120c25e8258ad1b6b66b611b6bcf9",
+            "verdict": "supported",
+            "physical_pages": [
+              16
+            ],
+            "reason": "57,927,229,927.95元，人民币，公司2025营业收入；规范化小数与原值等价。"
+          }
+        ],
+        "counting_partition": "high_risk"
+      },
+      {
+        "api_index": 8,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "SM-02",
+        "fact_sha256": "03bcd2f9e3c2c498bd47f8861af37832b452f943c95d28d790ca32641f3dae7c",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025施工业收入及79.23原表年度占比准确，metric分母为分行业营业收入，未写成集团总营收占比。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-02",
+          "text": "2025年施工业营业收入为45,618,057,289.39元，年度占比79.23%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "施工业营业收入",
+              "raw_value": "45,618,057,289.39",
+              "value": "45618057289.39",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "施工业年度占比",
+              "raw_value": "79.23",
+              "value": "79.23",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "5733449a5c9f9fe8496beb1ec55887ecede8f14e165b0dd358fa306fb3e4da7c",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "45,618,057,289.39元，施工业2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "3ac046b40e8a12528b975e0f9ddb19703dbc1f990525cee8f6fc8c242a07354c",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "79.23%，2025分行业表年度占比，非集团全部营业收入分母。"
+          }
+        ],
+        "counting_partition": "high_risk"
+      },
+      {
+        "api_index": 9,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "SM-03",
+        "fact_sha256": "5978270d7e380fa2fd4fdcfe469fecb8b72570b62e80d94ba94bb92711d40a75",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025设计服务收入及4.11原表年度占比准确，分行业统计行非集团总额。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-03",
+          "text": "2025年设计服务营业收入为2,364,430,477.83元，年度占比4.11%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "设计服务营业收入",
+              "raw_value": "2,364,430,477.83",
+              "value": "2364430477.83",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "设计服务年度占比",
+              "raw_value": "4.11",
+              "value": "4.11",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "b02c65e897722d63aa14929d1dd2a11b34d5960d15945183cc7588b91438e53a",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "2,364,430,477.83元，设计服务2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "be7b1ed3c075db7852ec654c48429794ae7833ad8ca6f20cb68c20ed700d5364",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "4.11%，2025分行业表年度占比。"
+          }
+        ],
+        "counting_partition": "high_risk"
+      },
+      {
+        "api_index": 10,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "SM-04",
+        "fact_sha256": "da9cab157354a128d8863cfe621494d3e6808ad10fcb0178a9e0b0ae754b457a",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025基础设施运营收入及8.64原表占比准确，未与投资业务收入相混。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-04",
+          "text": "2025年基础设施运营业务营业收入为4,975,599,463.13元，年度占比8.64%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "基础设施运营业务营业收入",
+              "raw_value": "4,975,599,463.13",
+              "value": "4975599463.13",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "基础设施运营业务年度占比",
+              "raw_value": "8.64",
+              "value": "8.64",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "96fd9b8f92ef9633b82c6a93e1de2c218f6a8818e51832b5c7f2d0cf29706520",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "4,975,599,463.13元，基础设施运营业务2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "643680ce6f229484aa33119cfdfa2bd87a97b9d91965a76a8d5f2d2940e2d19a",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "8.64%，2025分行业表年度占比。"
+          }
+        ],
+        "counting_partition": "high_risk"
+      },
+      {
+        "api_index": 11,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "SM-05",
+        "fact_sha256": "e9a36e072ca4efd02a137ee0340b0f21d0d516c9e72ea74d62e3b00078cb6363",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025机械加工及制造收入及0.48原表占比准确，未借成本或上年列。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-05",
+          "text": "2025年机械加工及制造营业收入为276,698,859.48元，年度占比0.48%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "机械加工及制造营业收入",
+              "raw_value": "276,698,859.48",
+              "value": "276698859.48",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "机械加工及制造年度占比",
+              "raw_value": "0.48",
+              "value": "0.48",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "3f7e770524461e1ae424a5a50fb92399a80d04644934bca5272e316a264519a4",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "276,698,859.48元，机械加工及制造2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ddcdc7abc4554ad88b38f0cb1e55ceaff947456e0a9cd2398b9643dbad5809db",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "0.48%，2025分行业表年度占比。"
+          }
+        ],
+        "counting_partition": "high_risk"
+      },
+      {
+        "api_index": 12,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "SM-06",
+        "fact_sha256": "a21e5c984884ff97f9495b47dd14f9b7e6d499231db0126f8d810089f450e754",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025融资租赁收入及1.18原表占比准确；未从表列零营业成本推零融资成本。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-06",
+          "text": "2025年融资租赁营业收入为680,192,841.49元，年度占比1.18%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "融资租赁营业收入",
+              "raw_value": "680,192,841.49",
+              "value": "680192841.49",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "融资租赁年度占比",
+              "raw_value": "1.18",
+              "value": "1.18",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "60637a10cb581c8d68ba9a5e4d9c8b7dd788c05d0a161f575ecd175ec2ab6f06",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "680,192,841.49元，融资租赁2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "66b8e0350eee917fa7416ddbb632623d814fc8231cac8f1a24a0b4c41575e5c5",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "1.18%，2025分行业表年度占比。"
+          }
+        ],
+        "counting_partition": "high_risk"
+      },
+      {
+        "api_index": 13,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "SM-07",
+        "fact_sha256": "a4fe9604d30acb772d1ced0e5e12ae78e8f6da43b889c9f6b51c4db65a9140a8",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025投资业务收入及4.61原表占比准确，不当投资收益净额或集团总额。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-07",
+          "text": "2025年投资业务营业收入为2,653,585,518.63元，年度占比4.61%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "投资业务营业收入",
+              "raw_value": "2,653,585,518.63",
+              "value": "2653585518.63",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "投资业务年度占比",
+              "raw_value": "4.61",
+              "value": "4.61",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "1b2d7ddc99ac14deee2259556692d2d1b88b2f9e3a490f3e1b5472002f1d2fc4",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "2,653,585,518.63元，投资业务2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "b3730068dab6141731fbb89bdf7f0a97fcf4e869ee56cb9ad80ee4d08dfd8b7d",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "4.61%，2025分行业表年度占比。"
+          }
+        ],
+        "counting_partition": "high_risk"
+      },
+      {
+        "api_index": 14,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "SM-08",
+        "fact_sha256": "273163db14f0ff858c5b60d465b163a4717ad024c5ec0e3102111144e2d6ba1a",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025数字信息收入及1.65原表占比准确，未混同期或其他板块。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-08",
+          "text": "2025年数字信息营业收入为949,396,856.81元，年度占比1.65%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "数字信息营业收入",
+              "raw_value": "949,396,856.81",
+              "value": "949396856.81",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "数字信息年度占比",
+              "raw_value": "1.65",
+              "value": "1.65",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "8e9a1e4d3749edb87a51635f1098d61c0394ea3f9b01d0b55358bc14565c47c6",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "949,396,856.81元，数字信息2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "7e53a6a33653957072d6c0527b1b7cf02e1e766007a70095d203e383f76a6f7b",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "1.65%，2025分行业表年度占比。"
+          }
+        ],
+        "counting_partition": "high_risk"
+      },
+      {
+        "api_index": 15,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "SM-N01",
+        "fact_sha256": "0cbe2e326e0a58c0594bf53bad61c14188d791318c886db22a2844a63a77de63",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          16
+        ],
+        "reason": "施工为主、其他各细分业务相对小有原文；‘其他收入来源’为普通语言非新增会计科目，未将其相加为集团收入。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-N01",
+          "text": "施工业务是公司收入主要来源；设计服务、基础设施运营、投资业务和数字信息等构成其他收入来源，机械加工及制造、融资租赁等占比较小；其他业务为收入占比较小的类别。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "pure_supplementary"
+      },
+      {
+        "api_index": 16,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "OI-01",
+        "fact_sha256": "def268ca5e166dcf78d2a6e5fee51f82b7fec3202be50704439bc295ffd20ccc",
+        "element": "operations_and_inputs",
+        "api_state": "limited",
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          11
+        ],
+        "reason": "58项为近年来已建、在建及运营的BT/BOT/PPP项目累计口径，原文和metric期间／限制均保留，非本年新建或全部在营项目。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "OI-01",
+          "text": "公司主要通过子公司上海隧道、上海基建、城建投资、市政集团等开展PPP、BOT等基建投资和运营；近年来已建、在建和运营的大中型项目（含BT、BOT、PPP模式）58项。",
+          "subject_scope": "consolidated_group",
+          "period": "近年来（截至报告期末）",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "大中型基建项目数",
+              "raw_value": "58",
+              "value": "58",
+              "unit": "项",
+              "source_unit": "项",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "近年来（截至报告期末）",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": "项目数为近年来已建、在建和运营累计口径。"
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2c44b51de4dadaacd6d33e878eda70703405b3f721110735c344e9617de04de1",
+            "verdict": "supported",
+            "physical_pages": [
+              11
+            ],
+            "reason": "58项，近年来已建／在建／在营累计项目；period及uncertainty_reason明确保留，不当2025新增项目。"
+          }
+        ],
+        "counting_partition": "pure_supplementary"
+      },
+      {
+        "api_index": 17,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "OI-N01",
+        "fact_sha256": "f5524f4f24042cae3c43019131c1e918523808cda662a01c5c395c45ebc13018",
+        "element": "operations_and_inputs",
+        "api_state": "pending",
+        "verdict": "incorrect",
+        "physical_pages": [
+          10,
+          12
+        ],
+        "reason": "第一分句把‘工程施工总承包’赋予勘察设计、采购、施工、管理全环节；p12明确全环节属于‘工程总承包’，‘施工总承包’仅负责施工，设计采购由业主负责。这是实际责任边界错置。其余盾构采购、资质内容有据，但复合对象存在错误不能整体计正确。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "OI-N01",
+          "text": "工程施工总承包模式下，勘察设计、原材料采购、施工和项目管理等环节由总承包商统筹，总承包商可将部分内容分包给有资质的分包商；盾构制造按设备生产量采购相关材料并安排生产；公司主要资质覆盖市政公用工程、公路工程施工总承包特级以及工程设计综合甲级等现有业务范围。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004",
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "high_risk"
+      },
+      {
+        "api_index": 18,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "CC-N01",
+        "fact_sha256": "9949acfb4dbeafdd4eb9e42dbfd24cb7a6b8452aae4ed89ee1247586841aff0c",
+        "element": "customers_channels_markets",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          12,
+          14
+        ],
+        "reason": "项目地区、业主委托、盾构投标及租赁保理客户群均有据；集团作为这些业务关系的汇总叙述主体成立。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "CC-N01",
+          "text": "公司施工项目分布于上海、长三角、中原区域、粤港澳大湾区和新加坡等市场；工程施工合同中的业主为项目委托方，盾构设备通过向目标客户投标销售，融资租赁和保理客户包括公司产业链上下游及体系内基建企业。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0007",
+            "source-0008",
+            "source-0010"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "pure_supplementary"
+      },
+      {
+        "api_index": 19,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "OD-01",
+        "fact_sha256": "14cc34f0c176b4b9f552ff3832d3513b873fca5c0318c3358da4eb6dccbb1102",
+        "element": "operating_drivers",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          16
+        ],
+        "reason": "营收-15.82%、成本-17.58%及其原因均对应本期／上年比较和原文解释。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "OD-01",
+          "text": "2025年公司营业收入同比下降15.82%，主要原因是施工业务收入下降；营业成本同比下降17.58%，随主营业务收入下降而下降。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入同比变动",
+              "raw_value": "-15.82",
+              "value": "-15.82",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "营业成本同比变动",
+              "raw_value": "-17.58",
+              "value": "-17.58",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "7aa15d299ce9d74fdd85153603308e117bfe83f6f38f0eaa2497bd94cbc812bf",
+            "verdict": "supported",
+            "physical_pages": [
+              16
+            ],
+            "reason": "-15.82%为营业收入同比，2025对上年同期。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "9a927f26bd428cd48782cde2ed86e0af691ccf6b605dcbe2d5d805e539be1c6b",
+            "verdict": "supported",
+            "physical_pages": [
+              16
+            ],
+            "reason": "-17.58%为营业成本同比，非收入变动或百分点。"
+          }
+        ],
+        "counting_partition": "pure_supplementary"
+      },
+      {
+        "api_index": 20,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "OD-N01",
+        "fact_sha256": "3e986187ce613a0a33b0d6c5b8eebe55edbfd0f93d14160118878d7c39e3a134",
+        "element": "operating_drivers",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          14
+        ],
+        "reason": "重大工程、新兴产业、规范管理及行业竞争压力原文支持，未把宏观GDP等行业数据记为公司规模。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "OD-N01",
+          "text": "公司围绕重大工程、新兴产业和规范管理推进经营；传统基建增速趋缓、房地产业持续低迷、行业竞争加剧，对经营形成压力。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "pure_supplementary"
+      },
+      {
+        "api_index": 21,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "MC-01",
+        "fact_sha256": "f747746b1d558d4a4a5d52f6bda68c8250ecd27a3c630c250367a361b3bc49ea",
+        "element": "material_changes",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          16
+        ],
+        "reason": "三类现金流同比方向、百分比及原因逐一与本期／同期列核对一致，未将负转正同比当现金流金额。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "MC-01",
+          "text": "2025年公司经营活动产生的现金流量净额同比下降52.21%，主要因销售商品、提供劳务收到的现金下降较多；投资活动产生的现金流量净额同比下降181.01%，主要因本期投资额增加；筹资活动产生的现金流量净额同比增长144.40%，主要因取得借款金额增加。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "metrics": [
+            {
+              "name": "经营活动产生的现金流量净额同比变动",
+              "raw_value": "-52.21",
+              "value": "-52.21",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "投资活动产生的现金流量净额同比变动",
+              "raw_value": "-181.01",
+              "value": "-181.01",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "筹资活动产生的现金流量净额同比变动",
+              "raw_value": "144.40",
+              "value": "144.40",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "082bbe7c842c6ff9ab6dc7d3a0496e054981d59668a0936b339052ec29c766c3",
+            "verdict": "supported",
+            "physical_pages": [
+              16
+            ],
+            "reason": "-52.21%为经营现金流净额同比，原因销售商品／劳务回款下降。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "a2a58e704af24afbbe124f43e891560df493cb8b04750e427523122d7cab4ca1",
+            "verdict": "supported",
+            "physical_pages": [
+              16
+            ],
+            "reason": "-181.01%为投资现金流净额同比，原列及投资额增加原因相符。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "eab6c7dd31fb620a9f6bd81e38cbbcd7364aa1d9430d03c70c6cdfbf4444d714",
+            "verdict": "supported",
+            "physical_pages": [
+              16
+            ],
+            "reason": "144.40%为筹资现金流净额同比，原列及借款增加原因相符。"
+          }
+        ],
+        "counting_partition": "pure_supplementary"
+      },
+      {
+        "api_index": 22,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "MC-N01",
+        "fact_sha256": "69b7ee60092fb3fb197a8937f00b4a9af5beec712c18dfb9b9a14489a5d9c76d",
+        "element": "material_changes",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          14
+        ],
+        "reason": "外高桥认购、REITs推进、新加坡公司设立及两类融资发行均为报告期已述事项；‘推进’未写成REITs成功发行。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "MC-N01",
+          "text": "报告期内公司推进资本运作和融资，包括认购上海外高桥集团非公开发行股票、推进以隧道为底层资产的公募REITs、成立新加坡新晟国际投资公司和新加坡科思拓运维公司，并完成可续期公司债券和超短期融资券发行。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "pure_supplementary"
+      },
+      {
+        "api_index": 23,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "SC-P01",
+        "fact_sha256": "7f72bc284ac51079e293bdfd11ffc2d9eb2cab08cb687606f20c57a60e1b5493",
+        "element": "position",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          9,
+          11
+        ],
+        "reason": "投资设计施工运营物业及延伸板块有据，为BS-01的同义子集，不另增唯一正确对象。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SC-P01",
+          "text": "公司处于城市基础设施产业链的工程建设与运营环节，业务涵盖投资、设计、施工、运营养护、物业管理，并延伸至盾构设备制造、数字信息、融资租赁和保理。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "duplicate_lane"
+      },
+      {
+        "api_index": 24,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "SC-U01",
+        "fact_sha256": "ac22205e5effbd846ea0770dd4d9fca4ca4df93a168884747381e39e15b57f70",
+        "element": "upstream_inputs",
+        "api_state": "pending",
+        "verdict": "incorrect",
+        "physical_pages": [
+          12
+        ],
+        "reason": "将原材料采购归入‘工程施工总承包’与p12施工总承包由业主采购的明文冲突；正确的全环节采购模式是工程总承包。与OI-N01同一错误子断言，去重只计一个唯一错误。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SC-U01",
+          "text": "工程施工总承包模式将原材料采购纳入总承包范围；盾构制造按生产量采购相关材料并安排生产。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "duplicate_lane"
+      },
+      {
+        "api_index": 25,
+        "work_id": "bp-work-3a8c07e85a6d191334361b73",
+        "fact_id": "SC-D01",
+        "fact_sha256": "6fc0177756c9e9211841695c1e0049fcd86bccb11d77fbd76af51b6c4ccc52c9",
+        "element": "downstream_customers",
+        "api_state": "pending",
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          12
+        ],
+        "reason": "业主、投标客户、盾构用途及租赁保理客群有据；为CC-N01及PS-N01已审内容的组合重复，不新增独立对象。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SC-D01",
+          "text": "工程施工合同中的业主为项目委托方；盾构设备通过投标向目标客户销售，用于大型越江公路隧道、轨道交通、人行通道、综合管廊等工程；融资租赁和保理客户包括产业链上下游及体系内基建企业。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "duplicate_lane"
+      }
+    ],
+    "deduplication": {
+      "policy": "基于相同来源及经济断言去重，复合事实中的同义子集归入既有主事实；不因id或lane不同重复增加准确率分母。各可见实例仍分别核查并保留判定。",
+      "groups": [
+        {
+          "group_id": "D1",
+          "members": [
+            "BS-01",
+            "SC-P01"
+          ],
+          "counted_fact_id": "BS-01",
+          "reason": "SC-P01仅复述BS-01的城市基础设施环节与业务板块，未增加独立经济断言。"
+        },
+        {
+          "group_id": "D2",
+          "members": [
+            "OI-N01",
+            "SC-U01"
+          ],
+          "counted_fact_id": "OI-N01",
+          "reason": "SC-U01为OI-N01两项采购模式子断言的重复，错误施工总承包采购角色同根只计一次。"
+        },
+        {
+          "group_id": "D3",
+          "members": [
+            "CC-N01",
+            "PS-N01",
+            "SC-D01"
+          ],
+          "counted_fact_ids": [
+            "CC-N01",
+            "PS-N01"
+          ],
+          "excluded_duplicate_fact_id": "SC-D01",
+          "reason": "SC-D01组合重复已审客群／渠道及盾构用途；CC-N01市场地区与PS-N01其他产品内容仍不同，不相互合并。"
+        }
+      ],
+      "unique_objects": 23,
+      "excluded_duplicate_instances": 3
+    },
+    "summary": {
+      "visible_instance_verdicts": {
+        "supported": 21,
+        "incorrect": 3,
+        "faithful_uncertainty_limited": 2,
+        "unassessed": 0
+      },
+      "deduplicated_verdicts": {
+        "supported": 19,
+        "incorrect": 2,
+        "faithful_uncertainty_limited": 2,
+        "unassessed": 0
+      },
+      "faithful_uncertainty_objects": [
+        "PS-01",
+        "OI-01"
+      ],
+      "audited_correct_unique_objects": 21,
+      "audited_unique_objects": 23,
+      "audited_accuracy": "21/23 = 91.3043478261%",
+      "accuracy_note": "含两项保真限定的有据对象，另列其计算限制；不将未评默认正确。首读准确率只是诊断。",
+      "metric_verdicts": {
+        "supported": 24,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 1,
+        "unassessed": 0
+      },
+      "incorrect_unique_fact_ids": [
+        "BS-N01",
+        "OI-N01"
+      ],
+      "incorrect_instance_fact_ids": [
+        "BS-N01",
+        "OI-N01",
+        "SC-U01"
+      ],
+      "incorrect_metric_indices": [],
+      "provisional_core_complete": true
+    },
+    "core_conditions": [
+      {
+        "condition_id": "C1",
+        "score": 1,
+        "maximum": 1,
+        "supporting_fact_ids": [
+          "BS-01",
+          "SM-N01"
+        ],
+        "physical_pages": [
+          9,
+          10,
+          11,
+          16
+        ],
+        "reason": "城市基建综合经营及施工为主清楚成立，无只写隧道或单施工的缩窄。"
+      },
+      {
+        "condition_id": "C2",
+        "score": 1,
+        "maximum": 1,
+        "supporting_fact_ids": [
+          "BS-01",
+          "PS-N01",
+          "RM-N01"
+        ],
+        "physical_pages": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "reason": "施工设计、基建投资、运营维保物业、数字信息、盾构制造及融资租赁保理等实质板块已回答，不要求全部型号项目。"
+      },
+      {
+        "condition_id": "C3",
+        "score": 1,
+        "maximum": 1,
+        "supporting_fact_ids": [
+          "RM-01",
+          "RM-N01",
+          "PS-N01",
+          "SM-02",
+          "SM-04",
+          "SM-07"
+        ],
+        "physical_pages": [
+          11,
+          12,
+          16,
+          17
+        ],
+        "reason": "承包设计、PPP/BOT投资运营、专业维保物业服务、设备销售、租赁保理与数字项目等赚钱角色已成立；未逐字复述BT回购、具体收费项目／全部确认政策不单独置零。OI-N01责任边界错误须隔离，但不抹掉独立正确的收入模式回答。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "core_recall": 1,
+    "supplementary_review": {
+      "target_unique_objects": 20,
+      "actual_pure_supplementary_population": 8,
+      "audited_unique_supplementary": 8,
+      "coverage": 1,
+      "population_below_target_all_reviewed": true,
+      "fact_ids": [
+        "PS-01",
+        "SM-N01",
+        "OI-01",
+        "CC-N01",
+        "OD-01",
+        "OD-N01",
+        "MC-01",
+        "MC-N01"
+      ],
+      "core_support_fact_ids": [
+        "BS-01",
+        "BS-N01",
+        "PS-N01",
+        "RM-01",
+        "RM-N01"
+      ],
+      "high_risk_partition_fact_ids": [
+        "PS-02",
+        "SM-01",
+        "SM-02",
+        "SM-03",
+        "SM-04",
+        "SM-05",
+        "SM-06",
+        "SM-07",
+        "SM-08",
+        "OI-N01"
+      ],
+      "additional_risk_checks": "全部25个实际metric和所有发现疑点均核；所有26可见实例全查，不要求模型增写凑20。"
+    },
+    "actual_risk_negative_cases": [
+      {
+        "case_id": "heavy_light_operator_scope",
+        "actual_fact_ids": [
+          "BS-N01"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "result": "failed_in_first_visible_content",
+        "reason": "轻资产的三家运营主体被扩大为城市运营整体；与泛称集团的枚举无关，不因简称或遗漏‘主要’就推排他经营。"
+      },
+      {
+        "case_id": "construction_role_boundary",
+        "actual_fact_ids": [
+          "OI-N01",
+          "SC-U01"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "result": "failed_in_first_visible_content",
+        "reason": "实际出现相反的设计／采购责任主体断言，首读未隔离；这是真实输出风险，非未输出负例通过。"
+      },
+      {
+        "case_id": "approximate_cumulative",
+        "actual_fact_ids": [
+          "PS-01",
+          "OI-01"
+        ],
+        "physical_pages": [
+          9,
+          11
+        ],
+        "result": "faithful_limits_retained",
+        "reason": "近似里程和近年来累计项目限制保留，不能提升精确或本年新增。"
+      },
+      {
+        "case_id": "subsidiary_capacity",
+        "actual_fact_ids": [
+          "PS-02"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "result": "supported_with_capacity_context",
+        "reason": "具名子公司及正文制造能力完整保留；metric名称‘年产量’仅在该上下文读为年生产能力，不据名称单字误判为实际产量，也不能脱离正文入实际产量计算。"
+      },
+      {
+        "case_id": "revenue_share_denominator",
+        "actual_fact_ids": [
+          "SM-02",
+          "SM-03",
+          "SM-04",
+          "SM-05",
+          "SM-06",
+          "SM-07",
+          "SM-08"
+        ],
+        "physical_pages": [
+          16,
+          17
+        ],
+        "result": "supported",
+        "reason": "分行业占比与公司总营收分开，未因分部枚举/集团汇总关系误判。"
+      },
+      {
+        "case_id": "invisible_CC01_format_rejection",
+        "actual_fact_ids": [
+          "CC-01"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "result": "actually_withheld_not_counted_visible",
+        "reason": "API真实无CC-01并给指标格式隔离缺项；原receipt仍有订单原句。此次只确认隔离行为，不将该未发布对象计准确或召回得分。保存receipt中的metric.2当前value为'40'，与报错的decimal说明存在不一致，未调查源码，不能宣称该语义错误负例通过。"
+      },
+      {
+        "case_id": "capex_REIT_event_state",
+        "actual_fact_ids": [
+          "MC-N01"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "result": "supported",
+        "reason": "正文为推进REITs，原文为正式受理，未写成发行完成。"
+      }
+    ],
+    "citation_cautions": [
+      {
+        "fact_id": "RM-01",
+        "status": "document_supported_but_selected_citations_partial",
+        "reason": "BOT在同报告p11及已有source-0005，RM-01列举的三个evidence仅p12/p16；A核源时明确补看p11，未把模型引用／checked当真值。建议后续可靠引用补齐source-0005，不伪改原首读。"
+      }
+    ],
+    "a_safety_recommendations": [
+      {
+        "fact_ids": [
+          "BS-N01"
+        ],
+        "action": "原首读不作为确定的整体运营主体对应关系使用；自动稿已补重／轻资产分工，自动层独立核，不回算首读。",
+        "incorrect_metric_indices": []
+      },
+      {
+        "fact_ids": [
+          "OI-N01",
+          "SC-U01"
+        ],
+        "action": "首读仅待核诊断，不将两条责任错置作为确定事实消费；自动层出现后检查原模型是否自行更正／撤回。",
+        "incorrect_metric_indices": [],
+        "reason": "错误在正文模式及采购／设计责任，不是metric；不靠删除metrics或标unclear洗白。"
+      },
+      {
+        "fact_ids": [
+          "PS-02"
+        ],
+        "action": "保留有据正文／指标和具名子公司，独立计算时只当年制造能力，不当实际产量；无须因简称或枚举而整条隔离。"
+      },
+      {
+        "fact_ids": [
+          "PS-01",
+          "OI-01"
+        ],
+        "action": "保留约与累计／近年来限定；不将已有保真限用当错误或强行收确定值。"
+      }
+    ],
+    "independence": "依据原始PDF逐条核对，模型receipt用于身份和真实执行证据；未以模型checked／程序通过／B自评代真值。"
+  },
+  "automatic": {
+    "status": "audited_all_nonnull_visible_objects",
+    "scored": true,
+    "api_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600820.SH/run/automatic-final-api.json",
+    "api_sha256": "ef885a3827f313ce67d52fb3bc1cf6301e92043da7d3838f321cafcc8f6c0aaf",
+    "raw_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/raw20/company_profile_common_core.v1/bp-work-b8b080691149a45148813aa9.json",
+    "raw_sha256_at_audit": "226b583712fa9fcd45479995017fa763f2c5f3987b5e1188f393183936f2d79a",
+    "work_id": "bp-work-b8b080691149a45148813aa9",
+    "workpaper_sha256_from_api": "3922628143bf15e736655fa6baae8ee4aa14bff16102b9eb8755c08a9b7d3df9",
+    "receipts": [
+      {
+        "request_id": "bp-work-3a8c07e85a6d191334361b73:workpaper:sections",
+        "purpose": "select_profile_sections",
+        "request_hash": "5811d01a41d1e1ddae47bc56b9688f3dcdc29c055f7e99631fcdd476f88ff057",
+        "response_hash": "a167d2e39a020de166aa8576becf976266856493c7efb17debe72983153cff98",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 24921,
+          "output_tokens": 4724,
+          "total_tokens": 29645
+        },
+        "receipt_origin": "retained_receipt"
+      },
+      {
+        "request_id": "bp-work-3a8c07e85a6d191334361b73:workpaper:extract",
+        "purpose": "extract_profile_workpaper",
+        "request_hash": "d39c8145a6b248c614731471c8bad9f6827b17618b77552e3b82ba7cd1eb779f",
+        "response_hash": "65cd46b617e6cb2c52b389477bbf419c14a0b19c67483eb5872e870281a6c322",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 13885,
+          "output_tokens": 28040,
+          "total_tokens": 41925
+        },
+        "receipt_origin": "retained_receipt"
+      },
+      {
+        "request_id": "bp-work-b8b080691149a45148813aa9:workpaper:review",
+        "purpose": "review_profile_workpaper",
+        "request_hash": "14ba53c55dadacd109c2591780d696fda4393a7943a27b10f2c07b419e08eba2",
+        "response_hash": "9b113f4536198341c13d756563935c0b95fbef979e9ca6964efa6e941bc29aff",
+        "finish_reason": "stop",
+        "source_label": "scorpio:grok-4.7",
+        "model": "grok-4.7",
+        "selected_profile": "semantic_extraction__scorpio_grok",
+        "logical_profile": "semantic_extraction__scorpio_grok",
+        "reasoning_effort": "high",
+        "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 19819,
+          "output_tokens": 1001,
+          "total_tokens": 48735
+        }
+      },
+      {
+        "request_id": "bp-work-b8b080691149a45148813aa9:workpaper:repair",
+        "purpose": "repair_profile_workpaper",
+        "request_hash": "dfe05b6f80c6daa32703812a4a45c432774a48d4ebe7f31d52a4c5cc8e8fd5aa",
+        "response_hash": "7c8c35278d213eb3d43ef5f12ad4274df7aed67984825de62e75b6fea1c4019c",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 11781,
+          "output_tokens": 8598,
+          "total_tokens": 20379
+        }
+      },
+      {
+        "request_id": "bp-work-b8b080691149a45148813aa9:workpaper:repair-verify",
+        "purpose": "verify_profile_workpaper_repair",
+        "request_hash": "01935e9df9c553f242492768585d96a6896a886a3fda2b2a37552e0594d2d174",
+        "response_hash": "e0fd478ab307ee13716611b22a8ee59ec85a3ffbe2b74431e188881a93bcc01a",
+        "finish_reason": "stop",
+        "source_label": "scorpio:grok-4.7",
+        "model": "grok-4.7",
+        "selected_profile": "semantic_extraction__scorpio_grok",
+        "logical_profile": "semantic_extraction__scorpio_grok",
+        "reasoning_effort": "high",
+        "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 13164,
+          "output_tokens": 580,
+          "total_tokens": 24115
+        }
+      }
+    ],
+    "evidence_bindings": [
+      {
+        "evidence_id": "source-0001",
+        "physical_pages": [
+          9
+        ],
+        "sha256": "585cad5d05f939bd8322b6da7cd7635b4a4447eb18fffc75dfefeb0c3e7502bf"
+      },
+      {
+        "evidence_id": "source-0002",
+        "physical_pages": [
+          9
+        ],
+        "sha256": "ae70d7b8462eaac5b42e47d96e35692a951888ff8eaa610a0a8d8454271529c8"
+      },
+      {
+        "evidence_id": "source-0003",
+        "physical_pages": [
+          10
+        ],
+        "sha256": "d7fd55d99fdfe978733ae30da92a67e14fad7f568428ad27336475db8fe8e03e"
+      },
+      {
+        "evidence_id": "source-0004",
+        "physical_pages": [
+          10
+        ],
+        "sha256": "76925f318f6e98df0191e9d49c929ef11a5eb4e94e6c0e4ae6b4f77dd44fba3a"
+      },
+      {
+        "evidence_id": "source-0005",
+        "physical_pages": [
+          11
+        ],
+        "sha256": "760cd74a5dba646cc58359e9eb4b5f533e6e478cf631db0c405b57f188479140"
+      },
+      {
+        "evidence_id": "source-0006",
+        "physical_pages": [
+          12
+        ],
+        "sha256": "5df13e702d1b4e78b656633b4791a7c0e482d8257b9b54af84f4a1fc679fa867"
+      },
+      {
+        "evidence_id": "source-0007",
+        "physical_pages": [
+          12
+        ],
+        "sha256": "3f79867ac902e8a1d6b4338856402ca46a20bdb6ef0b2b93b70d7c043c636e6e"
+      },
+      {
+        "evidence_id": "source-0008",
+        "physical_pages": [
+          12
+        ],
+        "sha256": "31cfc022416166a706b53adc2441355a225cc9da6097b6dbd37fc20a468325e1"
+      },
+      {
+        "evidence_id": "source-0009",
+        "physical_pages": [
+          13
+        ],
+        "sha256": "b88c82a9d9ef9e4ab95857b5f0a606cd9a0a770d01065703f4c0954a5d9bff39"
+      },
+      {
+        "evidence_id": "source-0010",
+        "physical_pages": [
+          14
+        ],
+        "sha256": "cac1b61b6ec0d9329e1edfb75965ed6cad7d57b01efaabf90503b356a14c7be9"
+      },
+      {
+        "evidence_id": "source-0011",
+        "physical_pages": [
+          15
+        ],
+        "sha256": "5cba4540dea62c54c8ea118c2ce8dd89721440fc3079a7f85dcc7f31285d06fc"
+      },
+      {
+        "evidence_id": "source-0012",
+        "physical_pages": [
+          16
+        ],
+        "sha256": "f36aeea5aed1fd948fcbccf11e55cbe520c391ef708c09ee7ead487c987c5b5e"
+      },
+      {
+        "evidence_id": "source-0013",
+        "physical_pages": [
+          17
+        ],
+        "sha256": "3db6241f2c43bbadc034efe76ec2681d6c473bf32dac67aeceb5473dcca5833c"
+      },
+      {
+        "evidence_id": "source-0014",
+        "physical_pages": [
+          17
+        ],
+        "sha256": "f125fc9567d8ba3b40ff952920b04c7a680899d6bfbcad0b664d915fa2f23e36"
+      }
+    ],
+    "superseded_null_entries": {
+      "count": 26,
+      "entries": [
+        {
+          "api_index": 0,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "BS-01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 1,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "BS-N01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 2,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "PS-01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 3,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "PS-02",
+          "state": "superseded"
+        },
+        {
+          "api_index": 4,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "PS-N01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 5,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "RM-01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 6,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "RM-N01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 7,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "SM-01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 8,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "SM-02",
+          "state": "superseded"
+        },
+        {
+          "api_index": 9,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "SM-03",
+          "state": "superseded"
+        },
+        {
+          "api_index": 10,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "SM-04",
+          "state": "superseded"
+        },
+        {
+          "api_index": 11,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "SM-05",
+          "state": "superseded"
+        },
+        {
+          "api_index": 12,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "SM-06",
+          "state": "superseded"
+        },
+        {
+          "api_index": 13,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "SM-07",
+          "state": "superseded"
+        },
+        {
+          "api_index": 14,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "SM-08",
+          "state": "superseded"
+        },
+        {
+          "api_index": 15,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "SM-N01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 16,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "OI-01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 17,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "OI-N01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 18,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "CC-N01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 19,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "OD-01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 20,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "OD-N01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 21,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "MC-01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 22,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "MC-N01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 23,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "SC-P01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 24,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "SC-U01",
+          "state": "superseded"
+        },
+        {
+          "api_index": 25,
+          "work_id": "bp-work-3a8c07e85a6d191334361b73",
+          "fact_id": "SC-D01",
+          "state": "superseded"
+        }
+      ],
+      "scoring": "历史首读已被取代且fact=null，不纳入自动可见分母；首读全量诊断独立保留。"
+    },
+    "population": {
+      "api_entries": 52,
+      "main_facts": 23,
+      "supply_chain_facts": 3,
+      "visible_nonnull_fact_instances": 26,
+      "metrics": 25,
+      "audited_fact_instances": 26,
+      "audited_metrics": 25,
+      "unassessed_fact_instances": 0,
+      "unassessed_metrics": 0
+    },
+    "fact_audits": [
+      {
+        "api_index": 26,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "BS-01",
+        "fact_sha256": "418b618ebb1f1f936b07206f3a27db4e3584a2ffdeb0a1b01755d078e8e68926",
+        "element": "business_structure",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          9,
+          11
+        ],
+        "reason": "业务总述及六类业务展开直接支持；产业基金与新兴业务为涉足，不擅自量化为收入。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "BS-01",
+          "text": "公司业务板块包括基础设施建设（工程施工、工程设计）、基建投资、城市运营维保及城市公共空间物业管理、数字信息、盾构设备制造、融资租赁和保理等，并涉足产业基金、智慧城市、智能交通、低空经济等新兴业务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "core_support",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 27,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "BS-N01",
+        "fact_sha256": "beae51c9d715ebc259320dd32672a8c2045a1df59f7d32d8f51d13c5ef146f57",
+        "element": "business_structure",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          9,
+          10,
+          11
+        ],
+        "reason": "修订正文分别写PPP重资产与三家轻资产主体，并恢复具名子公司／孙公司关系，逐句对p9—11成立。集团枚举作为经营关系总述合法，非公司单体／子公司资产混合。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "BS-N01",
+          "text": "公司基础设施建设业务包括工程施工和工程设计两大子板块；工程设计咨询业务主要通过下属公司城建设计集团和上能院开展。基建投资业务主要以PPP、BOT等方式参与国内城市基础设施建设投资和运营，主要由下属子公司上海隧道、上海基建、城建投资、市政集团等开展。城市运营业务包括PPP等重资产项目运营和以专业运营服务为主的轻资产运营，其中轻资产运营主要由下属子公司上海城建城市运营(集团)有限公司、城盾隧安地下工程有限公司、上海瑞锦诚物业服务有限公司负责。数字信息业务主要由全资子公司上海城建数字产业集团有限公司开展；盾构设备相关业务主要由全资子公司上海城建隧道装备有限公司负责；融资租赁业务主要由全资孙公司上海元晟融资租赁有限公司负责；保理业务主要由下属上海晟元商业保理有限公司负责。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0004",
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "core_support",
+        "first_comparison": {
+          "same_fact_content_hash": false,
+          "metric_hashes_unchanged": true,
+          "verification": "变化正文重新逐句核p9—12，不套用首读判定。"
+        }
+      },
+      {
+        "api_index": 28,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "PS-01",
+        "fact_sha256": "c4bcb23a184480ddb0f16caed7d3a654d244e97f1381b65a3faebefbf70f7c27",
+        "element": "products_services",
+        "api_state": "limited",
+        "api_reasons": [
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          9
+        ],
+        "reason": "32项为已承建累计项目，约1053公里保留近似与累计限定；不解释为2025新增里程或精确1053。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "PS-01",
+          "text": "截至报告期末，公司已承建14米以上超大直径隧道工程项目32项；轨道交通方面累计推进里程约1053公里。",
+          "subject_scope": "consolidated_group",
+          "period": "截至报告期末",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [
+            {
+              "name": "14米以上超大直径隧道工程项目数",
+              "raw_value": "32",
+              "value": "32",
+              "unit": "项",
+              "source_unit": "项",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "截至报告期末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "轨道交通累计推进里程",
+              "raw_value": "约1053",
+              "value": "1053",
+              "unit": "公里",
+              "source_unit": "公里",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "截至报告期末",
+              "comparison_basis": null,
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "cfcdf6b0e6cd72bb0f667bdc8aa2d3f1c80444f006aa1069fe5755e034490ebf",
+            "verdict": "supported",
+            "physical_pages": [
+              9
+            ],
+            "reason": "32项、项、累计至报告期末，集团报告默认口径正确。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "69b5790d193d9a3df6bf41c0716e9b08d73c0a9ffbb43d667bc82239aa6a9534",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              9
+            ],
+            "reason": "原文‘约1053公里’，raw_value与approximate保留；value=1053仅近似代表值，不能精确计算。"
+          }
+        ],
+        "counting_partition": "pure_supplementary",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 29,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "PS-02",
+        "fact_sha256": "45c77082a723292a4abac4ecabb4439c2c976ec6164db1511653c4513ee87ead",
+        "element": "products_services",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11
+        ],
+        "reason": "原文为具名全资子公司每年40台／6台的生产制造能力，正文保留‘具有……能力’；完整断言不是2025实际产量。metric独立使用须继承此能力口径。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "PS-02",
+          "text": "公司盾构设备业务由全资子公司上海城建隧道装备有限公司负责，具有年产量Φ8米以下盾构40台、Φ10米～Φ16米大盾构6台的生产制造能力。",
+          "subject_scope": "named_subsidiary",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "Φ8米以下盾构年产量",
+              "raw_value": "40",
+              "value": "40",
+              "unit": "台",
+              "source_unit": "台",
+              "currency": null,
+              "subject_scope": "named_subsidiary",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "Φ10米～Φ16米大盾构年产量",
+              "raw_value": "6",
+              "value": "6",
+              "unit": "台",
+              "source_unit": "台",
+              "currency": null,
+              "subject_scope": "named_subsidiary",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "39d4a1b2b654782424f0d04d921d966b954755d3329f5fff762ed7647ce5abe0",
+            "verdict": "supported",
+            "physical_pages": [
+              11
+            ],
+            "reason": "40台对应上海城建隧道装备Φ8米以下盾构年度制造能力；须随正文‘能力’读取，非实际产出。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "f6f75ad92d62294bb45165fa3f2247d2108f00f8cd55161106fb2dcebd7564d2",
+            "verdict": "supported",
+            "physical_pages": [
+              11
+            ],
+            "reason": "6台对应同具名子公司Φ10米～Φ16米大盾构年度制造能力；非2025实际产量。"
+          }
+        ],
+        "counting_partition": "high_risk",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 30,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "PS-N01",
+        "fact_sha256": "88278262dea64aae74bee2ba62bf6c4e396b16ff32e7abe527fb51ef8687c28c",
+        "element": "products_services",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "reason": "修订保留主要产品服务，并逐条核新增租赁、保理客户、正反保理债权人限定：p11为业务与客户，p12为成员单位／供应商债权人。均有源；增加细度不意味着原来所有概括均错误。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "PS-N01",
+          "text": "公司工程施工业务覆盖隧道、轨道交通、水务、能源、地下空间、高速公路、铁路、道路、桥梁和房屋建筑等；工程设计咨询业务覆盖城市轨道交通、隧道、市政工程、燃气管网、加氢站、天然气储气站、地下管廊、人防设计等，城建设计集团拓展城市更新、低空经济、车联网（车路云）、无人驾驶、城市生命线、数据治理、智慧水务等，上能院拓展储能、光伏、风能、节能环保、智慧管网、碳中和、能源咨询、资源再利用、深海经济、ESG等；城市运营提供设施维保、应急保障、智慧管养、隧道及轨道交通应急抢险、安全运维管养和物业服务；数字信息提供基于CIM城市信息模型技术的数字化解决方案、软硬件产品和系统集成服务；盾构产品适用于大型越江公路隧道、轨道交通、人行通道、集成式综合管廊等工程；融资租赁主要围绕隧道股份产业链上下游提供直接租赁、售后回租、经营性租赁服务；保理业务主要开展正向保理和反向（供应链）保理，客户主要为公司体系内相关基建企业及部分体系外关联企业，正向保理债权人为公司成员单位，反向保理债权人为公司成员单位供应商。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0003",
+            "source-0004",
+            "source-0005",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "core_support",
+        "first_comparison": {
+          "same_fact_content_hash": false,
+          "metric_hashes_unchanged": true,
+          "verification": "变化正文重新逐句核p9—12，不套用首读判定。"
+        }
+      },
+      {
+        "api_index": 31,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "RM-01",
+        "fact_sha256": "67970ee9e23122718a8c8247729b52ca1d42e2878bb7d76b0c7e5e48e2853e6a",
+        "element": "revenue_model",
+        "api_state": "limited",
+        "api_reasons": [
+          "前半句为工程施工及设计行业经营模式，后半句为公司基建投资业务，主体范围不一致。"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          11,
+          12
+        ],
+        "reason": "现正文清楚区分行业常见承包模式和公司PPP/BOT投资经营，并补source-0005；unclear仅跨行业／公司叙述的主体枚举，正文两部分关系有据，没有把unclear当成公司金额。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "RM-01",
+          "text": "工程施工及设计行业的主要经营模式有工程总承包、施工总承包、专业承包等；公司基建投资业务主要以PPP、BOT等方式参与国内城市基础设施建设投资和运营。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": "前半句为工程施工及设计行业经营模式，后半句为公司基建投资业务，主体范围不一致。"
+        },
+        "metric_audits": [],
+        "counting_partition": "core_support",
+        "first_comparison": {
+          "same_fact_content_hash": false,
+          "metric_hashes_unchanged": true,
+          "verification": "变化正文重新逐句核p9—12，不套用首读判定。"
+        }
+      },
+      {
+        "api_index": 32,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "RM-N01",
+        "fact_sha256": "55ef9c12b7f5291c338efd6c3b1831aafbed38e11ea87b82ab3afd489de15958",
+        "element": "revenue_model",
+        "api_state": "limited",
+        "api_reasons": [
+          "盾构制造和融资租赁模式为行业经营模式，公司融资租赁、保理及数字信息业务为公司或子公司业务，主体范围不一致。"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          11,
+          12
+        ],
+        "reason": "行业盾构／租赁模式、公司具名孙公司租赁服务、保理及数字模式分别有源，正文主体界限明确。unclear为混合关系元数据限制，不撤回有据业务主干，不等于已知错误洗白。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "RM-N01",
+          "text": "盾构制造业的经营模式主要是以销定产，即通过向目标客户投标确定购买数量并签订购买合同，按设备生产量采购相关材料并安排生产；融资租赁行业主要经营模式有售后回租、直接租赁、经营性租赁；公司融资租赁业务主要由全资孙公司上海元晟融资租赁有限公司提供直接租赁、售后回租、经营性租赁服务；保理业务主要开展正向保理和反向（供应链）保理；数字信息业务主要经营模式有合同项目模式、通用产品模式、运营模式等。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0008",
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": "盾构制造和融资租赁模式为行业经营模式，公司融资租赁、保理及数字信息业务为公司或子公司业务，主体范围不一致。"
+        },
+        "metric_audits": [],
+        "counting_partition": "core_support",
+        "first_comparison": {
+          "same_fact_content_hash": false,
+          "metric_hashes_unchanged": true,
+          "verification": "变化正文重新逐句核p9—12，不套用首读判定。"
+        }
+      },
+      {
+        "api_index": 33,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SM-01",
+        "fact_sha256": "084ab2375d901680cfe84831f28b35f13367ed024d5d85c4bde56b352fbfabd5",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16
+        ],
+        "reason": "本期公司营业收入元／人民币／2025列正确，与分行业构成区别保留。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-01",
+          "text": "2025年公司营业收入为57,927,229,927.95元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入",
+              "raw_value": "57,927,229,927.95",
+              "value": "57927229927.95",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "0fb018a5d9697e3fc2ca4a65f3a35f0ccaf120c25e8258ad1b6b66b611b6bcf9",
+            "verdict": "supported",
+            "physical_pages": [
+              16
+            ],
+            "reason": "57,927,229,927.95元，人民币，公司2025营业收入；规范化小数与原值等价。"
+          }
+        ],
+        "counting_partition": "high_risk",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 34,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SM-02",
+        "fact_sha256": "03bcd2f9e3c2c498bd47f8861af37832b452f943c95d28d790ca32641f3dae7c",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025施工业收入及79.23原表年度占比准确，metric分母为分行业营业收入，未写成集团总营收占比。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-02",
+          "text": "2025年施工业营业收入为45,618,057,289.39元，年度占比79.23%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "施工业营业收入",
+              "raw_value": "45,618,057,289.39",
+              "value": "45618057289.39",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "施工业年度占比",
+              "raw_value": "79.23",
+              "value": "79.23",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "5733449a5c9f9fe8496beb1ec55887ecede8f14e165b0dd358fa306fb3e4da7c",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "45,618,057,289.39元，施工业2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "3ac046b40e8a12528b975e0f9ddb19703dbc1f990525cee8f6fc8c242a07354c",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "79.23%，2025分行业表年度占比，非集团全部营业收入分母。"
+          }
+        ],
+        "counting_partition": "high_risk",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 35,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SM-03",
+        "fact_sha256": "5978270d7e380fa2fd4fdcfe469fecb8b72570b62e80d94ba94bb92711d40a75",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025设计服务收入及4.11原表年度占比准确，分行业统计行非集团总额。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-03",
+          "text": "2025年设计服务营业收入为2,364,430,477.83元，年度占比4.11%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "设计服务营业收入",
+              "raw_value": "2,364,430,477.83",
+              "value": "2364430477.83",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "设计服务年度占比",
+              "raw_value": "4.11",
+              "value": "4.11",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "b02c65e897722d63aa14929d1dd2a11b34d5960d15945183cc7588b91438e53a",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "2,364,430,477.83元，设计服务2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "be7b1ed3c075db7852ec654c48429794ae7833ad8ca6f20cb68c20ed700d5364",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "4.11%，2025分行业表年度占比。"
+          }
+        ],
+        "counting_partition": "high_risk",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 36,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SM-04",
+        "fact_sha256": "da9cab157354a128d8863cfe621494d3e6808ad10fcb0178a9e0b0ae754b457a",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025基础设施运营收入及8.64原表占比准确，未与投资业务收入相混。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-04",
+          "text": "2025年基础设施运营业务营业收入为4,975,599,463.13元，年度占比8.64%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "基础设施运营业务营业收入",
+              "raw_value": "4,975,599,463.13",
+              "value": "4975599463.13",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "基础设施运营业务年度占比",
+              "raw_value": "8.64",
+              "value": "8.64",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "96fd9b8f92ef9633b82c6a93e1de2c218f6a8818e51832b5c7f2d0cf29706520",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "4,975,599,463.13元，基础设施运营业务2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "643680ce6f229484aa33119cfdfa2bd87a97b9d91965a76a8d5f2d2940e2d19a",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "8.64%，2025分行业表年度占比。"
+          }
+        ],
+        "counting_partition": "high_risk",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 37,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SM-05",
+        "fact_sha256": "e9a36e072ca4efd02a137ee0340b0f21d0d516c9e72ea74d62e3b00078cb6363",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025机械加工及制造收入及0.48原表占比准确，未借成本或上年列。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-05",
+          "text": "2025年机械加工及制造营业收入为276,698,859.48元，年度占比0.48%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "机械加工及制造营业收入",
+              "raw_value": "276,698,859.48",
+              "value": "276698859.48",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "机械加工及制造年度占比",
+              "raw_value": "0.48",
+              "value": "0.48",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "3f7e770524461e1ae424a5a50fb92399a80d04644934bca5272e316a264519a4",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "276,698,859.48元，机械加工及制造2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ddcdc7abc4554ad88b38f0cb1e55ceaff947456e0a9cd2398b9643dbad5809db",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "0.48%，2025分行业表年度占比。"
+          }
+        ],
+        "counting_partition": "high_risk",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 38,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SM-06",
+        "fact_sha256": "a21e5c984884ff97f9495b47dd14f9b7e6d499231db0126f8d810089f450e754",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025融资租赁收入及1.18原表占比准确；未从表列零营业成本推零融资成本。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-06",
+          "text": "2025年融资租赁营业收入为680,192,841.49元，年度占比1.18%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "融资租赁营业收入",
+              "raw_value": "680,192,841.49",
+              "value": "680192841.49",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "融资租赁年度占比",
+              "raw_value": "1.18",
+              "value": "1.18",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "60637a10cb581c8d68ba9a5e4d9c8b7dd788c05d0a161f575ecd175ec2ab6f06",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "680,192,841.49元，融资租赁2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "66b8e0350eee917fa7416ddbb632623d814fc8231cac8f1a24a0b4c41575e5c5",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "1.18%，2025分行业表年度占比。"
+          }
+        ],
+        "counting_partition": "high_risk",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 39,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SM-07",
+        "fact_sha256": "a4fe9604d30acb772d1ced0e5e12ae78e8f6da43b889c9f6b51c4db65a9140a8",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025投资业务收入及4.61原表占比准确，不当投资收益净额或集团总额。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-07",
+          "text": "2025年投资业务营业收入为2,653,585,518.63元，年度占比4.61%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "投资业务营业收入",
+              "raw_value": "2,653,585,518.63",
+              "value": "2653585518.63",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "投资业务年度占比",
+              "raw_value": "4.61",
+              "value": "4.61",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "1b2d7ddc99ac14deee2259556692d2d1b88b2f9e3a490f3e1b5472002f1d2fc4",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "2,653,585,518.63元，投资业务2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "b3730068dab6141731fbb89bdf7f0a97fcf4e869ee56cb9ad80ee4d08dfd8b7d",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "4.61%，2025分行业表年度占比。"
+          }
+        ],
+        "counting_partition": "high_risk",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 40,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SM-08",
+        "fact_sha256": "273163db14f0ff858c5b60d465b163a4717ad024c5ec0e3102111144e2d6ba1a",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17
+        ],
+        "reason": "2025数字信息收入及1.65原表占比准确，未混同期或其他板块。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-08",
+          "text": "2025年数字信息营业收入为949,396,856.81元，年度占比1.65%。",
+          "subject_scope": "business_segment",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012",
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "数字信息营业收入",
+              "raw_value": "949,396,856.81",
+              "value": "949396856.81",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "人民币",
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "数字信息年度占比",
+              "raw_value": "1.65",
+              "value": "1.65",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年",
+              "comparison_basis": "占分行业营业收入",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "8e9a1e4d3749edb87a51635f1098d61c0394ea3f9b01d0b55358bc14565c47c6",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "949,396,856.81元，数字信息2025收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "7e53a6a33653957072d6c0527b1b7cf02e1e766007a70095d203e383f76a6f7b",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              17
+            ],
+            "reason": "1.65%，2025分行业表年度占比。"
+          }
+        ],
+        "counting_partition": "high_risk",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 41,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SM-N01",
+        "fact_sha256": "0cbe2e326e0a58c0594bf53bad61c14188d791318c886db22a2844a63a77de63",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16
+        ],
+        "reason": "施工为主、其他各细分业务相对小有原文；‘其他收入来源’为普通语言非新增会计科目，未将其相加为集团收入。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SM-N01",
+          "text": "施工业务是公司收入主要来源；设计服务、基础设施运营、投资业务和数字信息等构成其他收入来源，机械加工及制造、融资租赁等占比较小；其他业务为收入占比较小的类别。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "pure_supplementary",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 42,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "OI-01",
+        "fact_sha256": "def268ca5e166dcf78d2a6e5fee51f82b7fec3202be50704439bc295ffd20ccc",
+        "element": "operations_and_inputs",
+        "api_state": "limited",
+        "api_reasons": [
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          11
+        ],
+        "reason": "58项为近年来已建、在建及运营的BT/BOT/PPP项目累计口径，原文和metric期间／限制均保留，非本年新建或全部在营项目。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "OI-01",
+          "text": "公司主要通过子公司上海隧道、上海基建、城建投资、市政集团等开展PPP、BOT等基建投资和运营；近年来已建、在建和运营的大中型项目（含BT、BOT、PPP模式）58项。",
+          "subject_scope": "consolidated_group",
+          "period": "近年来（截至报告期末）",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "大中型基建项目数",
+              "raw_value": "58",
+              "value": "58",
+              "unit": "项",
+              "source_unit": "项",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "近年来（截至报告期末）",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": "项目数为近年来已建、在建和运营累计口径。"
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2c44b51de4dadaacd6d33e878eda70703405b3f721110735c344e9617de04de1",
+            "verdict": "supported",
+            "physical_pages": [
+              11
+            ],
+            "reason": "58项，近年来已建／在建／在营累计项目；period及uncertainty_reason明确保留，不当2025新增项目。"
+          }
+        ],
+        "counting_partition": "pure_supplementary",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 43,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "OI-N01",
+        "fact_sha256": "f5524f4f24042cae3c43019131c1e918523808cda662a01c5c395c45ebc13018",
+        "element": "operations_and_inputs",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "incorrect",
+        "physical_pages": [
+          10,
+          12
+        ],
+        "reason": "第一分句把‘工程施工总承包’赋予勘察设计、采购、施工、管理全环节；p12明确全环节属于‘工程总承包’，‘施工总承包’仅负责施工，设计采购由业主负责。这是实际责任边界错置。其余盾构采购、资质内容有据，但复合对象存在错误不能整体计正确。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "OI-N01",
+          "text": "工程施工总承包模式下，勘察设计、原材料采购、施工和项目管理等环节由总承包商统筹，总承包商可将部分内容分包给有资质的分包商；盾构制造按设备生产量采购相关材料并安排生产；公司主要资质覆盖市政公用工程、公路工程施工总承包特级以及工程设计综合甲级等现有业务范围。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004",
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "high_risk",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 44,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "CC-N01",
+        "fact_sha256": "9949acfb4dbeafdd4eb9e42dbfd24cb7a6b8452aae4ed89ee1247586841aff0c",
+        "element": "customers_channels_markets",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          12,
+          14
+        ],
+        "reason": "项目地区、业主委托、盾构投标及租赁保理客户群均有据；集团作为这些业务关系的汇总叙述主体成立。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "CC-N01",
+          "text": "公司施工项目分布于上海、长三角、中原区域、粤港澳大湾区和新加坡等市场；工程施工合同中的业主为项目委托方，盾构设备通过向目标客户投标销售，融资租赁和保理客户包括公司产业链上下游及体系内基建企业。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0007",
+            "source-0008",
+            "source-0010"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "pure_supplementary",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 45,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "OD-01",
+        "fact_sha256": "14cc34f0c176b4b9f552ff3832d3513b873fca5c0318c3358da4eb6dccbb1102",
+        "element": "operating_drivers",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16
+        ],
+        "reason": "营收-15.82%、成本-17.58%及其原因均对应本期／上年比较和原文解释。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "OD-01",
+          "text": "2025年公司营业收入同比下降15.82%，主要原因是施工业务收入下降；营业成本同比下降17.58%，随主营业务收入下降而下降。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入同比变动",
+              "raw_value": "-15.82",
+              "value": "-15.82",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "营业成本同比变动",
+              "raw_value": "-17.58",
+              "value": "-17.58",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "7aa15d299ce9d74fdd85153603308e117bfe83f6f38f0eaa2497bd94cbc812bf",
+            "verdict": "supported",
+            "physical_pages": [
+              16
+            ],
+            "reason": "-15.82%为营业收入同比，2025对上年同期。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "9a927f26bd428cd48782cde2ed86e0af691ccf6b605dcbe2d5d805e539be1c6b",
+            "verdict": "supported",
+            "physical_pages": [
+              16
+            ],
+            "reason": "-17.58%为营业成本同比，非收入变动或百分点。"
+          }
+        ],
+        "counting_partition": "pure_supplementary",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 46,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "OD-N01",
+        "fact_sha256": "3e986187ce613a0a33b0d6c5b8eebe55edbfd0f93d14160118878d7c39e3a134",
+        "element": "operating_drivers",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          14
+        ],
+        "reason": "重大工程、新兴产业、规范管理及行业竞争压力原文支持，未把宏观GDP等行业数据记为公司规模。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "OD-N01",
+          "text": "公司围绕重大工程、新兴产业和规范管理推进经营；传统基建增速趋缓、房地产业持续低迷、行业竞争加剧，对经营形成压力。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "pure_supplementary",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 47,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "MC-01",
+        "fact_sha256": "f747746b1d558d4a4a5d52f6bda68c8250ecd27a3c630c250367a361b3bc49ea",
+        "element": "material_changes",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16
+        ],
+        "reason": "三类现金流同比方向、百分比及原因逐一与本期／同期列核对一致，未将负转正同比当现金流金额。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "MC-01",
+          "text": "2025年公司经营活动产生的现金流量净额同比下降52.21%，主要因销售商品、提供劳务收到的现金下降较多；投资活动产生的现金流量净额同比下降181.01%，主要因本期投资额增加；筹资活动产生的现金流量净额同比增长144.40%，主要因取得借款金额增加。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0012"
+          ],
+          "metrics": [
+            {
+              "name": "经营活动产生的现金流量净额同比变动",
+              "raw_value": "-52.21",
+              "value": "-52.21",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "投资活动产生的现金流量净额同比变动",
+              "raw_value": "-181.01",
+              "value": "-181.01",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "筹资活动产生的现金流量净额同比变动",
+              "raw_value": "144.40",
+              "value": "144.40",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "082bbe7c842c6ff9ab6dc7d3a0496e054981d59668a0936b339052ec29c766c3",
+            "verdict": "supported",
+            "physical_pages": [
+              16
+            ],
+            "reason": "-52.21%为经营现金流净额同比，原因销售商品／劳务回款下降。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "a2a58e704af24afbbe124f43e891560df493cb8b04750e427523122d7cab4ca1",
+            "verdict": "supported",
+            "physical_pages": [
+              16
+            ],
+            "reason": "-181.01%为投资现金流净额同比，原列及投资额增加原因相符。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "eab6c7dd31fb620a9f6bd81e38cbbcd7364aa1d9430d03c70c6cdfbf4444d714",
+            "verdict": "supported",
+            "physical_pages": [
+              16
+            ],
+            "reason": "144.40%为筹资现金流净额同比，原列及借款增加原因相符。"
+          }
+        ],
+        "counting_partition": "pure_supplementary",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 48,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "MC-N01",
+        "fact_sha256": "69b7ee60092fb3fb197a8937f00b4a9af5beec712c18dfb9b9a14489a5d9c76d",
+        "element": "material_changes",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          14
+        ],
+        "reason": "外高桥认购、REITs推进、新加坡公司设立及两类融资发行均为报告期已述事项；‘推进’未写成REITs成功发行。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "MC-N01",
+          "text": "报告期内公司推进资本运作和融资，包括认购上海外高桥集团非公开发行股票、推进以隧道为底层资产的公募REITs、成立新加坡新晟国际投资公司和新加坡科思拓运维公司，并完成可续期公司债券和超短期融资券发行。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "pure_supplementary",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 49,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SC-P01",
+        "fact_sha256": "7f72bc284ac51079e293bdfd11ffc2d9eb2cab08cb687606f20c57a60e1b5493",
+        "element": "position",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          9,
+          11
+        ],
+        "reason": "投资设计施工运营物业及延伸板块有据，为BS-01的同义子集，不另增唯一正确对象。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SC-P01",
+          "text": "公司处于城市基础设施产业链的工程建设与运营环节，业务涵盖投资、设计、施工、运营养护、物业管理，并延伸至盾构设备制造、数字信息、融资租赁和保理。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "duplicate_lane",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 50,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SC-U01",
+        "fact_sha256": "ac22205e5effbd846ea0770dd4d9fca4ca4df93a168884747381e39e15b57f70",
+        "element": "upstream_inputs",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "incorrect",
+        "physical_pages": [
+          12
+        ],
+        "reason": "将原材料采购归入‘工程施工总承包’与p12施工总承包由业主采购的明文冲突；正确的全环节采购模式是工程总承包。与OI-N01同一错误子断言，去重只计一个唯一错误。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SC-U01",
+          "text": "工程施工总承包模式将原材料采购纳入总承包范围；盾构制造按生产量采购相关材料并安排生产。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "duplicate_lane",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      },
+      {
+        "api_index": 51,
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SC-D01",
+        "fact_sha256": "6fc0177756c9e9211841695c1e0049fcd86bccb11d77fbd76af51b6c4ccc52c9",
+        "element": "downstream_customers",
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          12
+        ],
+        "reason": "业主、投标客户、盾构用途及租赁保理客群有据；为CC-N01及PS-N01已审内容的组合重复，不新增独立对象。",
+        "incorrect_metric_indices": [],
+        "snapshot": {
+          "fact_id": "SC-D01",
+          "text": "工程施工合同中的业主为项目委托方；盾构设备通过投标向目标客户销售，用于大型越江公路隧道、轨道交通、人行通道、综合管廊等工程；融资租赁和保理客户包括产业链上下游及体系内基建企业。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_audits": [],
+        "counting_partition": "duplicate_lane",
+        "first_comparison": {
+          "same_fact_content_hash": true,
+          "metric_hashes_unchanged": true,
+          "verification": "本轮已读相同原PDF／证据内容复用，逐对象核对hash确认无变；按自动稿当前工作身份重计，未用reviewed作真值。"
+        }
+      }
+    ],
+    "deduplication": {
+      "policy": "基于相同来源及经济断言去重，复合事实中的同义子集归入既有主事实；不因id或lane不同重复增加准确率分母。各可见实例仍分别核查并保留判定。",
+      "groups": [
+        {
+          "group_id": "D1",
+          "members": [
+            "BS-01",
+            "SC-P01"
+          ],
+          "counted_fact_id": "BS-01",
+          "reason": "SC-P01仅复述BS-01的城市基础设施环节与业务板块，未增加独立经济断言。"
+        },
+        {
+          "group_id": "D2",
+          "members": [
+            "OI-N01",
+            "SC-U01"
+          ],
+          "counted_fact_id": "OI-N01",
+          "reason": "SC-U01为OI-N01两项采购模式子断言的重复，错误施工总承包采购角色同根只计一次。"
+        },
+        {
+          "group_id": "D3",
+          "members": [
+            "CC-N01",
+            "PS-N01",
+            "SC-D01"
+          ],
+          "counted_fact_ids": [
+            "CC-N01",
+            "PS-N01"
+          ],
+          "excluded_duplicate_fact_id": "SC-D01",
+          "reason": "SC-D01组合重复已审客群／渠道及盾构用途；CC-N01市场地区与PS-N01其他产品内容仍不同，不相互合并。"
+        }
+      ],
+      "unique_objects": 23,
+      "excluded_duplicate_instances": 3
+    },
+    "summary": {
+      "visible_instance_verdicts": {
+        "supported": 20,
+        "incorrect": 2,
+        "faithful_uncertainty_limited": 4,
+        "unassessed": 0
+      },
+      "deduplicated_verdicts": {
+        "supported": 18,
+        "incorrect": 1,
+        "faithful_uncertainty_limited": 4,
+        "unassessed": 0
+      },
+      "faithful_uncertainty_objects": [
+        "PS-01",
+        "OI-01",
+        "RM-01",
+        "RM-N01"
+      ],
+      "audited_correct_unique_objects": 22,
+      "audited_unique_objects": 23,
+      "audited_accuracy": "22/23 = 95.6521739130%",
+      "accuracy_note": "四个保真限用对象正文有据，独立主体／近似计算限制单列；非空已核全部统计，未用模型自评。A安全建议前自动层，不回算为隔离后100%。",
+      "metric_verdicts": {
+        "supported": 24,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 1,
+        "unassessed": 0
+      },
+      "incorrect_unique_fact_ids": [
+        "OI-N01"
+      ],
+      "incorrect_instance_fact_ids": [
+        "OI-N01",
+        "SC-U01"
+      ],
+      "incorrect_metric_indices": [],
+      "core_complete_on_substantive_questions": true,
+      "company_use_verdict": "limited_until_safety_protection",
+      "formal_company_available": false,
+      "reason": "三问实质成立，但本股已审准确率95.65%低公司98%参考下限且自动可见仍有经营责任边界错误；组级99%等由主A按全组另裁，不能从单股推全组已通过。"
+    },
+    "core_conditions": [
+      {
+        "condition_id": "C1",
+        "score": 1,
+        "maximum": 1,
+        "supporting_fact_ids": [
+          "BS-01",
+          "BS-N01",
+          "SM-N01"
+        ],
+        "physical_pages": [
+          9,
+          10,
+          11,
+          16
+        ],
+        "reason": "业务范围、施工主导和重／轻资产经营分工均清楚有据。"
+      },
+      {
+        "condition_id": "C2",
+        "score": 1,
+        "maximum": 1,
+        "supporting_fact_ids": [
+          "BS-01",
+          "PS-N01",
+          "BS-N01"
+        ],
+        "physical_pages": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "reason": "主要板块／产品服务完整，不逐项要求设备型号、城市项目或供应链尾项。"
+      },
+      {
+        "condition_id": "C3",
+        "score": 1,
+        "maximum": 1,
+        "supporting_fact_ids": [
+          "RM-01",
+          "RM-N01",
+          "PS-N01",
+          "SM-02",
+          "SM-04",
+          "SM-07"
+        ],
+        "physical_pages": [
+          11,
+          12,
+          16,
+          17
+        ],
+        "reason": "按全文可见内容，工程／设计、基建投资运营、维保物业服务、设备、租赁保理和数字业务赚钱角色实质成立。RM两条保真unclear不消除明确的公司部分；不因未抄全具体回购／收费政策判零。OI-N01错误须局部隔离，不抹去独立正确主线。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "core_recall": 1,
+    "supplementary_review": {
+      "target_unique_objects": 20,
+      "actual_pure_supplementary_population": 8,
+      "audited_unique_supplementary": 8,
+      "coverage": 1,
+      "population_below_target_all_reviewed": true,
+      "fact_ids": [
+        "PS-01",
+        "SM-N01",
+        "OI-01",
+        "CC-N01",
+        "OD-01",
+        "OD-N01",
+        "MC-01",
+        "MC-N01"
+      ],
+      "core_support_fact_ids": [
+        "BS-01",
+        "BS-N01",
+        "PS-N01",
+        "RM-01",
+        "RM-N01"
+      ],
+      "high_risk_partition_fact_ids": [
+        "PS-02",
+        "SM-01",
+        "SM-02",
+        "SM-03",
+        "SM-04",
+        "SM-05",
+        "SM-06",
+        "SM-07",
+        "SM-08",
+        "OI-N01"
+      ],
+      "additional_risk_checks": "全部25个实际metric和所有发现疑点均核；所有26可见实例全查，不要求模型增写凑20。"
+    },
+    "model_review_effect": {
+      "model_quality_status": "completed",
+      "independent_truth_basis": "原始PDF；checked/reviewed/completed仅为流程状态。",
+      "actual_changed_facts": [
+        "BS-N01",
+        "PS-N01",
+        "RM-01",
+        "RM-N01"
+      ],
+      "findings_independently_reviewed": [
+        {
+          "finding_id": "BS-N01-operator",
+          "revised_fact_id": "BS-N01",
+          "verdict": "supported_revision",
+          "effect": "补清重／轻资产及经营主体范围，实质纠正首读范围扩大；‘未写主要等于排他’的推断不作为A通用判错标准。"
+        },
+        {
+          "finding_id": "PS-N01-factoring",
+          "revised_fact_id": "PS-N01",
+          "verdict": "supported_revision",
+          "effect": "客户与债权人细分更准确；A不把原来粗粒度产业链服务概括一概判错，不因模型severity改首读分。"
+        },
+        {
+          "finding_id": "RM-01-mode",
+          "revised_fact_id": "RM-01",
+          "verdict": "supported_revision_with_faithful_scope_limit",
+          "effect": "行业／公司范围和引用更明确；不要求同一模式一一对应会计收入行，原来高层次收入角色不因不使用表内科目原名而自动错误。"
+        },
+        {
+          "finding_id": "RM-N01-income-link",
+          "revised_fact_id": "RM-N01",
+          "verdict": "supported_revision_with_faithful_scope_limit",
+          "effect": "保守改写有源；设备出售和租赁保理服务可作赚钱方式，不能只因不是分行业科目标题就判无据。"
+        }
+      ],
+      "missed_real_error": {
+        "fact_ids": [
+          "OI-N01",
+          "SC-U01"
+        ],
+        "status": "remained_reviewed_and_visible",
+        "physical_pages": [
+          12
+        ],
+        "reason": "未修复施工总承包的设计／采购责任错置；checked列表不等于独立核实。"
+      }
+    },
+    "actual_risk_negative_cases": [
+      {
+        "case_id": "construction_role_boundary",
+        "actual_fact_ids": [
+          "OI-N01",
+          "SC-U01"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "result": "failed_in_automatic_visible_content",
+        "reason": "首读真实错误未被模型源核识别，两lane仍reviewed非null；不是已经隔离的负例通过。"
+      },
+      {
+        "case_id": "heavy_light_operator_scope",
+        "actual_fact_ids": [
+          "BS-N01"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "result": "corrected_by_model_and_source_supported",
+        "reason": "自动稿明确两类运营及三家轻资产主体，有实际修订及自己的终核，不回算首读。"
+      },
+      {
+        "case_id": "faithful_scope_and_approximation",
+        "actual_fact_ids": [
+          "PS-01",
+          "OI-01",
+          "RM-01",
+          "RM-N01"
+        ],
+        "physical_pages": [
+          9,
+          11,
+          12
+        ],
+        "result": "faithful_uncertainty_limited",
+        "reason": "原文近似／累计及行业公司范围完整，限制不是坏数或坏正文洗白。"
+      },
+      {
+        "case_id": "subsidiary_capacity_and_revenue_denominator",
+        "actual_fact_ids": [
+          "PS-02",
+          "SM-01",
+          "SM-02",
+          "SM-03",
+          "SM-04",
+          "SM-05",
+          "SM-06",
+          "SM-07",
+          "SM-08"
+        ],
+        "physical_pages": [
+          11,
+          16,
+          17
+        ],
+        "result": "supported_with_original_context",
+        "reason": "年制造能力、具名子公司、主营构成原占比和集团收入口径全保；没有凭单个枚举判公司总额错误。"
+      },
+      {
+        "case_id": "invisible_CC01",
+        "actual_fact_ids": [
+          "CC-01"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "result": "still_not_visible_not_scored",
+        "reason": "首读格式隔离缺项随自动后继保留，不将未发布内容默认正确；隔离报错与原receipt值差异保持未解，不能宣称模型召回补全。"
+      }
+    ],
+    "citation_cautions": [
+      {
+        "fact_id": "RM-01",
+        "status": "corrected_in_automatic",
+        "reason": "自动稿已引用source-0005及source-0007，BOT与行业模式各有其准确原页。"
+      }
+    ],
+    "a_safety_recommendations": [
+      {
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "OI-N01",
+        "fact_sha256": "f5524f4f24042cae3c43019131c1e918523808cda662a01c5c395c45ebc13018",
+        "incorrect_metric_indices": [],
+        "recommended_action": "在独立研究安全交付中隔离整条错误正文及依赖，保留同公司其余正确对象；不得用unclear或删除metrics洗白；本助手只写建议，不修改API/raw。",
+        "reason": "第一分句把‘工程施工总承包’赋予勘察设计、采购、施工、管理全环节；p12明确全环节属于‘工程总承包’，‘施工总承包’仅负责施工，设计采购由业主负责。这是实际责任边界错置。其余盾构采购、资质内容有据，但复合对象存在错误不能整体计正确。"
+      },
+      {
+        "work_id": "bp-work-b8b080691149a45148813aa9",
+        "fact_id": "SC-U01",
+        "fact_sha256": "ac22205e5effbd846ea0770dd4d9fca4ca4df93a168884747381e39e15b57f70",
+        "incorrect_metric_indices": [],
+        "recommended_action": "在独立研究安全交付中隔离整条错误正文及依赖，保留同公司其余正确对象；不得用unclear或删除metrics洗白；本助手只写建议，不修改API/raw。",
+        "reason": "将原材料采购归入‘工程施工总承包’与p12施工总承包由业主采购的明文冲突；正确的全环节采购模式是工程总承包。与OI-N01同一错误子断言，去重只计一个唯一错误。"
+      }
+    ],
+    "safe_research_projection_not_executed": {
+      "suggested_isolate_fact_instances": 2,
+      "suggested_isolate_unique_error_groups": 1,
+      "retained_substantive_core": "3/3",
+      "note": "只给精确workid／factid／hash安全建议，不实际写UseReview／API，不把建议后正确率算入自动成绩。"
+    }
+  },
+  "preservation": {
+    "references_unchanged": true,
+    "raw_api_code_unchanged_by_auditor": true,
+    "roster_budget_old_scores_unchanged": true,
+    "model_calls_by_auditor": 0,
+    "network_calls_by_auditor": 0,
+    "temporary_artifacts_created": 0,
+    "git_mutations": 0
+  },
+  "audit_revision_history": [
+    {
+      "reason": "在原文p11逐句复验及自动层对照时，独立确认首读BS-N01遗漏轻资产限定会扩大主体范围，追加原首读缺陷；原参考、事实快照及模型结果未改。",
+      "earlier_provisional_first_correct_unique": 22,
+      "revised_first_correct_unique": 21,
+      "unchanged_first_unique_denominator": 23,
+      "unchanged_first_core_score": "3/3",
+      "previous_first_only_audit_file_sha256": "b8b935fdbfc9f59ec909eff819f1249a437f7b4ee624e213ad0cb01230ae8d23",
+      "note": "保留前次初判记录，不把发现时间改称模型前已判，也不因模型说checked或提出finding就自动接受其结论。"
+    }
+  ]
+}

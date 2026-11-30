@@ -1,0 +1,100 @@
+{
+  "task": "6.GF",
+  "state": "authorized_owned_temporary_cleanup_complete",
+  "date": "2026-11-30",
+  "authorization": "User explicitly authorized deletion after successful A publisher/actual HTTP closure; A owns Git/document handoff.",
+  "deleted_roots": [
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX",
+      "regular_files": 27,
+      "logical_bytes": 24619158,
+      "nested_directories": 21,
+      "root_directory_removed": true,
+      "absence_verified": true,
+      "symlinks": 0
+    }
+  ],
+  "deleted_regular_files_this_final_cleanup": 27,
+  "deleted_logical_bytes_this_final_cleanup": 24619158,
+  "earlier_owned_script_cleanup": {
+    "regular_files": 3,
+    "logical_bytes": 28837,
+    "names": [
+      "check_source_boundary.py",
+      "collect_resources.py",
+      "index_audits.py"
+    ],
+    "already_recorded_in": "b-final-review.json/post_publication_verification/cleanup",
+    "not_counted_twice_in_final_root_delete": true
+  },
+  "cumulative_GF_owned_temporary_regular_files_removed": 30,
+  "cumulative_GF_owned_temporary_logical_bytes_removed": 24647995,
+  "occupancy_check": {
+    "command": "lsof +D /home/python/Quote/data/QuoteBak/company-profile-6gf-b-fqM0jYQX",
+    "exit_code": 1,
+    "open_task_files_listed": 0,
+    "warnings": "Only unrelated mqueue and hugepages filesystems could not be stat'ed; no task file handles were listed.",
+    "original_run_lock_exclusively_acquired_and_released_before_delete": true
+  },
+  "other_B_GF_temporary_roots": {
+    "bounded_inventory": "QuoteBak immediate child directories matching company-profile-6gf-b-* only",
+    "additional_owned_roots_found": [],
+    "unknown_or_A_roots_removed": false
+  },
+  "preservation_checks": {
+    "final_artifact_sha256": {
+      "publish_research.py": "772d5d6a59f1f2090364bc5b189013dca29b8bb7b83f1421b2b26c1aee8ab538",
+      "a-publication.json": "7b5aed3c42141aa151b453d04efcfd2ad981a9b8235952b2a68ba5501dceb44c",
+      "a-publication-approval.json": "dcb07f2f206e02aeb2fb131b87c1f34efe441c50fee6ec0c74d14f578cfbfad7",
+      "a-quality-result.json": "d12823e6fd2144b15a31ee39786a0c4f2d3c4412ff52b2733a40e68615ff8a03",
+      "a-http-result.json": "154b9e50fddd1040520913c77af415d85107edc68efc789618f37209de9ff627",
+      "a-original-run-seal.json": "a7573a3e1c52c53347a7ed1a545433231c945cfd06802c53cf710d0330e8e387",
+      "a-protection-baseline.json": "e0e992d2494d61d8e3217f607e023f19829910a2d2b5fcbcbc4fca75bd387800",
+      "b-original-run-seal.json": "a86a3899b5529934a573386860e67e829c8deed94a7aae0b29edc68751c81843",
+      "b-resource-summary.json": "9b86683d739defd2f6440c8f14ff15c79508cbe573ab0aa4245237b2f63ee839",
+      "b-audit-index-final.json": "174722edc6ceac360c5c0ab2e05f2d935cf1dfb0dfb9b19e55c8a005e1a08211",
+      "b-postrun-resource.py": "a72db7774b3ad5d7ab78aeaa9f51f9da690a924e1e4bcc6a16007119f64d94d5",
+      "b-postrun-audit.py": "5d780cfcfbef3a941fd67dca28b2cde7e0c394ac9a5b08fff1e17eac3e2ea177"
+    },
+    "original_seal_files": 404,
+    "original_seal_drift": [],
+    "old_protected_files": 504,
+    "old_protected_drift": [],
+    "runtime_files": 122,
+    "runtime_bundle_sha256": "f4f50217a5b9de5c6c11224126c86a112506c8bb6bc82c95eb461e6c894cf41a",
+    "runtime_drift": [],
+    "public_pdf_hashes_unchanged": 20,
+    "verified_useful_shared_caches_retained": 4,
+    "publication": {
+      "state": "published",
+      "new_companies": 20,
+      "total_companies": 99,
+      "visible_facts": 478,
+      "visible_metrics": 538,
+      "source_only_instances": 3,
+      "model_calls": 0,
+      "all20_local_query_export_fresh_equal": true
+    },
+    "actual_HTTP": {
+      "state": "passed",
+      "catalog_status": 200,
+      "catalog_companies": 99,
+      "batch_status": 200,
+      "batch_profiles": 20,
+      "full_profiles_equal": true,
+      "new_model_calls": 0,
+      "tasks_submitted": 0,
+      "service_restarted": false
+    },
+    "root_absent": true
+  },
+  "preserved_scope": "All persistent evidence-directory JSON originals (including source/audit/quality/approval/publication/HTTP/resource/index and both run seals), the404 sealed original run files, old504 protected research files, main99 safe publications, all20 official PDFs and useful shared caches. No database contents dumped.",
+  "recoverability": "Removed only isolated reconstructible task databases, short generated scripts, duplicate metadata snapshots, logs and run lock after authoritative source/raw/results and publication/HTTP receipts were persisted. No business/source asset removed.",
+  "actions": {
+    "new_models": 0,
+    "network_calls": 0,
+    "main_writes": 0,
+    "git_mutations": 0,
+    "new_tests": 0
+  }
+}

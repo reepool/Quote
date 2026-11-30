@@ -1,0 +1,66 @@
+{
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "603444.SH",
+  "name": "吉比特",
+  "group": "services",
+  "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/b6/b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad.pdf",
+  "pdf_sha256": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+  "report": {
+    "instrument_id": "603444.SH",
+    "fiscal_year": 2025,
+    "source": "cninfo",
+    "source_announcement_id": "1225034641",
+    "published_at": "2026-03-26T16:00:00+00:00",
+    "report_period": "2025-12-31",
+    "content_hash": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad"
+  },
+  "reference_author": "A_independent_original_pdf_services_reviewer",
+  "source_sections_and_physical_pages": [
+    {"section": "封面及重要提示、目录", "physical_pages": [1, 2, 3, 4], "purpose": "物理页1无可提取文字，物理页2标题明示2025年度；目录印刷页比物理页少1"},
+    {"section": "第三节 管理层讨论与分析／一、业务情况／主营业务及主要经营模式", "physical_pages": [16, 17], "purpose": "完整读网络游戏研发运营、虚拟道具收费及自主/联合/授权三种模式"},
+    {"section": "第三节／二、行业情况；三、经营情况讨论与分析／已上线产品介绍开头及问道、问道手游", "physical_pages": [18, 19, 20, 21], "purpose": "产品表跨页完整阅读，区分客户端、手机、小程序，自研与代理；行业数据不当公司数据"},
+    {"section": "第三节／五、主要经营情况／主营业务分析／收入成本与分行业、分产品、分地区构成", "physical_pages": [32, 33, 34], "purpose": "核合并总额、主营总额、游戏收入及三运营模式；续页保币种单位及上期/同比列"}
+  ],
+  "core_conditions": [
+    {
+      "id": "C1",
+      "question": "公司做什么",
+      "expected_answer": "公司专注网络游戏研发制作与商业化运营，通过雷霆游戏平台运营自研和代理产品，并覆盖自主运营、与第三方平台联合运营、授权外部运营商运营三种模式；主要收入是游戏业务，不按软件行业名称推成通用软件服务。",
+      "source_sections_and_physical_pages": [{"section": "第三节／一、业务情况及经营模式", "physical_pages": [16, 17]}, {"section": "五、收入构成", "physical_pages": [33, 34]}]
+    },
+    {
+      "id": "C2",
+      "question": "主要板块、产品和服务",
+      "expected_answer": "产品覆盖客户端游戏《问道》、手机游戏《问道手游》《一念逍遥》《问剑长生》《杖剑传说》等及小程序游戏《道友来挖宝》；同时运营代理游戏，已上线表包括《九牧之野》《奥比岛：梦想国度》《封神幻想世界》《不思议迷宫》等，另有自研《奇葩战斗家》。自研、代理是产品来源，自主、联合、授权是运营方式，不能混为相同分类。2025新增主要贡献产品及境外版本应与存量长线产品并列理解，不把未来储备当已上线。",
+      "source_sections_and_physical_pages": [{"section": "第三节／一、主营业务及三、已上线产品介绍", "physical_pages": [16, 17, 20, 21]}, {"section": "五、营业收入变动原因", "physical_pages": [32, 34]}]
+    },
+    {
+      "id": "C3",
+      "question": "主要赚钱机制",
+      "expected_answer": "公司游戏收入主要来自免费进入游戏后销售虚拟道具。自主运营在雷霆游戏平台发行推广自研或外部研发产品；联合运营与苹果、华为、vivo、Google Play等第三方应用平台协作发行推广；授权运营将自研游戏交外部运营商发行推广，公司提供技术支持和后续内容研发，《问道》端游为授权运营。收入以自主运营、联合运营为主，授权运营也为原文明示变现路径；境内外均有游戏收入，不能把行业列举的下载、时长、广告收费一律写成公司主要收费方式。",
+      "source_sections_and_physical_pages": [{"section": "第三节／一、主要经营模式", "physical_pages": [17]}, {"section": "五、主营业务分产品及分地区", "physical_pages": [33, 34]}]
+    }
+  ],
+  "important_numbers": [
+    {"name": "营业收入", "value": "6204659480.39", "unit": "人民币元", "period": "2025年度", "subject": "公司合并营业收入", "physical_pages": [32]},
+    {"name": "主营业务收入", "value": "6191343281.22", "unit": "人民币元", "period": "2025年度", "subject": "公司主营业务收入，不等于营业收入总额", "physical_pages": [33]},
+    {"name": "游戏收入", "value": "6169858430.67", "unit": "人民币元", "period": "2025年度", "subject": "主营业务分行业游戏收入", "physical_pages": [33]},
+    {"name": "自主运营收入", "value": "3892780869.23", "unit": "人民币元", "period": "2025年度", "subject": "主营业务分产品运营模式收入", "physical_pages": [33]},
+    {"name": "联合运营收入", "value": "1996791660.40", "unit": "人民币元", "period": "2025年度", "subject": "主营业务分产品运营模式收入", "physical_pages": [33]},
+    {"name": "授权运营收入", "value": "280285901.04", "unit": "人民币元", "period": "2025年度", "subject": "主营业务分产品运营模式收入", "physical_pages": [33]},
+    {"name": "境内主营业务收入", "value": "5262755159.26", "unit": "人民币元", "period": "2025年度", "subject": "主营业务地区切片，非独立新产品收入", "physical_pages": [33, 34]},
+    {"name": "境外（含港澳台）主营业务收入", "value": "928588121.96", "unit": "人民币元", "period": "2025年度", "subject": "主营业务地区切片，非合并全部收入", "physical_pages": [33, 34]}
+  ],
+  "qualifications": [
+    "本PDF标题明确2025年年报，印刷页15对应物理页16；物理页1无可提取文本不声称其图像内容已核。",
+    "收费模式原文先列行业一般模式，再明确公司主要依靠虚拟道具收费；不将前一列举自动当作公司四种主要收入机制。",
+    "自研与代理、三种运营模式、境内外地区是不同分类，可能交叉，不能重复加总；授权不是自研产品全部的唯一运营方式。",
+    "营业收入62.0466亿元、主营业务61.9134亿元、游戏收入61.6986亿元是不同科目，不混称同一总额；其他收入和非主营差额不反向猜业务。",
+    "本年新品和完整运营年度带来增量，同时问道手游、一念逍遥大陆等有同比下降；不把整体增长写成每款游戏均增长。未读每款游戏完整细节和储备列表，不要求所有产品名字或金额成为必填条件。",
+    "未扩读财务收入确认、全部流水转收入/分成会计附注、风险章节或全文；收费和三运营角色在已读章节已清楚，不推具体分成比例或总额/净额法。行业规模、排名及未来投入非公司已实现收入。"
+  ],
+  "reference_sent_to_model": false,
+  "model_output_seen": false,
+  "historical_semantic_answers_used": false
+}

@@ -1,0 +1,1527 @@
+{
+  "task": "6.GF",
+  "role": "A original-source independent judgment",
+  "instrument_id": "688981.SH",
+  "reference_sha256": "d5e6f9c5891f8642bde1e3c14d6548e259df0a5176f6bac760f3b56d2d073645",
+  "reference_changed": false,
+  "phases": {
+    "first": {
+      "profile_sha256": "38ed8335562ca329a822af66a1d5c729caa167c5daea3cc75412664f5ca87d5e",
+      "source_judgments": [
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "business_structure",
+          "fact_id": "F-BS-01",
+          "fact_sha256": "a6002650c661ed7f6cfd0379e80b811a13e9f7624825ccd95a38e8704c50e7ce",
+          "text": "公司业务由集成电路晶圆代工及设计服务与IP支持、光掩模制造等配套服务构成，晶圆代工是核心业务。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13页晶圆代工和设计/IP/掩模配套，主次真实。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "business_structure",
+          "fact_id": "NF-BS-01",
+          "fact_sha256": "48442829ec3eb4be26bd8b3b92865b7db2ce79a434e5b23330c8d54d2eca64ff",
+          "text": "公司是世界领先的集成电路晶圆代工企业之一，也是中国大陆集成电路制造业领导者，拥有领先的工艺制造能力、产能优势和服务配套，向全球客户提供8英寸和12英寸晶圆代工与技术服务。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13页8/12英寸全球客户代工与技术服务，不是品牌终端制造。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "products_services",
+          "fact_id": "F-PS-01",
+          "fact_sha256": "202024a0ddd2e0684f9855110f67ad598a67c0adae109e6941094a4af24e8f58",
+          "text": "公司向全球客户提供8英寸和12英寸晶圆代工与技术服务，并提供设计服务与IP支持、光掩模制造等一站式配套服务。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13页8/12英寸代工及一站式设计/IP/光掩模。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "products_services",
+          "fact_id": "NF-PS-01",
+          "fact_sha256": "3aafad28076152d561254ef7224185db2d7340c702dfd62fbc63db0a35d318a5",
+          "text": "晶圆代工收入按应用分类覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车，反映公司代工产品的下游使用领域。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            26
+          ],
+          "A_basis": "26页代工收入应用五分类，明确只是下游用途。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "revenue_model",
+          "fact_id": "F-RM-01",
+          "fact_sha256": "bd187683461c9abd9f503c54c0ec73e824c8ecfa52c3e6176388b66227bcab64",
+          "text": "报告期内，本集团实现主营业务收入人民币66,580.2百万元，同比增加16.6%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "主营业务收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "主营业务收入同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "A_basis": "15页主营66580.2百万元/同比16.6%，原文展示精度，不与25页总营业收入混同。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "revenue_model",
+          "fact_id": "F-RM-02",
+          "fact_sha256": "c66a970d0a998e97c99679b4d3a75dc4aeabb36ade99070514a11d3240385bdc",
+          "text": "其中，晶圆代工业务收入为人民币62,794.0百万元，同比增加17.9%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "晶圆代工业务收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "晶圆代工业务收入同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "A_basis": "15页代工62794.0百万元/同比17.9%，原文直接披露非模型换算。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "revenue_model",
+          "fact_id": "NF-RM-01",
+          "fact_sha256": "ee8889beb1b2c8f07a96ae4b0e05c164a68912011c0897928679c112a516f5a6",
+          "text": "公司主要通过集成电路晶圆代工业务取得收入，并提供设计服务与IP支持、光掩模制造等配套服务；销售团队与客户签订订单，按订单提供晶圆代工及相关配套服务。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13,
+            14
+          ],
+          "A_basis": "13–14页按订单晶圆代工与技术配套取得收入的角色。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "scale_and_mix",
+          "fact_id": "F-SM-01",
+          "fact_sha256": "0cd80f480c2f71a585e26436fc838d268977711a9334e4dc064df494c1dd8373",
+          "text": "2025年公司营业收入为67,323,192千元。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            8
+          ],
+          "A_basis": "8/25页总营业收入67323192人民币千元，非主营66580241。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "scale_and_mix",
+          "fact_id": "F-SM-02",
+          "fact_sha256": "cdff6b672c39238983eb41ee47f20065992f566fc3baf3f735951ac9bcb0711c",
+          "text": "2025年公司毛利率为21.6%，净利率为10.7%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "净利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            9
+          ],
+          "A_basis": "9页毛利21.6%、净利10.7%各自科目，不是归母净利除收入。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "scale_and_mix",
+          "fact_id": "F-SM-03",
+          "fact_sha256": "c4233e66993d35e785f415ead2731d2637c0b060f79445690d10b7b6bc27a5e5",
+          "text": "集成电路晶圆制造代工收入按应用分类：智能手机占23.1%，电脑与平板占14.8%，消费电子占43.2%，互联与可穿戴占7.9%，工业与汽车占11.0%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 5,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "集成电路晶圆制造代工收入占比-智能手机",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "集成电路晶圆制造代工收入占比-电脑与平板",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "集成电路晶圆制造代工收入占比-消费电子",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "集成电路晶圆制造代工收入占比-互联与可穿戴",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 4,
+              "name": "集成电路晶圆制造代工收入占比-工业与汽车",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            26
+          ],
+          "A_basis": "26页应用收入23.1/14.8/43.2/7.9/11.0，分母代工收入非全公司销量。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "scale_and_mix",
+          "fact_id": "F-SM-04",
+          "fact_sha256": "f5673de7948b1573e41940f596a065267ef09ab2a5462c1d8a8a5d0488a3003b",
+          "text": "集成电路晶圆制造代工收入按尺寸分类：8英寸晶圆占22.9%，12英寸晶圆占77.1%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "集成电路晶圆制造代工收入占比-8英寸晶圆",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "集成电路晶圆制造代工收入占比-12英寸晶圆",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            26
+          ],
+          "A_basis": "26页尺寸收入8寸22.9/12寸77.1，非销量比例。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "scale_and_mix",
+          "fact_id": "NF-SM-01",
+          "fact_sha256": "2f12eed1177f32647a50dd45be2b3d5e0f6b985c78d2d1c414842b8147748ff5",
+          "text": "公司按应用和晶圆尺寸披露晶圆代工收入结构，用于说明收入来源的下游领域与产品尺寸分布。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            26
+          ],
+          "A_basis": "26页按应用与尺寸解释不同收入切片。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "operations_and_inputs",
+          "fact_id": "F-OI-01",
+          "fact_sha256": "f8e85585893b9ae1b246249ab83bd6e8aa7f7d3d29b298768837eb95b2fe19a6",
+          "text": "集成电路晶圆制造代工成本构成中，直接材料3,201,141千元，直接人工690,815千元，制造费用45,558,322千元。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "集成电路晶圆制造代工成本-直接材料",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "集成电路晶圆制造代工成本-直接人工",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "集成电路晶圆制造代工成本-制造费用",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            27
+          ],
+          "A_basis": "27页代工直接材料3201141/人工690815/制造45558322千元，同产品成本原行，不捏造分母。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "operations_and_inputs",
+          "fact_id": "NF-OI-01",
+          "fact_sha256": "3a9a18ef9b1c7bb48842d47ce692f5ebb859d688230a5ea292ac7cc3493951e2",
+          "text": "公司按市场需求规划产能并按计划投产；客户按设计规则设计产品后，公司进行小批量试产，经封装测试、功能验证等环节进入风险量产，再进入批量生产。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13–14页客户设计后小批量、风险量产、批量流程有据。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "operations_and_inputs",
+          "fact_id": "NF-OI-02",
+          "fact_sha256": "311d19234132cafc40c98b81ae893b43e52b065d316d0e9dec9a26900d56c89b",
+          "text": "公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技术服务等，并建立供应商准入、考核评价及能力发展机制。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13页物料、零备件、设备软件/技术服务及供应商管理真实。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "customers_channels_markets",
+          "fact_id": "F-CC-01",
+          "fact_sha256": "e5f54bcfc6e04c9d74d1a88a691ff941af1daed6abd9c05492db62017d34947f",
+          "text": "本报告期内，第一名和前五名客户销售额分别占年度主营业务收入的8.0%和35.8%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "第一名客户销售额占年度主营业务收入比例",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "前五名客户销售额占年度主营业务收入比例",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            27
+          ],
+          "A_basis": "27页首客户8.0及前五35.8%，年度主营收入分母不换全营收。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "customers_channels_markets",
+          "fact_id": "NF-CC-01",
+          "fact_sha256": "98af4c4dae471a7b720c42554232e182f5b2d0ef5c3d333354dfa56abb82a8d4",
+          "text": "公司采用多种营销方式拓展客户，与客户建立合作关系后直接沟通并制定符合其需求的解决方案；通过市场研究、拜访目标客户、与设计服务公司、IP供应商、EDA厂商、封装测试厂商、行业协会及产业促进中心合作，以及技术研讨会、专业会展、峰会、论坛和网站、口碑等渠道获取客户。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14
+          ],
+          "A_basis": "14页客户直沟通及设计/IP/EDA封测渠道获客有源。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "customers_channels_markets",
+          "fact_id": "NF-CC-02",
+          "fact_sha256": "08926c64653f63f4a7b3ebca247b9c65bb78f1ba8243f6caf1d3d5ba7bb8d4cf",
+          "text": "公司向全球客户提供晶圆代工与技术服务，晶圆代工收入应用覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13,
+            26
+          ],
+          "A_basis": "13/26页全球客户及下游应用，不把终端列为自产商品。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "operating_drivers",
+          "fact_id": "F-OD-01",
+          "fact_sha256": "3df1ec2c7ee927b52244c6a8f2a502857c0f8fe7b3eeb5484ecf1786b8bf0d56",
+          "text": "2025年归属于上市公司股东的净利润为5,040,734千元，同比增加36.3%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "归属于上市公司股东的净利润",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "归属于上市公司股东的净利润同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            8
+          ],
+          "A_basis": "8–9页归母5040734千元/36.3%，不同于合并净利及净利率。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "operating_drivers",
+          "fact_id": "F-OD-02",
+          "fact_sha256": "f952a5a08db6fbe526a7d72876b5155651ab0cb3ac012006298b79d5435170fa",
+          "text": "销售晶圆的数量（折合8英寸标准逻辑）由上年的802.1万片增加20.9%至本年的969.7万片。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "销售晶圆数量（折合8英寸标准逻辑）",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "销售晶圆数量（折合8英寸标准逻辑）",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "销售晶圆数量同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            25
+          ],
+          "A_basis": "25页8寸标准逻辑折合销量969.7/2024 802.1万片及20.9%。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "operating_drivers",
+          "fact_id": "NF-OD-01",
+          "fact_sha256": "92e108fb76cf33f61f965fe4ec52ee29d39fdf99751d5ac707d49d7e50a22aaa",
+          "text": "公司营业收入变动主要由于本年晶圆销量增加；归属于上市公司股东的净利润和扣除非经常性损益的净利润增加主要由于晶圆销量增加、产能利用率上升及产品组合变动所致。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            9,
+            25
+          ],
+          "A_basis": "9/25页原文收入/利润增长因销量利用率组合，不以行业需求推未述因果。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "material_changes",
+          "fact_id": "F-MC-01",
+          "fact_sha256": "8182d217dd4375608b4a44eb7ee52263817e6cf2cdf3110801c6870fe57d09e2",
+          "text": "2025年末晶圆库存量为1,596,016片，库存量比上年增加36.8%，主要由于生产备货。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "晶圆库存量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "晶圆库存量同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            26
+          ],
+          "A_basis": "26页年末库存1596016片/36.8%，原文生产备货。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "material_changes",
+          "fact_id": "NF-MC-01",
+          "fact_sha256": "37071ac5d248fcb5b041989354b4dd284753059321e1bb225f99f66aca31e6b9",
+          "text": "报告期内，公司披露晶圆代工模式的关键因素未发生重大变化。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14
+          ],
+          "A_basis": "14页原文模式关键因素未变，非按不适用勾选臆断。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "material_changes",
+          "fact_id": "NF-MC-02",
+          "fact_sha256": "1a38d31b72cd1585cd7624755c06ad25a088c12142b1bea3b3d126ac665270e4",
+          "text": "投资活动产生的现金流量净额变动主要由于本年建造厂房和购买设备支出增加、投资支付的现金增加及处置权益性投资取得的现金减少；筹资活动产生的现金流量净额变动主要由于本年收到少数股东资本注资。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            25
+          ],
+          "A_basis": "25页投资/筹资现金流变动原因逐句有据，少数资本注资非收入。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "position",
+          "fact_id": "F-SC-P-01",
+          "fact_sha256": "bb797d081c7ff3f69674ff66127041683d92d6bebb3d8fc58a705e2e72d643ce",
+          "text": "公司处于集成电路晶圆制造代工环节，按客户设计需求组织小批量试产、风险量产和批量生产，并提供晶圆代工及相关配套服务。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13,
+            14
+          ],
+          "A_basis": "13–14页代工制造环节和试产/量产角色有源归纳。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "upstream_inputs",
+          "fact_id": "F-SC-U-01",
+          "fact_sha256": "4318a4fdae97158f19d295065d820e332237ff8770d68ffad507968bafdbd983",
+          "text": "公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技术服务等。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13页明示采购物料设备软件/技术服务，无猜供应商名称。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-f7d9a37c5afc411473858317",
+          "element": "downstream_customers",
+          "fact_id": "F-SC-D-01",
+          "fact_sha256": "ad0fb48674df9020db4a37cc88c5b992b21b6345063bfd00484138f671afd2ac",
+          "text": "制造完成的产品最终发货至客户或其指定的下游封装、测试厂商；晶圆代工收入应用覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            26
+          ],
+          "A_basis": "14/26页交客户或指定封测、下游应用，未将全部封测归公司。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        }
+      ],
+      "visible_fact_count": 27,
+      "visible_metrics_checked": 26,
+      "all_actual_visible_facts_and_metrics_audited": true,
+      "core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "semantic_duplicate_groups": [
+        {
+          "representative": "F-PS-01",
+          "excluded": [
+            "F-BS-01",
+            "NF-BS-01"
+          ],
+          "reason": "晶圆代工及配套、8/12寸和全球客户定位已被完整产品事实代表，不按同义主业句加分"
+        },
+        {
+          "representative": "NF-OI-02",
+          "excluded": [
+            "F-SC-U-01"
+          ],
+          "reason": "同采购投入列表重复"
+        },
+        {
+          "representatives": [
+            "NF-OI-01",
+            "NF-RM-01"
+          ],
+          "excluded": [
+            "F-SC-P-01"
+          ],
+          "reason": "同试产/量产/制造服务位置说明重复"
+        },
+        {
+          "representatives": [
+            "F-PS-01",
+            "NF-PS-01"
+          ],
+          "excluded": [
+            "NF-CC-02"
+          ],
+          "reason": "全球客户和相同下游应用列表重复，NF-CC01另有获客方式保留"
+        }
+      ],
+      "deduplication_basis": "A核具体经济断言与来源，列明同义/组合已完全重复对象；各可见实例仍独核，不按不同lane重复加分。",
+      "counts": {
+        "raw_objects": 27,
+        "unique_objects": 22,
+        "correct": 22,
+        "incorrect": 0,
+        "unassessed": 0
+      },
+      "supplementary": {
+        "target": 20,
+        "actual_pure_population": 8,
+        "audited": 8,
+        "fact_ids": [
+          "F-SC-D-01",
+          "NF-CC-01",
+          "NF-MC-01",
+          "NF-MC-02",
+          "NF-OD-01",
+          "NF-OI-01",
+          "NF-OI-02",
+          "NF-SM-01"
+        ],
+        "core_ids": [
+          "F-PS-01",
+          "NF-PS-01",
+          "NF-RM-01"
+        ],
+        "high_risk_ids": [
+          "F-CC-01",
+          "F-MC-01",
+          "F-OD-01",
+          "F-OD-02",
+          "F-OI-01",
+          "F-RM-01",
+          "F-RM-02",
+          "F-SM-01",
+          "F-SM-02",
+          "F-SM-03",
+          "F-SM-04"
+        ],
+        "all_actual_checked": true
+      },
+      "supplementary_policy": "Core/high-risk all checked; all actual supplemental objects checked even if fewer20; detailed count tagged after core-support union.",
+      "actual_source_negative_challenges": [
+        "company vs business/geographic scope",
+        "period/stock and flow",
+        "amount/unit/header",
+        "plan versus actual",
+        "unsupported named relationship"
+      ],
+      "A_safety_recommendations": []
+    },
+    "automatic": {
+      "profile_sha256": "19e051791700a09306e3fd56930b0af6101deccf1d29c36836e07f64a7685947",
+      "source_judgments": [
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "business_structure",
+          "fact_id": "F-BS-01",
+          "fact_sha256": "a6002650c661ed7f6cfd0379e80b811a13e9f7624825ccd95a38e8704c50e7ce",
+          "text": "公司业务由集成电路晶圆代工及设计服务与IP支持、光掩模制造等配套服务构成，晶圆代工是核心业务。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13页晶圆代工和设计/IP/掩模配套，主次真实。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "business_structure",
+          "fact_id": "NF-BS-01",
+          "fact_sha256": "48442829ec3eb4be26bd8b3b92865b7db2ce79a434e5b23330c8d54d2eca64ff",
+          "text": "公司是世界领先的集成电路晶圆代工企业之一，也是中国大陆集成电路制造业领导者，拥有领先的工艺制造能力、产能优势和服务配套，向全球客户提供8英寸和12英寸晶圆代工与技术服务。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13页8/12英寸全球客户代工与技术服务，不是品牌终端制造。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "products_services",
+          "fact_id": "F-PS-01",
+          "fact_sha256": "202024a0ddd2e0684f9855110f67ad598a67c0adae109e6941094a4af24e8f58",
+          "text": "公司向全球客户提供8英寸和12英寸晶圆代工与技术服务，并提供设计服务与IP支持、光掩模制造等一站式配套服务。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13页8/12英寸代工及一站式设计/IP/光掩模。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "products_services",
+          "fact_id": "NF-PS-01",
+          "fact_sha256": "bf54d5829e2cad218e752ae0f0407fb74158c4b1104dae9adc643807519f1ba5",
+          "text": "晶圆代工收入按应用分类覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车，反映公司代工产品的下游使用领域。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            26
+          ],
+          "A_basis": "26页代工收入应用五分类，明确只是下游用途。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "revenue_model",
+          "fact_id": "F-RM-01",
+          "fact_sha256": "bd187683461c9abd9f503c54c0ec73e824c8ecfa52c3e6176388b66227bcab64",
+          "text": "报告期内，本集团实现主营业务收入人民币66,580.2百万元，同比增加16.6%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "主营业务收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "主营业务收入同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "A_basis": "15页主营66580.2百万元/同比16.6%，原文展示精度，不与25页总营业收入混同。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "revenue_model",
+          "fact_id": "F-RM-02",
+          "fact_sha256": "c66a970d0a998e97c99679b4d3a75dc4aeabb36ade99070514a11d3240385bdc",
+          "text": "其中，晶圆代工业务收入为人民币62,794.0百万元，同比增加17.9%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "晶圆代工业务收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "晶圆代工业务收入同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            15
+          ],
+          "A_basis": "15页代工62794.0百万元/同比17.9%，原文直接披露非模型换算。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "revenue_model",
+          "fact_id": "NF-RM-01",
+          "fact_sha256": "ee8889beb1b2c8f07a96ae4b0e05c164a68912011c0897928679c112a516f5a6",
+          "text": "公司主要通过集成电路晶圆代工业务取得收入，并提供设计服务与IP支持、光掩模制造等配套服务；销售团队与客户签订订单，按订单提供晶圆代工及相关配套服务。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13,
+            14
+          ],
+          "A_basis": "13–14页按订单晶圆代工与技术配套取得收入的角色。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "scale_and_mix",
+          "fact_id": "F-SM-01",
+          "fact_sha256": "0cd80f480c2f71a585e26436fc838d268977711a9334e4dc064df494c1dd8373",
+          "text": "2025年公司营业收入为67,323,192千元。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            8
+          ],
+          "A_basis": "8/25页总营业收入67323192人民币千元，非主营66580241。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "scale_and_mix",
+          "fact_id": "F-SM-02",
+          "fact_sha256": "cdff6b672c39238983eb41ee47f20065992f566fc3baf3f735951ac9bcb0711c",
+          "text": "2025年公司毛利率为21.6%，净利率为10.7%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "净利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            9
+          ],
+          "A_basis": "9页毛利21.6%、净利10.7%各自科目，不是归母净利除收入。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "scale_and_mix",
+          "fact_id": "F-SM-03",
+          "fact_sha256": "c4233e66993d35e785f415ead2731d2637c0b060f79445690d10b7b6bc27a5e5",
+          "text": "集成电路晶圆制造代工收入按应用分类：智能手机占23.1%，电脑与平板占14.8%，消费电子占43.2%，互联与可穿戴占7.9%，工业与汽车占11.0%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 5,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "集成电路晶圆制造代工收入占比-智能手机",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "集成电路晶圆制造代工收入占比-电脑与平板",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "集成电路晶圆制造代工收入占比-消费电子",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 3,
+              "name": "集成电路晶圆制造代工收入占比-互联与可穿戴",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 4,
+              "name": "集成电路晶圆制造代工收入占比-工业与汽车",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            26
+          ],
+          "A_basis": "26页应用收入23.1/14.8/43.2/7.9/11.0，分母代工收入非全公司销量。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "scale_and_mix",
+          "fact_id": "F-SM-04",
+          "fact_sha256": "f5673de7948b1573e41940f596a065267ef09ab2a5462c1d8a8a5d0488a3003b",
+          "text": "集成电路晶圆制造代工收入按尺寸分类：8英寸晶圆占22.9%，12英寸晶圆占77.1%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "集成电路晶圆制造代工收入占比-8英寸晶圆",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "集成电路晶圆制造代工收入占比-12英寸晶圆",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            26
+          ],
+          "A_basis": "26页尺寸收入8寸22.9/12寸77.1，非销量比例。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "scale_and_mix",
+          "fact_id": "NF-SM-01",
+          "fact_sha256": "2f12eed1177f32647a50dd45be2b3d5e0f6b985c78d2d1c414842b8147748ff5",
+          "text": "公司按应用和晶圆尺寸披露晶圆代工收入结构，用于说明收入来源的下游领域与产品尺寸分布。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            26
+          ],
+          "A_basis": "26页按应用与尺寸解释不同收入切片。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "operations_and_inputs",
+          "fact_id": "F-OI-01",
+          "fact_sha256": "8b0192e2eb5e906c532548469f4ec8cb0d583ec7112f8368499150951dc68179",
+          "text": "集成电路晶圆制造代工成本构成中，直接材料3,201,141千元，直接人工690,815千元，制造费用45,558,322千元。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "集成电路晶圆制造代工成本-直接材料",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "集成电路晶圆制造代工成本-直接人工",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "集成电路晶圆制造代工成本-制造费用",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            27
+          ],
+          "A_basis": "27页代工直接材料3201141/人工690815/制造45558322千元，同产品成本原行，不捏造分母。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "operations_and_inputs",
+          "fact_id": "NF-OI-01",
+          "fact_sha256": "3a9a18ef9b1c7bb48842d47ce692f5ebb859d688230a5ea292ac7cc3493951e2",
+          "text": "公司按市场需求规划产能并按计划投产；客户按设计规则设计产品后，公司进行小批量试产，经封装测试、功能验证等环节进入风险量产，再进入批量生产。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13–14页客户设计后小批量、风险量产、批量流程有据。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "operations_and_inputs",
+          "fact_id": "NF-OI-02",
+          "fact_sha256": "311d19234132cafc40c98b81ae893b43e52b065d316d0e9dec9a26900d56c89b",
+          "text": "公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技术服务等，并建立供应商准入、考核评价及能力发展机制。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13页物料、零备件、设备软件/技术服务及供应商管理真实。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "customers_channels_markets",
+          "fact_id": "F-CC-01",
+          "fact_sha256": "e5f54bcfc6e04c9d74d1a88a691ff941af1daed6abd9c05492db62017d34947f",
+          "text": "本报告期内，第一名和前五名客户销售额分别占年度主营业务收入的8.0%和35.8%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "第一名客户销售额占年度主营业务收入比例",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "前五名客户销售额占年度主营业务收入比例",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            27
+          ],
+          "A_basis": "27页首客户8.0及前五35.8%，年度主营收入分母不换全营收。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "customers_channels_markets",
+          "fact_id": "NF-CC-01",
+          "fact_sha256": "98af4c4dae471a7b720c42554232e182f5b2d0ef5c3d333354dfa56abb82a8d4",
+          "text": "公司采用多种营销方式拓展客户，与客户建立合作关系后直接沟通并制定符合其需求的解决方案；通过市场研究、拜访目标客户、与设计服务公司、IP供应商、EDA厂商、封装测试厂商、行业协会及产业促进中心合作，以及技术研讨会、专业会展、峰会、论坛和网站、口碑等渠道获取客户。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14
+          ],
+          "A_basis": "14页客户直沟通及设计/IP/EDA封测渠道获客有源。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "customers_channels_markets",
+          "fact_id": "NF-CC-02",
+          "fact_sha256": "08926c64653f63f4a7b3ebca247b9c65bb78f1ba8243f6caf1d3d5ba7bb8d4cf",
+          "text": "公司向全球客户提供晶圆代工与技术服务，晶圆代工收入应用覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13,
+            26
+          ],
+          "A_basis": "13/26页全球客户及下游应用，不把终端列为自产商品。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "operating_drivers",
+          "fact_id": "F-OD-01",
+          "fact_sha256": "3df1ec2c7ee927b52244c6a8f2a502857c0f8fe7b3eeb5484ecf1786b8bf0d56",
+          "text": "2025年归属于上市公司股东的净利润为5,040,734千元，同比增加36.3%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "归属于上市公司股东的净利润",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "归属于上市公司股东的净利润同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            8
+          ],
+          "A_basis": "8–9页归母5040734千元/36.3%，不同于合并净利及净利率。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "operating_drivers",
+          "fact_id": "F-OD-02",
+          "fact_sha256": "f952a5a08db6fbe526a7d72876b5155651ab0cb3ac012006298b79d5435170fa",
+          "text": "销售晶圆的数量（折合8英寸标准逻辑）由上年的802.1万片增加20.9%至本年的969.7万片。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 3,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "销售晶圆数量（折合8英寸标准逻辑）",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "销售晶圆数量（折合8英寸标准逻辑）",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 2,
+              "name": "销售晶圆数量同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            25
+          ],
+          "A_basis": "25页8寸标准逻辑折合销量969.7/2024 802.1万片及20.9%。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "operating_drivers",
+          "fact_id": "NF-OD-01",
+          "fact_sha256": "92e108fb76cf33f61f965fe4ec52ee29d39fdf99751d5ac707d49d7e50a22aaa",
+          "text": "公司营业收入变动主要由于本年晶圆销量增加；归属于上市公司股东的净利润和扣除非经常性损益的净利润增加主要由于晶圆销量增加、产能利用率上升及产品组合变动所致。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            9,
+            25
+          ],
+          "A_basis": "9/25页原文收入/利润增长因销量利用率组合，不以行业需求推未述因果。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "material_changes",
+          "fact_id": "F-MC-01",
+          "fact_sha256": "8182d217dd4375608b4a44eb7ee52263817e6cf2cdf3110801c6870fe57d09e2",
+          "text": "2025年末晶圆库存量为1,596,016片，库存量比上年增加36.8%，主要由于生产备货。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "晶圆库存量",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "晶圆库存量同比增减",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            26
+          ],
+          "A_basis": "26页年末库存1596016片/36.8%，原文生产备货。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "material_changes",
+          "fact_id": "NF-MC-01",
+          "fact_sha256": "37071ac5d248fcb5b041989354b4dd284753059321e1bb225f99f66aca31e6b9",
+          "text": "报告期内，公司披露晶圆代工模式的关键因素未发生重大变化。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14
+          ],
+          "A_basis": "14页原文模式关键因素未变，非按不适用勾选臆断。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "material_changes",
+          "fact_id": "NF-MC-02",
+          "fact_sha256": "1a38d31b72cd1585cd7624755c06ad25a088c12142b1bea3b3d126ac665270e4",
+          "text": "投资活动产生的现金流量净额变动主要由于本年建造厂房和购买设备支出增加、投资支付的现金增加及处置权益性投资取得的现金减少；筹资活动产生的现金流量净额变动主要由于本年收到少数股东资本注资。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            25
+          ],
+          "A_basis": "25页投资/筹资现金流变动原因逐句有据，少数资本注资非收入。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "position",
+          "fact_id": "F-SC-P-01",
+          "fact_sha256": "bb797d081c7ff3f69674ff66127041683d92d6bebb3d8fc58a705e2e72d643ce",
+          "text": "公司处于集成电路晶圆制造代工环节，按客户设计需求组织小批量试产、风险量产和批量生产，并提供晶圆代工及相关配套服务。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13,
+            14
+          ],
+          "A_basis": "13–14页代工制造环节和试产/量产角色有源归纳。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "upstream_inputs",
+          "fact_id": "F-SC-U-01",
+          "fact_sha256": "4318a4fdae97158f19d295065d820e332237ff8770d68ffad507968bafdbd983",
+          "text": "公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技术服务等。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            13
+          ],
+          "A_basis": "13页明示采购物料设备软件/技术服务，无猜供应商名称。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-46862f7b3172d065b5395210",
+          "element": "downstream_customers",
+          "fact_id": "F-SC-D-01",
+          "fact_sha256": "ad0fb48674df9020db4a37cc88c5b992b21b6345063bfd00484138f671afd2ac",
+          "text": "制造完成的产品最终发货至客户或其指定的下游封装、测试厂商；晶圆代工收入应用覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            14,
+            26
+          ],
+          "A_basis": "14/26页交客户或指定封测、下游应用，未将全部封测归公司。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        }
+      ],
+      "visible_fact_count": 27,
+      "visible_metrics_checked": 26,
+      "all_actual_visible_facts_and_metrics_audited": true,
+      "core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "semantic_duplicate_groups": [
+        {
+          "representative": "F-PS-01",
+          "excluded": [
+            "F-BS-01",
+            "NF-BS-01"
+          ],
+          "reason": "晶圆代工及配套、8/12寸和全球客户定位已被完整产品事实代表，不按同义主业句加分"
+        },
+        {
+          "representative": "NF-OI-02",
+          "excluded": [
+            "F-SC-U-01"
+          ],
+          "reason": "同采购投入列表重复"
+        },
+        {
+          "representatives": [
+            "NF-OI-01",
+            "NF-RM-01"
+          ],
+          "excluded": [
+            "F-SC-P-01"
+          ],
+          "reason": "同试产/量产/制造服务位置说明重复"
+        },
+        {
+          "representatives": [
+            "F-PS-01",
+            "NF-PS-01"
+          ],
+          "excluded": [
+            "NF-CC-02"
+          ],
+          "reason": "全球客户和相同下游应用列表重复，NF-CC01另有获客方式保留"
+        }
+      ],
+      "deduplication_basis": "A核具体经济断言与来源，列明同义/组合已完全重复对象；各可见实例仍独核，不按不同lane重复加分。",
+      "counts": {
+        "raw_objects": 27,
+        "unique_objects": 22,
+        "correct": 22,
+        "incorrect": 0,
+        "unassessed": 0
+      },
+      "supplementary": {
+        "target": 20,
+        "actual_pure_population": 8,
+        "audited": 8,
+        "fact_ids": [
+          "F-SC-D-01",
+          "NF-CC-01",
+          "NF-MC-01",
+          "NF-MC-02",
+          "NF-OD-01",
+          "NF-OI-01",
+          "NF-OI-02",
+          "NF-SM-01"
+        ],
+        "core_ids": [
+          "F-PS-01",
+          "NF-PS-01",
+          "NF-RM-01"
+        ],
+        "high_risk_ids": [
+          "F-CC-01",
+          "F-MC-01",
+          "F-OD-01",
+          "F-OD-02",
+          "F-OI-01",
+          "F-RM-01",
+          "F-RM-02",
+          "F-SM-01",
+          "F-SM-02",
+          "F-SM-03",
+          "F-SM-04"
+        ],
+        "all_actual_checked": true
+      },
+      "supplementary_policy": "Core/high-risk all checked; all actual supplemental objects checked even if fewer20; detailed count tagged after core-support union.",
+      "actual_source_negative_challenges": [
+        "company vs business/geographic scope",
+        "period/stock and flow",
+        "amount/unit/header",
+        "plan versus actual",
+        "unsupported named relationship"
+      ],
+      "A_safety_recommendations": []
+    }
+  }
+}

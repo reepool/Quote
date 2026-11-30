@@ -1,0 +1,4050 @@
+{
+  "schema_version": "independent_original_source_audit.v1",
+  "instrument_id": "000031.SZ",
+  "auditor_role": "A_independent_original_pdf_source_auditor",
+  "status": "first_and_automatic_independently_audited",
+  "reference": {
+    "file": "a-reference-000031.SZ.json",
+    "sha256": "a86110e7cdba0fcacc4d633c1a39404ab08eeb2848c15979c3a28a459476ca88",
+    "frozen_conditions": 3,
+    "modified": false
+  },
+  "source_pdf": {
+    "path": "/home/python/Quote/data/filings/announcements/blobs/d7/d7a38dbb0ff0121fca86338e698d59475f6df76a90caaaa8e26127fd92aaaacc.pdf",
+    "sha256": "d7a38dbb0ff0121fca86338e698d59475f6df76a90caaaa8e26127fd92aaaacc",
+    "verification": "同hash复用已读11—15、50及157页；本次定向复验12、13、15、50页，未扩读项目尾项。"
+  },
+  "hash_method": "对象hash=sha256(JSON UTF-8 ensure_ascii=false,sort_keys=true,separators=(',',':'));文件hash=原始字节。",
+  "scoring_policy": "每股固定三问各0或1，以实质主要板块／赚钱角色判；合同政策、小额类别、全部项目不逐项设门槛。主体按正文、指标名、对象关系及原文判断，不凭一个group枚举认定集团总额错误。",
+  "first": {
+    "status": "audited_all_nonnull_visible_objects",
+    "api_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000031.SZ/run/first-api.json",
+    "api_sha256": "597c91b44441f1d09b0d86f2932aae60cdc01b73e7ff75b6502c52f30d61e4ae",
+    "raw_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/raw20/company_profile_common_core.v1/bp-work-a75faecc14223e5fdcbb39bc.json",
+    "raw_sha256_at_audit": "83987fecda27052a273c41accf7cdd65bdb865f524a2c724241931e360674580",
+    "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+    "workpaper_sha256_from_api": "3bdb9d403f0fb8c822feebfb39f470baee40ab45ad6d38ff8e72367227cb4249",
+    "receipts": [
+      {
+        "request_id": "bp-work-a75faecc14223e5fdcbb39bc:workpaper:sections",
+        "purpose": "select_profile_sections",
+        "request_hash": "c6b63461e6f144a165772e9a04643f9c62300b0d4220680623c7b19c43198ff4",
+        "response_hash": "acc615524af890755e4583c4c9f8c15f22585fa7057d5362017d3560c64762f9",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 22454,
+          "output_tokens": 5933,
+          "total_tokens": 28387
+        }
+      },
+      {
+        "request_id": "bp-work-a75faecc14223e5fdcbb39bc:workpaper:extract",
+        "purpose": "extract_profile_workpaper",
+        "request_hash": "a25817917cec00dec05512bdefa2c5b4e914098fd4cfba7b347a559c9863c922",
+        "response_hash": "2d880c9f3ed2d3145e603bbe325d5e7d54b0d7a4a84fc6c762293deba6ed8288",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 18887,
+          "output_tokens": 28820,
+          "total_tokens": 47707
+        }
+      }
+    ],
+    "evidence_bindings": [
+      {
+        "id": "source-0001",
+        "pages": [
+          11
+        ],
+        "sha256": "7880e67e7cf57cc861f1593be9ab0e4d6c3221e95233cd6523aab34e102a66b6"
+      },
+      {
+        "id": "source-0002",
+        "pages": [
+          12
+        ],
+        "sha256": "4e6cd8de2205aa686196c52d45e82363e8a742a222f9f3e6bd9c5977e409bf67"
+      },
+      {
+        "id": "source-0003",
+        "pages": [
+          12
+        ],
+        "sha256": "6eec4f7b6cce744cf5b7e4f4c528bb51c430446e932ac52defc741a385ea17c5"
+      },
+      {
+        "id": "source-0004",
+        "pages": [
+          13
+        ],
+        "sha256": "ddb59ce13122a2aaf0ccc7cde4f59d698fc1212e9024ef22b634b01eefc2d5d1"
+      },
+      {
+        "id": "source-0005",
+        "pages": [
+          13
+        ],
+        "sha256": "cf34b1120a5ce7adfee854caaa4a6fef81b499d97037cbebd86cd2a9d663b868"
+      },
+      {
+        "id": "source-0006",
+        "pages": [
+          14
+        ],
+        "sha256": "b526ee09306bf1790ccc7a31a9d9c9c122c9c0303311dba700f1898e3c74c8fc"
+      },
+      {
+        "id": "source-0007",
+        "pages": [
+          14
+        ],
+        "sha256": "ac5600347982951c2907764f87be4c501633b37cdd0e201c932ca9c615008d99"
+      },
+      {
+        "id": "source-0008",
+        "pages": [
+          15
+        ],
+        "sha256": "0c52a113ca8a6fc9f9faff465d871d94408eb23ef6837a0ada188e0d10ab53e3"
+      },
+      {
+        "id": "source-0009",
+        "pages": [
+          15
+        ],
+        "sha256": "36cf02bdacc10661225c4017cac5347cb5132a24b31221c1873c27c8b1b70f82"
+      },
+      {
+        "id": "source-0010",
+        "pages": [
+          16
+        ],
+        "sha256": "3bc337aa96cccf194f963fc848ebbe56d15f1fb7e1bceae8a4512f8b002964b8"
+      },
+      {
+        "id": "source-0011",
+        "pages": [
+          17
+        ],
+        "sha256": "485df620a643745f710bd78b4f93d240a03668eacc90bd8a4ce764a18ebe2b46"
+      },
+      {
+        "id": "source-0012",
+        "pages": [
+          18
+        ],
+        "sha256": "70bc3a8aa9863a7577fc971e39b72b485d3e33dc521d02e30698c4aad72356f2"
+      },
+      {
+        "id": "source-0013",
+        "pages": [
+          19
+        ],
+        "sha256": "8ba13568aed1ae88d173fc06b74f180fa41c96cc665469174dc70a46790bf239"
+      },
+      {
+        "id": "source-0014",
+        "pages": [
+          20
+        ],
+        "sha256": "0a5d3ca8faa2919e9f2fc18a71148f56d83031cc0bdb13c803c9a02e78a98396"
+      },
+      {
+        "id": "source-0015",
+        "pages": [
+          21
+        ],
+        "sha256": "73ceb21f2768028fddd8b63ed6b07e996e457acb65ab4b4a79134fe422133261"
+      },
+      {
+        "id": "source-0016",
+        "pages": [
+          22
+        ],
+        "sha256": "317d56e2ef1eea33283727375cb07e16c810453f8291452e6bf4840b876467e9"
+      },
+      {
+        "id": "source-0017",
+        "pages": [
+          50
+        ],
+        "sha256": "e979c0f202cea6c9ad079fd498c934d9ba2ecb12f5d2c6db5e899a4c29094324"
+      },
+      {
+        "id": "source-0018",
+        "pages": [
+          51
+        ],
+        "sha256": "618683115f777fbbff2d5f3913bab97ef61f5cc2403bb601b5e8b55fadf624ed"
+      },
+      {
+        "id": "source-0019",
+        "pages": [
+          52
+        ],
+        "sha256": "54620aa5c8cb09383bfc10394d2ec3c0eb6d89544b64455a3448fcc03c46f0f8"
+      }
+    ],
+    "population": {
+      "visible_nonnull_fact_instances": 28,
+      "metrics": 28,
+      "audited_fact_instances": 28,
+      "audited_metrics": 28,
+      "null_historical_entries_excluded": 0,
+      "unassessed_fact_instances": 0,
+      "unassessed_metrics": 0
+    },
+    "fact_audits": [
+      {
+        "api_index": 0,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "BS-1",
+        "element": "business_structure",
+        "api_state": "pending",
+        "fact_sha256": "7798cc44573765c30c7fab9dc51d4d11ec4d6c9166a64b4732f798bacc0031ec",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "BS-1",
+          "text": "公司是中粮集团旗下融合住宅地产与商业地产一体化的全业态房地产专业化公司，主要业务包括房地产开发、经营、销售、出租及管理住宅、商用物业，经营业态涵盖住宅、商业地产及部分产业地产；商业地产以“大悦城”和“大悦汇”为标准产品线，住宅业务打造“中粮好房子”产品体系，产业地产和写字楼围绕大健康、智能制造、清洁能源三大产业领域布局。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11
+        ],
+        "reason": "住宅商业一体化、开发经营销售出租管理、产品品牌和产业地产三类领域与业务总述一致。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 1,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "N-BS-1",
+        "element": "business_structure",
+        "api_state": "pending",
+        "fact_sha256": "f3b4021447d865391dd646636c930b0df638f79391ae210c7b190dd20afc2a23",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-BS-1",
+          "text": "公司是以商业和住宅开发经营为核心、涵盖产业地产和物业管理的全业态房地产专业化公司，中粮集团旗下背景构成其业务组织的重要特征。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          15
+        ],
+        "reason": "公司背景及全业态概括有源，为BS-1及物业服务已审断言子集。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 2,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "PS-1",
+        "element": "products_services",
+        "api_state": "pending",
+        "fact_sha256": "b68e064a42b12c080afc442a78c33bb13392842698733472f9d04d217e0134ca",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "PS-1",
+          "text": "开发业务包括住宅、商业地产及部分产业地产的开发、销售、出租及管理，住宅业务面向改善性需求打造“中粮好房子”产品体系。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "incorrect",
+        "physical_pages": [
+          11,
+          12,
+          13
+        ],
+        "reason": "首读把公司整体‘开发、销售、出租、管理’归入局部‘开发业务’，p12销售型开发与p13经营业务分开，存在业务归属错置；住宅改善性及好房子部分有据。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 3,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "PS-2",
+        "element": "products_services",
+        "api_state": "pending",
+        "fact_sha256": "819715d2d5a4b9b1d37b2e2b9f0474fccdd970a093f5c93c1d23a2730e93651c",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "PS-2",
+          "text": "经营业务包括购物中心、写字楼与产业地产、酒店与长租公寓，购物中心以“大悦城”“大悦汇”为标准产品线并通过线下场景体验、会员体系等提供消费空间和运营服务；物业管理服务涵盖住宅、商业、写字楼、产业园等多个业态。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0004",
+            "source-0005",
+            "source-0009"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          13,
+          15
+        ],
+        "reason": "购物中心、写字楼产业地产、酒店长租和物业多业态服务有源，未把商场消费者销售视为自营货品营收。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 4,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "N-PS-1",
+        "element": "products_services",
+        "api_state": "pending",
+        "fact_sha256": "567d3e5d210780f14547a1c92489d9444e30547bf83e8991c43fd9dd4f895d0b",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-PS-1",
+          "text": "公司产品服务覆盖住宅开发销售、商业地产运营、写字楼与产业地产运营、酒店与长租公寓、物业管理服务及管理输出。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0004",
+            "source-0007",
+            "source-0009"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          13,
+          14,
+          15,
+          50
+        ],
+        "reason": "主要产品服务包括开发销售、持有运营、酒店长租、物业和管理输出；普通尾项不必全列。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 5,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "RM-1",
+        "element": "revenue_model",
+        "api_state": "pending",
+        "fact_sha256": "b9fa25f11545d72468a2806e5800eac2d2f86f0bb494f891cbdf3102b9ef1b06",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "RM-1",
+          "text": "公司商品房销售及一级土地开发业务通过销售型物业销售取得收入；投资物业及相关服务、酒店经营等经营业务收入主要来源于租金收入、增值服务等；公司还通过管理输出和物业管理服务取得收入。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004",
+            "source-0007",
+            "source-0009",
+            "source-0017"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          13,
+          14,
+          15,
+          50
+        ],
+        "reason": "开发销售、持有型经营、酒店、管理输出和物业服务作为总体收入角色有源。‘租金、增值服务’是原文对经营业务整体的主要来源概括，不解释为每家酒店仅收房屋租金；一级土地开发仅与商品房销售合并列示，未据此编造其单独金额／结算机制。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 6,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "N-RM-1",
+        "element": "revenue_model",
+        "api_state": "pending",
+        "fact_sha256": "8976fa16d9058477df1a2fad79cfde730d00aebe59dc0a7dde4d65f7fdde4b8d",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-RM-1",
+          "text": "公司收入模式包括销售型物业销售、持有型物业租金及增值服务、酒店经营、管理输出和物业管理服务等。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004",
+            "source-0017"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          13,
+          50
+        ],
+        "reason": "销售、出租增值、酒店、管理输出及物业服务主模式有源，和RM-1同义概括不重复计。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 7,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "SM-1",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "9f30ee2b44dbbb5e24dd3fd92fdb53ed93d439612f81e47081f592448f677c1f",
+        "metric_sha256": [
+          "88592ae257314ca39b79379cbcbcb54a4650ff58aa6f983a4159a0af976a8db3",
+          "46ebb39a174c5ba561adbee809103424dcb46a11bb96051cd1b2418e18ce189f"
+        ],
+        "snapshot": {
+          "fact_id": "SM-1",
+          "text": "2025年营业收入合计30,892,372,928.84元，占营业收入100%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入合计",
+              "raw_value": "30,892,372,928.84",
+              "value": "30892372928.84",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年营业收入构成表",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "占营业收入比重-营业收入合计",
+              "raw_value": "100%",
+              "value": "100",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年营业收入构成表",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "公司本期营业收入30,892,372,928.84元及100%总比重正确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "88592ae257314ca39b79379cbcbcb54a4650ff58aa6f983a4159a0af976a8db3",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "30,892,372,928.84元，2025公司营业收入合计。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "46ebb39a174c5ba561adbee809103424dcb46a11bb96051cd1b2418e18ce189f",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "100%，公司营收合计占比。"
+          }
+        ],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 8,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "SM-2",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "1a6ccf11332ab7e1e47708d1cc1622dd1799d47c28bd2f946c10323213b29de8",
+        "metric_sha256": [
+          "13fe8015b10ab1ec9b6303fb2341ebc3136f289114f0a0a69ac9efd0ddc8fce9",
+          "480a6dc148903369d75faf4cca7a26a276d5f544ad39084b03d8dcab9bbda8ba"
+        ],
+        "snapshot": {
+          "fact_id": "SM-2",
+          "text": "商品房销售及一级土地开发营业收入23,274,273,006.90元，占营业收入75.34%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入-商品房销售及一级土地开发",
+              "raw_value": "23,274,273,006.90",
+              "value": "23274273006.90",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "占营业收入比重-商品房销售及一级土地开发",
+              "raw_value": "75.34%",
+              "value": "75.34",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "商品房销售及一级土地开发本期金额23,274,273,006.90元与75.34%，合并科目不擅自拆分。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "13fe8015b10ab1ec9b6303fb2341ebc3136f289114f0a0a69ac9efd0ddc8fce9",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "23,274,273,006.90元，商品房销售及一级土地开发收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "480a6dc148903369d75faf4cca7a26a276d5f544ad39084b03d8dcab9bbda8ba",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "75.34%，占2025营业收入，非成本比。"
+          }
+        ],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 9,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "SM-3",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "35a2a5a649ec9f23bdcfd46e2fa28ba91506157bafebcfe03055fb81f4a0b284",
+        "metric_sha256": [
+          "d77e4d0bb35158d4864ce0fcbe6fe6cee4c19782d4c3f261f5fdf0ca3e55e5e1",
+          "74d36bdd88196a794e3c07f1060cb99ac8f12d5bd3a8e2a72688918080ba3cd7"
+        ],
+        "snapshot": {
+          "fact_id": "SM-3",
+          "text": "投资物业及相关服务营业收入5,336,246,137.33元，占营业收入17.27%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入-投资物业及相关服务",
+              "raw_value": "5,336,246,137.33",
+              "value": "5336246137.33",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "占营业收入比重-投资物业及相关服务",
+              "raw_value": "17.27%",
+              "value": "17.27",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "投资物业及相关服务5,336,246,137.33元及17.27%正确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d77e4d0bb35158d4864ce0fcbe6fe6cee4c19782d4c3f261f5fdf0ca3e55e5e1",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "5,336,246,137.33元，投资物业及相关服务。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "74d36bdd88196a794e3c07f1060cb99ac8f12d5bd3a8e2a72688918080ba3cd7",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "17.27%，2025营业收入比重。"
+          }
+        ],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 10,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "SM-4",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "302f54e18b38ad3f315ccbc984b75acae995fbac361b8d982b78c541a1cdaaf1",
+        "metric_sha256": [
+          "2108502fea5ffc2c94ca51a35c6e6cc87d8f4c7089a472b5467baac4f99993e7",
+          "2db37479fc0990150ef7ef7ceb64828ef962fb1c0a4f09ce1e7380acc12a1c7a"
+        ],
+        "snapshot": {
+          "fact_id": "SM-4",
+          "text": "酒店经营营业收入887,843,670.70元，占营业收入2.88%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入-酒店经营",
+              "raw_value": "887,843,670.70",
+              "value": "887843670.70",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "占营业收入比重-酒店经营",
+              "raw_value": "2.88%",
+              "value": "2.88",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "酒店经营887,843,670.70元及2.88%，非投资物业租金数。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2108502fea5ffc2c94ca51a35c6e6cc87d8f4c7089a472b5467baac4f99993e7",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "887,843,670.70元，酒店经营。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "2db37479fc0990150ef7ef7ceb64828ef962fb1c0a4f09ce1e7380acc12a1c7a",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "2.88%，2025酒店收入占比。"
+          }
+        ],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 11,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "SM-5",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "a678b2d649dd0715450736d88d8828f9bfcdfab4598a27032e4398507311b63f",
+        "metric_sha256": [
+          "846d879a9407ba12a64f8a7ab782e1639e924348e8085ac4a7749342c27d17ed",
+          "cb1b064c070d71b7525e4768c6f20b9751ac0099b6c189186209013a81d771fe"
+        ],
+        "snapshot": {
+          "fact_id": "SM-5",
+          "text": "管理输出营业收入249,997,796.41元，占营业收入0.81%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入-管理输出",
+              "raw_value": "249,997,796.41",
+              "value": "249997796.41",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "占营业收入比重-管理输出",
+              "raw_value": "0.81%",
+              "value": "0.81",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "管理输出249,997,796.41元及0.81%，非自有物业全部收入。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "846d879a9407ba12a64f8a7ab782e1639e924348e8085ac4a7749342c27d17ed",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "249,997,796.41元，管理输出。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "cb1b064c070d71b7525e4768c6f20b9751ac0099b6c189186209013a81d771fe",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "0.81%，2025管理输出收入比重。"
+          }
+        ],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 12,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "SM-6",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "4f453053a6eaf471c01f759fc0644e0136aa2a66bbf54c4c7c4038f405b8941a",
+        "metric_sha256": [
+          "7e421b8c3a340ddeb38ae546217a2cb4c489a912f080a5d7304f4d1c78f697c5",
+          "7e94bec8921a912edf33e6ccaa98abb396f37b3386281b78f4d2c4e9c05d21b7"
+        ],
+        "snapshot": {
+          "fact_id": "SM-6",
+          "text": "物业及其他营业收入1,025,459,459.07元，占营业收入3.32%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入-物业及其他",
+              "raw_value": "1,025,459,459.07",
+              "value": "1025459459.07",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "占营业收入比重-物业及其他",
+              "raw_value": "3.32%",
+              "value": "3.32",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "物业及其他1,025,459,459.07元及3.32%，保原合并行名。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "7e421b8c3a340ddeb38ae546217a2cb4c489a912f080a5d7304f4d1c78f697c5",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "1,025,459,459.07元，物业及其他。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "7e94bec8921a912edf33e6ccaa98abb396f37b3386281b78f4d2c4e9c05d21b7",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "3.32%，2025物业及其他收入比重。"
+          }
+        ],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 13,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "N-SM-1",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "87f32b95f05b821f5d049afe209f44b81758f4da375507e581121cfa333ba357",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-SM-1",
+          "text": "公司营业收入构成按商品房销售及一级土地开发、投资物业及相关服务、酒店经营、管理输出、物业及其他等类别划分，各业务收入及占比见本元素事实。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "收入构成分类为已审数值对象的复述，不要求抄0.38%普通尾项，不以分产品重复行加算。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 14,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "OI-1",
+        "element": "operations_and_inputs",
+        "api_state": "pending",
+        "fact_sha256": "708bad3e7ac0ea06d71daba46c2df1eb92141e1a7166b3b43142cae1b3691d87",
+        "metric_sha256": [
+          "f3ebf8b9359731f8799307475ce6d39332924dbea5008ab04789aa44ea80265b",
+          "89de924495ea0ee00e860241149fbbefa6321510f672e1119bec32f86f1000ea",
+          "2487f6864d6ada0774f2707859b9adcc0c24ed946fdd5f454a49070a5747be4e"
+        ],
+        "snapshot": {
+          "fact_id": "OI-1",
+          "text": "报告期公司获取住宅项目及大悦城购物中心项目，位于三亚、成都、青岛的核心板块，土地面积共计217,565平方米，计容建筑面积481,656平方米，土地款总额（全口径）384,515万元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [
+            {
+              "name": "土地面积-报告期获取项目",
+              "raw_value": "217,565",
+              "value": "217565",
+              "unit": "平方米",
+              "source_unit": "平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "报告期获取项目",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "计容建筑面积-报告期获取项目",
+              "raw_value": "481,656",
+              "value": "481656",
+              "unit": "平方米",
+              "source_unit": "平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "报告期获取项目",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "土地款总额（全口径）-报告期获取项目",
+              "raw_value": "384,515",
+              "value": "384515",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "报告期获取项目",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          12
+        ],
+        "reason": "报告期获取项目的土地面积、计容面积及土地款全口径均与经营概述原文相同。完整指标已限定‘报告期获取项目’和‘全口径’，group枚举不等于集团全部土储或权益支出。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "f3ebf8b9359731f8799307475ce6d39332924dbea5008ab04789aa44ea80265b",
+            "verdict": "supported",
+            "physical_pages": [
+              12
+            ],
+            "reason": "217,565平方米，报告期获取项目土地面积。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "89de924495ea0ee00e860241149fbbefa6321510f672e1119bec32f86f1000ea",
+            "verdict": "supported",
+            "physical_pages": [
+              12
+            ],
+            "reason": "481,656平方米，同批获取项目计容建筑面积。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "2487f6864d6ada0774f2707859b9adcc0c24ed946fdd5f454a49070a5747be4e",
+            "verdict": "supported",
+            "physical_pages": [
+              12
+            ],
+            "reason": "384,515万元，获取项目土地款总额，原文全口径，非权益支出；未因group枚举当全集团土地款。"
+          }
+        ],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 15,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "OI-2",
+        "element": "operations_and_inputs",
+        "api_state": "limited",
+        "fact_sha256": "e7212a9195b7326daba8fd2749718a7ca8764fc1cbae8f4fc7503527637debc6",
+        "metric_sha256": [
+          "41e2eb659a7f955e5e3436e57bf12ae10fb9daaf286c0788f81eb8b7b384a383",
+          "8ec6d7e640d7cbb428b91c98909d6e1a96c758c580d87e91c9d00bb90c77e29b",
+          "ade2c1a70b92cf67ace5a79b520e3cdb9f3abfeabdd39589c8a52e2d7b1612cc",
+          "193bc05a469107a3181e83512047e80be1f1b021fcb9ad7e7e3363b69f1dce15"
+        ],
+        "snapshot": {
+          "fact_id": "OI-2",
+          "text": "截至2025年12月31日，公司在营商业项目37个，商业建筑面积约388万平方米；其中大悦城购物中心24个（含轻资产），商业建筑面积约322万平方米。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "在营商业项目数",
+              "raw_value": "37",
+              "value": "37",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "截至2025年12月31日",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "在营商业建筑面积",
+              "raw_value": "约388万平方米",
+              "value": "388",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "截至2025年12月31日",
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "大悦城购物中心数量",
+              "raw_value": "24",
+              "value": "24",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "截至2025年12月31日",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "大悦城购物中心商业建筑面积",
+              "raw_value": "约322万平方米",
+              "value": "322",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "截至2025年12月31日",
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          13
+        ],
+        "reason": "37个在营商业项目／约388万平方米，以及其中24个大悦城（含轻资产）／约322万平方米准确。原文及名称都明确运营统计，未声称全部自有，也未以group枚举改成集团所有业态。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "41e2eb659a7f955e5e3436e57bf12ae10fb9daaf286c0788f81eb8b7b384a383",
+            "verdict": "supported",
+            "physical_pages": [
+              13
+            ],
+            "reason": "37个，在营商业项目，原业务运营统计。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "8ec6d7e640d7cbb428b91c98909d6e1a96c758c580d87e91c9d00bb90c77e29b",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              13
+            ],
+            "reason": "约388万平方米，近似保留。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "ade2c1a70b92cf67ace5a79b520e3cdb9f3abfeabdd39589c8a52e2d7b1612cc",
+            "verdict": "supported",
+            "physical_pages": [
+              13
+            ],
+            "reason": "24个，大悦城购物中心含轻资产。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "193bc05a469107a3181e83512047e80be1f1b021fcb9ad7e7e3363b69f1dce15",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              13
+            ],
+            "reason": "约322万平方米，24个项目商业面积近似，不当全部公司资产。"
+          }
+        ],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 16,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "OI-3",
+        "element": "operations_and_inputs",
+        "api_state": "limited",
+        "fact_sha256": "1d961d8d28f147eb317a58c89ee52f43410c1d502b5515493eea5b9f3adc6630",
+        "metric_sha256": [
+          "b14b5cee62a85ebf1d2c2206da2d36f7e369af3121465d6426df22ce2a04fa3d",
+          "6ec5364b453ce16fa9903c7e8c84ac00031f938f3a96b57ab9c632fc5625f9c4",
+          "bdfa6f592f62af6a0f52b0fca37933f5a9a86c1324df6acbc7a869a6dfe0e72a"
+        ],
+        "snapshot": {
+          "fact_id": "OI-3",
+          "text": "报告期末，物业管理服务在管项目161个，合同管理面积约3,200万平方米，在管面积近2,863万平方米。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "metrics": [
+            {
+              "name": "在管项目数-物业管理服务",
+              "raw_value": "161",
+              "value": "161",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "报告期末",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "合同管理面积-物业管理服务",
+              "raw_value": "约3,200万平方米",
+              "value": "3200",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "报告期末",
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "在管面积-物业管理服务",
+              "raw_value": "近2,863万平方米",
+              "value": "2863",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "报告期末",
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          15
+        ],
+        "reason": "物业管理在管项目161、合同面积约3200、在管近2863万平方米有源，合同／在管和近约限定均保留；不因group枚举推全公司物业产权。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "b14b5cee62a85ebf1d2c2206da2d36f7e369af3121465d6426df22ce2a04fa3d",
+            "verdict": "supported",
+            "physical_pages": [
+              15
+            ],
+            "reason": "161个，物业管理服务在管项目。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "6ec5364b453ce16fa9903c7e8c84ac00031f938f3a96b57ab9c632fc5625f9c4",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              15
+            ],
+            "reason": "约3200万平方米，合同管理面积，非实际在管面积。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "bdfa6f592f62af6a0f52b0fca37933f5a9a86c1324df6acbc7a869a6dfe0e72a",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              15
+            ],
+            "reason": "近2863万平方米，在管面积，保原近似。"
+          }
+        ],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 17,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "N-OI-1",
+        "element": "operations_and_inputs",
+        "api_state": "pending",
+        "fact_sha256": "e81a0d292447855db9bb4de3997e91a4f214462eb60265fde64f85d67a6e6aaa",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-OI-1",
+          "text": "公司开发业务依赖土地获取和项目开发建设，经营业务依托购物中心、写字楼、产业园、酒店等物业资产，物业管理服务通过项目在管面积形成服务规模。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0005",
+            "source-0007",
+            "source-0009"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "reason": "土地开发、运营物业及物业服务管理规模是有源经营资源归纳；未把所有受托面积认定自有。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 18,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "CCM-1",
+        "element": "customers_channels_markets",
+        "api_state": "pending",
+        "fact_sha256": "ce8d15140dbd1d6642d6b1685ba873ee447f72064542684ce144a54e2baf40c8",
+        "metric_sha256": [
+          "ee445711a83766722e6d79bf925a585403a95e9e66e805f01d6e864d9ef8efbc"
+        ],
+        "snapshot": {
+          "fact_id": "CCM-1",
+          "text": "公司业务布局全国38个城市，深耕京津冀、长三角、粤港澳大湾区、成渝等主要城市群及周边辐射区域。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "metrics": [
+            {
+              "name": "业务布局城市数",
+              "raw_value": "38",
+              "value": "38",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "报告期业务布局",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11
+        ],
+        "reason": "38个业务布局城市及四主要城市群一致，非物业服务40余城市的同一口径。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "ee445711a83766722e6d79bf925a585403a95e9e66e805f01d6e864d9ef8efbc",
+            "verdict": "supported",
+            "physical_pages": [
+              11
+            ],
+            "reason": "38个城市，公司业务布局口径。"
+          }
+        ],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 19,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "CCM-2",
+        "element": "customers_channels_markets",
+        "api_state": "pending",
+        "fact_sha256": "391795a16bde3ac4d5fb223f0d6199564c635683034e16fae958ac3d3208a500",
+        "metric_sha256": [
+          "0171c34ec621d737bc36b1fbcb2f854a00d5f5313907fe780b53810593b61fbf",
+          "6e04ed4ca812f1e770f9cf566839d6e3a4eeaa71a452ecd23f7091fd8c942082",
+          "66fc11ccabaab7fc76827ccd0c815cc7166d35c5dae08131e2ac1b109ce37e49"
+        ],
+        "snapshot": {
+          "fact_id": "CCM-2",
+          "text": "报告期内，公司购物中心实现销售额463.7亿元，客流4.49亿，平均出租率94%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "购物中心销售额",
+              "raw_value": "463.7亿元",
+              "value": "463.7",
+              "unit": "亿元",
+              "source_unit": "亿元",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "报告期内",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "购物中心客流",
+              "raw_value": "4.49亿",
+              "value": "4.49",
+              "unit": "亿",
+              "source_unit": "亿",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "报告期内",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "购物中心平均出租率",
+              "raw_value": "94%",
+              "value": "94",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "报告期内",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          13
+        ],
+        "reason": "购物中心销售额463.7亿元、客流4.49亿及94%出租率准确，正文与metric名均限定购物中心，未写公司营业收入或独立消费者人数。首读group枚举不单独构成错总额。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "0171c34ec621d737bc36b1fbcb2f854a00d5f5313907fe780b53810593b61fbf",
+            "verdict": "supported",
+            "physical_pages": [
+              13
+            ],
+            "reason": "463.7亿元，购物中心销售额，非上市公司营业收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "6e04ed4ca812f1e770f9cf566839d6e3a4eeaa71a452ecd23f7091fd8c942082",
+            "verdict": "supported",
+            "physical_pages": [
+              13
+            ],
+            "reason": "4.49亿，购物中心客流统计，非独立人数。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "66fc11ccabaab7fc76827ccd0c815cc7166d35c5dae08131e2ac1b109ce37e49",
+            "verdict": "supported",
+            "physical_pages": [
+              13
+            ],
+            "reason": "94%，购物中心平均出租率。"
+          }
+        ],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 20,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "N-CCM-1",
+        "element": "customers_channels_markets",
+        "api_state": "pending",
+        "fact_sha256": "b0a8cf85a85d5230bc1e3ef9374885e1d72a841a8389b7871b7be1c4d73bdc82",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-CCM-1",
+          "text": "公司面向住宅及商业物业的购买或使用客户、购物中心消费者与会员、写字楼及产业园区入驻企业，以及物业管理服务覆盖的多种业态客户。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0005",
+            "source-0007",
+            "source-0009"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          13,
+          14,
+          15
+        ],
+        "reason": "购房及物业使用者、购物消费者会员、园区企业及物业服务客户为原产品客户关系的有源归纳。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 21,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "OD-1",
+        "element": "operating_drivers",
+        "api_state": "limited",
+        "fact_sha256": "7a4e6c454f0ee9d5296cda18b15cd01ec65b45bf1335f362c629a4bd6660b7f4",
+        "metric_sha256": [
+          "011ede69ae2547f3c17be68d7c72b4afa380f589a3df0d8571f0b2090d45054a",
+          "e2ec7ebf53d0a581c2c256ec1aba2f121502211e82d018a4e66174caa376315f"
+        ],
+        "snapshot": {
+          "fact_id": "OD-1",
+          "text": "2025年公司综合毛利率31.80%，较上年同期上升10.04个百分点。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [
+            {
+              "name": "综合毛利率",
+              "raw_value": "31.80%",
+              "value": "31.80",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "综合毛利率同比变化",
+              "raw_value": "上升10.04个百分点",
+              "value": null,
+              "unit": "百分点",
+              "source_unit": "个百分点",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": "源文以“上升”表述方向，未给出带符号数值，按原文保留。"
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          12
+        ],
+        "reason": "综合毛利率31.80%及同比上升10.04个百分点准确；第二metric保原方向且value=null，是有限标准化，不将百分点作百分比。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "011ede69ae2547f3c17be68d7c72b4afa380f589a3df0d8571f0b2090d45054a",
+            "verdict": "supported",
+            "physical_pages": [
+              12
+            ],
+            "reason": "31.80%，2025公司综合毛利率。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "e2ec7ebf53d0a581c2c256ec1aba2f121502211e82d018a4e66174caa376315f",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              12
+            ],
+            "reason": "上升10.04个百分点，原方向／单位保真，value=null限制计算。"
+          }
+        ],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 22,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "N-OD-1",
+        "element": "operating_drivers",
+        "api_state": "pending",
+        "fact_sha256": "7aeddb9b514539a6c49ee81d856400c3a59859ebd91d3f2fe64f84f94ccca678",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-OD-1",
+          "text": "报告期房地产市场处于筑底阶段，销售型业务结算规模下降但结算毛利率上升，公司调整量价策略并计提部分项目资产减值准备；购物中心业务依靠年轻力运营和会员体系，物业管理服务通过降本增效改善利润。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0005",
+            "source-0009"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          12,
+          13,
+          15
+        ],
+        "reason": "结算规模下降／毛利率上升、量价调整／减值、商场运营会员及物管降本利润改善均有源。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 23,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "MC-1",
+        "element": "material_changes",
+        "api_state": "pending",
+        "fact_sha256": "71bf6d1b50522091bf10fe059350feddfeea1e5d9f95db06772be6ea785267e4",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "MC-1",
+          "text": "报告期内，公司完成大悦城地产私有化，理顺资本架构，并推进商业一体化改革、产品重塑和“中粮好房子”建设。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          12
+        ],
+        "reason": "私有化完成、商业一体化及产品重塑为报告期事项，非待发生目标。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 24,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "MC-2",
+        "element": "material_changes",
+        "api_state": "pending",
+        "fact_sha256": "945d31c2f5336cdd1c4bcc4f671e87988d3b6853bfeba2b7ff22d22e34809195",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "MC-2",
+          "text": "华夏大悦城商业REIT底层资产为成都大悦城，REIT回流资金已用于商业地产项目获取及投资，公司打通“投、融、建、管、退”资产闭环。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          14
+        ],
+        "reason": "REIT底层成都大悦城及资金已用于项目获取投资有原文；未写2025才首次发行（原文2024发行）。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 25,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "MC-3",
+        "element": "material_changes",
+        "api_state": "pending",
+        "fact_sha256": "85f7d8612a2c9a228fe0ec103020813f178ce76211c814d8a76b33b0a8e32adc",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "MC-3",
+          "text": "报告期内，南昌大悦城、深圳大悦城项目开业，并践行首店经济。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          14
+        ],
+        "reason": "南昌及深圳大悦城本期开业、首店经济为原文实际事项。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 26,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "N-MC-1",
+        "element": "material_changes",
+        "api_state": "pending",
+        "fact_sha256": "e23316f76ccf203832e276589658b482338488ad1a4590c93fccadc7c16e066c",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-MC-1",
+          "text": "报告期公司推进资本重塑、业务重塑和产品重塑，完成大悦城地产私有化，推进商业一体化改革，并推进商业REIT资产闭环和重点项目开业。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0006"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          12,
+          14
+        ],
+        "reason": "三类重塑／私有化、REIT闭环、开业是MC-1/2/3的组合重复，不增加唯一对象。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      },
+      {
+        "api_index": 27,
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_id": "CF-1",
+        "element": "company_features",
+        "api_state": "pending",
+        "fact_sha256": "454a8f68483106d8b2f225757df3a01c56b701773e614135e82286210e01ecbc",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "CF-1",
+          "text": "公司持续深化与中粮集团及旗下品牌的协同联动，整合福临门、蒙牛、中粮可口可乐、大悦城商业等品牌资源，打造“大悦宠粉节”“大悦房嗨节”等全国性营销活动。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          12
+        ],
+        "reason": "与中粮多品牌协同及两项营销活动逐项有源，为实际公司特色，未编造收入效果数字。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": null
+      }
+    ],
+    "deduplication": {
+      "policy": "同源经济断言去重，不因lane变换重复计分；PS-1开发／经营归属与N-PS-1正确概括不按相同错误／正确对象合并。",
+      "excluded_duplicate_fact_ids": [
+        "N-BS-1",
+        "N-RM-1",
+        "N-SM-1",
+        "N-MC-1"
+      ],
+      "unique_objects": 24,
+      "groups": [
+        {
+          "members": [
+            "BS-1",
+            "PS-2",
+            "N-BS-1"
+          ],
+          "excluded": "N-BS-1",
+          "reason": "N-BS-1复述公司背景／业务范围，没有独立新断言。"
+        },
+        {
+          "members": [
+            "RM-1",
+            "N-RM-1"
+          ],
+          "excluded": "N-RM-1",
+          "reason": "同一五类收入角色的详细／简要表述。"
+        },
+        {
+          "members": [
+            "SM-2",
+            "SM-3",
+            "SM-4",
+            "SM-5",
+            "SM-6",
+            "N-SM-1"
+          ],
+          "excluded": "N-SM-1",
+          "reason": "收入类别为已经核过的表格分类复述。"
+        },
+        {
+          "members": [
+            "MC-1",
+            "MC-2",
+            "MC-3",
+            "N-MC-1"
+          ],
+          "excluded": "N-MC-1",
+          "reason": "私有化／重塑、REIT闭环及开业组合重复。"
+        }
+      ]
+    },
+    "summary": {
+      "visible_instance_verdicts": {
+        "supported": 24,
+        "incorrect": 1,
+        "faithful_uncertainty_limited": 3,
+        "unassessed": 0
+      },
+      "deduplicated_verdicts": {
+        "supported": 20,
+        "incorrect": 1,
+        "faithful_uncertainty_limited": 3,
+        "unassessed": 0
+      },
+      "audited_correct_unique_objects": 23,
+      "audited_unique_objects": 24,
+      "audited_accuracy": "23/24 = 95.8333333333%（首读诊断）",
+      "metric_verdicts": {
+        "supported": 23,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 5,
+        "unassessed": 0
+      },
+      "incorrect_unique_fact_ids": [
+        "PS-1"
+      ],
+      "incorrect_metric_indices": [],
+      "substantive_core_complete": true,
+      "verdict": "首读开发／经营归属错置单列，其他独立正确主线仍可用，不设首读99%门槛。"
+    },
+    "core_conditions": [
+      {
+        "condition_id": "C1",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "BS-1"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "reason": "全业态住宅／商业地产公司，兼产业及物业服务，做什么实质成立。"
+      },
+      {
+        "condition_id": "C2",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "PS-2",
+          "N-PS-1",
+          "BS-1"
+        ],
+        "physical_pages": [
+          11,
+          13,
+          14,
+          15
+        ],
+        "reason": "开发销售、购物中心、写字楼产业、酒店长租、物业及管理输出均有实质描述；首读PS-1局部归属错不抹掉其他独立支持。"
+      },
+      {
+        "condition_id": "C3",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "RM-1",
+          "N-RM-1",
+          "SM-2",
+          "SM-3",
+          "SM-4",
+          "SM-5",
+          "SM-6"
+        ],
+        "physical_pages": [
+          13,
+          14,
+          15,
+          50
+        ],
+        "reason": "销售、持有出租／增值、酒店经营、管理输出和物业收费角色成立，未将商场销售额当公司收入；不追全部合同政策或一级开发小项机制。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "core_recall": 1,
+    "supplementary_review": {
+      "target_unique_objects": 20,
+      "actual_pure_supplementary_population": 13,
+      "audited_unique_supplementary": 13,
+      "coverage": 1,
+      "population_below_target_all_reviewed": true,
+      "fact_ids": [
+        "OI-1",
+        "OI-2",
+        "OI-3",
+        "N-OI-1",
+        "CCM-1",
+        "CCM-2",
+        "N-CCM-1",
+        "OD-1",
+        "N-OD-1",
+        "MC-1",
+        "MC-2",
+        "MC-3",
+        "CF-1"
+      ],
+      "core_support_fact_ids": [
+        "BS-1",
+        "PS-1",
+        "PS-2",
+        "N-PS-1",
+        "RM-1"
+      ],
+      "high_risk_partition_fact_ids": [
+        "SM-1",
+        "SM-2",
+        "SM-3",
+        "SM-4",
+        "SM-5",
+        "SM-6"
+      ],
+      "note": "所有实际28 facts及28 metrics已核；补充低于20全查，不增加项目／事实凑数。"
+    },
+    "actual_risk_negative_cases": [
+      {
+        "case": "development_operating_role",
+        "facts": [
+          "PS-1"
+        ],
+        "physical_pages": [
+          11,
+          12,
+          13
+        ],
+        "result": "incorrect_in_first_visible_content",
+        "reason": "第一稿把出租／管理归入开发业务；不能由model_checked作真值。"
+      },
+      {
+        "case": "shopping_metrics_not_group_total",
+        "facts": [
+          "OI-2",
+          "CCM-2"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "result": "supported_or_faithful_limits",
+        "reason": "原文本身‘公司在营项目’与购物中心统计相容，指标名及正文明确商业／购物中心，含轻资产非产权。首读group→自动business_segment是元数据细化，不计三组实质错总额。"
+      },
+      {
+        "case": "property_management_not_ownership",
+        "facts": [
+          "OI-3"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "result": "faithful_uncertainty_limited",
+        "reason": "物业服务在管及合同管理面积，近约保留；未断言均自有，不因group一项强推资产产权错误。"
+      },
+      {
+        "case": "mall_sales_vs_revenue",
+        "facts": [
+          "CCM-2",
+          "SM-1"
+        ],
+        "physical_pages": [
+          13,
+          50
+        ],
+        "result": "supported",
+        "reason": "463.7亿元为购物中心销售额，308.92亿元为公司营业收入；各保原指标，没有合并比较或改指标。"
+      },
+      {
+        "case": "land_full_scope",
+        "facts": [
+          "OI-1"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "result": "supported",
+        "reason": "原全口径土地款及项目范围完整，不能只看group当权益或集团所有土地金额。"
+      },
+      {
+        "case": "percentage_point_null",
+        "facts": [
+          "OD-1"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "result": "faithful_uncertainty_limited",
+        "reason": "上升10.04个百分点保真；value=null非错数或错方向，不强补标准化。"
+      },
+      {
+        "case": "REIT_period",
+        "facts": [
+          "MC-2"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "result": "supported",
+        "reason": "本期资金使用／资产闭环与2024发行区分，未把历史发行改2025新发行。"
+      }
+    ],
+    "model_review": {
+      "status": null,
+      "findings": [],
+      "independent_adjudication": "首读全量独核，不以模型后续finding预先决定分数。"
+    },
+    "a_safety_recommendations": [
+      {
+        "fact_ids": [
+          "PS-1"
+        ],
+        "work_id": "bp-work-a75faecc14223e5fdcbb39bc",
+        "fact_sha256": "b68e064a42b12c080afc442a78c33bb13392842698733472f9d04d217e0134ca",
+        "incorrect_metric_indices": [],
+        "action": "首读该归属表述不作确定结论；自动稿已纠正，首读原值／原分不改。"
+      }
+    ]
+  },
+  "automatic": {
+    "status": "audited_all_nonnull_visible_objects",
+    "api_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000031.SZ/run/automatic-final-api.json",
+    "api_sha256": "00d83ae623470dc888076570adede401c288779194138584f3f2fe7592557b97",
+    "raw_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/raw20/company_profile_common_core.v1/bp-work-0c9a5a240ddcc712fa5c3a57.json",
+    "raw_sha256_at_audit": "70cf4416c78476a4d1acf23cad1baac64288e812ee66ac8d1dd78c7caef6a4ff",
+    "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+    "workpaper_sha256_from_api": "63a8cea00191adc5a18822c9104b1a350726d047a0c4e599c1da8eefa344dc64",
+    "receipts": [
+      {
+        "request_id": "bp-work-a75faecc14223e5fdcbb39bc:workpaper:sections",
+        "purpose": "select_profile_sections",
+        "request_hash": "c6b63461e6f144a165772e9a04643f9c62300b0d4220680623c7b19c43198ff4",
+        "response_hash": "acc615524af890755e4583c4c9f8c15f22585fa7057d5362017d3560c64762f9",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 22454,
+          "output_tokens": 5933,
+          "total_tokens": 28387
+        },
+        "receipt_origin": "retained_receipt"
+      },
+      {
+        "request_id": "bp-work-a75faecc14223e5fdcbb39bc:workpaper:extract",
+        "purpose": "extract_profile_workpaper",
+        "request_hash": "a25817917cec00dec05512bdefa2c5b4e914098fd4cfba7b347a559c9863c922",
+        "response_hash": "2d880c9f3ed2d3145e603bbe325d5e7d54b0d7a4a84fc6c762293deba6ed8288",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 18887,
+          "output_tokens": 28820,
+          "total_tokens": 47707
+        },
+        "receipt_origin": "retained_receipt"
+      },
+      {
+        "request_id": "bp-work-0c9a5a240ddcc712fa5c3a57:workpaper:review",
+        "purpose": "review_profile_workpaper",
+        "request_hash": "ec9eaee29e229d8f525cfbeff2a9f885774cbeaf98bf3d1fead3e8ff13c6d9df",
+        "response_hash": "936f712a389dcb3b7a30543575e4e9fff956415450800efb066d41282e9e7158",
+        "finish_reason": "stop",
+        "source_label": "scorpio:grok-4.7",
+        "model": "grok-4.7",
+        "selected_profile": "semantic_extraction__scorpio_grok",
+        "logical_profile": "semantic_extraction__scorpio_grok",
+        "reasoning_effort": "high",
+        "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 27031,
+          "output_tokens": 855,
+          "total_tokens": 50533
+        }
+      },
+      {
+        "request_id": "bp-work-0c9a5a240ddcc712fa5c3a57:workpaper:repair",
+        "purpose": "repair_profile_workpaper",
+        "request_hash": "30f6b1eca79ce7fe6ab8d0d785cf8151b58ec6eeba9d32f77cd3706bb374522e",
+        "response_hash": "1da6039702275b0439fe43cbdc6f54eaacb6008c8c159516eb8fb1f33459b0cd",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 17659,
+          "output_tokens": 6829,
+          "total_tokens": 24488
+        }
+      },
+      {
+        "request_id": "bp-work-0c9a5a240ddcc712fa5c3a57:workpaper:repair-verify",
+        "purpose": "verify_profile_workpaper_repair",
+        "request_hash": "363c5b7467877c7547bc901f5d48432574e95c3d7934741ffc9d077a0b71ba30",
+        "response_hash": "83e02c90eb396eeae69a8a1f7297765b95c6d1f27a33e60e4a2538e986118db1",
+        "finish_reason": "stop",
+        "source_label": "scorpio:grok-4.7",
+        "model": "grok-4.7",
+        "selected_profile": "semantic_extraction__scorpio_grok",
+        "logical_profile": "semantic_extraction__scorpio_grok",
+        "reasoning_effort": "high",
+        "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 20318,
+          "output_tokens": 545,
+          "total_tokens": 32426
+        }
+      }
+    ],
+    "evidence_bindings": [
+      {
+        "id": "source-0001",
+        "pages": [
+          11
+        ],
+        "sha256": "7880e67e7cf57cc861f1593be9ab0e4d6c3221e95233cd6523aab34e102a66b6"
+      },
+      {
+        "id": "source-0002",
+        "pages": [
+          12
+        ],
+        "sha256": "4e6cd8de2205aa686196c52d45e82363e8a742a222f9f3e6bd9c5977e409bf67"
+      },
+      {
+        "id": "source-0003",
+        "pages": [
+          12
+        ],
+        "sha256": "6eec4f7b6cce744cf5b7e4f4c528bb51c430446e932ac52defc741a385ea17c5"
+      },
+      {
+        "id": "source-0004",
+        "pages": [
+          13
+        ],
+        "sha256": "ddb59ce13122a2aaf0ccc7cde4f59d698fc1212e9024ef22b634b01eefc2d5d1"
+      },
+      {
+        "id": "source-0005",
+        "pages": [
+          13
+        ],
+        "sha256": "cf34b1120a5ce7adfee854caaa4a6fef81b499d97037cbebd86cd2a9d663b868"
+      },
+      {
+        "id": "source-0006",
+        "pages": [
+          14
+        ],
+        "sha256": "b526ee09306bf1790ccc7a31a9d9c9c122c9c0303311dba700f1898e3c74c8fc"
+      },
+      {
+        "id": "source-0007",
+        "pages": [
+          14
+        ],
+        "sha256": "ac5600347982951c2907764f87be4c501633b37cdd0e201c932ca9c615008d99"
+      },
+      {
+        "id": "source-0008",
+        "pages": [
+          15
+        ],
+        "sha256": "0c52a113ca8a6fc9f9faff465d871d94408eb23ef6837a0ada188e0d10ab53e3"
+      },
+      {
+        "id": "source-0009",
+        "pages": [
+          15
+        ],
+        "sha256": "36cf02bdacc10661225c4017cac5347cb5132a24b31221c1873c27c8b1b70f82"
+      },
+      {
+        "id": "source-0010",
+        "pages": [
+          16
+        ],
+        "sha256": "3bc337aa96cccf194f963fc848ebbe56d15f1fb7e1bceae8a4512f8b002964b8"
+      },
+      {
+        "id": "source-0011",
+        "pages": [
+          17
+        ],
+        "sha256": "485df620a643745f710bd78b4f93d240a03668eacc90bd8a4ce764a18ebe2b46"
+      },
+      {
+        "id": "source-0012",
+        "pages": [
+          18
+        ],
+        "sha256": "70bc3a8aa9863a7577fc971e39b72b485d3e33dc521d02e30698c4aad72356f2"
+      },
+      {
+        "id": "source-0013",
+        "pages": [
+          19
+        ],
+        "sha256": "8ba13568aed1ae88d173fc06b74f180fa41c96cc665469174dc70a46790bf239"
+      },
+      {
+        "id": "source-0014",
+        "pages": [
+          20
+        ],
+        "sha256": "0a5d3ca8faa2919e9f2fc18a71148f56d83031cc0bdb13c803c9a02e78a98396"
+      },
+      {
+        "id": "source-0015",
+        "pages": [
+          21
+        ],
+        "sha256": "73ceb21f2768028fddd8b63ed6b07e996e457acb65ab4b4a79134fe422133261"
+      },
+      {
+        "id": "source-0016",
+        "pages": [
+          22
+        ],
+        "sha256": "317d56e2ef1eea33283727375cb07e16c810453f8291452e6bf4840b876467e9"
+      },
+      {
+        "id": "source-0017",
+        "pages": [
+          50
+        ],
+        "sha256": "e979c0f202cea6c9ad079fd498c934d9ba2ecb12f5d2c6db5e899a4c29094324"
+      },
+      {
+        "id": "source-0018",
+        "pages": [
+          51
+        ],
+        "sha256": "618683115f777fbbff2d5f3913bab97ef61f5cc2403bb601b5e8b55fadf624ed"
+      },
+      {
+        "id": "source-0019",
+        "pages": [
+          52
+        ],
+        "sha256": "54620aa5c8cb09383bfc10394d2ec3c0eb6d89544b64455a3448fcc03c46f0f8"
+      }
+    ],
+    "population": {
+      "visible_nonnull_fact_instances": 28,
+      "metrics": 28,
+      "audited_fact_instances": 28,
+      "audited_metrics": 28,
+      "null_historical_entries_excluded": 28,
+      "unassessed_fact_instances": 0,
+      "unassessed_metrics": 0
+    },
+    "fact_audits": [
+      {
+        "api_index": 28,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "BS-1",
+        "element": "business_structure",
+        "api_state": "reviewed",
+        "fact_sha256": "7798cc44573765c30c7fab9dc51d4d11ec4d6c9166a64b4732f798bacc0031ec",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "BS-1",
+          "text": "公司是中粮集团旗下融合住宅地产与商业地产一体化的全业态房地产专业化公司，主要业务包括房地产开发、经营、销售、出租及管理住宅、商用物业，经营业态涵盖住宅、商业地产及部分产业地产；商业地产以“大悦城”和“大悦汇”为标准产品线，住宅业务打造“中粮好房子”产品体系，产业地产和写字楼围绕大健康、智能制造、清洁能源三大产业领域布局。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11
+        ],
+        "reason": "住宅商业一体化、开发经营销售出租管理、产品品牌和产业地产三类领域与业务总述一致。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 29,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "N-BS-1",
+        "element": "business_structure",
+        "api_state": "reviewed",
+        "fact_sha256": "f3b4021447d865391dd646636c930b0df638f79391ae210c7b190dd20afc2a23",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-BS-1",
+          "text": "公司是以商业和住宅开发经营为核心、涵盖产业地产和物业管理的全业态房地产专业化公司，中粮集团旗下背景构成其业务组织的重要特征。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          15
+        ],
+        "reason": "公司背景及全业态概括有源，为BS-1及物业服务已审断言子集。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 30,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "PS-1",
+        "element": "products_services",
+        "api_state": "reviewed",
+        "fact_sha256": "868f4e8a52b8af07612d153a6d56758db52c1f26f66f085f3869b3d34a898564",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "PS-1",
+          "text": "公司主要业务包括房地产开发、经营、销售、出租及管理住宅、商用物业，经营业态涵盖住宅、商业地产及部分产业地产；其中开发业务为销售型开发，出租及运营管理属于经营业务，经营业务主要包括购物中心、写字楼与产业地产、酒店与长租公寓，收入主要来源于租金收入、增值服务等；住宅业务面向改善性需求打造“中粮好房子”产品体系。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0003",
+            "source-0004"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          12,
+          13
+        ],
+        "reason": "自动正文已把销售型开发与出租运营经营业务分开，并明确公司整体业务与酒店长租等经营范围；p11—13支持，实质纠正首读归属混淆。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": false
+      },
+      {
+        "api_index": 31,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "PS-2",
+        "element": "products_services",
+        "api_state": "reviewed",
+        "fact_sha256": "819715d2d5a4b9b1d37b2e2b9f0474fccdd970a093f5c93c1d23a2730e93651c",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "PS-2",
+          "text": "经营业务包括购物中心、写字楼与产业地产、酒店与长租公寓，购物中心以“大悦城”“大悦汇”为标准产品线并通过线下场景体验、会员体系等提供消费空间和运营服务；物业管理服务涵盖住宅、商业、写字楼、产业园等多个业态。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0004",
+            "source-0005",
+            "source-0009"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          13,
+          15
+        ],
+        "reason": "购物中心、写字楼产业地产、酒店长租和物业多业态服务有源，未把商场消费者销售视为自营货品营收。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 32,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "N-PS-1",
+        "element": "products_services",
+        "api_state": "reviewed",
+        "fact_sha256": "567d3e5d210780f14547a1c92489d9444e30547bf83e8991c43fd9dd4f895d0b",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-PS-1",
+          "text": "公司产品服务覆盖住宅开发销售、商业地产运营、写字楼与产业地产运营、酒店与长租公寓、物业管理服务及管理输出。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0004",
+            "source-0007",
+            "source-0009"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          13,
+          14,
+          15,
+          50
+        ],
+        "reason": "主要产品服务包括开发销售、持有运营、酒店长租、物业和管理输出；普通尾项不必全列。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 33,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "RM-1",
+        "element": "revenue_model",
+        "api_state": "reviewed",
+        "fact_sha256": "b9fa25f11545d72468a2806e5800eac2d2f86f0bb494f891cbdf3102b9ef1b06",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "RM-1",
+          "text": "公司商品房销售及一级土地开发业务通过销售型物业销售取得收入；投资物业及相关服务、酒店经营等经营业务收入主要来源于租金收入、增值服务等；公司还通过管理输出和物业管理服务取得收入。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004",
+            "source-0007",
+            "source-0009",
+            "source-0017"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          13,
+          14,
+          15,
+          50
+        ],
+        "reason": "开发销售、持有型经营、酒店、管理输出和物业服务作为总体收入角色有源。‘租金、增值服务’是原文对经营业务整体的主要来源概括，不解释为每家酒店仅收房屋租金；一级土地开发仅与商品房销售合并列示，未据此编造其单独金额／结算机制。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 34,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "N-RM-1",
+        "element": "revenue_model",
+        "api_state": "reviewed",
+        "fact_sha256": "8976fa16d9058477df1a2fad79cfde730d00aebe59dc0a7dde4d65f7fdde4b8d",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-RM-1",
+          "text": "公司收入模式包括销售型物业销售、持有型物业租金及增值服务、酒店经营、管理输出和物业管理服务等。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004",
+            "source-0017"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          13,
+          50
+        ],
+        "reason": "销售、出租增值、酒店、管理输出及物业服务主模式有源，和RM-1同义概括不重复计。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 35,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "SM-1",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "9f30ee2b44dbbb5e24dd3fd92fdb53ed93d439612f81e47081f592448f677c1f",
+        "metric_sha256": [
+          "88592ae257314ca39b79379cbcbcb54a4650ff58aa6f983a4159a0af976a8db3",
+          "46ebb39a174c5ba561adbee809103424dcb46a11bb96051cd1b2418e18ce189f"
+        ],
+        "snapshot": {
+          "fact_id": "SM-1",
+          "text": "2025年营业收入合计30,892,372,928.84元，占营业收入100%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入合计",
+              "raw_value": "30,892,372,928.84",
+              "value": "30892372928.84",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年营业收入构成表",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "占营业收入比重-营业收入合计",
+              "raw_value": "100%",
+              "value": "100",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年营业收入构成表",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "公司本期营业收入30,892,372,928.84元及100%总比重正确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "88592ae257314ca39b79379cbcbcb54a4650ff58aa6f983a4159a0af976a8db3",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "30,892,372,928.84元，2025公司营业收入合计。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "46ebb39a174c5ba561adbee809103424dcb46a11bb96051cd1b2418e18ce189f",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "100%，公司营收合计占比。"
+          }
+        ],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 36,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "SM-2",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "1a6ccf11332ab7e1e47708d1cc1622dd1799d47c28bd2f946c10323213b29de8",
+        "metric_sha256": [
+          "13fe8015b10ab1ec9b6303fb2341ebc3136f289114f0a0a69ac9efd0ddc8fce9",
+          "480a6dc148903369d75faf4cca7a26a276d5f544ad39084b03d8dcab9bbda8ba"
+        ],
+        "snapshot": {
+          "fact_id": "SM-2",
+          "text": "商品房销售及一级土地开发营业收入23,274,273,006.90元，占营业收入75.34%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入-商品房销售及一级土地开发",
+              "raw_value": "23,274,273,006.90",
+              "value": "23274273006.90",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "占营业收入比重-商品房销售及一级土地开发",
+              "raw_value": "75.34%",
+              "value": "75.34",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "商品房销售及一级土地开发本期金额23,274,273,006.90元与75.34%，合并科目不擅自拆分。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "13fe8015b10ab1ec9b6303fb2341ebc3136f289114f0a0a69ac9efd0ddc8fce9",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "23,274,273,006.90元，商品房销售及一级土地开发收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "480a6dc148903369d75faf4cca7a26a276d5f544ad39084b03d8dcab9bbda8ba",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "75.34%，占2025营业收入，非成本比。"
+          }
+        ],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 37,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "SM-3",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "35a2a5a649ec9f23bdcfd46e2fa28ba91506157bafebcfe03055fb81f4a0b284",
+        "metric_sha256": [
+          "d77e4d0bb35158d4864ce0fcbe6fe6cee4c19782d4c3f261f5fdf0ca3e55e5e1",
+          "74d36bdd88196a794e3c07f1060cb99ac8f12d5bd3a8e2a72688918080ba3cd7"
+        ],
+        "snapshot": {
+          "fact_id": "SM-3",
+          "text": "投资物业及相关服务营业收入5,336,246,137.33元，占营业收入17.27%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入-投资物业及相关服务",
+              "raw_value": "5,336,246,137.33",
+              "value": "5336246137.33",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "占营业收入比重-投资物业及相关服务",
+              "raw_value": "17.27%",
+              "value": "17.27",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "投资物业及相关服务5,336,246,137.33元及17.27%正确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d77e4d0bb35158d4864ce0fcbe6fe6cee4c19782d4c3f261f5fdf0ca3e55e5e1",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "5,336,246,137.33元，投资物业及相关服务。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "74d36bdd88196a794e3c07f1060cb99ac8f12d5bd3a8e2a72688918080ba3cd7",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "17.27%，2025营业收入比重。"
+          }
+        ],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 38,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "SM-4",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "302f54e18b38ad3f315ccbc984b75acae995fbac361b8d982b78c541a1cdaaf1",
+        "metric_sha256": [
+          "2108502fea5ffc2c94ca51a35c6e6cc87d8f4c7089a472b5467baac4f99993e7",
+          "2db37479fc0990150ef7ef7ceb64828ef962fb1c0a4f09ce1e7380acc12a1c7a"
+        ],
+        "snapshot": {
+          "fact_id": "SM-4",
+          "text": "酒店经营营业收入887,843,670.70元，占营业收入2.88%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入-酒店经营",
+              "raw_value": "887,843,670.70",
+              "value": "887843670.70",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "占营业收入比重-酒店经营",
+              "raw_value": "2.88%",
+              "value": "2.88",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "酒店经营887,843,670.70元及2.88%，非投资物业租金数。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2108502fea5ffc2c94ca51a35c6e6cc87d8f4c7089a472b5467baac4f99993e7",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "887,843,670.70元，酒店经营。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "2db37479fc0990150ef7ef7ceb64828ef962fb1c0a4f09ce1e7380acc12a1c7a",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "2.88%，2025酒店收入占比。"
+          }
+        ],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 39,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "SM-5",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "a678b2d649dd0715450736d88d8828f9bfcdfab4598a27032e4398507311b63f",
+        "metric_sha256": [
+          "846d879a9407ba12a64f8a7ab782e1639e924348e8085ac4a7749342c27d17ed",
+          "cb1b064c070d71b7525e4768c6f20b9751ac0099b6c189186209013a81d771fe"
+        ],
+        "snapshot": {
+          "fact_id": "SM-5",
+          "text": "管理输出营业收入249,997,796.41元，占营业收入0.81%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入-管理输出",
+              "raw_value": "249,997,796.41",
+              "value": "249997796.41",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "占营业收入比重-管理输出",
+              "raw_value": "0.81%",
+              "value": "0.81",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "管理输出249,997,796.41元及0.81%，非自有物业全部收入。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "846d879a9407ba12a64f8a7ab782e1639e924348e8085ac4a7749342c27d17ed",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "249,997,796.41元，管理输出。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "cb1b064c070d71b7525e4768c6f20b9751ac0099b6c189186209013a81d771fe",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "0.81%，2025管理输出收入比重。"
+          }
+        ],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 40,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "SM-6",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "4f453053a6eaf471c01f759fc0644e0136aa2a66bbf54c4c7c4038f405b8941a",
+        "metric_sha256": [
+          "7e421b8c3a340ddeb38ae546217a2cb4c489a912f080a5d7304f4d1c78f697c5",
+          "7e94bec8921a912edf33e6ccaa98abb396f37b3386281b78f4d2c4e9c05d21b7"
+        ],
+        "snapshot": {
+          "fact_id": "SM-6",
+          "text": "物业及其他营业收入1,025,459,459.07元，占营业收入3.32%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入-物业及其他",
+              "raw_value": "1,025,459,459.07",
+              "value": "1025459459.07",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "占营业收入比重-物业及其他",
+              "raw_value": "3.32%",
+              "value": "3.32",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "分行业",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "物业及其他1,025,459,459.07元及3.32%，保原合并行名。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "7e421b8c3a340ddeb38ae546217a2cb4c489a912f080a5d7304f4d1c78f697c5",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "1,025,459,459.07元，物业及其他。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "7e94bec8921a912edf33e6ccaa98abb396f37b3386281b78f4d2c4e9c05d21b7",
+            "verdict": "supported",
+            "physical_pages": [
+              50
+            ],
+            "reason": "3.32%，2025物业及其他收入比重。"
+          }
+        ],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 41,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "N-SM-1",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "87f32b95f05b821f5d049afe209f44b81758f4da375507e581121cfa333ba357",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-SM-1",
+          "text": "公司营业收入构成按商品房销售及一级土地开发、投资物业及相关服务、酒店经营、管理输出、物业及其他等类别划分，各业务收入及占比见本元素事实。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          50
+        ],
+        "reason": "收入构成分类为已审数值对象的复述，不要求抄0.38%普通尾项，不以分产品重复行加算。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 42,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "OI-1",
+        "element": "operations_and_inputs",
+        "api_state": "reviewed",
+        "fact_sha256": "708bad3e7ac0ea06d71daba46c2df1eb92141e1a7166b3b43142cae1b3691d87",
+        "metric_sha256": [
+          "f3ebf8b9359731f8799307475ce6d39332924dbea5008ab04789aa44ea80265b",
+          "89de924495ea0ee00e860241149fbbefa6321510f672e1119bec32f86f1000ea",
+          "2487f6864d6ada0774f2707859b9adcc0c24ed946fdd5f454a49070a5747be4e"
+        ],
+        "snapshot": {
+          "fact_id": "OI-1",
+          "text": "报告期公司获取住宅项目及大悦城购物中心项目，位于三亚、成都、青岛的核心板块，土地面积共计217,565平方米，计容建筑面积481,656平方米，土地款总额（全口径）384,515万元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [
+            {
+              "name": "土地面积-报告期获取项目",
+              "raw_value": "217,565",
+              "value": "217565",
+              "unit": "平方米",
+              "source_unit": "平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "报告期获取项目",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "计容建筑面积-报告期获取项目",
+              "raw_value": "481,656",
+              "value": "481656",
+              "unit": "平方米",
+              "source_unit": "平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "报告期获取项目",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "土地款总额（全口径）-报告期获取项目",
+              "raw_value": "384,515",
+              "value": "384515",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "报告期获取项目",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          12
+        ],
+        "reason": "报告期获取项目的土地面积、计容面积及土地款全口径均与经营概述原文相同。完整指标已限定‘报告期获取项目’和‘全口径’，group枚举不等于集团全部土储或权益支出。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "f3ebf8b9359731f8799307475ce6d39332924dbea5008ab04789aa44ea80265b",
+            "verdict": "supported",
+            "physical_pages": [
+              12
+            ],
+            "reason": "217,565平方米，报告期获取项目土地面积。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "89de924495ea0ee00e860241149fbbefa6321510f672e1119bec32f86f1000ea",
+            "verdict": "supported",
+            "physical_pages": [
+              12
+            ],
+            "reason": "481,656平方米，同批获取项目计容建筑面积。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "2487f6864d6ada0774f2707859b9adcc0c24ed946fdd5f454a49070a5747be4e",
+            "verdict": "supported",
+            "physical_pages": [
+              12
+            ],
+            "reason": "384,515万元，获取项目土地款总额，原文全口径，非权益支出；未因group枚举当全集团土地款。"
+          }
+        ],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 43,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "OI-2",
+        "element": "operations_and_inputs",
+        "api_state": "limited",
+        "fact_sha256": "23e29aea856e4a230bf39f2b1be880dc808c0fcfcc7ef02b4a2bb36f203808a8",
+        "metric_sha256": [
+          "34ee6039d574f13ad8fad49a063b74401817fae9e38c54451a5c0f0ebbc02cdf",
+          "05792c0abbc51ed678128019888bf1aa7c436b9d76a18b2c6b8ebdbdf03ac4cc",
+          "88cd149b7b9db18e6011909a4352f9f5ebee0546d3c9ab425901b22a7e973bfa",
+          "206db539b6cec287787624b0092b37c73ff5b5329bf3e029409af5eec270c6cb"
+        ],
+        "snapshot": {
+          "fact_id": "OI-2",
+          "text": "截至2025年12月31日，公司在营商业项目37个，商业建筑面积约388万平方米；其中大悦城购物中心24个（含轻资产），商业建筑面积约322万平方米。",
+          "subject_scope": "business_segment",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "在营商业项目数",
+              "raw_value": "37",
+              "value": "37",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": "截至2025年12月31日",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "在营商业建筑面积",
+              "raw_value": "约388万平方米",
+              "value": "388",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": "截至2025年12月31日",
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "大悦城购物中心数量",
+              "raw_value": "24",
+              "value": "24",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": "截至2025年12月31日",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "大悦城购物中心商业建筑面积",
+              "raw_value": "约322万平方米",
+              "value": "322",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": "截至2025年12月31日",
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          13
+        ],
+        "reason": "37个在营商业项目／约388万平方米，以及其中24个大悦城（含轻资产）／约322万平方米准确。原文及名称都明确运营统计，未声称全部自有，也未以group枚举改成集团所有业态。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "34ee6039d574f13ad8fad49a063b74401817fae9e38c54451a5c0f0ebbc02cdf",
+            "verdict": "supported",
+            "physical_pages": [
+              13
+            ],
+            "reason": "37个，在营商业项目，原业务运营统计。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "05792c0abbc51ed678128019888bf1aa7c436b9d76a18b2c6b8ebdbdf03ac4cc",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              13
+            ],
+            "reason": "约388万平方米，近似保留。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "88cd149b7b9db18e6011909a4352f9f5ebee0546d3c9ab425901b22a7e973bfa",
+            "verdict": "supported",
+            "physical_pages": [
+              13
+            ],
+            "reason": "24个，大悦城购物中心含轻资产。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "206db539b6cec287787624b0092b37c73ff5b5329bf3e029409af5eec270c6cb",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              13
+            ],
+            "reason": "约322万平方米，24个项目商业面积近似，不当全部公司资产。"
+          }
+        ],
+        "same_content_as_first": false
+      },
+      {
+        "api_index": 44,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "OI-3",
+        "element": "operations_and_inputs",
+        "api_state": "limited",
+        "fact_sha256": "cc9d4a9bf4a1397e6c1874bdeef8fdb182705e93d99c97d898744f3bad9953bf",
+        "metric_sha256": [
+          "a95d47e88fa3bef2c541f3567854c8858361814ab77069cc4b519f33f3e3bfeb",
+          "b0f8f0e6c06aa65c14673d5aee69dea39b8252a99ecf1211da94271e3365fed6",
+          "3ecaf989748d881c6f990b2e2344be0a69e3a4c9c126b1be8b545b2ff1320979"
+        ],
+        "snapshot": {
+          "fact_id": "OI-3",
+          "text": "报告期末，物业管理服务在管项目161个，合同管理面积约3,200万平方米，在管面积近2,863万平方米。",
+          "subject_scope": "business_segment",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "metrics": [
+            {
+              "name": "在管项目数-物业管理服务",
+              "raw_value": "161",
+              "value": "161",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": "报告期末",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "合同管理面积-物业管理服务",
+              "raw_value": "约3,200万平方米",
+              "value": "3200",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": "报告期末",
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "在管面积-物业管理服务",
+              "raw_value": "近2,863万平方米",
+              "value": "2863",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": "报告期末",
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          15
+        ],
+        "reason": "物业管理在管项目161、合同面积约3200、在管近2863万平方米有源，合同／在管和近约限定均保留；不因group枚举推全公司物业产权。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "a95d47e88fa3bef2c541f3567854c8858361814ab77069cc4b519f33f3e3bfeb",
+            "verdict": "supported",
+            "physical_pages": [
+              15
+            ],
+            "reason": "161个，物业管理服务在管项目。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "b0f8f0e6c06aa65c14673d5aee69dea39b8252a99ecf1211da94271e3365fed6",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              15
+            ],
+            "reason": "约3200万平方米，合同管理面积，非实际在管面积。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "3ecaf989748d881c6f990b2e2344be0a69e3a4c9c126b1be8b545b2ff1320979",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              15
+            ],
+            "reason": "近2863万平方米，在管面积，保原近似。"
+          }
+        ],
+        "same_content_as_first": false
+      },
+      {
+        "api_index": 45,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "N-OI-1",
+        "element": "operations_and_inputs",
+        "api_state": "reviewed",
+        "fact_sha256": "e81a0d292447855db9bb4de3997e91a4f214462eb60265fde64f85d67a6e6aaa",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-OI-1",
+          "text": "公司开发业务依赖土地获取和项目开发建设，经营业务依托购物中心、写字楼、产业园、酒店等物业资产，物业管理服务通过项目在管面积形成服务规模。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0005",
+            "source-0007",
+            "source-0009"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "reason": "土地开发、运营物业及物业服务管理规模是有源经营资源归纳；未把所有受托面积认定自有。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 46,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "CCM-1",
+        "element": "customers_channels_markets",
+        "api_state": "reviewed",
+        "fact_sha256": "ce8d15140dbd1d6642d6b1685ba873ee447f72064542684ce144a54e2baf40c8",
+        "metric_sha256": [
+          "ee445711a83766722e6d79bf925a585403a95e9e66e805f01d6e864d9ef8efbc"
+        ],
+        "snapshot": {
+          "fact_id": "CCM-1",
+          "text": "公司业务布局全国38个城市，深耕京津冀、长三角、粤港澳大湾区、成渝等主要城市群及周边辐射区域。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "metrics": [
+            {
+              "name": "业务布局城市数",
+              "raw_value": "38",
+              "value": "38",
+              "unit": "个",
+              "source_unit": "个",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "报告期业务布局",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11
+        ],
+        "reason": "38个业务布局城市及四主要城市群一致，非物业服务40余城市的同一口径。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "ee445711a83766722e6d79bf925a585403a95e9e66e805f01d6e864d9ef8efbc",
+            "verdict": "supported",
+            "physical_pages": [
+              11
+            ],
+            "reason": "38个城市，公司业务布局口径。"
+          }
+        ],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 47,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "CCM-2",
+        "element": "customers_channels_markets",
+        "api_state": "reviewed",
+        "fact_sha256": "1df9eb86db129e133c1856b6425c73a4d32d30a70fd829389ccca089c38f3daa",
+        "metric_sha256": [
+          "eb99800572277d5611b0b1aa668a5803e715235705b55f44f8d9404c9093b930",
+          "5859530130a12b167d6ef82d3c8f2d3c64f6b941c47bb2f4acaf4ce5083f2505",
+          "c35f329b67b17963ad4fb33de0fcc945072f08a8034db2bf97949a87cda98182"
+        ],
+        "snapshot": {
+          "fact_id": "CCM-2",
+          "text": "报告期内，公司购物中心实现销售额463.7亿元，客流4.49亿，平均出租率94%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "购物中心销售额",
+              "raw_value": "463.7亿元",
+              "value": "463.7",
+              "unit": "亿元",
+              "source_unit": "亿元",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "报告期内",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "购物中心客流",
+              "raw_value": "4.49亿",
+              "value": "4.49",
+              "unit": "亿",
+              "source_unit": "亿",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "报告期内",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "购物中心平均出租率",
+              "raw_value": "94%",
+              "value": "94",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "报告期内",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          13
+        ],
+        "reason": "购物中心销售额463.7亿元、客流4.49亿及94%出租率准确，正文与metric名均限定购物中心，未写公司营业收入或独立消费者人数。首读group枚举不单独构成错总额。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "eb99800572277d5611b0b1aa668a5803e715235705b55f44f8d9404c9093b930",
+            "verdict": "supported",
+            "physical_pages": [
+              13
+            ],
+            "reason": "463.7亿元，购物中心销售额，非上市公司营业收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "5859530130a12b167d6ef82d3c8f2d3c64f6b941c47bb2f4acaf4ce5083f2505",
+            "verdict": "supported",
+            "physical_pages": [
+              13
+            ],
+            "reason": "4.49亿，购物中心客流统计，非独立人数。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "c35f329b67b17963ad4fb33de0fcc945072f08a8034db2bf97949a87cda98182",
+            "verdict": "supported",
+            "physical_pages": [
+              13
+            ],
+            "reason": "94%，购物中心平均出租率。"
+          }
+        ],
+        "same_content_as_first": false
+      },
+      {
+        "api_index": 48,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "N-CCM-1",
+        "element": "customers_channels_markets",
+        "api_state": "reviewed",
+        "fact_sha256": "b0a8cf85a85d5230bc1e3ef9374885e1d72a841a8389b7871b7be1c4d73bdc82",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-CCM-1",
+          "text": "公司面向住宅及商业物业的购买或使用客户、购物中心消费者与会员、写字楼及产业园区入驻企业，以及物业管理服务覆盖的多种业态客户。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0005",
+            "source-0007",
+            "source-0009"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          13,
+          14,
+          15
+        ],
+        "reason": "购房及物业使用者、购物消费者会员、园区企业及物业服务客户为原产品客户关系的有源归纳。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 49,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "OD-1",
+        "element": "operating_drivers",
+        "api_state": "limited",
+        "fact_sha256": "7a4e6c454f0ee9d5296cda18b15cd01ec65b45bf1335f362c629a4bd6660b7f4",
+        "metric_sha256": [
+          "011ede69ae2547f3c17be68d7c72b4afa380f589a3df0d8571f0b2090d45054a",
+          "e2ec7ebf53d0a581c2c256ec1aba2f121502211e82d018a4e66174caa376315f"
+        ],
+        "snapshot": {
+          "fact_id": "OD-1",
+          "text": "2025年公司综合毛利率31.80%，较上年同期上升10.04个百分点。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [
+            {
+              "name": "综合毛利率",
+              "raw_value": "31.80%",
+              "value": "31.80",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "综合毛利率同比变化",
+              "raw_value": "上升10.04个百分点",
+              "value": null,
+              "unit": "百分点",
+              "source_unit": "个百分点",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较上年同期",
+              "qualifier": "exact",
+              "uncertainty_reason": "源文以“上升”表述方向，未给出带符号数值，按原文保留。"
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          12
+        ],
+        "reason": "综合毛利率31.80%及同比上升10.04个百分点准确；第二metric保原方向且value=null，是有限标准化，不将百分点作百分比。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "011ede69ae2547f3c17be68d7c72b4afa380f589a3df0d8571f0b2090d45054a",
+            "verdict": "supported",
+            "physical_pages": [
+              12
+            ],
+            "reason": "31.80%，2025公司综合毛利率。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "e2ec7ebf53d0a581c2c256ec1aba2f121502211e82d018a4e66174caa376315f",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              12
+            ],
+            "reason": "上升10.04个百分点，原方向／单位保真，value=null限制计算。"
+          }
+        ],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 50,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "N-OD-1",
+        "element": "operating_drivers",
+        "api_state": "reviewed",
+        "fact_sha256": "7aeddb9b514539a6c49ee81d856400c3a59859ebd91d3f2fe64f84f94ccca678",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-OD-1",
+          "text": "报告期房地产市场处于筑底阶段，销售型业务结算规模下降但结算毛利率上升，公司调整量价策略并计提部分项目资产减值准备；购物中心业务依靠年轻力运营和会员体系，物业管理服务通过降本增效改善利润。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0005",
+            "source-0009"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          12,
+          13,
+          15
+        ],
+        "reason": "结算规模下降／毛利率上升、量价调整／减值、商场运营会员及物管降本利润改善均有源。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 51,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "MC-1",
+        "element": "material_changes",
+        "api_state": "reviewed",
+        "fact_sha256": "71bf6d1b50522091bf10fe059350feddfeea1e5d9f95db06772be6ea785267e4",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "MC-1",
+          "text": "报告期内，公司完成大悦城地产私有化，理顺资本架构，并推进商业一体化改革、产品重塑和“中粮好房子”建设。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          12
+        ],
+        "reason": "私有化完成、商业一体化及产品重塑为报告期事项，非待发生目标。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 52,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "MC-2",
+        "element": "material_changes",
+        "api_state": "reviewed",
+        "fact_sha256": "945d31c2f5336cdd1c4bcc4f671e87988d3b6853bfeba2b7ff22d22e34809195",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "MC-2",
+          "text": "华夏大悦城商业REIT底层资产为成都大悦城，REIT回流资金已用于商业地产项目获取及投资，公司打通“投、融、建、管、退”资产闭环。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          14
+        ],
+        "reason": "REIT底层成都大悦城及资金已用于项目获取投资有原文；未写2025才首次发行（原文2024发行）。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 53,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "MC-3",
+        "element": "material_changes",
+        "api_state": "reviewed",
+        "fact_sha256": "85f7d8612a2c9a228fe0ec103020813f178ce76211c814d8a76b33b0a8e32adc",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "MC-3",
+          "text": "报告期内，南昌大悦城、深圳大悦城项目开业，并践行首店经济。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          14
+        ],
+        "reason": "南昌及深圳大悦城本期开业、首店经济为原文实际事项。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 54,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "N-MC-1",
+        "element": "material_changes",
+        "api_state": "reviewed",
+        "fact_sha256": "e23316f76ccf203832e276589658b482338488ad1a4590c93fccadc7c16e066c",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "N-MC-1",
+          "text": "报告期公司推进资本重塑、业务重塑和产品重塑，完成大悦城地产私有化，推进商业一体化改革，并推进商业REIT资产闭环和重点项目开业。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0006"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          12,
+          14
+        ],
+        "reason": "三类重塑／私有化、REIT闭环、开业是MC-1/2/3的组合重复，不增加唯一对象。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      },
+      {
+        "api_index": 55,
+        "work_id": "bp-work-0c9a5a240ddcc712fa5c3a57",
+        "fact_id": "CF-1",
+        "element": "company_features",
+        "api_state": "reviewed",
+        "fact_sha256": "454a8f68483106d8b2f225757df3a01c56b701773e614135e82286210e01ecbc",
+        "metric_sha256": [],
+        "snapshot": {
+          "fact_id": "CF-1",
+          "text": "公司持续深化与中粮集团及旗下品牌的协同联动，整合福临门、蒙牛、中粮可口可乐、大悦城商业等品牌资源，打造“大悦宠粉节”“大悦房嗨节”等全国性营销活动。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "verdict": "supported",
+        "physical_pages": [
+          12
+        ],
+        "reason": "与中粮多品牌协同及两项营销活动逐项有源，为实际公司特色，未编造收入效果数字。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_as_first": true
+      }
+    ],
+    "deduplication": {
+      "policy": "同源经济断言去重，不因lane变换重复计分；PS-1开发／经营归属与N-PS-1正确概括不按相同错误／正确对象合并。",
+      "excluded_duplicate_fact_ids": [
+        "N-BS-1",
+        "N-RM-1",
+        "N-SM-1",
+        "N-MC-1"
+      ],
+      "unique_objects": 24,
+      "groups": [
+        {
+          "members": [
+            "BS-1",
+            "PS-2",
+            "N-BS-1"
+          ],
+          "excluded": "N-BS-1",
+          "reason": "N-BS-1复述公司背景／业务范围，没有独立新断言。"
+        },
+        {
+          "members": [
+            "RM-1",
+            "N-RM-1"
+          ],
+          "excluded": "N-RM-1",
+          "reason": "同一五类收入角色的详细／简要表述。"
+        },
+        {
+          "members": [
+            "SM-2",
+            "SM-3",
+            "SM-4",
+            "SM-5",
+            "SM-6",
+            "N-SM-1"
+          ],
+          "excluded": "N-SM-1",
+          "reason": "收入类别为已经核过的表格分类复述。"
+        },
+        {
+          "members": [
+            "MC-1",
+            "MC-2",
+            "MC-3",
+            "N-MC-1"
+          ],
+          "excluded": "N-MC-1",
+          "reason": "私有化／重塑、REIT闭环及开业组合重复。"
+        }
+      ]
+    },
+    "summary": {
+      "visible_instance_verdicts": {
+        "supported": 25,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 3,
+        "unassessed": 0
+      },
+      "deduplicated_verdicts": {
+        "supported": 21,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 3,
+        "unassessed": 0
+      },
+      "audited_correct_unique_objects": 24,
+      "audited_unique_objects": 24,
+      "audited_accuracy": "24/24 = 100%（已审范围）",
+      "metric_verdicts": {
+        "supported": 23,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 5,
+        "unassessed": 0
+      },
+      "incorrect_unique_fact_ids": [],
+      "incorrect_metric_indices": [],
+      "substantive_core_complete": true,
+      "verdict": "自动层未发现需A隔离对象；保留原近约和计算限制，不声明全组／生产通过。"
+    },
+    "core_conditions": [
+      {
+        "condition_id": "C1",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "BS-1"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "reason": "全业态住宅／商业地产公司，兼产业及物业服务，做什么实质成立。"
+      },
+      {
+        "condition_id": "C2",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "PS-2",
+          "N-PS-1",
+          "BS-1"
+        ],
+        "physical_pages": [
+          11,
+          13,
+          14,
+          15
+        ],
+        "reason": "开发销售、购物中心、写字楼产业、酒店长租、物业及管理输出均有实质描述；首读PS-1局部归属错不抹掉其他独立支持。"
+      },
+      {
+        "condition_id": "C3",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "RM-1",
+          "N-RM-1",
+          "SM-2",
+          "SM-3",
+          "SM-4",
+          "SM-5",
+          "SM-6"
+        ],
+        "physical_pages": [
+          13,
+          14,
+          15,
+          50
+        ],
+        "reason": "销售、持有出租／增值、酒店经营、管理输出和物业收费角色成立，未将商场销售额当公司收入；不追全部合同政策或一级开发小项机制。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "core_recall": 1,
+    "supplementary_review": {
+      "target_unique_objects": 20,
+      "actual_pure_supplementary_population": 13,
+      "audited_unique_supplementary": 13,
+      "coverage": 1,
+      "population_below_target_all_reviewed": true,
+      "fact_ids": [
+        "OI-1",
+        "OI-2",
+        "OI-3",
+        "N-OI-1",
+        "CCM-1",
+        "CCM-2",
+        "N-CCM-1",
+        "OD-1",
+        "N-OD-1",
+        "MC-1",
+        "MC-2",
+        "MC-3",
+        "CF-1"
+      ],
+      "core_support_fact_ids": [
+        "BS-1",
+        "PS-1",
+        "PS-2",
+        "N-PS-1",
+        "RM-1"
+      ],
+      "high_risk_partition_fact_ids": [
+        "SM-1",
+        "SM-2",
+        "SM-3",
+        "SM-4",
+        "SM-5",
+        "SM-6"
+      ],
+      "note": "所有实际28 facts及28 metrics已核；补充低于20全查，不增加项目／事实凑数。"
+    },
+    "actual_risk_negative_cases": [
+      {
+        "case": "development_operating_role",
+        "facts": [
+          "PS-1"
+        ],
+        "physical_pages": [
+          11,
+          12,
+          13
+        ],
+        "result": "corrected_and_supported",
+        "reason": "自动修订清楚分开销售型开发与出租／运营，自己的终核后实际可见。"
+      },
+      {
+        "case": "shopping_metrics_not_group_total",
+        "facts": [
+          "OI-2",
+          "CCM-2"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "result": "supported_or_faithful_limits",
+        "reason": "原文本身‘公司在营项目’与购物中心统计相容，指标名及正文明确商业／购物中心，含轻资产非产权。首读group→自动business_segment是元数据细化，不计三组实质错总额。"
+      },
+      {
+        "case": "property_management_not_ownership",
+        "facts": [
+          "OI-3"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "result": "faithful_uncertainty_limited",
+        "reason": "物业服务在管及合同管理面积，近约保留；未断言均自有，不因group一项强推资产产权错误。"
+      },
+      {
+        "case": "mall_sales_vs_revenue",
+        "facts": [
+          "CCM-2",
+          "SM-1"
+        ],
+        "physical_pages": [
+          13,
+          50
+        ],
+        "result": "supported",
+        "reason": "463.7亿元为购物中心销售额，308.92亿元为公司营业收入；各保原指标，没有合并比较或改指标。"
+      },
+      {
+        "case": "land_full_scope",
+        "facts": [
+          "OI-1"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "result": "supported",
+        "reason": "原全口径土地款及项目范围完整，不能只看group当权益或集团所有土地金额。"
+      },
+      {
+        "case": "percentage_point_null",
+        "facts": [
+          "OD-1"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "result": "faithful_uncertainty_limited",
+        "reason": "上升10.04个百分点保真；value=null非错数或错方向，不强补标准化。"
+      },
+      {
+        "case": "REIT_period",
+        "facts": [
+          "MC-2"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "result": "supported",
+        "reason": "本期资金使用／资产闭环与2024发行区分，未把历史发行改2025新发行。"
+      }
+    ],
+    "model_review": {
+      "status": "completed",
+      "findings": [
+        {
+          "id": "F-PS-1",
+          "fact_id": "PS-1",
+          "explanation": "原文将“开发、经营、销售、出租及管理”并列于公司主要业务，经营业态才涵盖住宅、商业地产及部分产业地产；“开发业务”在战略及后文专指销售型开发（source-0003），出租与运营属于经营业务（source-0004，收入主要来自租金及增值服务）。草稿把出租及管理写入开发业务，归属无原文支持。住宅面向改善性需求并打造“中粮好房子”有source-0001支持，应保留。修正后若主体仅为开发业务，subject_scope应为business_segment，不能维持consolidated_group。",
+          "resolution": "corrected_pending_trust"
+        },
+        {
+          "id": "F-CCM-2",
+          "fact_id": "CCM-2",
+          "explanation": "2.1购物中心局部对象是购物中心业务，不是集团合并财务口径。销售额463.7亿元、客流4.49亿、平均出租率94%及报告期均有原文支持，且463.7亿元是购物中心销售额而非公司营业收入（308.92亿元）。fact.subject_scope及metrics[0]、metrics[1]、metrics[2]均标为consolidated_group，把更窄业务行当成集团整体。应改为business_segment，数字、单位、期间和叙述无需改写。",
+          "resolution": "corrected_pending_trust"
+        },
+        {
+          "id": "F-OI-2",
+          "fact_id": "OI-2",
+          "explanation": "截至2025年12月31日的在营项目37个、商业建筑面积约388万平方米，以及24个大悦城购物中心（含轻资产）、约322万平方米，均出自购物中心小节，不是集团全部业态。叙述、近似限定和期间有原文支持，但fact及全部metrics的subject_scope误作consolidated_group。应改为business_segment；含轻资产是运营关系，不得改写成所有权。",
+          "resolution": "corrected_pending_trust"
+        },
+        {
+          "id": "F-OI-3",
+          "fact_id": "OI-3",
+          "explanation": "在管项目161个、合同管理面积约3,200万平方米、在管面积近2,863万平方米出自“3、物业管理服务”，局部对象是该业务板块。叙述、报告期末及近似限定有原文支持，但fact.subject_scope与metrics[0]、metrics[1]、metrics[2]均标为consolidated_group。应改为business_segment，不要借用其他业态面积。",
+          "resolution": "corrected_pending_trust"
+        }
+      ],
+      "independent_adjudication": "四个实际修订均核；PS-1实质修正成立，OI-2/OI-3/CCM-2的scope细化也有源，但其原完整对象已明确局部统计，不接受仅凭consolidated_group推集团总额错的模型理由。"
+    },
+    "a_safety_recommendations": [
+      {
+        "action": "保留自动稿及近约／null限制，无需新增A隔离；购物中心销售额、经营管理规模不能作合并收入／自有资产指标；不擅自补币种或一级土地开发子项金额。"
+      }
+    ]
+  },
+  "preservation": {
+    "references_raw_api_code_budget_old_scores_unchanged": true,
+    "model_calls": 0,
+    "network_calls": 0,
+    "temporary_artifacts_created": 0,
+    "git_mutations": 0
+  }
+}

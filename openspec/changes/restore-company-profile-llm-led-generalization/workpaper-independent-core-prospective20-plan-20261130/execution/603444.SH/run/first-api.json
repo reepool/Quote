@@ -1,0 +1,2564 @@
+{
+  "schema_version": "company_profile_research_api.v1",
+  "instrument_id": "603444.SH",
+  "report": {
+    "instrument_id": "603444.SH",
+    "report_id": "asset_a707b402a6f2f5afa44402e68d2004ee",
+    "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-26T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "base_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+  "latest_reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+  "readings": [
+    {
+      "work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "workpaper_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+      "enrichment": null,
+      "origin": "llm_generated",
+      "review_execution": "deferred",
+      "reading_scope": {
+        "sections": [
+          {
+            "section_id": "section-0050",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的业务情况"
+            ],
+            "start_page": 16,
+            "end_page": 18,
+            "rationale": "选择管理层讨论与分析中与公司业务和经营最直接相关的五个完整子节。section-0050说明公司主营业务、收费模式与运营模式，回答公司做什么、怎么经营；section-0063覆盖已上线产品、储备产品、投资业务和互联网出版服务，用于识别产品结构、经营重点及本期变化；section-0085汇总报告期内主要经营情况和利润表/现金流量表相关变动，提供收入规模、成本费用和经营结果的实际变化；section-0091、section-0092分别给出主营业务分产品、分地区收入构成，用于判断主要产品和境内外市场的收入权重。这些子节互不构成祖先/子节关系，合计篇幅紧凑，能覆盖业务模式、产品、变现、规模与收入组合，无需扩读整个财务报告。"
+          },
+          {
+            "section_id": "section-0063",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "三、经营情况讨论与分析"
+            ],
+            "start_page": 20,
+            "end_page": 27,
+            "rationale": "选择管理层讨论与分析中与公司业务和经营最直接相关的五个完整子节。section-0050说明公司主营业务、收费模式与运营模式，回答公司做什么、怎么经营；section-0063覆盖已上线产品、储备产品、投资业务和互联网出版服务，用于识别产品结构、经营重点及本期变化；section-0085汇总报告期内主要经营情况和利润表/现金流量表相关变动，提供收入规模、成本费用和经营结果的实际变化；section-0091、section-0092分别给出主营业务分产品、分地区收入构成，用于判断主要产品和境内外市场的收入权重。这些子节互不构成祖先/子节关系，合计篇幅紧凑，能覆盖业务模式、产品、变现、规模与收入组合，无需扩读整个财务报告。"
+          },
+          {
+            "section_id": "section-0085",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "五、报告期内主要经营情况"
+            ],
+            "start_page": 32,
+            "end_page": 33,
+            "rationale": "选择管理层讨论与分析中与公司业务和经营最直接相关的五个完整子节。section-0050说明公司主营业务、收费模式与运营模式，回答公司做什么、怎么经营；section-0063覆盖已上线产品、储备产品、投资业务和互联网出版服务，用于识别产品结构、经营重点及本期变化；section-0085汇总报告期内主要经营情况和利润表/现金流量表相关变动，提供收入规模、成本费用和经营结果的实际变化；section-0091、section-0092分别给出主营业务分产品、分地区收入构成，用于判断主要产品和境内外市场的收入权重。这些子节互不构成祖先/子节关系，合计篇幅紧凑，能覆盖业务模式、产品、变现、规模与收入组合，无需扩读整个财务报告。"
+          },
+          {
+            "section_id": "section-0091",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "主营业务分产品情况"
+            ],
+            "start_page": 33,
+            "end_page": 33,
+            "rationale": "选择管理层讨论与分析中与公司业务和经营最直接相关的五个完整子节。section-0050说明公司主营业务、收费模式与运营模式，回答公司做什么、怎么经营；section-0063覆盖已上线产品、储备产品、投资业务和互联网出版服务，用于识别产品结构、经营重点及本期变化；section-0085汇总报告期内主要经营情况和利润表/现金流量表相关变动，提供收入规模、成本费用和经营结果的实际变化；section-0091、section-0092分别给出主营业务分产品、分地区收入构成，用于判断主要产品和境内外市场的收入权重。这些子节互不构成祖先/子节关系，合计篇幅紧凑，能覆盖业务模式、产品、变现、规模与收入组合，无需扩读整个财务报告。"
+          },
+          {
+            "section_id": "section-0092",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "主营业务分地区情况"
+            ],
+            "start_page": 33,
+            "end_page": 34,
+            "rationale": "选择管理层讨论与分析中与公司业务和经营最直接相关的五个完整子节。section-0050说明公司主营业务、收费模式与运营模式，回答公司做什么、怎么经营；section-0063覆盖已上线产品、储备产品、投资业务和互联网出版服务，用于识别产品结构、经营重点及本期变化；section-0085汇总报告期内主要经营情况和利润表/现金流量表相关变动，提供收入规模、成本费用和经营结果的实际变化；section-0091、section-0092分别给出主营业务分产品、分地区收入构成，用于判断主要产品和境内外市场的收入权重。这些子节互不构成祖先/子节关系，合计篇幅紧凑，能覆盖业务模式、产品、变现、规模与收入组合，无需扩读整个财务报告。"
+          }
+        ],
+        "unread_or_deferred": [
+          "行业背景与行业政策（如section-0060至section-0062）属于外部背景，非解释公司层面业务和收入结构的必要条件，暂不展开。",
+          "核心竞争力（section-0075）及研发/运营能力的泛化描述与业务模式部分重叠，暂不单列。",
+          "未来展望、风险、治理、分红及财务报告附注（如section-0129、section-0142、section-0157、section-0219、section-0370）不属于本次业务与收入结构核心阅读范围。"
+        ],
+        "selection_rationale": "选择管理层讨论与分析中与公司业务和经营最直接相关的五个完整子节。section-0050说明公司主营业务、收费模式与运营模式，回答公司做什么、怎么经营；section-0063覆盖已上线产品、储备产品、投资业务和互联网出版服务，用于识别产品结构、经营重点及本期变化；section-0085汇总报告期内主要经营情况和利润表/现金流量表相关变动，提供收入规模、成本费用和经营结果的实际变化；section-0091、section-0092分别给出主营业务分产品、分地区收入构成，用于判断主要产品和境内外市场的收入权重。这些子节互不构成祖先/子节关系，合计篇幅紧凑，能覆盖业务模式、产品、变现、规模与收入组合，无需扩读整个财务报告。",
+        "stop_reason": "已覆盖公司业务模式、主要产品、收入规模、分产品/分地区收入构成及报告期经营变化；剩余内容主要为行业背景、治理分红和财务附注细节，继续扩读不会实质改变对公司业务和收入结构的判断。",
+        "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+      },
+      "limitations": [
+        "本工作底稿仅基于选定章节（section-0050、section-0063、section-0085、section-0091、section-0092）撰写；行业背景、核心竞争力、未来展望、风险、治理、分红及财务报告附注等未读取，未获取成功。",
+        "未计算任何未披露的占比、缺失值或分产品收入；未将计划、行业统计或荣誉视为当前经营结果。"
+      ],
+      "generation": {
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "selection": {
+          "purpose": "select_profile_sections",
+          "request_id": "bp-work-8f3bf847d990ad5dfe263bb5:workpaper:sections",
+          "request_hash": "0e278c2644be00fcfb739794039992dd9cd7949712ad5e62370cb24522a3a060",
+          "response_hash": "6b51b469d6249b839a03b30c7e92d2a8a1353c2e1147aefcbfa03021440f5283",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 21768,
+            "output_tokens": 10582,
+            "total_tokens": 32350
+          },
+          "scope_kind": "report_heading_index",
+          "heading_count": 841,
+          "section_ids": [
+            "section-0001",
+            "section-0002",
+            "section-0003",
+            "section-0004",
+            "section-0005",
+            "section-0006",
+            "section-0007",
+            "section-0008",
+            "section-0009",
+            "section-0010",
+            "section-0011",
+            "section-0012",
+            "section-0013",
+            "section-0014",
+            "section-0015",
+            "section-0016",
+            "section-0017",
+            "section-0018",
+            "section-0019",
+            "section-0020",
+            "section-0021",
+            "section-0022",
+            "section-0023",
+            "section-0026",
+            "section-0027",
+            "section-0028",
+            "section-0029",
+            "section-0030",
+            "section-0031",
+            "section-0032",
+            "section-0033",
+            "section-0034",
+            "section-0035",
+            "section-0036",
+            "section-0037",
+            "section-0038",
+            "section-0041",
+            "section-0045",
+            "section-0046",
+            "section-0047",
+            "section-0048",
+            "section-0049",
+            "section-0050",
+            "section-0051",
+            "section-0052",
+            "section-0053",
+            "section-0054",
+            "section-0055",
+            "section-0056",
+            "section-0060",
+            "section-0061",
+            "section-0062",
+            "section-0063",
+            "section-0064",
+            "section-0065",
+            "section-0066",
+            "section-0067",
+            "section-0068",
+            "section-0069",
+            "section-0070",
+            "section-0071",
+            "section-0072",
+            "section-0073",
+            "section-0074",
+            "section-0075",
+            "section-0076",
+            "section-0077",
+            "section-0078",
+            "section-0079",
+            "section-0080",
+            "section-0081",
+            "section-0082",
+            "section-0083",
+            "section-0084",
+            "section-0085",
+            "section-0086",
+            "section-0087",
+            "section-0088",
+            "section-0090",
+            "section-0091",
+            "section-0092",
+            "section-0096",
+            "section-0100",
+            "section-0101",
+            "section-0102",
+            "section-0107",
+            "section-0108",
+            "section-0109",
+            "section-0110",
+            "section-0112",
+            "section-0114",
+            "section-0115",
+            "section-0116",
+            "section-0117",
+            "section-0118",
+            "section-0119",
+            "section-0120",
+            "section-0121",
+            "section-0122",
+            "section-0123",
+            "section-0124",
+            "section-0125",
+            "section-0126",
+            "section-0127",
+            "section-0128",
+            "section-0129",
+            "section-0130",
+            "section-0131",
+            "section-0132",
+            "section-0137",
+            "section-0138",
+            "section-0139",
+            "section-0140",
+            "section-0141",
+            "section-0142",
+            "section-0143",
+            "section-0144",
+            "section-0145",
+            "section-0146",
+            "section-0147",
+            "section-0148",
+            "section-0149",
+            "section-0150",
+            "section-0151",
+            "section-0152",
+            "section-0153",
+            "section-0154",
+            "section-0155",
+            "section-0156",
+            "section-0157",
+            "section-0158",
+            "section-0159",
+            "section-0160",
+            "section-0161",
+            "section-0162",
+            "section-0163",
+            "section-0164",
+            "section-0165",
+            "section-0166",
+            "section-0167",
+            "section-0168",
+            "section-0169",
+            "section-0170",
+            "section-0171",
+            "section-0172",
+            "section-0173",
+            "section-0174",
+            "section-0175",
+            "section-0176",
+            "section-0177",
+            "section-0178",
+            "section-0179",
+            "section-0180",
+            "section-0181",
+            "section-0182",
+            "section-0183",
+            "section-0184",
+            "section-0191",
+            "section-0200",
+            "section-0201",
+            "section-0206",
+            "section-0207",
+            "section-0208",
+            "section-0209",
+            "section-0212",
+            "section-0213",
+            "section-0214",
+            "section-0215",
+            "section-0216",
+            "section-0217",
+            "section-0218",
+            "section-0219",
+            "section-0220",
+            "section-0221",
+            "section-0222",
+            "section-0223",
+            "section-0228",
+            "section-0229",
+            "section-0230",
+            "section-0231",
+            "section-0232",
+            "section-0233",
+            "section-0234",
+            "section-0235",
+            "section-0236",
+            "section-0237",
+            "section-0238",
+            "section-0239",
+            "section-0240",
+            "section-0241",
+            "section-0242",
+            "section-0243",
+            "section-0244",
+            "section-0245",
+            "section-0246",
+            "section-0247",
+            "section-0248",
+            "section-0249",
+            "section-0250",
+            "section-0251",
+            "section-0252",
+            "section-0253",
+            "section-0258",
+            "section-0259",
+            "section-0262",
+            "section-0263",
+            "section-0264",
+            "section-0265",
+            "section-0266",
+            "section-0267",
+            "section-0268",
+            "section-0269",
+            "section-0270",
+            "section-0271",
+            "section-0272",
+            "section-0273",
+            "section-0274",
+            "section-0275",
+            "section-0276",
+            "section-0277",
+            "section-0278",
+            "section-0279",
+            "section-0280",
+            "section-0281",
+            "section-0282",
+            "section-0283",
+            "section-0284",
+            "section-0285",
+            "section-0286",
+            "section-0287",
+            "section-0288",
+            "section-0289",
+            "section-0290",
+            "section-0291",
+            "section-0292",
+            "section-0293",
+            "section-0294",
+            "section-0295",
+            "section-0296",
+            "section-0297",
+            "section-0298",
+            "section-0299",
+            "section-0300",
+            "section-0301",
+            "section-0302",
+            "section-0303",
+            "section-0304",
+            "section-0305",
+            "section-0306",
+            "section-0307",
+            "section-0308",
+            "section-0309",
+            "section-0310",
+            "section-0311",
+            "section-0312",
+            "section-0313",
+            "section-0314",
+            "section-0316",
+            "section-0318",
+            "section-0320",
+            "section-0322",
+            "section-0324",
+            "section-0326",
+            "section-0327",
+            "section-0328",
+            "section-0329",
+            "section-0330",
+            "section-0331",
+            "section-0332",
+            "section-0333",
+            "section-0334",
+            "section-0335",
+            "section-0336",
+            "section-0337",
+            "section-0338",
+            "section-0339",
+            "section-0340",
+            "section-0341",
+            "section-0342",
+            "section-0343",
+            "section-0344",
+            "section-0345",
+            "section-0346",
+            "section-0347",
+            "section-0348",
+            "section-0349",
+            "section-0350",
+            "section-0351",
+            "section-0352",
+            "section-0353",
+            "section-0354",
+            "section-0355",
+            "section-0356",
+            "section-0357",
+            "section-0358",
+            "section-0359",
+            "section-0360",
+            "section-0361",
+            "section-0362",
+            "section-0363",
+            "section-0364",
+            "section-0365",
+            "section-0366",
+            "section-0367",
+            "section-0368",
+            "section-0369",
+            "section-0370",
+            "section-0371",
+            "section-0372",
+            "section-0373",
+            "section-0374",
+            "section-0384",
+            "section-0385",
+            "section-0386",
+            "section-0393",
+            "section-0394",
+            "section-0395",
+            "section-0396",
+            "section-0397",
+            "section-0398",
+            "section-0399",
+            "section-0400",
+            "section-0401",
+            "section-0402",
+            "section-0403",
+            "section-0404",
+            "section-0405",
+            "section-0406",
+            "section-0407",
+            "section-0408",
+            "section-0413",
+            "section-0421",
+            "section-0422",
+            "section-0423",
+            "section-0424",
+            "section-0425",
+            "section-0426",
+            "section-0427",
+            "section-0428",
+            "section-0429",
+            "section-0430",
+            "section-0431",
+            "section-0432",
+            "section-0433",
+            "section-0434",
+            "section-0435",
+            "section-0436",
+            "section-0437",
+            "section-0438",
+            "section-0439",
+            "section-0440",
+            "section-0441",
+            "section-0442",
+            "section-0443",
+            "section-0444",
+            "section-0445",
+            "section-0446",
+            "section-0447",
+            "section-0448",
+            "section-0449",
+            "section-0450",
+            "section-0451",
+            "section-0452",
+            "section-0453",
+            "section-0454",
+            "section-0455",
+            "section-0456",
+            "section-0457",
+            "section-0458",
+            "section-0459",
+            "section-0460",
+            "section-0461",
+            "section-0462",
+            "section-0463",
+            "section-0464",
+            "section-0465",
+            "section-0466",
+            "section-0467",
+            "section-0468",
+            "section-0469",
+            "section-0470",
+            "section-0471",
+            "section-0472",
+            "section-0473",
+            "section-0474",
+            "section-0475",
+            "section-0476",
+            "section-0477",
+            "section-0478",
+            "section-0479",
+            "section-0480",
+            "section-0481",
+            "section-0482",
+            "section-0483",
+            "section-0484",
+            "section-0485",
+            "section-0486",
+            "section-0487",
+            "section-0488",
+            "section-0489",
+            "section-0490",
+            "section-0491",
+            "section-0492",
+            "section-0493",
+            "section-0494",
+            "section-0495",
+            "section-0496",
+            "section-0497",
+            "section-0498",
+            "section-0499",
+            "section-0500",
+            "section-0501",
+            "section-0502",
+            "section-0503",
+            "section-0504",
+            "section-0505",
+            "section-0506",
+            "section-0507",
+            "section-0508",
+            "section-0509",
+            "section-0510",
+            "section-0511",
+            "section-0512",
+            "section-0513",
+            "section-0514",
+            "section-0515",
+            "section-0516",
+            "section-0517",
+            "section-0518",
+            "section-0519",
+            "section-0520",
+            "section-0521",
+            "section-0522",
+            "section-0523",
+            "section-0524",
+            "section-0525",
+            "section-0526",
+            "section-0527",
+            "section-0528",
+            "section-0529",
+            "section-0530",
+            "section-0531",
+            "section-0532",
+            "section-0533",
+            "section-0534",
+            "section-0535",
+            "section-0536",
+            "section-0537",
+            "section-0538",
+            "section-0539",
+            "section-0540",
+            "section-0541",
+            "section-0542",
+            "section-0543",
+            "section-0544",
+            "section-0545",
+            "section-0546",
+            "section-0547",
+            "section-0548",
+            "section-0549",
+            "section-0550",
+            "section-0551",
+            "section-0552",
+            "section-0553",
+            "section-0554",
+            "section-0555",
+            "section-0556",
+            "section-0557",
+            "section-0558",
+            "section-0559",
+            "section-0560",
+            "section-0561",
+            "section-0562",
+            "section-0563",
+            "section-0564",
+            "section-0565",
+            "section-0566",
+            "section-0567",
+            "section-0568",
+            "section-0569",
+            "section-0570",
+            "section-0571",
+            "section-0572",
+            "section-0573",
+            "section-0574",
+            "section-0575",
+            "section-0576",
+            "section-0577",
+            "section-0581",
+            "section-0588",
+            "section-0589",
+            "section-0590",
+            "section-0593",
+            "section-0602",
+            "section-0603",
+            "section-0604",
+            "section-0605",
+            "section-0606",
+            "section-0607",
+            "section-0608",
+            "section-0609",
+            "section-0614",
+            "section-0616",
+            "section-0619",
+            "section-0620",
+            "section-0621",
+            "section-0622",
+            "section-0623",
+            "section-0626",
+            "section-0627",
+            "section-0628",
+            "section-0629",
+            "section-0634",
+            "section-0638",
+            "section-0639",
+            "section-0640",
+            "section-0645",
+            "section-0651",
+            "section-0652",
+            "section-0659",
+            "section-0660",
+            "section-0664",
+            "section-0669",
+            "section-0670",
+            "section-0671",
+            "section-0675",
+            "section-0676",
+            "section-0677",
+            "section-0678",
+            "section-0682",
+            "section-0683",
+            "section-0684",
+            "section-0687",
+            "section-0688",
+            "section-0689",
+            "section-0696",
+            "section-0701",
+            "section-0703",
+            "section-0709",
+            "section-0710",
+            "section-0717",
+            "section-0720",
+            "section-0723",
+            "section-0730",
+            "section-0737",
+            "section-0745",
+            "section-0751",
+            "section-0752",
+            "section-0757",
+            "section-0758",
+            "section-0759",
+            "section-0761",
+            "section-0765",
+            "section-0766",
+            "section-0768",
+            "section-0772",
+            "section-0773",
+            "section-0779",
+            "section-0780",
+            "section-0782",
+            "section-0783",
+            "section-0789",
+            "section-0792",
+            "section-0793",
+            "section-0795",
+            "section-0796",
+            "section-0797",
+            "section-0799",
+            "section-0801",
+            "section-0802",
+            "section-0803",
+            "section-0804",
+            "section-0807",
+            "section-0808",
+            "section-0809",
+            "section-0810",
+            "section-0811",
+            "section-0812",
+            "section-0813",
+            "section-0814",
+            "section-0815",
+            "section-0816",
+            "section-0819",
+            "section-0821",
+            "section-0822",
+            "section-0823",
+            "section-0826",
+            "section-0829",
+            "section-0830",
+            "section-0831",
+            "section-0832",
+            "section-0834",
+            "section-0837",
+            "section-0838",
+            "section-0839",
+            "section-0840",
+            "section-0841",
+            "section-0842",
+            "section-0843",
+            "section-0844",
+            "section-0845",
+            "section-0854",
+            "section-0860",
+            "section-0861",
+            "section-0863",
+            "section-0864",
+            "section-0867",
+            "section-0869",
+            "section-0870",
+            "section-0871",
+            "section-0873",
+            "section-0875",
+            "section-0876",
+            "section-0877",
+            "section-0878",
+            "section-0880",
+            "section-0882",
+            "section-0883",
+            "section-0884",
+            "section-0885",
+            "section-0886",
+            "section-0887",
+            "section-0888",
+            "section-0889",
+            "section-0890",
+            "section-0892",
+            "section-0894",
+            "section-0895",
+            "section-0896",
+            "section-0898",
+            "section-0901",
+            "section-0902",
+            "section-0903",
+            "section-0904",
+            "section-0906",
+            "section-0908",
+            "section-0909",
+            "section-0910",
+            "section-0911",
+            "section-0913",
+            "section-0914",
+            "section-0915",
+            "section-0916",
+            "section-0917",
+            "section-0921",
+            "section-0927",
+            "section-0928",
+            "section-0934",
+            "section-0935",
+            "section-0936",
+            "section-0939",
+            "section-0940",
+            "section-0941",
+            "section-0943",
+            "section-0946",
+            "section-0950",
+            "section-0954",
+            "section-0956",
+            "section-0957",
+            "section-0958",
+            "section-0959",
+            "section-0961",
+            "section-0962",
+            "section-0963",
+            "section-0964",
+            "section-0965",
+            "section-0966",
+            "section-0967",
+            "section-0968",
+            "section-0970",
+            "section-0971",
+            "section-0972",
+            "section-0973",
+            "section-0978",
+            "section-0981",
+            "section-0982",
+            "section-0983",
+            "section-0985",
+            "section-0990",
+            "section-0991",
+            "section-0994",
+            "section-0997",
+            "section-0998",
+            "section-0999",
+            "section-1000",
+            "section-1001",
+            "section-1002",
+            "section-1003",
+            "section-1006",
+            "section-1007",
+            "section-1008",
+            "section-1009",
+            "section-1010",
+            "section-1011",
+            "section-1012",
+            "section-1013",
+            "section-1014",
+            "section-1015",
+            "section-1016",
+            "section-1022",
+            "section-1023",
+            "section-1024",
+            "section-1025",
+            "section-1026",
+            "section-1027",
+            "section-1028",
+            "section-1029",
+            "section-1030",
+            "section-1031",
+            "section-1032",
+            "section-1033",
+            "section-1034",
+            "section-1035",
+            "section-1036",
+            "section-1037",
+            "section-1040",
+            "section-1041",
+            "section-1045",
+            "section-1048",
+            "section-1050",
+            "section-1051",
+            "section-1052",
+            "section-1056",
+            "section-1057",
+            "section-1058",
+            "section-1061",
+            "section-1062",
+            "section-1065",
+            "section-1069",
+            "section-1070",
+            "section-1071",
+            "section-1072",
+            "section-1073",
+            "section-1074",
+            "section-1075",
+            "section-1076",
+            "section-1077",
+            "section-1078",
+            "section-1079",
+            "section-1080",
+            "section-1081",
+            "section-1082",
+            "section-1083",
+            "section-1089",
+            "section-1090",
+            "section-1092",
+            "section-1093",
+            "section-1099",
+            "section-1100",
+            "section-1108",
+            "section-1109",
+            "section-1110",
+            "section-1111",
+            "section-1112",
+            "section-1113",
+            "section-1114",
+            "section-1125",
+            "section-1127",
+            "section-1131",
+            "section-1135",
+            "section-1136",
+            "section-1137",
+            "section-1138",
+            "section-1139",
+            "section-1143",
+            "section-1146",
+            "section-1147",
+            "section-1148",
+            "section-1149",
+            "section-1150",
+            "section-1151",
+            "section-1152",
+            "section-1153",
+            "section-1154",
+            "section-1155",
+            "section-1156",
+            "section-1157",
+            "section-1158",
+            "section-1159",
+            "section-1160",
+            "section-1161",
+            "section-1162",
+            "section-1163",
+            "section-1164",
+            "section-1165",
+            "section-1166",
+            "section-1167",
+            "section-1168",
+            "section-1169",
+            "section-1170",
+            "section-1171",
+            "section-1172",
+            "section-1173",
+            "section-1174",
+            "section-1175",
+            "section-1176",
+            "section-1185",
+            "section-1189",
+            "section-1190",
+            "section-1191",
+            "section-1192",
+            "section-1195",
+            "section-1196",
+            "section-1197",
+            "section-1198",
+            "section-1199",
+            "section-1200",
+            "section-1201",
+            "section-1202",
+            "section-1205",
+            "section-1206",
+            "section-1207",
+            "section-1208",
+            "section-1211",
+            "section-1212",
+            "section-1213",
+            "section-1214",
+            "section-1215",
+            "section-1216",
+            "section-1219",
+            "section-1220",
+            "section-1221",
+            "section-1226",
+            "section-1227",
+            "section-1228",
+            "section-1229",
+            "section-1234",
+            "section-1236",
+            "section-1243",
+            "section-1250",
+            "section-1258",
+            "section-1261",
+            "section-1262",
+            "section-1264",
+            "section-1270",
+            "section-1271",
+            "section-1272",
+            "section-1273",
+            "section-1274",
+            "section-1275",
+            "section-1276"
+          ],
+          "physical_pages": []
+        },
+        "extraction": {
+          "purpose": "extract_profile_workpaper",
+          "request_id": "bp-work-8f3bf847d990ad5dfe263bb5:workpaper:extract",
+          "request_hash": "50d53f974ee80a99e1027a08f9668898650d4c645941cd9ba6d66b078db80c46",
+          "response_hash": "37b0defdb1563a8c2895e01246a5d93a02b258b17fdebcc887acba0ade4bda76",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "selected_profile": "semantic_extraction__deepseek",
+          "logical_profile": "semantic_extraction__deepseek",
+          "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+          "finish_reason": "stop",
+          "reasoning_effort": "high",
+          "contract_status": "accepted",
+          "usage": {
+            "input_tokens": 12869,
+            "output_tokens": 35272,
+            "total_tokens": 48141
+          },
+          "scope_kind": "selected_source_sections",
+          "heading_count": null,
+          "section_ids": [
+            "section-0050",
+            "section-0063",
+            "section-0085",
+            "section-0091",
+            "section-0092"
+          ],
+          "physical_pages": [
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            32,
+            33,
+            34
+          ]
+        }
+      },
+      "review_status": "not_reviewed",
+      "review_follow_up": {
+        "state": "planned",
+        "execution_started": false,
+        "next_purpose": "review_profile_workpaper",
+        "resume_mode": "review_saved_draft",
+        "retained_stages": [],
+        "candidate_ids": [],
+        "max_new_logical_requests": 3,
+        "original_draft_sha256": "4899e3fe7c0a8eedbc97704b11393c4ed75ad8ac52166fec8dc06f7f9f9492a1",
+        "binding_status": "required_before_execution",
+        "requires": [
+          "original_draft_and_source_binding",
+          "preserve_current_use_restrictions",
+          "explicit_model_and_finite_budget",
+          "publication_write_permission"
+        ],
+        "reason": "review_not_started"
+      },
+      "review_calls": [],
+      "evidence": [
+        {
+          "evidence_id": "source-0001",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "physical_pages": [
+            16
+          ],
+          "source_spans": [
+            {
+              "page": 16,
+              "start": 111,
+              "end": 949,
+              "quote": "一、报告期内公司从事的业务情况\n\n(一)公司主营业务情况\n\n    1、公司主营业务\n\n    公司专注于网络游戏的研发及运营业务，期望为全球用户提供差异化的产品和服务，创造和\n传播文娱领域的美好体验。报告期内，公司实现营业收入                            62.05亿元，同比增长         67.89%；归属于\n\n上市公司股东的净利润           17.94亿元，同比增长        89.82%；经营活动产生的现金流量净额                27.96亿元，\n同比增长    123.91%。\n\n    研发方面，公司自主研发的《问道》端游、《问道手游》《一念逍遥》等产品在报告期内持续\n长线运营，深化        IP价值，为公司带来流水和利润贡献；2025                  年，公司陆续推出轻社交放置修仙手\n游《问剑长生》、回合制           MMORPG  小游戏《道友来挖宝》、异世界冒险题材放置                     RPG  手游《杖剑传\n\n说》，进一步丰富公司产品矩阵。运营方面，公司自主运营平台雷霆游戏凭借多年积累的运营能力，\n为自研/代理产品的良好表现提供了有力支持。\n\n    未来，公司将持续进行研发投入，明确将资源集中于三类项目：好玩有趣且商业化成功的项\n目、好玩有趣但盈亏平衡或小亏的项目、技术探索积累型的项目。公司将不断完善制作人培养体\n系，提高核心项目人才密度，采用“小步快跑”“思辨共创”的方式持续进行项目研发。运营方面\n\n将进一步聚焦业务方向，集中资源于核心产品运营和核心用户服务，提升发行业务的专注度与运\n营效率，不断发掘发行工作价值，推动长线化运营。\n\n    2、公司获评荣誉\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                           15"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0002",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "physical_pages": [
+            17
+          ],
+          "source_spans": [
+            {
+              "page": 17,
+              "start": 0,
+              "end": 868,
+              "quote": "                       厦门吉比特网络技术股份有限公司2025            年年度报告\n\n\n    公司在行业内长期深耕，已多次获得包括“中国互联网综合实力前百家企业”“软件和信息技\n\n术服务竞争力百强企业”等在内的多项荣誉。此外，公司股票被纳入上证社会责任指数、上证公\n司治理指数、中证         500指数等重要股票指数。\n\n(二)公司主要经营模式\n\n    公司主要业务为游戏研发制作和商业化运营，收费模式和运营模式如下：\n\n    1、收费模式\n\n    网络游戏的收费模式主要有按虚拟道具收费、按下载收费、按时长收费以及游戏内置广告收\n费等。公司游戏产品收入主要来源于按虚拟道具收费模式，该模式下玩家可以免费进入游戏，运\n\n营商主要通过在游戏中出售虚拟道具的收费模式盈利。按虚拟道具收费是目前中国网络游戏广泛\n采取的盈利模式。\n\n    2、运营模式\n\n    公司产品运营模式主要有自主运营、联合运营及授权运营。其中，公司研发的《问道》端游\n授权北京光宇在线科技有限责任公司运营，其他自研和代理产品一般同时采用自主运营和联合运\n\n营模式，三种运营模式情况如下：\n\n    （1）自主运营是指在公司自主运营平台（雷霆游戏）发布，由公司负责发行及推广的运营模\n\n式，标的产品来自于公司自主研发及外部公司研发；\n\n    （2）联合运营是指公司将自主研发或获得授权的游戏产品，与第三方应用平台（如苹果                                         App\n\nStore及华为、vivo、Google    Play等安卓应用商店）共同协作，共同开展游戏的发行及推广的模式；\n\n    （3）授权运营是指将公司自主研发的游戏授权给外部运营商，由其进行发行及推广的运营模\n\n式，公司一般只负责技术支持及后续内容研发。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                          16"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0004",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "physical_pages": [
+            20
+          ],
+          "source_spans": [
+            {
+              "page": 20,
+              "start": 956,
+              "end": 1545,
+              "quote": "三、经营情况讨论与分析\n\n(一)已上线产品介绍\n\n    公司已上线运营的主要产品情况如下：\n\n       产品名称              自研/代理                   游戏类型                    上线时间\n       《问道》                 自研               回合制    MMORPG              2006 年 4 月\n    《问道手游》                  自研               回合制    MMORPG              2016 年 4 月\n    《杖剑传说》                  自研           异世界冒险题材放置          RPG         2025 年 5 月\n    《一念逍遥》                  自研             水墨国风放置修仙类                    2021 年 2 月\n    《问剑长生》                  自研              轻社交放置修仙类                    2025 年 1 月\n\n\n\n\n                                          19"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0005",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "physical_pages": [
+            21
+          ],
+          "source_spans": [
+            {
+              "page": 21,
+              "start": 0,
+              "end": 1311,
+              "quote": "                         厦门吉比特网络技术股份有限公司2025              年年度报告\n\n\n       产品名称                自研/代理                    游戏类型                       上线时间\n    《道友来挖宝》                   自研                 回合制    MMORPG                2025年  5 月\n     《九牧之野》                   代理               三国题材赛季制         SLG           2025 年 12 月\n《奥比岛：梦想国度》                    代理                   社区养成类                      2022年  7 月\n   《封神幻想世界》                   代理                  国风题材     RPG               2024 年 10 月\n    《奇葩战斗家》                   自研                   轻竞技    RPG                 2019年  7 月\n    《不思议迷宫》                   代理                Roguelike、养成类                2016 年 12 月\n\n注：上表中《问道》为客户端游戏，《道友来挖宝》为小程序游戏，其余均为手机游戏。\n\n    1、《问道》\n\n    公司首款自主研发的端游产品《问道》于                       2006 年 4 月上线，已实现近           20年长线运营，凭借\n其出色的游戏品质和合理的商业设计深受玩家喜爱，PCU                             峰值曾接近百万。自           2006 年商业化运营\n\n以来，公司根据市场变化及玩家反馈，持续对《问道》进行针对性升级开发，延长产品生命周期，\n提升“问道”IP       价值，不断为玩家带来新鲜体验。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    2、《问道手游》\n\n    2016 年 4 月，依托《问道》端游十余年来积累的强大用户群体和                              IP价值，公司成功推出了自\n\n主研发并运营的         MMORPG   游戏《问道手游》。上线近               10 年，《问道手游》持续保持良好的市场\n表现，为延长其生命周期，公司不断强化“问道”IP                           的拓展和品牌建设工作，持续提升“问道”\n\n品牌价值。\n\n\n\n\n\n\n                                             20"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0006",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "physical_pages": [
+            22
+          ],
+          "source_spans": [
+            {
+              "page": 22,
+              "start": 0,
+              "end": 893,
+              "quote": "                        厦门吉比特网络技术股份有限公司2025             年年度报告\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    2025年，《问道手游》继续深化长线运营策略，围绕新年服、周年服、国庆服等固定节点，\n\n推出系列版本活动，以此养成玩家定期回流的习惯，长久维系玩家的探索热情。其中，在九周年\n活动期间，游戏特邀音乐人许嵩创作主题曲《揽仙歌》，并同步上线周年音乐会、周年祈福等限\n\n定活动，活动效果显著。除了丰富游戏内容，《问道手游》还通过“策划面对面”“论道大会”\n“全民争霸赛”等游戏外活动，持续强化玩家社群连接，提升玩家在游戏中的归属感。报告期内，\n\n游戏在    AppStore游戏畅销榜平均排名第            65 名，最高至第       19名。\n\n\n    3、《杖剑传说》\n\n    《杖剑传说》是由公司自主研发并运营的一款异世界冒险题材放置                                 RPG  手游，2025   年  5 月 29\n\n日在中国大陆地区首发，7             月 15 日上线中国港澳台、日本等地区。玩家在游戏中可以自定义角色\n形象、自由组合技能、选择职业分支，通过灵活的技能搭配应对各类挑战，并依托公会玩法、组\n\n队战斗与其他玩家深度互动，在兼顾策略性的同时，享受轻松休闲的放置体验。\n\n    游戏自上线以来表现亮眼，报告期内，在中国大陆地区                             App Store游戏畅销榜平均排名第            34\n名，最高至第      10 名；在中国港澳台各地区            AppStore游戏畅销榜排名最高至第             1 名；在日本     App Store\n\n游戏畅销榜排名最高至第             17名。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                            21"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0008",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "physical_pages": [
+            24
+          ],
+          "source_spans": [
+            {
+              "page": 24,
+              "start": 0,
+              "end": 725,
+              "quote": "                        厦门吉比特网络技术股份有限公司2025           年年度报告\n\n\n    5、《问剑长生》\n\n    《问剑长生》是由公司自主研发并运营的一款轻社交放置修仙手游，2025                                 年 1 月 2 日在中国\n大陆地区首发，11        月 27 日上线中国港澳台、韩国等地区。在游戏中，玩家既可以体验从一介散\n\n修证道成仙、征战三界的旅程，也可以体验与道侣同游、约好友相聚、携宗门跨服乱斗的轻松社\n交乐趣。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    自上线以来，《问剑长生》推出新的主线剧情和神通功法，陆续更新了灵界、蛊修、大乘等\n版本，不断丰富游戏内容。伴随               1 周年庆新版本《问剑长生·轻遇》的推出，游戏未来的迭代更\n新将围绕数值和战斗体验的丰富与优化、轻度社交体系的持续建设、在减负中加强“修仙沉浸感”\n\n三大主轴展开，让修仙变得更有乐趣。\n\n\n    6、《道友来挖宝》\n\n    《道友来挖宝》是公司基于《问道手游》相关素材和挖宝玩法自主研发并运营的一款回合制\nMMORPG  小游戏，于      2025年  5月  9日上线。游戏沿用了《问道手游》的世界观，有效吸引和召回\n“问道”IP    流失用户，凭借适配小游戏用户习惯的差异化玩法与减负设计，结合持续的版本优化\n\n及赛季制玩法落地，报告期内游戏在微信小游戏畅销榜排名稳步上升并长期位居前列。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                           23"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0009",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "physical_pages": [
+            25
+          ],
+          "source_spans": [
+            {
+              "page": 25,
+              "start": 0,
+              "end": 595,
+              "quote": "                        厦门吉比特网络技术股份有限公司2025            年年度报告\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    7、《九牧之野》\n\n    《九牧之野》是由公司代理运营的一款三国题材赛季制                           SLG 游戏，于    2025年  12 月 18 日上线。\n玩家在游戏里作为一方诸侯，招募三国武将，通过“自由行军不走格子”的特色操作和“多队搭\n\n配即时对抗”的策略博弈，发展领地与城池，和其他玩家一起争夺天下的统治权。\n\n    游戏聚焦于核心玩家的口碑建设，通过线下试玩会、社区运营等方式精准触达并服务用户，\n\n公测预约人数超百万，上线以来在                  AppStore游戏免费榜最高至第           1 名，游戏畅销榜最高至第             22\n名，上线三个月总流水超             2亿元。未来，《九牧之野》将持续保障高质量赛季内容更新，不断打\n磨核心玩法体验，重点推进              SLG 赛事体系的建设与精细化运营，推动产品长线稳健发展。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                            24"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0010",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "physical_pages": [
+            26
+          ],
+          "source_spans": [
+            {
+              "page": 26,
+              "start": 0,
+              "end": 2284,
+              "quote": "                           厦门吉比特网络技术股份有限公司2025                年年度报告\n\n\n(二)主要储备产品情况\n\n    公司储备产品主要如下：\n\n   产品名称            自研/代理                 游戏类型                    拟发行区域               拟上线时间\n 《杖剑传说》               自研         异世界冒险题材放置             RPG        欧美地区             2026 年上半年\n 《问剑长生》               自研            轻社交放置修仙类                      欧美地区             2026 年下半年\n 《九牧之野》               代理           三国题材赛季制           SLG         中国港澳台                 未确定\n《失落城堡       2》        代理             动作闯关      Roguelike          中国大陆                 2026 年\n\n注：1、储备产品上线计划受到多方面因素影响，可能存在不确定性，仅供参考；2、鉴于项目研\n发进度、产品发行策略及玩家预期等因素考虑，部分产品未披露。\n\n(三)投资工作情况\n\n    公司深耕游戏市场，以网络游戏研发及运营业务为核心，同时布局行业上下游相关企业及产\n业基金投资。截至报告期末，公司投资参股的部分企业介绍如下：\n\n         标的               持股比例                                    简介\n\n                                      青瓷游戏为经典手绘风放置手游《最强蜗牛》及                           Roguelike手游\n                            18.55%    《不思议迷宫》的研发商，2021                  年  12 月在香港联交所上市\n                                      （6633.HK）\n\n                                      易玩网络为       TapTap 平台（高品质手游分享社区和第三方游戏下\n                            10.23%    载平台）的开发及运营主体，其母公司为在香港联交所上市的\n                                      心动公司（2400.HK）\n\n                                      勇仕网络为新三板挂牌企业（NQ.873180），其联合研发的二次\n                            20.00%    元海战题材游戏《碧蓝航线》畅销海内外，自主研发的《深空\n                                      之眼》在      AppStore累计获得超       14 万条五星好评\n\n                            30.00%    淘金互动为新三板挂牌企业（NQ.837685），是经典                       Roguelike手\n                                      游《地下城堡》系列产品的研发商\n\n                                      厦门真有趣为经典产品《香肠派对》《不休的乌拉拉》的研发\n                            10.00%    商，其中，射击生存游戏《香肠派对》TapTap                      用户下载数量超\n                                      2.6亿\n\n                                      Unity中国为美国游戏引擎开发商                UnityTechnologies在中国成立\n                            1.60%     的合资公司，其推出的团结引擎为游戏、汽车、工业制造、影\n                                      视动画等领域提供创作支持\n\n                                      广州呸喽为跑酷元素音乐游戏《Muse                   Dash（喵斯快跑）》的研\n                            15.00%    发商，产品累计销量超过               1,000万，在     Steam 平台的好评率超\n                                      87%\n\n\n\n                                                25"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0011",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "physical_pages": [
+            27
+          ],
+          "source_spans": [
+            {
+              "page": 27,
+              "start": 0,
+              "end": 619,
+              "quote": "                        厦门吉比特网络技术股份有限公司2025            年年度报告\n\n\n(四)互联网出版服务情况\n\n    公司互联网出版服务平台艺忛科技成立于                     2015年  11月，致力于为互联网行业企业提供合规\n方面的专业咨询及出版相关服务，业务范围涵盖互联网主体准入与产品合规审批运营服务、法律\n\n与知识产权服务以及互联网行业政策研判服务等。截至                           2025年  12月  31日，艺忛科技已出版游戏\n产品共   203 款。\n\n    公司坚持精品化发展方向，严格落实出版管理各项规定，加强选题论证与内容审核，推选价\n值导向正确、文化内涵丰富、寓教于乐的网络游戏精品，在提升游戏作品的思想深度、文化内涵、\n艺术价值、游戏表现和用户体验等方面持续发力，通过实施严格的审校制度，实现精品开发、高\n\n质量发展的良性循环。\n\n    此外，公司在研发、运营等各个环节加大出版人才教育培养力度，专注于提升编辑人员专兼\n\n职一体化教育水平。截至             2025年  12月  31日，公司拥有        67名持证编辑，并严格按照要求落实继\n续教育，全面提升出版队伍思想政治素质和理论水平。同时，公司定期巡查跟进出版游戏产品上\n线后情况，持续加强出版产品监管力度，切实管住守好出版阵地。\n\n\n"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0012",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "physical_pages": [
+            32
+          ],
+          "source_spans": [
+            {
+              "page": 32,
+              "start": 279,
+              "end": 2126,
+              "quote": "五、报告期内主要经营情况\n\n     报告期内，公司实现营业收入                    6,204,659,480.39 元，同比增加          67.89%；归属于上市公司股东的\n\n净利润     1,793,666,076.80元，同比增加          89.82%。\n\n\n（一）主营业务分析\n\n1、利润表及现金流量表相关科目变动分析表\n                                                                              单位：元        币种：人民币\n               科目                           本期数                   上年同期数                变动比例（%）\n营业收入                                        6,204,659,480.39        3,695,682,593.56                67.89\n营业成本                                          378,398,033.16         448,479,228.99                 -15.63\n销售费用                                        2,083,132,100.98         980,482,774.25                112.46\n管理费用                                          407,219,523.45         312,182,573.76                 30.44\n财务费用                                          -37,706,448.93         -134,074,802.04                71.88\n研发费用                                          887,440,582.08         757,625,465.26                 17.13\n经营活动产生的现金流量净额                               2,795,833,396.76        1,248,636,979.54               123.91\n投资活动产生的现金流量净额                                 610,907,696.01         -615,230,346.06               199.30\n筹资活动产生的现金流量净额                               -1,219,268,607.29        -820,338,053.81                -48.63\n\n营业收入变动原因说明：（1）《杖剑传说（大陆版）》《问剑长生（大陆版）》《杖剑传说（境外版）》\n《道友来挖宝》等游戏本年贡献增量营业收入；（2）《封神幻想世界》于                                              2024 年   10 月上线，本年\n为完整的运营年度，营业收入同比增加；（3）《一念逍遥（大陆版）》《问道手游》《飞吧龙骑士（境\n\n外版）》等游戏本年营业收入同比减少。\n\n营业成本变动原因说明：外部研发商分成款项同比大幅减少。\n\n销售费用变动原因说明：本年《杖剑传说（大陆版）》《问剑长生（大陆版）》《杖剑传说（境外版）》\n《道友来挖宝》《九牧之野》等游戏上线，发行投入较大，相比上年同期为增量支出。\n\n管理费用变动原因说明：本年因业绩增长计提的业务管理人员奖金增加。\n\n财务费用变动原因说明：本年汇率波动产生损失，上年同期汇率波动产生收益，收益同比大幅减\n少。\n\n研发费用变动原因说明：（1）本年研发人数同比减少，基本薪酬相应减少；（2）本年因业绩增长\n\n\n                                                    31"
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0013",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "physical_pages": [
+            33
+          ],
+          "source_spans": [
+            {
+              "page": 33,
+              "start": 0,
+              "end": 787,
+              "quote": "                              厦门吉比特网络技术股份有限公司2025                   年年度报告\n\n\n计提的奖金同比增加。\n\n经营活动产生的现金流量净额变动原因说明：本年新上线《杖剑传说（大陆版）》《问剑长生（大\n陆版）》《杖剑传说（境外版）》《道友来挖宝》等游戏贡献增量销售回款，经营活动现金流入金额\n\n同比增加       63.22%；发行费用等支出同比增加，经营活动现金流出金额同比增加                                              36.74%，经营活动\n产生的现金流量净额同比增加                     123.91%。\n\n投资活动产生的现金流量净额变动原因说明：本期赎回理财产品及国债的金额大于购买金额。\n\n筹资活动产生的现金流量净额变动原因说明：本年支付的股利金额同比增加。\n\n\n本期公司业务类型、利润构成或利润来源发生重大变动的详细说明\n\n□适用      √不适用\n\n\n2、收入和成本分析\n√适用      □不适用\n     报告期内，公司实现主营业务收入                            6,191,343,281.22 元，同比增加            68.35%；主营业务成本\n\n363,089,067.67 元，同比减少           15.63%。\n\n\n（1）主营业务分行业、分产品、分地区、分销售模式情况\n\n                                                                                 单位：元         币种：人民币\n                                           "
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0014",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分产品情况"
+          ],
+          "physical_pages": [
+            33
+          ],
+          "source_spans": [
+            {
+              "page": 33,
+              "start": 1567,
+              "end": 2777,
+              "quote": "主营业务分产品情况\n                                                                     营业收入比         营业成本比         毛利率比上\n  分产品              营业收入                营业成本            毛利率（%）         上年增减          上年增减         年增减（%）\n                                                                        （%）           （%）\n自主运营              3,892,780,869.23     203,472,070.91          94.77       100.32           8.60 增加    4.41个\n                                                                                                      百分点\n联合运营              1,996,791,660.40     141,807,395.00          92.90         43.09        -33.59 增加    8.20个\n                                                                                                      百分点\n授权运营                280,285,901.04       6,619,462.35          97.64         -9.77         -2.95 减少    0.17个\n                                                                                                      百分点\n其他收入                 21,484,850.55      11,190,139.41          47.92        -23.89        -50.61   增加    28.18\n                                                                                                   个百分点\n                                           "
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        },
+        {
+          "evidence_id": "source-0016",
+          "document_version": "b667627a278b87fd70c9ef5618241d4e72ad65e6b9a49b60dcf46370f55955ad",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分地区情况"
+          ],
+          "physical_pages": [
+            34
+          ],
+          "source_spans": [
+            {
+              "page": 34,
+              "start": 0,
+              "end": 1184,
+              "quote": "                             厦门吉比特网络技术股份有限公司2025                   年年度报告\n\n\n                                                                    营业收入比         营业成本比         毛利率比上\n  分地区              营业收入                营业成本           毛利率（%）         上年增减          上年增减         年增减（%）\n                                                                       （%）           （%）\n境内                5,262,755,159.26     314,086,242.03         94.03         65.61        -10.21 增加   5.04 个\n                                                                                                     百分点\n境外（含港               928,588,121.96      49,002,825.64         94.72         85.80        -39.17   增加   10.84\n澳台）                                                                                               个百分点\n\n\n主营业务分行业、分产品、分地区的说明\n\n①  本年自主运营及联合运营毛利率较上年同期增长主要系：本年自研产品营业收入同比大幅增加，\n且应向外部研发商支付的研发分成款金额较上年同期减少；\n\n②  本年境外产品毛利率较上年同期增长主要系：自研产品《杖剑传说（境外版）》本年贡献增量\n\n营业收入，自研产品无需向外部研发商支付分成款。\n\n（2）产销量情况分析表\n\n□适用      √不适用\n\n（3）重大采购合同、重大销售合同的履行情况\n\n□适用      √不适用\n\n（4）成本分析表\n                                                                                单位：元         币种：人民币\n                                                "
+            }
+          ],
+          "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "BS-01",
+      "element": "business_structure",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001",
+        "source-0002",
+        "source-0010"
+      ],
+      "fact": {
+        "fact_id": "BS-01",
+        "text": "公司专注于网络游戏的研发及运营业务，主要业务为游戏研发制作和商业化运营；同时以网络游戏研发及运营业务为核心，布局行业上下游相关企业及产业基金投资。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001",
+          "source-0002",
+          "source-0010"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "BS-N01",
+      "element": "business_structure",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001",
+        "source-0002",
+        "source-0010"
+      ],
+      "fact": {
+        "fact_id": "BS-N01",
+        "text": "公司业务围绕网络游戏研发与运营展开，通过自研与代理产品、自主/联合/授权运营及产业投资形成业务组合。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001",
+          "source-0002",
+          "source-0010"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "PS-01",
+      "element": "products_services",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "fact": {
+        "fact_id": "PS-01",
+        "text": "公司通过互联网出版服务平台艺忛科技提供互联网主体准入与产品合规审批运营、法律与知识产权、行业政策研判等服务；截至2025年12月31日，艺忛科技已出版游戏产品203款。",
+        "subject_scope": "named_subsidiary",
+        "period": "截至2025年12月31日",
+        "evidence_ids": [
+          "source-0011"
+        ],
+        "metrics": [
+          {
+            "name": "艺忛科技已出版游戏产品数量",
+            "raw_value": "203",
+            "value": "203",
+            "unit": "款",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "named_subsidiary",
+            "period": "截至2025年12月31日",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "PS-N01",
+      "element": "products_services",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0004",
+        "source-0005"
+      ],
+      "fact": {
+        "fact_id": "PS-N01",
+        "text": "公司已上线运营的主要产品覆盖端游、手游和小程序游戏：自研包括《问道》（回合制MMORPG，2006年4月上线）、《问道手游》（回合制MMORPG，2016年4月上线）、《奇葩战斗家》（轻竞技RPG，2019年7月上线）、《一念逍遥》（水墨国风放置修仙类，2021年2月上线）、《问剑长生》（轻社交放置修仙类，2025年1月上线）、《杖剑传说》（异世界冒险题材放置RPG，2025年5月上线）、《道友来挖宝》（回合制MMORPG小游戏，2025年5月上线）；代理包括《九牧之野》（三国题材赛季制SLG，2025年12月上线）、《奥比岛：梦想国度》（社区养成类，2022年7月上线）、《封神幻想世界》（国风题材RPG，2024年10月上线）、《不思议迷宫》（Roguelike、养成类，2016年12月上线）。《问道》为客户端游戏，《道友来挖宝》为小程序游戏，其余为手机游戏。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0004",
+          "source-0005"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "RM-01",
+      "element": "revenue_model",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "fact": {
+        "fact_id": "RM-01",
+        "text": "公司游戏产品收入主要来源于按虚拟道具收费模式：玩家可以免费进入游戏，运营商主要通过在游戏中出售虚拟道具盈利。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "RM-02",
+      "element": "revenue_model",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "fact": {
+        "fact_id": "RM-02",
+        "text": "自主运营模式实现营业收入3,892,780,869.23元，营业成本203,472,070.91元，毛利率94.77%；营业收入同比增加100.32%，毛利率比上年增加4.41个百分点。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0014"
+        ],
+        "metrics": [
+          {
+            "name": "自主运营营业收入",
+            "raw_value": "3,892,780,869.23",
+            "value": "3892780869.23",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "自主运营营业成本",
+            "raw_value": "203,472,070.91",
+            "value": "203472070.91",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "自主运营毛利率",
+            "raw_value": "94.77",
+            "value": "94.77",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "自主运营营业收入同比",
+            "raw_value": "100.32",
+            "value": "100.32",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "自主运营毛利率比上年增减",
+            "raw_value": "增加4.41个百分点",
+            "value": null,
+            "unit": "百分点",
+            "source_unit": "个百分点",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "比上年",
+            "qualifier": "exact",
+            "uncertainty_reason": "原文带增减方向及单位；保留原文，未统一为带符号数值。"
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "RM-03",
+      "element": "revenue_model",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "fact": {
+        "fact_id": "RM-03",
+        "text": "联合运营模式实现营业收入1,996,791,660.40元，营业成本141,807,395.00元，毛利率92.90%；营业收入同比增加43.09%，毛利率比上年增加8.20个百分点。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0014"
+        ],
+        "metrics": [
+          {
+            "name": "联合运营营业收入",
+            "raw_value": "1,996,791,660.40",
+            "value": "1996791660.40",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "联合运营营业成本",
+            "raw_value": "141,807,395.00",
+            "value": "141807395.00",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "联合运营毛利率",
+            "raw_value": "92.90",
+            "value": "92.90",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "联合运营营业收入同比",
+            "raw_value": "43.09",
+            "value": "43.09",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "联合运营毛利率比上年增减",
+            "raw_value": "增加8.20个百分点",
+            "value": null,
+            "unit": "百分点",
+            "source_unit": "个百分点",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "比上年",
+            "qualifier": "exact",
+            "uncertainty_reason": "原文带增减方向及单位；保留原文，未统一为带符号数值。"
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "RM-04",
+      "element": "revenue_model",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "fact": {
+        "fact_id": "RM-04",
+        "text": "授权运营模式实现营业收入280,285,901.04元，营业成本6,619,462.35元，毛利率97.64%；营业收入同比减少9.77%，毛利率比上年减少0.17个百分点。",
+        "subject_scope": "business_segment",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0014"
+        ],
+        "metrics": [
+          {
+            "name": "授权运营营业收入",
+            "raw_value": "280,285,901.04",
+            "value": "280285901.04",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "授权运营营业成本",
+            "raw_value": "6,619,462.35",
+            "value": "6619462.35",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "授权运营毛利率",
+            "raw_value": "97.64",
+            "value": "97.64",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "授权运营营业收入同比",
+            "raw_value": "-9.77",
+            "value": "-9.77",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "授权运营毛利率比上年增减",
+            "raw_value": "减少0.17个百分点",
+            "value": null,
+            "unit": "百分点",
+            "source_unit": "个百分点",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "比上年",
+            "qualifier": "exact",
+            "uncertainty_reason": "原文带增减方向及单位；保留原文，未统一为带符号数值。"
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "RM-05",
+      "element": "revenue_model",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "其他收入为非正常经营业务，未说明具体构成"
+      ],
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "fact": {
+        "fact_id": "RM-05",
+        "text": "其他收入实现营业收入21,484,850.55元，营业成本11,190,139.41元，毛利率47.92%；营业收入同比减少23.89%，毛利率比上年增加28.18个百分点。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0014"
+        ],
+        "metrics": [
+          {
+            "name": "其他收入营业收入",
+            "raw_value": "21,484,850.55",
+            "value": "21484850.55",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "其他收入为非正常经营业务，未说明具体构成"
+          },
+          {
+            "name": "其他收入营业成本",
+            "raw_value": "11,190,139.41",
+            "value": "11190139.41",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "其他收入为非正常经营业务，未说明具体构成"
+          },
+          {
+            "name": "其他收入毛利率",
+            "raw_value": "47.92",
+            "value": "47.92",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "其他收入为非正常经营业务，未说明具体构成"
+          },
+          {
+            "name": "其他收入营业收入同比",
+            "raw_value": "-23.89",
+            "value": "-23.89",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": "其他收入为非正常经营业务，未说明具体构成"
+          },
+          {
+            "name": "其他收入毛利率比上年增减",
+            "raw_value": "增加28.18个百分点",
+            "value": null,
+            "unit": "百分点",
+            "source_unit": "个百分点",
+            "currency": null,
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": "比上年",
+            "qualifier": "exact",
+            "uncertainty_reason": "其他收入为非正常经营业务，未说明具体构成"
+          }
+        ],
+        "uncertainty_reason": "其他收入为非正常经营业务，未说明具体构成"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "RM-N01",
+      "element": "revenue_model",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "fact": {
+        "fact_id": "RM-N01",
+        "text": "本年自主运营及联合运营毛利率较上年同期增长，主要系自研产品营业收入同比大幅增加且应向外部研发商支付的研发分成款减少；境外产品毛利率增长主要系自研《杖剑传说（境外版）》贡献增量营业收入且无需向外部研发商支付分成款。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0016"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "SM-01",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0012"
+      ],
+      "fact": {
+        "fact_id": "SM-01",
+        "text": "公司2025年度实现营业收入6,204,659,480.39元，同比增加67.89%。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0012"
+        ],
+        "metrics": [
+          {
+            "name": "营业收入",
+            "raw_value": "6,204,659,480.39",
+            "value": "6204659480.39",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "营业收入同比",
+            "raw_value": "67.89",
+            "value": "67.89",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "SM-02",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0013"
+      ],
+      "fact": {
+        "fact_id": "SM-02",
+        "text": "主营业务收入6,191,343,281.22元，主营业务成本363,089,067.67元。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0013"
+        ],
+        "metrics": [
+          {
+            "name": "主营业务收入",
+            "raw_value": "6,191,343,281.22",
+            "value": "6191343281.22",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "主营业务成本",
+            "raw_value": "363,089,067.67",
+            "value": "363089067.67",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "SM-03",
+      "element": "scale_and_mix",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "境内/境外（含港澳台）为地区分类口径，非公司整体或单一业务主体"
+      ],
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "fact": {
+        "fact_id": "SM-03",
+        "text": "境内营业收入5,262,755,159.26元；境外（含港澳台）营业收入928,588,121.96元。",
+        "subject_scope": "unclear",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0016"
+        ],
+        "metrics": [
+          {
+            "name": "境内营业收入",
+            "raw_value": "5,262,755,159.26",
+            "value": "5262755159.26",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "境内为地区分类口径，非公司整体或单一业务主体"
+          },
+          {
+            "name": "境外（含港澳台）营业收入",
+            "raw_value": "928,588,121.96",
+            "value": "928588121.96",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "境外（含港澳台）为地区分类口径，非公司整体或单一业务主体"
+          }
+        ],
+        "uncertainty_reason": "境内/境外（含港澳台）为地区分类口径，非公司整体或单一业务主体"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "SM-N01",
+      "element": "scale_and_mix",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0013",
+        "source-0014",
+        "source-0016"
+      ],
+      "fact": {
+        "fact_id": "SM-N01",
+        "text": "公司主营业务为网络游戏，收入按运营模式和境内外地区分类披露；本元素列示公司营业收入、主营业务收入/成本及地区收入。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0013",
+          "source-0014",
+          "source-0016"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "OI-01",
+      "element": "operations_and_inputs",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "fact": {
+        "fact_id": "OI-01",
+        "text": "公司产品运营模式包括自主运营、联合运营及授权运营：自主运营在公司自主运营平台雷霆游戏发布并由公司负责发行及推广；联合运营与第三方应用平台共同开展发行及推广；授权运营将自研游戏授权外部运营商发行推广，公司一般只负责技术支持及后续内容研发。《问道》端游授权北京光宇在线科技有限责任公司运营，其他自研和代理产品一般同时采用自主运营和联合运营模式。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "OI-02",
+      "element": "operations_and_inputs",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0012",
+        "source-0013"
+      ],
+      "fact": {
+        "fact_id": "OI-02",
+        "text": "研发费用887,440,582.08元，同比增加17.13%，原因包括本年研发人数同比减少使基本薪酬相应减少、因业绩增长计提的奖金同比增加。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0012",
+          "source-0013"
+        ],
+        "metrics": [
+          {
+            "name": "研发费用",
+            "raw_value": "887,440,582.08",
+            "value": "887440582.08",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "研发费用同比",
+            "raw_value": "17.13",
+            "value": "17.13",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "OI-N01",
+      "element": "operations_and_inputs",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002",
+        "source-0012"
+      ],
+      "fact": {
+        "fact_id": "OI-N01",
+        "text": "公司作为游戏研发与运营企业，主要投入为研发人员、研发费用及外部研发商分成；运营依赖自主运营平台雷霆游戏及第三方应用平台。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002",
+          "source-0012"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "CC-01",
+      "element": "customers_channels_markets",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001",
+        "source-0002"
+      ],
+      "fact": {
+        "fact_id": "CC-01",
+        "text": "公司为全球用户提供差异化的产品和服务；游戏产品通过自主运营平台雷霆游戏及第三方应用平台发行推广，联合运营涉及Apple App Store及华为、vivo、Google Play等安卓应用商店。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001",
+          "source-0002"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "CC-N01",
+      "element": "customers_channels_markets",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0006",
+        "source-0008",
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "CC-N01",
+        "text": "《杖剑传说》2025年5月29日在中国大陆首发，7月15日上线中国港澳台、日本等地区；《问剑长生》2025年1月2日在中国大陆首发，11月27日上线中国港澳台、韩国等地区；《九牧之野》2025年12月18日上线。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0006",
+          "source-0008",
+          "source-0009"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "CC-N02",
+      "element": "customers_channels_markets",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0010"
+      ],
+      "fact": {
+        "fact_id": "CC-N02",
+        "text": "储备产品方面，《杖剑传说》拟于2026年上半年在欧美地区发行，《问剑长生》拟于2026年下半年在欧美地区发行，《九牧之野》拟在中国港澳台发行但时间未确定，《失落城堡2》拟于2026年在中国大陆发行；上述计划存在不确定性。",
+        "subject_scope": "consolidated_group",
+        "period": "2026年计划",
+        "evidence_ids": [
+          "source-0010"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "OD-01",
+      "element": "operating_drivers",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0012"
+      ],
+      "fact": {
+        "fact_id": "OD-01",
+        "text": "销售费用2,083,132,100.98元，同比增加112.46%，主要系《杖剑传说（大陆版）》《问剑长生（大陆版）》《杖剑传说（境外版）》《道友来挖宝》《九牧之野》等游戏上线，发行投入较大，相比上年同期为增量支出。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0012"
+        ],
+        "metrics": [
+          {
+            "name": "销售费用",
+            "raw_value": "2,083,132,100.98",
+            "value": "2083132100.98",
+            "unit": "元",
+            "source_unit": null,
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          },
+          {
+            "name": "销售费用同比",
+            "raw_value": "112.46",
+            "value": "112.46",
+            "unit": "%",
+            "source_unit": null,
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "同比",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        ],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "OD-N01",
+      "element": "operating_drivers",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0012"
+      ],
+      "fact": {
+        "fact_id": "OD-N01",
+        "text": "营业收入同比增长主要受《杖剑传说（大陆版）》《问剑长生（大陆版）》《杖剑传说（境外版）》《道友来挖宝》等游戏贡献增量营业收入，以及《封神幻想世界》2024年10月上线后本年形成完整运营年度影响；同时《一念逍遥（大陆版）》《问道手游》《飞吧龙骑士（境外版）》等游戏营业收入同比减少。营业成本变动原因说明为外部研发商分成款项同比大幅减少。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0012"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "MC-01",
+      "element": "material_changes",
+      "state": "limited",
+      "label": "保真限用／待核",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。",
+        "总流水为上线三个月累计口径，非完整年度"
+      ],
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "MC-01",
+        "text": "《九牧之野》上线三个月总流水超2亿元。",
+        "subject_scope": "business_segment",
+        "period": "上线三个月",
+        "evidence_ids": [
+          "source-0009"
+        ],
+        "metrics": [
+          {
+            "name": "《九牧之野》上线三个月总流水",
+            "raw_value": "超2亿元",
+            "value": "2",
+            "unit": "亿元",
+            "source_unit": "亿元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "上线三个月",
+            "comparison_basis": null,
+            "qualifier": "greater_than",
+            "uncertainty_reason": "总流水为上线三个月累计口径，非完整年度"
+          }
+        ],
+        "uncertainty_reason": "总流水为上线三个月累计口径，非完整年度"
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "MC-N01",
+      "element": "material_changes",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001",
+        "source-0009"
+      ],
+      "fact": {
+        "fact_id": "MC-N01",
+        "text": "2025年公司陆续推出轻社交放置修仙手游《问剑长生》、回合制MMORPG小游戏《道友来挖宝》、异世界冒险题材放置RPG手游《杖剑传说》，并上线代理SLG《九牧之野》，进一步丰富产品矩阵。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001",
+          "source-0009"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "SC-POS-01",
+      "element": "position",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0001",
+        "source-0002"
+      ],
+      "fact": {
+        "fact_id": "SC-POS-01",
+        "text": "公司处于网络游戏产业链的研发与运营环节，主要业务为游戏研发制作和商业化运营，并通过自主运营平台及第三方应用平台发行推广产品。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0001",
+          "source-0002"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "SC-UP-01",
+      "element": "upstream_inputs",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002",
+        "source-0012"
+      ],
+      "fact": {
+        "fact_id": "SC-UP-01",
+        "text": "公司产品来自自主研发及外部公司研发，外部研发商分成是营业成本的重要构成；联合运营涉及Apple App Store、华为、vivo、Google Play等第三方应用平台。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002",
+          "source-0012"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "fact_id": "SC-DOWN-01",
+      "element": "downstream_customers",
+      "state": "pending",
+      "label": "待核（无其他限用）",
+      "review_basis": "not_reviewed",
+      "model_review_stage": null,
+      "reasons": [
+        "尚未源复核。"
+      ],
+      "evidence_ids": [
+        "source-0002",
+        "source-0006",
+        "source-0008"
+      ],
+      "fact": {
+        "fact_id": "SC-DOWN-01",
+        "text": "游戏产品面向玩家，玩家可免费进入游戏并通过购买虚拟道具消费；产品在中国大陆、中国港澳台、日本、韩国等市场发行。",
+        "subject_scope": "consolidated_group",
+        "period": "2025年度",
+        "evidence_ids": [
+          "source-0002",
+          "source-0006",
+          "source-0008"
+        ],
+        "metrics": [],
+        "uncertainty_reason": null
+      }
+    }
+  ],
+  "information_gaps": [
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "element": "business_structure",
+      "status": "observed",
+      "reasons": [
+        "选定章节未提供完整分部、子公司层级或各投资标的的详细财务数据；投资参股企业仅按报告列示部分介绍。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "element": "products_services",
+      "status": "observed",
+      "reasons": [
+        "选定章节未按单个游戏披露收入或流水（《九牧之野》上线三个月总流水除外），无法判断各产品收入贡献；储备产品未纳入本元素。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "element": "revenue_model",
+      "status": "observed",
+      "reasons": [
+        "其他收入构成未说明，按来源保留为不确定口径；未披露各游戏分项收入，不能将运营模式收入等同于单个产品收入。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "element": "scale_and_mix",
+      "status": "observed",
+      "reasons": [
+        "分地区收入未披露占比，未计算；地区分类口径不能等同于公司整体或单一业务主体；未列示公司净利率、毛利率等衍生指标。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "element": "operations_and_inputs",
+      "status": "observed",
+      "reasons": [
+        "选定章节未提供研发人员具体人数、在研项目投入明细或原材料等制造业投入；外部研发商未具名。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "element": "customers_channels_markets",
+      "status": "observed",
+      "reasons": [
+        "选定章节未提供具体客户名单、玩家画像及渠道分成结构；地区收入金额见规模与组合元素，未计算占比。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "element": "operating_drivers",
+      "status": "observed",
+      "reasons": [
+        "未逐项量化各游戏对收入、成本、费用的影响；未来计划不在本元素作为当前结果。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "element": "material_changes",
+      "status": "observed",
+      "reasons": [
+        "报告期新增重要非主营业务披露项为不适用，该勾选仅描述该披露项，不能据此推断无其他经济变化；储备产品上线计划存在不确定性；部分产品未披露。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "element": "upstream_inputs",
+      "status": "observed",
+      "reasons": [
+        "选定章节未披露具体外部研发商名单或采购金额明细。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    },
+    {
+      "reading_work_id": "bp-work-8f3bf847d990ad5dfe263bb5",
+      "element": "downstream_customers",
+      "status": "observed",
+      "reasons": [
+        "未披露具体客户名单或玩家结构。"
+      ],
+      "supplemental_reading_work_ids": [],
+      "follow_up_state": "no_supplement_yet"
+    }
+  ],
+  "suggested_acquisitions": [],
+  "coverage_assessment": "selected_scope_only",
+  "full_report_completeness": "not_assessed",
+  "cross_reading_reconciliation": "not_assessed",
+  "research_only": true,
+  "production_authorization": "not_authorized"
+}

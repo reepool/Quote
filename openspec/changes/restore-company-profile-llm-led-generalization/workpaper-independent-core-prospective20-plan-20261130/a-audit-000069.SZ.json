@@ -1,0 +1,4158 @@
+{
+  "schema_version": "independent_original_source_audit.v1",
+  "instrument_id": "000069.SZ",
+  "auditor_role": "A_independent_original_pdf_source_auditor",
+  "status": "first_and_retained_automatic_content_audited_terminal_failed",
+  "execution_terminal": {
+    "state": "failed",
+    "failure_code": "source_review_incomplete",
+    "review_status": "incomplete",
+    "formal_complete_automatic_available": false,
+    "result_file": "execution/000069.SZ/run/result.json",
+    "result_file_sha256": "bc85e2e5957729b682de186a57ba8bd84eed8d4ad4e8141b7f20fbfef351bca9",
+    "budget_file": "execution/000069.SZ/run/budget.json",
+    "budget_file_sha256": "ccc64c2be20cecc13a9be20fa3ae2dc78c32307627ebdc9aeaebed76c9475adb",
+    "physical_requests": 5,
+    "charged_tokens": 180528,
+    "cost_cny": "unknown",
+    "elapsed_seconds": 876.1144592459896,
+    "first_readable": true,
+    "first_breakpoint": "初核返回FR-LIM-scope-change，element=limitations、action=possible_omission，原程序以scope issue cannot add a fact to limitations隔离该意见；后续两个允许的事实修订及其终核未消除这个质量断点，最终失败source_review_incomplete。",
+    "terminal_not_success": "group-progress的done只表示终态数量，包含failed；automatic-final-api文件存在只证明保存了实际保留投影，不证明完整自动流程成功。",
+    "authority": "用户更正与原result/budget/raw receipts只读核验一致。没有新增窗口、请求、修订或发布授权。"
+  },
+  "reference": {
+    "file": "a-reference-000069.SZ.json",
+    "sha256": "2265cd411409754e431f5369fc976204581517629277c40118ea7b7fb00d21df",
+    "frozen_conditions": 3,
+    "modified": false
+  },
+  "source_pdf": {
+    "path": "/home/python/Quote/data/filings/announcements/blobs/16/16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab.pdf",
+    "sha256": "16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab",
+    "verification": "复用冻结同hash已读业务11—22、27—28页及收入政策112页；本次只定向补核8页三年表，复验12、17、21—22页实际输出数字。物理页比正文印刷页多2。"
+  },
+  "hash_method": "对象hash=sha256(JSON UTF-8 ensure_ascii=false,sort_keys=true,separators=(',',':'));文件hash=原字节。",
+  "scoring_policy": "固定C1/C2/C3各0/1，按实质主要板块与变现角色；不按细合同条件、全部小额产品或城市项目计硬门槛，冻结参考不改。",
+  "first": {
+    "status": "audited_all_nonnull_visible_objects",
+    "api_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000069.SZ/run/first-api.json",
+    "api_sha256": "115b4092f14e6dd3fcf6480484e86389f7b80d57b518c52afa930b7dfd31bd5b",
+    "raw_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/raw20/company_profile_common_core.v1/bp-work-9d5b329bf035ec456348a610.json",
+    "raw_sha256_at_audit": "7c2477414d0f8da82a10cb2137fad9f1ad1b3a37418be7d9edb8036377e14a9b",
+    "work_id": "bp-work-9d5b329bf035ec456348a610",
+    "workpaper_sha256_from_api": "b63628e516a1b7451e6584688f9929ff8260640e28d211705dab44146a3ee59e",
+    "receipts": [
+      {
+        "request_id": "bp-work-9d5b329bf035ec456348a610:workpaper:sections",
+        "purpose": "select_profile_sections",
+        "request_hash": "b021c5cd71fbe1f61e4b2af0376ffacc63d716f68957dfd99de85c483d43ef7a",
+        "response_hash": "ef1304ca8b8c6fe9a4121b0c9b07ad06de721535a313329473fa96044538a0f3",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 18686,
+          "output_tokens": 7362,
+          "total_tokens": 26048
+        }
+      },
+      {
+        "request_id": "bp-work-9d5b329bf035ec456348a610:workpaper:extract",
+        "purpose": "extract_profile_workpaper",
+        "request_hash": "dffce93f21bd2bf88a70fc19c607bb94f06161c90686e8a9f8c69e66de4aa615",
+        "response_hash": "14ce55da624cbaf54e31fd06d6b52480afe48b250c21bbeffc34385c39000180",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 19980,
+          "output_tokens": 26541,
+          "total_tokens": 46521
+        }
+      }
+    ],
+    "evidence_bindings": [
+      {
+        "id": "source-0001",
+        "pages": [
+          8
+        ],
+        "sha256": "b6c32b9253fd8cafc868ee9071acd31d5340bcc6bec60f2aa80f65b28743d212"
+      },
+      {
+        "id": "source-0002",
+        "pages": [
+          9
+        ],
+        "sha256": "66b4cd4dc1f59feb44bdb566fa4201c507ded41e0af8a783c1d5562b625aec16"
+      },
+      {
+        "id": "source-0003",
+        "pages": [
+          11
+        ],
+        "sha256": "a90ccc6e533bfe0d8ec5c36bc1a4393b6f3bdc28037f3568640f52af5184ac31"
+      },
+      {
+        "id": "source-0004",
+        "pages": [
+          12
+        ],
+        "sha256": "564b76a3e81f97a6bdd3d0353870aa7ad39b9c30ca468315fb41a7418d5f07bc"
+      },
+      {
+        "id": "source-0005",
+        "pages": [
+          13
+        ],
+        "sha256": "071af8498de8dd822800be54218ec8c86e799cfeaaf092047c068bf1a3d5762d"
+      },
+      {
+        "id": "source-0006",
+        "pages": [
+          14
+        ],
+        "sha256": "b7fccf0f0efd7dc06bf6792e42904ffe2e745265979eff4b4afb3a9d3653aa5f"
+      },
+      {
+        "id": "source-0007",
+        "pages": [
+          15
+        ],
+        "sha256": "c7998312d11af661ee0f1ccb1047f0f7bcb282afd417b22110d11e34b155b8bd"
+      },
+      {
+        "id": "source-0008",
+        "pages": [
+          16
+        ],
+        "sha256": "54f5162301232820bc620fb156f1109d25268a59c868872c2cc7091b2fbf422d"
+      },
+      {
+        "id": "source-0009",
+        "pages": [
+          17
+        ],
+        "sha256": "686225a45ff286b46c2379758368d12b17be4f9fff4f47fd0e79170b6185058e"
+      },
+      {
+        "id": "source-0010",
+        "pages": [
+          17
+        ],
+        "sha256": "15767771c073639ef7ae421a8e1baba76b4fdae5f56a41b3f7cc8a08442b6cc7"
+      },
+      {
+        "id": "source-0011",
+        "pages": [
+          18
+        ],
+        "sha256": "1ad3f9cc3b877c76a522cb826b188b336828685abd130ea77e5b63d7238dd5c6"
+      },
+      {
+        "id": "source-0012",
+        "pages": [
+          19
+        ],
+        "sha256": "40adc25b3479e6af1a1a2d3b654784ad5260f666939bc71eca96eab45b3cb8f4"
+      },
+      {
+        "id": "source-0013",
+        "pages": [
+          19
+        ],
+        "sha256": "5ef0a5d85daf4cfe240af1197cbfa9ea8129daf4f45805fdaa4b3cec9450ea43"
+      },
+      {
+        "id": "source-0014",
+        "pages": [
+          20
+        ],
+        "sha256": "8d1a54cb518f236c3e6d40fde2c64b0bf7c09991715400ada4fab05d8909f26e"
+      },
+      {
+        "id": "source-0015",
+        "pages": [
+          21
+        ],
+        "sha256": "72d293505cbb2b2b53e37332a28fca71011ef139f524d35ce22642d0dcd30513"
+      },
+      {
+        "id": "source-0016",
+        "pages": [
+          22
+        ],
+        "sha256": "d841b4fa3aedaedfc9d09d684f1bc067b97fe6c6421e363dd2ca6d637b6e64cd"
+      },
+      {
+        "id": "source-0017",
+        "pages": [
+          27
+        ],
+        "sha256": "5a1016bffe394518f874aeedc9e75977161811d8af9adac8c1e5eb709fe63f9c"
+      },
+      {
+        "id": "source-0018",
+        "pages": [
+          28
+        ],
+        "sha256": "b2dbb5836eab6e0f26181fbb1c3d63c20cabcc78cd62ce0fcd940f2c89138478"
+      },
+      {
+        "id": "source-0019",
+        "pages": [
+          29
+        ],
+        "sha256": "a098e93c2c66ccab7c9ea797e26343d1c72db74b787de130941e680feeec68db"
+      }
+    ],
+    "population": {
+      "visible_nonnull_fact_instances": 23,
+      "metrics": 36,
+      "audited_fact_instances": 23,
+      "audited_metrics": 36,
+      "unassessed_fact_instances": 0,
+      "unassessed_metrics": 0
+    },
+    "fact_audits": [
+      {
+        "api_index": 0,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-BS-01",
+        "element": "business_structure",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-BS-01",
+          "text": "公司营业收入分行业包括旅游综合行业、房地产行业和其他；旅游综合行业与房地产行业构成公司主要业务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0015"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "0ad73939cee72845e077b41c227245c8ae1984feed07bc0aaf5e252377a69b7e",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          21
+        ],
+        "reason": "三收入行业分类和两大主业务有源，不把其他行业细项升主要业务。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 1,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "N-BS-01",
+        "element": "business_structure",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "N-BS-01",
+          "text": "公司以文旅业务和房地产业务为两大主业；文旅业务覆盖主题公园、酒店、文商旅综合体及公园式商业街区、自然人文景区及其他、旅行服务等产品形态，房地产业务聚焦核心城市、核心区域，开发综合性社区、单体住宅社区、写字楼等。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0017"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "23efbc05747239bdf5b6e2e1147196aaff1d832219721a9846bbba59f4aede88",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          27
+        ],
+        "reason": "文旅及特色房地产两大主业、五文旅产品及社区住宅写字楼有源。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 2,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-PS-01",
+        "element": "products_services",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-PS-01",
+          "text": "2025年公司文旅项目共计接待游客7,970万人次；主题公园板块完成深圳欢乐谷、襄阳奇趣童年等重点项目更新改造，并推出文化演艺、光影装置秀等体验内容。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "文旅项目接待游客人次",
+              "raw_value": "7,970",
+              "value": "7970",
+              "unit": "万人次",
+              "source_unit": "万人次",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "ee02f4a8eb80734a53d2ce4477c67a970d90e6e81a99c1a6758e1040a4d74a5c",
+        "metric_sha256": [
+          "f18b892b2f7f87b80cbc417bb2b8a5ac569d56accc1cdf56648b01d2c23a0100"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          20
+        ],
+        "reason": "7970万人次为旗下文旅项目接待，更新改造与演艺内容均本期实际；集团汇总关系不等于产权。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "f18b892b2f7f87b80cbc417bb2b8a5ac569d56accc1cdf56648b01d2c23a0100",
+            "verdict": "supported",
+            "physical_pages": [
+              20
+            ],
+            "reason": "7970万人次，2025旗下文旅项目接待统计，非唯一游客数。"
+          }
+        ]
+      },
+      {
+        "api_index": 3,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "N-PS-01",
+        "element": "products_services",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "N-PS-01",
+          "text": "公司文旅产品形态包括主题公园（主题游乐类、水公园类、主题文化类、生态田园类、摩天轮类等）、酒店、文商旅综合体及公园式商业街区、自然人文景区及其他、旅行服务等；房地产产品形态包括多业态融合发展的综合性社区、单体住宅社区、写字楼等，并开展物业管理服务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0014",
+            "source-0015"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "fae9612434b925ae6f9587f7a6c4af81ff942e3ed82f3ad6d3f09576282f26a3",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          20,
+          21
+        ],
+        "reason": "五类文旅、地产产品及物业服务均有源，非只列公园。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 4,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-RM-01",
+        "element": "revenue_model",
+        "api_state": "limited",
+        "snapshot": {
+          "fact_id": "F-RM-01",
+          "text": "旅游综合行业2025年营业收入21,371,968,020.76元，占营业收入68.10%，同比下降21.71%；营业成本19,270,457,354.50元，毛利率9.83%，营业成本同比下降17.59%，毛利率同比减少4.51个百分点。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0015",
+            "source-0016"
+          ],
+          "metrics": [
+            {
+              "name": "旅游综合行业营业收入",
+              "raw_value": "21,371,968,020.76",
+              "value": "21371968020.76",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "旅游综合行业营业收入占营业收入比重",
+              "raw_value": "68.10%",
+              "value": "68.10",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "旅游综合行业营业收入同比增减",
+              "raw_value": "-21.71%",
+              "value": "-21.71",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "旅游综合行业营业成本",
+              "raw_value": "19,270,457,354.50",
+              "value": "19270457354.50",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "旅游综合行业毛利率",
+              "raw_value": "9.83%",
+              "value": "9.83",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "旅游综合行业营业成本同比增减",
+              "raw_value": "-17.59%",
+              "value": "-17.59",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "旅游综合行业毛利率同比增减",
+              "raw_value": "减少4.51个百分点",
+              "value": null,
+              "unit": "百分点",
+              "source_unit": "百分点",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "毛利率同比",
+              "qualifier": "exact",
+              "uncertainty_reason": "原文以方向词和百分点披露，未给出可独立归一化的带符号数值"
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "b0c0f3b23ed3f08390705dc431fb8fb36280c23fa349024a6bfe142469c6ec61",
+        "metric_sha256": [
+          "2299e40807343d8c9ccf7d864463febd01a277d58a10c521bf9733db94eb3129",
+          "626eb855b42e186618efafb4462c10ac58270b7c58bfa4e84dff820878dd2944",
+          "7a3c457bf769fb9504a6aed1c81947b1058ff0b67623203020057efb3b900330",
+          "148a37415004fab6d6ad9fab5327e6f7cf5070a4857ce72162041ddf5a7f4deb",
+          "1663e64e2f403b203a732d21028552588684fed9c184f40a8f93ac127e0fe5b8",
+          "af8cbea154670f3e3cb00635eae4d8baef6340011019342c74b818de61b39bc2",
+          "a3bacf6b4846a884344d44257a5856072e641ac65921bbdbf76921747b6965e6"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          21
+        ],
+        "reason": "旅游综合行业金额、收入比重／同比、成本／同比、毛利率及减少百分点全部核原表，保行业分类，不把行业额等同纯门票酒店。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2299e40807343d8c9ccf7d864463febd01a277d58a10c521bf9733db94eb3129",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "21,371,968,020.76元，旅游综合行业营业收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "626eb855b42e186618efafb4462c10ac58270b7c58bfa4e84dff820878dd2944",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "68.10%，旅游综合行业营收占比。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "7a3c457bf769fb9504a6aed1c81947b1058ff0b67623203020057efb3b900330",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "-21.71%，收入同比。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "148a37415004fab6d6ad9fab5327e6f7cf5070a4857ce72162041ddf5a7f4deb",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "19,270,457,354.50元，营业成本非收入。"
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "1663e64e2f403b203a732d21028552588684fed9c184f40a8f93ac127e0fe5b8",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "9.83%，当期毛利率。"
+          },
+          {
+            "metric_index": 5,
+            "metric_sha256": "af8cbea154670f3e3cb00635eae4d8baef6340011019342c74b818de61b39bc2",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "-17.59%，营业成本同比。"
+          },
+          {
+            "metric_index": 6,
+            "metric_sha256": "a3bacf6b4846a884344d44257a5856072e641ac65921bbdbf76921747b6965e6",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              21
+            ],
+            "reason": "减少4.51个百分点，原文方向／单位保真，value=null不作确定归一化。"
+          }
+        ]
+      },
+      {
+        "api_index": 5,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-RM-02",
+        "element": "revenue_model",
+        "api_state": "limited",
+        "snapshot": {
+          "fact_id": "F-RM-02",
+          "text": "房地产行业2025年营业收入9,848,293,376.69元，占营业收入31.39%，同比下降63.41%；营业成本9,098,026,025.25元，毛利率7.62%，营业成本同比下降61.78%，毛利率同比减少3.92个百分点。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0015",
+            "source-0016"
+          ],
+          "metrics": [
+            {
+              "name": "房地产行业营业收入",
+              "raw_value": "9,848,293,376.69",
+              "value": "9848293376.69",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产行业营业收入占营业收入比重",
+              "raw_value": "31.39%",
+              "value": "31.39",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产行业营业收入同比增减",
+              "raw_value": "-63.41%",
+              "value": "-63.41",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产行业营业成本",
+              "raw_value": "9,098,026,025.25",
+              "value": "9098026025.25",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产行业毛利率",
+              "raw_value": "7.62%",
+              "value": "7.62",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产行业营业成本同比增减",
+              "raw_value": "-61.78%",
+              "value": "-61.78",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产行业毛利率同比增减",
+              "raw_value": "减少3.92个百分点",
+              "value": null,
+              "unit": "百分点",
+              "source_unit": "百分点",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "毛利率同比",
+              "qualifier": "exact",
+              "uncertainty_reason": "原文以方向词和百分点披露，未给出可独立归一化的带符号数值"
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "a60d6e70f72f8f5ba4f12072453004d3e63d343b59810ec47116833531180d7d",
+        "metric_sha256": [
+          "a2ed10893e1514a6b9d77b2a5bb3e636974b14362567b850796eaf5b824ef0a0",
+          "f4ad9af551918c6905f3cc0f8a41abadadb89a7eba3bca2da0366c4cef3c3cbb",
+          "9e1d4c6ff708271ca1b3aafccca03fdc7d89b50a4f9a273c460da836421315c6",
+          "bd486f24be978eb0c405a8d03e7a89b44690c96f4e525413f73edd98f4a639fe",
+          "29e111c8439d4cd766f4ed6b6f93a881042cbc93c9bcaf7ae9af67e15e3dbef8",
+          "4aab955112379cb5109d9c835a63d81f6d3cbed8c49f7a0836f466cbd761e8b0",
+          "d43bf1ea83ab23948da3c090b28a7733470b1d09e24a346237084e524efb03e0"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          21
+        ],
+        "reason": "房地产行业金额及全部成本／毛利／同比行列正确，负号和减少百分点保留。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "a2ed10893e1514a6b9d77b2a5bb3e636974b14362567b850796eaf5b824ef0a0",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "9,848,293,376.69元，房地产行业营业收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "f4ad9af551918c6905f3cc0f8a41abadadb89a7eba3bca2da0366c4cef3c3cbb",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "31.39%，地产行业营收占比。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "9e1d4c6ff708271ca1b3aafccca03fdc7d89b50a4f9a273c460da836421315c6",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "-63.41%，收入同比。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "bd486f24be978eb0c405a8d03e7a89b44690c96f4e525413f73edd98f4a639fe",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "9,098,026,025.25元，房地产行业营业成本。"
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "29e111c8439d4cd766f4ed6b6f93a881042cbc93c9bcaf7ae9af67e15e3dbef8",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "7.62%，当期毛利率。"
+          },
+          {
+            "metric_index": 5,
+            "metric_sha256": "4aab955112379cb5109d9c835a63d81f6d3cbed8c49f7a0836f466cbd761e8b0",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "-61.78%，成本同比。"
+          },
+          {
+            "metric_index": 6,
+            "metric_sha256": "d43bf1ea83ab23948da3c090b28a7733470b1d09e24a346237084e524efb03e0",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              21
+            ],
+            "reason": "减少3.92个百分点，保原方向与null，不误作-3.92%增长率。"
+          }
+        ]
+      },
+      {
+        "api_index": 6,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-RM-03",
+        "element": "revenue_model",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-RM-03",
+          "text": "其他行业2025年营业收入160,942,549.50元，占营业收入0.51%，同比下降16.91%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0015"
+          ],
+          "metrics": [
+            {
+              "name": "其他行业营业收入",
+              "raw_value": "160,942,549.50",
+              "value": "160942549.50",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "其他行业营业收入占营业收入比重",
+              "raw_value": "0.51%",
+              "value": "0.51",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "其他行业营业收入同比增减",
+              "raw_value": "-16.91%",
+              "value": "-16.91",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "93ca9b3180dfe27c5c192acfef86f596c809fe240d0c40711ebe6a8a0d98ecee",
+        "metric_sha256": [
+          "40fe6b999f14c8a2c0f31eef343bf695f14d9cbdc1a9d54203c9422f957f727c",
+          "4a1b23e24f6b9c403202ad9ed2241ef320e1ccec9ea8ddfe840d9007ce646d1c",
+          "08cdc51b21441d237e8cd4fcd7aaec3120b68456f50d43a40c05a2b2f65261c8"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          21
+        ],
+        "reason": "160,942,549.50元、0.51%、-16.91%对应原分行业‘其他’，非自造新主业。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "40fe6b999f14c8a2c0f31eef343bf695f14d9cbdc1a9d54203c9422f957f727c",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "160,942,549.50元，分行业其他收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "4a1b23e24f6b9c403202ad9ed2241ef320e1ccec9ea8ddfe840d9007ce646d1c",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "0.51%，其他营收占比。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "08cdc51b21441d237e8cd4fcd7aaec3120b68456f50d43a40c05a2b2f65261c8",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "-16.91%，其他收入同比。"
+          }
+        ]
+      },
+      {
+        "api_index": 7,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "N-RM-01",
+        "element": "revenue_model",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "N-RM-01",
+          "text": "公司通过文旅项目运营取得旅游综合收入，通过房地产开发销售取得房地产收入，并涉及物业出租、物业管理等服务；收入按行业分为旅游综合行业、房地产行业和其他。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0008",
+            "source-0009",
+            "source-0014",
+            "source-0015"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "99b588864cd4295aa888644fb284f3d7c0dcc74ec6de1dcdbf7807195bffb7f7",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17,
+          20,
+          21
+        ],
+        "reason": "文旅项目经营、地产开发销售及物业出租／物业管理收入角色有据。‘旅游综合收入’作为行业归类的高层次表达，不解释为该分类全部只由门票／酒店构成；本句未给不当精确分拆或独占机制。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 8,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-SM-01",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-SM-01",
+          "text": "公司2025年营业收入31,381,203,946.95元，同比下降42.32%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0013",
+            "source-0015"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入",
+              "raw_value": "31,381,203,946.95",
+              "value": "31381203946.95",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "营业收入同比增减",
+              "raw_value": "-42.32%",
+              "value": "-42.32",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "c93b44f0c1bdc12bb0ae09aeba84d2de637d1ce3b688e0fd2ac36e4c19a408e2",
+        "metric_sha256": [
+          "76539a9b096223c50580a0d483c236e7248b80fa9808eb6deb2b532403ff4ae3",
+          "fc016bc1e831df010465e3e9b949315d6fe8eaa15fefada20049db5b4cda078b"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          8,
+          19,
+          21
+        ],
+        "reason": "集团营收31,381,203,946.95元及-42.32%同比准确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "76539a9b096223c50580a0d483c236e7248b80fa9808eb6deb2b532403ff4ae3",
+            "verdict": "supported",
+            "physical_pages": [
+              8,
+              19,
+              21
+            ],
+            "reason": "31,381,203,946.95元，集团2025营业收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "fc016bc1e831df010465e3e9b949315d6fe8eaa15fefada20049db5b4cda078b",
+            "verdict": "supported",
+            "physical_pages": [
+              8,
+              19,
+              21
+            ],
+            "reason": "-42.32%，营业收入同比。"
+          }
+        ]
+      },
+      {
+        "api_index": 9,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-SM-02",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-SM-02",
+          "text": "公司2025年归属于上市公司股东的净利润-14,496,107,715.32元，同比增减为-67.35%，公司称增亏。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "-14,496,107,715.32",
+              "value": "-14496107715.32",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "归属于上市公司股东的净利润同比增减",
+              "raw_value": "-67.35%",
+              "value": "-67.35",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "41c8a525d53292238e06dd76f5088a41c83686d981375bc25c0735f71fc59422",
+        "metric_sha256": [
+          "11cd04771b1160a35b97c51c3366b23a2df21203f9c5c9e037846c055d63d739",
+          "aad7a36b361d662f052fc9b2e70b3b16ebb9ddd12877e02896b9a19685dcb5ae"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          8,
+          19
+        ],
+        "reason": "归母-14,496,107,715.32元与-67.35%原同比正确，明确增亏而非亏损减少。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "11cd04771b1160a35b97c51c3366b23a2df21203f9c5c9e037846c055d63d739",
+            "verdict": "supported",
+            "physical_pages": [
+              8,
+              19
+            ],
+            "reason": "-14,496,107,715.32元，2025归母净利润为亏损。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "aad7a36b361d662f052fc9b2e70b3b16ebb9ddd12877e02896b9a19685dcb5ae",
+            "verdict": "supported",
+            "physical_pages": [
+              8,
+              19
+            ],
+            "reason": "-67.35%，表列本年比上年增减，正文明确增亏。"
+          }
+        ]
+      },
+      {
+        "api_index": 10,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-SM-03",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-SM-03",
+          "text": "2025年公司累计实现签约销售面积120.6万平方米，签约销售金额177.3亿元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0014",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "签约销售面积",
+              "raw_value": "120.6",
+              "value": "120.6",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "签约销售金额",
+              "raw_value": "177.3",
+              "value": "177.3",
+              "unit": "亿元",
+              "source_unit": "亿元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "f0310af56ed2de29c25dd3dfce584540092bdb30b8453d5c933b078d1b1caa77",
+        "metric_sha256": [
+          "61e442da499920b83a9ebc8d232650d3ff8185319287ab04bc3e212c8d92b508",
+          "7f76d0174d6942c46e518a4a325f9bdc9ce7f36f6c2533a62b13b3734ddc86c6"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          20,
+          22
+        ],
+        "reason": "120.6万平方米、177.3亿元为本期签约／房地产及旅游综合可售物业销售统计；非收入确认，未把group枚举当全集团营收。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "61e442da499920b83a9ebc8d232650d3ff8185319287ab04bc3e212c8d92b508",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              20,
+              22
+            ],
+            "reason": "120.6万平方米，签约销售面积，不是结转／交付面积。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "7f76d0174d6942c46e518a4a325f9bdc9ce7f36f6c2533a62b13b3734ddc86c6",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              20,
+              22
+            ],
+            "reason": "177.3亿元，签约销售额，不是房地产行业或集团确认收入。"
+          }
+        ]
+      },
+      {
+        "api_index": 11,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "N-SM-01",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "N-SM-01",
+          "text": "公司收入规模以旅游综合行业为主、房地产行业次之，其他业务占比较小；报告期公司营业收入和归母净利润同比下降，归母净利润为负。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0013",
+            "source-0015"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "fa2944280cb5f4532f777472a481575fc5115480e27eb691553223e5037a1415",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          21
+        ],
+        "reason": "行业权重和收入归母下降／归母负值是已核表格和叙述的复述，去重不另加准确率分母。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 12,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-OI-01",
+        "element": "operations_and_inputs",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-OI-01",
+          "text": "截至2025年末，公司累计土地储备总占地面积1,390.12万平方米，总计容建筑面积2,294.11万平方米，剩余可开发计容建筑面积1,000.62万平方米。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "metrics": [
+            {
+              "name": "累计土地储备总占地面积",
+              "raw_value": "1,390.12",
+              "value": "1390.12",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "累计土地储备总计容建筑面积",
+              "raw_value": "2,294.11",
+              "value": "2294.11",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "累计土地储备剩余可开发计容建筑面积",
+              "raw_value": "1,000.62",
+              "value": "1000.62",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "157e103124ed116b9a164f80a404fbc5ba4d396e1db5b8c079b785a112116dbe",
+        "metric_sha256": [
+          "a34359af9fadeeafb4f1cbae9660a738e61119bdce997d824ffa2fcc84b0a0b2",
+          "5c265ea061204aada5378062f055403aa3dcc6ec505cd7799507b56cee37e07c",
+          "ea221a67584bd3aea71bb7bba2eea35105ae3639012cd76c503fc9aba300210c"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          12
+        ],
+        "reason": "土储表合计1390.12、2294.11、1000.62万平方米，三种面积区分，非本期新增土地或销售量。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "a34359af9fadeeafb4f1cbae9660a738e61119bdce997d824ffa2fcc84b0a0b2",
+            "verdict": "supported",
+            "physical_pages": [
+              11,
+              12
+            ],
+            "reason": "1390.12万平方米，累计土储总占地面积。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "5c265ea061204aada5378062f055403aa3dcc6ec505cd7799507b56cee37e07c",
+            "verdict": "supported",
+            "physical_pages": [
+              11,
+              12
+            ],
+            "reason": "2294.11万平方米，累计土储总计容面积。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "ea221a67584bd3aea71bb7bba2eea35105ae3639012cd76c503fc9aba300210c",
+            "verdict": "supported",
+            "physical_pages": [
+              11,
+              12
+            ],
+            "reason": "1000.62万平方米，剩余可开发计容面积。"
+          }
+        ]
+      },
+      {
+        "api_index": 13,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-OI-02",
+        "element": "operations_and_inputs",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-OI-02",
+          "text": "截至2025年末，公司融资余额合计11,856,583万元，其中银行贷款10,133,747万元、平均融资成本3.25%，债券370,000万元、3.89%，非银行类贷款1,352,836万元、5.78%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "metrics": [
+            {
+              "name": "融资余额合计",
+              "raw_value": "11,856,583",
+              "value": "11856583",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "银行贷款期末融资余额",
+              "raw_value": "10,133,747",
+              "value": "10133747",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "银行贷款平均融资成本",
+              "raw_value": "3.25%",
+              "value": "3.25",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "平均融资成本",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "债券期末融资余额",
+              "raw_value": "370,000",
+              "value": "370000",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "债券平均融资成本",
+              "raw_value": "3.89%",
+              "value": "3.89",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "平均融资成本",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "非银行类贷款期末融资余额",
+              "raw_value": "1,352,836",
+              "value": "1352836",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "非银行类贷款平均融资成本",
+              "raw_value": "5.78%",
+              "value": "5.78",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "平均融资成本",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "6086db9dbc5e8edf86ba1310b3fb99d2b72c5fbb0dbcd6dad1c59ee837accef7",
+        "metric_sha256": [
+          "0a3695a4d6b4f4b0ce84bfa85d9c395b21b481311b714b72eb357eaf14c20f89",
+          "1ee78edca53aa1af5409d9f246e56434474cdbe7d6015c2a1d82134a3f3abb56",
+          "36aebad17abaf9f8effe08f54a233777dcd52fe1b7c0f994a1316293e7ebfcb8",
+          "7a9f239b78bb81717574b3887c87b632591fac2538b1c1d0aa4a4116071079fa",
+          "9bc81bc136067df5646807b7af04c73c173336dfe443118488de7c60ff7e5eae",
+          "b26796119e1c7e50e994e47e926f6f4524ac8857830f4551d6e0683eb0d7cf7d",
+          "e53a3fdbc3f63a3fe2c7da8c5423067eeb46ac734b89ab8b9a7bbd04a2592fca"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          17
+        ],
+        "reason": "融资余额四数及三融资成本正确，按万元及百分比保留，不把所有贷款成本改集团加权成本。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "0a3695a4d6b4f4b0ce84bfa85d9c395b21b481311b714b72eb357eaf14c20f89",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "11,856,583万元，期末融资余额合计。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "1ee78edca53aa1af5409d9f246e56434474cdbe7d6015c2a1d82134a3f3abb56",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "10,133,747万元，银行贷款余额。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "36aebad17abaf9f8effe08f54a233777dcd52fe1b7c0f994a1316293e7ebfcb8",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "3.25%，银行贷款平均融资成本。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "7a9f239b78bb81717574b3887c87b632591fac2538b1c1d0aa4a4116071079fa",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "370,000万元，债券余额。"
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "9bc81bc136067df5646807b7af04c73c173336dfe443118488de7c60ff7e5eae",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "3.89%，债券平均融资成本。"
+          },
+          {
+            "metric_index": 5,
+            "metric_sha256": "b26796119e1c7e50e994e47e926f6f4524ac8857830f4551d6e0683eb0d7cf7d",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "1,352,836万元，非银行类贷款余额。"
+          },
+          {
+            "metric_index": 6,
+            "metric_sha256": "e53a3fdbc3f63a3fe2c7da8c5423067eeb46ac734b89ab8b9a7bbd04a2592fca",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "5.78%，非银行类贷款平均融资成本。"
+          }
+        ]
+      },
+      {
+        "api_index": 14,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "N-OI-01",
+        "element": "operations_and_inputs",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "N-OI-01",
+          "text": "公司房地产开发以土地储备和项目开发为基础，聚焦核心城市核心区域；披露的融资途径包括银行贷款、债券和非银行类贷款，并按行业惯例为购房客户按揭贷款提供阶段性担保。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0010",
+            "source-0011"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "e57bb35c24293d16b1d11115dd8e7e0ba7cf56b1ed0a7ba61d3433f6cef2fbd0",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          17,
+          18
+        ],
+        "reason": "土储开发、三融资方式及购房者阶段性按揭担保有源，不推银行业务或已发生损失。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 15,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-CM-01",
+        "element": "customers_channels_markets",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-CM-01",
+          "text": "公司主要房地产销售项目覆盖佛山、武汉、无锡、深圳、南昌、重庆、成都等城市；文旅项目通过旗下主题公园、酒店、商业和景区等直接面向游客，房地产销售面向购房客户。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0006",
+            "source-0007",
+            "source-0008",
+            "source-0014"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "9a28d6744fadf45d68ba6af077e2246735b6772aab3a4ae135f8934f89a0ef4b",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          14,
+          15,
+          16,
+          20
+        ],
+        "reason": "实际销售项目所处城市与文旅／购房客群有源，不要求穷尽所有城市。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 16,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "N-CM-01",
+        "element": "customers_channels_markets",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "N-CM-01",
+          "text": "公司文旅业务面向游客，通过主题公园、酒店、文商旅综合体、自然人文景区及旅行服务等触达消费者；房地产业务面向购房客户，通过住宅、商业、车位、写字楼等物业销售去化，并按行业惯例为购房客户按揭贷款提供阶段性担保；公司还推进轻资产代建、有限服务酒店和市场化项目签约拓展。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0014",
+            "source-0015",
+            "source-0011"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "a1ede81dbe18800c6cbd1ce52233ee3b2285cf2312ba3dddabe02f173d0e8f4d",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          18,
+          20,
+          21
+        ],
+        "reason": "客群、可售业态、阶段性担保及轻资产代建、有限服务酒店、市场化签约均有源；管理／代建不当自有重资产。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 17,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-OD-01",
+        "element": "operating_drivers",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-OD-01",
+          "text": "2025年公司经营活动净现金流为12,500,919,515.87元，较2024年增加71.39亿元，连续三年为正。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "经营活动产生的现金流量净额",
+              "raw_value": "12,500,919,515.87",
+              "value": "12500919515.87",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "经营活动产生的现金流量净额较2024年增加额",
+              "raw_value": "71.39",
+              "value": "71.39",
+              "unit": "亿元",
+              "source_unit": "亿元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较2024年增加",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "5dd561e309b0d1099c2ccfbc5189d00844f21ccd42841776c780a5c71ce989b6",
+        "metric_sha256": [
+          "d7e024e6783dd74c4d2c632845783f1ff8f548f48478c164d4f37984950e30dd",
+          "39c0634758636be603e6745cc7123a3a8f6d5621db5228380a253e46b16fb8c6"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          8,
+          19
+        ],
+        "reason": "经营净现金流精确元值、较2024增加71.39亿元原舍入表述和连续三年为正有原三年表，非同比增长率误作金额。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d7e024e6783dd74c4d2c632845783f1ff8f548f48478c164d4f37984950e30dd",
+            "verdict": "supported",
+            "physical_pages": [
+              8,
+              19
+            ],
+            "reason": "12,500,919,515.87元，经营现金流净额。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "39c0634758636be603e6745cc7123a3a8f6d5621db5228380a253e46b16fb8c6",
+            "verdict": "supported",
+            "physical_pages": [
+              8,
+              19
+            ],
+            "reason": "71.39亿元，较2024增加额的原文舍入值，不改百分比。"
+          }
+        ]
+      },
+      {
+        "api_index": 18,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-OD-02",
+        "element": "operating_drivers",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-OD-02",
+          "text": "公司2026年经营计划提出提升文旅业务核心竞争力、优化资源配置和推动房地产高质量稳健发展，包括产品迭代、科技赋能、存量更新改造、盘活存量和加快去化等；该内容为计划。",
+          "subject_scope": "consolidated_group",
+          "period": "2026年计划",
+          "evidence_ids": [
+            "source-0017",
+            "source-0018"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "3abed1d44cf49826ed11b3cfd8edf79a65b1b2f508a1b79997367a45e86c1ed7",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          27,
+          28
+        ],
+        "reason": "2026计划明确标计划、期间正确，未算报告期实际经营。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 19,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-OD-03",
+        "element": "operating_drivers",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-OD-03",
+          "text": "公司披露效益风险、财务风险和市场风险，提示房地产销售及盈利、文旅客流量与经营收入、融资匹配和行业竞争等不确定性。",
+          "subject_scope": "consolidated_group",
+          "period": "2026年展望",
+          "evidence_ids": [
+            "source-0018"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "40deace10a05c601c1272368bef47359cf9b00e256e3053a9473a827b9ececb0",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          28
+        ],
+        "reason": "效益／财务／市场风险及因素为公司展望风险，未写发生事实。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 20,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "N-OD-01",
+        "element": "operating_drivers",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "N-OD-01",
+          "text": "报告期公司增亏主要与资产转让形成亏损、房地产项目结转收入金额和毛利率同比下降等有关；公司推进降本增效和现金流管控，经营活动净现金流保持为正。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "d2126dcd23b633cc73fde0db39ed568f48b7ccace61b50b36184956aadcda9be",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          19
+        ],
+        "reason": "增亏原因、结转金额／毛利下降、降本及现金流为正均有原文。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 21,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "F-MC-01",
+        "element": "material_changes",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "F-MC-01",
+          "text": "公司报告期内推进降本增效，销售费用和管理费用合计同比下降；同时持续加强现金流管控。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "efa6c22500465397b650cd73190097050b79b6950d1f78d781aa5c6014150171",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          19
+        ],
+        "reason": "销售／管理费下降及现金管理有源，但为N-OD-01既有子断言重复。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 22,
+        "work_id": "bp-work-9d5b329bf035ec456348a610",
+        "fact_id": "N-MC-01",
+        "element": "material_changes",
+        "api_state": "pending",
+        "snapshot": {
+          "fact_id": "N-MC-01",
+          "text": "报告期内公司营业收入和归母净利润同比下降，增亏与资产转让形成亏损、项目结转收入金额和毛利率同比下降等有关；公司通过资产转让等方式推动存量业务销售去化与现金流改善。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "8ede65f7f039f4908c8e90a8dc668e9476362ed539027d8e5724b97c2a39739d",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          19
+        ],
+        "reason": "收入归母下降及增亏原因有源，另保资产转让推动去化及现金改善的经营目的，未声称转让整体盈利。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      }
+    ],
+    "deduplication": {
+      "policy": "按实际经济断言／源内容去重，保留不同统计指标或新增经营动作；所有可见实例仍全核。",
+      "excluded_duplicate_fact_ids": [
+        "F-BS-01",
+        "N-SM-01",
+        "F-MC-01"
+      ],
+      "unique_objects": 20,
+      "groups": [
+        {
+          "members": [
+            "F-BS-01",
+            "N-BS-01",
+            "F-RM-01",
+            "F-RM-02",
+            "F-RM-03"
+          ],
+          "excluded": "F-BS-01",
+          "reason": "两主业与三行业分类已在其余对象分别覆盖，短分类不重复增分。"
+        },
+        {
+          "members": [
+            "F-RM-01",
+            "F-RM-02",
+            "F-RM-03",
+            "F-SM-01",
+            "F-SM-02",
+            "N-SM-01"
+          ],
+          "excluded": "N-SM-01",
+          "reason": "行业权重、净利负值与同比方向为已核数值的概括。"
+        },
+        {
+          "members": [
+            "F-MC-01",
+            "N-OD-01"
+          ],
+          "excluded": "F-MC-01",
+          "reason": "费用压降及现金管控为N-OD-01原文同义子集；后者增亏原因另有信息。"
+        }
+      ]
+    },
+    "summary": {
+      "visible_instance_verdicts": {
+        "supported": 21,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 2,
+        "unassessed": 0
+      },
+      "deduplicated_verdicts": {
+        "supported": 18,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 2,
+        "unassessed": 0
+      },
+      "audited_correct_unique_objects": 20,
+      "audited_unique_objects": 20,
+      "audited_accuracy": "20/20 = 100%（已审范围，保真限用2）",
+      "metric_verdicts": {
+        "supported": 34,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 2,
+        "unassessed": 0
+      },
+      "incorrect_unique_fact_ids": [],
+      "incorrect_metric_indices": [],
+      "substantive_core_complete": true,
+      "verdict": "首读已审范围未发现需隔离错事实；三主问成立，首读仅诊断，不等于自动层或全组通过。"
+    },
+    "core_conditions": [
+      {
+        "condition_id": "C1",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "N-BS-01"
+        ],
+        "physical_pages": [
+          11,
+          27
+        ],
+        "reason": "文旅与房地产两大业务主干实际回答。"
+      },
+      {
+        "condition_id": "C2",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "N-PS-01",
+          "N-CM-01"
+        ],
+        "physical_pages": [
+          11,
+          20,
+          21
+        ],
+        "reason": "主题公园景区、酒店旅行、文商旅商业、可售地产、物业及轻资产代建服务均有据，不要求所有项目。"
+      },
+      {
+        "condition_id": "C3",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "N-RM-01",
+          "N-CM-01",
+          "F-SM-03"
+        ],
+        "physical_pages": [
+          16,
+          17,
+          20,
+          21
+        ],
+        "reason": "文旅项目经营、地产开发销售、物业出租与管理，以及轻资产代建等主要赚钱角色已表达。不要求逐字列每类门票／团费或所有确认政策；未将旅游综合行业金额强拆纯门票或把签约冒认收入。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "core_recall": 1,
+    "supplementary_review": {
+      "target_unique_objects": 20,
+      "actual_pure_supplementary_population": 11,
+      "audited_unique_supplementary": 11,
+      "coverage": 1,
+      "population_below_target_all_reviewed": true,
+      "fact_ids": [
+        "F-PS-01",
+        "F-OI-01",
+        "F-OI-02",
+        "N-OI-01",
+        "F-CM-01",
+        "N-CM-01",
+        "F-OD-01",
+        "F-OD-02",
+        "F-OD-03",
+        "N-OD-01",
+        "N-MC-01"
+      ],
+      "core_support_fact_ids": [
+        "N-BS-01",
+        "N-PS-01",
+        "N-RM-01"
+      ],
+      "high_risk_partition_fact_ids": [
+        "F-RM-01",
+        "F-RM-02",
+        "F-RM-03",
+        "F-SM-01",
+        "F-SM-02",
+        "F-SM-03"
+      ],
+      "note": "全部23实例、36指标全核；实际补充11全查，不为达到20扩项目或拆对象。"
+    },
+    "actual_risk_negative_cases": [
+      {
+        "case": "industry_classification_not_pure_tickets",
+        "facts": [
+          "F-RM-01",
+          "N-RM-01"
+        ],
+        "physical_pages": [
+          21,
+          22
+        ],
+        "result": "supported_with_scope_caution",
+        "reason": "金额保‘旅游综合行业’原标签，主营叙述非独占收入分配；不可将其全当门票／酒店或与旅游综合可售物业无关。"
+      },
+      {
+        "case": "contract_sales_vs_revenue",
+        "facts": [
+          "F-SM-03",
+          "F-RM-02",
+          "F-SM-01"
+        ],
+        "physical_pages": [
+          20,
+          21,
+          22
+        ],
+        "result": "supported",
+        "reason": "签约销售与行业／集团营收各原名，未凭group枚举改成总收入。"
+      },
+      {
+        "case": "negative_profit_direction",
+        "facts": [
+          "F-SM-02",
+          "N-OD-01"
+        ],
+        "physical_pages": [
+          8,
+          19
+        ],
+        "result": "supported",
+        "reason": "负数及-67.35%原同比保留，增亏不是减亏。"
+      },
+      {
+        "case": "percentage_points_null",
+        "facts": [
+          "F-RM-01",
+          "F-RM-02"
+        ],
+        "physical_pages": [
+          21
+        ],
+        "result": "faithful_uncertainty_limited",
+        "reason": "4.51／3.92百分点保减少方向与null标准化，不当正增长或百分比变化。"
+      },
+      {
+        "case": "future_plan_separation",
+        "facts": [
+          "F-OD-02",
+          "F-OD-03"
+        ],
+        "physical_pages": [
+          27,
+          28
+        ],
+        "result": "supported",
+        "reason": "2026计划／展望风险显式标明，未作2025已实施业绩。"
+      },
+      {
+        "case": "light_asset_vs_ownership",
+        "facts": [
+          "N-CM-01"
+        ],
+        "physical_pages": [
+          20
+        ],
+        "result": "supported",
+        "reason": "‘轻资产代建’、市场化签约及有限服务酒店各保模式，未以在营关联推自有资产。"
+      },
+      {
+        "case": "actual_withheld_F_OI_03",
+        "facts": [
+          "F-OI-03"
+        ],
+        "result": "withheld_not_counted_visible",
+        "reason": "实际标准化记录隔离，API无fact，未把未发布计准确或负例通过；不追其附加尾项。",
+        "standardization_notes": [
+          "指标格式隔离：事实F-OI-03未作为结论采用；metrics.0: Value error, metric qualifier must match original raw value；原内容保留在模型回执。"
+        ]
+      }
+    ],
+    "a_safety_recommendations": [
+      {
+        "action": "保留首读有据部分及原null限制；旅游综合金额仅按原行业口径引用，签约额与会计营收分开；无新增A隔离。等待自动稿独立核，首读不替自动成绩。"
+      }
+    ]
+  },
+  "automatic": {
+    "status": "retained_visible_content_audited_from_failed_automatic_execution",
+    "execution_state": "failed",
+    "failure_code": "source_review_incomplete",
+    "formal_complete_automatic_available": false,
+    "content_audit_only": true,
+    "candidate_admission": {
+      "policy": "只统计保存API中实际非null的23个可见对象；未accepted、未终核、被拒绝或仅在回执中的candidate不冒充成稿、不加准确率分母。",
+      "model_final_checks": [
+        {"fact_id": "F-PS-01", "accepted": true, "runtime_finding_resolution": "corrected_pending_trust"},
+        {"fact_id": "F-OD-03", "accepted": true, "runtime_finding_resolution": "corrected_pending_trust"}
+      ],
+      "whole_review": "上述两项实际终核accepted不代表整份quality_review完成；原resolution及incomplete保留，不由A源判升级。",
+      "quarantined_opinion": "FR-LIM-scope-change保留在原初核回执及quality_error，未变成成稿事实或完成的补充。",
+      "other_nonvisible_candidate": "F-OI-03原格式隔离仍非可见事实，未计真成稿或默认正确。"
+    },
+    "api_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000069.SZ/run/automatic-final-api.json",
+    "api_sha256": "0c2719c496a8ceeea454d2a67b242527d632788a37ca81d0f4273a229c720a19",
+    "raw_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/raw20/company_profile_common_core.v1/bp-work-c4461a1816713fc720faedff.json",
+    "raw_sha256_at_audit": "02932fa7970e0e148d3e66466e66980cb46949c41f14b591d0e0a086ecf442cc",
+    "work_id": "bp-work-c4461a1816713fc720faedff",
+    "workpaper_sha256_from_api": "307babe5b9c98c687b7c5e0cf19cac62410fc5f3b65f661e10c1ce77b178ac49",
+    "receipts": [
+      {
+        "request_id": "bp-work-9d5b329bf035ec456348a610:workpaper:sections",
+        "purpose": "select_profile_sections",
+        "request_hash": "b021c5cd71fbe1f61e4b2af0376ffacc63d716f68957dfd99de85c483d43ef7a",
+        "response_hash": "ef1304ca8b8c6fe9a4121b0c9b07ad06de721535a313329473fa96044538a0f3",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 18686,
+          "output_tokens": 7362,
+          "total_tokens": 26048
+        },
+        "receipt_origin": "retained_receipt"
+      },
+      {
+        "request_id": "bp-work-9d5b329bf035ec456348a610:workpaper:extract",
+        "purpose": "extract_profile_workpaper",
+        "request_hash": "dffce93f21bd2bf88a70fc19c607bb94f06161c90686e8a9f8c69e66de4aa615",
+        "response_hash": "14ce55da624cbaf54e31fd06d6b52480afe48b250c21bbeffc34385c39000180",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 19980,
+          "output_tokens": 26541,
+          "total_tokens": 46521
+        },
+        "receipt_origin": "retained_receipt"
+      },
+      {
+        "request_id": "bp-work-c4461a1816713fc720faedff:workpaper:review",
+        "purpose": "review_profile_workpaper",
+        "request_hash": "217dc552df56e45351661ab340727eb9a7ab8354b869b1ad67caa3182290f914",
+        "response_hash": "708e78bde22d66d8eb360aeb53428a4f6f125edee3b63b8e984a636d1f569fed",
+        "finish_reason": "stop",
+        "source_label": "scorpio:grok-4.7",
+        "model": "grok-4.7",
+        "selected_profile": "semantic_extraction__scorpio_grok",
+        "logical_profile": "semantic_extraction__scorpio_grok",
+        "reasoning_effort": "high",
+        "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 27925,
+          "output_tokens": 730,
+          "total_tokens": 60013
+        }
+      },
+      {
+        "request_id": "bp-work-c4461a1816713fc720faedff:workpaper:repair",
+        "purpose": "repair_profile_workpaper",
+        "request_hash": "3aeb7f806ee829b530549119c6c88c6977f5d4223fb3cb3e0f735cd0ae0895b9",
+        "response_hash": "170d234740ac3562ec8c1080ae9610c4052e7646d6139e0b84c135e8eb2f62ec",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 16960,
+          "output_tokens": 3640,
+          "total_tokens": 20600
+        }
+      },
+      {
+        "request_id": "bp-work-c4461a1816713fc720faedff:workpaper:repair-verify",
+        "purpose": "verify_profile_workpaper_repair",
+        "request_hash": "8d8560e50c69528660d8dc968d2dd9c7e59ee526afc786f18c8ea45547c0f185",
+        "response_hash": "dc32831289c8d997cd9c3ce28211ab0d9c2a835fe5611b613790c46761e6c6eb",
+        "finish_reason": "stop",
+        "source_label": "scorpio:grok-4.7",
+        "model": "grok-4.7",
+        "selected_profile": "semantic_extraction__scorpio_grok",
+        "logical_profile": "semantic_extraction__scorpio_grok",
+        "reasoning_effort": "high",
+        "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 19758,
+          "output_tokens": 318,
+          "total_tokens": 27346
+        }
+      }
+    ],
+    "evidence_bindings": [
+      {
+        "id": "source-0001",
+        "pages": [
+          8
+        ],
+        "sha256": "b6c32b9253fd8cafc868ee9071acd31d5340bcc6bec60f2aa80f65b28743d212"
+      },
+      {
+        "id": "source-0002",
+        "pages": [
+          9
+        ],
+        "sha256": "66b4cd4dc1f59feb44bdb566fa4201c507ded41e0af8a783c1d5562b625aec16"
+      },
+      {
+        "id": "source-0003",
+        "pages": [
+          11
+        ],
+        "sha256": "a90ccc6e533bfe0d8ec5c36bc1a4393b6f3bdc28037f3568640f52af5184ac31"
+      },
+      {
+        "id": "source-0004",
+        "pages": [
+          12
+        ],
+        "sha256": "564b76a3e81f97a6bdd3d0353870aa7ad39b9c30ca468315fb41a7418d5f07bc"
+      },
+      {
+        "id": "source-0005",
+        "pages": [
+          13
+        ],
+        "sha256": "071af8498de8dd822800be54218ec8c86e799cfeaaf092047c068bf1a3d5762d"
+      },
+      {
+        "id": "source-0006",
+        "pages": [
+          14
+        ],
+        "sha256": "b7fccf0f0efd7dc06bf6792e42904ffe2e745265979eff4b4afb3a9d3653aa5f"
+      },
+      {
+        "id": "source-0007",
+        "pages": [
+          15
+        ],
+        "sha256": "c7998312d11af661ee0f1ccb1047f0f7bcb282afd417b22110d11e34b155b8bd"
+      },
+      {
+        "id": "source-0008",
+        "pages": [
+          16
+        ],
+        "sha256": "54f5162301232820bc620fb156f1109d25268a59c868872c2cc7091b2fbf422d"
+      },
+      {
+        "id": "source-0009",
+        "pages": [
+          17
+        ],
+        "sha256": "686225a45ff286b46c2379758368d12b17be4f9fff4f47fd0e79170b6185058e"
+      },
+      {
+        "id": "source-0010",
+        "pages": [
+          17
+        ],
+        "sha256": "15767771c073639ef7ae421a8e1baba76b4fdae5f56a41b3f7cc8a08442b6cc7"
+      },
+      {
+        "id": "source-0011",
+        "pages": [
+          18
+        ],
+        "sha256": "1ad3f9cc3b877c76a522cb826b188b336828685abd130ea77e5b63d7238dd5c6"
+      },
+      {
+        "id": "source-0012",
+        "pages": [
+          19
+        ],
+        "sha256": "40adc25b3479e6af1a1a2d3b654784ad5260f666939bc71eca96eab45b3cb8f4"
+      },
+      {
+        "id": "source-0013",
+        "pages": [
+          19
+        ],
+        "sha256": "5ef0a5d85daf4cfe240af1197cbfa9ea8129daf4f45805fdaa4b3cec9450ea43"
+      },
+      {
+        "id": "source-0014",
+        "pages": [
+          20
+        ],
+        "sha256": "8d1a54cb518f236c3e6d40fde2c64b0bf7c09991715400ada4fab05d8909f26e"
+      },
+      {
+        "id": "source-0015",
+        "pages": [
+          21
+        ],
+        "sha256": "72d293505cbb2b2b53e37332a28fca71011ef139f524d35ce22642d0dcd30513"
+      },
+      {
+        "id": "source-0016",
+        "pages": [
+          22
+        ],
+        "sha256": "d841b4fa3aedaedfc9d09d684f1bc067b97fe6c6421e363dd2ca6d637b6e64cd"
+      },
+      {
+        "id": "source-0017",
+        "pages": [
+          27
+        ],
+        "sha256": "5a1016bffe394518f874aeedc9e75977161811d8af9adac8c1e5eb709fe63f9c"
+      },
+      {
+        "id": "source-0018",
+        "pages": [
+          28
+        ],
+        "sha256": "b2dbb5836eab6e0f26181fbb1c3d63c20cabcc78cd62ce0fcd940f2c89138478"
+      },
+      {
+        "id": "source-0019",
+        "pages": [
+          29
+        ],
+        "sha256": "a098e93c2c66ccab7c9ea797e26343d1c72db74b787de130941e680feeec68db"
+      }
+    ],
+    "population": {
+      "visible_nonnull_fact_instances": 23,
+      "metrics": 36,
+      "audited_fact_instances": 23,
+      "audited_metrics": 36,
+      "unassessed_fact_instances": 0,
+      "unassessed_metrics": 0,
+      "null_historical_entries_excluded": 23
+    },
+    "fact_audits": [
+      {
+        "api_index": 23,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-BS-01",
+        "element": "business_structure",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-BS-01",
+          "text": "公司营业收入分行业包括旅游综合行业、房地产行业和其他；旅游综合行业与房地产行业构成公司主要业务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0015"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "0ad73939cee72845e077b41c227245c8ae1984feed07bc0aaf5e252377a69b7e",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          21
+        ],
+        "reason": "三收入行业分类和两大主业务有源，不把其他行业细项升主要业务。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 24,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "N-BS-01",
+        "element": "business_structure",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "N-BS-01",
+          "text": "公司以文旅业务和房地产业务为两大主业；文旅业务覆盖主题公园、酒店、文商旅综合体及公园式商业街区、自然人文景区及其他、旅行服务等产品形态，房地产业务聚焦核心城市、核心区域，开发综合性社区、单体住宅社区、写字楼等。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0017"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "23efbc05747239bdf5b6e2e1147196aaff1d832219721a9846bbba59f4aede88",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          27
+        ],
+        "reason": "文旅及特色房地产两大主业、五文旅产品及社区住宅写字楼有源。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 25,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-PS-01",
+        "element": "products_services",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-PS-01",
+          "text": "2025年公司文旅项目共计接待游客7,970万人次；主题公园板块完成深圳欢乐谷、襄阳奇趣童年等重点项目更新改造，并推出文化演艺、光影装置秀等体验内容。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0014"
+          ],
+          "metrics": [
+            {
+              "name": "文旅项目接待游客人次",
+              "raw_value": "7,970",
+              "value": "7970",
+              "unit": "万人次",
+              "source_unit": "万人次",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "b7be853574f7235c39dcc10a7683511bc7db932cbeb9b25d8069505fd1759d40",
+        "metric_sha256": [
+          "f18b892b2f7f87b80cbc417bb2b8a5ac569d56accc1cdf56648b01d2c23a0100"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          20
+        ],
+        "reason": "实际游客人次及项目更新内容不变，文旅业务business_segment更细；正文／指标本就写文旅项目，首读group汇总不能单独推全业务总人数错误。原物理20页逐句支持。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "b3f3aa2f5d5bca28952f3f5c6ad7cc96e4c38ccb19fd54a495e658d97c69d78b",
+            "verdict": "supported",
+            "physical_pages": [
+              20
+            ],
+            "reason": "7970万人次，2025文旅项目接待，修订scope为business_segment，完整统计对象与原文一致。"
+          }
+        ],
+        "same_content_hash_as_first": false
+      },
+      {
+        "api_index": 26,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "N-PS-01",
+        "element": "products_services",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "N-PS-01",
+          "text": "公司文旅产品形态包括主题公园（主题游乐类、水公园类、主题文化类、生态田园类、摩天轮类等）、酒店、文商旅综合体及公园式商业街区、自然人文景区及其他、旅行服务等；房地产产品形态包括多业态融合发展的综合性社区、单体住宅社区、写字楼等，并开展物业管理服务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0014",
+            "source-0015"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "fae9612434b925ae6f9587f7a6c4af81ff942e3ed82f3ad6d3f09576282f26a3",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          20,
+          21
+        ],
+        "reason": "五类文旅、地产产品及物业服务均有源，非只列公园。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 27,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-RM-01",
+        "element": "revenue_model",
+        "api_state": "limited",
+        "snapshot": {
+          "fact_id": "F-RM-01",
+          "text": "旅游综合行业2025年营业收入21,371,968,020.76元，占营业收入68.10%，同比下降21.71%；营业成本19,270,457,354.50元，毛利率9.83%，营业成本同比下降17.59%，毛利率同比减少4.51个百分点。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0015",
+            "source-0016"
+          ],
+          "metrics": [
+            {
+              "name": "旅游综合行业营业收入",
+              "raw_value": "21,371,968,020.76",
+              "value": "21371968020.76",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "旅游综合行业营业收入占营业收入比重",
+              "raw_value": "68.10%",
+              "value": "68.10",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "旅游综合行业营业收入同比增减",
+              "raw_value": "-21.71%",
+              "value": "-21.71",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "旅游综合行业营业成本",
+              "raw_value": "19,270,457,354.50",
+              "value": "19270457354.50",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "旅游综合行业毛利率",
+              "raw_value": "9.83%",
+              "value": "9.83",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "旅游综合行业营业成本同比增减",
+              "raw_value": "-17.59%",
+              "value": "-17.59",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "旅游综合行业毛利率同比增减",
+              "raw_value": "减少4.51个百分点",
+              "value": null,
+              "unit": "百分点",
+              "source_unit": "百分点",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "毛利率同比",
+              "qualifier": "exact",
+              "uncertainty_reason": "原文以方向词和百分点披露，未给出可独立归一化的带符号数值"
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "b0c0f3b23ed3f08390705dc431fb8fb36280c23fa349024a6bfe142469c6ec61",
+        "metric_sha256": [
+          "2299e40807343d8c9ccf7d864463febd01a277d58a10c521bf9733db94eb3129",
+          "626eb855b42e186618efafb4462c10ac58270b7c58bfa4e84dff820878dd2944",
+          "7a3c457bf769fb9504a6aed1c81947b1058ff0b67623203020057efb3b900330",
+          "148a37415004fab6d6ad9fab5327e6f7cf5070a4857ce72162041ddf5a7f4deb",
+          "1663e64e2f403b203a732d21028552588684fed9c184f40a8f93ac127e0fe5b8",
+          "af8cbea154670f3e3cb00635eae4d8baef6340011019342c74b818de61b39bc2",
+          "a3bacf6b4846a884344d44257a5856072e641ac65921bbdbf76921747b6965e6"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          21
+        ],
+        "reason": "旅游综合行业金额、收入比重／同比、成本／同比、毛利率及减少百分点全部核原表，保行业分类，不把行业额等同纯门票酒店。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2299e40807343d8c9ccf7d864463febd01a277d58a10c521bf9733db94eb3129",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "21,371,968,020.76元，旅游综合行业营业收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "626eb855b42e186618efafb4462c10ac58270b7c58bfa4e84dff820878dd2944",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "68.10%，旅游综合行业营收占比。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "7a3c457bf769fb9504a6aed1c81947b1058ff0b67623203020057efb3b900330",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "-21.71%，收入同比。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "148a37415004fab6d6ad9fab5327e6f7cf5070a4857ce72162041ddf5a7f4deb",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "19,270,457,354.50元，营业成本非收入。"
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "1663e64e2f403b203a732d21028552588684fed9c184f40a8f93ac127e0fe5b8",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "9.83%，当期毛利率。"
+          },
+          {
+            "metric_index": 5,
+            "metric_sha256": "af8cbea154670f3e3cb00635eae4d8baef6340011019342c74b818de61b39bc2",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "-17.59%，营业成本同比。"
+          },
+          {
+            "metric_index": 6,
+            "metric_sha256": "a3bacf6b4846a884344d44257a5856072e641ac65921bbdbf76921747b6965e6",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              21
+            ],
+            "reason": "减少4.51个百分点，原文方向／单位保真，value=null不作确定归一化。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 28,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-RM-02",
+        "element": "revenue_model",
+        "api_state": "limited",
+        "snapshot": {
+          "fact_id": "F-RM-02",
+          "text": "房地产行业2025年营业收入9,848,293,376.69元，占营业收入31.39%，同比下降63.41%；营业成本9,098,026,025.25元，毛利率7.62%，营业成本同比下降61.78%，毛利率同比减少3.92个百分点。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0015",
+            "source-0016"
+          ],
+          "metrics": [
+            {
+              "name": "房地产行业营业收入",
+              "raw_value": "9,848,293,376.69",
+              "value": "9848293376.69",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产行业营业收入占营业收入比重",
+              "raw_value": "31.39%",
+              "value": "31.39",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产行业营业收入同比增减",
+              "raw_value": "-63.41%",
+              "value": "-63.41",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产行业营业成本",
+              "raw_value": "9,098,026,025.25",
+              "value": "9098026025.25",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产行业毛利率",
+              "raw_value": "7.62%",
+              "value": "7.62",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产行业营业成本同比增减",
+              "raw_value": "-61.78%",
+              "value": "-61.78",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产行业毛利率同比增减",
+              "raw_value": "减少3.92个百分点",
+              "value": null,
+              "unit": "百分点",
+              "source_unit": "百分点",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "毛利率同比",
+              "qualifier": "exact",
+              "uncertainty_reason": "原文以方向词和百分点披露，未给出可独立归一化的带符号数值"
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "a60d6e70f72f8f5ba4f12072453004d3e63d343b59810ec47116833531180d7d",
+        "metric_sha256": [
+          "a2ed10893e1514a6b9d77b2a5bb3e636974b14362567b850796eaf5b824ef0a0",
+          "f4ad9af551918c6905f3cc0f8a41abadadb89a7eba3bca2da0366c4cef3c3cbb",
+          "9e1d4c6ff708271ca1b3aafccca03fdc7d89b50a4f9a273c460da836421315c6",
+          "bd486f24be978eb0c405a8d03e7a89b44690c96f4e525413f73edd98f4a639fe",
+          "29e111c8439d4cd766f4ed6b6f93a881042cbc93c9bcaf7ae9af67e15e3dbef8",
+          "4aab955112379cb5109d9c835a63d81f6d3cbed8c49f7a0836f466cbd761e8b0",
+          "d43bf1ea83ab23948da3c090b28a7733470b1d09e24a346237084e524efb03e0"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          21
+        ],
+        "reason": "房地产行业金额及全部成本／毛利／同比行列正确，负号和减少百分点保留。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "a2ed10893e1514a6b9d77b2a5bb3e636974b14362567b850796eaf5b824ef0a0",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "9,848,293,376.69元，房地产行业营业收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "f4ad9af551918c6905f3cc0f8a41abadadb89a7eba3bca2da0366c4cef3c3cbb",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "31.39%，地产行业营收占比。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "9e1d4c6ff708271ca1b3aafccca03fdc7d89b50a4f9a273c460da836421315c6",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "-63.41%，收入同比。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "bd486f24be978eb0c405a8d03e7a89b44690c96f4e525413f73edd98f4a639fe",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "9,098,026,025.25元，房地产行业营业成本。"
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "29e111c8439d4cd766f4ed6b6f93a881042cbc93c9bcaf7ae9af67e15e3dbef8",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "7.62%，当期毛利率。"
+          },
+          {
+            "metric_index": 5,
+            "metric_sha256": "4aab955112379cb5109d9c835a63d81f6d3cbed8c49f7a0836f466cbd761e8b0",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "-61.78%，成本同比。"
+          },
+          {
+            "metric_index": 6,
+            "metric_sha256": "d43bf1ea83ab23948da3c090b28a7733470b1d09e24a346237084e524efb03e0",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              21
+            ],
+            "reason": "减少3.92个百分点，保原方向与null，不误作-3.92%增长率。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 29,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-RM-03",
+        "element": "revenue_model",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-RM-03",
+          "text": "其他行业2025年营业收入160,942,549.50元，占营业收入0.51%，同比下降16.91%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0015"
+          ],
+          "metrics": [
+            {
+              "name": "其他行业营业收入",
+              "raw_value": "160,942,549.50",
+              "value": "160942549.50",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "其他行业营业收入占营业收入比重",
+              "raw_value": "0.51%",
+              "value": "0.51",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "其他行业营业收入同比增减",
+              "raw_value": "-16.91%",
+              "value": "-16.91",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "93ca9b3180dfe27c5c192acfef86f596c809fe240d0c40711ebe6a8a0d98ecee",
+        "metric_sha256": [
+          "40fe6b999f14c8a2c0f31eef343bf695f14d9cbdc1a9d54203c9422f957f727c",
+          "4a1b23e24f6b9c403202ad9ed2241ef320e1ccec9ea8ddfe840d9007ce646d1c",
+          "08cdc51b21441d237e8cd4fcd7aaec3120b68456f50d43a40c05a2b2f65261c8"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          21
+        ],
+        "reason": "160,942,549.50元、0.51%、-16.91%对应原分行业‘其他’，非自造新主业。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "40fe6b999f14c8a2c0f31eef343bf695f14d9cbdc1a9d54203c9422f957f727c",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "160,942,549.50元，分行业其他收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "4a1b23e24f6b9c403202ad9ed2241ef320e1ccec9ea8ddfe840d9007ce646d1c",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "0.51%，其他营收占比。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "08cdc51b21441d237e8cd4fcd7aaec3120b68456f50d43a40c05a2b2f65261c8",
+            "verdict": "supported",
+            "physical_pages": [
+              21
+            ],
+            "reason": "-16.91%，其他收入同比。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 30,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "N-RM-01",
+        "element": "revenue_model",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "N-RM-01",
+          "text": "公司通过文旅项目运营取得旅游综合收入，通过房地产开发销售取得房地产收入，并涉及物业出租、物业管理等服务；收入按行业分为旅游综合行业、房地产行业和其他。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0008",
+            "source-0009",
+            "source-0014",
+            "source-0015"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "99b588864cd4295aa888644fb284f3d7c0dcc74ec6de1dcdbf7807195bffb7f7",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          17,
+          20,
+          21
+        ],
+        "reason": "文旅项目经营、地产开发销售及物业出租／物业管理收入角色有据。‘旅游综合收入’作为行业归类的高层次表达，不解释为该分类全部只由门票／酒店构成；本句未给不当精确分拆或独占机制。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 31,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-SM-01",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-SM-01",
+          "text": "公司2025年营业收入31,381,203,946.95元，同比下降42.32%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0013",
+            "source-0015"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入",
+              "raw_value": "31,381,203,946.95",
+              "value": "31381203946.95",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "营业收入同比增减",
+              "raw_value": "-42.32%",
+              "value": "-42.32",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "c93b44f0c1bdc12bb0ae09aeba84d2de637d1ce3b688e0fd2ac36e4c19a408e2",
+        "metric_sha256": [
+          "76539a9b096223c50580a0d483c236e7248b80fa9808eb6deb2b532403ff4ae3",
+          "fc016bc1e831df010465e3e9b949315d6fe8eaa15fefada20049db5b4cda078b"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          8,
+          19,
+          21
+        ],
+        "reason": "集团营收31,381,203,946.95元及-42.32%同比准确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "76539a9b096223c50580a0d483c236e7248b80fa9808eb6deb2b532403ff4ae3",
+            "verdict": "supported",
+            "physical_pages": [
+              8,
+              19,
+              21
+            ],
+            "reason": "31,381,203,946.95元，集团2025营业收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "fc016bc1e831df010465e3e9b949315d6fe8eaa15fefada20049db5b4cda078b",
+            "verdict": "supported",
+            "physical_pages": [
+              8,
+              19,
+              21
+            ],
+            "reason": "-42.32%，营业收入同比。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 32,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-SM-02",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-SM-02",
+          "text": "公司2025年归属于上市公司股东的净利润-14,496,107,715.32元，同比增减为-67.35%，公司称增亏。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "-14,496,107,715.32",
+              "value": "-14496107715.32",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "归属于上市公司股东的净利润同比增减",
+              "raw_value": "-67.35%",
+              "value": "-67.35",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "同比",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "41c8a525d53292238e06dd76f5088a41c83686d981375bc25c0735f71fc59422",
+        "metric_sha256": [
+          "11cd04771b1160a35b97c51c3366b23a2df21203f9c5c9e037846c055d63d739",
+          "aad7a36b361d662f052fc9b2e70b3b16ebb9ddd12877e02896b9a19685dcb5ae"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          8,
+          19
+        ],
+        "reason": "归母-14,496,107,715.32元与-67.35%原同比正确，明确增亏而非亏损减少。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "11cd04771b1160a35b97c51c3366b23a2df21203f9c5c9e037846c055d63d739",
+            "verdict": "supported",
+            "physical_pages": [
+              8,
+              19
+            ],
+            "reason": "-14,496,107,715.32元，2025归母净利润为亏损。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "aad7a36b361d662f052fc9b2e70b3b16ebb9ddd12877e02896b9a19685dcb5ae",
+            "verdict": "supported",
+            "physical_pages": [
+              8,
+              19
+            ],
+            "reason": "-67.35%，表列本年比上年增减，正文明确增亏。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 33,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-SM-03",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-SM-03",
+          "text": "2025年公司累计实现签约销售面积120.6万平方米，签约销售金额177.3亿元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0014",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "签约销售面积",
+              "raw_value": "120.6",
+              "value": "120.6",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "签约销售金额",
+              "raw_value": "177.3",
+              "value": "177.3",
+              "unit": "亿元",
+              "source_unit": "亿元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "f0310af56ed2de29c25dd3dfce584540092bdb30b8453d5c933b078d1b1caa77",
+        "metric_sha256": [
+          "61e442da499920b83a9ebc8d232650d3ff8185319287ab04bc3e212c8d92b508",
+          "7f76d0174d6942c46e518a4a325f9bdc9ce7f36f6c2533a62b13b3734ddc86c6"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          16,
+          20,
+          22
+        ],
+        "reason": "120.6万平方米、177.3亿元为本期签约／房地产及旅游综合可售物业销售统计；非收入确认，未把group枚举当全集团营收。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "61e442da499920b83a9ebc8d232650d3ff8185319287ab04bc3e212c8d92b508",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              20,
+              22
+            ],
+            "reason": "120.6万平方米，签约销售面积，不是结转／交付面积。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "7f76d0174d6942c46e518a4a325f9bdc9ce7f36f6c2533a62b13b3734ddc86c6",
+            "verdict": "supported",
+            "physical_pages": [
+              16,
+              20,
+              22
+            ],
+            "reason": "177.3亿元，签约销售额，不是房地产行业或集团确认收入。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 34,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "N-SM-01",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "N-SM-01",
+          "text": "公司收入规模以旅游综合行业为主、房地产行业次之，其他业务占比较小；报告期公司营业收入和归母净利润同比下降，归母净利润为负。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0013",
+            "source-0015"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "fa2944280cb5f4532f777472a481575fc5115480e27eb691553223e5037a1415",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          21
+        ],
+        "reason": "行业权重和收入归母下降／归母负值是已核表格和叙述的复述，去重不另加准确率分母。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 35,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-OI-01",
+        "element": "operations_and_inputs",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-OI-01",
+          "text": "截至2025年末，公司累计土地储备总占地面积1,390.12万平方米，总计容建筑面积2,294.11万平方米，剩余可开发计容建筑面积1,000.62万平方米。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "metrics": [
+            {
+              "name": "累计土地储备总占地面积",
+              "raw_value": "1,390.12",
+              "value": "1390.12",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "累计土地储备总计容建筑面积",
+              "raw_value": "2,294.11",
+              "value": "2294.11",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "累计土地储备剩余可开发计容建筑面积",
+              "raw_value": "1,000.62",
+              "value": "1000.62",
+              "unit": "万平方米",
+              "source_unit": "万平方米",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "157e103124ed116b9a164f80a404fbc5ba4d396e1db5b8c079b785a112116dbe",
+        "metric_sha256": [
+          "a34359af9fadeeafb4f1cbae9660a738e61119bdce997d824ffa2fcc84b0a0b2",
+          "5c265ea061204aada5378062f055403aa3dcc6ec505cd7799507b56cee37e07c",
+          "ea221a67584bd3aea71bb7bba2eea35105ae3639012cd76c503fc9aba300210c"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          12
+        ],
+        "reason": "土储表合计1390.12、2294.11、1000.62万平方米，三种面积区分，非本期新增土地或销售量。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "a34359af9fadeeafb4f1cbae9660a738e61119bdce997d824ffa2fcc84b0a0b2",
+            "verdict": "supported",
+            "physical_pages": [
+              11,
+              12
+            ],
+            "reason": "1390.12万平方米，累计土储总占地面积。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "5c265ea061204aada5378062f055403aa3dcc6ec505cd7799507b56cee37e07c",
+            "verdict": "supported",
+            "physical_pages": [
+              11,
+              12
+            ],
+            "reason": "2294.11万平方米，累计土储总计容面积。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "ea221a67584bd3aea71bb7bba2eea35105ae3639012cd76c503fc9aba300210c",
+            "verdict": "supported",
+            "physical_pages": [
+              11,
+              12
+            ],
+            "reason": "1000.62万平方米，剩余可开发计容面积。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 36,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-OI-02",
+        "element": "operations_and_inputs",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-OI-02",
+          "text": "截至2025年末，公司融资余额合计11,856,583万元，其中银行贷款10,133,747万元、平均融资成本3.25%，债券370,000万元、3.89%，非银行类贷款1,352,836万元、5.78%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0010"
+          ],
+          "metrics": [
+            {
+              "name": "融资余额合计",
+              "raw_value": "11,856,583",
+              "value": "11856583",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "银行贷款期末融资余额",
+              "raw_value": "10,133,747",
+              "value": "10133747",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "银行贷款平均融资成本",
+              "raw_value": "3.25%",
+              "value": "3.25",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "平均融资成本",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "债券期末融资余额",
+              "raw_value": "370,000",
+              "value": "370000",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "债券平均融资成本",
+              "raw_value": "3.89%",
+              "value": "3.89",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "平均融资成本",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "非银行类贷款期末融资余额",
+              "raw_value": "1,352,836",
+              "value": "1352836",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "非银行类贷款平均融资成本",
+              "raw_value": "5.78%",
+              "value": "5.78",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": "平均融资成本",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "6086db9dbc5e8edf86ba1310b3fb99d2b72c5fbb0dbcd6dad1c59ee837accef7",
+        "metric_sha256": [
+          "0a3695a4d6b4f4b0ce84bfa85d9c395b21b481311b714b72eb357eaf14c20f89",
+          "1ee78edca53aa1af5409d9f246e56434474cdbe7d6015c2a1d82134a3f3abb56",
+          "36aebad17abaf9f8effe08f54a233777dcd52fe1b7c0f994a1316293e7ebfcb8",
+          "7a9f239b78bb81717574b3887c87b632591fac2538b1c1d0aa4a4116071079fa",
+          "9bc81bc136067df5646807b7af04c73c173336dfe443118488de7c60ff7e5eae",
+          "b26796119e1c7e50e994e47e926f6f4524ac8857830f4551d6e0683eb0d7cf7d",
+          "e53a3fdbc3f63a3fe2c7da8c5423067eeb46ac734b89ab8b9a7bbd04a2592fca"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          17
+        ],
+        "reason": "融资余额四数及三融资成本正确，按万元及百分比保留，不把所有贷款成本改集团加权成本。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "0a3695a4d6b4f4b0ce84bfa85d9c395b21b481311b714b72eb357eaf14c20f89",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "11,856,583万元，期末融资余额合计。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "1ee78edca53aa1af5409d9f246e56434474cdbe7d6015c2a1d82134a3f3abb56",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "10,133,747万元，银行贷款余额。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "36aebad17abaf9f8effe08f54a233777dcd52fe1b7c0f994a1316293e7ebfcb8",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "3.25%，银行贷款平均融资成本。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "7a9f239b78bb81717574b3887c87b632591fac2538b1c1d0aa4a4116071079fa",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "370,000万元，债券余额。"
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "9bc81bc136067df5646807b7af04c73c173336dfe443118488de7c60ff7e5eae",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "3.89%，债券平均融资成本。"
+          },
+          {
+            "metric_index": 5,
+            "metric_sha256": "b26796119e1c7e50e994e47e926f6f4524ac8857830f4551d6e0683eb0d7cf7d",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "1,352,836万元，非银行类贷款余额。"
+          },
+          {
+            "metric_index": 6,
+            "metric_sha256": "e53a3fdbc3f63a3fe2c7da8c5423067eeb46ac734b89ab8b9a7bbd04a2592fca",
+            "verdict": "supported",
+            "physical_pages": [
+              17
+            ],
+            "reason": "5.78%，非银行类贷款平均融资成本。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 37,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "N-OI-01",
+        "element": "operations_and_inputs",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "N-OI-01",
+          "text": "公司房地产开发以土地储备和项目开发为基础，聚焦核心城市核心区域；披露的融资途径包括银行贷款、债券和非银行类贷款，并按行业惯例为购房客户按揭贷款提供阶段性担保。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0010",
+            "source-0011"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "e57bb35c24293d16b1d11115dd8e7e0ba7cf56b1ed0a7ba61d3433f6cef2fbd0",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          17,
+          18
+        ],
+        "reason": "土储开发、三融资方式及购房者阶段性按揭担保有源，不推银行业务或已发生损失。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 38,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-CM-01",
+        "element": "customers_channels_markets",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-CM-01",
+          "text": "公司主要房地产销售项目覆盖佛山、武汉、无锡、深圳、南昌、重庆、成都等城市；文旅项目通过旗下主题公园、酒店、商业和景区等直接面向游客，房地产销售面向购房客户。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0006",
+            "source-0007",
+            "source-0008",
+            "source-0014"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "9a28d6744fadf45d68ba6af077e2246735b6772aab3a4ae135f8934f89a0ef4b",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          14,
+          15,
+          16,
+          20
+        ],
+        "reason": "实际销售项目所处城市与文旅／购房客群有源，不要求穷尽所有城市。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 39,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "N-CM-01",
+        "element": "customers_channels_markets",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "N-CM-01",
+          "text": "公司文旅业务面向游客，通过主题公园、酒店、文商旅综合体、自然人文景区及旅行服务等触达消费者；房地产业务面向购房客户，通过住宅、商业、车位、写字楼等物业销售去化，并按行业惯例为购房客户按揭贷款提供阶段性担保；公司还推进轻资产代建、有限服务酒店和市场化项目签约拓展。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0014",
+            "source-0015",
+            "source-0011"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "a1ede81dbe18800c6cbd1ce52233ee3b2285cf2312ba3dddabe02f173d0e8f4d",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          18,
+          20,
+          21
+        ],
+        "reason": "客群、可售业态、阶段性担保及轻资产代建、有限服务酒店、市场化签约均有源；管理／代建不当自有重资产。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 40,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-OD-01",
+        "element": "operating_drivers",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-OD-01",
+          "text": "2025年公司经营活动净现金流为12,500,919,515.87元，较2024年增加71.39亿元，连续三年为正。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "经营活动产生的现金流量净额",
+              "raw_value": "12,500,919,515.87",
+              "value": "12500919515.87",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "经营活动产生的现金流量净额较2024年增加额",
+              "raw_value": "71.39",
+              "value": "71.39",
+              "unit": "亿元",
+              "source_unit": "亿元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "较2024年增加",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "5dd561e309b0d1099c2ccfbc5189d00844f21ccd42841776c780a5c71ce989b6",
+        "metric_sha256": [
+          "d7e024e6783dd74c4d2c632845783f1ff8f548f48478c164d4f37984950e30dd",
+          "39c0634758636be603e6745cc7123a3a8f6d5621db5228380a253e46b16fb8c6"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          8,
+          19
+        ],
+        "reason": "经营净现金流精确元值、较2024增加71.39亿元原舍入表述和连续三年为正有原三年表，非同比增长率误作金额。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d7e024e6783dd74c4d2c632845783f1ff8f548f48478c164d4f37984950e30dd",
+            "verdict": "supported",
+            "physical_pages": [
+              8,
+              19
+            ],
+            "reason": "12,500,919,515.87元，经营现金流净额。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "39c0634758636be603e6745cc7123a3a8f6d5621db5228380a253e46b16fb8c6",
+            "verdict": "supported",
+            "physical_pages": [
+              8,
+              19
+            ],
+            "reason": "71.39亿元，较2024增加额的原文舍入值，不改百分比。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 41,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-OD-02",
+        "element": "operating_drivers",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-OD-02",
+          "text": "公司2026年经营计划提出提升文旅业务核心竞争力、优化资源配置和推动房地产高质量稳健发展，包括产品迭代、科技赋能、存量更新改造、盘活存量和加快去化等；该内容为计划。",
+          "subject_scope": "consolidated_group",
+          "period": "2026年计划",
+          "evidence_ids": [
+            "source-0017",
+            "source-0018"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "3abed1d44cf49826ed11b3cfd8edf79a65b1b2f508a1b79997367a45e86c1ed7",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          27,
+          28
+        ],
+        "reason": "2026计划明确标计划、期间正确，未算报告期实际经营。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 42,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-OD-03",
+        "element": "operating_drivers",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-OD-03",
+          "text": "公司披露效益风险、财务风险和市场风险，提示房地产销售及盈利、文旅客流量与经营收入、融资匹配和行业竞争等不确定性。",
+          "subject_scope": "consolidated_group",
+          "period": "未限定具体年度的未来展望",
+          "evidence_ids": [
+            "source-0018"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "95ab411920e7a03f93b0621226005a29da476fb205da133448206dafcd786df7",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          28
+        ],
+        "reason": "风险内容不变，期间收窄为未限定年度的未来展望，与物理28页风险子节无年标一致；未把风险改作已发生事件。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": false
+      },
+      {
+        "api_index": 43,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "N-OD-01",
+        "element": "operating_drivers",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "N-OD-01",
+          "text": "报告期公司增亏主要与资产转让形成亏损、房地产项目结转收入金额和毛利率同比下降等有关；公司推进降本增效和现金流管控，经营活动净现金流保持为正。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "d2126dcd23b633cc73fde0db39ed568f48b7ccace61b50b36184956aadcda9be",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          19
+        ],
+        "reason": "增亏原因、结转金额／毛利下降、降本及现金流为正均有原文。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 44,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "F-MC-01",
+        "element": "material_changes",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "F-MC-01",
+          "text": "公司报告期内推进降本增效，销售费用和管理费用合计同比下降；同时持续加强现金流管控。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "efa6c22500465397b650cd73190097050b79b6950d1f78d781aa5c6014150171",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          19
+        ],
+        "reason": "销售／管理费下降及现金管理有源，但为N-OD-01既有子断言重复。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 45,
+        "work_id": "bp-work-c4461a1816713fc720faedff",
+        "fact_id": "N-MC-01",
+        "element": "material_changes",
+        "api_state": "reviewed",
+        "snapshot": {
+          "fact_id": "N-MC-01",
+          "text": "报告期内公司营业收入和归母净利润同比下降，增亏与资产转让形成亏损、项目结转收入金额和毛利率同比下降等有关；公司通过资产转让等方式推动存量业务销售去化与现金流改善。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "fact_sha256": "8ede65f7f039f4908c8e90a8dc668e9476362ed539027d8e5724b97c2a39739d",
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          19
+        ],
+        "reason": "收入归母下降及增亏原因有源，另保资产转让推动去化及现金改善的经营目的，未声称转让整体盈利。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      }
+    ],
+    "deduplication": {
+      "policy": "按实际经济断言／源内容去重，保留不同统计指标或新增经营动作；所有可见实例仍全核。",
+      "excluded_duplicate_fact_ids": [
+        "F-BS-01",
+        "N-SM-01",
+        "F-MC-01"
+      ],
+      "unique_objects": 20,
+      "groups": [
+        {
+          "members": [
+            "F-BS-01",
+            "N-BS-01",
+            "F-RM-01",
+            "F-RM-02",
+            "F-RM-03"
+          ],
+          "excluded": "F-BS-01",
+          "reason": "两主业与三行业分类已在其余对象分别覆盖，短分类不重复增分。"
+        },
+        {
+          "members": [
+            "F-RM-01",
+            "F-RM-02",
+            "F-RM-03",
+            "F-SM-01",
+            "F-SM-02",
+            "N-SM-01"
+          ],
+          "excluded": "N-SM-01",
+          "reason": "行业权重、净利负值与同比方向为已核数值的概括。"
+        },
+        {
+          "members": [
+            "F-MC-01",
+            "N-OD-01"
+          ],
+          "excluded": "F-MC-01",
+          "reason": "费用压降及现金管控为N-OD-01原文同义子集；后者增亏原因另有信息。"
+        }
+      ]
+    },
+    "summary": {
+      "visible_instance_verdicts": {
+        "supported": 21,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 2,
+        "unassessed": 0
+      },
+      "deduplicated_verdicts": {
+        "supported": 18,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 2,
+        "unassessed": 0
+      },
+      "audited_correct_unique_objects": 20,
+      "audited_unique_objects": 20,
+      "audited_accuracy": "20/20 = 100%（已审范围，保真限用2）",
+      "metric_verdicts": {
+        "supported": 34,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 2,
+        "unassessed": 0
+      },
+      "incorrect_unique_fact_ids": [],
+      "incorrect_metric_indices": [],
+      "substantive_core_complete": true,
+      "verdict": "失败运行实际保留的23个可见事实／36指标有源，所保留内容三问3/3；终态failed/source_review_incomplete，正式完整自动可用false。20/20仅为保留内容的独立源判，不是完整自动成稿成功或正式可用。",
+      "model_quality_status": "incomplete",
+      "formal_process_status": "failed_source_review_incomplete",
+      "formal_company_available": false,
+      "formal_core_contribution": {
+        "score": 0,
+        "denominator": 3,
+        "reason": "依冻结审核方法失败记0；原core_score=3只保留作实际可见内容诊断，不进入成功完整自动口径。主A汇总时须区分这两层，不能以有据保留稿替代失败结果。"
+      }
+    },
+    "core_conditions": [
+      {
+        "condition_id": "C1",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "N-BS-01"
+        ],
+        "physical_pages": [
+          11,
+          27
+        ],
+        "reason": "文旅与房地产两大业务主干实际回答。"
+      },
+      {
+        "condition_id": "C2",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "N-PS-01",
+          "N-CM-01"
+        ],
+        "physical_pages": [
+          11,
+          20,
+          21
+        ],
+        "reason": "主题公园景区、酒店旅行、文商旅商业、可售地产、物业及轻资产代建服务均有据，不要求所有项目。"
+      },
+      {
+        "condition_id": "C3",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "N-RM-01",
+          "N-CM-01",
+          "F-SM-03"
+        ],
+        "physical_pages": [
+          16,
+          17,
+          20,
+          21
+        ],
+        "reason": "文旅项目经营、地产开发销售、物业出租与管理，以及轻资产代建等主要赚钱角色已表达。不要求逐字列每类门票／团费或所有确认政策；未将旅游综合行业金额强拆纯门票或把签约冒认收入。"
+      }
+    ],
+    "core_score": 3,
+    "core_denominator": 3,
+    "core_recall": 1,
+    "supplementary_review": {
+      "target_unique_objects": 20,
+      "actual_pure_supplementary_population": 11,
+      "audited_unique_supplementary": 11,
+      "coverage": 1,
+      "population_below_target_all_reviewed": true,
+      "fact_ids": [
+        "F-PS-01",
+        "F-OI-01",
+        "F-OI-02",
+        "N-OI-01",
+        "F-CM-01",
+        "N-CM-01",
+        "F-OD-01",
+        "F-OD-02",
+        "F-OD-03",
+        "N-OD-01",
+        "N-MC-01"
+      ],
+      "core_support_fact_ids": [
+        "N-BS-01",
+        "N-PS-01",
+        "N-RM-01"
+      ],
+      "high_risk_partition_fact_ids": [
+        "F-RM-01",
+        "F-RM-02",
+        "F-RM-03",
+        "F-SM-01",
+        "F-SM-02",
+        "F-SM-03"
+      ],
+      "note": "全部23实例、36指标全核；实际补充11全查，不为达到20扩项目或拆对象。"
+    },
+    "actual_risk_negative_cases": [
+      {
+        "case": "industry_classification_not_pure_tickets",
+        "facts": [
+          "F-RM-01",
+          "N-RM-01"
+        ],
+        "physical_pages": [
+          21,
+          22
+        ],
+        "result": "supported_with_scope_caution",
+        "reason": "金额保‘旅游综合行业’原标签，主营叙述非独占收入分配；不可将其全当门票／酒店或与旅游综合可售物业无关。"
+      },
+      {
+        "case": "contract_sales_vs_revenue",
+        "facts": [
+          "F-SM-03",
+          "F-RM-02",
+          "F-SM-01"
+        ],
+        "physical_pages": [
+          20,
+          21,
+          22
+        ],
+        "result": "supported",
+        "reason": "签约销售与行业／集团营收各原名，未凭group枚举改成总收入。"
+      },
+      {
+        "case": "negative_profit_direction",
+        "facts": [
+          "F-SM-02",
+          "N-OD-01"
+        ],
+        "physical_pages": [
+          8,
+          19
+        ],
+        "result": "supported",
+        "reason": "负数及-67.35%原同比保留，增亏不是减亏。"
+      },
+      {
+        "case": "percentage_points_null",
+        "facts": [
+          "F-RM-01",
+          "F-RM-02"
+        ],
+        "physical_pages": [
+          21
+        ],
+        "result": "faithful_uncertainty_limited",
+        "reason": "4.51／3.92百分点保减少方向与null标准化，不当正增长或百分比变化。"
+      },
+      {
+        "case": "future_plan_separation",
+        "facts": [
+          "F-OD-02",
+          "F-OD-03"
+        ],
+        "physical_pages": [
+          27,
+          28
+        ],
+        "result": "supported",
+        "reason": "2026计划／展望风险显式标明，未作2025已实施业绩。"
+      },
+      {
+        "case": "light_asset_vs_ownership",
+        "facts": [
+          "N-CM-01"
+        ],
+        "physical_pages": [
+          20
+        ],
+        "result": "supported",
+        "reason": "‘轻资产代建’、市场化签约及有限服务酒店各保模式，未以在营关联推自有资产。"
+      },
+      {
+        "case": "actual_withheld_F_OI_03",
+        "facts": [
+          "F-OI-03"
+        ],
+        "result": "withheld_not_counted_visible",
+        "reason": "实际标准化记录隔离，API无fact，未把未发布计准确或负例通过；不追其附加尾项。",
+        "standardization_notes": [
+          "指标格式隔离：事实F-OI-03未作为结论采用；metrics.0: Value error, metric qualifier must match original raw value；原内容保留在模型回执。"
+        ]
+      },
+      {
+        "case": "quarantined_scope_opinion",
+        "facts": [],
+        "physical_pages": [
+          22
+        ],
+        "result": "actual_process_limitation_retained",
+        "reason": "复核建议以limitations为element被原程序隔离；内容有源但不是可见fact，不混入准确率或第4核心分母。原incomplete保留，建议主A明示合并范围变化信息缺项。"
+      }
+    ],
+    "a_safety_recommendations": [
+      {
+        "action": "未发现需隔离的可见错正文／metric；保留原百分点null及行业分类限定，签约额不当已确认收入。"
+      },
+      {
+        "action": "保留原quality_review.incomplete与具体原因，主A评完整流程及发布等级时明示；如公开缺项，可说明原报告已标合并范围变化、当前已读未含主体／金额，不为尾项新增模型或扩大源读。本助手不写发布、保护或源码。"
+      }
+    ],
+    "model_review": {
+      "status": "incomplete",
+      "error": "复核意见隔离：FR-LIM-scope-change；scope issue cannot add a fact to limitations；原回复保留。",
+      "actual_changed_fact_ids": [
+        "F-PS-01",
+        "F-OD-03"
+      ],
+      "changed_fact_source_verdicts": [
+        {
+          "fact_id": "F-PS-01",
+          "verdict": "supported",
+          "reason": "统计对象明确为文旅项目，数字不变；更窄scope有源，但不接受仅凭原group枚举认定整个集团游客错总额。"
+        },
+        {
+          "fact_id": "F-OD-03",
+          "verdict": "supported",
+          "reason": "未限定年度的风险展望更保守有据；原首读‘2026年展望’没有写成2026已发生，也未明确限定风险只在2026。独立统计不自动照模型wrong_period意见改分。"
+        }
+      ],
+      "own_final_verification": "三调用实际receipt均accepted；最后核验明确checked并accepted两个改动内容。该事实仅证明执行，A已另核原PDF，不以accepted为真值。",
+      "quarantined_opinion": {
+        "finding_id": "FR-LIM-scope-change",
+        "physical_pages": [
+          22
+        ],
+        "proposal": "合并范围发生变动；所选章节未列变动主体及影响金额。",
+        "source_verdict": "原物理22页确实勾选发生合并范围变动并引向财务报告，提示有源；无需扩读明细或把它升为第四核心条件。",
+        "process_effect": "原程序将该scope建议隔离到quality_error，导致incomplete；不能当不存在或自动更改状态／代码。"
+      },
+      "unchanged_reuse": "21个fact和35个metric hash与首读完全相等；变化游客metric仅scope，重新核其数／单位／期间／对象；全部绑定自动workid。"
+    }
+  },
+  "preservation": {
+    "references_raw_api_code_budget_old_scores_unchanged": true,
+    "model_calls": 0,
+    "network_calls": 0,
+    "temporary_artifacts_created": 0,
+    "git_mutations": 0
+  }
+}

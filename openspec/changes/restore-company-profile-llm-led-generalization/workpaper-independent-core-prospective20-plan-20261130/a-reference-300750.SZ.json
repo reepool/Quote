@@ -1,0 +1,169 @@
+{
+  "task": "6.GF",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "300750.SZ",
+  "document_version": "c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9",
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/c1/c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9.pdf",
+  "pdf_sha256": "c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9",
+  "report": {
+    "source": "cninfo",
+    "source_announcement_id": "1225002214",
+    "published_at": "2026-03-09T16:00:00+00:00",
+    "report_period": "2025-12-31",
+    "content_hash": "c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9"
+  },
+  "source_sections_and_physical_pages": [
+    {
+      "section": "目录及第三节一主要业务、产品用途、经营模式",
+      "physical_pages": [
+        7,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "section": "第三节四主营业务分析、收入构成及产销",
+      "physical_pages": [
+        20,
+        24,
+        25,
+        26
+      ]
+    }
+  ],
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么？",
+      "expected_source_answer": "零碳新能源科技公司，研发生产销售动力电池和储能电池，并有电池材料、回收及矿产资源相关业务；不能只写汽车整车制造或单纯锂矿投资。",
+      "physical_pages": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品服务与实质主板块是什么？",
+      "expected_source_answer": "动力电池系统（电芯/模组/电箱/电池包，用于乘用车、商用车等）和储能系统（电芯/柜/集装箱/集成，表前表后含工商业数据中心）；电池材料及废旧电池回收、上游电池矿产资源也在本报告主要产品/收入结构中。细化化学体系、全部品牌及每一新兴场景可不穷尽。",
+      "physical_pages": [
+        14,
+        15,
+        24,
+        25
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "主要如何变现、承担何种经营角色？",
+      "expected_source_answer": "主要以自主研发、采购、生产后销售动力电池、储能电池、材料等产品/解决方案盈利；自建为主并有合资建厂和技术授权扩产，回收提纯合成材料及矿产资源投资建设运营形成产业链业务。不是只出售发明专利或纯贸易。收入主要动力/储能并有材料回收/矿产，原文披露权重用于主次；不要求每项数字才成立。",
+      "physical_pages": [
+        15,
+        16,
+        24,
+        25
+      ]
+    }
+  ],
+  "important_numbers": [
+    {
+      "metric": "营业收入合计",
+      "source_value": "423,701,834",
+      "source_unit": "千元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        24
+      ]
+    },
+    {
+      "metric": "动力电池系统收入",
+      "source_value": "316,506,369",
+      "source_unit": "千元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        24
+      ],
+      "qualification": "占74.70%"
+    },
+    {
+      "metric": "储能电池系统收入",
+      "source_value": "62,439,820",
+      "source_unit": "千元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        24
+      ],
+      "qualification": "占14.74%"
+    },
+    {
+      "metric": "电池材料及回收收入",
+      "source_value": "21,860,936",
+      "source_unit": "千元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        24
+      ],
+      "qualification": "占5.16%"
+    },
+    {
+      "metric": "电池矿产资源收入",
+      "source_value": "5,978,096",
+      "source_unit": "千元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        25
+      ],
+      "qualification": "占1.41%；与其他业务不同"
+    },
+    {
+      "metric": "锂电池销量",
+      "source_value": "661",
+      "source_unit": "GWh",
+      "period": "2025年度",
+      "subject": "电池系统销售统计",
+      "physical_pages": [
+        20,
+        26
+      ]
+    },
+    {
+      "metric": "锂电池产能",
+      "source_value": "772",
+      "source_unit": "GWh",
+      "period": "2025年度",
+      "subject": "电池系统产能",
+      "physical_pages": [
+        24,
+        26
+      ]
+    },
+    {
+      "metric": "锂电池产量",
+      "source_value": "748",
+      "source_unit": "GWh",
+      "period": "2025年度",
+      "subject": "电池系统产量",
+      "physical_pages": [
+        26
+      ]
+    }
+  ],
+  "qualifications": [
+    "以上收入表单位千元人民币，不凭量级直接改成元或亿元。产量/销量/产能及在建产能分开，全球市场量不当公司数量。",
+    "换电和零碳生态是原文允许保的特色，不要求全部金额/所有新项目；材料回收和矿产不是纯供应链可选项便可自动省略的主业描述。",
+    "仅核明列经营章节/原表，未核全232页。"
+  ],
+  "basis": {
+    "method": "A independently read original PDF TOC, business/operating-mode and concentrated revenue tables using pypdf; no candidate/model answers",
+    "reference_before_candidate": true,
+    "three_questions_each_one_condition": true,
+    "important_supplements_not_all_required": true
+  },
+  "reference_sent_to_model": false
+}

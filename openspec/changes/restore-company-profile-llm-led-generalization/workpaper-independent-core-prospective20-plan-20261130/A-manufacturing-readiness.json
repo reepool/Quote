@@ -1,0 +1,14 @@
+{
+  "task": "6.GF",
+  "role": "A independent source reviewer",
+  "group": "manufacturing",
+  "references": {
+    "300750.SZ": "4852b56cf6c8b918cf6b0b3957ad13ffa844f7e46f019e6ce443ea4ada19d18f",
+    "000625.SZ": "97dd8bb3fdfa1629c2781145b4c7ecff6581bef007aed972f981aa2cdad81fcf",
+    "688981.SH": "d5e6f9c5891f8642bde1e3c14d6548e259df0a5176f6bac760f3b56d2d073645",
+    "920395.BJ": "b4bcf00a2905f76a263fc6bd75125ea728dc96a67dc6238f17c190c65f1886d0",
+    "920371.BJ": "beb5e6c8e72fcfc8a2bdfb48dc1dba56e03d622f30f44a83b0657800ed0bd236"
+  },
+  "new_model_calls": 0,
+  "reference_sent_to_model": false
+}

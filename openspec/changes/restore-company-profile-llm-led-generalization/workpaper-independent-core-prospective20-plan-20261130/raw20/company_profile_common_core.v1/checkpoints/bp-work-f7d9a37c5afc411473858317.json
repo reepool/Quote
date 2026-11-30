@@ -1,0 +1,3288 @@
+{
+  "schema_version": "company_profile_scope_checkpoint.v3",
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "688981.SH",
+      "report_id": "asset_49d8a86524a8bb73888f2e57e0942300",
+      "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-26T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0023",
+          "section_path": [
+            "第三节 公司简介和主要财务指标",
+            "六、近三年主要会计数据和财务指标"
+          ],
+          "start_page": 8,
+          "end_page": 9,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0037",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "主要业务、主要产品或服务情况"
+          ],
+          "start_page": 13,
+          "end_page": 13,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0039",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "主要经营模式"
+          ],
+          "start_page": 13,
+          "end_page": 14,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0052",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "二、经营情况讨论与分析"
+          ],
+          "start_page": 15,
+          "end_page": 15,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0089",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "主营业务分析"
+          ],
+          "start_page": 25,
+          "end_page": 26,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0112",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "集成电路晶圆制造代工收入分析"
+          ],
+          "start_page": 26,
+          "end_page": 27,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0117",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "分产品情况"
+          ],
+          "start_page": 27,
+          "end_page": 27,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0121",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "A. 公司主要销售客户情况"
+          ],
+          "start_page": 27,
+          "end_page": 27,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        }
+      ],
+      "unread_or_deferred": [
+        "行业情况、核心竞争力、风险因素、资产与投资、未来展望等未单独选取：这些内容偏背景、风险或计划性信息，已选经营与收入核心章节可覆盖主要解释。",
+        "董事会报告、公司治理/环境社会、重要事项、股份与股东、财务报告及附注未选：属于治理、股东、承诺、会计政策和明细附注，超出本次公司经营与收入结构的主要阅读范围。"
+      ],
+      "selection_rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。",
+      "stop_reason": "已覆盖公司业务结构、产品服务、经营模式、收入与主要构成、客户及本期变化；剩余行业背景、风险因素、治理、承诺、股东和财务附注明细属于次要、重复或超出经营解读范围，当前选择足以回答经营与收入主问题。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F-BS-01",
+            "text": "公司业务由集成电路晶圆代工及设计服务与IP支持、光掩模制造等配套服务构成，晶圆代工是核心业务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "NF-BS-01",
+            "text": "公司是世界领先的集成电路晶圆代工企业之一，也是中国大陆集成电路制造业领导者，拥有领先的工艺制造能力、产能优势和服务配套，向全球客户提供8英寸和12英寸晶圆代工与技术服务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取按子公司或事业部列示的详细组织层级。"
+        ]
+      },
+      "products_services": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F-PS-01",
+            "text": "公司向全球客户提供8英寸和12英寸晶圆代工与技术服务，并提供设计服务与IP支持、光掩模制造等一站式配套服务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "NF-PS-01",
+            "text": "晶圆代工收入按应用分类覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车，反映公司代工产品的下游使用领域。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取具体工艺节点、产品型号及各类产品收入金额的完整明细。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F-RM-01",
+            "text": "报告期内，本集团实现主营业务收入人民币66,580.2百万元，同比增加16.6%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "主营业务收入",
+                "raw_value": "66,580.2",
+                "value": "66580.2",
+                "unit": "百万元",
+                "source_unit": "百万元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "主营业务收入同比增减",
+                "raw_value": "16.6",
+                "value": "16.6",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "F-RM-02",
+            "text": "其中，晶圆代工业务收入为人民币62,794.0百万元，同比增加17.9%。",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "晶圆代工业务收入",
+                "raw_value": "62,794.0",
+                "value": "62794.0",
+                "unit": "百万元",
+                "source_unit": "百万元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "晶圆代工业务收入同比增减",
+                "raw_value": "17.9",
+                "value": "17.9",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "NF-RM-01",
+            "text": "公司主要通过集成电路晶圆代工业务取得收入，并提供设计服务与IP支持、光掩模制造等配套服务；销售团队与客户签订订单，按订单提供晶圆代工及相关配套服务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004",
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "选定章节未提供其他主营业务收入的独立金额，仅有晶圆代工业务收入和主营业务收入总额。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F-SM-01",
+            "text": "2025年公司营业收入为67,323,192千元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入",
+                "raw_value": "67,323,192",
+                "value": "67323192",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "F-SM-02",
+            "text": "2025年公司毛利率为21.6%，净利率为10.7%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [
+              {
+                "name": "毛利率",
+                "raw_value": "21.6",
+                "value": "21.6",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "净利率",
+                "raw_value": "10.7",
+                "value": "10.7",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "F-SM-03",
+            "text": "集成电路晶圆制造代工收入按应用分类：智能手机占23.1%，电脑与平板占14.8%，消费电子占43.2%，互联与可穿戴占7.9%，工业与汽车占11.0%。",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [
+              {
+                "name": "集成电路晶圆制造代工收入占比-智能手机",
+                "raw_value": "23.1",
+                "value": "23.1",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "集成电路晶圆制造代工收入占比-电脑与平板",
+                "raw_value": "14.8",
+                "value": "14.8",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "集成电路晶圆制造代工收入占比-消费电子",
+                "raw_value": "43.2",
+                "value": "43.2",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "集成电路晶圆制造代工收入占比-互联与可穿戴",
+                "raw_value": "7.9",
+                "value": "7.9",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "集成电路晶圆制造代工收入占比-工业与汽车",
+                "raw_value": "11.0",
+                "value": "11.0",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "F-SM-04",
+            "text": "集成电路晶圆制造代工收入按尺寸分类：8英寸晶圆占22.9%，12英寸晶圆占77.1%。",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [
+              {
+                "name": "集成电路晶圆制造代工收入占比-8英寸晶圆",
+                "raw_value": "22.9",
+                "value": "22.9",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "集成电路晶圆制造代工收入占比-12英寸晶圆",
+                "raw_value": "77.1",
+                "value": "77.1",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "NF-SM-01",
+            "text": "公司按应用和晶圆尺寸披露晶圆代工收入结构，用于说明收入来源的下游领域与产品尺寸分布。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取按产品、地区、销售模式列示的收入金额明细；仅有应用和尺寸占比及公司收入规模。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F-OI-01",
+            "text": "集成电路晶圆制造代工成本构成中，直接材料3,201,141千元，直接人工690,815千元，制造费用45,558,322千元。",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "集成电路晶圆制造代工成本-直接材料",
+                "raw_value": "3,201,141",
+                "value": "3201141",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "集成电路晶圆制造代工成本-直接人工",
+                "raw_value": "690,815",
+                "value": "690815",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "集成电路晶圆制造代工成本-制造费用",
+                "raw_value": "45,558,322",
+                "value": "45558322",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "NF-OI-01",
+            "text": "公司按市场需求规划产能并按计划投产；客户按设计规则设计产品后，公司进行小批量试产，经封装测试、功能验证等环节进入风险量产，再进入批量生产。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "NF-OI-02",
+            "text": "公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技术服务等，并建立供应商准入、考核评价及能力发展机制。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取具体物料品名、供应商名称及采购金额明细；未展开全部产销量和成本尾项。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F-CC-01",
+            "text": "本报告期内，第一名和前五名客户销售额分别占年度主营业务收入的8.0%和35.8%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0012"
+            ],
+            "metrics": [
+              {
+                "name": "第一名客户销售额占年度主营业务收入比例",
+                "raw_value": "8.0",
+                "value": "8.0",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "前五名客户销售额占年度主营业务收入比例",
+                "raw_value": "35.8",
+                "value": "35.8",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "NF-CC-01",
+            "text": "公司采用多种营销方式拓展客户，与客户建立合作关系后直接沟通并制定符合其需求的解决方案；通过市场研究、拜访目标客户、与设计服务公司、IP供应商、EDA厂商、封装测试厂商、行业协会及产业促进中心合作，以及技术研讨会、专业会展、峰会、论坛和网站、口碑等渠道获取客户。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "NF-CC-02",
+            "text": "公司向全球客户提供晶圆代工与技术服务，晶圆代工收入应用覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0003",
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "选定章节未提供具体客户名称及按地区、销售模式列示的收入明细。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F-OD-01",
+            "text": "2025年归属于上市公司股东的净利润为5,040,734千元，同比增加36.3%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [
+              {
+                "name": "归属于上市公司股东的净利润",
+                "raw_value": "5,040,734",
+                "value": "5040734",
+                "unit": "千元",
+                "source_unit": "千元",
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "归属于上市公司股东的净利润同比增减",
+                "raw_value": "36.3",
+                "value": "36.3",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "F-OD-02",
+            "text": "销售晶圆的数量（折合8英寸标准逻辑）由上年的802.1万片增加20.9%至本年的969.7万片。",
+            "subject_scope": "business_segment",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [
+              {
+                "name": "销售晶圆数量（折合8英寸标准逻辑）",
+                "raw_value": "969.7",
+                "value": "969.7",
+                "unit": "万片",
+                "source_unit": "万片",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "销售晶圆数量（折合8英寸标准逻辑）",
+                "raw_value": "802.1",
+                "value": "802.1",
+                "unit": "万片",
+                "source_unit": "万片",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2024年",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "销售晶圆数量同比增减",
+                "raw_value": "20.9",
+                "value": "20.9",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "NF-OD-01",
+            "text": "公司营业收入变动主要由于本年晶圆销量增加；归属于上市公司股东的净利润和扣除非经常性损益的净利润增加主要由于晶圆销量增加、产能利用率上升及产品组合变动所致。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0002",
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取产能利用率的量化数值及产品组合变动的分项金额。"
+        ]
+      },
+      "material_changes": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F-MC-01",
+            "text": "2025年末晶圆库存量为1,596,016片，库存量比上年增加36.8%，主要由于生产备货。",
+            "subject_scope": "business_segment",
+            "period": "2025年末",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [
+              {
+                "name": "晶圆库存量",
+                "raw_value": "1,596,016",
+                "value": "1596016",
+                "unit": "片",
+                "source_unit": "片",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "晶圆库存量同比增减",
+                "raw_value": "36.8",
+                "value": "36.8",
+                "unit": "%",
+                "source_unit": "%",
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": "同比",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "NF-MC-01",
+            "text": "报告期内，公司披露晶圆代工模式的关键因素未发生重大变化。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "NF-MC-02",
+            "text": "投资活动产生的现金流量净额变动主要由于本年建造厂房和购买设备支出增加、投资支付的现金增加及处置权益性投资取得的现金减少；筹资活动产生的现金流量净额变动主要由于本年收到少数股东资本注资。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取报告期内业务重组、重大并购或产能建设项目的完整明细；投资活动变动原因未列示具体金额构成。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第三节 公司简介和主要财务指标",
+          "六、近三年主要会计数据和财务指标"
+        ],
+        "physical_pages": [
+          8
+        ],
+        "source_spans": [
+          {
+            "page": 8,
+            "start": 1006,
+            "end": 2598,
+            "quote": "六、近三年主要会计数据和财务指标\n\n     主要会计数据\n\n                                                                             单位：千元          币种：人民币\n                                                                             本期比上年\n            主要会计数据                           2025年             2024年          同期增减              2023年\n                                                                                 (%)\n 营业收入                                       67,323,192       57,795,570              16.5     45,250,425\n 利润总额                                        7,785,646        6,292,022              23.7      6,840,418\n 归属于上市公司股东的净利润                               5,040,734        3,698,665              36.3      4,822,814\n 归属于上市公司股东的扣除非经                              4,124,287        2,645,419              55.9      3,269,518\n 常性损益的净利润\n 经营活动产生的现金流量净额                              20,080,979       22,658,629            -11.4      23,047,761\n 息税折旧及摊销前利润                                 37,755,323       31,562,315              19.6     27,179,998\n (“EBITDA”)\n                                                                             本期末比上\n                                            2025年末           2024年末          年同期末增            2023年末\n                                                                               减（%）\n 归属于上市公司股东的净资产                            150,823,788       148,190,613               1.8   142,475,834\n 总资产                                      367,718,196       353,415,296               4.0   338,463,197\n\n\n\n\n\n\n\n\n                                                  8 /232"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第三节 公司简介和主要财务指标",
+          "六、近三年主要会计数据和财务指标"
+        ],
+        "physical_pages": [
+          9
+        ],
+        "source_spans": [
+          {
+            "page": 9,
+            "start": 0,
+            "end": 1466,
+            "quote": "                           中芯国际集成电路制造有限公司2025               年年度报告\n\n\n    主要财务指标\n\n          主要财务指标                       2025年         2024年       本期比上年同期                2023年\n                                                                     增减(%)\n毛利率(%)                                      21.6         18.6    增加3.0个百分点                    21.9\n净利率(%)                                      10.7          9.3    增加1.4个百分点                    14.1\n息税折旧及摊销前利润率（%）                              56.1         54.6    增加1.5个百分点                    60.1\n基本每股收益（元／股）                                 0.63         0.46                 37.0            0.61\n稀释每股收益（元／股）                                 0.63         0.46                 37.0            0.61\n扣除非经常性损益后的基本每股                              0.52         0.33                 57.6            0.41\n收益（元／股）\n加权平均净资产收益率（%）(1)                             3.4          2.5    增加0.9个百分点                     3.5\n扣除非经常性损益后的加权平均                               2.8          1.8    增加1.0个百分点                     2.4\n净资产收益率（%）(2)\n研发投入占营业收入的比例（%）                              8.2          9.4    减少1.2个百分点                    11.0\n\n附注：\n(1) 加权平均净资产收益率=归属于上市公司股东的净利润/加权平均归属于上市公司股东的净资\n    产\n(2) 扣除非经常性损益后的加权平均净资产收益率=归属于上市公司股东的扣除非经常性损益的\n    净利润/加权平均归属于上市公司股东的净资产\n\n报告期末公司前三年主要会计数据和财务指标的说明\n√适用     □不适用\n    归属于上市公司股东的净利润和归属于上市公司股东的扣除非经常性损益的净利润增加主要\n是由于晶圆销量增加、产能利用率上升及产品组合变动所致。\n\n    基本每股收益、稀释每股收益和扣除非经常性损益后的基本每股收益增加，主要是由于本年\n归属于上市公司股东的净利润增加所致。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "主要业务、主要产品或服务情况"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "source_spans": [
+          {
+            "page": 13,
+            "start": 141,
+            "end": 402,
+            "quote": "主要业务、主要产品或服务情况\n    中芯国际是世界领先的集成电路晶圆代工企业之一，也是中国大陆集成电路制造业领导者，\n拥有领先的工艺制造能力、产能优势、服务配套，向全球客户提供                             8 英寸和   12 英寸晶圆代工与技\n术服务。\n\n    除集成电路晶圆代工外，集团亦致力于打造平台式的生态服务模式，为客户提供设计服务与\nIP支持、光掩模制造等一站式配套服务，并促进集成电路产业链的上下游协同，与产业链中各环\n节的合作伙伴一同为客户提供全方位的集成电路解决方案。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "主要经营模式"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "source_spans": [
+          {
+            "page": 13,
+            "start": 431,
+            "end": 1185,
+            "quote": "主要经营模式\n\n1.盈利模式\n\n    公司主要从事基于多种技术节点和技术平台的集成电路晶圆代工业务，并提供设计服务与                                        IP\n支持、光掩模制造等配套服务。\n\n\n2.研发模式\n    公司具备完整、高效的创新机制，完善的研发流程管理制度和专业的研发团队，推进应用平\n台的研发，进一步夯实技术基础，构建技术壁垒。公司的研发流程主要包括七个阶段，即项目选\n择、可行性评估、项目立项、技术开发、技术验证、产品验证和产品投产，每个阶段均有严格的\n审批流程，从而确保研发项目的成功转化。\n\n\n3.采购模式\n    公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技\n术服务等。为提高生产效率、加强成本控制，公司建立了采购管理体系。公司拥有成熟的供应商\n管理体系与较为完善的供应链安全体系，建立了供应商准入机制、供应商考核与评价机制及供应\n商能力发展与提升机制，在与主要供应商保持长期合作关系的同时，兼顾新供应商的导入与培养，\n加强供应链的稳定与安全。\n\n4.生产模式\n    公司按市场需求规划产能，并按计划进行投产，具体如下：\n\n(1)小批量试产：客户按照公司提供的设计规则进行产品设计。设计完成后，公司根据客户的产\n   品要求进行小批量试产。\n\n(2)风险量产：小批量试产后的样品经封装测试、功能验证等环节，如符合市场要求，则进入风\n   险量产阶段。风险量产阶段主要包括产品良率提升、生产工艺能力提升、生产产能拓展等。\n\n(3)批量生产：风险量产阶段完成且上述各项交付指标达标后，进入批量生产阶段。在批量生产\n\n                                       13/ 232"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "主要经营模式"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "source_spans": [
+          {
+            "page": 14,
+            "start": 0,
+            "end": 594,
+            "quote": "                        中芯国际集成电路制造有限公司2025          年年度报告\n\n\n   阶段，销售部门与客户确认采购订单量，生产计划部门根据客户订单需求安排生产、跟踪生\n   产进度并向客户提供生产进度报告。\n\n5.营销及销售模式\n\n    公司采用多种营销方式，积极通过各种渠道拓展客户。在与客户建立合作关系后，公司与客\n户直接沟通并制定符合其需求的解决方案。\n\n    公司通过市场研究，主动联系并拜访目标客户，推介与客户匹配的工艺和服务，进而展开一\n系列的客户拓展活动。公司通过与设计服务公司、IP                       供应商、EDA     厂商、封装测试厂商、行业协\n会及各集成电路产业促进中心合作，与客户建立合作关系。公司通过主办技术研讨会等活动或参\n与半导体行业各种专业会展、峰会、论坛进行推广活动并获取客户。部分客户通过公司网站、口\n碑传播等公开渠道联系公司寻求直接合作。公司销售团队与客户签订订单，并根据订单要求提供\n集成电路晶圆代工以及相关配套服务，制造完成的产品最终将被发货至客户或其指定的下游封装、\n测试厂商。\n\n    公司结合市场供需情况、上下游发展状况、公司主营业务、主要产品、核心技术、自身发展\n阶段等因素，形成了目前的晶圆代工模式。报告期内，上述经营模式的关键因素未发生重大变化。\n\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "二、经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 697,
+            "end": 1413,
+            "quote": "二、经营情况讨论与分析\n    2025年，受美国关税政策、地缘政治及新兴市场复苏等多因素共同作用，智能手机市场稳中\n有增，个人电脑市场换机周期开启，销量增长；消费电子、智能穿戴等设备受端侧                                      AI 驱动，市场\n持续稳健扩张。产业链在地化转换继续走强，更多的晶圆代工需求回流本土。\n\n    公司各项经营业绩稳中有进、质效向好。经营业绩稳步提升，继续位居全球纯晶圆代工第二\n位置。产能建设扎实推进，总体产能利用率业界领先。工艺研发和平台建设稳步拓展，产品竞争\n力和市场影响力显著增强。开放合作成效显著，与产业链供应链上下游合作伙伴密切交流，与高\n校、科研院所共同创新人才培养模式。管理赋能凝聚合力，扎实推进数字中芯建设，坚定开放合\n作，凝聚共识、形成合力。\n\n    报告期内，本集团实现主营业务收入人民币                     66,580.2 百万元，同比增加         16.6%。其中，晶圆\n代工业务收入为人民币           62,794.0 百万元，同比增加         17.9%。\n\n\n非企业会计准则财务指标的变动情况分析及展望\n√适用    □不适用\n    本集团采用息税折旧及摊销前利润作为非企业会计准则业绩指标。报告期内，本集团息税折\n旧及摊销前利润人民币           37,755.3 百万元，同比增加         19.6%。其业绩变动情况分析详见“第三节公\n司简介和主要财务指标”之“十一、非企业会计准则财务指标情况”，业绩展望详见本节“六、\n公司关于公司未来发展的讨论与分析”。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "主营业务分析"
+        ],
+        "physical_pages": [
+          25
+        ],
+        "source_spans": [
+          {
+            "page": 25,
+            "start": 74,
+            "end": 2382,
+            "quote": "主营业务分析\n\n1.利润表及现金流量表相关科目变动分析表\n                                                                         单位：千元         币种：人民币\n 科目                                        本期数                  上年同期数               变动比例（%）\n 营业收入                                        67,323,192             57,795,570                 16.5\n 营业成本                                        52,765,123             47,051,267                 12.1\n 毛利                                          14,558,069             10,744,303                 35.5\n 销售费用                                            304,795                281,549                  8.3\n 管理费用                                         3,434,995              3,835,368                -10.4\n 研发费用                                         5,518,596              5,447,122                   1.3\n 财务费用                                           -370,874            -1,832,649               不适用\n 投资收益                                            -56,415             1,099,723               -105.1\n 营业外支出                                           540,723                 23,138             2,236.9\n 所得税费用                                           576,736                918,904               -37.2\n 经营活动产生的现金流量净额                               20,080,979             22,658,629                -11.4\n 投资活动产生的现金流量净额                              -42,138,175            -30,669,293               不适用\n 筹资活动产生的现金流量净额                               17,453,618              9,998,953                 74.6\n\n(1) 营业收入变动原因说明：主要是由于本年晶圆销量增加所致。销售晶圆的数量（折合                                                      8 英寸\n    标准逻辑）由上年的             802.1  万片增加      20.9%至本年的       969.7  万片。平均售价（销售晶圆收入除\n    以总销售晶圆数量）本年为人民币                      6,476  元，上年为人民币            6,639 元。\n\n(2) 营业成本变动原因说明：主要是由于本年晶圆销量增加、产品组合变动及折旧增加所致。\n\n(3) 毛利变动原因说明：主要是由于本年晶圆销量增加、产能利用率上升及产品组合变动所致。\n\n(4) 财务费用变动原因说明：主要是由于本年利息收入减少和利息支出增加所致。\n\n(5) 投资收益变动原因说明：主要是由于上年出售一联营企业产生收益，而本年未发生所致。\n\n(6) 营业外支出变动原因说明：主要是由于本年认列诉讼相关费用所致。\n\n(7) 所得税费用变动原因说明：主要是由于上年出售一联营企业产生所得税费用，而本年未发生\n    所致。\n\n(8) 投资活动产生的现金流量净额变动原因说明：主要是由于本年建造厂房和购买设备支出增加、\n    投资支付的现金增加及处置权益性投资取得的现金减少所致。\n\n(9) 筹资活动产生的现金流量净额变动原因说明：主要是由于本年收到少数股东资本注资所致。\n\n本期公司业务类型、利润构成或利润来源发生重大变动的详细说明\n□适用     √不适用\n\n2.收入和成本分析\n√适用     □不适用\n    收入和成本情况请参阅下方表格。\n\n\n\n\n                                               25 /232"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "主营业务分析"
+        ],
+        "physical_pages": [
+          26
+        ],
+        "source_spans": [
+          {
+            "page": 26,
+            "start": 0,
+            "end": 239,
+            "quote": "                              中芯国际集成电路制造有限公司2025                 年年度报告\n\n\n(1)主营业务分行业、分产品、分地区、分销售模式情况\n\n                                                                           单位：千元          币种：人民币\n                                         "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "集成电路晶圆制造代工收入分析"
+        ],
+        "physical_pages": [
+          26
+        ],
+        "source_spans": [
+          {
+            "page": 26,
+            "start": 2515,
+            "end": 3963,
+            "quote": "集成电路晶圆制造代工收入分析\n                 以应用分类                                   本报告期                          上年同期\n智能手机                                                                 23.1%                         27.8%\n电脑与平板                                                                14.8%                         16.6%\n消费电子                                                                 43.2%                         37.8%\n互联与可穿戴                                                                7.9%                         10.0%\n工业与汽车                                                                11.0%                          7.8%\n                 以尺寸分类                                  本报告期                          上年同期\n8英寸晶圆                                                                22.9%                         22.7%\n12 英寸晶圆                                                              77.1%                         77.3%\n\n(2)产销量情况分析表\n√适用      □不适用\n                                                                    生产量比         销售量比          库存量比\n主要产品          单位        生产量            销售量            库存量           上年增减         上年增减          上年增减\n                                                                     （%）           （%）           （%）\n晶圆           片        10,126,337      9,696,824      1,596,016           19.7          20.9         36.8\n\n产销量情况说明：库存量增长的原因主要是生产备货。\n                                                 26 /232"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "集成电路晶圆制造代工收入分析"
+        ],
+        "physical_pages": [
+          27
+        ],
+        "source_spans": [
+          {
+            "page": 27,
+            "start": 0,
+            "end": 248,
+            "quote": "                           中芯国际集成电路制造有限公司2025               年年度报告\n\n\n(3)重大采购合同、重大销售合同的履行情况\n\n□适用     √不适用\n\n(4)成本分析表\n                                                                      单位：千元         币种：人民币\n                                           "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "分产品情况"
+        ],
+        "physical_pages": [
+          27
+        ],
+        "source_spans": [
+          {
+            "page": 27,
+            "start": 673,
+            "end": 1469,
+            "quote": "分产品情况\n                 成本构成                          本期占总          上年同期         上年同期        本期金额较\n   分产品              项目          本期金额           成本比例            金额         占总成本        上年同期变\n                                                  (%)                      比例(%)       动比例(%)\n集成电路晶圆           直接材料             3,201,141          6.2     2,867,481          6.2          11.6\n制造代工\n集成电路晶圆           直接人工               690,815          1.3       733,524          1.6          -5.8\n制造代工\n集成电路晶圆           制造费用           45,558,322          87.6    39,752,816         85.6          14.6\n制造代工\n其他主营业务           生产成本             2,574,794          4.9     3,103,318          6.6         -17.0\n\n\n\n(5)报告期主要子公司股权变动导致合并范围变化\n□适用     √不适用\n\n(6)公司报告期内业务、产品或服务发生重大变化或调整有关情况\n□适用     √不适用\n\n(7)主要销售客户及主要供应商情况\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0012",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "A. 公司主要销售客户情况"
+        ],
+        "physical_pages": [
+          27
+        ],
+        "source_spans": [
+          {
+            "page": 27,
+            "start": 1469,
+            "end": 1776,
+            "quote": "A. 公司主要销售客户情况\n√适用     □不适用\n    本报告期内，第一名和前五名客户销售额分别占年度主营业务收入的                                         8.0%和   35.8%；其中前\n五名客户交易中无关联方销售。\n\n    据本公司所知悉，于             2025 年，本公司董事或其他股东（就董事所知拥有本公司已发行股本\n5%或以上者）或其各自联系人未拥有本集团五大客户的任何权益。\n\n报告期内公司贸易业务收入占营业收入比例超过                            10%的贸易业务前五名销售客户\n□适用     √不适用\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "本工作底稿仅依据指定年报章节编制，未覆盖未选入的行业、风险、治理、股东及财务附注明细。",
+      "来源中部分表格未显示完整数据，未据此推算或补列缺失金额。"
+    ],
+    "supply_chain": {
+      "position": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F-SC-P-01",
+            "text": "公司处于集成电路晶圆制造代工环节，按客户设计需求组织小批量试产、风险量产和批量生产，并提供晶圆代工及相关配套服务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004",
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取按工厂列示的产能或产量明细。"
+        ]
+      },
+      "upstream_inputs": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F-SC-U-01",
+            "text": "公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技术服务等。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取具体原材料品名、供应商名称或采购金额明细。"
+        ]
+      },
+      "downstream_customers": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "F-SC-D-01",
+            "text": "制造完成的产品最终发货至客户或其指定的下游封装、测试厂商；晶圆代工收入应用覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年",
+            "evidence_ids": [
+              "source-0005",
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取具体客户名称或按客户列示的收入明细。"
+        ]
+      }
+    },
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+      "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+      "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-f7d9a37c5afc411473858317:workpaper:sections",
+        "request_hash": "ffd698e0610cc08d96c561e32db1212025b7533ed2e09a722e67b641a1705145",
+        "response_hash": "09b99861f51d7c93ad9e20deb24196f19ebf0a12c4605cea240ed7078d742610",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 24330,
+          "output_tokens": 7883,
+          "total_tokens": 32213
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 868,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0085",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0100",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0116",
+          "section-0117",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0129",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0138",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0224",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0231",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0271",
+          "section-0275",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0351",
+          "section-0352",
+          "section-0356",
+          "section-0357",
+          "section-0361",
+          "section-0362",
+          "section-0366",
+          "section-0367",
+          "section-0370",
+          "section-0371",
+          "section-0374",
+          "section-0375",
+          "section-0378",
+          "section-0379",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0503",
+          "section-0505",
+          "section-0507",
+          "section-0509",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0526",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0568",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0581",
+          "section-0582",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0603",
+          "section-0604",
+          "section-0605",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0609",
+          "section-0610",
+          "section-0611",
+          "section-0612",
+          "section-0613",
+          "section-0614",
+          "section-0615",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0619",
+          "section-0620",
+          "section-0621",
+          "section-0622",
+          "section-0623",
+          "section-0624",
+          "section-0625",
+          "section-0626",
+          "section-0627",
+          "section-0628",
+          "section-0629",
+          "section-0630",
+          "section-0631",
+          "section-0632",
+          "section-0633",
+          "section-0634",
+          "section-0635",
+          "section-0636",
+          "section-0637",
+          "section-0638",
+          "section-0639",
+          "section-0640",
+          "section-0641",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0653",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0657",
+          "section-0658",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0662",
+          "section-0663",
+          "section-0664",
+          "section-0665",
+          "section-0666",
+          "section-0667",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0671",
+          "section-0672",
+          "section-0673",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0701",
+          "section-0702",
+          "section-0703",
+          "section-0704",
+          "section-0705",
+          "section-0708",
+          "section-0709",
+          "section-0710",
+          "section-0711",
+          "section-0716",
+          "section-0717",
+          "section-0718",
+          "section-0719",
+          "section-0722",
+          "section-0723",
+          "section-0724",
+          "section-0725",
+          "section-0730",
+          "section-0733",
+          "section-0736",
+          "section-0737",
+          "section-0738",
+          "section-0739",
+          "section-0740",
+          "section-0741",
+          "section-0742",
+          "section-0743",
+          "section-0744",
+          "section-0745",
+          "section-0746",
+          "section-0753",
+          "section-0758",
+          "section-0760",
+          "section-0766",
+          "section-0767",
+          "section-0774",
+          "section-0777",
+          "section-0780",
+          "section-0787",
+          "section-0794",
+          "section-0802",
+          "section-0808",
+          "section-0809",
+          "section-0810",
+          "section-0811",
+          "section-0813",
+          "section-0817",
+          "section-0818",
+          "section-0820",
+          "section-0824",
+          "section-0825",
+          "section-0831",
+          "section-0832",
+          "section-0834",
+          "section-0838",
+          "section-0841",
+          "section-0842",
+          "section-0843",
+          "section-0845",
+          "section-0846",
+          "section-0847",
+          "section-0850",
+          "section-0853",
+          "section-0854",
+          "section-0855",
+          "section-0856",
+          "section-0858",
+          "section-0861",
+          "section-0862",
+          "section-0863",
+          "section-0864",
+          "section-0866",
+          "section-0869",
+          "section-0870",
+          "section-0871",
+          "section-0872",
+          "section-0877",
+          "section-0883",
+          "section-0887",
+          "section-0890",
+          "section-0892",
+          "section-0893",
+          "section-0894",
+          "section-0896",
+          "section-0899",
+          "section-0900",
+          "section-0901",
+          "section-0902",
+          "section-0904",
+          "section-0907",
+          "section-0908",
+          "section-0909",
+          "section-0910",
+          "section-0912",
+          "section-0915",
+          "section-0916",
+          "section-0917",
+          "section-0919",
+          "section-0921",
+          "section-0922",
+          "section-0923",
+          "section-0925",
+          "section-0928",
+          "section-0929",
+          "section-0930",
+          "section-0931",
+          "section-0933",
+          "section-0936",
+          "section-0937",
+          "section-0938",
+          "section-0939",
+          "section-0941",
+          "section-0944",
+          "section-0945",
+          "section-0946",
+          "section-0947",
+          "section-0951",
+          "section-0957",
+          "section-0958",
+          "section-0964",
+          "section-0968",
+          "section-0969",
+          "section-0972",
+          "section-0973",
+          "section-0974",
+          "section-0976",
+          "section-0979",
+          "section-0983",
+          "section-0987",
+          "section-0989",
+          "section-0990",
+          "section-0992",
+          "section-0993",
+          "section-0994",
+          "section-0995",
+          "section-0996",
+          "section-0998",
+          "section-0999",
+          "section-1000",
+          "section-1001",
+          "section-1006",
+          "section-1007",
+          "section-1008",
+          "section-1009",
+          "section-1010",
+          "section-1014",
+          "section-1019",
+          "section-1020",
+          "section-1021",
+          "section-1024",
+          "section-1025",
+          "section-1026",
+          "section-1027",
+          "section-1028",
+          "section-1029",
+          "section-1030",
+          "section-1033",
+          "section-1034",
+          "section-1035",
+          "section-1036",
+          "section-1037",
+          "section-1038",
+          "section-1039",
+          "section-1040",
+          "section-1041",
+          "section-1042",
+          "section-1043",
+          "section-1044",
+          "section-1050",
+          "section-1051",
+          "section-1052",
+          "section-1053",
+          "section-1054",
+          "section-1055",
+          "section-1056",
+          "section-1057",
+          "section-1058",
+          "section-1059",
+          "section-1060",
+          "section-1061",
+          "section-1062",
+          "section-1063",
+          "section-1064",
+          "section-1065",
+          "section-1068",
+          "section-1069",
+          "section-1072",
+          "section-1076",
+          "section-1079",
+          "section-1081",
+          "section-1082",
+          "section-1086",
+          "section-1087",
+          "section-1090",
+          "section-1091",
+          "section-1094",
+          "section-1098",
+          "section-1099",
+          "section-1100",
+          "section-1101",
+          "section-1102",
+          "section-1103",
+          "section-1104",
+          "section-1105",
+          "section-1106",
+          "section-1107",
+          "section-1108",
+          "section-1109",
+          "section-1110",
+          "section-1111",
+          "section-1112",
+          "section-1118",
+          "section-1121",
+          "section-1123",
+          "section-1131",
+          "section-1132",
+          "section-1133",
+          "section-1134",
+          "section-1135",
+          "section-1136",
+          "section-1137",
+          "section-1138",
+          "section-1139",
+          "section-1149",
+          "section-1151",
+          "section-1153",
+          "section-1155",
+          "section-1156",
+          "section-1157",
+          "section-1158",
+          "section-1159",
+          "section-1162",
+          "section-1166",
+          "section-1167",
+          "section-1168",
+          "section-1169",
+          "section-1172",
+          "section-1173",
+          "section-1174",
+          "section-1175",
+          "section-1176",
+          "section-1177",
+          "section-1178",
+          "section-1179",
+          "section-1180",
+          "section-1181",
+          "section-1182",
+          "section-1183",
+          "section-1184",
+          "section-1185",
+          "section-1186",
+          "section-1187",
+          "section-1188",
+          "section-1189",
+          "section-1190",
+          "section-1191",
+          "section-1192",
+          "section-1201",
+          "section-1205",
+          "section-1206",
+          "section-1207",
+          "section-1208",
+          "section-1215",
+          "section-1216",
+          "section-1217",
+          "section-1218",
+          "section-1219",
+          "section-1220",
+          "section-1221",
+          "section-1222",
+          "section-1225",
+          "section-1226",
+          "section-1227",
+          "section-1228",
+          "section-1229",
+          "section-1230",
+          "section-1231",
+          "section-1232",
+          "section-1235",
+          "section-1236",
+          "section-1239",
+          "section-1240",
+          "section-1241",
+          "section-1246",
+          "section-1247",
+          "section-1248",
+          "section-1249",
+          "section-1250",
+          "section-1251",
+          "section-1253",
+          "section-1255",
+          "section-1257"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-f7d9a37c5afc411473858317:workpaper:extract",
+        "request_hash": "f4d1fac11c819957a099856fbeef640a3e2612dca32eace42f09cad0d0549a92",
+        "response_hash": "6e110186f9b8c0d95af3bbcb8f4364b30feb8c1ef8830db38796d6ef148bb888",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 10864,
+          "output_tokens": 23767,
+          "total_tokens": 34631
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0023",
+          "section-0037",
+          "section-0039",
+          "section-0052",
+          "section-0089",
+          "section-0112",
+          "section-0117",
+          "section-0121"
+        ],
+        "physical_pages": [
+          8,
+          9,
+          13,
+          14,
+          15,
+          25,
+          26,
+          27
+        ]
+      }
+    },
+    "quality_review": null,
+    "standardization_notes": []
+  },
+  "workpaper_packet": {
+    "report": {
+      "instrument_id": "688981.SH",
+      "report_id": "asset_49d8a86524a8bb73888f2e57e0942300",
+      "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-26T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0023",
+          "section_path": [
+            "第三节 公司简介和主要财务指标",
+            "六、近三年主要会计数据和财务指标"
+          ],
+          "start_page": 8,
+          "end_page": 9,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0037",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "主要业务、主要产品或服务情况"
+          ],
+          "start_page": 13,
+          "end_page": 13,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0039",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "主要经营模式"
+          ],
+          "start_page": 13,
+          "end_page": 14,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0052",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "二、经营情况讨论与分析"
+          ],
+          "start_page": 15,
+          "end_page": 15,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0089",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "主营业务分析"
+          ],
+          "start_page": 25,
+          "end_page": 26,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0112",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "集成电路晶圆制造代工收入分析"
+          ],
+          "start_page": 26,
+          "end_page": 27,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0117",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "分产品情况"
+          ],
+          "start_page": 27,
+          "end_page": 27,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        },
+        {
+          "section_id": "section-0121",
+          "section_path": [
+            "第四节 管理层讨论与分析",
+            "A. 公司主要销售客户情况"
+          ],
+          "start_page": 27,
+          "end_page": 27,
+          "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。"
+        }
+      ],
+      "unread_or_deferred": [
+        "行业情况、核心竞争力、风险因素、资产与投资、未来展望等未单独选取：这些内容偏背景、风险或计划性信息，已选经营与收入核心章节可覆盖主要解释。",
+        "董事会报告、公司治理/环境社会、重要事项、股份与股东、财务报告及附注未选：属于治理、股东、承诺、会计政策和明细附注，超出本次公司经营与收入结构的主要阅读范围。"
+      ],
+      "selection_rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。",
+      "stop_reason": "已覆盖公司业务结构、产品服务、经营模式、收入与主要构成、客户及本期变化；剩余行业背景、风险因素、治理、承诺、股东和财务附注明细属于次要、重复或超出经营解读范围，当前选择足以回答经营与收入主问题。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第三节 公司简介和主要财务指标",
+          "六、近三年主要会计数据和财务指标"
+        ],
+        "physical_pages": [
+          8
+        ],
+        "source_spans": [
+          {
+            "page": 8,
+            "start": 1006,
+            "end": 2598,
+            "quote": "六、近三年主要会计数据和财务指标\n\n     主要会计数据\n\n                                                                             单位：千元          币种：人民币\n                                                                             本期比上年\n            主要会计数据                           2025年             2024年          同期增减              2023年\n                                                                                 (%)\n 营业收入                                       67,323,192       57,795,570              16.5     45,250,425\n 利润总额                                        7,785,646        6,292,022              23.7      6,840,418\n 归属于上市公司股东的净利润                               5,040,734        3,698,665              36.3      4,822,814\n 归属于上市公司股东的扣除非经                              4,124,287        2,645,419              55.9      3,269,518\n 常性损益的净利润\n 经营活动产生的现金流量净额                              20,080,979       22,658,629            -11.4      23,047,761\n 息税折旧及摊销前利润                                 37,755,323       31,562,315              19.6     27,179,998\n (“EBITDA”)\n                                                                             本期末比上\n                                            2025年末           2024年末          年同期末增            2023年末\n                                                                               减（%）\n 归属于上市公司股东的净资产                            150,823,788       148,190,613               1.8   142,475,834\n 总资产                                      367,718,196       353,415,296               4.0   338,463,197\n\n\n\n\n\n\n\n\n                                                  8 /232"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第三节 公司简介和主要财务指标",
+          "六、近三年主要会计数据和财务指标"
+        ],
+        "physical_pages": [
+          9
+        ],
+        "source_spans": [
+          {
+            "page": 9,
+            "start": 0,
+            "end": 1466,
+            "quote": "                           中芯国际集成电路制造有限公司2025               年年度报告\n\n\n    主要财务指标\n\n          主要财务指标                       2025年         2024年       本期比上年同期                2023年\n                                                                     增减(%)\n毛利率(%)                                      21.6         18.6    增加3.0个百分点                    21.9\n净利率(%)                                      10.7          9.3    增加1.4个百分点                    14.1\n息税折旧及摊销前利润率（%）                              56.1         54.6    增加1.5个百分点                    60.1\n基本每股收益（元／股）                                 0.63         0.46                 37.0            0.61\n稀释每股收益（元／股）                                 0.63         0.46                 37.0            0.61\n扣除非经常性损益后的基本每股                              0.52         0.33                 57.6            0.41\n收益（元／股）\n加权平均净资产收益率（%）(1)                             3.4          2.5    增加0.9个百分点                     3.5\n扣除非经常性损益后的加权平均                               2.8          1.8    增加1.0个百分点                     2.4\n净资产收益率（%）(2)\n研发投入占营业收入的比例（%）                              8.2          9.4    减少1.2个百分点                    11.0\n\n附注：\n(1) 加权平均净资产收益率=归属于上市公司股东的净利润/加权平均归属于上市公司股东的净资\n    产\n(2) 扣除非经常性损益后的加权平均净资产收益率=归属于上市公司股东的扣除非经常性损益的\n    净利润/加权平均归属于上市公司股东的净资产\n\n报告期末公司前三年主要会计数据和财务指标的说明\n√适用     □不适用\n    归属于上市公司股东的净利润和归属于上市公司股东的扣除非经常性损益的净利润增加主要\n是由于晶圆销量增加、产能利用率上升及产品组合变动所致。\n\n    基本每股收益、稀释每股收益和扣除非经常性损益后的基本每股收益增加，主要是由于本年\n归属于上市公司股东的净利润增加所致。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "主要业务、主要产品或服务情况"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "source_spans": [
+          {
+            "page": 13,
+            "start": 141,
+            "end": 402,
+            "quote": "主要业务、主要产品或服务情况\n    中芯国际是世界领先的集成电路晶圆代工企业之一，也是中国大陆集成电路制造业领导者，\n拥有领先的工艺制造能力、产能优势、服务配套，向全球客户提供                             8 英寸和   12 英寸晶圆代工与技\n术服务。\n\n    除集成电路晶圆代工外，集团亦致力于打造平台式的生态服务模式，为客户提供设计服务与\nIP支持、光掩模制造等一站式配套服务，并促进集成电路产业链的上下游协同，与产业链中各环\n节的合作伙伴一同为客户提供全方位的集成电路解决方案。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "主要经营模式"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "source_spans": [
+          {
+            "page": 13,
+            "start": 431,
+            "end": 1185,
+            "quote": "主要经营模式\n\n1.盈利模式\n\n    公司主要从事基于多种技术节点和技术平台的集成电路晶圆代工业务，并提供设计服务与                                        IP\n支持、光掩模制造等配套服务。\n\n\n2.研发模式\n    公司具备完整、高效的创新机制，完善的研发流程管理制度和专业的研发团队，推进应用平\n台的研发，进一步夯实技术基础，构建技术壁垒。公司的研发流程主要包括七个阶段，即项目选\n择、可行性评估、项目立项、技术开发、技术验证、产品验证和产品投产，每个阶段均有严格的\n审批流程，从而确保研发项目的成功转化。\n\n\n3.采购模式\n    公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技\n术服务等。为提高生产效率、加强成本控制，公司建立了采购管理体系。公司拥有成熟的供应商\n管理体系与较为完善的供应链安全体系，建立了供应商准入机制、供应商考核与评价机制及供应\n商能力发展与提升机制，在与主要供应商保持长期合作关系的同时，兼顾新供应商的导入与培养，\n加强供应链的稳定与安全。\n\n4.生产模式\n    公司按市场需求规划产能，并按计划进行投产，具体如下：\n\n(1)小批量试产：客户按照公司提供的设计规则进行产品设计。设计完成后，公司根据客户的产\n   品要求进行小批量试产。\n\n(2)风险量产：小批量试产后的样品经封装测试、功能验证等环节，如符合市场要求，则进入风\n   险量产阶段。风险量产阶段主要包括产品良率提升、生产工艺能力提升、生产产能拓展等。\n\n(3)批量生产：风险量产阶段完成且上述各项交付指标达标后，进入批量生产阶段。在批量生产\n\n                                       13/ 232"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "主要经营模式"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "source_spans": [
+          {
+            "page": 14,
+            "start": 0,
+            "end": 594,
+            "quote": "                        中芯国际集成电路制造有限公司2025          年年度报告\n\n\n   阶段，销售部门与客户确认采购订单量，生产计划部门根据客户订单需求安排生产、跟踪生\n   产进度并向客户提供生产进度报告。\n\n5.营销及销售模式\n\n    公司采用多种营销方式，积极通过各种渠道拓展客户。在与客户建立合作关系后，公司与客\n户直接沟通并制定符合其需求的解决方案。\n\n    公司通过市场研究，主动联系并拜访目标客户，推介与客户匹配的工艺和服务，进而展开一\n系列的客户拓展活动。公司通过与设计服务公司、IP                       供应商、EDA     厂商、封装测试厂商、行业协\n会及各集成电路产业促进中心合作，与客户建立合作关系。公司通过主办技术研讨会等活动或参\n与半导体行业各种专业会展、峰会、论坛进行推广活动并获取客户。部分客户通过公司网站、口\n碑传播等公开渠道联系公司寻求直接合作。公司销售团队与客户签订订单，并根据订单要求提供\n集成电路晶圆代工以及相关配套服务，制造完成的产品最终将被发货至客户或其指定的下游封装、\n测试厂商。\n\n    公司结合市场供需情况、上下游发展状况、公司主营业务、主要产品、核心技术、自身发展\n阶段等因素，形成了目前的晶圆代工模式。报告期内，上述经营模式的关键因素未发生重大变化。\n\n    "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "二、经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 697,
+            "end": 1413,
+            "quote": "二、经营情况讨论与分析\n    2025年，受美国关税政策、地缘政治及新兴市场复苏等多因素共同作用，智能手机市场稳中\n有增，个人电脑市场换机周期开启，销量增长；消费电子、智能穿戴等设备受端侧                                      AI 驱动，市场\n持续稳健扩张。产业链在地化转换继续走强，更多的晶圆代工需求回流本土。\n\n    公司各项经营业绩稳中有进、质效向好。经营业绩稳步提升，继续位居全球纯晶圆代工第二\n位置。产能建设扎实推进，总体产能利用率业界领先。工艺研发和平台建设稳步拓展，产品竞争\n力和市场影响力显著增强。开放合作成效显著，与产业链供应链上下游合作伙伴密切交流，与高\n校、科研院所共同创新人才培养模式。管理赋能凝聚合力，扎实推进数字中芯建设，坚定开放合\n作，凝聚共识、形成合力。\n\n    报告期内，本集团实现主营业务收入人民币                     66,580.2 百万元，同比增加         16.6%。其中，晶圆\n代工业务收入为人民币           62,794.0 百万元，同比增加         17.9%。\n\n\n非企业会计准则财务指标的变动情况分析及展望\n√适用    □不适用\n    本集团采用息税折旧及摊销前利润作为非企业会计准则业绩指标。报告期内，本集团息税折\n旧及摊销前利润人民币           37,755.3 百万元，同比增加         19.6%。其业绩变动情况分析详见“第三节公\n司简介和主要财务指标”之“十一、非企业会计准则财务指标情况”，业绩展望详见本节“六、\n公司关于公司未来发展的讨论与分析”。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "主营业务分析"
+        ],
+        "physical_pages": [
+          25
+        ],
+        "source_spans": [
+          {
+            "page": 25,
+            "start": 74,
+            "end": 2382,
+            "quote": "主营业务分析\n\n1.利润表及现金流量表相关科目变动分析表\n                                                                         单位：千元         币种：人民币\n 科目                                        本期数                  上年同期数               变动比例（%）\n 营业收入                                        67,323,192             57,795,570                 16.5\n 营业成本                                        52,765,123             47,051,267                 12.1\n 毛利                                          14,558,069             10,744,303                 35.5\n 销售费用                                            304,795                281,549                  8.3\n 管理费用                                         3,434,995              3,835,368                -10.4\n 研发费用                                         5,518,596              5,447,122                   1.3\n 财务费用                                           -370,874            -1,832,649               不适用\n 投资收益                                            -56,415             1,099,723               -105.1\n 营业外支出                                           540,723                 23,138             2,236.9\n 所得税费用                                           576,736                918,904               -37.2\n 经营活动产生的现金流量净额                               20,080,979             22,658,629                -11.4\n 投资活动产生的现金流量净额                              -42,138,175            -30,669,293               不适用\n 筹资活动产生的现金流量净额                               17,453,618              9,998,953                 74.6\n\n(1) 营业收入变动原因说明：主要是由于本年晶圆销量增加所致。销售晶圆的数量（折合                                                      8 英寸\n    标准逻辑）由上年的             802.1  万片增加      20.9%至本年的       969.7  万片。平均售价（销售晶圆收入除\n    以总销售晶圆数量）本年为人民币                      6,476  元，上年为人民币            6,639 元。\n\n(2) 营业成本变动原因说明：主要是由于本年晶圆销量增加、产品组合变动及折旧增加所致。\n\n(3) 毛利变动原因说明：主要是由于本年晶圆销量增加、产能利用率上升及产品组合变动所致。\n\n(4) 财务费用变动原因说明：主要是由于本年利息收入减少和利息支出增加所致。\n\n(5) 投资收益变动原因说明：主要是由于上年出售一联营企业产生收益，而本年未发生所致。\n\n(6) 营业外支出变动原因说明：主要是由于本年认列诉讼相关费用所致。\n\n(7) 所得税费用变动原因说明：主要是由于上年出售一联营企业产生所得税费用，而本年未发生\n    所致。\n\n(8) 投资活动产生的现金流量净额变动原因说明：主要是由于本年建造厂房和购买设备支出增加、\n    投资支付的现金增加及处置权益性投资取得的现金减少所致。\n\n(9) 筹资活动产生的现金流量净额变动原因说明：主要是由于本年收到少数股东资本注资所致。\n\n本期公司业务类型、利润构成或利润来源发生重大变动的详细说明\n□适用     √不适用\n\n2.收入和成本分析\n√适用     □不适用\n    收入和成本情况请参阅下方表格。\n\n\n\n\n                                               25 /232"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "主营业务分析"
+        ],
+        "physical_pages": [
+          26
+        ],
+        "source_spans": [
+          {
+            "page": 26,
+            "start": 0,
+            "end": 239,
+            "quote": "                              中芯国际集成电路制造有限公司2025                 年年度报告\n\n\n(1)主营业务分行业、分产品、分地区、分销售模式情况\n\n                                                                           单位：千元          币种：人民币\n                                         "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "集成电路晶圆制造代工收入分析"
+        ],
+        "physical_pages": [
+          26
+        ],
+        "source_spans": [
+          {
+            "page": 26,
+            "start": 2515,
+            "end": 3963,
+            "quote": "集成电路晶圆制造代工收入分析\n                 以应用分类                                   本报告期                          上年同期\n智能手机                                                                 23.1%                         27.8%\n电脑与平板                                                                14.8%                         16.6%\n消费电子                                                                 43.2%                         37.8%\n互联与可穿戴                                                                7.9%                         10.0%\n工业与汽车                                                                11.0%                          7.8%\n                 以尺寸分类                                  本报告期                          上年同期\n8英寸晶圆                                                                22.9%                         22.7%\n12 英寸晶圆                                                              77.1%                         77.3%\n\n(2)产销量情况分析表\n√适用      □不适用\n                                                                    生产量比         销售量比          库存量比\n主要产品          单位        生产量            销售量            库存量           上年增减         上年增减          上年增减\n                                                                     （%）           （%）           （%）\n晶圆           片        10,126,337      9,696,824      1,596,016           19.7          20.9         36.8\n\n产销量情况说明：库存量增长的原因主要是生产备货。\n                                                 26 /232"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "集成电路晶圆制造代工收入分析"
+        ],
+        "physical_pages": [
+          27
+        ],
+        "source_spans": [
+          {
+            "page": 27,
+            "start": 0,
+            "end": 248,
+            "quote": "                           中芯国际集成电路制造有限公司2025               年年度报告\n\n\n(3)重大采购合同、重大销售合同的履行情况\n\n□适用     √不适用\n\n(4)成本分析表\n                                                                      单位：千元         币种：人民币\n                                           "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "分产品情况"
+        ],
+        "physical_pages": [
+          27
+        ],
+        "source_spans": [
+          {
+            "page": 27,
+            "start": 673,
+            "end": 1469,
+            "quote": "分产品情况\n                 成本构成                          本期占总          上年同期         上年同期        本期金额较\n   分产品              项目          本期金额           成本比例            金额         占总成本        上年同期变\n                                                  (%)                      比例(%)       动比例(%)\n集成电路晶圆           直接材料             3,201,141          6.2     2,867,481          6.2          11.6\n制造代工\n集成电路晶圆           直接人工               690,815          1.3       733,524          1.6          -5.8\n制造代工\n集成电路晶圆           制造费用           45,558,322          87.6    39,752,816         85.6          14.6\n制造代工\n其他主营业务           生产成本             2,574,794          4.9     3,103,318          6.6         -17.0\n\n\n\n(5)报告期主要子公司股权变动导致合并范围变化\n□适用     √不适用\n\n(6)公司报告期内业务、产品或服务发生重大变化或调整有关情况\n□适用     √不适用\n\n(7)主要销售客户及主要供应商情况\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0012",
+        "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+        "section_path": [
+          "第四节 管理层讨论与分析",
+          "A. 公司主要销售客户情况"
+        ],
+        "physical_pages": [
+          27
+        ],
+        "source_spans": [
+          {
+            "page": 27,
+            "start": 1469,
+            "end": 1776,
+            "quote": "A. 公司主要销售客户情况\n√适用     □不适用\n    本报告期内，第一名和前五名客户销售额分别占年度主营业务收入的                                         8.0%和   35.8%；其中前\n五名客户交易中无关联方销售。\n\n    据本公司所知悉，于             2025 年，本公司董事或其他股东（就董事所知拥有本公司已发行股本\n5%或以上者）或其各自联系人未拥有本集团五大客户的任何权益。\n\n报告期内公司贸易业务收入占营业收入比例超过                            10%的贸易业务前五名销售客户\n□适用     √不适用\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1",
+    "limitations": []
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-f7d9a37c5afc411473858317:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "ffd698e0610cc08d96c561e32db1212025b7533ed2e09a722e67b641a1705145",
+      "response_hash": "09b99861f51d7c93ad9e20deb24196f19ebf0a12c4605cea240ed7078d742610",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0023\",\"section-0037\",\"section-0039\",\"section-0052\",\"section-0089\",\"section-0112\",\"section-0117\",\"section-0121\"],\"rationale\":\"选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。\",\"stop_reason\":\"已覆盖公司业务结构、产品服务、经营模式、收入与主要构成、客户及本期变化；剩余行业背景、风险因素、治理、承诺、股东和财务附注明细属于次要、重复或超出经营解读范围，当前选择足以回答经营与收入主问题。\",\"deferred\":[\"行业情况、核心竞争力、风险因素、资产与投资、未来展望等未单独选取：这些内容偏背景、风险或计划性信息，已选经营与收入核心章节可覆盖主要解释。\",\"董事会报告、公司治理/环境社会、重要事项、股份与股东、财务报告及附注未选：属于治理、股东、承诺、会计政策和明细附注，超出本次公司经营与收入结构的主要阅读范围。\"]}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0023",
+          "section-0037",
+          "section-0039",
+          "section-0052",
+          "section-0089",
+          "section-0112",
+          "section-0117",
+          "section-0121"
+        ],
+        "rationale": "选取近三年主要会计数据和财务指标作为公司层面营收与利润总览；选取主营业务、主要产品或服务情况说明公司做什么及产品用途；选取主要经营模式说明盈利、研发、采购、生产和销售模式；选取经营情况讨论、主营业务分析、晶圆代工收入分析、分产品情况和主要客户情况，覆盖报告期经营变化、收入规模与产品/客户结构。上述均为公司经营和收入核心内容，避免选入整章、纯行业背景、风险、治理和财务附注。",
+        "stop_reason": "已覆盖公司业务结构、产品服务、经营模式、收入与主要构成、客户及本期变化；剩余行业背景、风险因素、治理、承诺、股东和财务附注明细属于次要、重复或超出经营解读范围，当前选择足以回答经营与收入主问题。",
+        "deferred": [
+          "行业情况、核心竞争力、风险因素、资产与投资、未来展望等未单独选取：这些内容偏背景、风险或计划性信息，已选经营与收入核心章节可覆盖主要解释。",
+          "董事会报告、公司治理/环境社会、重要事项、股份与股东、财务报告及附注未选：属于治理、股东、承诺、会计政策和明细附注，超出本次公司经营与收入结构的主要阅读范围。"
+        ]
+      },
+      "usage": {
+        "input_tokens": 24330,
+        "output_tokens": 7883,
+        "total_tokens": 32213
+      }
+    },
+    {
+      "request_id": "bp-work-f7d9a37c5afc411473858317:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "f4d1fac11c819957a099856fbeef640a3e2612dca32eace42f09cad0d0549a92",
+      "response_hash": "6e110186f9b8c0d95af3bbcb8f4364b30feb8c1ef8830db38796d6ef148bb888",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+      "contract_status": "accepted",
+      "raw_content": "{\"schema_version\":\"company_profile_workpaper_draft.v1\",\"limitations\":[\"本工作底稿仅依据指定年报章节编制，未覆盖未选入的行业、风险、治理、股东及财务附注明细。\",\"来源中部分表格未显示完整数据，未据此推算或补列缺失金额。\"],\"elements\":{\"business_structure\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"F-BS-01\",\"text\":\"公司业务由集成电路晶圆代工及设计服务与IP支持、光掩模制造等配套服务构成，晶圆代工是核心业务。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0003\",\"source-0004\"],\"metrics\":[]}],\"narrative_facts\":[{\"fact_id\":\"NF-BS-01\",\"text\":\"公司是世界领先的集成电路晶圆代工企业之一，也是中国大陆集成电路制造业领导者，拥有领先的工艺制造能力、产能优势和服务配套，向全球客户提供8英寸和12英寸晶圆代工与技术服务。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[]}],\"limitations\":[\"未获取按子公司或事业部列示的详细组织层级。\"]},\"products_services\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"F-PS-01\",\"text\":\"公司向全球客户提供8英寸和12英寸晶圆代工与技术服务，并提供设计服务与IP支持、光掩模制造等一站式配套服务。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0003\"],\"metrics\":[]}],\"narrative_facts\":[{\"fact_id\":\"NF-PS-01\",\"text\":\"晶圆代工收入按应用分类覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车，反映公司代工产品的下游使用领域。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0009\"],\"metrics\":[]}],\"limitations\":[\"未获取具体工艺节点、产品型号及各类产品收入金额的完整明细。\"]},\"revenue_model\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"F-RM-01\",\"text\":\"报告期内，本集团实现主营业务收入人民币66,580.2百万元，同比增加16.6%。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0006\"],\"metrics\":[{\"name\":\"主营业务收入\",\"raw_value\":\"66,580.2\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"currency\":\"人民币\",\"unit\":\"百万元\",\"source_unit\":\"百万元\",\"value\":\"66580.2\",\"qualifier\":\"exact\"},{\"name\":\"主营业务收入同比增减\",\"raw_value\":\"16.6\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"16.6\",\"comparison_basis\":\"同比\",\"qualifier\":\"exact\"}]},{\"fact_id\":\"F-RM-02\",\"text\":\"其中，晶圆代工业务收入为人民币62,794.0百万元，同比增加17.9%。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0006\"],\"metrics\":[{\"name\":\"晶圆代工业务收入\",\"raw_value\":\"62,794.0\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":\"人民币\",\"unit\":\"百万元\",\"source_unit\":\"百万元\",\"value\":\"62794.0\",\"qualifier\":\"exact\"},{\"name\":\"晶圆代工业务收入同比增减\",\"raw_value\":\"17.9\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"17.9\",\"comparison_basis\":\"同比\",\"qualifier\":\"exact\"}]}],\"narrative_facts\":[{\"fact_id\":\"NF-RM-01\",\"text\":\"公司主要通过集成电路晶圆代工业务取得收入，并提供设计服务与IP支持、光掩模制造等配套服务；销售团队与客户签订订单，按订单提供晶圆代工及相关配套服务。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0003\",\"source-0004\",\"source-0005\"],\"metrics\":[]}],\"limitations\":[\"选定章节未提供其他主营业务收入的独立金额，仅有晶圆代工业务收入和主营业务收入总额。\"]},\"scale_and_mix\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"F-SM-01\",\"text\":\"2025年公司营业收入为67,323,192千元。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[{\"name\":\"营业收入\",\"raw_value\":\"67,323,192\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"67323192\",\"qualifier\":\"exact\"}]},{\"fact_id\":\"F-SM-02\",\"text\":\"2025年公司毛利率为21.6%，净利率为10.7%。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0002\"],\"metrics\":[{\"name\":\"毛利率\",\"raw_value\":\"21.6\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"21.6\",\"qualifier\":\"exact\"},{\"name\":\"净利率\",\"raw_value\":\"10.7\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"10.7\",\"qualifier\":\"exact\"}]},{\"fact_id\":\"F-SM-03\",\"text\":\"集成电路晶圆制造代工收入按应用分类：智能手机占23.1%，电脑与平板占14.8%，消费电子占43.2%，互联与可穿戴占7.9%，工业与汽车占11.0%。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0009\"],\"metrics\":[{\"name\":\"集成电路晶圆制造代工收入占比-智能手机\",\"raw_value\":\"23.1\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"23.1\",\"qualifier\":\"exact\"},{\"name\":\"集成电路晶圆制造代工收入占比-电脑与平板\",\"raw_value\":\"14.8\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"14.8\",\"qualifier\":\"exact\"},{\"name\":\"集成电路晶圆制造代工收入占比-消费电子\",\"raw_value\":\"43.2\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"43.2\",\"qualifier\":\"exact\"},{\"name\":\"集成电路晶圆制造代工收入占比-互联与可穿戴\",\"raw_value\":\"7.9\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"7.9\",\"qualifier\":\"exact\"},{\"name\":\"集成电路晶圆制造代工收入占比-工业与汽车\",\"raw_value\":\"11.0\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"11.0\",\"qualifier\":\"exact\"}]},{\"fact_id\":\"F-SM-04\",\"text\":\"集成电路晶圆制造代工收入按尺寸分类：8英寸晶圆占22.9%，12英寸晶圆占77.1%。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0009\"],\"metrics\":[{\"name\":\"集成电路晶圆制造代工收入占比-8英寸晶圆\",\"raw_value\":\"22.9\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"22.9\",\"qualifier\":\"exact\"},{\"name\":\"集成电路晶圆制造代工收入占比-12英寸晶圆\",\"raw_value\":\"77.1\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"77.1\",\"qualifier\":\"exact\"}]}],\"narrative_facts\":[{\"fact_id\":\"NF-SM-01\",\"text\":\"公司按应用和晶圆尺寸披露晶圆代工收入结构，用于说明收入来源的下游领域与产品尺寸分布。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0009\"],\"metrics\":[]}],\"limitations\":[\"未获取按产品、地区、销售模式列示的收入金额明细；仅有应用和尺寸占比及公司收入规模。\"]},\"operations_and_inputs\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"F-OI-01\",\"text\":\"集成电路晶圆制造代工成本构成中，直接材料3,201,141千元，直接人工690,815千元，制造费用45,558,322千元。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0011\"],\"metrics\":[{\"name\":\"集成电路晶圆制造代工成本-直接材料\",\"raw_value\":\"3,201,141\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"3201141\",\"qualifier\":\"exact\"},{\"name\":\"集成电路晶圆制造代工成本-直接人工\",\"raw_value\":\"690,815\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"690815\",\"qualifier\":\"exact\"},{\"name\":\"集成电路晶圆制造代工成本-制造费用\",\"raw_value\":\"45,558,322\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"45558322\",\"qualifier\":\"exact\"}]}],\"narrative_facts\":[{\"fact_id\":\"NF-OI-01\",\"text\":\"公司按市场需求规划产能并按计划投产；客户按设计规则设计产品后，公司进行小批量试产，经封装测试、功能验证等环节进入风险量产，再进入批量生产。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[]},{\"fact_id\":\"NF-OI-02\",\"text\":\"公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技术服务等，并建立供应商准入、考核评价及能力发展机制。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[]}],\"limitations\":[\"未获取具体物料品名、供应商名称及采购金额明细；未展开全部产销量和成本尾项。\"]},\"customers_channels_markets\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"F-CC-01\",\"text\":\"本报告期内，第一名和前五名客户销售额分别占年度主营业务收入的8.0%和35.8%。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0012\"],\"metrics\":[{\"name\":\"第一名客户销售额占年度主营业务收入比例\",\"raw_value\":\"8.0\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"8.0\",\"qualifier\":\"exact\"},{\"name\":\"前五名客户销售额占年度主营业务收入比例\",\"raw_value\":\"35.8\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"35.8\",\"qualifier\":\"exact\"}]}],\"narrative_facts\":[{\"fact_id\":\"NF-CC-01\",\"text\":\"公司采用多种营销方式拓展客户，与客户建立合作关系后直接沟通并制定符合其需求的解决方案；通过市场研究、拜访目标客户、与设计服务公司、IP供应商、EDA厂商、封装测试厂商、行业协会及产业促进中心合作，以及技术研讨会、专业会展、峰会、论坛和网站、口碑等渠道获取客户。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[]},{\"fact_id\":\"NF-CC-02\",\"text\":\"公司向全球客户提供晶圆代工与技术服务，晶圆代工收入应用覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0003\",\"source-0009\"],\"metrics\":[]}],\"limitations\":[\"选定章节未提供具体客户名称及按地区、销售模式列示的收入明细。\"]},\"operating_drivers\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"F-OD-01\",\"text\":\"2025年归属于上市公司股东的净利润为5,040,734千元，同比增加36.3%。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0001\"],\"metrics\":[{\"name\":\"归属于上市公司股东的净利润\",\"raw_value\":\"5,040,734\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"currency\":\"人民币\",\"unit\":\"千元\",\"source_unit\":\"千元\",\"value\":\"5040734\",\"qualifier\":\"exact\"},{\"name\":\"归属于上市公司股东的净利润同比增减\",\"raw_value\":\"36.3\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"36.3\",\"comparison_basis\":\"同比\",\"qualifier\":\"exact\"}]},{\"fact_id\":\"F-OD-02\",\"text\":\"销售晶圆的数量（折合8英寸标准逻辑）由上年的802.1万片增加20.9%至本年的969.7万片。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0007\"],\"metrics\":[{\"name\":\"销售晶圆数量（折合8英寸标准逻辑）\",\"raw_value\":\"969.7\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"万片\",\"source_unit\":\"万片\",\"value\":\"969.7\",\"qualifier\":\"exact\"},{\"name\":\"销售晶圆数量（折合8英寸标准逻辑）\",\"raw_value\":\"802.1\",\"subject_scope\":\"business_segment\",\"period\":\"2024年\",\"currency\":null,\"unit\":\"万片\",\"source_unit\":\"万片\",\"value\":\"802.1\",\"qualifier\":\"exact\"},{\"name\":\"销售晶圆数量同比增减\",\"raw_value\":\"20.9\",\"subject_scope\":\"business_segment\",\"period\":\"2025年\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"20.9\",\"comparison_basis\":\"同比\",\"qualifier\":\"exact\"}]}],\"narrative_facts\":[{\"fact_id\":\"NF-OD-01\",\"text\":\"公司营业收入变动主要由于本年晶圆销量增加；归属于上市公司股东的净利润和扣除非经常性损益的净利润增加主要由于晶圆销量增加、产能利用率上升及产品组合变动所致。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0002\",\"source-0007\"],\"metrics\":[]}],\"limitations\":[\"未获取产能利用率的量化数值及产品组合变动的分项金额。\"]},\"material_changes\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"F-MC-01\",\"text\":\"2025年末晶圆库存量为1,596,016片，库存量比上年增加36.8%，主要由于生产备货。\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"evidence_ids\":[\"source-0009\"],\"metrics\":[{\"name\":\"晶圆库存量\",\"raw_value\":\"1,596,016\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"currency\":null,\"unit\":\"片\",\"source_unit\":\"片\",\"value\":\"1596016\",\"qualifier\":\"exact\"},{\"name\":\"晶圆库存量同比增减\",\"raw_value\":\"36.8\",\"subject_scope\":\"business_segment\",\"period\":\"2025年末\",\"currency\":null,\"unit\":\"%\",\"source_unit\":\"%\",\"value\":\"36.8\",\"comparison_basis\":\"同比\",\"qualifier\":\"exact\"}]}],\"narrative_facts\":[{\"fact_id\":\"NF-MC-01\",\"text\":\"报告期内，公司披露晶圆代工模式的关键因素未发生重大变化。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0005\"],\"metrics\":[]},{\"fact_id\":\"NF-MC-02\",\"text\":\"投资活动产生的现金流量净额变动主要由于本年建造厂房和购买设备支出增加、投资支付的现金增加及处置权益性投资取得的现金减少；筹资活动产生的现金流量净额变动主要由于本年收到少数股东资本注资。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0007\"],\"metrics\":[]}],\"limitations\":[\"未获取报告期内业务重组、重大并购或产能建设项目的完整明细；投资活动变动原因未列示具体金额构成。\"]}},\"supply_chain\":{\"position\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"F-SC-P-01\",\"text\":\"公司处于集成电路晶圆制造代工环节，按客户设计需求组织小批量试产、风险量产和批量生产，并提供晶圆代工及相关配套服务。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0003\",\"source-0004\",\"source-0005\"],\"metrics\":[]}],\"limitations\":[\"未获取按工厂列示的产能或产量明细。\"]},\"upstream_inputs\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"F-SC-U-01\",\"text\":\"公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技术服务等。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0004\"],\"metrics\":[]}],\"limitations\":[\"未获取具体原材料品名、供应商名称或采购金额明细。\"]},\"downstream_customers\":{\"status\":\"observed\",\"facts\":[{\"fact_id\":\"F-SC-D-01\",\"text\":\"制造完成的产品最终发货至客户或其指定的下游封装、测试厂商；晶圆代工收入应用覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车。\",\"subject_scope\":\"consolidated_group\",\"period\":\"2025年\",\"evidence_ids\":[\"source-0005\",\"source-0009\"],\"metrics\":[]}],\"limitations\":[\"未获取具体客户名称或按客户列示的收入明细。\"]}}}",
+      "response_payload": {
+        "schema_version": "company_profile_workpaper_draft.v1",
+        "limitations": [
+          "本工作底稿仅依据指定年报章节编制，未覆盖未选入的行业、风险、治理、股东及财务附注明细。",
+          "来源中部分表格未显示完整数据，未据此推算或补列缺失金额。"
+        ],
+        "elements": {
+          "business_structure": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "F-BS-01",
+                "text": "公司业务由集成电路晶圆代工及设计服务与IP支持、光掩模制造等配套服务构成，晶圆代工是核心业务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004"
+                ],
+                "metrics": []
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "NF-BS-01",
+                "text": "公司是世界领先的集成电路晶圆代工企业之一，也是中国大陆集成电路制造业领导者，拥有领先的工艺制造能力、产能优势和服务配套，向全球客户提供8英寸和12英寸晶圆代工与技术服务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取按子公司或事业部列示的详细组织层级。"
+            ]
+          },
+          "products_services": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "F-PS-01",
+                "text": "公司向全球客户提供8英寸和12英寸晶圆代工与技术服务，并提供设计服务与IP支持、光掩模制造等一站式配套服务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": []
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "NF-PS-01",
+                "text": "晶圆代工收入按应用分类覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车，反映公司代工产品的下游使用领域。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取具体工艺节点、产品型号及各类产品收入金额的完整明细。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "F-RM-01",
+                "text": "报告期内，本集团实现主营业务收入人民币66,580.2百万元，同比增加16.6%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "主营业务收入",
+                    "raw_value": "66,580.2",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年",
+                    "currency": "人民币",
+                    "unit": "百万元",
+                    "source_unit": "百万元",
+                    "value": "66580.2",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "主营业务收入同比增减",
+                    "raw_value": "16.6",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "16.6",
+                    "comparison_basis": "同比",
+                    "qualifier": "exact"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F-RM-02",
+                "text": "其中，晶圆代工业务收入为人民币62,794.0百万元，同比增加17.9%。",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "晶圆代工业务收入",
+                    "raw_value": "62,794.0",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": "人民币",
+                    "unit": "百万元",
+                    "source_unit": "百万元",
+                    "value": "62794.0",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "晶圆代工业务收入同比增减",
+                    "raw_value": "17.9",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "17.9",
+                    "comparison_basis": "同比",
+                    "qualifier": "exact"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "NF-RM-01",
+                "text": "公司主要通过集成电路晶圆代工业务取得收入，并提供设计服务与IP支持、光掩模制造等配套服务；销售团队与客户签订订单，按订单提供晶圆代工及相关配套服务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004",
+                  "source-0005"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "选定章节未提供其他主营业务收入的独立金额，仅有晶圆代工业务收入和主营业务收入总额。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "F-SM-01",
+                "text": "2025年公司营业收入为67,323,192千元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入",
+                    "raw_value": "67,323,192",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "67323192",
+                    "qualifier": "exact"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F-SM-02",
+                "text": "2025年公司毛利率为21.6%，净利率为10.7%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": [
+                  {
+                    "name": "毛利率",
+                    "raw_value": "21.6",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "21.6",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "净利率",
+                    "raw_value": "10.7",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "10.7",
+                    "qualifier": "exact"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F-SM-03",
+                "text": "集成电路晶圆制造代工收入按应用分类：智能手机占23.1%，电脑与平板占14.8%，消费电子占43.2%，互联与可穿戴占7.9%，工业与汽车占11.0%。",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": [
+                  {
+                    "name": "集成电路晶圆制造代工收入占比-智能手机",
+                    "raw_value": "23.1",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "23.1",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "集成电路晶圆制造代工收入占比-电脑与平板",
+                    "raw_value": "14.8",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "14.8",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "集成电路晶圆制造代工收入占比-消费电子",
+                    "raw_value": "43.2",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "43.2",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "集成电路晶圆制造代工收入占比-互联与可穿戴",
+                    "raw_value": "7.9",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "7.9",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "集成电路晶圆制造代工收入占比-工业与汽车",
+                    "raw_value": "11.0",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "11.0",
+                    "qualifier": "exact"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F-SM-04",
+                "text": "集成电路晶圆制造代工收入按尺寸分类：8英寸晶圆占22.9%，12英寸晶圆占77.1%。",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": [
+                  {
+                    "name": "集成电路晶圆制造代工收入占比-8英寸晶圆",
+                    "raw_value": "22.9",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "22.9",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "集成电路晶圆制造代工收入占比-12英寸晶圆",
+                    "raw_value": "77.1",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "77.1",
+                    "qualifier": "exact"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "NF-SM-01",
+                "text": "公司按应用和晶圆尺寸披露晶圆代工收入结构，用于说明收入来源的下游领域与产品尺寸分布。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取按产品、地区、销售模式列示的收入金额明细；仅有应用和尺寸占比及公司收入规模。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "F-OI-01",
+                "text": "集成电路晶圆制造代工成本构成中，直接材料3,201,141千元，直接人工690,815千元，制造费用45,558,322千元。",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": [
+                  {
+                    "name": "集成电路晶圆制造代工成本-直接材料",
+                    "raw_value": "3,201,141",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "3201141",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "集成电路晶圆制造代工成本-直接人工",
+                    "raw_value": "690,815",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "690815",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "集成电路晶圆制造代工成本-制造费用",
+                    "raw_value": "45,558,322",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "45558322",
+                    "qualifier": "exact"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "NF-OI-01",
+                "text": "公司按市场需求规划产能并按计划投产；客户按设计规则设计产品后，公司进行小批量试产，经封装测试、功能验证等环节进入风险量产，再进入批量生产。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "NF-OI-02",
+                "text": "公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技术服务等，并建立供应商准入、考核评价及能力发展机制。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取具体物料品名、供应商名称及采购金额明细；未展开全部产销量和成本尾项。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "F-CC-01",
+                "text": "本报告期内，第一名和前五名客户销售额分别占年度主营业务收入的8.0%和35.8%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0012"
+                ],
+                "metrics": [
+                  {
+                    "name": "第一名客户销售额占年度主营业务收入比例",
+                    "raw_value": "8.0",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "8.0",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "前五名客户销售额占年度主营业务收入比例",
+                    "raw_value": "35.8",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "35.8",
+                    "qualifier": "exact"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "NF-CC-01",
+                "text": "公司采用多种营销方式拓展客户，与客户建立合作关系后直接沟通并制定符合其需求的解决方案；通过市场研究、拜访目标客户、与设计服务公司、IP供应商、EDA厂商、封装测试厂商、行业协会及产业促进中心合作，以及技术研讨会、专业会展、峰会、论坛和网站、口碑等渠道获取客户。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "NF-CC-02",
+                "text": "公司向全球客户提供晶圆代工与技术服务，晶圆代工收入应用覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0009"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "选定章节未提供具体客户名称及按地区、销售模式列示的收入明细。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "F-OD-01",
+                "text": "2025年归属于上市公司股东的净利润为5,040,734千元，同比增加36.3%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": [
+                  {
+                    "name": "归属于上市公司股东的净利润",
+                    "raw_value": "5,040,734",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年",
+                    "currency": "人民币",
+                    "unit": "千元",
+                    "source_unit": "千元",
+                    "value": "5040734",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "归属于上市公司股东的净利润同比增减",
+                    "raw_value": "36.3",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "36.3",
+                    "comparison_basis": "同比",
+                    "qualifier": "exact"
+                  }
+                ]
+              },
+              {
+                "fact_id": "F-OD-02",
+                "text": "销售晶圆的数量（折合8英寸标准逻辑）由上年的802.1万片增加20.9%至本年的969.7万片。",
+                "subject_scope": "business_segment",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0007"
+                ],
+                "metrics": [
+                  {
+                    "name": "销售晶圆数量（折合8英寸标准逻辑）",
+                    "raw_value": "969.7",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "万片",
+                    "source_unit": "万片",
+                    "value": "969.7",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "销售晶圆数量（折合8英寸标准逻辑）",
+                    "raw_value": "802.1",
+                    "subject_scope": "business_segment",
+                    "period": "2024年",
+                    "currency": null,
+                    "unit": "万片",
+                    "source_unit": "万片",
+                    "value": "802.1",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "销售晶圆数量同比增减",
+                    "raw_value": "20.9",
+                    "subject_scope": "business_segment",
+                    "period": "2025年",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "20.9",
+                    "comparison_basis": "同比",
+                    "qualifier": "exact"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "NF-OD-01",
+                "text": "公司营业收入变动主要由于本年晶圆销量增加；归属于上市公司股东的净利润和扣除非经常性损益的净利润增加主要由于晶圆销量增加、产能利用率上升及产品组合变动所致。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0002",
+                  "source-0007"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取产能利用率的量化数值及产品组合变动的分项金额。"
+            ]
+          },
+          "material_changes": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "F-MC-01",
+                "text": "2025年末晶圆库存量为1,596,016片，库存量比上年增加36.8%，主要由于生产备货。",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": [
+                  {
+                    "name": "晶圆库存量",
+                    "raw_value": "1,596,016",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末",
+                    "currency": null,
+                    "unit": "片",
+                    "source_unit": "片",
+                    "value": "1596016",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "晶圆库存量同比增减",
+                    "raw_value": "36.8",
+                    "subject_scope": "business_segment",
+                    "period": "2025年末",
+                    "currency": null,
+                    "unit": "%",
+                    "source_unit": "%",
+                    "value": "36.8",
+                    "comparison_basis": "同比",
+                    "qualifier": "exact"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "NF-MC-01",
+                "text": "报告期内，公司披露晶圆代工模式的关键因素未发生重大变化。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "NF-MC-02",
+                "text": "投资活动产生的现金流量净额变动主要由于本年建造厂房和购买设备支出增加、投资支付的现金增加及处置权益性投资取得的现金减少；筹资活动产生的现金流量净额变动主要由于本年收到少数股东资本注资。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0007"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取报告期内业务重组、重大并购或产能建设项目的完整明细；投资活动变动原因未列示具体金额构成。"
+            ]
+          }
+        },
+        "supply_chain": {
+          "position": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "F-SC-P-01",
+                "text": "公司处于集成电路晶圆制造代工环节，按客户设计需求组织小批量试产、风险量产和批量生产，并提供晶圆代工及相关配套服务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004",
+                  "source-0005"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取按工厂列示的产能或产量明细。"
+            ]
+          },
+          "upstream_inputs": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "F-SC-U-01",
+                "text": "公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技术服务等。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取具体原材料品名、供应商名称或采购金额明细。"
+            ]
+          },
+          "downstream_customers": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "F-SC-D-01",
+                "text": "制造完成的产品最终发货至客户或其指定的下游封装、测试厂商；晶圆代工收入应用覆盖智能手机、电脑与平板、消费电子、互联与可穿戴、工业与汽车。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年",
+                "evidence_ids": [
+                  "source-0005",
+                  "source-0009"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取具体客户名称或按客户列示的收入明细。"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 10864,
+        "output_tokens": 23767,
+        "total_tokens": 34631
+      }
+    }
+  ],
+  "review_seed": null,
+  "review_resume": null,
+  "workpaper_extraction_resume": null,
+  "source_pdf_path": "/home/python/Quote/data/filings/announcements/blobs/c0/c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531.pdf",
+  "report_interpretation": null,
+  "work_id": "bp-work-f7d9a37c5afc411473858317",
+  "report": {
+    "instrument_id": "688981.SH",
+    "report_id": "asset_49d8a86524a8bb73888f2e57e0942300",
+    "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-26T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "pages": [
+    {
+      "page": 8,
+      "text": "                              中芯国际集成电路制造有限公司2025                  年年度报告\n\n\n四、公司股票/存托凭证简况\n\n     公司股票简况\n√适用     □不适用\n                                              公司股票简况\n     股票种类              股票上市交易所                   股票简称                   股票代码             变更前股票简称\n                            及板块\n        A股              上交所科创板                   中芯国际                    688981               不适用\n        港股             香港联交所主板                   中芯国际                     00981               不适用\n\n\n     公司存托凭证简况\n\n□适用     √不适用\n\n五、其他相关资料\n\n 公司聘请的会计               名称                   安永华明会计师事务所（特殊普通合伙）\n师事务所（境内）               办公地址                 中国北京市东城区东长安街                    1 号东方广场安永大楼              16 层\n                       签字会计师姓名              孟冬、顾凡\n                       名称                   安永会计师事务所\n公司聘请的会计                                     执业会计师及注册公众利益实体审计师\n师事务所（境外）               办公地址                 香港鲗鱼涌英皇道             979  号太古坊一座          27 楼\n                       签字会计师姓名              吴翔\n\n六、近三年主要会计数据和财务指标\n\n     主要会计数据\n\n                                                                             单位：千元          币种：人民币\n                                                                             本期比上年\n            主要会计数据                           2025年             2024年          同期增减              2023年\n                                                                                 (%)\n 营业收入                                       67,323,192       57,795,570              16.5     45,250,425\n 利润总额                                        7,785,646        6,292,022              23.7      6,840,418\n 归属于上市公司股东的净利润                               5,040,734        3,698,665              36.3      4,822,814\n 归属于上市公司股东的扣除非经                              4,124,287        2,645,419              55.9      3,269,518\n 常性损益的净利润\n 经营活动产生的现金流量净额                              20,080,979       22,658,629            -11.4      23,047,761\n 息税折旧及摊销前利润                                 37,755,323       31,562,315              19.6     27,179,998\n (“EBITDA”)\n                                                                             本期末比上\n                                            2025年末           2024年末          年同期末增            2023年末\n                                                                               减（%）\n 归属于上市公司股东的净资产                            150,823,788       148,190,613               1.8   142,475,834\n 总资产                                      367,718,196       353,415,296               4.0   338,463,197\n\n\n\n\n\n\n\n\n                                                  8 /232",
+      "readable": true,
+      "text_hash": "d3de6f1a3007abe1e4f40adc3d26e06d2858ae60e0eb8069cb00fd9865ce479a",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 9,
+      "text": "                           中芯国际集成电路制造有限公司2025               年年度报告\n\n\n    主要财务指标\n\n          主要财务指标                       2025年         2024年       本期比上年同期                2023年\n                                                                     增减(%)\n毛利率(%)                                      21.6         18.6    增加3.0个百分点                    21.9\n净利率(%)                                      10.7          9.3    增加1.4个百分点                    14.1\n息税折旧及摊销前利润率（%）                              56.1         54.6    增加1.5个百分点                    60.1\n基本每股收益（元／股）                                 0.63         0.46                 37.0            0.61\n稀释每股收益（元／股）                                 0.63         0.46                 37.0            0.61\n扣除非经常性损益后的基本每股                              0.52         0.33                 57.6            0.41\n收益（元／股）\n加权平均净资产收益率（%）(1)                             3.4          2.5    增加0.9个百分点                     3.5\n扣除非经常性损益后的加权平均                               2.8          1.8    增加1.0个百分点                     2.4\n净资产收益率（%）(2)\n研发投入占营业收入的比例（%）                              8.2          9.4    减少1.2个百分点                    11.0\n\n附注：\n(1) 加权平均净资产收益率=归属于上市公司股东的净利润/加权平均归属于上市公司股东的净资\n    产\n(2) 扣除非经常性损益后的加权平均净资产收益率=归属于上市公司股东的扣除非经常性损益的\n    净利润/加权平均归属于上市公司股东的净资产\n\n报告期末公司前三年主要会计数据和财务指标的说明\n√适用     □不适用\n    归属于上市公司股东的净利润和归属于上市公司股东的扣除非经常性损益的净利润增加主要\n是由于晶圆销量增加、产能利用率上升及产品组合变动所致。\n\n    基本每股收益、稀释每股收益和扣除非经常性损益后的基本每股收益增加，主要是由于本年\n归属于上市公司股东的净利润增加所致。\n\n七、境内外会计准则下会计数据差异\n\n    同时按照国际财务报告准则与按中国企业会计准则披露的财务报告中归属于上市公司股东\n    的净利润和归属于上市公司股东的净资产差异情况\n\n√适用     □不适用\n                                                                      单位：千元         币种：人民币\n                                归属于上市公司股东的净利润                      归属于上市公司股东的净资产\n                                  2025年             2024年             2025年            2024年\n按中国企业会计准则                          5,040,734         3,698,665       150,823,788      148,190,613\n按国际财务报告准则调整的项目及金额：\n联营企业股权被动稀释（注）                       -135,893           -180,788                  -               -\n按国际财务报告准则                          4,904,841         3,517,877       150,823,788      148,190,613\n\n    详情请参阅下文（三）中附注。\n\n    同时按照境外会计准则与按中国企业会计准则披露的财务报告中归属于上市公司股东的净\n\n    利润和归属于上市公司股东的净资产差异情况\n□适用     √不适用\n\n                                              9 /232",
+      "readable": true,
+      "text_hash": "a4a9c817ac7572006304fd6376448847180dc6eba2569c71a2e2aca0e823019c",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 13,
+      "text": "                        中芯国际集成电路制造有限公司2025          年年度报告\n\n\n                         第四节         管理层讨论与分析\n\n一、报告期内公司所从事的主要业务、经营模式、行业情况说明\n\n    主要业务、主要产品或服务情况\n    中芯国际是世界领先的集成电路晶圆代工企业之一，也是中国大陆集成电路制造业领导者，\n拥有领先的工艺制造能力、产能优势、服务配套，向全球客户提供                             8 英寸和   12 英寸晶圆代工与技\n术服务。\n\n    除集成电路晶圆代工外，集团亦致力于打造平台式的生态服务模式，为客户提供设计服务与\nIP支持、光掩模制造等一站式配套服务，并促进集成电路产业链的上下游协同，与产业链中各环\n节的合作伙伴一同为客户提供全方位的集成电路解决方案。\n\n新增重要非主营业务情况\n□适用    √不适用\n\n    主要经营模式\n\n1.盈利模式\n\n    公司主要从事基于多种技术节点和技术平台的集成电路晶圆代工业务，并提供设计服务与                                        IP\n支持、光掩模制造等配套服务。\n\n\n2.研发模式\n    公司具备完整、高效的创新机制，完善的研发流程管理制度和专业的研发团队，推进应用平\n台的研发，进一步夯实技术基础，构建技术壁垒。公司的研发流程主要包括七个阶段，即项目选\n择、可行性评估、项目立项、技术开发、技术验证、产品验证和产品投产，每个阶段均有严格的\n审批流程，从而确保研发项目的成功转化。\n\n\n3.采购模式\n    公司主要向供应商采购集成电路晶圆代工及配套服务所需的物料、零备件、设备、软件及技\n术服务等。为提高生产效率、加强成本控制，公司建立了采购管理体系。公司拥有成熟的供应商\n管理体系与较为完善的供应链安全体系，建立了供应商准入机制、供应商考核与评价机制及供应\n商能力发展与提升机制，在与主要供应商保持长期合作关系的同时，兼顾新供应商的导入与培养，\n加强供应链的稳定与安全。\n\n4.生产模式\n    公司按市场需求规划产能，并按计划进行投产，具体如下：\n\n(1)小批量试产：客户按照公司提供的设计规则进行产品设计。设计完成后，公司根据客户的产\n   品要求进行小批量试产。\n\n(2)风险量产：小批量试产后的样品经封装测试、功能验证等环节，如符合市场要求，则进入风\n   险量产阶段。风险量产阶段主要包括产品良率提升、生产工艺能力提升、生产产能拓展等。\n\n(3)批量生产：风险量产阶段完成且上述各项交付指标达标后，进入批量生产阶段。在批量生产\n\n                                       13/ 232",
+      "readable": true,
+      "text_hash": "c3d23a525f22c0aa3954f093f06d0cc10c70c5cee8933cb34c3c61ee8da94176",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 14,
+      "text": "                        中芯国际集成电路制造有限公司2025          年年度报告\n\n\n   阶段，销售部门与客户确认采购订单量，生产计划部门根据客户订单需求安排生产、跟踪生\n   产进度并向客户提供生产进度报告。\n\n5.营销及销售模式\n\n    公司采用多种营销方式，积极通过各种渠道拓展客户。在与客户建立合作关系后，公司与客\n户直接沟通并制定符合其需求的解决方案。\n\n    公司通过市场研究，主动联系并拜访目标客户，推介与客户匹配的工艺和服务，进而展开一\n系列的客户拓展活动。公司通过与设计服务公司、IP                       供应商、EDA     厂商、封装测试厂商、行业协\n会及各集成电路产业促进中心合作，与客户建立合作关系。公司通过主办技术研讨会等活动或参\n与半导体行业各种专业会展、峰会、论坛进行推广活动并获取客户。部分客户通过公司网站、口\n碑传播等公开渠道联系公司寻求直接合作。公司销售团队与客户签订订单，并根据订单要求提供\n集成电路晶圆代工以及相关配套服务，制造完成的产品最终将被发货至客户或其指定的下游封装、\n测试厂商。\n\n    公司结合市场供需情况、上下游发展状况、公司主营业务、主要产品、核心技术、自身发展\n阶段等因素，形成了目前的晶圆代工模式。报告期内，上述经营模式的关键因素未发生重大变化。\n\n    所处行业情况\n\n1.行业的发展阶段、基本特点、主要技术门槛\n    2025年，全球半导体产业产值持续攀升，供应链协同效应显现。受下游应用场景多元化影响，\n各细分领域呈现出差异化的演进格局：受生成式                      AI、数据中心及自动驾驶等领域的需求推动，算\n力芯片及存储芯片贡献了整体市场规模增量的核心动能。在智能终端迭代升级的温和刺激下，消\n费电子、智能手机、电脑、可穿戴设备等产品的换机需求呈现渐进式释放。汽车电子领域实现触\n底反弹，叠加产业链在地化生产需求大幅提升，本土晶圆厂通过车规认证并实现快速替代。\n\n    从产业格局来看，晶圆代工环节持续凸显战略价值。算力芯片领域，逻辑运算类芯片需求爆\n发式增长，推动设计工具，工艺制程与异构封装技术持续迭代，构筑起涵盖                                  IP 核、EDA  工具链、\n工艺制程的全方位技术壁垒；消费电子领域，整体市场温和复苏，系统级芯片、传感器、存储芯\n片等产品持续通过工艺优化与成本管控构建竞争优势；汽车电子与工业工控领域，由于功能安全\n认证体系与长周期验证要求，形成了高度集中的产业生态格局。\n\n    从地域发展情况来看，在中美贸易政策动态调整背景下,跨国企业加速推进供应链区域化重构，\n全球供应链体系正经历多维度的适应性变革，近岸产业链布局成为主要经济体战略重点。中国大\n陆集成电路产业在高端设备、关键原材料及零部件、IC                        设计能力、工艺开发、封装等关键环节仍\n具备较大成长空间。\n\n    晶圆代工行业作为半导体产业链的核心环节，技术壁垒、人才储备、持续资本投入，形成了\n较高的准入门槛。该领域的竞争焦点集中在纳米尺度工艺精度控制、新型半导体材料开发应用以\n及超大规模制造系统的协同优化能力。全球领先企业维持较高的研发投入强度，持续巩固技术优\n势，着力构筑产业壁垒，而本土企业正通过产业链协同突破，快速填补市场空白。\n\n2.公司所处的行业地位分析及其变化情况\n    中芯国际是世界领先的集成电路晶圆代工企业之一，也是中国大陆集成电路制造业领导者，\n拥有领先的工艺制造能力、产能优势、服务配套。根据全球各纯晶圆代工企业最新公布的                                          2025\n年销售额情况，中芯国际位居全球第二，在中国大陆企业中排名第一。\n\n\n\n                                       14/ 232",
+      "readable": true,
+      "text_hash": "a0fe9696798206ae161daa86a328adcbbca3d78ce19177fe3ab8c7f8ea465511",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 15,
+      "text": "                        中芯国际集成电路制造有限公司2025           年年度报告\n\n\n3.报告期内新技术、新产业、新业态、新模式的发展情况和未来发展趋势\n\n    近年来，晶圆代工企业多以技术领先性、平台多样性、性能差异化作为吸引客户的核心优势。\n随着市场需求更趋多元化，企业在纵向追求更小的晶体管结构的同时，也更注重利用量产工艺节\n点的性能基础开展横向的衍生平台建设，以满足庞大的终端市场的差异化需求。\n\n    与此同时，各类新型封装，设计服务以及光掩模等技术持续突破，为晶圆代工技术迭代赋能。\n在新型封装技术领域，各类形式的系统性解决方案有效地突破了晶体管线宽极限并进一步提高了\n多芯片集成的融合度；在设计服务领域，DTCO（Design                       TechnologyCo-Optimization，设计工艺\n协同优化）对具体设计和工艺匹配做评估和调整，有效地降低了半导体工艺开发的成本和使用风\n险；光掩模作为集成电路制造产业链上的核心关键工具，其掩模工艺和介质材料不断进化，进一\n步提升设计图形光刻的工艺表现。\n\n    伴随全球行业格局的变化，晶圆代工企业在专注自身工艺技术与平台建设的同时，也愈加重\n视产业生态布局，其产能规模效应和在地化的产业链协同能力已成为客户衡量供应链稳定性和完\n整性的重要因素之一。\n\n    从未来发展趋势看，晶圆代工企业通过持续拓展产能规模、新工艺研发，加强产业链协同等\n方式不断强化资本、技术和行业生态壁垒，少数企业占据市场主导地位的业态将长期存在，行业\n头部效应将愈加明显。\n\n二、经营情况讨论与分析\n    2025年，受美国关税政策、地缘政治及新兴市场复苏等多因素共同作用，智能手机市场稳中\n有增，个人电脑市场换机周期开启，销量增长；消费电子、智能穿戴等设备受端侧                                      AI 驱动，市场\n持续稳健扩张。产业链在地化转换继续走强，更多的晶圆代工需求回流本土。\n\n    公司各项经营业绩稳中有进、质效向好。经营业绩稳步提升，继续位居全球纯晶圆代工第二\n位置。产能建设扎实推进，总体产能利用率业界领先。工艺研发和平台建设稳步拓展，产品竞争\n力和市场影响力显著增强。开放合作成效显著，与产业链供应链上下游合作伙伴密切交流，与高\n校、科研院所共同创新人才培养模式。管理赋能凝聚合力，扎实推进数字中芯建设，坚定开放合\n作，凝聚共识、形成合力。\n\n    报告期内，本集团实现主营业务收入人民币                     66,580.2 百万元，同比增加         16.6%。其中，晶圆\n代工业务收入为人民币           62,794.0 百万元，同比增加         17.9%。\n\n\n非企业会计准则财务指标的变动情况分析及展望\n√适用    □不适用\n    本集团采用息税折旧及摊销前利润作为非企业会计准则业绩指标。报告期内，本集团息税折\n旧及摊销前利润人民币           37,755.3 百万元，同比增加         19.6%。其业绩变动情况分析详见“第三节公\n司简介和主要财务指标”之“十一、非企业会计准则财务指标情况”，业绩展望详见本节“六、\n公司关于公司未来发展的讨论与分析”。\n\n三、报告期内核心竞争力分析\n\n    核心竞争力分析\n√适用    □不适用\n    报告期内，公司在核心竞争力方面继续强化：\n\n\n\n\n                                        15 /232",
+      "readable": true,
+      "text_hash": "c4d747a1533e8e1ea3d3fc2da187509dba4071a64fea85ac92f28a24f240dceb",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 25,
+      "text": "                            中芯国际集成电路制造有限公司2025                年年度报告\n\n\n    主营业务分析\n\n1.利润表及现金流量表相关科目变动分析表\n                                                                         单位：千元         币种：人民币\n 科目                                        本期数                  上年同期数               变动比例（%）\n 营业收入                                        67,323,192             57,795,570                 16.5\n 营业成本                                        52,765,123             47,051,267                 12.1\n 毛利                                          14,558,069             10,744,303                 35.5\n 销售费用                                            304,795                281,549                  8.3\n 管理费用                                         3,434,995              3,835,368                -10.4\n 研发费用                                         5,518,596              5,447,122                   1.3\n 财务费用                                           -370,874            -1,832,649               不适用\n 投资收益                                            -56,415             1,099,723               -105.1\n 营业外支出                                           540,723                 23,138             2,236.9\n 所得税费用                                           576,736                918,904               -37.2\n 经营活动产生的现金流量净额                               20,080,979             22,658,629                -11.4\n 投资活动产生的现金流量净额                              -42,138,175            -30,669,293               不适用\n 筹资活动产生的现金流量净额                               17,453,618              9,998,953                 74.6\n\n(1) 营业收入变动原因说明：主要是由于本年晶圆销量增加所致。销售晶圆的数量（折合                                                      8 英寸\n    标准逻辑）由上年的             802.1  万片增加      20.9%至本年的       969.7  万片。平均售价（销售晶圆收入除\n    以总销售晶圆数量）本年为人民币                      6,476  元，上年为人民币            6,639 元。\n\n(2) 营业成本变动原因说明：主要是由于本年晶圆销量增加、产品组合变动及折旧增加所致。\n\n(3) 毛利变动原因说明：主要是由于本年晶圆销量增加、产能利用率上升及产品组合变动所致。\n\n(4) 财务费用变动原因说明：主要是由于本年利息收入减少和利息支出增加所致。\n\n(5) 投资收益变动原因说明：主要是由于上年出售一联营企业产生收益，而本年未发生所致。\n\n(6) 营业外支出变动原因说明：主要是由于本年认列诉讼相关费用所致。\n\n(7) 所得税费用变动原因说明：主要是由于上年出售一联营企业产生所得税费用，而本年未发生\n    所致。\n\n(8) 投资活动产生的现金流量净额变动原因说明：主要是由于本年建造厂房和购买设备支出增加、\n    投资支付的现金增加及处置权益性投资取得的现金减少所致。\n\n(9) 筹资活动产生的现金流量净额变动原因说明：主要是由于本年收到少数股东资本注资所致。\n\n本期公司业务类型、利润构成或利润来源发生重大变动的详细说明\n□适用     √不适用\n\n2.收入和成本分析\n√适用     □不适用\n    收入和成本情况请参阅下方表格。\n\n\n\n\n                                               25 /232",
+      "readable": true,
+      "text_hash": "f94c7c325187f82dd0689e62c3a93fbae806af3e3a8285b50fd7c6f148db2514",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 26,
+      "text": "                              中芯国际集成电路制造有限公司2025                 年年度报告\n\n\n(1)主营业务分行业、分产品、分地区、分销售模式情况\n\n                                                                           单位：千元          币种：人民币\n                                         主营业务分行业情况\n                    主营业务           主营业务          毛利率        主营业务收           主营业务成            毛利率比上\n    分行业               收入             成本          （%）        入比上年增           本比上年增           年增减（%）\n                                                             减（%）             减（%）\n集成电路行业            66,580,241      52,025,072       21.9             16.6             12.0    增加   3.2  个\n                                                                                                  百分点\n                                         主营业务分产品情况\n                    主营业务           主营业务          毛利率        主营业务收           主营业务成            毛利率比上\n    分产品               收入             成本          （%）        入比上年增           本比上年增           年增减（%）\n                                                             减（%）             减（%）\n集成电路晶圆            62,794,043      49,450,277       21.3             17.9             14.1    增加   2.7  个\n制造代工                                                                                              百分点\n其他主营业务              3,786,198      2,574,795       32.0             -2.0            -17.0      增加   12.4\n                                                                                               个百分点\n                                       主营业务分销售模式情况\n                    主营业务           主营业务          毛利率        主营业务收           主营业务成            毛利率比上\n   销售模式               收入             成本          （%）        入比上年增           本比上年增           年增减（%）\n                                                             减（%）             减（%）\n直销模式              66,580,241      52,025,072       21.9             16.6             12.0    增加   3.2  个\n                                                                                                  百分点\n\n                                       主营业务收入按地区分析\n                 以地区分类                                   本报告期                          上年同期\n中国区                                                                  85.6%                         84.6%\n美国区                                                                  11.6%                         12.4%\n欧亚区                                                                   2.8%                          3.0%\n\n                                   集成电路晶圆制造代工收入分析\n                 以应用分类                                   本报告期                          上年同期\n智能手机                                                                 23.1%                         27.8%\n电脑与平板                                                                14.8%                         16.6%\n消费电子                                                                 43.2%                         37.8%\n互联与可穿戴                                                                7.9%                         10.0%\n工业与汽车                                                                11.0%                          7.8%\n                 以尺寸分类                                  本报告期                          上年同期\n8英寸晶圆                                                                22.9%                         22.7%\n12 英寸晶圆                                                              77.1%                         77.3%\n\n(2)产销量情况分析表\n√适用      □不适用\n                                                                    生产量比         销售量比          库存量比\n主要产品          单位        生产量            销售量            库存量           上年增减         上年增减          上年增减\n                                                                     （%）           （%）           （%）\n晶圆           片        10,126,337      9,696,824      1,596,016           19.7          20.9         36.8\n\n产销量情况说明：库存量增长的原因主要是生产备货。\n                                                 26 /232",
+      "readable": true,
+      "text_hash": "f910b6e216091735d9634523d4cc2065af30610be412b09e44f05e6b8eff16d1",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    },
+    {
+      "page": 27,
+      "text": "                           中芯国际集成电路制造有限公司2025               年年度报告\n\n\n(3)重大采购合同、重大销售合同的履行情况\n\n□适用     √不适用\n\n(4)成本分析表\n                                                                      单位：千元         币种：人民币\n                                           分行业情况\n                 成本构成                          本期占总          上年同期         上年同期        本期金额较\n   分行业              项目          本期金额           成本比例            金额         占总成本        上年同期变\n                                                  (%)                      比例(%)       动比例(%)\n集成电路行业           生产成本           52,025,072         100.0    46,457,139        100.0          12.0\n                                           分产品情况\n                 成本构成                          本期占总          上年同期         上年同期        本期金额较\n   分产品              项目          本期金额           成本比例            金额         占总成本        上年同期变\n                                                  (%)                      比例(%)       动比例(%)\n集成电路晶圆           直接材料             3,201,141          6.2     2,867,481          6.2          11.6\n制造代工\n集成电路晶圆           直接人工               690,815          1.3       733,524          1.6          -5.8\n制造代工\n集成电路晶圆           制造费用           45,558,322          87.6    39,752,816         85.6          14.6\n制造代工\n其他主营业务           生产成本             2,574,794          4.9     3,103,318          6.6         -17.0\n\n\n\n(5)报告期主要子公司股权变动导致合并范围变化\n□适用     √不适用\n\n(6)公司报告期内业务、产品或服务发生重大变化或调整有关情况\n□适用     √不适用\n\n(7)主要销售客户及主要供应商情况\n\nA. 公司主要销售客户情况\n√适用     □不适用\n    本报告期内，第一名和前五名客户销售额分别占年度主营业务收入的                                         8.0%和   35.8%；其中前\n五名客户交易中无关联方销售。\n\n    据本公司所知悉，于             2025 年，本公司董事或其他股东（就董事所知拥有本公司已发行股本\n5%或以上者）或其各自联系人未拥有本集团五大客户的任何权益。\n\n报告期内公司贸易业务收入占营业收入比例超过                            10%的贸易业务前五名销售客户\n□适用     √不适用\n\nB. 公司主要供应商情况\n√适用     □不适用\n    本报告期内，前五名原材料供应商采购额占年度原材料采购总额的                                        25.7%；其中前五名原材\n料供应商交易中无关联方采购。\n\n\n\n                                             27 /232",
+      "readable": true,
+      "text_hash": "9767040c75b98c54fdc9b38d179f77058906dcbedc4476e1e989d9c3053eff2c",
+      "extraction_method": "shared-pdf-pypdf-layout.structured-notes.v1",
+      "layout_quality": "usable"
+    }
+  ],
+  "accepted_records": [],
+  "evidence": {
+    "schema_version": "company_profile_common_core_evidence.v1",
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "688981.SH",
+      "report_id": "asset_49d8a86524a8bb73888f2e57e0942300",
+      "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+      "report_period": "2025-12-31",
+      "published_at": "2026-03-26T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "spans": [],
+    "reused_facts": [],
+    "unresolved_field_ids": [],
+    "gaps": [],
+    "prepared_evidence": []
+  },
+  "chapters": [],
+  "completed_scopes": [],
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "688981.SH",
+      "report_id": "asset_49d8a86524a8bb73888f2e57e0942300",
+      "document_version": "c022cf9323967f66a239ce4f60b30507bc341db6e660a53db9c2966a9ef35531",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2450,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+        "quality_review_profile": "semantic_extraction__scorpio_grok",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction__deepseek",
+        "review_max_output_tokens": 16384,
+        "section_guide_version": "company_profile_section_guide.2026-11-15.company-features.v4",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.column-wrapped-amounts.v8",
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_max_output_tokens": 12000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_review_execution": "deferred",
+        "workpaper_review_policy": "company_profile_workpaper_review.v16",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 1000000,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 66844,
+      "tokens_remaining": 933156
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  }
+}

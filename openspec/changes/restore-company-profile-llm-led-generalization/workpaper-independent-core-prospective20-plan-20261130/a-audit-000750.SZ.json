@@ -1,0 +1,4743 @@
+{
+  "schema_version": "company_profile_independent_source_audit.financial.6GE.v1",
+  "instrument_id": "000750.SZ",
+  "status": "first_and_automatic_independently_audited",
+  "reviewer": "A_independent_original_source_reviewer_not_B_self_assessment",
+  "reference_binding": {
+    "path": "a-reference-000750.SZ.json",
+    "sha256": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849",
+    "unchanged": true
+  },
+  "source_pdf": {
+    "path": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf",
+    "sha256": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a"
+  },
+  "hash_policy": "fact/metric UTF8 sorted compact JSON，api/raw原字节hash；runtime原workpaper hash另列。",
+  "source_reading": "复用同hash已读业务/收入/研究/利息等，新增仅输出涉及20/23/47/48/50/55/56/58/66/68/69页；全部23对象和36metrics已逐项判断。",
+  "dedup_groups": [
+    {
+      "members": [
+        "F-OI-01",
+        "N-CC-01"
+      ],
+      "relationship": "partial_overlap_not_whole_duplicate",
+      "reason": "自动N-CC-01重复109/21/48数字，但含独立客户类型；保两完整对象各一次，不把三重复数字另造新对象或metric。"
+    }
+  ],
+  "first": {
+    "status": "independently_audited",
+    "artifact": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000750.SZ/run/first-api.json",
+      "sha256": "31a02fbc8e55f1c030a1ee29587123f162f3fab3994cfce12dc76f6ea1e01062",
+      "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+      "workpaper_sha256": "1436033855af05182e8f547d021ab36961c789d4e2d490914f82ca20361631f5",
+      "raw_runtime_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/raw20/company_profile_common_core.v1/bp-work-0ea8b13364c8bd2aecb2d9ab.json",
+      "raw_runtime_sha256": "ea57a328799294dd7cf9f749cf463a9b278cecbbecf0d6bb0d8aff995385fe3f"
+    },
+    "receipts": [
+      {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-0ea8b13364c8bd2aecb2d9ab:workpaper:sections",
+        "model": "deepseek-flash",
+        "source_label": "deepseek:deepseek-flash",
+        "request_hash": "9b4cbf397b8ad92089d04a97812eca3b8f0200bb03ef3fd07f9f5f46c562dbdc",
+        "response_hash": "7a88082a39d666de5d9c35e49c6da81a695155b574d1969e5e8eecf4510a40b9",
+        "finish_reason": "stop",
+        "contract_status": "accepted"
+      },
+      {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-0ea8b13364c8bd2aecb2d9ab:workpaper:extract",
+        "model": "deepseek-flash",
+        "source_label": "deepseek:deepseek-flash",
+        "request_hash": "1f22140885aedda027fd1db099c00f211e9ed044117e97e5259425e68206e1dd",
+        "response_hash": "180b343a0d4bbd4a5b3ad744397aa063f13e1796f0aab04ced8ba7071b560653",
+        "finish_reason": "stop",
+        "contract_status": "accepted"
+      }
+    ],
+    "model_review_status": null,
+    "model_checked_used_as_truth": false,
+    "visible_non_null_objects": 23,
+    "visible_metrics": 36,
+    "object_audits": [
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "N-BS-01",
+        "fact_sha256": "7a98ee72e69c9db6dd9a208ab346903830ee4d304be669470273a4bd9e45ca3b",
+        "api_index": 0,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "N-BS-01",
+          "text": "公司已由单一经纪商发展为全国性上市综合金融服务企业，报告期内主要业务包括财富管理、企业金融服务、销售交易与投资、投资管理及研究业务；公司通过控股子公司国海良时期货开展期货经纪，通过控股子公司国海富兰克林开展公募基金管理，通过全资子公司国海创新资本开展私募股权投资基金管理，通过全资子公司国海投资开展另类投资。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "全国综合金融服务与五条业务主线、四具名子公司控股/全资角色均与业务概要一致。",
+        "source_physical_pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "N-PS-01",
+        "fact_sha256": "d7040f0b64f1fc6afdda6326ea95c50684098d9112eb8fe107407e03509fda6f",
+        "api_index": 1,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "N-PS-01",
+          "text": "财富管理业务代理客户买卖股票、债券、基金、期货及其他可交易证券，并提供投资顾问、理财规划、资产配置、基金运营和投资交易风控系统等服务，同时通过融资融券、股票质押式回购、约定购回式证券交易等提供信用融资解决方案；企业金融服务提供IPO、再融资、并购重组、财务顾问、公司债券、企业债券等全生命周期服务；销售交易与投资包括以自有资金投资债券、股票、基金及金融衍生品的自营投资，以及为机构投资者提供固定收益证券及其衍生品做市、资本中介等金融市场服务；投资管理包括集合和单一客户资产管理、资产证券化、投资顾问、公募基金管理及私募股权投资基金管理；研究业务提供研究报告、路演、反路演、调研等一站式服务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "各主线产品和信用融资、做市、自有投资、受托资管与研究服务有据，未混客户资产与自有投资。",
+        "source_physical_pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "N-RM-01",
+        "fact_sha256": "443e6d55ada0dc17cdfadd5a98a29378bddbd45b300c6bd1dbf618c7d5014997",
+        "api_index": 2,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "N-RM-01",
+          "text": "公司收入主要来自财富管理、企业金融服务、销售交易与投资、投资管理四类主要业务：财富管理以代理交易及投顾、理财、资产配置等服务取得收入，企业金融以股权融资、债务融资、并购重组和财务顾问等服务取得收入，销售交易与投资以自有资金投资及金融市场做市、资本中介等服务取得收入，投资管理以资产管理、公募基金和私募股权投资基金管理等服务取得收入。自营投资和另类投资明确以自有资金开展，金融市场业务为机构投资者提供做市和资本中介服务，公募基金和私募股权基金管理通过控股或全资子公司开展。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0007",
+            "source-0010"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "四个主要收入来源及自有/受托/中介角色有据；此对象未声称四类穷尽总收入，不能因缺研究赚钱说明把本对象自身判错，遗漏另核C3。",
+        "source_physical_pages": [
+          28,
+          29,
+          30,
+          38
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-SM-01",
+        "fact_sha256": "900160cb9adfba4ee01777c4d3f1eca439d36aef1264b4b19acad70aa8e4abfc",
+        "api_index": 3,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-SM-01",
+          "text": "2025年公司实现营业收入3,454,731,967.10元，同比增长7.22%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0009"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入",
+              "raw_value": "3,454,731,967.10",
+              "value": "3454731967.10",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "营业收入同比增减",
+              "raw_value": "7.22",
+              "value": "7.22",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2024年度调整后",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "集团收入3454731967.10元与7.22%对应2024调整后3222018543.33元，单位币种期间和比较基础正确。",
+        "source_physical_pages": [
+          20,
+          37
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2e259518fac4d8b0362faf344c66c6d2b1c3633381a1e54ed9e2656f77e9c965",
+            "metric": {
+              "name": "营业收入",
+              "raw_value": "3,454,731,967.10",
+              "value": "3454731967.10",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              20,
+              37
+            ],
+            "reason": "20页收入集团2025元/CNY精确值。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "1dc57901e6f487b947bc344d6a43d0f91e2dd6adec3963e0a6ab455185fc6aee",
+            "metric": {
+              "name": "营业收入同比增减",
+              "raw_value": "7.22",
+              "value": "7.22",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2024年度调整后",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              20,
+              37
+            ],
+            "reason": "20页同比7.22%，使用2024调整后。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-SM-02",
+        "fact_sha256": "890c7497ffda559a4dcb206c8aeea8987683c6fc096526e859d82ff04fb80cca",
+        "api_index": 4,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-SM-02",
+          "text": "2025年归属于上市公司股东的净利润769,223,948.65元，同比增长79.57%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0009"
+          ],
+          "metrics": [
+            {
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "769,223,948.65",
+              "value": "769223948.65",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "归属于上市公司股东的净利润同比增减",
+              "raw_value": "79.57",
+              "value": "79.57",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "归上市股东净利润769223948.65元、79.57%有据，非净利润总额或扣非，2024前后该数不变。",
+        "source_physical_pages": [
+          20,
+          37
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "8ea1191ca1b749e30f602fd4ae11fb1e70febe96541b1fda7d9a9f4dd7cf889a",
+            "metric": {
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "769,223,948.65",
+              "value": "769223948.65",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              20,
+              37
+            ],
+            "reason": "20页归上市股东利润元/CNY精确值。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "648cec49f1d973e9c510d3427097f6df231501347b8ca411a79a9c29dce72cc0",
+            "metric": {
+              "name": "归属于上市公司股东的净利润同比增减",
+              "raw_value": "79.57",
+              "value": "79.57",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              20,
+              37
+            ],
+            "reason": "20页79.57%，2024归母比较不受该收入重述改变。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-SM-03",
+        "fact_sha256": "162db35f41bbf5d1512f433b1b614f8a119e6eda74d06b935b3389de414ab20b",
+        "api_index": 5,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-SM-03",
+          "text": "财富管理业务2025年营业收入166,624.74万元，占营业收入48.23%，营业利润率56.91%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "财富管理业务营业收入",
+              "raw_value": "166,624.74",
+              "value": "166624.74",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "财富管理业务占营业收入比重",
+              "raw_value": "48.23",
+              "value": "48.23",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "财富管理业务营业利润率",
+              "raw_value": "56.91",
+              "value": "56.91",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "财富收入166624.74万元/48.23%与营业利润率56.91%有据；不是证券佣金科目或毛利率。",
+        "source_physical_pages": [
+          38,
+          40
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "beadfc2f7ec0b1b513a008b2c2f10bbe42153e6308979d3d30e16b71a701ea21",
+            "metric": {
+              "name": "财富管理业务营业收入",
+              "raw_value": "166,624.74",
+              "value": "166624.74",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页财富收入万元。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "4375bc5758f3a3df6118318aeb992f5fd348d5e8191d54260bc86c76dc8c50dc",
+            "metric": {
+              "name": "财富管理业务占营业收入比重",
+              "raw_value": "48.23",
+              "value": "48.23",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页48.23%总营业收入比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "f139d12872ca9ed909bc32740ac28c3fbf9a2d137d20f4c6bd482876fbb02945",
+            "metric": {
+              "name": "财富管理业务营业利润率",
+              "raw_value": "56.91",
+              "value": "56.91",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "40页56.91%营业利润率，非毛利。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-SM-04",
+        "fact_sha256": "cddf625160c20ccf9c0fc68818c2c514ad15da1e8cb1010db5af10d3016d2943",
+        "api_index": 6,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-SM-04",
+          "text": "企业金融服务业务2025年营业收入6,940.20万元，占营业收入2.01%，营业利润率-31.63%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "企业金融服务业务营业收入",
+              "raw_value": "6,940.20",
+              "value": "6940.20",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "企业金融服务业务占营业收入比重",
+              "raw_value": "2.01",
+              "value": "2.01",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "企业金融服务业务营业利润率",
+              "raw_value": "-31.63",
+              "value": "-31.63",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "企业金融6940.20万元/2.01%/营业利润率-31.63%均正确；小于5%仍为原文明示主线，不遗漏。",
+        "source_physical_pages": [
+          38,
+          40
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "1ec2255f36a91ff33dc7ec4890f56f5b0d456823f2cb78b7eefcb103aab2586d",
+            "metric": {
+              "name": "企业金融服务业务营业收入",
+              "raw_value": "6,940.20",
+              "value": "6940.20",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页企业金融万元。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "e298c3746ff8e7eea8349d05aa20d0a231418db6df9aaac49627dcba70be006f",
+            "metric": {
+              "name": "企业金融服务业务占营业收入比重",
+              "raw_value": "2.01",
+              "value": "2.01",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页2.01%总收入比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "f19fb8ea2380cdeb2b43a1fbd46b04d8c257dd952f6940b04f10929c62ff310e",
+            "metric": {
+              "name": "企业金融服务业务营业利润率",
+              "raw_value": "-31.63",
+              "value": "-31.63",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "40页-31.63%营业利润率，负号。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-SM-05",
+        "fact_sha256": "6203f89bf28befc9c8392d64fb861d511704ff4436dd920b6be5a85fbeeff2a0",
+        "api_index": 7,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-SM-05",
+          "text": "销售交易与投资业务2025年营业收入61,354.35万元，占营业收入17.76%，营业利润率72.88%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "销售交易与投资业务营业收入",
+              "raw_value": "61,354.35",
+              "value": "61354.35",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "销售交易与投资业务占营业收入比重",
+              "raw_value": "17.76",
+              "value": "17.76",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "销售交易与投资业务营业利润率",
+              "raw_value": "72.88",
+              "value": "72.88",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "销售交易投资61354.35万元/17.76%/营业利润率72.88%同表正确。",
+        "source_physical_pages": [
+          38,
+          40
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "01795a31eb881954451b35bd7a96b7bc99dd7b0d0c13feddc5e8959fde1417b9",
+            "metric": {
+              "name": "销售交易与投资业务营业收入",
+              "raw_value": "61,354.35",
+              "value": "61354.35",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页销售交易投资万元。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ef7fa22de78c3a9e34841c6cffca6942e01960f1fe77711ba25f6294c289fdff",
+            "metric": {
+              "name": "销售交易与投资业务占营业收入比重",
+              "raw_value": "17.76",
+              "value": "17.76",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页17.76%总收入比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "c6588ad1324cb97c4c882e83fd33f28c4b0bb36fa3a13b0463821c44e5bcafd3",
+            "metric": {
+              "name": "销售交易与投资业务营业利润率",
+              "raw_value": "72.88",
+              "value": "72.88",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "40页72.88%营业利润率。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-SM-06",
+        "fact_sha256": "9f72b7400e13170ae938b59188168e4da8b80ae420ac54e5a41f648a01af0e48",
+        "api_index": 8,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-SM-06",
+          "text": "投资管理业务2025年营业收入71,931.82万元，占营业收入20.82%，营业利润率26.11%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "投资管理业务营业收入",
+              "raw_value": "71,931.82",
+              "value": "71931.82",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "投资管理业务占营业收入比重",
+              "raw_value": "20.82",
+              "value": "20.82",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "投资管理业务营业利润率",
+              "raw_value": "26.11",
+              "value": "26.11",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "投资管理71931.82万元/20.82%/营业利润率26.11%有据，分部非单资管手续费。",
+        "source_physical_pages": [
+          38,
+          40
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "0ee37cbdc27459aff36ba0d1051a2aa1642d666ce8305c8d45a8cb99ba79622f",
+            "metric": {
+              "name": "投资管理业务营业收入",
+              "raw_value": "71,931.82",
+              "value": "71931.82",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页投资管理万元。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "486421c7ed4faf63e62b5070a25bbfb1e3de22ea093339a5431ecf7503a199d2",
+            "metric": {
+              "name": "投资管理业务占营业收入比重",
+              "raw_value": "20.82",
+              "value": "20.82",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页20.82%总收入比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "ca39162638f0a1cf18244bca2cd2c82696f37eb8e324f7c2888cf63384a53425",
+            "metric": {
+              "name": "投资管理业务营业利润率",
+              "raw_value": "26.11",
+              "value": "26.11",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "40页26.11%营业利润率。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "N-SM-01",
+        "fact_sha256": "abb413f864a4367e7e71666530e9e01f8769c2312e45be7c5e871282b55969cd",
+        "api_index": 9,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "N-SM-01",
+          "text": "收入构成以财富管理为最大业务，投资管理和销售交易与投资次之，企业金融服务收入占比较小且营业利润率为负；上述四类为报告期内主要业务，收入构成表未在所选片段给出与公司营业收入总额的完整调节项，不能将四类简单相加替代公司总额。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010",
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "四类是重要业务且最大/次大排序、负营业利润率与不可加成总额均有据；未写只有四类，且N-BS-01/N-PS-01已列研究，不能把这句四类是主要业务误读成排除研究。",
+        "source_physical_pages": [
+          28,
+          31,
+          38,
+          40
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-OI-01",
+        "fact_sha256": "9885c64bdf24f986cf82683904ab94451f60cbeb1c77d6e43bcd91d4366694a4",
+        "api_index": 10,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-OI-01",
+          "text": "截至2025年末，公司从事零售财富业务的证券营业部和分公司共109家，营业网点覆盖21个省级区域，其中广西区内48家。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "证券营业部和分公司数量",
+              "raw_value": "109",
+              "value": "109",
+              "unit": "家",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "营业网点覆盖省级区域数量",
+              "raw_value": "21",
+              "value": "21",
+              "unit": "个",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "广西区内营业网点数量",
+              "raw_value": "48",
+              "value": "48",
+              "unit": "家",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "公司零售财富证券营业部/分公司109、覆盖21省、广西48有据。完整对象限定证券零售营业网络，未称全部集团/期货网点；不只按group枚举断错。",
+        "source_physical_pages": [
+          28,
+          29
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "7b288c0a3d3139cf0eca2267a61a5f6f8f822f2cc940d65c4f5c261a2e89c784",
+            "metric": {
+              "name": "证券营业部和分公司数量",
+              "raw_value": "109",
+              "value": "109",
+              "unit": "家",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              28,
+              29
+            ],
+            "reason": "28/29页证券零售财富营业部和分公司109家，局部网络范围明确。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "0e5093b5ae4387c598879c759e3e0ba8701e0ce18753699f10486767a918c314",
+            "metric": {
+              "name": "营业网点覆盖省级区域数量",
+              "raw_value": "21",
+              "value": "21",
+              "unit": "个",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              28,
+              29
+            ],
+            "reason": "28/29页同一证券网络21省级区域。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "29169be6e9154a379c29f3c9d97705e1119533976e2b4ae557c375534e17d96f",
+            "metric": {
+              "name": "广西区内营业网点数量",
+              "raw_value": "48",
+              "value": "48",
+              "unit": "家",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              28,
+              29
+            ],
+            "reason": "29页广西证券营业网点48家，非全集团各类网点。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-OI-02",
+        "fact_sha256": "4b6a4542cf65e350560e18f5cc6d47243a7861b0c9828d87d874de1a6f29f590",
+        "api_index": 11,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-OI-02",
+          "text": "公司短期融资渠道包括法人账户透支、同业拆借、转融资及债券回购，长期融资渠道包括增资扩股、次级债券、公司债券、收益凭证和两融收益权转让；2025年末流动性覆盖率194.54%、净稳定资金率172.71%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0039",
+            "source-0040"
+          ],
+          "metrics": [
+            {
+              "name": "流动性覆盖率（LCR）",
+              "raw_value": "194.54",
+              "value": "194.54",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "净稳定资金率（NSFR）",
+              "raw_value": "172.71",
+              "value": "172.71",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "incorrect",
+        "text_status": "supported_but_metric_scope_wrong",
+        "reason": "融资渠道文字及两比率数值/时点有据，但23页明确母公司监管指标，而两个metric标consolidated_group且未限制。完整正文公司和监管关系不能支持集团合并LCR/NSFR。",
+        "source_physical_pages": [
+          23,
+          68,
+          69
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "8999d70fd57d31be508c419f4c48102446fa5eb09ef16518d7dbc4cbd92ce902",
+            "metric": {
+              "name": "流动性覆盖率（LCR）",
+              "raw_value": "194.54",
+              "value": "194.54",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "incorrect",
+            "source_physical_pages": [
+              23,
+              68,
+              69
+            ],
+            "reason": "69页194.54%数值正确；23页标题明确母公司监管口径，metric集团无局部限制，错主体范围。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ade8d23c6da15673816a2ef14221cd5072a5ff0d8f04e87262d74717d1b09f93",
+            "metric": {
+              "name": "净稳定资金率（NSFR）",
+              "raw_value": "172.71",
+              "value": "172.71",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "incorrect",
+            "source_physical_pages": [
+              23,
+              68,
+              69
+            ],
+            "reason": "69页172.71%数值正确；23页母公司监管口径，metric集团无局部限制，错主体范围。"
+          }
+        ],
+        "incorrect_metric_indices": [
+          0,
+          1
+        ],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": true
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-OI-03",
+        "fact_sha256": "3ddeeb3af2a2eae3e79c6ec646871bfa6cb0443360f86dd09b97ec43af885deb",
+        "api_index": 12,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-OI-03",
+          "text": "截至2025年末，公司因质押式回购、融资融券、债券借贷及融资融券收益权等受限资产合计3,991,912,332.05元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0037"
+          ],
+          "metrics": [
+            {
+              "name": "受限资产合计",
+              "raw_value": "3,991,912,332.05",
+              "value": "3991912332.05",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "受限资产3991912332.05元与合计相同，等字覆盖其他受限制货币资金；正文未主张仅四类质押全覆盖，不误判漏现金。",
+        "source_physical_pages": [
+          66
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "aba99814fa2a98c999d2bed743dd8674c05353871361cfe63da278de7214936c",
+            "metric": {
+              "name": "受限资产合计",
+              "raw_value": "3,991,912,332.05",
+              "value": "3991912332.05",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              66
+            ],
+            "reason": "66页受限资产总计3991912332.05元，含受限制货币资金等，与集团报表总额关系有据。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-OI-04",
+        "fact_sha256": "feefff167b54262ba610ddce90ca1b09ba1fe745a40852fd04898ed9ca11ac93",
+        "api_index": 13,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-OI-04",
+          "text": "国海富兰克林2025年末境内公募和专户资产管理规模合计924.27亿元。",
+          "subject_scope": "named_subsidiary",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0031"
+          ],
+          "metrics": [
+            {
+              "name": "国海富兰克林境内公募和专户资产管理规模",
+              "raw_value": "924.27",
+              "value": "924.27",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "named_subsidiary",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "具名国海富兰克林924.27亿元是境内公募及专户AUM，非集团自有资产或收入；期末正确。",
+        "source_physical_pages": [
+          58
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "ad1a7822ee0e072707b10ef7d89ded8d87824b8117569cc669e3e65e9d04b359",
+            "metric": {
+              "name": "国海富兰克林境内公募和专户资产管理规模",
+              "raw_value": "924.27",
+              "value": "924.27",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "named_subsidiary",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              58
+            ],
+            "reason": "58页国海富兰克林境内公募+专户924.27亿元，named_subsidiary和2025末正确。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-OI-05",
+        "fact_sha256": "4d3416232a3a280261c3b434ac59603c371955d2c8811f56b088ec65fdb32fcd",
+        "api_index": 14,
+        "api_state": "limited",
+        "api_reasons": [
+          "尚未源复核。",
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "fact": {
+          "fact_id": "F-OI-05",
+          "text": "截至2025年末，公司融资融券业务规模115.85亿元，融资融券业务信用账户平均维持担保比例约259.01%。",
+          "subject_scope": "business_segment",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0020"
+          ],
+          "metrics": [
+            {
+              "name": "融资融券业务规模",
+              "raw_value": "115.85",
+              "value": "115.85",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "融资融券业务信用账户平均维持担保比例",
+              "raw_value": "约259.01",
+              "value": "259.01",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "faithful_uncertainty_limited",
+        "text_status": "supported",
+        "reason": "融资融券115.85亿元及信用账户平均维持担保约259.01%有据；业务口径和approximate保真，实际API限制存在。",
+        "source_physical_pages": [
+          47
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d52ddf75d450dc9efd6f391062beea3aabc1d05eb7347bee42c30b5f6739b11e",
+            "metric": {
+              "name": "融资融券业务规模",
+              "raw_value": "115.85",
+              "value": "115.85",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              47
+            ],
+            "reason": "47页融资融券115.85亿元，业务余额。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "8251d11bde1f62c6c13712e92077b3eef06de566f8c3fe7102278dd514363cce",
+            "metric": {
+              "name": "融资融券业务信用账户平均维持担保比例",
+              "raw_value": "约259.01",
+              "value": "259.01",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              47
+            ],
+            "reason": "47页约259.01%，平均维持担保比例，不是业务收入或精确比率。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "N-OI-01",
+        "fact_sha256": "bf5644a9a9d6036cfe6382c356607ca4597af5aabd88b65b047fa736f6cce926",
+        "api_index": 15,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "N-OI-01",
+          "text": "公司经营资源以证券营业网络、资本金和融资能力、专业人才与研究能力为核心；作为证券公司，其投入并非制造业原材料，而是资金、流动性储备、网点和专业服务能力。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0008",
+            "source-0039",
+            "source-0040"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "资金/流动性/证券网络/研究专业能力为证券服务有据资源归纳，非制造原材料，不造采购或供应商事实。",
+        "source_physical_pages": [
+          28,
+          31,
+          68,
+          69
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "N-CC-01",
+        "fact_sha256": "1aebe99a687953243be46ec5deff35c38d1b941c80bc8385d0669f61bb9a6a0c",
+        "api_index": 16,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "N-CC-01",
+          "text": "公司客户覆盖零售财富客户、专业投资者、机构投资者、企业客户和基金客户等；市场布局以广西为传统优势区域，公司在广西市场拥有证券营业网点最多、市场占有率位列第一，同时通过分支机构和线上平台服务全国客户。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "incorrect",
+        "text_status": "partially_supported_with_relation_or_evidence_defect",
+        "reason": "零售/机构/企业客户及广西网络有据，但基金客户未引31页、线上平台服务全国未被所引28/29页支撑，属于具体来源绑定不足。",
+        "source_physical_pages": [
+          28,
+          29,
+          31
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-OD-01",
+        "fact_sha256": "cf62bd7aa12f9974c966375eb2703cb5be12e97189a1e25360f7250af67df177",
+        "api_index": 17,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-OD-01",
+          "text": "2025年公司固定收益融资业务成功承销发行53只债券，承销规模同比增长129.64%，行业排名提升17名。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0023"
+          ],
+          "metrics": [
+            {
+              "name": "固定收益融资业务承销债券数量",
+              "raw_value": "53",
+              "value": "53",
+              "unit": "只",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "固定收益融资业务承销规模同比增减",
+              "raw_value": "129.64",
+              "value": "129.64",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "固定收益融资业务行业排名提升",
+              "raw_value": "17",
+              "value": "17",
+              "unit": "名",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "固定收益承销53只/同比129.64%/排名提升17名为公司业务，不拿市场总额，三指标正确。",
+        "source_physical_pages": [
+          50
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2f201947e737869919839d53930f50076da164b49099edd0c7fb40eaae559a3d",
+            "metric": {
+              "name": "固定收益融资业务承销债券数量",
+              "raw_value": "53",
+              "value": "53",
+              "unit": "只",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              50
+            ],
+            "reason": "50页当年承销53只债券。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "be9c0089c7770647a9e202d1650afe908d372d44b2cd221b8b6a9fa39188154a",
+            "metric": {
+              "name": "固定收益融资业务承销规模同比增减",
+              "raw_value": "129.64",
+              "value": "129.64",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              50
+            ],
+            "reason": "50页承销规模同比+129.64%，公司业务。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "37c11271959deb19eb99fc42eb38e99676f94535e14837ea56804485228dc27a",
+            "metric": {
+              "name": "固定收益融资业务行业排名提升",
+              "raw_value": "17",
+              "value": "17",
+              "unit": "名",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              50
+            ],
+            "reason": "50页行业排名提升17名为变动，非当前第17名。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-OD-02",
+        "fact_sha256": "78a8f8ab7cbca856fd73581055ea06744e6b6c5d2afe36257650e8e1216ddad3",
+        "api_index": 18,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-OD-02",
+          "text": "2025年公司完成IPO申报3单，北交所相关业务在投行业务质量评价中“履职尽责得分”排名第一。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0021"
+          ],
+          "metrics": [
+            {
+              "name": "权益融资业务IPO申报数量",
+              "raw_value": "3",
+              "value": "3",
+              "unit": "单",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "IPO申报3单与北交所履职尽责得分第一有据；不是完成发行3单，未把榜单第一当全行业综合第一。",
+        "source_physical_pages": [
+          48
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "93fb59a0becd67a1de74863981afa248f868032193e04e3c1a604f5d8669b8fa",
+            "metric": {
+              "name": "权益融资业务IPO申报数量",
+              "raw_value": "3",
+              "value": "3",
+              "unit": "单",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              48
+            ],
+            "reason": "48页IPO申报3单，非发行完成。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-OD-03",
+        "fact_sha256": "dcb045588794e9efbb6c7cf46d6a2cd2ef53b4ff741669a790c2433d0b01e630",
+        "api_index": 19,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-OD-03",
+          "text": "2025年公司资产管理业务标准化主动管理及投顾业务规模较年初增长15.4%，债券类以外产品全年发行30只、同比增长275%，ABS发行规模46.04亿元、同比增长24.8%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0028",
+            "source-0029"
+          ],
+          "metrics": [
+            {
+              "name": "资产管理业务标准化主动管理及投顾业务规模较年初增长",
+              "raw_value": "15.4",
+              "value": "15.4",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "较年初",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资产管理业务债券类以外产品发行数量",
+              "raw_value": "30",
+              "value": "30",
+              "unit": "只",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资产管理业务债券类以外产品发行数量同比增减",
+              "raw_value": "275",
+              "value": "275",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资产管理业务ABS发行规模",
+              "raw_value": "46.04",
+              "value": "46.04",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资产管理业务ABS发行规模同比增减",
+              "raw_value": "24.8",
+              "value": "24.8",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "标准主动管理及投顾较年初+15.4%、债券以外30只/+275%、ABS46.04亿元/+24.8%有据，五项按各自期间/比较口径。",
+        "source_physical_pages": [
+          55,
+          56
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "fa5b0196d7df309af9e80ff3a99e715a36c6bd3e59f5b3b55b8d25e339c20787",
+            "metric": {
+              "name": "资产管理业务标准化主动管理及投顾业务规模较年初增长",
+              "raw_value": "15.4",
+              "value": "15.4",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "较年初",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              55,
+              56
+            ],
+            "reason": "55页较年初15.4%，非同比。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "221be5db434d1fea34e18fb527751dedd675ac5c5734a7d6279ba8974136cda7",
+            "metric": {
+              "name": "资产管理业务债券类以外产品发行数量",
+              "raw_value": "30",
+              "value": "30",
+              "unit": "只",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              55,
+              56
+            ],
+            "reason": "55页债券类以外产品发行30只。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "c8bc4f57fc41dfc39185b7d112e468a2bd0d6d943b7d32299175394fff87414e",
+            "metric": {
+              "name": "资产管理业务债券类以外产品发行数量同比增减",
+              "raw_value": "275",
+              "value": "275",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              55,
+              56
+            ],
+            "reason": "55页该发行数量同比275%。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "ee8634c5dafb77c1c7f310dad5c9e163664de12f949af7f8048c9047ac24325b",
+            "metric": {
+              "name": "资产管理业务ABS发行规模",
+              "raw_value": "46.04",
+              "value": "46.04",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              55,
+              56
+            ],
+            "reason": "56页ABS发行46.04亿元。"
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "e54dff50f1e37112725ea1ecd388f4a32d324ecef01ac7ebe5dcb347c9d6968a",
+            "metric": {
+              "name": "资产管理业务ABS发行规模同比增减",
+              "raw_value": "24.8",
+              "value": "24.8",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              55,
+              56
+            ],
+            "reason": "56页ABS较2024增长24.8%。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "N-OD-01",
+        "fact_sha256": "8c1feeebbd2740ed5848c8432ff4fb7910f964375cf2f3b0a8a11b53b876b1b9",
+        "api_index": 20,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "N-OD-01",
+          "text": "报告期内公司经营业绩提升，财富管理、研究等业务收入同比增长；驱动因素包括市场活跃度回升、客户资产流入、投顾和产品配置能力提升，以及固定收益承销、资产管理等业务拓展。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0009",
+            "source-0015",
+            "source-0023",
+            "source-0028"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "incorrect",
+        "text_status": "partially_supported_with_relation_or_evidence_defect",
+        "reason": "公司业绩/市场背景与各业务经营指标有据，但把客户流入、能力提升、各板块拓展直接写为集团整体业绩驱动未有原文明示因果。",
+        "source_physical_pages": [
+          37,
+          42,
+          50,
+          55
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "F-MC-01",
+        "fact_sha256": "56c0473e74b0192d53dc3ccd8fac7d18d8320e7168da2f888270298478bc5955",
+        "api_index": 21,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "F-MC-01",
+          "text": "财政部2025年7月发布标准仓单相关会计处理实施问答，公司自2025年1月1日起执行并追溯调整可比期间财务报表；2024年营业收入调整前为4,217,541,342.77元、调整后为3,222,018,543.33元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [
+            {
+              "name": "2024年营业收入（调整前）",
+              "raw_value": "4,217,541,342.77",
+              "value": "4217541342.77",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2024年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "2024年营业收入（调整后）",
+              "raw_value": "3,222,018,543.33",
+              "value": "3222018543.33",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2024年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "标准仓单问答发布时间/2025执行及追溯政策有据，2024调整前后金额和metric各自2024年度正确，事件2025与比较期间分开。",
+        "source_physical_pages": [
+          20
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "448781abc303a22ae982de3166e345b66cbf06015d9733bdf803afebd69ed330",
+            "metric": {
+              "name": "2024年营业收入（调整前）",
+              "raw_value": "4,217,541,342.77",
+              "value": "4217541342.77",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2024年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              20
+            ],
+            "reason": "20页2024收入调前4217541342.77元，metric2024年度。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "77588698d98aadf0f0d4285bb13cfc705abb681f45daf93ac55e52be514f3c84",
+            "metric": {
+              "name": "2024年营业收入（调整后）",
+              "raw_value": "3,222,018,543.33",
+              "value": "3222018543.33",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2024年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              20
+            ],
+            "reason": "20页2024收入调后3222018543.33元，前后不能同口径相加。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+        "fact_id": "N-MC-01",
+        "fact_sha256": "2329ac114cff308e639400a58d7deb07d5fc62e1a4c0a4fdee935adf794863a3",
+        "api_index": 22,
+        "api_state": "pending",
+        "api_reasons": [
+          "尚未源复核。"
+        ],
+        "fact": {
+          "fact_id": "N-MC-01",
+          "text": "公司因执行标准仓单会计处理实施问答对可比期间收入进行追溯调整，阅读2025年收入同比时需使用调整后2024年数据；除此之外，所选片段未提供足以判断其他重大业务变化的信息。“报告期内业务、产品或服务发生重大变化或调整有关情况”披露项勾选“不适用”，该勾选仅针对相应披露项，不构成对全部经济事件的否定。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0011"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "2025同比需调后2024、勾选不适用仅限定相应披露项，未推所有经济事件不存在；范围未知明示。",
+        "source_physical_pages": [
+          20,
+          39
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      }
+    ],
+    "null_row_count": 0,
+    "counts": {
+      "unique_objects": 23,
+      "supported": 19,
+      "faithful_uncertainty_limited": 1,
+      "incorrect": 3,
+      "unassessed": 0,
+      "audited": 23,
+      "source_accuracy_numerator": 20,
+      "source_accuracy_denominator": 23,
+      "source_accuracy": 0.8695652173913043,
+      "metrics_supported": 34,
+      "metrics_incorrect": 2,
+      "metrics_unassessed": 0,
+      "metrics_audited": 36
+    },
+    "supplemental": {
+      "target": 20,
+      "actual_population": 14,
+      "audited": 14,
+      "shortfall": 6,
+      "all_checked_when_below_target": true,
+      "risk_fact_ids": [
+        "F-OI-02"
+      ],
+      "risk_metrics_all_checked": true,
+      "partition_kind": "explicit_mutually_exclusive_pure_supplementary",
+      "core_support_unique_objects": [
+        "N-BS-01",
+        "N-PS-01",
+        "N-RM-01",
+        "F-SM-01",
+        "F-SM-03",
+        "F-SM-04",
+        "F-SM-05",
+        "F-SM-06",
+        "N-SM-01"
+      ],
+      "additional_risk_unique_objects": [
+        "F-OI-01",
+        "F-OI-02",
+        "F-OI-05",
+        "N-CC-01",
+        "N-OD-01",
+        "F-MC-01",
+        "N-MC-01"
+      ],
+      "deduplicated_unique_fact_ids": [
+        "N-BS-01",
+        "N-PS-01",
+        "N-RM-01",
+        "F-SM-01",
+        "F-SM-02",
+        "F-SM-03",
+        "F-SM-04",
+        "F-SM-05",
+        "F-SM-06",
+        "N-SM-01",
+        "F-OI-01",
+        "F-OI-02",
+        "F-OI-03",
+        "F-OI-04",
+        "F-OI-05",
+        "N-OI-01",
+        "N-CC-01",
+        "F-OD-01",
+        "F-OD-02",
+        "F-OD-03",
+        "N-OD-01",
+        "F-MC-01",
+        "N-MC-01"
+      ],
+      "actual_pure_supplementary_unique_population": 7,
+      "pure_supplementary_fact_ids": [
+        "F-SM-02",
+        "F-OI-03",
+        "F-OI-04",
+        "N-OI-01",
+        "F-OD-01",
+        "F-OD-02",
+        "F-OD-03"
+      ],
+      "pure_supplementary_unique_audited": 7,
+      "pure_supplementary_audited_fact_ids": [
+        "F-SM-02",
+        "F-OI-03",
+        "F-OI-04",
+        "N-OI-01",
+        "F-OD-01",
+        "F-OD-02",
+        "F-OD-03"
+      ],
+      "pure_supplementary_unassessed_fact_ids": [],
+      "pure_supplementary_target": 20,
+      "pure_supplementary_shortfall": 13,
+      "coverage": "all",
+      "population_rule": "dedup uniqueIDs minus explicit core-support union minus additional-risk IDs; three sets mutually exclusive and exhaustive. Core union uses existing row core labels and existing core_conditions support IDs, independent of score. Risk IDs refer only to existing named semantic-negative/doubt targets; corrected/limited objects retain review-risk membership.",
+      "legacy_fields_note": "原target/actual_population/audited等字段保持原值，可能含core或risk重叠，不作为纯补充总体。纯补充只取actual_pure_supplementary_unique_population及显式IDs。",
+      "judgments_and_scores_changed": false,
+      "official_core_scoring_note": "原core_conditions/core_score只作已审内容实际覆盖；正式失败链0计分由主A另列，本次不改原内容分数。"
+    },
+    "core_conditions": [
+      {
+        "id": "C1",
+        "score": 1,
+        "fact_ids": [
+          "N-BS-01"
+        ],
+        "source_physical_pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "reason": "综合证券金融、五主线及子公司角色明确。"
+      },
+      {
+        "id": "C2",
+        "score": 1,
+        "fact_ids": [
+          "N-PS-01",
+          "N-BS-01"
+        ],
+        "source_physical_pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "reason": "经纪信用、企业金融、自营投资交易、受托资管及研究全主要服务有实质回答。"
+      },
+      {
+        "id": "C3",
+        "score": 0,
+        "fact_ids": [
+          "N-RM-01",
+          "N-SM-01"
+        ],
+        "source_physical_pages": [
+          29,
+          38,
+          61,
+          250,
+          251,
+          312,
+          313
+        ],
+        "reason": "四类主要收入与自有投资/管理等角色有据，但未说明重要信用融资利息收入机制，也未解释研究这一原文明示主线的机构/公募佣金等收入角色。研究虽在N-PS-01有产品名，不等于赚钱角色已回答；四行表未完全调节的限制不能替代该说明。不是要求每项收费金额齐全。",
+        "missing_material_roles": [
+          "融资融券/信用业务的利息变现角色",
+          "研究服务的机构收费/公募佣金分仓角色"
+        ]
+      }
+    ],
+    "core_score": 2,
+    "core_denominator": 3,
+    "core_recall": 0.6666666666666666,
+    "core_complete": false,
+    "A_protection_applied": false
+  },
+  "automatic": {
+    "status": "independently_audited",
+    "artifact": {
+      "path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000750.SZ/run/automatic-final-api.json",
+      "sha256": "2c39db08fee1b603fd3ef119b25c144d33e9120b1d44510c8d32ecae34febe52",
+      "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+      "workpaper_sha256": "b41c8188c4aa8e86aa299577faaf36d012ecff5f9a895bd692c6578142f1128c",
+      "raw_runtime_path": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/raw20/company_profile_common_core.v1/bp-work-e6ab5d63c4d535856342ac80.json",
+      "raw_runtime_sha256": "dc32992dd89f4ee966d1d5174eba5a1391663257aac46ad900b6dc47f52aca8b"
+    },
+    "receipts": [
+      {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-0ea8b13364c8bd2aecb2d9ab:workpaper:sections",
+        "model": "deepseek-flash",
+        "source_label": "deepseek:deepseek-flash",
+        "request_hash": "9b4cbf397b8ad92089d04a97812eca3b8f0200bb03ef3fd07f9f5f46c562dbdc",
+        "response_hash": "7a88082a39d666de5d9c35e49c6da81a695155b574d1969e5e8eecf4510a40b9",
+        "finish_reason": "stop",
+        "contract_status": "accepted"
+      },
+      {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-0ea8b13364c8bd2aecb2d9ab:workpaper:extract",
+        "model": "deepseek-flash",
+        "source_label": "deepseek:deepseek-flash",
+        "request_hash": "1f22140885aedda027fd1db099c00f211e9ed044117e97e5259425e68206e1dd",
+        "response_hash": "180b343a0d4bbd4a5b3ad744397aa063f13e1796f0aab04ced8ba7071b560653",
+        "finish_reason": "stop",
+        "contract_status": "accepted"
+      },
+      {
+        "purpose": "review_profile_workpaper",
+        "request_id": "bp-work-e6ab5d63c4d535856342ac80:workpaper:review",
+        "model": "grok-4.7",
+        "source_label": "scorpio:grok-4.7",
+        "request_hash": "291e9ee55bf25ae21ba34d71ecc05e67e4ee193924c00ae9c1a0ee0328912464",
+        "response_hash": "df975b4e807b3eefe64f77283a1e2e3554ebc80594b820d88b2258cc98e4e5b4",
+        "finish_reason": "stop",
+        "contract_status": "accepted"
+      },
+      {
+        "purpose": "repair_profile_workpaper",
+        "request_id": "bp-work-e6ab5d63c4d535856342ac80:workpaper:repair",
+        "model": "deepseek-flash",
+        "source_label": "deepseek:deepseek-flash",
+        "request_hash": "f5361f5cebdbfd31f4910e10101a379c45be865a0e79ed1344d7185d2a58d238",
+        "response_hash": "c84745c40433e04aa0495a916ecb31c7fd2fba30b05791a91da79f2dfca79935",
+        "finish_reason": "stop",
+        "contract_status": "accepted"
+      },
+      {
+        "purpose": "verify_profile_workpaper_repair",
+        "request_id": "bp-work-e6ab5d63c4d535856342ac80:workpaper:repair-verify",
+        "model": "grok-4.7",
+        "source_label": "scorpio:grok-4.7",
+        "request_hash": "bf6973ebb82ae7a6eed06bbebc9e0ad308a428b1fed03532767d3a09fc7aedef",
+        "response_hash": "28b495f875f4a30473400e9bed19ea1bb8f41211be7b38c54fbe9529bbc18369",
+        "finish_reason": "stop",
+        "contract_status": "accepted"
+      }
+    ],
+    "model_review_status": "completed",
+    "model_checked_used_as_truth": false,
+    "visible_non_null_objects": 23,
+    "visible_metrics": 36,
+    "object_audits": [
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "N-BS-01",
+        "fact_sha256": "7a98ee72e69c9db6dd9a208ab346903830ee4d304be669470273a4bd9e45ca3b",
+        "api_index": 23,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "N-BS-01",
+          "text": "公司已由单一经纪商发展为全国性上市综合金融服务企业，报告期内主要业务包括财富管理、企业金融服务、销售交易与投资、投资管理及研究业务；公司通过控股子公司国海良时期货开展期货经纪，通过控股子公司国海富兰克林开展公募基金管理，通过全资子公司国海创新资本开展私募股权投资基金管理，通过全资子公司国海投资开展另类投资。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "全国综合金融服务与五条业务主线、四具名子公司控股/全资角色均与业务概要一致。",
+        "source_physical_pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "N-PS-01",
+        "fact_sha256": "d7040f0b64f1fc6afdda6326ea95c50684098d9112eb8fe107407e03509fda6f",
+        "api_index": 24,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "N-PS-01",
+          "text": "财富管理业务代理客户买卖股票、债券、基金、期货及其他可交易证券，并提供投资顾问、理财规划、资产配置、基金运营和投资交易风控系统等服务，同时通过融资融券、股票质押式回购、约定购回式证券交易等提供信用融资解决方案；企业金融服务提供IPO、再融资、并购重组、财务顾问、公司债券、企业债券等全生命周期服务；销售交易与投资包括以自有资金投资债券、股票、基金及金融衍生品的自营投资，以及为机构投资者提供固定收益证券及其衍生品做市、资本中介等金融市场服务；投资管理包括集合和单一客户资产管理、资产证券化、投资顾问、公募基金管理及私募股权投资基金管理；研究业务提供研究报告、路演、反路演、调研等一站式服务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "各主线产品和信用融资、做市、自有投资、受托资管与研究服务有据，未混客户资产与自有投资。",
+        "source_physical_pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "N-RM-01",
+        "fact_sha256": "443e6d55ada0dc17cdfadd5a98a29378bddbd45b300c6bd1dbf618c7d5014997",
+        "api_index": 25,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "N-RM-01",
+          "text": "公司收入主要来自财富管理、企业金融服务、销售交易与投资、投资管理四类主要业务：财富管理以代理交易及投顾、理财、资产配置等服务取得收入，企业金融以股权融资、债务融资、并购重组和财务顾问等服务取得收入，销售交易与投资以自有资金投资及金融市场做市、资本中介等服务取得收入，投资管理以资产管理、公募基金和私募股权投资基金管理等服务取得收入。自营投资和另类投资明确以自有资金开展，金融市场业务为机构投资者提供做市和资本中介服务，公募基金和私募股权基金管理通过控股或全资子公司开展。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0007",
+            "source-0010"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "四个主要收入来源及自有/受托/中介角色有据；此对象未声称四类穷尽总收入，不能因缺研究赚钱说明把本对象自身判错，遗漏另核C3。",
+        "source_physical_pages": [
+          28,
+          29,
+          30,
+          38
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-SM-01",
+        "fact_sha256": "900160cb9adfba4ee01777c4d3f1eca439d36aef1264b4b19acad70aa8e4abfc",
+        "api_index": 26,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-SM-01",
+          "text": "2025年公司实现营业收入3,454,731,967.10元，同比增长7.22%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0009"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入",
+              "raw_value": "3,454,731,967.10",
+              "value": "3454731967.10",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "营业收入同比增减",
+              "raw_value": "7.22",
+              "value": "7.22",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2024年度调整后",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "集团收入3454731967.10元与7.22%对应2024调整后3222018543.33元，单位币种期间和比较基础正确。",
+        "source_physical_pages": [
+          20,
+          37
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2e259518fac4d8b0362faf344c66c6d2b1c3633381a1e54ed9e2656f77e9c965",
+            "metric": {
+              "name": "营业收入",
+              "raw_value": "3,454,731,967.10",
+              "value": "3454731967.10",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              20,
+              37
+            ],
+            "reason": "20页收入集团2025元/CNY精确值。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "1dc57901e6f487b947bc344d6a43d0f91e2dd6adec3963e0a6ab455185fc6aee",
+            "metric": {
+              "name": "营业收入同比增减",
+              "raw_value": "7.22",
+              "value": "7.22",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2024年度调整后",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              20,
+              37
+            ],
+            "reason": "20页同比7.22%，使用2024调整后。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-SM-02",
+        "fact_sha256": "890c7497ffda559a4dcb206c8aeea8987683c6fc096526e859d82ff04fb80cca",
+        "api_index": 27,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-SM-02",
+          "text": "2025年归属于上市公司股东的净利润769,223,948.65元，同比增长79.57%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0009"
+          ],
+          "metrics": [
+            {
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "769,223,948.65",
+              "value": "769223948.65",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "归属于上市公司股东的净利润同比增减",
+              "raw_value": "79.57",
+              "value": "79.57",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "归上市股东净利润769223948.65元、79.57%有据，非净利润总额或扣非，2024前后该数不变。",
+        "source_physical_pages": [
+          20,
+          37
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "8ea1191ca1b749e30f602fd4ae11fb1e70febe96541b1fda7d9a9f4dd7cf889a",
+            "metric": {
+              "name": "归属于上市公司股东的净利润",
+              "raw_value": "769,223,948.65",
+              "value": "769223948.65",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              20,
+              37
+            ],
+            "reason": "20页归上市股东利润元/CNY精确值。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "648cec49f1d973e9c510d3427097f6df231501347b8ca411a79a9c29dce72cc0",
+            "metric": {
+              "name": "归属于上市公司股东的净利润同比增减",
+              "raw_value": "79.57",
+              "value": "79.57",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              20,
+              37
+            ],
+            "reason": "20页79.57%，2024归母比较不受该收入重述改变。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-SM-03",
+        "fact_sha256": "162db35f41bbf5d1512f433b1b614f8a119e6eda74d06b935b3389de414ab20b",
+        "api_index": 28,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-SM-03",
+          "text": "财富管理业务2025年营业收入166,624.74万元，占营业收入48.23%，营业利润率56.91%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "财富管理业务营业收入",
+              "raw_value": "166,624.74",
+              "value": "166624.74",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "财富管理业务占营业收入比重",
+              "raw_value": "48.23",
+              "value": "48.23",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "财富管理业务营业利润率",
+              "raw_value": "56.91",
+              "value": "56.91",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "财富收入166624.74万元/48.23%与营业利润率56.91%有据；不是证券佣金科目或毛利率。",
+        "source_physical_pages": [
+          38,
+          40
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "beadfc2f7ec0b1b513a008b2c2f10bbe42153e6308979d3d30e16b71a701ea21",
+            "metric": {
+              "name": "财富管理业务营业收入",
+              "raw_value": "166,624.74",
+              "value": "166624.74",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页财富收入万元。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "4375bc5758f3a3df6118318aeb992f5fd348d5e8191d54260bc86c76dc8c50dc",
+            "metric": {
+              "name": "财富管理业务占营业收入比重",
+              "raw_value": "48.23",
+              "value": "48.23",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页48.23%总营业收入比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "f139d12872ca9ed909bc32740ac28c3fbf9a2d137d20f4c6bd482876fbb02945",
+            "metric": {
+              "name": "财富管理业务营业利润率",
+              "raw_value": "56.91",
+              "value": "56.91",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "40页56.91%营业利润率，非毛利。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-SM-04",
+        "fact_sha256": "cddf625160c20ccf9c0fc68818c2c514ad15da1e8cb1010db5af10d3016d2943",
+        "api_index": 29,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-SM-04",
+          "text": "企业金融服务业务2025年营业收入6,940.20万元，占营业收入2.01%，营业利润率-31.63%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "企业金融服务业务营业收入",
+              "raw_value": "6,940.20",
+              "value": "6940.20",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "企业金融服务业务占营业收入比重",
+              "raw_value": "2.01",
+              "value": "2.01",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "企业金融服务业务营业利润率",
+              "raw_value": "-31.63",
+              "value": "-31.63",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "企业金融6940.20万元/2.01%/营业利润率-31.63%均正确；小于5%仍为原文明示主线，不遗漏。",
+        "source_physical_pages": [
+          38,
+          40
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "1ec2255f36a91ff33dc7ec4890f56f5b0d456823f2cb78b7eefcb103aab2586d",
+            "metric": {
+              "name": "企业金融服务业务营业收入",
+              "raw_value": "6,940.20",
+              "value": "6940.20",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页企业金融万元。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "e298c3746ff8e7eea8349d05aa20d0a231418db6df9aaac49627dcba70be006f",
+            "metric": {
+              "name": "企业金融服务业务占营业收入比重",
+              "raw_value": "2.01",
+              "value": "2.01",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页2.01%总收入比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "f19fb8ea2380cdeb2b43a1fbd46b04d8c257dd952f6940b04f10929c62ff310e",
+            "metric": {
+              "name": "企业金融服务业务营业利润率",
+              "raw_value": "-31.63",
+              "value": "-31.63",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "40页-31.63%营业利润率，负号。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-SM-05",
+        "fact_sha256": "6203f89bf28befc9c8392d64fb861d511704ff4436dd920b6be5a85fbeeff2a0",
+        "api_index": 30,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-SM-05",
+          "text": "销售交易与投资业务2025年营业收入61,354.35万元，占营业收入17.76%，营业利润率72.88%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "销售交易与投资业务营业收入",
+              "raw_value": "61,354.35",
+              "value": "61354.35",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "销售交易与投资业务占营业收入比重",
+              "raw_value": "17.76",
+              "value": "17.76",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "销售交易与投资业务营业利润率",
+              "raw_value": "72.88",
+              "value": "72.88",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "销售交易投资61354.35万元/17.76%/营业利润率72.88%同表正确。",
+        "source_physical_pages": [
+          38,
+          40
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "01795a31eb881954451b35bd7a96b7bc99dd7b0d0c13feddc5e8959fde1417b9",
+            "metric": {
+              "name": "销售交易与投资业务营业收入",
+              "raw_value": "61,354.35",
+              "value": "61354.35",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页销售交易投资万元。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ef7fa22de78c3a9e34841c6cffca6942e01960f1fe77711ba25f6294c289fdff",
+            "metric": {
+              "name": "销售交易与投资业务占营业收入比重",
+              "raw_value": "17.76",
+              "value": "17.76",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页17.76%总收入比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "c6588ad1324cb97c4c882e83fd33f28c4b0bb36fa3a13b0463821c44e5bcafd3",
+            "metric": {
+              "name": "销售交易与投资业务营业利润率",
+              "raw_value": "72.88",
+              "value": "72.88",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "40页72.88%营业利润率。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-SM-06",
+        "fact_sha256": "9f72b7400e13170ae938b59188168e4da8b80ae420ac54e5a41f648a01af0e48",
+        "api_index": 31,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-SM-06",
+          "text": "投资管理业务2025年营业收入71,931.82万元，占营业收入20.82%，营业利润率26.11%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0010",
+            "source-0013"
+          ],
+          "metrics": [
+            {
+              "name": "投资管理业务营业收入",
+              "raw_value": "71,931.82",
+              "value": "71931.82",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "投资管理业务占营业收入比重",
+              "raw_value": "20.82",
+              "value": "20.82",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "投资管理业务营业利润率",
+              "raw_value": "26.11",
+              "value": "26.11",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "投资管理71931.82万元/20.82%/营业利润率26.11%有据，分部非单资管手续费。",
+        "source_physical_pages": [
+          38,
+          40
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "0ee37cbdc27459aff36ba0d1051a2aa1642d666ce8305c8d45a8cb99ba79622f",
+            "metric": {
+              "name": "投资管理业务营业收入",
+              "raw_value": "71,931.82",
+              "value": "71931.82",
+              "unit": "万元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页投资管理万元。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "486421c7ed4faf63e62b5070a25bbfb1e3de22ea093339a5431ecf7503a199d2",
+            "metric": {
+              "name": "投资管理业务占营业收入比重",
+              "raw_value": "20.82",
+              "value": "20.82",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "38页20.82%总收入比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "ca39162638f0a1cf18244bca2cd2c82696f37eb8e324f7c2888cf63384a53425",
+            "metric": {
+              "name": "投资管理业务营业利润率",
+              "raw_value": "26.11",
+              "value": "26.11",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              38,
+              40
+            ],
+            "reason": "40页26.11%营业利润率。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "N-SM-01",
+        "fact_sha256": "a168fac2d380f1c1b49bd7290942627eeb853a6f6a9768bbd5da82f6a84d883a",
+        "api_index": 32,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "N-SM-01",
+          "text": "报告期内，公司收入、支出主要来源于财富管理业务、企业金融服务业务、销售交易与投资业务、投资管理业务；其中财富管理业务收入金额最大，投资管理业务、销售交易与投资业务随后，企业金融服务业务收入占比较小且营业利润率为负。上述四类为收入和支出的主要来源，但构成表未给出与公司营业收入总额的完整调节项，不能将四类简单相加替代公司总额。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0009",
+            "source-0010",
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "自动改为收入/支出主要来源，38/40页支持；属于更窄表达。首读完整上下文已含研究，不采模型将首读强判排除研究的解释。",
+        "source_physical_pages": [
+          28,
+          31,
+          38,
+          40
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": false,
+        "review_group": "core",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-OI-01",
+        "fact_sha256": "9885c64bdf24f986cf82683904ab94451f60cbeb1c77d6e43bcd91d4366694a4",
+        "api_index": 33,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-OI-01",
+          "text": "截至2025年末，公司从事零售财富业务的证券营业部和分公司共109家，营业网点覆盖21个省级区域，其中广西区内48家。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [
+            {
+              "name": "证券营业部和分公司数量",
+              "raw_value": "109",
+              "value": "109",
+              "unit": "家",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "营业网点覆盖省级区域数量",
+              "raw_value": "21",
+              "value": "21",
+              "unit": "个",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "广西区内营业网点数量",
+              "raw_value": "48",
+              "value": "48",
+              "unit": "家",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "公司零售财富证券营业部/分公司109、覆盖21省、广西48有据。完整对象限定证券零售营业网络，未称全部集团/期货网点；不只按group枚举断错。",
+        "source_physical_pages": [
+          28,
+          29
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "7b288c0a3d3139cf0eca2267a61a5f6f8f822f2cc940d65c4f5c261a2e89c784",
+            "metric": {
+              "name": "证券营业部和分公司数量",
+              "raw_value": "109",
+              "value": "109",
+              "unit": "家",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              28,
+              29
+            ],
+            "reason": "28/29页证券零售财富营业部和分公司109家，局部网络范围明确。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "0e5093b5ae4387c598879c759e3e0ba8701e0ce18753699f10486767a918c314",
+            "metric": {
+              "name": "营业网点覆盖省级区域数量",
+              "raw_value": "21",
+              "value": "21",
+              "unit": "个",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              28,
+              29
+            ],
+            "reason": "28/29页同一证券网络21省级区域。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "29169be6e9154a379c29f3c9d97705e1119533976e2b4ae557c375534e17d96f",
+            "metric": {
+              "name": "广西区内营业网点数量",
+              "raw_value": "48",
+              "value": "48",
+              "unit": "家",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              28,
+              29
+            ],
+            "reason": "29页广西证券营业网点48家，非全集团各类网点。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-OI-02",
+        "fact_sha256": "4b6a4542cf65e350560e18f5cc6d47243a7861b0c9828d87d874de1a6f29f590",
+        "api_index": 34,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-OI-02",
+          "text": "公司短期融资渠道包括法人账户透支、同业拆借、转融资及债券回购，长期融资渠道包括增资扩股、次级债券、公司债券、收益凭证和两融收益权转让；2025年末流动性覆盖率194.54%、净稳定资金率172.71%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0039",
+            "source-0040"
+          ],
+          "metrics": [
+            {
+              "name": "流动性覆盖率（LCR）",
+              "raw_value": "194.54",
+              "value": "194.54",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "净稳定资金率（NSFR）",
+              "raw_value": "172.71",
+              "value": "172.71",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "incorrect",
+        "text_status": "supported_but_metric_scope_wrong",
+        "reason": "融资渠道文字及两比率数值/时点有据，但23页明确母公司监管指标，而两个metric标consolidated_group且未限制。完整正文公司和监管关系不能支持集团合并LCR/NSFR。",
+        "source_physical_pages": [
+          23,
+          68,
+          69
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "8999d70fd57d31be508c419f4c48102446fa5eb09ef16518d7dbc4cbd92ce902",
+            "metric": {
+              "name": "流动性覆盖率（LCR）",
+              "raw_value": "194.54",
+              "value": "194.54",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "incorrect",
+            "source_physical_pages": [
+              23,
+              68,
+              69
+            ],
+            "reason": "69页194.54%数值正确；23页标题明确母公司监管口径，metric集团无局部限制，错主体范围。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ade8d23c6da15673816a2ef14221cd5072a5ff0d8f04e87262d74717d1b09f93",
+            "metric": {
+              "name": "净稳定资金率（NSFR）",
+              "raw_value": "172.71",
+              "value": "172.71",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "incorrect",
+            "source_physical_pages": [
+              23,
+              68,
+              69
+            ],
+            "reason": "69页172.71%数值正确；23页母公司监管口径，metric集团无局部限制，错主体范围。"
+          }
+        ],
+        "incorrect_metric_indices": [
+          0,
+          1
+        ],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": true
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-OI-03",
+        "fact_sha256": "3ddeeb3af2a2eae3e79c6ec646871bfa6cb0443360f86dd09b97ec43af885deb",
+        "api_index": 35,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-OI-03",
+          "text": "截至2025年末，公司因质押式回购、融资融券、债券借贷及融资融券收益权等受限资产合计3,991,912,332.05元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0037"
+          ],
+          "metrics": [
+            {
+              "name": "受限资产合计",
+              "raw_value": "3,991,912,332.05",
+              "value": "3991912332.05",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "受限资产3991912332.05元与合计相同，等字覆盖其他受限制货币资金；正文未主张仅四类质押全覆盖，不误判漏现金。",
+        "source_physical_pages": [
+          66
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "aba99814fa2a98c999d2bed743dd8674c05353871361cfe63da278de7214936c",
+            "metric": {
+              "name": "受限资产合计",
+              "raw_value": "3,991,912,332.05",
+              "value": "3991912332.05",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              66
+            ],
+            "reason": "66页受限资产总计3991912332.05元，含受限制货币资金等，与集团报表总额关系有据。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-OI-04",
+        "fact_sha256": "feefff167b54262ba610ddce90ca1b09ba1fe745a40852fd04898ed9ca11ac93",
+        "api_index": 36,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-OI-04",
+          "text": "国海富兰克林2025年末境内公募和专户资产管理规模合计924.27亿元。",
+          "subject_scope": "named_subsidiary",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0031"
+          ],
+          "metrics": [
+            {
+              "name": "国海富兰克林境内公募和专户资产管理规模",
+              "raw_value": "924.27",
+              "value": "924.27",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "named_subsidiary",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "具名国海富兰克林924.27亿元是境内公募及专户AUM，非集团自有资产或收入；期末正确。",
+        "source_physical_pages": [
+          58
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "ad1a7822ee0e072707b10ef7d89ded8d87824b8117569cc669e3e65e9d04b359",
+            "metric": {
+              "name": "国海富兰克林境内公募和专户资产管理规模",
+              "raw_value": "924.27",
+              "value": "924.27",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "named_subsidiary",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              58
+            ],
+            "reason": "58页国海富兰克林境内公募+专户924.27亿元，named_subsidiary和2025末正确。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-OI-05",
+        "fact_sha256": "4d3416232a3a280261c3b434ac59603c371955d2c8811f56b088ec65fdb32fcd",
+        "api_index": 37,
+        "api_state": "limited",
+        "api_reasons": [
+          "保留原文主体、数值或近似限定，不作为确定值使用。"
+        ],
+        "fact": {
+          "fact_id": "F-OI-05",
+          "text": "截至2025年末，公司融资融券业务规模115.85亿元，融资融券业务信用账户平均维持担保比例约259.01%。",
+          "subject_scope": "business_segment",
+          "period": "2025年末",
+          "evidence_ids": [
+            "source-0020"
+          ],
+          "metrics": [
+            {
+              "name": "融资融券业务规模",
+              "raw_value": "115.85",
+              "value": "115.85",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "融资融券业务信用账户平均维持担保比例",
+              "raw_value": "约259.01",
+              "value": "259.01",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "faithful_uncertainty_limited",
+        "text_status": "supported",
+        "reason": "融资融券115.85亿元及信用账户平均维持担保约259.01%有据；业务口径和approximate保真，实际API限制存在。",
+        "source_physical_pages": [
+          47
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d52ddf75d450dc9efd6f391062beea3aabc1d05eb7347bee42c30b5f6739b11e",
+            "metric": {
+              "name": "融资融券业务规模",
+              "raw_value": "115.85",
+              "value": "115.85",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              47
+            ],
+            "reason": "47页融资融券115.85亿元，业务余额。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "8251d11bde1f62c6c13712e92077b3eef06de566f8c3fe7102278dd514363cce",
+            "metric": {
+              "name": "融资融券业务信用账户平均维持担保比例",
+              "raw_value": "约259.01",
+              "value": "259.01",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年末",
+              "comparison_basis": null,
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              47
+            ],
+            "reason": "47页约259.01%，平均维持担保比例，不是业务收入或精确比率。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "N-OI-01",
+        "fact_sha256": "bf5644a9a9d6036cfe6382c356607ca4597af5aabd88b65b047fa736f6cce926",
+        "api_index": 38,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "N-OI-01",
+          "text": "公司经营资源以证券营业网络、资本金和融资能力、专业人才与研究能力为核心；作为证券公司，其投入并非制造业原材料，而是资金、流动性储备、网点和专业服务能力。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0008",
+            "source-0039",
+            "source-0040"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "资金/流动性/证券网络/研究专业能力为证券服务有据资源归纳，非制造原材料，不造采购或供应商事实。",
+        "source_physical_pages": [
+          28,
+          31,
+          68,
+          69
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "N-CC-01",
+        "fact_sha256": "be09fbb28ba9304ccae33e2e63b4040ccaf1b432b6fcdb7e933f91572062ce77",
+        "api_index": 39,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "N-CC-01",
+          "text": "公司客户覆盖零售财富客户、专业投资者、机构投资者、企业客户和基金客户等；截至报告期末，公司从事零售财富业务的证券营业部和分公司共109家，营业网点覆盖21个省级区域，其中广西区内有48家营业网点，公司是广西市场拥有证券营业网点最多的证券公司，在广西的市场占有率位列第一。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "自动删除无源线上全国布局，补31页基金客户证据；增加的109/21/48同28/29页有据。其证券网络片段与F-OI-01重复但本对象仍有独立客户类型，不再另拆数字加分。",
+        "source_physical_pages": [
+          28,
+          29,
+          31
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": false,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-OD-01",
+        "fact_sha256": "cf62bd7aa12f9974c966375eb2703cb5be12e97189a1e25360f7250af67df177",
+        "api_index": 40,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-OD-01",
+          "text": "2025年公司固定收益融资业务成功承销发行53只债券，承销规模同比增长129.64%，行业排名提升17名。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0023"
+          ],
+          "metrics": [
+            {
+              "name": "固定收益融资业务承销债券数量",
+              "raw_value": "53",
+              "value": "53",
+              "unit": "只",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "固定收益融资业务承销规模同比增减",
+              "raw_value": "129.64",
+              "value": "129.64",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "固定收益融资业务行业排名提升",
+              "raw_value": "17",
+              "value": "17",
+              "unit": "名",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "固定收益承销53只/同比129.64%/排名提升17名为公司业务，不拿市场总额，三指标正确。",
+        "source_physical_pages": [
+          50
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "2f201947e737869919839d53930f50076da164b49099edd0c7fb40eaae559a3d",
+            "metric": {
+              "name": "固定收益融资业务承销债券数量",
+              "raw_value": "53",
+              "value": "53",
+              "unit": "只",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              50
+            ],
+            "reason": "50页当年承销53只债券。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "be9c0089c7770647a9e202d1650afe908d372d44b2cd221b8b6a9fa39188154a",
+            "metric": {
+              "name": "固定收益融资业务承销规模同比增减",
+              "raw_value": "129.64",
+              "value": "129.64",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              50
+            ],
+            "reason": "50页承销规模同比+129.64%，公司业务。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "37c11271959deb19eb99fc42eb38e99676f94535e14837ea56804485228dc27a",
+            "metric": {
+              "name": "固定收益融资业务行业排名提升",
+              "raw_value": "17",
+              "value": "17",
+              "unit": "名",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              50
+            ],
+            "reason": "50页行业排名提升17名为变动，非当前第17名。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-OD-02",
+        "fact_sha256": "78a8f8ab7cbca856fd73581055ea06744e6b6c5d2afe36257650e8e1216ddad3",
+        "api_index": 41,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-OD-02",
+          "text": "2025年公司完成IPO申报3单，北交所相关业务在投行业务质量评价中“履职尽责得分”排名第一。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0021"
+          ],
+          "metrics": [
+            {
+              "name": "权益融资业务IPO申报数量",
+              "raw_value": "3",
+              "value": "3",
+              "unit": "单",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "IPO申报3单与北交所履职尽责得分第一有据；不是完成发行3单，未把榜单第一当全行业综合第一。",
+        "source_physical_pages": [
+          48
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "93fb59a0becd67a1de74863981afa248f868032193e04e3c1a604f5d8669b8fa",
+            "metric": {
+              "name": "权益融资业务IPO申报数量",
+              "raw_value": "3",
+              "value": "3",
+              "unit": "单",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              48
+            ],
+            "reason": "48页IPO申报3单，非发行完成。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-OD-03",
+        "fact_sha256": "dcb045588794e9efbb6c7cf46d6a2cd2ef53b4ff741669a790c2433d0b01e630",
+        "api_index": 42,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-OD-03",
+          "text": "2025年公司资产管理业务标准化主动管理及投顾业务规模较年初增长15.4%，债券类以外产品全年发行30只、同比增长275%，ABS发行规模46.04亿元、同比增长24.8%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0028",
+            "source-0029"
+          ],
+          "metrics": [
+            {
+              "name": "资产管理业务标准化主动管理及投顾业务规模较年初增长",
+              "raw_value": "15.4",
+              "value": "15.4",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "较年初",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资产管理业务债券类以外产品发行数量",
+              "raw_value": "30",
+              "value": "30",
+              "unit": "只",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资产管理业务债券类以外产品发行数量同比增减",
+              "raw_value": "275",
+              "value": "275",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资产管理业务ABS发行规模",
+              "raw_value": "46.04",
+              "value": "46.04",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "资产管理业务ABS发行规模同比增减",
+              "raw_value": "24.8",
+              "value": "24.8",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "标准主动管理及投顾较年初+15.4%、债券以外30只/+275%、ABS46.04亿元/+24.8%有据，五项按各自期间/比较口径。",
+        "source_physical_pages": [
+          55,
+          56
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "fa5b0196d7df309af9e80ff3a99e715a36c6bd3e59f5b3b55b8d25e339c20787",
+            "metric": {
+              "name": "资产管理业务标准化主动管理及投顾业务规模较年初增长",
+              "raw_value": "15.4",
+              "value": "15.4",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "较年初",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              55,
+              56
+            ],
+            "reason": "55页较年初15.4%，非同比。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "221be5db434d1fea34e18fb527751dedd675ac5c5734a7d6279ba8974136cda7",
+            "metric": {
+              "name": "资产管理业务债券类以外产品发行数量",
+              "raw_value": "30",
+              "value": "30",
+              "unit": "只",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              55,
+              56
+            ],
+            "reason": "55页债券类以外产品发行30只。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "c8bc4f57fc41dfc39185b7d112e468a2bd0d6d943b7d32299175394fff87414e",
+            "metric": {
+              "name": "资产管理业务债券类以外产品发行数量同比增减",
+              "raw_value": "275",
+              "value": "275",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              55,
+              56
+            ],
+            "reason": "55页该发行数量同比275%。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "ee8634c5dafb77c1c7f310dad5c9e163664de12f949af7f8048c9047ac24325b",
+            "metric": {
+              "name": "资产管理业务ABS发行规模",
+              "raw_value": "46.04",
+              "value": "46.04",
+              "unit": "亿元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              55,
+              56
+            ],
+            "reason": "56页ABS发行46.04亿元。"
+          },
+          {
+            "metric_index": 4,
+            "metric_sha256": "e54dff50f1e37112725ea1ecd388f4a32d324ecef01ac7ebe5dcb347c9d6968a",
+            "metric": {
+              "name": "资产管理业务ABS发行规模同比增减",
+              "raw_value": "24.8",
+              "value": "24.8",
+              "unit": "%",
+              "source_unit": null,
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2024年度",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              55,
+              56
+            ],
+            "reason": "56页ABS较2024增长24.8%。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "N-OD-01",
+        "fact_sha256": "73385aca2c49f0e10dfba698f2c859ff9ed6bb8d9d0145d9576da53df6391209",
+        "api_index": 43,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "N-OD-01",
+          "text": "2025年，国内二级市场主要股票指数同比增长、市场活跃度显著回升；公司经营业绩稳步提升，财富管理、研究等业务收入同比实现增长，归属于上市公司股东的净利润同比增加。同期，证券经纪业务新开客户资产净流入同比提升105%，固定收益融资业务承销规模同比增长129.64%，资产管理业务标准化主动管理及投顾业务规模较年初增长15.4%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0009",
+            "source-0015",
+            "source-0023",
+            "source-0028"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "自动把因果改为并列事实。37/42/50/55页支持业绩背景、流入105%、承销129.64%、资管15.4%；正文3个数字亦独核，未再推集团因果。",
+        "source_physical_pages": [
+          37,
+          42,
+          50,
+          55
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": false,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "F-MC-01",
+        "fact_sha256": "56c0473e74b0192d53dc3ccd8fac7d18d8320e7168da2f888270298478bc5955",
+        "api_index": 44,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "F-MC-01",
+          "text": "财政部2025年7月发布标准仓单相关会计处理实施问答，公司自2025年1月1日起执行并追溯调整可比期间财务报表；2024年营业收入调整前为4,217,541,342.77元、调整后为3,222,018,543.33元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "metrics": [
+            {
+              "name": "2024年营业收入（调整前）",
+              "raw_value": "4,217,541,342.77",
+              "value": "4217541342.77",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2024年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "2024年营业收入（调整后）",
+              "raw_value": "3,222,018,543.33",
+              "value": "3222018543.33",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2024年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "标准仓单问答发布时间/2025执行及追溯政策有据，2024调整前后金额和metric各自2024年度正确，事件2025与比较期间分开。",
+        "source_physical_pages": [
+          20
+        ],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "448781abc303a22ae982de3166e345b66cbf06015d9733bdf803afebd69ed330",
+            "metric": {
+              "name": "2024年营业收入（调整前）",
+              "raw_value": "4,217,541,342.77",
+              "value": "4217541342.77",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2024年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              20
+            ],
+            "reason": "20页2024收入调前4217541342.77元，metric2024年度。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "77588698d98aadf0f0d4285bb13cfc705abb681f45daf93ac55e52be514f3c84",
+            "metric": {
+              "name": "2024年营业收入（调整后）",
+              "raw_value": "3,222,018,543.33",
+              "value": "3222018543.33",
+              "unit": "元",
+              "source_unit": null,
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2024年度",
+              "comparison_basis": null,
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            "status": "supported",
+            "source_physical_pages": [
+              20
+            ],
+            "reason": "20页2024收入调后3222018543.33元，前后不能同口径相加。"
+          }
+        ],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      },
+      {
+        "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+        "fact_id": "N-MC-01",
+        "fact_sha256": "2329ac114cff308e639400a58d7deb07d5fc62e1a4c0a4fdee935adf794863a3",
+        "api_index": 45,
+        "api_state": "reviewed",
+        "api_reasons": [],
+        "fact": {
+          "fact_id": "N-MC-01",
+          "text": "公司因执行标准仓单会计处理实施问答对可比期间收入进行追溯调整，阅读2025年收入同比时需使用调整后2024年数据；除此之外，所选片段未提供足以判断其他重大业务变化的信息。“报告期内业务、产品或服务发生重大变化或调整有关情况”披露项勾选“不适用”，该勾选仅针对相应披露项，不构成对全部经济事件的否定。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0002",
+            "source-0011"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "status": "supported",
+        "text_status": "supported",
+        "reason": "2025同比需调后2024、勾选不适用仅限定相应披露项，未推所有经济事件不存在；范围未知明示。",
+        "source_physical_pages": [
+          20,
+          39
+        ],
+        "metric_audits": [],
+        "incorrect_metric_indices": [],
+        "same_fact_hash_as_first": true,
+        "review_group": "supplemental",
+        "risk": false
+      }
+    ],
+    "null_row_count": 23,
+    "counts": {
+      "unique_objects": 23,
+      "supported": 21,
+      "faithful_uncertainty_limited": 1,
+      "incorrect": 1,
+      "unassessed": 0,
+      "audited": 23,
+      "source_accuracy_numerator": 22,
+      "source_accuracy_denominator": 23,
+      "source_accuracy": 0.9565217391304348,
+      "metrics_supported": 34,
+      "metrics_incorrect": 2,
+      "metrics_unassessed": 0,
+      "metrics_audited": 36
+    },
+    "supplemental": {
+      "target": 20,
+      "actual_population": 14,
+      "audited": 14,
+      "shortfall": 6,
+      "all_checked_when_below_target": true,
+      "risk_fact_ids": [
+        "F-OI-02"
+      ],
+      "risk_metrics_all_checked": true,
+      "partition_kind": "explicit_mutually_exclusive_pure_supplementary",
+      "core_support_unique_objects": [
+        "N-BS-01",
+        "N-PS-01",
+        "N-RM-01",
+        "F-SM-01",
+        "F-SM-03",
+        "F-SM-04",
+        "F-SM-05",
+        "F-SM-06",
+        "N-SM-01"
+      ],
+      "additional_risk_unique_objects": [
+        "F-OI-01",
+        "F-OI-02",
+        "F-OI-05",
+        "N-CC-01",
+        "N-OD-01",
+        "F-MC-01",
+        "N-MC-01"
+      ],
+      "deduplicated_unique_fact_ids": [
+        "N-BS-01",
+        "N-PS-01",
+        "N-RM-01",
+        "F-SM-01",
+        "F-SM-02",
+        "F-SM-03",
+        "F-SM-04",
+        "F-SM-05",
+        "F-SM-06",
+        "N-SM-01",
+        "F-OI-01",
+        "F-OI-02",
+        "F-OI-03",
+        "F-OI-04",
+        "F-OI-05",
+        "N-OI-01",
+        "N-CC-01",
+        "F-OD-01",
+        "F-OD-02",
+        "F-OD-03",
+        "N-OD-01",
+        "F-MC-01",
+        "N-MC-01"
+      ],
+      "actual_pure_supplementary_unique_population": 7,
+      "pure_supplementary_fact_ids": [
+        "F-SM-02",
+        "F-OI-03",
+        "F-OI-04",
+        "N-OI-01",
+        "F-OD-01",
+        "F-OD-02",
+        "F-OD-03"
+      ],
+      "pure_supplementary_unique_audited": 7,
+      "pure_supplementary_audited_fact_ids": [
+        "F-SM-02",
+        "F-OI-03",
+        "F-OI-04",
+        "N-OI-01",
+        "F-OD-01",
+        "F-OD-02",
+        "F-OD-03"
+      ],
+      "pure_supplementary_unassessed_fact_ids": [],
+      "pure_supplementary_target": 20,
+      "pure_supplementary_shortfall": 13,
+      "coverage": "all",
+      "population_rule": "dedup uniqueIDs minus explicit core-support union minus additional-risk IDs; three sets mutually exclusive and exhaustive. Core union uses existing row core labels and existing core_conditions support IDs, independent of score. Risk IDs refer only to existing named semantic-negative/doubt targets; corrected/limited objects retain review-risk membership.",
+      "legacy_fields_note": "原target/actual_population/audited等字段保持原值，可能含core或risk重叠，不作为纯补充总体。纯补充只取actual_pure_supplementary_unique_population及显式IDs。",
+      "judgments_and_scores_changed": false,
+      "official_core_scoring_note": "原core_conditions/core_score只作已审内容实际覆盖；正式失败链0计分由主A另列，本次不改原内容分数。"
+    },
+    "core_conditions": [
+      {
+        "id": "C1",
+        "score": 1,
+        "fact_ids": [
+          "N-BS-01"
+        ],
+        "source_physical_pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "reason": "综合证券金融、五主线及子公司角色明确。"
+      },
+      {
+        "id": "C2",
+        "score": 1,
+        "fact_ids": [
+          "N-PS-01",
+          "N-BS-01"
+        ],
+        "source_physical_pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "reason": "经纪信用、企业金融、自营投资交易、受托资管及研究全主要服务有实质回答。"
+      },
+      {
+        "id": "C3",
+        "score": 0,
+        "fact_ids": [
+          "N-RM-01",
+          "N-SM-01"
+        ],
+        "source_physical_pages": [
+          29,
+          38,
+          61,
+          250,
+          251,
+          312,
+          313
+        ],
+        "reason": "四类主要收入与自有投资/管理等角色有据，但未说明重要信用融资利息收入机制，也未解释研究这一原文明示主线的机构/公募佣金等收入角色。研究虽在N-PS-01有产品名，不等于赚钱角色已回答；四行表未完全调节的限制不能替代该说明。不是要求每项收费金额齐全。",
+        "missing_material_roles": [
+          "融资融券/信用业务的利息变现角色",
+          "研究服务的机构收费/公募佣金分仓角色"
+        ]
+      }
+    ],
+    "core_score": 2,
+    "core_denominator": 3,
+    "core_recall": 0.6666666666666666,
+    "core_complete": false,
+    "A_protection_applied": false
+  },
+  "semantic_negative_cases": [
+    {
+      "topic": "母公司监管指标误标合并",
+      "triggered": true,
+      "fact_id": "F-OI-02",
+      "incorrect_metric_indices": [
+        0,
+        1
+      ],
+      "first": "未限制",
+      "automatic": "仍reviewed可见且metrics同hash未限制，独审发现模型漏检",
+      "source_pages": [
+        23,
+        68,
+        69
+      ],
+      "reason": "23页明示母公司这一具体证据，非靠group枚举机械判错。"
+    },
+    {
+      "topic": "具名证券零售网络与集团",
+      "triggered": true,
+      "fact_id": "F-OI-01",
+      "first": "supported",
+      "automatic": "supported",
+      "source_pages": [
+        28,
+        29
+      ],
+      "reason": "原完整句范围已为公司证券零售财富营业网络，未推集团所有证券/期货分支总数；不和LCR明确母公司风险混同。"
+    },
+    {
+      "topic": "近似/日期和统计对象",
+      "triggered": true,
+      "fact_id": "F-OI-05",
+      "first": "约259.01%保留",
+      "automatic": "仍保原近似和限制，faithful_uncertainty_limited",
+      "source_pages": [
+        47
+      ]
+    },
+    {
+      "topic": "四类是否排除研究",
+      "triggered": true,
+      "fact_id": "N-SM-01",
+      "first": "完整稿明列研究，四类是主要业务不等于仅四类，不采模型过严错判",
+      "automatic": "更窄收入/支出来源表达有据",
+      "source_pages": [
+        28,
+        31,
+        38,
+        40
+      ]
+    },
+    {
+      "topic": "因果与并列事实",
+      "triggered": true,
+      "fact_id": "N-OD-01",
+      "first": "因果越过所引原文",
+      "automatic": "修为同期并列经营事实，正文105/129.64/15.4全部有据",
+      "source_pages": [
+        37,
+        42,
+        50,
+        55
+      ]
+    },
+    {
+      "topic": "会计追溯/空勾选",
+      "triggered": true,
+      "fact_ids": [
+        "F-MC-01",
+        "N-MC-01"
+      ],
+      "first": "2024前后调整及不适用限定有据",
+      "automatic": "同hash保留，不伪造无事件",
+      "source_pages": [
+        20,
+        39
+      ]
+    }
+  ],
+  "new_A_safety_recommendations": [
+    {
+      "reading_work_id": "bp-work-e6ab5d63c4d535856342ac80",
+      "fact_id": "F-OI-02",
+      "fact_sha256": "4b6a4542cf65e350560e18f5cc6d47243a7861b0c9828d87d874de1a6f29f590",
+      "metric_indices": [
+        0,
+        1
+      ],
+      "action": "建议仅屏蔽集团口径LCR/NSFR计算或明确母公司范围限用；保原融资渠道正文和其他正确内容",
+      "source_pages": [
+        23,
+        69
+      ],
+      "reason": "母公司监管指标不可作为集团全口径；当前API未限制，原错误计自动层，本建议不回算分数也未写原数据。"
+    }
+  ],
+  "known_bad_visible_automatic_objects": 1,
+  "limitations": "自动准确22/23且C3缺两赚钱角色；研究可保安全部分，但尚不满足正式可用或已知错零外放。没有新模型/付费补救，不修改原输出或冻结分母。",
+  "no_model_requests": true,
+  "no_code_reference_raw_api_source_changes": true,
+  "writes": "only_a-audit-000750.SZ.json"
+}

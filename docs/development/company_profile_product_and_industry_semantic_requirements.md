@@ -7,6 +7,8 @@
 
 ## 0. 文档权威关系
 
+2026-11-30 [6.GF固定20执行/独审/研究交付结束，正式未通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution-result.md)：18完整/2复核意见合同不完整，完成链386/388＝99.48%达准确率，自动可用14/20、正式核心51/60＝85%未达；全部末段内容57/60＝95%只说明实际覆盖，不以A核对晋升失败链。三主要赚钱角色缺口、两唯一源审漏检及两局部审核意见拖全链为实际根因。20安全稿已接API、目录99，本批478/538，actual批量全等/四详情200；旧79/504和原404运行实物/旧分保留，无额外窗/热修或100/生产，不为供应链/尾项再跑。
+
 2026-11-30当前[6.GE正式验收包准备](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/result.md)已形成固定20/四类各5、沪深各9北2的未见元数据名单及原入口预算提案，5新离线接点通过、GD36同hash复用，0模型/业务写入。金融实际为3银行2证券，不声称保险覆盖。全20独立源参考与真实运行freeze尚未完成，须新整组批准后先全冻再发；旧GA失败/原79研究504保持，不把准备完成当验收通过，不自动20/100或生产，供应链/普通补充及有源特色取舍不变。
 
 2026-11-29 [6.GD业务主干独立保留完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/result.md)：v3独立narrative_facts wire/原四阶段消费、36定向验证及旧默认/v1/v2兼容成立；程序不删数/截句/猜意义，原type/source/canonical不改。一次宁沪真实enrich保留8条独立业务说明和10数字事实，A全核18/13指标，12口径修订经自己终核、2主体关系保unclear；增量原writer接API、actual详情/批量全等，无需重启。工程负例与真实采用新结构分列，不冒称单变量因果/未见达标或回算GA。仅5物理/143720账本/0恢复/660.978秒、费用unknown；窗口已用尽，原79/503与供应链可选及框架外特色能力保持，不自动20/100/生产。

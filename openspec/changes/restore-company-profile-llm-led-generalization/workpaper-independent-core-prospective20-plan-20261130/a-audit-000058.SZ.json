@@ -1,0 +1,3932 @@
+{
+  "schema_version": "independent_original_source_audit.v1",
+  "instrument_id": "000058.SZ",
+  "auditor_role": "A_independent_original_pdf_source_auditor",
+  "status": "first_and_automatic_independently_audited",
+  "reference": {
+    "file": "a-reference-000058.SZ.json",
+    "sha256": "fc2dd405ee7938c92013e739650e02f5345072ab543f9dd38a5450011082ca2b",
+    "modified": false,
+    "frozen_conditions": 3
+  },
+  "source_pdf": {
+    "path": "/home/python/Quote/data/filings/announcements/blobs/db/db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff.pdf",
+    "sha256": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+    "verification": "复用同hash已读10—13、19—21、130—131页；只为实际输出补核28—30页子公司与并购，非全章节地毯重读。"
+  },
+  "hash_method": "对象hash=sha256(JSON UTF-8 ensure_ascii=false,sort_keys=true,separators=(',',':'));文件hash=原字节。",
+  "scoring_policy": "C1/C2/C3各0/1，按实质主要板块及收入角色，不把合同确认政策、小额项目／产品子类变逐项门槛；真实有源事实与核心遗漏分别判断。",
+  "first": {
+    "status": "audited_all_nonnull_visible_objects",
+    "api_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000058.SZ/run/first-api.json",
+    "api_sha256": "4daf52c8b14a43c286f67e83698fcd91f147dab3fddd8feecf68ebdd52fcd81f",
+    "raw_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/raw20/company_profile_common_core.v1/bp-work-ae7ea301b74edb4c3817d0fb.json",
+    "raw_sha256_at_audit": "e315a864384473f4eeb408febc91f161f912adbc2a31dec425a7fd1c3ef89f80",
+    "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+    "workpaper_sha256_from_api": "2e6b269b4093ffd51b5e72b64593f68170cb1869605f1e40833f013e15a3e208",
+    "receipts": [
+      {
+        "request_id": "bp-work-ae7ea301b74edb4c3817d0fb:workpaper:sections",
+        "purpose": "select_profile_sections",
+        "request_hash": "f43fd808c7ab24008207234cef45dae681fc51f468ff9592f08d9d2a7e4357da",
+        "response_hash": "847c565374f7b2a607becf8820b1cef3ddfe1779b64c154e4ec5a8fc5738f393",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 21947,
+          "output_tokens": 9202,
+          "total_tokens": 31149
+        }
+      },
+      {
+        "request_id": "bp-work-ae7ea301b74edb4c3817d0fb:workpaper:extract",
+        "purpose": "extract_profile_workpaper",
+        "request_hash": "fdfa6c00b32cb0858e7745e860d9ceb9f09971ce737029d4a45d5af9493369b3",
+        "response_hash": "3f81c91bb4b214e572479f7d061c76f8e55f7bf89f20f7b605f0c06f51b41beb",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 13923,
+          "output_tokens": 31023,
+          "total_tokens": 44946
+        }
+      }
+    ],
+    "evidence_bindings": [
+      {
+        "id": "source-0001",
+        "pages": [
+          7
+        ],
+        "sha256": "e187b52be68ceae2afd5c80b0f31d33aa39a12e2ace620878fc90858423bb855"
+      },
+      {
+        "id": "source-0002",
+        "pages": [
+          8
+        ],
+        "sha256": "d926d05c14291920c074c6920b82d010eb576365e49e075ee29e1e2a751def59"
+      },
+      {
+        "id": "source-0003",
+        "pages": [
+          10
+        ],
+        "sha256": "eb5b8fda064925c935c23881edcc64d4d9de0f84cc0ea5628747f3d24c016d84"
+      },
+      {
+        "id": "source-0004",
+        "pages": [
+          11
+        ],
+        "sha256": "9ba2b630697862dd9658b92fef7433fa33128cd4af1e0f3c01b925f98d1c8fc6"
+      },
+      {
+        "id": "source-0005",
+        "pages": [
+          12
+        ],
+        "sha256": "d2ae0df7ef8bc6fcf473d77f405b6ab1b228f423534f727ed3c7b0ec73989570"
+      },
+      {
+        "id": "source-0006",
+        "pages": [
+          13
+        ],
+        "sha256": "2ba80edfbb7fe4f347f5d239089317f994e2fb81c16916dd303fffb0b6cfd6f3"
+      },
+      {
+        "id": "source-0007",
+        "pages": [
+          19
+        ],
+        "sha256": "547aa9fb6ecb97f1f6cce3209b11e2a5d2773b404a61f5b5e18910d2313e294c"
+      },
+      {
+        "id": "source-0008",
+        "pages": [
+          20
+        ],
+        "sha256": "aade3096353774242935973028f92787e142f2f5b47e4f55f444dfa52b1ec309"
+      },
+      {
+        "id": "source-0009",
+        "pages": [
+          21
+        ],
+        "sha256": "a7691bcded5a46e1bf1e5ffe045a910d57b082351f7067103813ce55727fc814"
+      },
+      {
+        "id": "source-0010",
+        "pages": [
+          28
+        ],
+        "sha256": "cc7f933369823d1dfd96e3b218d12a72884f7e139e9e42ea218e4bc0520e6741"
+      },
+      {
+        "id": "source-0011",
+        "pages": [
+          29
+        ],
+        "sha256": "78877dcd90ee4fcfe5024db6b8ba76bb10edfe9c82df9a56123c5a24b8f1223d"
+      },
+      {
+        "id": "source-0012",
+        "pages": [
+          29
+        ],
+        "sha256": "8754f918cf24d5d4c0d782984babb3713987bef8d929ccda01aaca5792f89832"
+      },
+      {
+        "id": "source-0013",
+        "pages": [
+          30
+        ],
+        "sha256": "037cf6f1fdd5c43847df5b94bb7991da17c334d75732e04bc175d1d97e96a7f6"
+      }
+    ],
+    "population": {
+      "visible_nonnull_fact_instances": 24,
+      "metrics": 34,
+      "audited_fact_instances": 24,
+      "audited_metrics": 34,
+      "unassessed_fact_instances": 0,
+      "unassessed_metrics": 0
+    },
+    "fact_audits": [
+      {
+        "api_index": 0,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "BS-F01",
+        "element": "business_structure",
+        "api_state": "pending",
+        "fact_sha256": "740f89643991c22ee9386caa3d5116012797301fbefead25fd3194372d291ffe",
+        "snapshot": {
+          "fact_id": "BS-F01",
+          "text": "2025年营业收入构成表按行业列示电子市场流通、物业经营管理与城市服务、新能源、检验检测认证和房地产开发；公司主要业务介绍列示前四类产业板块。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0007"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10,
+          19
+        ],
+        "reason": "四类主要业务介绍与五类收入表区别正确，保留地产开发。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 1,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "BS-N01",
+        "element": "business_structure",
+        "api_state": "pending",
+        "fact_sha256": "fd68a7014edec3c394be9bc9c522bf02f92b098589c10d6d0de3077fc25b1bca",
+        "snapshot": {
+          "fact_id": "BS-N01",
+          "text": "公司业务组合以电子市场流通、检验检测认证、物业经营管理与城市服务、新能源为主；电子市场流通通过控股、参股及授权等模式运营电子市场网络，检验检测认证以试验服务及试验设备研发制造为核心，物业经营管理与城市服务以专业化、定制化服务为核心，新能源围绕分布式光伏产业链、建筑光伏一体化及综合能源管理展开。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10,
+          11
+        ],
+        "reason": "四类业务核心及控股参股授权模式有源，不把市场商户全部产品视为本公司制造。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 2,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "PS-F01",
+        "element": "products_services",
+        "api_state": "limited",
+        "fact_sha256": "27118898dad3e78022aa03c91b080758f3079af4c8a2173c239f163ecfb1700a",
+        "snapshot": {
+          "fact_id": "PS-F01",
+          "text": "截至报告期末，公司新能源板块累计绿色电力贡献量突破1.8亿千瓦时。",
+          "subject_scope": "business_segment",
+          "period": "截至2025年末",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "metrics": [
+            {
+              "name": "累计绿色电力贡献量",
+              "raw_value": "突破 1.8 亿千瓦时",
+              "value": "1.8",
+              "unit": "亿千瓦时",
+              "source_unit": "亿千瓦时",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "截至2025年末",
+              "comparison_basis": "截至2025年末累计",
+              "qualifier": "greater_than",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "803fb1931a1034a30549bc0af4efa200c0fd56a953945c5f4dc04c3b158cf918"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          11
+        ],
+        "reason": "累计绿色电力贡献量‘突破1.8亿千瓦时’，限定、累计期间和板块正确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "803fb1931a1034a30549bc0af4efa200c0fd56a953945c5f4dc04c3b158cf918",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              11
+            ],
+            "reason": "原值突破1.8亿千瓦时，greater_than限定保留；累计电力贡献非单年发电。"
+          }
+        ]
+      },
+      {
+        "api_index": 3,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "PS-N01",
+        "element": "products_services",
+        "api_state": "pending",
+        "fact_sha256": "de2e1b01777ebcd0ab9a1476a5df9edabf1139bb4af814e23ae92e093872d71c",
+        "snapshot": {
+          "fact_id": "PS-N01",
+          "text": "电子市场流通板块以电子市场运营服务为核心，公司打造赛格电子市场和赛格通信市场等品牌，控股经营的电子市场包括深圳赛格电子市场、赛格通信市场、龙岗赛格、长沙赛格、吴江赛格、西安赛格及西安海荣赛格等，为电子信息产业流通领域提供专业化综合服务。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10
+        ],
+        "reason": "电子市场品牌、具体控股市场与运营综合服务原文明示。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 4,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "PS-N02",
+        "element": "products_services",
+        "api_state": "pending",
+        "fact_sha256": "b4a922aa353e08bd6997e9b9044ac0ef47784bb8d9c416cdf9c4be13bbeb2b4a",
+        "snapshot": {
+          "fact_id": "PS-N02",
+          "text": "检验检测认证业务以试验服务及试验设备研发制造为核心，检测能力覆盖表面分析、性能测试、可靠性和失效分析、气候与力学环境试验、结构强度与可靠性试验等，服务半导体、新能源、航空航天、新一代信息技术、轨道交通、船舶、工程机械等产业及科研院所。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10,
+          11
+        ],
+        "reason": "检测服务、设备研发制造和所服务的产业／科研院所均有源，不把客户行业当自身制造业。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 5,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "PS-N03",
+        "element": "products_services",
+        "api_state": "limited",
+        "fact_sha256": "de38285490e00fa320df0c3e61013ea093a039edac2ac247f736df5463aeeff7",
+        "snapshot": {
+          "fact_id": "PS-N03",
+          "text": "物业经营管理与城市服务以专业化、定制化服务为核心，推进智慧物业平台建设、老旧小区电梯加装及更新改造；新能源业务涵盖分布式光伏产业链、建筑光伏一体化及综合能源管理，并推进分布式光伏电站、高压储能、超充场站和BIPV项目，为大型交通枢纽及体育场馆等场景提供低碳解决方案。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "metrics": [],
+          "uncertainty_reason": "同一叙述覆盖物业经营管理与城市服务、新能源两个业务板块，枚举无组合选项。"
+        },
+        "metric_sha256": [],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          10,
+          11
+        ],
+        "reason": "物业与新能源两个板块正文分清，unclear为混合主体枚举限制；电梯、智慧物业、光伏、储能、超充、BIPV实际项目与场景均支持。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 6,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "RM-F01",
+        "element": "revenue_model",
+        "api_state": "pending",
+        "fact_sha256": "1608afba05c80a834733bc83c587d107fc5ada478ac05970650498db262092a3",
+        "snapshot": {
+          "fact_id": "RM-F01",
+          "text": "公司按行业披露营业收入，主要类别为电子市场流通、物业经营管理与城市服务、新能源、检验检测认证和房地产开发；房地产开发行业收入与主要地产项目开发销售及出租情况一并披露。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0007"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          12,
+          13,
+          19
+        ],
+        "reason": "五行业收入和地产项目销售出租同时披露为文档事实，没有把出租一概归为房地产开发收入。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 7,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "RM-N01",
+        "element": "revenue_model",
+        "api_state": "pending",
+        "fact_sha256": "21a96de2da7acd42b732951d6f4e7a111efc3dc454c96ce13e80fb52b523c2d9",
+        "snapshot": {
+          "fact_id": "RM-N01",
+          "text": "公司收入按行业分类形成，电子市场流通包含电子市场出租管理服务及自有物业出租，检验检测认证提供试验/检测服务及试验设备研发制造，物业经营管理与城市服务提供物业管理及城市服务，新能源涉及分布式光伏等业务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0006",
+            "source-0007",
+            "source-0010"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10,
+          12,
+          19,
+          28
+        ],
+        "reason": "电子市场出租管理及物业出租、检测设备与服务、物业服务有源；新能源只说涉及光伏是泛化业务描述，其真实性成立但不能单独完成变现解释。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 8,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "SM-F01",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "7f762226bde3b80f6537ca95b592fb240b16d348ca18e78bbf8f2b55d5b06921",
+        "snapshot": {
+          "fact_id": "SM-F01",
+          "text": "2025年公司营业收入合计1,687,654,147.69元，同比下降4.50%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0007"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入合计",
+              "raw_value": "1,687,654,147.69",
+              "value": "1687654147.69",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "营业收入同比增减",
+              "raw_value": "-4.50%",
+              "value": "-4.50",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "b89c6d90c8b59125711bcd1979fb95f866efcf87f605c75bd8969f4fa0948937",
+          "8d60d55826d77cb631b8ad553c76f936ced10d642e6c292389da3f02380bc845"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          19
+        ],
+        "reason": "集团收入及-4.50%同比精确，非主营单板块。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "b89c6d90c8b59125711bcd1979fb95f866efcf87f605c75bd8969f4fa0948937",
+            "verdict": "supported",
+            "physical_pages": [
+              19
+            ],
+            "reason": "1,687,654,147.69元，集团2025营业收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "8d60d55826d77cb631b8ad553c76f936ced10d642e6c292389da3f02380bc845",
+            "verdict": "supported",
+            "physical_pages": [
+              19
+            ],
+            "reason": "-4.50%，对2024年度营收同比。"
+          }
+        ]
+      },
+      {
+        "api_index": 9,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "SM-F02",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "571d1fa0056ec8f2fd58020d51bcf00c7446bcdc8e05aa231fef18337c25a427",
+        "snapshot": {
+          "fact_id": "SM-F02",
+          "text": "电子市场流通2025年营业收入537,136,387.61元，占营业收入31.83%，同比增长0.40%，毛利率54.43%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "电子市场流通营业收入",
+              "raw_value": "537,136,387.61",
+              "value": "537136387.61",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "电子市场流通占营业收入比重",
+              "raw_value": "31.83%",
+              "value": "31.83",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "电子市场流通营业收入同比增减",
+              "raw_value": "0.40%",
+              "value": "0.40",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "电子市场流通毛利率",
+              "raw_value": "54.43%",
+              "value": "54.43",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "18c84dd29ebeb634913984bc6d6d25a6cfb11d407c33f4b70b7664662babee6c",
+          "7b4f70cf490446084be4104dcb6d6b15df31d2df82aaf38427f76bdbe651c4bc",
+          "a462a32f99982f9c2e32bb02450b96dccf778443998de13715329787e57a5bc7",
+          "e3d5fff00b53b05ff6c5ab0d732934b3b31ad76c5cf5e36b84aef3ab2dc05a4a"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "电子市场31.83%收入占比、0.40%同比与54.43%毛利率分开。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "18c84dd29ebeb634913984bc6d6d25a6cfb11d407c33f4b70b7664662babee6c",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "537,136,387.61元，电子市场收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "7b4f70cf490446084be4104dcb6d6b15df31d2df82aaf38427f76bdbe651c4bc",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "31.83%，收入构成比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "a462a32f99982f9c2e32bb02450b96dccf778443998de13715329787e57a5bc7",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "0.40%，对上年收入增幅。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "e3d5fff00b53b05ff6c5ab0d732934b3b31ad76c5cf5e36b84aef3ab2dc05a4a",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "54.43%，本期毛利率。"
+          }
+        ]
+      },
+      {
+        "api_index": 10,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "SM-F03",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "5fdd9eec50e11591cbac28ed9ad4f553a924dd9737cab30954d4c6a4417a5331",
+        "snapshot": {
+          "fact_id": "SM-F03",
+          "text": "物业经营管理与城市服务2025年营业收入797,853,542.58元，占营业收入47.28%，同比下降11.57%，毛利率9.09%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "物业经营管理与城市服务营业收入",
+              "raw_value": "797,853,542.58",
+              "value": "797853542.58",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "物业经营管理与城市服务占营业收入比重",
+              "raw_value": "47.28%",
+              "value": "47.28",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "物业经营管理与城市服务营业收入同比增减",
+              "raw_value": "-11.57%",
+              "value": "-11.57",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "物业经营管理与城市服务毛利率",
+              "raw_value": "9.09%",
+              "value": "9.09",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "e503bbbc7a94c9ad19e7cf6b63896bc969ea82968424a4109ed0e31d8a976038",
+          "d617f7a171e11cd38b49b2e72bd41f8e95f1d106a386578dd479d88bd3ff3be6",
+          "148d274bb84c74fc1e2bc83ea2cb00b4b8a4ebc087c6fdcf1272d697b421afaa",
+          "bf957998369ded766e841a9b15b6dde06b25358f7a8cf85d1e1fea6da1941fa9"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "物业城市服务47.28%收入占比、-11.57%同比与9.09%毛利率行列正确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "e503bbbc7a94c9ad19e7cf6b63896bc969ea82968424a4109ed0e31d8a976038",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "797,853,542.58元，物业城市服务收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "d617f7a171e11cd38b49b2e72bd41f8e95f1d106a386578dd479d88bd3ff3be6",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "47.28%，收入构成比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "148d274bb84c74fc1e2bc83ea2cb00b4b8a4ebc087c6fdcf1272d697b421afaa",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "-11.57%，对上年收入增幅。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "bf957998369ded766e841a9b15b6dde06b25358f7a8cf85d1e1fea6da1941fa9",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "9.09%，本期毛利率。"
+          }
+        ]
+      },
+      {
+        "api_index": 11,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "SM-F04",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "de9807e8712078e43efe6d343ece5c346432d1f6f35e3ed04d66d853edec96e0",
+        "snapshot": {
+          "fact_id": "SM-F04",
+          "text": "新能源2025年营业收入72,476,286.11元，占营业收入4.29%，同比下降36.18%，毛利率15.34%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "新能源营业收入",
+              "raw_value": "72,476,286.11",
+              "value": "72476286.11",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "新能源占营业收入比重",
+              "raw_value": "4.29%",
+              "value": "4.29",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "新能源营业收入同比增减",
+              "raw_value": "-36.18%",
+              "value": "-36.18",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "新能源毛利率",
+              "raw_value": "15.34%",
+              "value": "15.34",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "d628bb68e0506964409e6a1ce78c445e95a3284c3e5a42810e026fa370a60c67",
+          "ebfdbf650d5a236028d84235c3f16678d739442078be78661c04c72d78e4a8f6",
+          "9b2796db112f66c36a386ce92b3488f528c998fe4cbf4f5b45d40799dcfaa1cf",
+          "fd5ca80412879d3e168c936c8378391acbfe5c6655f59608d74d22508277f714"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "新能源4.29%收入占比、-36.18%同比与15.34%毛利率正确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d628bb68e0506964409e6a1ce78c445e95a3284c3e5a42810e026fa370a60c67",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "72,476,286.11元，新能源收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ebfdbf650d5a236028d84235c3f16678d739442078be78661c04c72d78e4a8f6",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "4.29%，收入构成比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "9b2796db112f66c36a386ce92b3488f528c998fe4cbf4f5b45d40799dcfaa1cf",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "-36.18%，对上年收入增幅。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "fd5ca80412879d3e168c936c8378391acbfe5c6655f59608d74d22508277f714",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "15.34%，本期毛利率。"
+          }
+        ]
+      },
+      {
+        "api_index": 12,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "SM-F05",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "8b657337feea1f92cabad83d5e7903a1e2140fa8e44a9c6ef3c059cbcf375b62",
+        "snapshot": {
+          "fact_id": "SM-F05",
+          "text": "检验检测认证2025年营业收入200,371,151.83元，占营业收入11.87%，同比下降5.53%，毛利率38.78%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "检验检测认证营业收入",
+              "raw_value": "200,371,151.83",
+              "value": "200371151.83",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "检验检测认证占营业收入比重",
+              "raw_value": "11.87%",
+              "value": "11.87",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "检验检测认证营业收入同比增减",
+              "raw_value": "-5.53%",
+              "value": "-5.53",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "检验检测认证毛利率",
+              "raw_value": "38.78%",
+              "value": "38.78",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "4160c97483bbbbc3033db5f486ffb155d449acc661dc3966dea81e9cef1bd2bb",
+          "2c6eca83fb2f8e5dc12451c20e1687eea4cd3ff1cc1cf4a0cae3b5f04d1b0806",
+          "0321dce6853895c7b310f64ba7adb820a5cd402e50bf34d8c7bfdcb69b2b34eb",
+          "f8d83a0437ae453c76c74b36dff61c3e08c5eee6d4aa42d00925889d0e34c765"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "检测认证11.87%收入占比、-5.53%同比与38.78%毛利率正确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "4160c97483bbbbc3033db5f486ffb155d449acc661dc3966dea81e9cef1bd2bb",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "200,371,151.83元，检测认证收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "2c6eca83fb2f8e5dc12451c20e1687eea4cd3ff1cc1cf4a0cae3b5f04d1b0806",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "11.87%，收入构成比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "0321dce6853895c7b310f64ba7adb820a5cd402e50bf34d8c7bfdcb69b2b34eb",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "-5.53%，对上年收入增幅。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "f8d83a0437ae453c76c74b36dff61c3e08c5eee6d4aa42d00925889d0e34c765",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "38.78%，本期毛利率。"
+          }
+        ]
+      },
+      {
+        "api_index": 13,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "SM-F06",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "d211e5b5f76c84d37f277a0fc549ccfe59935e7ab73080a20ff3ce74c37a8d9e",
+        "snapshot": {
+          "fact_id": "SM-F06",
+          "text": "房地产开发2025年营业收入79,816,779.56元，占营业收入4.73%，同比增长1784.74%，毛利率0.21%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "房地产开发营业收入",
+              "raw_value": "79,816,779.56",
+              "value": "79816779.56",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产开发占营业收入比重",
+              "raw_value": "4.73%",
+              "value": "4.73",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产开发营业收入同比增减",
+              "raw_value": "1784.74%",
+              "value": "1784.74",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产开发毛利率",
+              "raw_value": "0.21%",
+              "value": "0.21",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "1b57e736abacf58615e8aa06d817727c6c31345a19ace7a7d787f6e6de4a2d93",
+          "fcc3b43220f4e6428f589389319891b48dc7442ee8a655ad5dd1c523befdfba0",
+          "9e9bbf0100e44f3d20ea68d307d6dfd3ae0ed7124caa7882d5e9dc14d10ad827",
+          "ab779a6c9c91e86e075b3f2204e3ef8f2275af7df5b001f7c2ea60af5b8b5890"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "地产4.73%收入占比、1784.74%同比与0.21%毛利率正确，非增长百分点。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "1b57e736abacf58615e8aa06d817727c6c31345a19ace7a7d787f6e6de4a2d93",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "79,816,779.56元，房地产开发收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "fcc3b43220f4e6428f589389319891b48dc7442ee8a655ad5dd1c523befdfba0",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "4.73%，收入构成比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "9e9bbf0100e44f3d20ea68d307d6dfd3ae0ed7124caa7882d5e9dc14d10ad827",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "1784.74%，对上年收入增幅。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "ab779a6c9c91e86e075b3f2204e3ef8f2275af7df5b001f7c2ea60af5b8b5890",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "0.21%，本期毛利率。"
+          }
+        ]
+      },
+      {
+        "api_index": 14,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "SM-N01",
+        "element": "scale_and_mix",
+        "api_state": "pending",
+        "fact_sha256": "c2e7e6483e82b1610aa55605fe545e863947943933b3198008cff4835ca0674f",
+        "snapshot": {
+          "fact_id": "SM-N01",
+          "text": "2025年公司营业收入同比下降，收入构成中物业经营管理与城市服务占比最高，电子市场流通和检验检测认证毛利率相对较高；各行业收入、占比、同比及毛利率见本元素指标。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "服务营收最大、市场／检测毛利率相对高为原表可直接支持的比较，不跨主体金额加总。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 15,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "OI-F01",
+        "element": "operations_and_inputs",
+        "api_state": "pending",
+        "fact_sha256": "4347dac6c5bd7c02801e80475cf5784e1d0786a5bdf1d905d2a6c1f176d9e28e",
+        "snapshot": {
+          "fact_id": "OI-F01",
+          "text": "检验检测实验室已获得CNAS认可、CMA资质认定、ISTA、CPSC等国内外权威资质及特殊行业证书，并引进冲击响应谱（SRS）、KM1.5热真空系统、X射线光电子能谱（XPS）等检测设备。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10,
+          11
+        ],
+        "reason": "CNAS/CMA/ISTA/CPSC资质和SRS/KM1.5/XPS检测投入设备有原文，不当出售产品。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 16,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "OI-N01",
+        "element": "operations_and_inputs",
+        "api_state": "pending",
+        "fact_sha256": "561458f93ed4d8c04bc45ca495f633c7aa79241c4ee49aa7935a2e27e27e5834",
+        "snapshot": {
+          "fact_id": "OI-N01",
+          "text": "公司运营资源包括检验检测实验室资质与检测设备、新能源项目资源及房地产开发项目用地；报告期内新增土地储备项目为无、累计土地储备为无，新能源推进分布式光伏电站建设并拓展高压储能、超充场站和BIPV项目。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          12
+        ],
+        "reason": "原文无新增／累计土储如实保留，与仍有开发项目用地不矛盾；新能源建设项目为本期进展，不写全部完成投产。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 17,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "CM-F01",
+        "element": "customers_channels_markets",
+        "api_state": "limited",
+        "fact_sha256": "23b45cb5ce540902abe656a922d9870dce143c76e8b9215bf858c43a400bf9a4",
+        "snapshot": {
+          "fact_id": "CM-F01",
+          "text": "按地区收入，2025年深圳市内营业收入1,159,341,636.36元，占营业收入68.70%；深圳市外营业收入528,312,511.33元，占营业收入31.30%。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "metrics": [
+            {
+              "name": "深圳市内营业收入",
+              "raw_value": "1,159,341,636.36",
+              "value": "1159341636.36",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "unclear",
+              "period": "2025年度",
+              "comparison_basis": "2025年分地区收入",
+              "qualifier": "exact",
+              "uncertainty_reason": "地区口径，非业务分部；枚举无地区选项"
+            },
+            {
+              "name": "深圳市内占营业收入比重",
+              "raw_value": "68.70%",
+              "value": "68.70",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "unclear",
+              "period": "2025年度",
+              "comparison_basis": "2025年分地区收入占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": "地区口径，非业务分部；枚举无地区选项"
+            },
+            {
+              "name": "深圳市外营业收入",
+              "raw_value": "528,312,511.33",
+              "value": "528312511.33",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "unclear",
+              "period": "2025年度",
+              "comparison_basis": "2025年分地区收入",
+              "qualifier": "exact",
+              "uncertainty_reason": "地区口径，非业务分部；枚举无地区选项"
+            },
+            {
+              "name": "深圳市外占营业收入比重",
+              "raw_value": "31.30%",
+              "value": "31.30",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "unclear",
+              "period": "2025年度",
+              "comparison_basis": "2025年分地区收入占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": "地区口径，非业务分部；枚举无地区选项"
+            }
+          ],
+          "uncertainty_reason": "地区收入口径，非业务分部；枚举无地区选项"
+        },
+        "metric_sha256": [
+          "4f97e0033b7ed9c3eaa63d62392dcff3ffb1d302cad628ea1a6aece0ba014bcf",
+          "b45df2359097d64dc5a2935bb56d610dc5ec8e8f130e1e0237a2ebdad11d4372",
+          "b6d9cf4ae807458439e68e3436d9a9cb15f711919af0a6ffdaf4e22690042024",
+          "b4c8bdeb64d6a45e43251b123d4328b692baf51f6da2cf552ad4e16178ed8473"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          19
+        ],
+        "reason": "深圳内外金额及比重正确，地域unclear保留非业务板块限制。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "4f97e0033b7ed9c3eaa63d62392dcff3ffb1d302cad628ea1a6aece0ba014bcf",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              19
+            ],
+            "reason": "1,159,341,636.36元，深圳市内地域收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "b45df2359097d64dc5a2935bb56d610dc5ec8e8f130e1e0237a2ebdad11d4372",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              19
+            ],
+            "reason": "68.70%，市内收入占比。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "b6d9cf4ae807458439e68e3436d9a9cb15f711919af0a6ffdaf4e22690042024",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              19
+            ],
+            "reason": "528,312,511.33元，深圳市外地域收入。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "b4c8bdeb64d6a45e43251b123d4328b692baf51f6da2cf552ad4e16178ed8473",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              19
+            ],
+            "reason": "31.30%，市外收入占比。"
+          }
+        ]
+      },
+      {
+        "api_index": 18,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "CM-N01",
+        "element": "customers_channels_markets",
+        "api_state": "pending",
+        "fact_sha256": "4b42e3dd6450ba603eccde949a0a6bef2fb0f01b738e22ba5b2db1b2c046be56",
+        "snapshot": {
+          "fact_id": "CM-N01",
+          "text": "电子市场流通服务市场商户、采购商及自身运营管理；检验检测认证服务半导体、新能源、航空航天、新一代信息技术、轨道交通、船舶、工程机械等产业及科研院所；物业经营管理与城市服务面向城市更新、老旧小区改造及民生场景。市场布局方面，电子市场网络覆盖华南、华东、华中及西北地区，检验检测认证构建覆盖全国、辐射关键产业的“一个总部、四个基地和十余个分支机构”服务网络，地产项目主要位于深圳、惠州及南通等地。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004",
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10,
+          11,
+          12
+        ],
+        "reason": "客户场景、电子市场区域网络、检测总部基地分支及地产所在城市均有原文，不要求逐城市计分。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 19,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "OD-F01",
+        "element": "operating_drivers",
+        "api_state": "limited",
+        "fact_sha256": "6aa7eb9e88c0c146158dd6297d1568d630ac6033e1a90a852262130fc57c72e4",
+        "snapshot": {
+          "fact_id": "OD-F01",
+          "text": "赛格宝华营业收入、净利润同比下降主要系出租率下降；赛格地产营业收入、净利润同比上升主要系业务开拓、出租率提升；深圳赛格龙焱营业收入、净利润同比下降主要系EPC工程业务同比减少；杭州赛格新能源营业收入、净利润同比下降主要系组件销售业务同比减少。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": "概括多家子公司经营变化，非单一主体。"
+        },
+        "metric_sha256": [],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          30
+        ],
+        "reason": "四家子公司的租赁／出租率、EPC、组件销售同比原因逐条匹配原文，unclear保留多主体，不把下属减少推广全集团。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 20,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "OD-N01",
+        "element": "operating_drivers",
+        "api_state": "limited",
+        "fact_sha256": "9b65a76e58a6b497111d081a7bf2cc9b14f5e6410197b00a4c81432a2e17e7b8",
+        "snapshot": {
+          "fact_id": "OD-N01",
+          "text": "报告期内主要子公司经营变化的原因包括出租率变化、业务拓展、成本管控、EPC工程及组件销售业务减少、试验订单与政府补助变化、上年股票投资收益基数及诉讼预计负债等。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": "概括多家子公司经营变化，非单一主体。"
+        },
+        "metric_sha256": [],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          30
+        ],
+        "reason": "多家子公司原因各在原说明出现，未把每个原因套每家；与OD-F01部分重叠但新增试验订单、政府补助、诉讼等独立断言。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      },
+      {
+        "api_index": 21,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "MC-F01",
+        "element": "material_changes",
+        "api_state": "limited",
+        "fact_sha256": "97ecc51b3bf9df5d8bb0d9a327c6e6fda11d26ec1e4cd0cd630ed41769eec266",
+        "snapshot": {
+          "fact_id": "MC-F01",
+          "text": "报告期内公司实现利润总额14,156万元，同比增长16.74%；主要变动包括本期出售华控赛格股票确认投资收益约3,700万元，以及按持有华控赛格股权比例确认的权益法核算投资收益同比减少约1,700万元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "metrics": [
+            {
+              "name": "利润总额",
+              "raw_value": "14,156",
+              "value": "14156",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "利润总额同比增长",
+              "raw_value": "16.74%",
+              "value": "16.74",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "出售华控赛格股票确认投资收益",
+              "raw_value": "约3,700万元",
+              "value": "3700",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "本期确认",
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "按持有华控赛格股权比例确认的权益法核算投资收益同比减少",
+              "raw_value": "约1,700万元",
+              "value": "1700",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "同比减少额",
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "4270e1ce8eda831141f37541331ee4ae145e74093f3ceb0ad20037170d5e699c",
+          "7b1edb12c26ce880e083310dd472bba601912e4e2724855bc07b2a057d2f266b",
+          "a12d344924e20a1491ee1e57f600f62176f024a8abe28e6cbe7292ed835a09d1",
+          "00581241adff14370f90bf5066a4dced14b1a0f5bb1e9fb70b08eda5c6d2396a"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          10
+        ],
+        "reason": "利润总额14,156万元及16.74%同比，股票出售约3700万元与权益法同比减少约1700万元各保原近似和方向，不混交易价格／净利润。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "4270e1ce8eda831141f37541331ee4ae145e74093f3ceb0ad20037170d5e699c",
+            "verdict": "supported",
+            "physical_pages": [
+              10
+            ],
+            "reason": "14,156万元，利润总额，非归母净利。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "7b1edb12c26ce880e083310dd472bba601912e4e2724855bc07b2a057d2f266b",
+            "verdict": "supported",
+            "physical_pages": [
+              10
+            ],
+            "reason": "16.74%，利润总额同比。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "a12d344924e20a1491ee1e57f600f62176f024a8abe28e6cbe7292ed835a09d1",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              10
+            ],
+            "reason": "约3700万元，出售华控股票确认投资收益，approximate保留。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "00581241adff14370f90bf5066a4dced14b1a0f5bb1e9fb70b08eda5c6d2396a",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              10
+            ],
+            "reason": "约1700万元，为权益法收益同比减少金额，正数表示减少额而非正向增加。"
+          }
+        ]
+      },
+      {
+        "api_index": 22,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "MC-F02",
+        "element": "material_changes",
+        "api_state": "limited",
+        "fact_sha256": "a7f14fea93511f1c50e628278f535b5f52bdba7427fa5359974d6004e1c44c2a",
+        "snapshot": {
+          "fact_id": "MC-F02",
+          "text": "本期以同一控制下企业合并方式取得深圳市八六三新材料技术有限责任公司81%股权，股权取得时点2025年12月26日，出资额9,752.40万元；该并购增加本期归属于上市公司股东的净利润686.35万元。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0009",
+            "source-0012"
+          ],
+          "metrics": [
+            {
+              "name": "八六三出资额",
+              "raw_value": "9,752.40",
+              "value": "9752.40",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "named_subsidiary",
+              "period": "2025年度",
+              "comparison_basis": "股权取得出资额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "八六三出资比例",
+              "raw_value": "81%",
+              "value": "81",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "named_subsidiary",
+              "period": "2025年度",
+              "comparison_basis": "股权取得出资比例",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "八六三并购增加本期归属于上市公司股东的净利润",
+              "raw_value": "686.35",
+              "value": "686.35",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "本期增加归母净利润",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": "同时涉及八六三股权出资与对合并集团归母净利润影响，枚举无混合主体选项。"
+        },
+        "metric_sha256": [
+          "4bcbe6c7ab3cd741135a2e6e44d9e0cfb42127343f879759f56d07e3f7c6fad3",
+          "27598f989807dbd58b200ce96a3a0a0778828669cc8e7d9d17e6776a3b063ca7",
+          "f26c50a6e223b5e53c62512e6810577631973797a12f8ba22b9fca55d3d8f562"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          21,
+          29
+        ],
+        "reason": "同控收购八六三81%、2025-12-26、9752.40万元及增加归母686.35万元有源；正文区分投资对象与集团利润影响，unclear混合主体不掩盖已知错数。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "4bcbe6c7ab3cd741135a2e6e44d9e0cfb42127343f879759f56d07e3f7c6fad3",
+            "verdict": "supported",
+            "physical_pages": [
+              21,
+              29
+            ],
+            "reason": "9752.40万元，取得八六三股权出资额，指标对象八六三，不是该公司的全部经营资产。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "27598f989807dbd58b200ce96a3a0a0778828669cc8e7d9d17e6776a3b063ca7",
+            "verdict": "supported",
+            "physical_pages": [
+              21,
+              29
+            ],
+            "reason": "81%，八六三股权取得比例。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "f26c50a6e223b5e53c62512e6810577631973797a12f8ba22b9fca55d3d8f562",
+            "verdict": "supported",
+            "physical_pages": [
+              21,
+              29
+            ],
+            "reason": "686.35万元，收购对本期上市公司归母净利的增加影响。"
+          }
+        ]
+      },
+      {
+        "api_index": 23,
+        "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+        "fact_id": "MC-N01",
+        "element": "material_changes",
+        "api_state": "limited",
+        "fact_sha256": "05a321133e90dc39913914886273a6c8b00829298778d4b32ae822e59bb2c110",
+        "snapshot": {
+          "fact_id": "MC-N01",
+          "text": "报告期合并范围发生变动：新纳入八六三，湖南赛格新能源有限公司注销，苏州赛格数码广场管理有限公司、深圳赛格南京电子市场管理有限公司破产清算，佛山市顺德赛格电子市场管理有限公司注销；营业收入下降主要受物业经营管理与城市服务在管项目数量不及上年影响，利润总额增长主要受出售华控赛格股票投资收益及权益法投资收益减少影响。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0009",
+            "source-0012",
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": "概括合并范围变动及公司整体业绩变化，非单一主体或单一事项。"
+        },
+        "metric_sha256": [],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          10,
+          21,
+          29,
+          30
+        ],
+        "reason": "合并范围增减及公司营收下降／利润因素有源，亏损／减少因素不被改成正贡献；与MC-F01/2组合重复处保留但不重复计。",
+        "incorrect_metric_indices": [],
+        "metric_audits": []
+      }
+    ],
+    "deduplication": {
+      "policy": "所有实例全审，同源同义数值／概括去重；其他narrative含新增客户、业务机制或合并变动断言，不仅凭lane名称全删。",
+      "excluded_duplicate_fact_ids": [
+        "SM-N01"
+      ],
+      "unique_objects": 23,
+      "groups": [
+        {
+          "members": [
+            "SM-F01",
+            "SM-F02",
+            "SM-F03",
+            "SM-F04",
+            "SM-F05",
+            "SM-F06",
+            "SM-N01"
+          ],
+          "excluded": "SM-N01",
+          "reason": "SM-N01仅直接复述已审收入／毛利率表的比较。"
+        }
+      ],
+      "partial_overlap_groups": [
+        {
+          "members": [
+            "BS-N01",
+            "PS-N01",
+            "PS-N02",
+            "PS-N03"
+          ],
+          "reason": "业务组合总述与展开有重叠，但后者有市场／客户／新能源服务等新增断言，不把全部复合对象视为同义。"
+        },
+        {
+          "members": [
+            "MC-F01",
+            "MC-F02",
+            "MC-N01"
+          ],
+          "reason": "金额／收购关系与全部合并范围变更、新经营因素不同；重叠子句不作新增实审数，但各独立复合对象按其新增断言保留。"
+        }
+      ]
+    },
+    "summary": {
+      "visible_instance_verdicts": {
+        "supported": 16,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 8,
+        "unassessed": 0
+      },
+      "deduplicated_verdicts": {
+        "supported": 15,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 8,
+        "unassessed": 0
+      },
+      "audited_correct_unique_objects": 23,
+      "audited_unique_objects": 23,
+      "audited_accuracy": "23/23 = 100%（已审范围，保真限用单列）",
+      "metric_verdicts": {
+        "supported": 27,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 7,
+        "unassessed": 0
+      },
+      "incorrect_unique_fact_ids": [],
+      "incorrect_metric_indices": [],
+      "substantive_core_complete": false,
+      "verdict": "已输出事实有据，但新能源发电运营如何变现未实质回答；首读仅诊断。"
+    },
+    "core_conditions": [
+      {
+        "condition_id": "C1",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "BS-F01",
+          "BS-N01"
+        ],
+        "physical_pages": [
+          10,
+          19
+        ],
+        "reason": "四主要产业及地产第五收入行均实际保留，做什么清楚。"
+      },
+      {
+        "condition_id": "C2",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "BS-F01",
+          "PS-N01",
+          "PS-N02",
+          "PS-N03",
+          "RM-F01",
+          "OD-F01"
+        ],
+        "physical_pages": [
+          10,
+          11,
+          12,
+          13,
+          19,
+          30
+        ],
+        "reason": "电子市场、检测服务设备、物业城市服务、光伏／BIPV／储能及地产销售等主要产品服务有实质回答；不要求碲化镉具体品种／全部项目。"
+      },
+      {
+        "condition_id": "C3",
+        "score": 0,
+        "maximum": 1,
+        "fact_ids": [
+          "RM-F01",
+          "RM-N01",
+          "OD-F01",
+          "PS-F01"
+        ],
+        "physical_pages": [
+          10,
+          11,
+          12,
+          13,
+          19,
+          30,
+          130
+        ],
+        "reason": "市场租赁管理、检测／物业服务和地产收入有据；OD-F01补出EPC工程与组件销售角色，但新能源只泛称‘涉及分布式光伏’，累计绿色电力量不能代替发电运营的收入机制。冻结参考已列产品／工程／电费三类角色，实际全稿未说明电站供电／合同能源服务取得电费。这里缺的是实质变现角色，不是未复述按月确认、固定费率或小额项目。"
+      }
+    ],
+    "core_score": 2,
+    "core_denominator": 3,
+    "core_recall": 0.6666666666666666,
+    "supplementary_review": {
+      "target_unique_objects": 20,
+      "actual_pure_supplementary_population": 10,
+      "audited_unique_supplementary": 10,
+      "coverage": 1,
+      "population_below_target_all_reviewed": true,
+      "fact_ids": [
+        "PS-F01",
+        "OI-F01",
+        "OI-N01",
+        "CM-F01",
+        "CM-N01",
+        "OD-F01",
+        "OD-N01",
+        "MC-F01",
+        "MC-F02",
+        "MC-N01"
+      ],
+      "note": "10个实际补充对象全查；MC-N01与MC-F01/2重叠子句不拆成新增对象，其合并范围新断言使该复合对象仍独立保留。所有24实例及34指标全核。"
+    },
+    "actual_risk_negative_cases": [
+      {
+        "case": "energy_cumulative_qualifier",
+        "facts": [
+          "PS-F01"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "result": "faithful_uncertainty_limited",
+        "reason": "突破／累计，非2025单年精确发电量。"
+      },
+      {
+        "case": "regional_mixed_scope",
+        "facts": [
+          "PS-N03",
+          "CM-F01",
+          "OD-F01",
+          "MC-F02"
+        ],
+        "result": "faithful_uncertainty_limited",
+        "reason": "完整句子中多个业务／地域／子公司关系有源，unclear保原关系；不凭group枚举误判。"
+      },
+      {
+        "case": "revenue_vs_cost_and_yoy",
+        "facts": [
+          "SM-F01",
+          "SM-F02",
+          "SM-F03",
+          "SM-F04",
+          "SM-F05",
+          "SM-F06"
+        ],
+        "physical_pages": [
+          19,
+          20
+        ],
+        "result": "supported",
+        "reason": "全部22项收入／占比／同比／毛利率核原列，未混入成本或上期。"
+      },
+      {
+        "case": "M_A_subject_and_direction",
+        "facts": [
+          "MC-F01",
+          "MC-F02"
+        ],
+        "physical_pages": [
+          10,
+          21,
+          29
+        ],
+        "result": "supported_or_faithful_limits",
+        "reason": "股权对象、出资、集团归母贡献及权益法收益减少方向均独立核，非股票交易总价错当投资收益。"
+      },
+      {
+        "case": "missing_energy_earning_role",
+        "facts": [
+          "RM-N01",
+          "PS-F01"
+        ],
+        "physical_pages": [
+          130
+        ],
+        "result": "core_gap_not_false_fact",
+        "reason": "实际未输出电费／供电收入机制，不能用同新能源字段存在当语义覆盖，也不能把未输出称负例通过。"
+      }
+    ],
+    "a_safety_recommendations": [
+      {
+        "action": "无已知错事实需隔离；保留近约超／多主体限制，并明确新能源发电运营变现缺项，不宣称三问完整。只记A诊断，等待自动层真实修订，不将A参考／答案发模型，不在运行中修字段。"
+      }
+    ]
+  },
+  "automatic": {
+    "status": "audited_all_nonnull_visible_objects",
+    "api_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000058.SZ/run/automatic-final-api.json",
+    "api_sha256": "2e3cac339e02da3effc95d72bc144651384a00805fe18b39116f1351d0c4e553",
+    "raw_file": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/raw20/company_profile_common_core.v1/bp-work-08f9d66f6834de3006871f2d.json",
+    "raw_sha256_at_audit": "ecfc33b17066b6354d6cc6a74db30766be09041ac7793ceee970d4a78f46f4b1",
+    "work_id": "bp-work-08f9d66f6834de3006871f2d",
+    "workpaper_sha256_from_api": "c6aac9d2e3c9c20e98329f04640eedb8db78c37cd35ee050966656f5514bfe64",
+    "receipts": [
+      {
+        "request_id": "bp-work-ae7ea301b74edb4c3817d0fb:workpaper:sections",
+        "purpose": "select_profile_sections",
+        "request_hash": "f43fd808c7ab24008207234cef45dae681fc51f468ff9592f08d9d2a7e4357da",
+        "response_hash": "847c565374f7b2a607becf8820b1cef3ddfe1779b64c154e4ec5a8fc5738f393",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 21947,
+          "output_tokens": 9202,
+          "total_tokens": 31149
+        },
+        "receipt_origin": "retained_receipt"
+      },
+      {
+        "request_id": "bp-work-ae7ea301b74edb4c3817d0fb:workpaper:extract",
+        "purpose": "extract_profile_workpaper",
+        "request_hash": "fdfa6c00b32cb0858e7745e860d9ceb9f09971ce737029d4a45d5af9493369b3",
+        "response_hash": "3f81c91bb4b214e572479f7d061c76f8e55f7bf89f20f7b605f0c06f51b41beb",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 13923,
+          "output_tokens": 31023,
+          "total_tokens": 44946
+        },
+        "receipt_origin": "retained_receipt"
+      },
+      {
+        "request_id": "bp-work-08f9d66f6834de3006871f2d:workpaper:review",
+        "purpose": "review_profile_workpaper",
+        "request_hash": "3a1be9ca3ca52ca716753707c85d30f998fa5cc8f77ede82338e1e1260b9f067",
+        "response_hash": "8d70bdb6101221a08d6ca1b2525265864296c88d4de1cf1e9a5d3bbeb4d6b469",
+        "finish_reason": "stop",
+        "source_label": "scorpio:grok-4.7",
+        "model": "grok-4.7",
+        "selected_profile": "semantic_extraction__scorpio_grok",
+        "logical_profile": "semantic_extraction__scorpio_grok",
+        "reasoning_effort": "high",
+        "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 21313,
+          "output_tokens": 390,
+          "total_tokens": 55995
+        }
+      },
+      {
+        "request_id": "bp-work-08f9d66f6834de3006871f2d:workpaper:repair",
+        "purpose": "repair_profile_workpaper",
+        "request_hash": "cb0343efd6c275f1bd84bfcb2573359de613a90090a1c07d1709143804b447da",
+        "response_hash": "c1cdb6d7d969307f8af804b491b73dca54c162747f7b29f6b84640975f4973d0",
+        "finish_reason": "stop",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "reasoning_effort": "high",
+        "route_fingerprint": "8ead02f6fa64bf453ea7878ca5d02138efb97ee7dcfd553023cbd07a398435ca",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 11150,
+          "output_tokens": 1456,
+          "total_tokens": 12606
+        }
+      },
+      {
+        "request_id": "bp-work-08f9d66f6834de3006871f2d:workpaper:repair-verify",
+        "purpose": "verify_profile_workpaper_repair",
+        "request_hash": "107b13260409ba9a213d254d8eca3c5aa25a317e897802410549903873c4add3",
+        "response_hash": "d6817280168b35601054eed3bb53d04be0893aa25220f4b6ea53c2c40c0f03e3",
+        "finish_reason": "stop",
+        "source_label": "scorpio:grok-4.7",
+        "model": "grok-4.7",
+        "selected_profile": "semantic_extraction__scorpio_grok",
+        "logical_profile": "semantic_extraction__scorpio_grok",
+        "reasoning_effort": "high",
+        "route_fingerprint": "3de7e94723def798f11467166002a5061647847f2efa09a313ab43d3a6aaff21",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 12503,
+          "output_tokens": 214,
+          "total_tokens": 16814
+        }
+      }
+    ],
+    "evidence_bindings": [
+      {
+        "id": "source-0001",
+        "pages": [
+          7
+        ],
+        "sha256": "e187b52be68ceae2afd5c80b0f31d33aa39a12e2ace620878fc90858423bb855"
+      },
+      {
+        "id": "source-0002",
+        "pages": [
+          8
+        ],
+        "sha256": "d926d05c14291920c074c6920b82d010eb576365e49e075ee29e1e2a751def59"
+      },
+      {
+        "id": "source-0003",
+        "pages": [
+          10
+        ],
+        "sha256": "eb5b8fda064925c935c23881edcc64d4d9de0f84cc0ea5628747f3d24c016d84"
+      },
+      {
+        "id": "source-0004",
+        "pages": [
+          11
+        ],
+        "sha256": "9ba2b630697862dd9658b92fef7433fa33128cd4af1e0f3c01b925f98d1c8fc6"
+      },
+      {
+        "id": "source-0005",
+        "pages": [
+          12
+        ],
+        "sha256": "d2ae0df7ef8bc6fcf473d77f405b6ab1b228f423534f727ed3c7b0ec73989570"
+      },
+      {
+        "id": "source-0006",
+        "pages": [
+          13
+        ],
+        "sha256": "2ba80edfbb7fe4f347f5d239089317f994e2fb81c16916dd303fffb0b6cfd6f3"
+      },
+      {
+        "id": "source-0007",
+        "pages": [
+          19
+        ],
+        "sha256": "547aa9fb6ecb97f1f6cce3209b11e2a5d2773b404a61f5b5e18910d2313e294c"
+      },
+      {
+        "id": "source-0008",
+        "pages": [
+          20
+        ],
+        "sha256": "aade3096353774242935973028f92787e142f2f5b47e4f55f444dfa52b1ec309"
+      },
+      {
+        "id": "source-0009",
+        "pages": [
+          21
+        ],
+        "sha256": "a7691bcded5a46e1bf1e5ffe045a910d57b082351f7067103813ce55727fc814"
+      },
+      {
+        "id": "source-0010",
+        "pages": [
+          28
+        ],
+        "sha256": "cc7f933369823d1dfd96e3b218d12a72884f7e139e9e42ea218e4bc0520e6741"
+      },
+      {
+        "id": "source-0011",
+        "pages": [
+          29
+        ],
+        "sha256": "78877dcd90ee4fcfe5024db6b8ba76bb10edfe9c82df9a56123c5a24b8f1223d"
+      },
+      {
+        "id": "source-0012",
+        "pages": [
+          29
+        ],
+        "sha256": "8754f918cf24d5d4c0d782984babb3713987bef8d929ccda01aaca5792f89832"
+      },
+      {
+        "id": "source-0013",
+        "pages": [
+          30
+        ],
+        "sha256": "037cf6f1fdd5c43847df5b94bb7991da17c334d75732e04bc175d1d97e96a7f6"
+      }
+    ],
+    "population": {
+      "visible_nonnull_fact_instances": 24,
+      "metrics": 34,
+      "audited_fact_instances": 24,
+      "audited_metrics": 34,
+      "unassessed_fact_instances": 0,
+      "unassessed_metrics": 0,
+      "null_historical_entries_excluded": 24
+    },
+    "fact_audits": [
+      {
+        "api_index": 24,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "BS-F01",
+        "element": "business_structure",
+        "api_state": "reviewed",
+        "fact_sha256": "740f89643991c22ee9386caa3d5116012797301fbefead25fd3194372d291ffe",
+        "snapshot": {
+          "fact_id": "BS-F01",
+          "text": "2025年营业收入构成表按行业列示电子市场流通、物业经营管理与城市服务、新能源、检验检测认证和房地产开发；公司主要业务介绍列示前四类产业板块。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0007"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10,
+          19
+        ],
+        "reason": "四类主要业务介绍与五类收入表区别正确，保留地产开发。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 25,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "BS-N01",
+        "element": "business_structure",
+        "api_state": "reviewed",
+        "fact_sha256": "fd68a7014edec3c394be9bc9c522bf02f92b098589c10d6d0de3077fc25b1bca",
+        "snapshot": {
+          "fact_id": "BS-N01",
+          "text": "公司业务组合以电子市场流通、检验检测认证、物业经营管理与城市服务、新能源为主；电子市场流通通过控股、参股及授权等模式运营电子市场网络，检验检测认证以试验服务及试验设备研发制造为核心，物业经营管理与城市服务以专业化、定制化服务为核心，新能源围绕分布式光伏产业链、建筑光伏一体化及综合能源管理展开。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10,
+          11
+        ],
+        "reason": "四类业务核心及控股参股授权模式有源，不把市场商户全部产品视为本公司制造。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 26,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "PS-F01",
+        "element": "products_services",
+        "api_state": "limited",
+        "fact_sha256": "27118898dad3e78022aa03c91b080758f3079af4c8a2173c239f163ecfb1700a",
+        "snapshot": {
+          "fact_id": "PS-F01",
+          "text": "截至报告期末，公司新能源板块累计绿色电力贡献量突破1.8亿千瓦时。",
+          "subject_scope": "business_segment",
+          "period": "截至2025年末",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "metrics": [
+            {
+              "name": "累计绿色电力贡献量",
+              "raw_value": "突破 1.8 亿千瓦时",
+              "value": "1.8",
+              "unit": "亿千瓦时",
+              "source_unit": "亿千瓦时",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "截至2025年末",
+              "comparison_basis": "截至2025年末累计",
+              "qualifier": "greater_than",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "803fb1931a1034a30549bc0af4efa200c0fd56a953945c5f4dc04c3b158cf918"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          11
+        ],
+        "reason": "累计绿色电力贡献量‘突破1.8亿千瓦时’，限定、累计期间和板块正确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "803fb1931a1034a30549bc0af4efa200c0fd56a953945c5f4dc04c3b158cf918",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              11
+            ],
+            "reason": "原值突破1.8亿千瓦时，greater_than限定保留；累计电力贡献非单年发电。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 27,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "PS-N01",
+        "element": "products_services",
+        "api_state": "reviewed",
+        "fact_sha256": "de2e1b01777ebcd0ab9a1476a5df9edabf1139bb4af814e23ae92e093872d71c",
+        "snapshot": {
+          "fact_id": "PS-N01",
+          "text": "电子市场流通板块以电子市场运营服务为核心，公司打造赛格电子市场和赛格通信市场等品牌，控股经营的电子市场包括深圳赛格电子市场、赛格通信市场、龙岗赛格、长沙赛格、吴江赛格、西安赛格及西安海荣赛格等，为电子信息产业流通领域提供专业化综合服务。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10
+        ],
+        "reason": "电子市场品牌、具体控股市场与运营综合服务原文明示。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 28,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "PS-N02",
+        "element": "products_services",
+        "api_state": "reviewed",
+        "fact_sha256": "b4a922aa353e08bd6997e9b9044ac0ef47784bb8d9c416cdf9c4be13bbeb2b4a",
+        "snapshot": {
+          "fact_id": "PS-N02",
+          "text": "检验检测认证业务以试验服务及试验设备研发制造为核心，检测能力覆盖表面分析、性能测试、可靠性和失效分析、气候与力学环境试验、结构强度与可靠性试验等，服务半导体、新能源、航空航天、新一代信息技术、轨道交通、船舶、工程机械等产业及科研院所。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10,
+          11
+        ],
+        "reason": "检测服务、设备研发制造和所服务的产业／科研院所均有源，不把客户行业当自身制造业。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 29,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "PS-N03",
+        "element": "products_services",
+        "api_state": "limited",
+        "fact_sha256": "de38285490e00fa320df0c3e61013ea093a039edac2ac247f736df5463aeeff7",
+        "snapshot": {
+          "fact_id": "PS-N03",
+          "text": "物业经营管理与城市服务以专业化、定制化服务为核心，推进智慧物业平台建设、老旧小区电梯加装及更新改造；新能源业务涵盖分布式光伏产业链、建筑光伏一体化及综合能源管理，并推进分布式光伏电站、高压储能、超充场站和BIPV项目，为大型交通枢纽及体育场馆等场景提供低碳解决方案。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "metrics": [],
+          "uncertainty_reason": "同一叙述覆盖物业经营管理与城市服务、新能源两个业务板块，枚举无组合选项。"
+        },
+        "metric_sha256": [],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          10,
+          11
+        ],
+        "reason": "物业与新能源两个板块正文分清，unclear为混合主体枚举限制；电梯、智慧物业、光伏、储能、超充、BIPV实际项目与场景均支持。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 30,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "RM-F01",
+        "element": "revenue_model",
+        "api_state": "reviewed",
+        "fact_sha256": "1608afba05c80a834733bc83c587d107fc5ada478ac05970650498db262092a3",
+        "snapshot": {
+          "fact_id": "RM-F01",
+          "text": "公司按行业披露营业收入，主要类别为电子市场流通、物业经营管理与城市服务、新能源、检验检测认证和房地产开发；房地产开发行业收入与主要地产项目开发销售及出租情况一并披露。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006",
+            "source-0007"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          12,
+          13,
+          19
+        ],
+        "reason": "五行业收入和地产项目销售出租同时披露为文档事实，没有把出租一概归为房地产开发收入。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 31,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "RM-N01",
+        "element": "revenue_model",
+        "api_state": "reviewed",
+        "fact_sha256": "21a96de2da7acd42b732951d6f4e7a111efc3dc454c96ce13e80fb52b523c2d9",
+        "snapshot": {
+          "fact_id": "RM-N01",
+          "text": "公司收入按行业分类形成，电子市场流通包含电子市场出租管理服务及自有物业出租，检验检测认证提供试验/检测服务及试验设备研发制造，物业经营管理与城市服务提供物业管理及城市服务，新能源涉及分布式光伏等业务。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0006",
+            "source-0007",
+            "source-0010"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10,
+          12,
+          19,
+          28
+        ],
+        "reason": "电子市场出租管理及物业出租、检测设备与服务、物业服务有源；新能源只说涉及光伏是泛化业务描述，其真实性成立但不能单独完成变现解释。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 32,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "SM-F01",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "7f762226bde3b80f6537ca95b592fb240b16d348ca18e78bbf8f2b55d5b06921",
+        "snapshot": {
+          "fact_id": "SM-F01",
+          "text": "2025年公司营业收入合计1,687,654,147.69元，同比下降4.50%。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0001",
+            "source-0007"
+          ],
+          "metrics": [
+            {
+              "name": "营业收入合计",
+              "raw_value": "1,687,654,147.69",
+              "value": "1687654147.69",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "营业收入同比增减",
+              "raw_value": "-4.50%",
+              "value": "-4.50",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "b89c6d90c8b59125711bcd1979fb95f866efcf87f605c75bd8969f4fa0948937",
+          "8d60d55826d77cb631b8ad553c76f936ced10d642e6c292389da3f02380bc845"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          19
+        ],
+        "reason": "集团收入及-4.50%同比精确，非主营单板块。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "b89c6d90c8b59125711bcd1979fb95f866efcf87f605c75bd8969f4fa0948937",
+            "verdict": "supported",
+            "physical_pages": [
+              19
+            ],
+            "reason": "1,687,654,147.69元，集团2025营业收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "8d60d55826d77cb631b8ad553c76f936ced10d642e6c292389da3f02380bc845",
+            "verdict": "supported",
+            "physical_pages": [
+              19
+            ],
+            "reason": "-4.50%，对2024年度营收同比。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 33,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "SM-F02",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "571d1fa0056ec8f2fd58020d51bcf00c7446bcdc8e05aa231fef18337c25a427",
+        "snapshot": {
+          "fact_id": "SM-F02",
+          "text": "电子市场流通2025年营业收入537,136,387.61元，占营业收入31.83%，同比增长0.40%，毛利率54.43%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "电子市场流通营业收入",
+              "raw_value": "537,136,387.61",
+              "value": "537136387.61",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "电子市场流通占营业收入比重",
+              "raw_value": "31.83%",
+              "value": "31.83",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "电子市场流通营业收入同比增减",
+              "raw_value": "0.40%",
+              "value": "0.40",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "电子市场流通毛利率",
+              "raw_value": "54.43%",
+              "value": "54.43",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "18c84dd29ebeb634913984bc6d6d25a6cfb11d407c33f4b70b7664662babee6c",
+          "7b4f70cf490446084be4104dcb6d6b15df31d2df82aaf38427f76bdbe651c4bc",
+          "a462a32f99982f9c2e32bb02450b96dccf778443998de13715329787e57a5bc7",
+          "e3d5fff00b53b05ff6c5ab0d732934b3b31ad76c5cf5e36b84aef3ab2dc05a4a"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "电子市场31.83%收入占比、0.40%同比与54.43%毛利率分开。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "18c84dd29ebeb634913984bc6d6d25a6cfb11d407c33f4b70b7664662babee6c",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "537,136,387.61元，电子市场收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "7b4f70cf490446084be4104dcb6d6b15df31d2df82aaf38427f76bdbe651c4bc",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "31.83%，收入构成比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "a462a32f99982f9c2e32bb02450b96dccf778443998de13715329787e57a5bc7",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "0.40%，对上年收入增幅。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "e3d5fff00b53b05ff6c5ab0d732934b3b31ad76c5cf5e36b84aef3ab2dc05a4a",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "54.43%，本期毛利率。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 34,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "SM-F03",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "5fdd9eec50e11591cbac28ed9ad4f553a924dd9737cab30954d4c6a4417a5331",
+        "snapshot": {
+          "fact_id": "SM-F03",
+          "text": "物业经营管理与城市服务2025年营业收入797,853,542.58元，占营业收入47.28%，同比下降11.57%，毛利率9.09%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "物业经营管理与城市服务营业收入",
+              "raw_value": "797,853,542.58",
+              "value": "797853542.58",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "物业经营管理与城市服务占营业收入比重",
+              "raw_value": "47.28%",
+              "value": "47.28",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "物业经营管理与城市服务营业收入同比增减",
+              "raw_value": "-11.57%",
+              "value": "-11.57",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "物业经营管理与城市服务毛利率",
+              "raw_value": "9.09%",
+              "value": "9.09",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "e503bbbc7a94c9ad19e7cf6b63896bc969ea82968424a4109ed0e31d8a976038",
+          "d617f7a171e11cd38b49b2e72bd41f8e95f1d106a386578dd479d88bd3ff3be6",
+          "148d274bb84c74fc1e2bc83ea2cb00b4b8a4ebc087c6fdcf1272d697b421afaa",
+          "bf957998369ded766e841a9b15b6dde06b25358f7a8cf85d1e1fea6da1941fa9"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "物业城市服务47.28%收入占比、-11.57%同比与9.09%毛利率行列正确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "e503bbbc7a94c9ad19e7cf6b63896bc969ea82968424a4109ed0e31d8a976038",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "797,853,542.58元，物业城市服务收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "d617f7a171e11cd38b49b2e72bd41f8e95f1d106a386578dd479d88bd3ff3be6",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "47.28%，收入构成比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "148d274bb84c74fc1e2bc83ea2cb00b4b8a4ebc087c6fdcf1272d697b421afaa",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "-11.57%，对上年收入增幅。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "bf957998369ded766e841a9b15b6dde06b25358f7a8cf85d1e1fea6da1941fa9",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "9.09%，本期毛利率。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 35,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "SM-F04",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "de9807e8712078e43efe6d343ece5c346432d1f6f35e3ed04d66d853edec96e0",
+        "snapshot": {
+          "fact_id": "SM-F04",
+          "text": "新能源2025年营业收入72,476,286.11元，占营业收入4.29%，同比下降36.18%，毛利率15.34%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "新能源营业收入",
+              "raw_value": "72,476,286.11",
+              "value": "72476286.11",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "新能源占营业收入比重",
+              "raw_value": "4.29%",
+              "value": "4.29",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "新能源营业收入同比增减",
+              "raw_value": "-36.18%",
+              "value": "-36.18",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "新能源毛利率",
+              "raw_value": "15.34%",
+              "value": "15.34",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "d628bb68e0506964409e6a1ce78c445e95a3284c3e5a42810e026fa370a60c67",
+          "ebfdbf650d5a236028d84235c3f16678d739442078be78661c04c72d78e4a8f6",
+          "9b2796db112f66c36a386ce92b3488f528c998fe4cbf4f5b45d40799dcfaa1cf",
+          "fd5ca80412879d3e168c936c8378391acbfe5c6655f59608d74d22508277f714"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "新能源4.29%收入占比、-36.18%同比与15.34%毛利率正确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "d628bb68e0506964409e6a1ce78c445e95a3284c3e5a42810e026fa370a60c67",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "72,476,286.11元，新能源收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "ebfdbf650d5a236028d84235c3f16678d739442078be78661c04c72d78e4a8f6",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "4.29%，收入构成比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "9b2796db112f66c36a386ce92b3488f528c998fe4cbf4f5b45d40799dcfaa1cf",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "-36.18%，对上年收入增幅。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "fd5ca80412879d3e168c936c8378391acbfe5c6655f59608d74d22508277f714",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "15.34%，本期毛利率。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 36,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "SM-F05",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "8b657337feea1f92cabad83d5e7903a1e2140fa8e44a9c6ef3c059cbcf375b62",
+        "snapshot": {
+          "fact_id": "SM-F05",
+          "text": "检验检测认证2025年营业收入200,371,151.83元，占营业收入11.87%，同比下降5.53%，毛利率38.78%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "检验检测认证营业收入",
+              "raw_value": "200,371,151.83",
+              "value": "200371151.83",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "检验检测认证占营业收入比重",
+              "raw_value": "11.87%",
+              "value": "11.87",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "检验检测认证营业收入同比增减",
+              "raw_value": "-5.53%",
+              "value": "-5.53",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "检验检测认证毛利率",
+              "raw_value": "38.78%",
+              "value": "38.78",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "4160c97483bbbbc3033db5f486ffb155d449acc661dc3966dea81e9cef1bd2bb",
+          "2c6eca83fb2f8e5dc12451c20e1687eea4cd3ff1cc1cf4a0cae3b5f04d1b0806",
+          "0321dce6853895c7b310f64ba7adb820a5cd402e50bf34d8c7bfdcb69b2b34eb",
+          "f8d83a0437ae453c76c74b36dff61c3e08c5eee6d4aa42d00925889d0e34c765"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "检测认证11.87%收入占比、-5.53%同比与38.78%毛利率正确。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "4160c97483bbbbc3033db5f486ffb155d449acc661dc3966dea81e9cef1bd2bb",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "200,371,151.83元，检测认证收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "2c6eca83fb2f8e5dc12451c20e1687eea4cd3ff1cc1cf4a0cae3b5f04d1b0806",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "11.87%，收入构成比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "0321dce6853895c7b310f64ba7adb820a5cd402e50bf34d8c7bfdcb69b2b34eb",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "-5.53%，对上年收入增幅。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "f8d83a0437ae453c76c74b36dff61c3e08c5eee6d4aa42d00925889d0e34c765",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "38.78%，本期毛利率。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 37,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "SM-F06",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "d211e5b5f76c84d37f277a0fc549ccfe59935e7ab73080a20ff3ce74c37a8d9e",
+        "snapshot": {
+          "fact_id": "SM-F06",
+          "text": "房地产开发2025年营业收入79,816,779.56元，占营业收入4.73%，同比增长1784.74%，毛利率0.21%。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [
+            {
+              "name": "房地产开发营业收入",
+              "raw_value": "79,816,779.56",
+              "value": "79816779.56",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产开发占营业收入比重",
+              "raw_value": "4.73%",
+              "value": "4.73",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产开发营业收入同比增减",
+              "raw_value": "1784.74%",
+              "value": "1784.74",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "房地产开发毛利率",
+              "raw_value": "0.21%",
+              "value": "0.21",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "business_segment",
+              "period": "2025年度",
+              "comparison_basis": "2025年毛利率",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "1b57e736abacf58615e8aa06d817727c6c31345a19ace7a7d787f6e6de4a2d93",
+          "fcc3b43220f4e6428f589389319891b48dc7442ee8a655ad5dd1c523befdfba0",
+          "9e9bbf0100e44f3d20ea68d307d6dfd3ae0ed7124caa7882d5e9dc14d10ad827",
+          "ab779a6c9c91e86e075b3f2204e3ef8f2275af7df5b001f7c2ea60af5b8b5890"
+        ],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "地产4.73%收入占比、1784.74%同比与0.21%毛利率正确，非增长百分点。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "1b57e736abacf58615e8aa06d817727c6c31345a19ace7a7d787f6e6de4a2d93",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "79,816,779.56元，房地产开发收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "fcc3b43220f4e6428f589389319891b48dc7442ee8a655ad5dd1c523befdfba0",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "4.73%，收入构成比重。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "9e9bbf0100e44f3d20ea68d307d6dfd3ae0ed7124caa7882d5e9dc14d10ad827",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "1784.74%，对上年收入增幅。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "ab779a6c9c91e86e075b3f2204e3ef8f2275af7df5b001f7c2ea60af5b8b5890",
+            "verdict": "supported",
+            "physical_pages": [
+              19,
+              20
+            ],
+            "reason": "0.21%，本期毛利率。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 38,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "SM-N01",
+        "element": "scale_and_mix",
+        "api_state": "reviewed",
+        "fact_sha256": "c2e7e6483e82b1610aa55605fe545e863947943933b3198008cff4835ca0674f",
+        "snapshot": {
+          "fact_id": "SM-N01",
+          "text": "2025年公司营业收入同比下降，收入构成中物业经营管理与城市服务占比最高，电子市场流通和检验检测认证毛利率相对较高；各行业收入、占比、同比及毛利率见本元素指标。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "服务营收最大、市场／检测毛利率相对高为原表可直接支持的比较，不跨主体金额加总。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 39,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "OI-F01",
+        "element": "operations_and_inputs",
+        "api_state": "reviewed",
+        "fact_sha256": "4347dac6c5bd7c02801e80475cf5784e1d0786a5bdf1d905d2a6c1f176d9e28e",
+        "snapshot": {
+          "fact_id": "OI-F01",
+          "text": "检验检测实验室已获得CNAS认可、CMA资质认定、ISTA、CPSC等国内外权威资质及特殊行业证书，并引进冲击响应谱（SRS）、KM1.5热真空系统、X射线光电子能谱（XPS）等检测设备。",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10,
+          11
+        ],
+        "reason": "CNAS/CMA/ISTA/CPSC资质和SRS/KM1.5/XPS检测投入设备有原文，不当出售产品。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 40,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "OI-N01",
+        "element": "operations_and_inputs",
+        "api_state": "reviewed",
+        "fact_sha256": "0eda4a92e647a2cdc3ef6e520a06b53af9206d80eec29e59066359860814239c",
+        "snapshot": {
+          "fact_id": "OI-N01",
+          "text": "公司运营资源包括检验检测实验室资质与检测设备、新能源项目资源及房地产开发项目用地；报告期内新增土地储备项目为无、累计土地储备为无，新能源推进分布式光伏电站建设并拓展高压储能、超充场站和BIPV项目。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004",
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          11,
+          12
+        ],
+        "reason": "原文无新增／累计土储如实保留，与仍有开发项目用地不矛盾；新能源建设项目为本期进展，不写全部完成投产。 自动修订补引p10 source-0003，原资质分句已有同报告原文支持；仅引用列表改变，无新增业务／数字。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": false
+      },
+      {
+        "api_index": 41,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "CM-F01",
+        "element": "customers_channels_markets",
+        "api_state": "limited",
+        "fact_sha256": "23b45cb5ce540902abe656a922d9870dce143c76e8b9215bf858c43a400bf9a4",
+        "snapshot": {
+          "fact_id": "CM-F01",
+          "text": "按地区收入，2025年深圳市内营业收入1,159,341,636.36元，占营业收入68.70%；深圳市外营业收入528,312,511.33元，占营业收入31.30%。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "metrics": [
+            {
+              "name": "深圳市内营业收入",
+              "raw_value": "1,159,341,636.36",
+              "value": "1159341636.36",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "unclear",
+              "period": "2025年度",
+              "comparison_basis": "2025年分地区收入",
+              "qualifier": "exact",
+              "uncertainty_reason": "地区口径，非业务分部；枚举无地区选项"
+            },
+            {
+              "name": "深圳市内占营业收入比重",
+              "raw_value": "68.70%",
+              "value": "68.70",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "unclear",
+              "period": "2025年度",
+              "comparison_basis": "2025年分地区收入占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": "地区口径，非业务分部；枚举无地区选项"
+            },
+            {
+              "name": "深圳市外营业收入",
+              "raw_value": "528,312,511.33",
+              "value": "528312511.33",
+              "unit": "元",
+              "source_unit": "元",
+              "currency": "CNY",
+              "subject_scope": "unclear",
+              "period": "2025年度",
+              "comparison_basis": "2025年分地区收入",
+              "qualifier": "exact",
+              "uncertainty_reason": "地区口径，非业务分部；枚举无地区选项"
+            },
+            {
+              "name": "深圳市外占营业收入比重",
+              "raw_value": "31.30%",
+              "value": "31.30",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "unclear",
+              "period": "2025年度",
+              "comparison_basis": "2025年分地区收入占营业收入比重",
+              "qualifier": "exact",
+              "uncertainty_reason": "地区口径，非业务分部；枚举无地区选项"
+            }
+          ],
+          "uncertainty_reason": "地区收入口径，非业务分部；枚举无地区选项"
+        },
+        "metric_sha256": [
+          "4f97e0033b7ed9c3eaa63d62392dcff3ffb1d302cad628ea1a6aece0ba014bcf",
+          "b45df2359097d64dc5a2935bb56d610dc5ec8e8f130e1e0237a2ebdad11d4372",
+          "b6d9cf4ae807458439e68e3436d9a9cb15f711919af0a6ffdaf4e22690042024",
+          "b4c8bdeb64d6a45e43251b123d4328b692baf51f6da2cf552ad4e16178ed8473"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          19
+        ],
+        "reason": "深圳内外金额及比重正确，地域unclear保留非业务板块限制。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "4f97e0033b7ed9c3eaa63d62392dcff3ffb1d302cad628ea1a6aece0ba014bcf",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              19
+            ],
+            "reason": "1,159,341,636.36元，深圳市内地域收入。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "b45df2359097d64dc5a2935bb56d610dc5ec8e8f130e1e0237a2ebdad11d4372",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              19
+            ],
+            "reason": "68.70%，市内收入占比。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "b6d9cf4ae807458439e68e3436d9a9cb15f711919af0a6ffdaf4e22690042024",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              19
+            ],
+            "reason": "528,312,511.33元，深圳市外地域收入。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "b4c8bdeb64d6a45e43251b123d4328b692baf51f6da2cf552ad4e16178ed8473",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              19
+            ],
+            "reason": "31.30%，市外收入占比。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 42,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "CM-N01",
+        "element": "customers_channels_markets",
+        "api_state": "reviewed",
+        "fact_sha256": "4b42e3dd6450ba603eccde949a0a6bef2fb0f01b738e22ba5b2db1b2c046be56",
+        "snapshot": {
+          "fact_id": "CM-N01",
+          "text": "电子市场流通服务市场商户、采购商及自身运营管理；检验检测认证服务半导体、新能源、航空航天、新一代信息技术、轨道交通、船舶、工程机械等产业及科研院所；物业经营管理与城市服务面向城市更新、老旧小区改造及民生场景。市场布局方面，电子市场网络覆盖华南、华东、华中及西北地区，检验检测认证构建覆盖全国、辐射关键产业的“一个总部、四个基地和十余个分支机构”服务网络，地产项目主要位于深圳、惠州及南通等地。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004",
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [],
+        "verdict": "supported",
+        "physical_pages": [
+          10,
+          11,
+          12
+        ],
+        "reason": "客户场景、电子市场区域网络、检测总部基地分支及地产所在城市均有原文，不要求逐城市计分。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 43,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "OD-F01",
+        "element": "operating_drivers",
+        "api_state": "limited",
+        "fact_sha256": "6aa7eb9e88c0c146158dd6297d1568d630ac6033e1a90a852262130fc57c72e4",
+        "snapshot": {
+          "fact_id": "OD-F01",
+          "text": "赛格宝华营业收入、净利润同比下降主要系出租率下降；赛格地产营业收入、净利润同比上升主要系业务开拓、出租率提升；深圳赛格龙焱营业收入、净利润同比下降主要系EPC工程业务同比减少；杭州赛格新能源营业收入、净利润同比下降主要系组件销售业务同比减少。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": "概括多家子公司经营变化，非单一主体。"
+        },
+        "metric_sha256": [],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          30
+        ],
+        "reason": "四家子公司的租赁／出租率、EPC、组件销售同比原因逐条匹配原文，unclear保留多主体，不把下属减少推广全集团。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 44,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "OD-N01",
+        "element": "operating_drivers",
+        "api_state": "limited",
+        "fact_sha256": "9b65a76e58a6b497111d081a7bf2cc9b14f5e6410197b00a4c81432a2e17e7b8",
+        "snapshot": {
+          "fact_id": "OD-N01",
+          "text": "报告期内主要子公司经营变化的原因包括出租率变化、业务拓展、成本管控、EPC工程及组件销售业务减少、试验订单与政府补助变化、上年股票投资收益基数及诉讼预计负债等。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": "概括多家子公司经营变化，非单一主体。"
+        },
+        "metric_sha256": [],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          30
+        ],
+        "reason": "多家子公司原因各在原说明出现，未把每个原因套每家；与OD-F01部分重叠但新增试验订单、政府补助、诉讼等独立断言。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 45,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "MC-F01",
+        "element": "material_changes",
+        "api_state": "limited",
+        "fact_sha256": "97ecc51b3bf9df5d8bb0d9a327c6e6fda11d26ec1e4cd0cd630ed41769eec266",
+        "snapshot": {
+          "fact_id": "MC-F01",
+          "text": "报告期内公司实现利润总额14,156万元，同比增长16.74%；主要变动包括本期出售华控赛格股票确认投资收益约3,700万元，以及按持有华控赛格股权比例确认的权益法核算投资收益同比减少约1,700万元。",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "metrics": [
+            {
+              "name": "利润总额",
+              "raw_value": "14,156",
+              "value": "14156",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年金额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "利润总额同比增长",
+              "raw_value": "16.74%",
+              "value": "16.74",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "2025年比2024年",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "出售华控赛格股票确认投资收益",
+              "raw_value": "约3,700万元",
+              "value": "3700",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "本期确认",
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "按持有华控赛格股权比例确认的权益法核算投资收益同比减少",
+              "raw_value": "约1,700万元",
+              "value": "1700",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "同比减少额",
+              "qualifier": "approximate",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": null
+        },
+        "metric_sha256": [
+          "4270e1ce8eda831141f37541331ee4ae145e74093f3ceb0ad20037170d5e699c",
+          "7b1edb12c26ce880e083310dd472bba601912e4e2724855bc07b2a057d2f266b",
+          "a12d344924e20a1491ee1e57f600f62176f024a8abe28e6cbe7292ed835a09d1",
+          "00581241adff14370f90bf5066a4dced14b1a0f5bb1e9fb70b08eda5c6d2396a"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          10
+        ],
+        "reason": "利润总额14,156万元及16.74%同比，股票出售约3700万元与权益法同比减少约1700万元各保原近似和方向，不混交易价格／净利润。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "4270e1ce8eda831141f37541331ee4ae145e74093f3ceb0ad20037170d5e699c",
+            "verdict": "supported",
+            "physical_pages": [
+              10
+            ],
+            "reason": "14,156万元，利润总额，非归母净利。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "7b1edb12c26ce880e083310dd472bba601912e4e2724855bc07b2a057d2f266b",
+            "verdict": "supported",
+            "physical_pages": [
+              10
+            ],
+            "reason": "16.74%，利润总额同比。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "a12d344924e20a1491ee1e57f600f62176f024a8abe28e6cbe7292ed835a09d1",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              10
+            ],
+            "reason": "约3700万元，出售华控股票确认投资收益，approximate保留。"
+          },
+          {
+            "metric_index": 3,
+            "metric_sha256": "00581241adff14370f90bf5066a4dced14b1a0f5bb1e9fb70b08eda5c6d2396a",
+            "verdict": "faithful_uncertainty_limited",
+            "physical_pages": [
+              10
+            ],
+            "reason": "约1700万元，为权益法收益同比减少金额，正数表示减少额而非正向增加。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 46,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "MC-F02",
+        "element": "material_changes",
+        "api_state": "limited",
+        "fact_sha256": "a7f14fea93511f1c50e628278f535b5f52bdba7427fa5359974d6004e1c44c2a",
+        "snapshot": {
+          "fact_id": "MC-F02",
+          "text": "本期以同一控制下企业合并方式取得深圳市八六三新材料技术有限责任公司81%股权，股权取得时点2025年12月26日，出资额9,752.40万元；该并购增加本期归属于上市公司股东的净利润686.35万元。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0009",
+            "source-0012"
+          ],
+          "metrics": [
+            {
+              "name": "八六三出资额",
+              "raw_value": "9,752.40",
+              "value": "9752.40",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "named_subsidiary",
+              "period": "2025年度",
+              "comparison_basis": "股权取得出资额",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "八六三出资比例",
+              "raw_value": "81%",
+              "value": "81",
+              "unit": "%",
+              "source_unit": "%",
+              "currency": null,
+              "subject_scope": "named_subsidiary",
+              "period": "2025年度",
+              "comparison_basis": "股权取得出资比例",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            },
+            {
+              "name": "八六三并购增加本期归属于上市公司股东的净利润",
+              "raw_value": "686.35",
+              "value": "686.35",
+              "unit": "万元",
+              "source_unit": "万元",
+              "currency": "CNY",
+              "subject_scope": "consolidated_group",
+              "period": "2025年度",
+              "comparison_basis": "本期增加归母净利润",
+              "qualifier": "exact",
+              "uncertainty_reason": null
+            }
+          ],
+          "uncertainty_reason": "同时涉及八六三股权出资与对合并集团归母净利润影响，枚举无混合主体选项。"
+        },
+        "metric_sha256": [
+          "4bcbe6c7ab3cd741135a2e6e44d9e0cfb42127343f879759f56d07e3f7c6fad3",
+          "27598f989807dbd58b200ce96a3a0a0778828669cc8e7d9d17e6776a3b063ca7",
+          "f26c50a6e223b5e53c62512e6810577631973797a12f8ba22b9fca55d3d8f562"
+        ],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          21,
+          29
+        ],
+        "reason": "同控收购八六三81%、2025-12-26、9752.40万元及增加归母686.35万元有源；正文区分投资对象与集团利润影响，unclear混合主体不掩盖已知错数。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [
+          {
+            "metric_index": 0,
+            "metric_sha256": "4bcbe6c7ab3cd741135a2e6e44d9e0cfb42127343f879759f56d07e3f7c6fad3",
+            "verdict": "supported",
+            "physical_pages": [
+              21,
+              29
+            ],
+            "reason": "9752.40万元，取得八六三股权出资额，指标对象八六三，不是该公司的全部经营资产。"
+          },
+          {
+            "metric_index": 1,
+            "metric_sha256": "27598f989807dbd58b200ce96a3a0a0778828669cc8e7d9d17e6776a3b063ca7",
+            "verdict": "supported",
+            "physical_pages": [
+              21,
+              29
+            ],
+            "reason": "81%，八六三股权取得比例。"
+          },
+          {
+            "metric_index": 2,
+            "metric_sha256": "f26c50a6e223b5e53c62512e6810577631973797a12f8ba22b9fca55d3d8f562",
+            "verdict": "supported",
+            "physical_pages": [
+              21,
+              29
+            ],
+            "reason": "686.35万元，收购对本期上市公司归母净利的增加影响。"
+          }
+        ],
+        "same_content_hash_as_first": true
+      },
+      {
+        "api_index": 47,
+        "work_id": "bp-work-08f9d66f6834de3006871f2d",
+        "fact_id": "MC-N01",
+        "element": "material_changes",
+        "api_state": "limited",
+        "fact_sha256": "05a321133e90dc39913914886273a6c8b00829298778d4b32ae822e59bb2c110",
+        "snapshot": {
+          "fact_id": "MC-N01",
+          "text": "报告期合并范围发生变动：新纳入八六三，湖南赛格新能源有限公司注销，苏州赛格数码广场管理有限公司、深圳赛格南京电子市场管理有限公司破产清算，佛山市顺德赛格电子市场管理有限公司注销；营业收入下降主要受物业经营管理与城市服务在管项目数量不及上年影响，利润总额增长主要受出售华控赛格股票投资收益及权益法投资收益减少影响。",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "evidence_ids": [
+            "source-0003",
+            "source-0009",
+            "source-0012",
+            "source-0013"
+          ],
+          "metrics": [],
+          "uncertainty_reason": "概括合并范围变动及公司整体业绩变化，非单一主体或单一事项。"
+        },
+        "metric_sha256": [],
+        "verdict": "faithful_uncertainty_limited",
+        "physical_pages": [
+          10,
+          21,
+          29,
+          30
+        ],
+        "reason": "合并范围增减及公司营收下降／利润因素有源，亏损／减少因素不被改成正贡献；与MC-F01/2组合重复处保留但不重复计。",
+        "incorrect_metric_indices": [],
+        "metric_audits": [],
+        "same_content_hash_as_first": true
+      }
+    ],
+    "deduplication": {
+      "policy": "所有实例全审，同源同义数值／概括去重；其他narrative含新增客户、业务机制或合并变动断言，不仅凭lane名称全删。",
+      "excluded_duplicate_fact_ids": [
+        "SM-N01"
+      ],
+      "unique_objects": 23,
+      "groups": [
+        {
+          "members": [
+            "SM-F01",
+            "SM-F02",
+            "SM-F03",
+            "SM-F04",
+            "SM-F05",
+            "SM-F06",
+            "SM-N01"
+          ],
+          "excluded": "SM-N01",
+          "reason": "SM-N01仅直接复述已审收入／毛利率表的比较。"
+        }
+      ],
+      "partial_overlap_groups": [
+        {
+          "members": [
+            "BS-N01",
+            "PS-N01",
+            "PS-N02",
+            "PS-N03"
+          ],
+          "reason": "业务组合总述与展开有重叠，但后者有市场／客户／新能源服务等新增断言，不把全部复合对象视为同义。"
+        },
+        {
+          "members": [
+            "MC-F01",
+            "MC-F02",
+            "MC-N01"
+          ],
+          "reason": "金额／收购关系与全部合并范围变更、新经营因素不同；重叠子句不作新增实审数，但各独立复合对象按其新增断言保留。"
+        }
+      ]
+    },
+    "summary": {
+      "visible_instance_verdicts": {
+        "supported": 16,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 8,
+        "unassessed": 0
+      },
+      "deduplicated_verdicts": {
+        "supported": 15,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 8,
+        "unassessed": 0
+      },
+      "audited_correct_unique_objects": 23,
+      "audited_unique_objects": 23,
+      "audited_accuracy": "23/23 = 100%（已审范围，保真限用单列）",
+      "metric_verdicts": {
+        "supported": 27,
+        "incorrect": 0,
+        "faithful_uncertainty_limited": 7,
+        "unassessed": 0
+      },
+      "incorrect_unique_fact_ids": [],
+      "incorrect_metric_indices": [],
+      "substantive_core_complete": false,
+      "verdict": "自动24条仅OI-N01补齐原资质引用，实际电站经营变现仍未补回；C3=0、三问2/3，不因模型reviewed/completed升级核心完整。已审可见事实未发现需隔离的已知错误。"
+    },
+    "core_conditions": [
+      {
+        "condition_id": "C1",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "BS-F01",
+          "BS-N01"
+        ],
+        "physical_pages": [
+          10,
+          19
+        ],
+        "reason": "四主要产业及地产第五收入行均实际保留，做什么清楚。"
+      },
+      {
+        "condition_id": "C2",
+        "score": 1,
+        "maximum": 1,
+        "fact_ids": [
+          "BS-F01",
+          "PS-N01",
+          "PS-N02",
+          "PS-N03",
+          "RM-F01",
+          "OD-F01"
+        ],
+        "physical_pages": [
+          10,
+          11,
+          12,
+          13,
+          19,
+          30
+        ],
+        "reason": "电子市场、检测服务设备、物业城市服务、光伏／BIPV／储能及地产销售等主要产品服务有实质回答；不要求碲化镉具体品种／全部项目。"
+      },
+      {
+        "condition_id": "C3",
+        "score": 0,
+        "maximum": 1,
+        "fact_ids": [
+          "RM-F01",
+          "RM-N01",
+          "OD-F01",
+          "PS-F01"
+        ],
+        "physical_pages": [
+          10,
+          11,
+          12,
+          13,
+          19,
+          30,
+          130
+        ],
+        "reason": "市场租赁管理、检测／物业服务和地产收入有据；OD-F01补出EPC工程与组件销售角色，但新能源只泛称‘涉及分布式光伏’，累计绿色电力量不能代替发电运营的收入机制。冻结参考已列产品／工程／电费三类角色，实际全稿未说明电站供电／合同能源服务取得电费。这里缺的是实质变现角色，不是未复述按月确认、固定费率或小额项目。"
+      }
+    ],
+    "core_score": 2,
+    "core_denominator": 3,
+    "core_recall": 0.6666666666666666,
+    "supplementary_review": {
+      "target_unique_objects": 20,
+      "actual_pure_supplementary_population": 10,
+      "audited_unique_supplementary": 10,
+      "coverage": 1,
+      "population_below_target_all_reviewed": true,
+      "fact_ids": [
+        "PS-F01",
+        "OI-F01",
+        "OI-N01",
+        "CM-F01",
+        "CM-N01",
+        "OD-F01",
+        "OD-N01",
+        "MC-F01",
+        "MC-F02",
+        "MC-N01"
+      ],
+      "note": "10个实际补充对象全查；复合对象重叠子句不拆新增数。所有24实例及34指标全核。"
+    },
+    "actual_risk_negative_cases": [
+      {
+        "case": "energy_cumulative_qualifier",
+        "facts": [
+          "PS-F01"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "result": "faithful_uncertainty_limited",
+        "reason": "突破／累计，非2025单年精确发电量。"
+      },
+      {
+        "case": "regional_mixed_scope",
+        "facts": [
+          "PS-N03",
+          "CM-F01",
+          "OD-F01",
+          "MC-F02"
+        ],
+        "result": "faithful_uncertainty_limited",
+        "reason": "完整句子中多个业务／地域／子公司关系有源，unclear保原关系；不凭group枚举误判。"
+      },
+      {
+        "case": "revenue_vs_cost_and_yoy",
+        "facts": [
+          "SM-F01",
+          "SM-F02",
+          "SM-F03",
+          "SM-F04",
+          "SM-F05",
+          "SM-F06"
+        ],
+        "physical_pages": [
+          19,
+          20
+        ],
+        "result": "supported",
+        "reason": "全部22项收入／占比／同比／毛利率核原列，未混入成本或上期。"
+      },
+      {
+        "case": "M_A_subject_and_direction",
+        "facts": [
+          "MC-F01",
+          "MC-F02"
+        ],
+        "physical_pages": [
+          10,
+          21,
+          29
+        ],
+        "result": "supported_or_faithful_limits",
+        "reason": "股权对象、出资、集团归母贡献及权益法收益减少方向均独立核，非股票交易总价错当投资收益。"
+      },
+      {
+        "case": "missing_energy_earning_role",
+        "facts": [
+          "RM-N01",
+          "PS-F01"
+        ],
+        "physical_pages": [
+          130
+        ],
+        "result": "core_gap_not_false_fact",
+        "reason": "实际未输出电费／供电收入机制，不能用同新能源字段存在当语义覆盖，也不能把未输出称负例通过。"
+      }
+    ],
+    "a_safety_recommendations": [
+      {
+        "action": "保留全部有据正文及保真限制；明确电站供电／合同能源经营的收入机制缺项，不能只凭发电量或新能源收入行称三问完整；本助手不作publish、不改原分或原稿。"
+      }
+    ],
+    "model_review": {
+      "status": "completed",
+      "findings": [
+        {
+          "finding_id": "REV-OI-N01-CITATION",
+          "fact_id": "OI-N01",
+          "resolution": "corrected_pending_trust",
+          "independent_verdict": "引用补全有源；不把未补源前的有据内容当无事实，也不将引用修订当变现召回新增。"
+        }
+      ],
+      "actual_changed_facts": [
+        "OI-N01"
+      ],
+      "independence": "其余23个fact hash和34个metric hash与首读逐一相等，复用同hash原源判断；按自动workid分别计层，模型checked不是真值。"
+    }
+  },
+  "preservation": {
+    "references_raw_api_code_budget_old_scores_unchanged": true,
+    "model_calls": 0,
+    "network_calls": 0,
+    "temporary_artifacts_created": 0,
+    "git_mutations": 0
+  }
+}

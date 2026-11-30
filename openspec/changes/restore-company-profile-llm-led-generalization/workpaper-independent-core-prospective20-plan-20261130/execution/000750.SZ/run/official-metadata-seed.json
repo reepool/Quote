@@ -1,0 +1,12 @@
+{
+  "instrument_id": "000750.SZ",
+  "asset_id": "asset_0b80e676aff448e49e47cc497e986e46",
+  "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+  "frontier_status": "pending",
+  "metadata_only": true,
+  "frozen_asset_id": "asset_0b80e676aff448e49e47cc497e986e46",
+  "resolved_asset_id": "asset_0b80e676aff448e49e47cc497e986e46",
+  "same_document_asset_alias": false,
+  "binding_basis": "exact stock/fiscal_year/report_period/announcement/published_at/document_hash",
+  "owner": "register_business_profile_shared_annual_report_asset"
+}

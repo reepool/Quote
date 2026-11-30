@@ -1,0 +1,1241 @@
+{
+  "task": "6.GF",
+  "role": "A original-source independent judgment",
+  "instrument_id": "920395.BJ",
+  "reference_sha256": "b4bcf00a2905f76a263fc6bd75125ea728dc96a67dc6238f17c190c65f1886d0",
+  "reference_changed": false,
+  "phases": {
+    "first": {
+      "profile_sha256": "92be780819baebd71289f97458dc8df1f97e8881cac6ce5de02998708181b394",
+      "source_judgments": [
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "business_structure",
+          "fact_id": "BS-F01",
+          "fact_sha256": "4065bf5a8bab7d79d926a657468381e4946df07f03109064aa956000e90657c0",
+          "text": "公司属于计算机、通信和其他电子设备制造业，报告期内主营业务及商业模式较上年度未发生重大变化。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页原述行业及主营/商业模式未变，不据不适用勾选编造。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "business_structure",
+          "fact_id": "BS-N01",
+          "fact_sha256": "8c66d0e0e414c65bf31710606d4fd73eb8187aec99ca9bece7da59ed3fe876de",
+          "text": "公司围绕电子设备防盗展示产品开展研发、生产与销售，核心场景为消费电子产品的防盗和展示。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页电子设备防盗展示研发生产销售，非终端手机制造。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "products_services",
+          "fact_id": "PS-F01",
+          "fact_sha256": "b9c0f4df031530eaf040eee558571c30e56426799316ae00bc3a0bdececfc986",
+          "text": "按产品分类，公司产品包括防盗器和其他。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12,
+            17
+          ],
+          "A_basis": "17页防盗器/其他分类原表，其他未猜分。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "products_services",
+          "fact_id": "PS-N01",
+          "fact_sha256": "3b14b7310045d05611e7f1b8ff634038054d479ebac00cadb968ad826602ea36",
+          "text": "公司产品为电子设备防盗展示产品，主要应用于智能手机、可穿戴设备等消费电子产品的防盗和展示场景，属于智能零售安防产品技术体系。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页智能手机/可穿戴防盗展示及安防体系。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "revenue_model",
+          "fact_id": "RM-F01",
+          "fact_sha256": "75e41f15e2ce78a063104ed1db5d842d336ac2225d664d62a3f90f8a1fba9118",
+          "text": "报告期主营业务收入占营业收入的比重为99.58%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "主营业务收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "18页主营收入占总营收99.58%实际原文。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "revenue_model",
+          "fact_id": "RM-N01",
+          "fact_sha256": "77ec72a0783e71b138c70d620c68b24948cb1ec91fff645260f27fe04f677a0e",
+          "text": "公司通过研发、生产和销售电子设备防盗展示产品取得产品销售收入；境内销售以直销为主，境外销售以经销为主。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12/17页生产销售产品、境内直销为主/境外经销为主。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F01",
+          "fact_sha256": "adb473898e0c6fff019e18303688110ec6321bf7f8dcc26a94cee8efe80ac908",
+          "text": "按收入构成，主营业务收入为168,583,777.00元，其他业务收入为705,798.65元。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "主营业务收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "其他业务收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            17,
+            129
+          ],
+          "A_basis": "17页主营168583777元及其他705798.65元类别分开。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F02",
+          "fact_sha256": "7a4631256661e5a1e505ccf8eba7f99a1046ca2bbf38a8c31b9bfd551f208b09",
+          "text": "2025年度营业收入合计为169,289,575.65元。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            16,
+            17
+          ],
+          "A_basis": "8/16–17页营收169289575.65元，不混主营。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F03",
+          "fact_sha256": "d270002174d65661d397ed7d2a86cad6d307551f6a86ae6a6741039e08d230d7",
+          "text": "2025年度净利润为41,033,267.90元。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "净利润",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            16
+          ],
+          "A_basis": "16页利润构成净利润41033267.90元，非从8页归母标签盲移。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F04",
+          "fact_sha256": "32f658ffd3ce4a45c4fac79b33f21d6ad97b8167a0e702803a5c5de51fa8c0ed",
+          "text": "2025年度毛利率为52.71%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            16
+          ],
+          "A_basis": "8/16页公司毛利率52.71%，不与防盗器52.63%混同。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "scale_and_mix",
+          "fact_id": "SM-N01",
+          "fact_sha256": "f38222ad0ae0d05759cd4d164bc46e3c883de1904c679f9c6fa843ac17918694",
+          "text": "2025年度公司营业收入同比增长，净利润同比下降；收入构成以主营业务收入为主，其他业务收入为补充。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            16,
+            17
+          ],
+          "A_basis": "16–18页收入增/利润降及主营为主定性有源。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "operations_and_inputs",
+          "fact_id": "OI-F01",
+          "fact_sha256": "7205c207d84d4e7c5edb3381db9b9ab4a3eaccad7b6303e50337eaa63eb3f92e",
+          "text": "公司采用“按单生产”与“库存生产”结合的生产体系，从客户订单与备货需求出发统筹采购排产；研发体系覆盖市场调研、需求分析、产品设计到测试量产，并累计拥有超过320项发明专利与实用新型专利等知识产权。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页按单与库存生产、采购排产、研发体系及超320项知识产权，不凭研发数推产品销售。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "operations_and_inputs",
+          "fact_id": "OI-F02",
+          "fact_sha256": "391bf300f224d59aec82c4b3399e79ee784697af69cb4d0de845755b9bbc53a6",
+          "text": "公司持续加大研发投入，2025年度研发费用为24,539,010.14元。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "研发费用",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            16,
+            17
+          ],
+          "A_basis": "16页研发费用24539010.14元，非研发投入资本化猜算。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "operations_and_inputs",
+          "fact_id": "OI-N01",
+          "fact_sha256": "b284706c78de09aa1ea5abde035c53951bfa47cb6a68c819cc82f428913ebbc2",
+          "text": "公司以自主研发和生产组织能力支撑防盗展示产品业务，生产排产由客户订单与备货需求驱动。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页自主研发与订单/备货驱动排产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-F01",
+          "fact_sha256": "34e07b2daff09f84ae1a237337e495933381898aac67e4141aec4b8c8e0d9e12",
+          "text": "境内销售以直销为主，境外销售以经销为主；公司已与华为、小米、OPPO和传音等智能终端客户建立合作关系。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页华为/小米/OPPO/传音实际客户关系，不与18页匿名排名硬配。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-F02",
+          "fact_sha256": "4fb761d3efde7ec8581a36098a4702f636ce090eb84fe1dae47c98db4c8c4bf0",
+          "text": "按地区分类，内销收入为114,561,600.57元，外销收入为54,022,176.43元。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "内销营业收入（按地区分类）",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "外销营业收入（按地区分类）",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "A_basis": "18页主营内销114561600.57/外销54022176.43元，另有其他，地区unclear保原标签。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-F03",
+          "fact_sha256": "a21528613e1b69e5596eac16e5b242e97ed09e0bef979eb2393c22aa7207bb9e",
+          "text": "前五名客户合计销售金额为122,623,047.57元，占年度销售72.43%。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "前五名客户合计销售金额",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "前五名客户年度销售占比",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "18页前五122623047.57元/72.43%，匿名不造名字。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-N01",
+          "fact_sha256": "6d059176c34f0b4be27f2137a0a895f8d8de2e521530477be758a7194437f48d",
+          "text": "公司产品已进入全球70多个国家，并通过展会、实地拜访、远程接洽等方式触达客户。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页全球70多个国家和展会拜访远程触达，非70家子公司。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "operating_drivers",
+          "fact_id": "OD-F01",
+          "fact_sha256": "38fba043a21ca83c46efc1e5ef6da265278c1f159a3e3c6360c5f2a38dd0620d",
+          "text": "主营业务收入同比增加6.32%，主要系公司加强市场开拓、销售订单增加所致。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "主营业务收入同比变动",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "17–18页主营收入增6.32%及订单/开拓原因。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "operating_drivers",
+          "fact_id": "OD-F02",
+          "fact_sha256": "0c41e0c081f4d005ea738b9e74291af7241410f865dc8c41568796611eb085e9",
+          "text": "净利润同比减少29.19%，主要系本期计提股份支付费用、加大研发投入所致。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "净利润同比变动",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            16,
+            17
+          ],
+          "A_basis": "17页利润降29.19%及股份支付/研发原因，方向保负号。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "operating_drivers",
+          "fact_id": "OD-F03",
+          "fact_sha256": "cd5874c3714022b090fcd363e4dd4843c0eb1689316cd27a654e9a7457ee8d7d",
+          "text": "研发费用同比增加103.84%，主要系公司加大研发投入、引进资深技术人员，科研人员职工薪酬和股份支付增加所致。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "研发费用同比变动",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            16,
+            17
+          ],
+          "A_basis": "16–17页研发费增103.84%及人才薪酬/股份支付原因。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "operating_drivers",
+          "fact_id": "OD-N01",
+          "fact_sha256": "bba9e41687a5fb56de0c6f7754a0add1c061a99dcddbfa7e89399c963ef062a0",
+          "text": "报告期内公司通过多渠道市场开拓带动销售订单增加，同时股份支付费用和研发投入增加对净利润形成影响。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "A_basis": "17–18页市场订单增长与成本投入影响，未给原无因果。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "material_changes",
+          "fact_id": "MC-F01",
+          "fact_sha256": "307446d52e8f39f17da3b256f06d01c31d7a4188ebaa9231cacdab946a01b23a",
+          "text": "报告期内公司主营业务及商业模式较上年度未发生重大变化。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页原明示主营及模式不变。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-5d18f234041f7572b536d163",
+          "element": "material_changes",
+          "fact_id": "MC-N01",
+          "fact_sha256": "d18045ea9aeac4f09e105349fab3d0c191bf997f9a9caa4e52e318f8886df8e0",
+          "text": "报告期内公司主营业务和商业模式保持稳定，未发生重大变化。",
+          "visible_state": "pending",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页同不变说明跨lane重复，核后仅计一次唯一对象。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        }
+      ],
+      "visible_fact_count": 24,
+      "visible_metrics_checked": 14,
+      "all_actual_visible_facts_and_metrics_audited": true,
+      "core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "semantic_duplicate_groups": [
+        {
+          "representative": "MC-F01",
+          "excluded": [
+            "MC-N01"
+          ],
+          "reason": "同一主营/商业模式不变断言完全重复"
+        },
+        {
+          "representative": "OI-F01",
+          "excluded": [
+            "OI-N01"
+          ],
+          "reason": "自主研发和订单备货排产已在完整原事实说明"
+        }
+      ],
+      "deduplication_basis": "A核具体经济断言与来源，列明同义/组合已完全重复对象；各可见实例仍独核，不按不同lane重复加分。",
+      "counts": {
+        "raw_objects": 24,
+        "unique_objects": 22,
+        "correct": 22,
+        "incorrect": 0,
+        "unassessed": 0
+      },
+      "supplementary": {
+        "target": 20,
+        "actual_pure_population": 8,
+        "audited": 8,
+        "fact_ids": [
+          "BS-F01",
+          "CC-F01",
+          "CC-N01",
+          "MC-F01",
+          "OD-N01",
+          "OI-F01",
+          "PS-F01",
+          "SM-N01"
+        ],
+        "core_ids": [
+          "BS-N01",
+          "PS-N01",
+          "RM-F01",
+          "RM-N01",
+          "SM-F01"
+        ],
+        "high_risk_ids": [
+          "CC-F02",
+          "CC-F03",
+          "OD-F01",
+          "OD-F02",
+          "OD-F03",
+          "OI-F02",
+          "SM-F02",
+          "SM-F03",
+          "SM-F04"
+        ],
+        "all_actual_checked": true
+      },
+      "supplementary_policy": "Core/high-risk all checked; all actual supplemental objects checked even if fewer20; detailed count tagged after core-support union.",
+      "actual_source_negative_challenges": [
+        "company vs business/geographic scope",
+        "period/stock and flow",
+        "amount/unit/header",
+        "plan versus actual",
+        "unsupported named relationship"
+      ],
+      "A_safety_recommendations": []
+    },
+    "automatic": {
+      "profile_sha256": "69e83a79dbca6fb9c311798c50747e90b734b741d5a01a7ac037105f9d9abd15",
+      "source_judgments": [
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "business_structure",
+          "fact_id": "BS-F01",
+          "fact_sha256": "4065bf5a8bab7d79d926a657468381e4946df07f03109064aa956000e90657c0",
+          "text": "公司属于计算机、通信和其他电子设备制造业，报告期内主营业务及商业模式较上年度未发生重大变化。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页原述行业及主营/商业模式未变，不据不适用勾选编造。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "business_structure",
+          "fact_id": "BS-N01",
+          "fact_sha256": "8c66d0e0e414c65bf31710606d4fd73eb8187aec99ca9bece7da59ed3fe876de",
+          "text": "公司围绕电子设备防盗展示产品开展研发、生产与销售，核心场景为消费电子产品的防盗和展示。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页电子设备防盗展示研发生产销售，非终端手机制造。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "products_services",
+          "fact_id": "PS-F01",
+          "fact_sha256": "b9c0f4df031530eaf040eee558571c30e56426799316ae00bc3a0bdececfc986",
+          "text": "按产品分类，公司产品包括防盗器和其他。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12,
+            17
+          ],
+          "A_basis": "17页防盗器/其他分类原表，其他未猜分。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "products_services",
+          "fact_id": "PS-N01",
+          "fact_sha256": "3b14b7310045d05611e7f1b8ff634038054d479ebac00cadb968ad826602ea36",
+          "text": "公司产品为电子设备防盗展示产品，主要应用于智能手机、可穿戴设备等消费电子产品的防盗和展示场景，属于智能零售安防产品技术体系。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页智能手机/可穿戴防盗展示及安防体系。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "revenue_model",
+          "fact_id": "RM-F01",
+          "fact_sha256": "75e41f15e2ce78a063104ed1db5d842d336ac2225d664d62a3f90f8a1fba9118",
+          "text": "报告期主营业务收入占营业收入的比重为99.58%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "主营业务收入占营业收入比重",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "18页主营收入占总营收99.58%实际原文。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "revenue_model",
+          "fact_id": "RM-N01",
+          "fact_sha256": "77ec72a0783e71b138c70d620c68b24948cb1ec91fff645260f27fe04f677a0e",
+          "text": "公司通过研发、生产和销售电子设备防盗展示产品取得产品销售收入；境内销售以直销为主，境外销售以经销为主。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12/17页生产销售产品、境内直销为主/境外经销为主。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F01",
+          "fact_sha256": "89c4b285a2e14ef4231a16859dd8414d2e1896bb6c2b0a18a07b3148faad0409",
+          "text": "按收入构成，公司主营业务收入为168,583,777.00元，其他业务收入为705,798.65元。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "主营业务收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "其他业务收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            17,
+            129
+          ],
+          "A_basis": "17页主营168583777元及其他705798.65元类别分开。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "core",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F02",
+          "fact_sha256": "7a4631256661e5a1e505ccf8eba7f99a1046ca2bbf38a8c31b9bfd551f208b09",
+          "text": "2025年度营业收入合计为169,289,575.65元。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "营业收入",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            16,
+            17
+          ],
+          "A_basis": "8/16–17页营收169289575.65元，不混主营。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F03",
+          "fact_sha256": "d270002174d65661d397ed7d2a86cad6d307551f6a86ae6a6741039e08d230d7",
+          "text": "2025年度净利润为41,033,267.90元。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "净利润",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            16
+          ],
+          "A_basis": "16页利润构成净利润41033267.90元，非从8页归母标签盲移。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "scale_and_mix",
+          "fact_id": "SM-F04",
+          "fact_sha256": "32f658ffd3ce4a45c4fac79b33f21d6ad97b8167a0e702803a5c5de51fa8c0ed",
+          "text": "2025年度毛利率为52.71%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "毛利率",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            16
+          ],
+          "A_basis": "8/16页公司毛利率52.71%，不与防盗器52.63%混同。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "scale_and_mix",
+          "fact_id": "SM-N01",
+          "fact_sha256": "f38222ad0ae0d05759cd4d164bc46e3c883de1904c679f9c6fa843ac17918694",
+          "text": "2025年度公司营业收入同比增长，净利润同比下降；收入构成以主营业务收入为主，其他业务收入为补充。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            16,
+            17
+          ],
+          "A_basis": "16–18页收入增/利润降及主营为主定性有源。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "operations_and_inputs",
+          "fact_id": "OI-F01",
+          "fact_sha256": "7205c207d84d4e7c5edb3381db9b9ab4a3eaccad7b6303e50337eaa63eb3f92e",
+          "text": "公司采用“按单生产”与“库存生产”结合的生产体系，从客户订单与备货需求出发统筹采购排产；研发体系覆盖市场调研、需求分析、产品设计到测试量产，并累计拥有超过320项发明专利与实用新型专利等知识产权。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页按单与库存生产、采购排产、研发体系及超320项知识产权，不凭研发数推产品销售。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "operations_and_inputs",
+          "fact_id": "OI-F02",
+          "fact_sha256": "391bf300f224d59aec82c4b3399e79ee784697af69cb4d0de845755b9bbc53a6",
+          "text": "公司持续加大研发投入，2025年度研发费用为24,539,010.14元。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "研发费用",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            16,
+            17
+          ],
+          "A_basis": "16页研发费用24539010.14元，非研发投入资本化猜算。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "operations_and_inputs",
+          "fact_id": "OI-N01",
+          "fact_sha256": "b284706c78de09aa1ea5abde035c53951bfa47cb6a68c819cc82f428913ebbc2",
+          "text": "公司以自主研发和生产组织能力支撑防盗展示产品业务，生产排产由客户订单与备货需求驱动。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页自主研发与订单/备货驱动排产。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-F01",
+          "fact_sha256": "34e07b2daff09f84ae1a237337e495933381898aac67e4141aec4b8c8e0d9e12",
+          "text": "境内销售以直销为主，境外销售以经销为主；公司已与华为、小米、OPPO和传音等智能终端客户建立合作关系。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页华为/小米/OPPO/传音实际客户关系，不与18页匿名排名硬配。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-F02",
+          "fact_sha256": "4fb761d3efde7ec8581a36098a4702f636ce090eb84fe1dae47c98db4c8c4bf0",
+          "text": "按地区分类，内销收入为114,561,600.57元，外销收入为54,022,176.43元。",
+          "visible_state": "limited",
+          "judgment": "faithful_uncertainty_limited",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "内销营业收入（按地区分类）",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "外销营业收入（按地区分类）",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "A_basis": "18页主营内销114561600.57/外销54022176.43元，另有其他，地区unclear保原标签。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-F03",
+          "fact_sha256": "a21528613e1b69e5596eac16e5b242e97ed09e0bef979eb2393c22aa7207bb9e",
+          "text": "前五名客户合计销售金额为122,623,047.57元，占年度销售72.43%。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 2,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "前五名客户合计销售金额",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            },
+            {
+              "index": 1,
+              "name": "前五名客户年度销售占比",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "18页前五122623047.57元/72.43%，匿名不造名字。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "customers_channels_markets",
+          "fact_id": "CC-N01",
+          "fact_sha256": "6d059176c34f0b4be27f2137a0a895f8d8de2e521530477be758a7194437f48d",
+          "text": "公司产品已进入全球70多个国家，并通过展会、实地拜访、远程接洽等方式触达客户。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页全球70多个国家和展会拜访远程触达，非70家子公司。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "operating_drivers",
+          "fact_id": "OD-F01",
+          "fact_sha256": "b12c85e02b5bd2125946f827b7b31c96ac3a858495c6e8ba0a03946d5ea37ce1",
+          "text": "公司主营业务收入同比增加6.32%，主要系公司加强市场开拓、销售订单增加所致。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "主营业务收入同比变动",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            18
+          ],
+          "A_basis": "17–18页主营收入增6.32%及订单/开拓原因。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "operating_drivers",
+          "fact_id": "OD-F02",
+          "fact_sha256": "0c41e0c081f4d005ea738b9e74291af7241410f865dc8c41568796611eb085e9",
+          "text": "净利润同比减少29.19%，主要系本期计提股份支付费用、加大研发投入所致。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "净利润同比变动",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            16,
+            17
+          ],
+          "A_basis": "17页利润降29.19%及股份支付/研发原因，方向保负号。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "operating_drivers",
+          "fact_id": "OD-F03",
+          "fact_sha256": "cd5874c3714022b090fcd363e4dd4843c0eb1689316cd27a654e9a7457ee8d7d",
+          "text": "研发费用同比增加103.84%，主要系公司加大研发投入、引进资深技术人员，科研人员职工薪酬和股份支付增加所致。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 1,
+          "metric_checks": [
+            {
+              "index": 0,
+              "name": "研发费用同比变动",
+              "judgment": "supported",
+              "basis": "A核原表/原文数值、单位、期间、完整科目关系及限定，不能精确计算的元数据保原限制"
+            }
+          ],
+          "source_physical_pages": [
+            16,
+            17
+          ],
+          "A_basis": "16–17页研发费增103.84%及人才薪酬/股份支付原因。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "high_risk",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "operating_drivers",
+          "fact_id": "OD-N01",
+          "fact_sha256": "bba9e41687a5fb56de0c6f7754a0add1c061a99dcddbfa7e89399c963ef062a0",
+          "text": "报告期内公司通过多渠道市场开拓带动销售订单增加，同时股份支付费用和研发投入增加对净利润形成影响。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            17,
+            18
+          ],
+          "A_basis": "17–18页市场订单增长与成本投入影响，未给原无因果。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "material_changes",
+          "fact_id": "MC-F01",
+          "fact_sha256": "307446d52e8f39f17da3b256f06d01c31d7a4188ebaa9231cacdab946a01b23a",
+          "text": "报告期内公司主营业务及商业模式较上年度未发生重大变化。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页原明示主营及模式不变。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "supplementary",
+          "dedup_excluded_from_unique_counts": false
+        },
+        {
+          "reading_work_id": "bp-work-0db89f0dc65740162848667e",
+          "element": "material_changes",
+          "fact_id": "MC-N01",
+          "fact_sha256": "d18045ea9aeac4f09e105349fab3d0c191bf997f9a9caa4e52e318f8886df8e0",
+          "text": "报告期内公司主营业务和商业模式保持稳定，未发生重大变化。",
+          "visible_state": "reviewed",
+          "judgment": "supported",
+          "metrics_checked": 0,
+          "metric_checks": [],
+          "source_physical_pages": [
+            12
+          ],
+          "A_basis": "12页同不变说明跨lane重复，核后仅计一次唯一对象。",
+          "incorrect_metric_indices": [],
+          "counting_partition": "duplicate_lane",
+          "dedup_excluded_from_unique_counts": true
+        }
+      ],
+      "visible_fact_count": 24,
+      "visible_metrics_checked": 14,
+      "all_actual_visible_facts_and_metrics_audited": true,
+      "core": {
+        "C1": 1,
+        "C2": 1,
+        "C3": 1
+      },
+      "semantic_duplicate_groups": [
+        {
+          "representative": "MC-F01",
+          "excluded": [
+            "MC-N01"
+          ],
+          "reason": "同一主营/商业模式不变断言完全重复"
+        },
+        {
+          "representative": "OI-F01",
+          "excluded": [
+            "OI-N01"
+          ],
+          "reason": "自主研发和订单备货排产已在完整原事实说明"
+        }
+      ],
+      "deduplication_basis": "A核具体经济断言与来源，列明同义/组合已完全重复对象；各可见实例仍独核，不按不同lane重复加分。",
+      "counts": {
+        "raw_objects": 24,
+        "unique_objects": 22,
+        "correct": 22,
+        "incorrect": 0,
+        "unassessed": 0
+      },
+      "supplementary": {
+        "target": 20,
+        "actual_pure_population": 8,
+        "audited": 8,
+        "fact_ids": [
+          "BS-F01",
+          "CC-F01",
+          "CC-N01",
+          "MC-F01",
+          "OD-N01",
+          "OI-F01",
+          "PS-F01",
+          "SM-N01"
+        ],
+        "core_ids": [
+          "BS-N01",
+          "PS-N01",
+          "RM-F01",
+          "RM-N01",
+          "SM-F01"
+        ],
+        "high_risk_ids": [
+          "CC-F02",
+          "CC-F03",
+          "OD-F01",
+          "OD-F02",
+          "OD-F03",
+          "OI-F02",
+          "SM-F02",
+          "SM-F03",
+          "SM-F04"
+        ],
+        "all_actual_checked": true
+      },
+      "supplementary_policy": "Core/high-risk all checked; all actual supplemental objects checked even if fewer20; detailed count tagged after core-support union.",
+      "actual_source_negative_challenges": [
+        "company vs business/geographic scope",
+        "period/stock and flow",
+        "amount/unit/header",
+        "plan versus actual",
+        "unsupported named relationship"
+      ],
+      "A_safety_recommendations": []
+    }
+  }
+}

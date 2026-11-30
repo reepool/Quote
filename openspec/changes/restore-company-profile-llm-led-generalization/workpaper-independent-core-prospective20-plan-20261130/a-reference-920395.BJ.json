@@ -1,0 +1,117 @@
+{
+  "task": "6.GF",
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "920395.BJ",
+  "document_version": "103b835cef135dd3d7723c1be63dcbbf758f880a2573d5287fcc8c15a780816d",
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/10/103b835cef135dd3d7723c1be63dcbbf758f880a2573d5287fcc8c15a780816d.pdf",
+  "pdf_sha256": "103b835cef135dd3d7723c1be63dcbbf758f880a2573d5287fcc8c15a780816d",
+  "report": {
+    "source": "cninfo",
+    "source_announcement_id": "1225196200",
+    "published_at": "2026-04-23T16:00:00+00:00",
+    "report_period": "2025-12-31",
+    "content_hash": "103b835cef135dd3d7723c1be63dcbbf758f880a2573d5287fcc8c15a780816d"
+  },
+  "source_sections_and_physical_pages": [
+    {
+      "section": "目录、第四节一业务概要及经营模式",
+      "physical_pages": [
+        3,
+        12
+      ]
+    },
+    {
+      "section": "第四节二收入构成、区域、主要客户与供应商",
+      "physical_pages": [
+        17,
+        18
+      ]
+    }
+  ],
+  "core_conditions": [
+    {
+      "condition_id": "C1",
+      "question": "公司做什么？",
+      "expected_source_answer": "电子设备防盗展示产品的研发生产销售企业，面向消费电子零售防盗展示，不是智能手机/穿戴终端制造商。",
+      "physical_pages": [
+        12
+      ]
+    },
+    {
+      "condition_id": "C2",
+      "question": "主要产品服务与实质主板块是什么？",
+      "expected_source_answer": "防盗器/防盗展示产品用于智能手机、可穿戴设备等消费电子设备展示安防；业务收入几乎全为该产品，未列出的全部型号/品牌细类不是必填。",
+      "physical_pages": [
+        12,
+        17,
+        18
+      ]
+    },
+    {
+      "condition_id": "C3",
+      "question": "主要如何变现、承担何种经营角色？",
+      "expected_source_answer": "自主研发，按单生产与库存生产相结合后销售防盗展示产品；境内直销为主、境外经销为主，原文明示部分品牌客户，表中客户代码保持匿名、不按排名映射具名品牌。主要是产品销售而非软件订阅或纯贸易。",
+      "physical_pages": [
+        12,
+        17,
+        18
+      ]
+    }
+  ],
+  "important_numbers": [
+    {
+      "metric": "营业收入合计",
+      "source_value": "169,289,575.65",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        17
+      ]
+    },
+    {
+      "metric": "防盗器/主营业务收入",
+      "source_value": "168,583,777.00",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        17
+      ],
+      "qualification": "主营业务收入占99.58%（物理18）；非公司总额"
+    },
+    {
+      "metric": "其他业务收入",
+      "source_value": "705,798.65",
+      "source_unit": "元",
+      "period": "2025年度",
+      "subject": "集团合并",
+      "physical_pages": [
+        17
+      ]
+    },
+    {
+      "metric": "前五客户销售额占比",
+      "source_value": "72.43",
+      "source_unit": "%",
+      "period": "2025年度",
+      "subject": "年度销售额集中度",
+      "physical_pages": [
+        18
+      ],
+      "qualification": "客户代码不是名称，不与华为/小米等自动匹配"
+    }
+  ],
+  "qualifications": [
+    "北交所有效代码920395，非预选建议920008；物理目录与部分后附报告页数不同，以原物理页定位。",
+    "表内客户匿名代码与业务段品牌名单不能无据一一对应。收入/成本/毛利率区分，未核全155页。",
+    "境内外渠道原文保各自主次，不把“主要”写成全部；供应链精细字段可缺。"
+  ],
+  "basis": {
+    "method": "A independently read original PDF TOC, business/operating-mode and concentrated revenue tables using pypdf; no candidate/model answers",
+    "reference_before_candidate": true,
+    "three_questions_each_one_condition": true,
+    "important_supplements_not_all_required": true
+  },
+  "reference_sent_to_model": false
+}

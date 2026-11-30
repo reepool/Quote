@@ -1,0 +1,35 @@
+{
+  "task": "6.GF",
+  "state": "passed",
+  "catalog_status": 200,
+  "catalog_companies": 99,
+  "batch_status": 200,
+  "batch_profiles": 20,
+  "full_profiles_equal": true,
+  "batch_sha256": "2e6b89ef32206913ea7b954974988ecbfec99041be79da928ac82461edc307e8",
+  "details": [
+    {
+      "instrument_id": "300750.SZ",
+      "status": 200,
+      "profile_sha256": "e3caad9f6ea710659424a364297e5a66896ab96acc0937e9c69a3c2a6e3f71e3"
+    },
+    {
+      "instrument_id": "002739.SZ",
+      "status": 200,
+      "profile_sha256": "3dd8c25ec30b23e153c68ab139e7cb48dad7a171a4ed258725d8d7651edc448f"
+    },
+    {
+      "instrument_id": "601688.SH",
+      "status": 200,
+      "profile_sha256": "b9d76e77ecd9f142be36f011a56c222ee553b4ebd91702f9455fbd57ec7edb1a"
+    },
+    {
+      "instrument_id": "600820.SH",
+      "status": 200,
+      "profile_sha256": "7b59998769479f01893521a31a60f5b670936c5dd1f3a5aa3c5410bad7af7ce7"
+    }
+  ],
+  "new_model_calls": 0,
+  "tasks_submitted": 0,
+  "service_restarted": false
+}

@@ -1,0 +1,65 @@
+{
+  "status": "source_frozen_before_new_model_input",
+  "instrument_id": "000088.SZ",
+  "name": "盐田港",
+  "group": "services",
+  "document_version": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+  "pdf": "/home/python/Quote/data/filings/announcements/blobs/c7/c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f.pdf",
+  "pdf_sha256": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f",
+  "report": {
+    "instrument_id": "000088.SZ",
+    "fiscal_year": 2025,
+    "source": "cninfo",
+    "source_announcement_id": "1225152142",
+    "published_at": "2026-04-22T16:00:00+00:00",
+    "report_period": "2025-12-31",
+    "content_hash": "c73f147d0cb53a1c71421bf215b15ced7b7715abf3c13471217be0d05ba39d3f"
+  },
+  "reference_author": "A_independent_original_pdf_services_reviewer",
+  "source_sections_and_physical_pages": [
+    {"section": "封面、重要提示、目录及备查文件", "physical_pages": [1, 2, 3, 4], "purpose": "核2025年度正式年报；目录印刷页比物理页多10，按正文标题校正"},
+    {"section": "第三节 管理层讨论与分析／一、主要业务；二、所处行业；三、核心竞争力", "physical_pages": [10, 11, 12, 13, 14], "purpose": "读码头、公路、仓储的经营关系与控股/参股边界"},
+    {"section": "第三节／四、主营业务分析／1、概述；2、收入与成本", "physical_pages": [14, 15, 16, 17, 18], "purpose": "读经营结果和三类营业收入，跨页表头2025金额/占比、2024比较及人民币元一并核对"},
+    {"section": "第三节／四、现金流（及相邻研发续页）；五、非主营业务分析；六、资产及负债状况开头", "physical_pages": [22, 23, 24], "purpose": "定向核投资收益重要性与权益法来源，区分经营现金流和营业收入"}
+  ],
+  "core_conditions": [
+    {
+      "id": "C1",
+      "question": "公司做什么",
+      "expected_answer": "公司从事港口码头开发经营、货物装卸运输及港口配套交通和仓储设施经营，以控股自营港口及参股港口/相关企业投资布局为主，并经营惠盐高速深圳段和仓储物流；不能将深圳盐田港整个港区的业务全部视为上市公司自营。",
+      "source_sections_and_physical_pages": [{"section": "第三节／一、主要业务；三、核心竞争力", "physical_pages": [10, 13, 14]}]
+    },
+    {
+      "id": "C2",
+      "question": "主要板块、产品和服务",
+      "expected_answer": "主要板块为港口货物装卸运输、高速公路收费、仓储及其他服务。控股经营惠州荃湾煤炭港、小漠港、黄石新港、常德港、津市港等，提供煤炭、散件杂货、集装箱、汽车滚装及配套物流服务；惠盐高速公司建设运营惠盐高速深圳段；仓储包括盐田港监管仓、普通仓及黄石物流园，并参股保税物流。盐田国际一二期、三期、西港区码头等为参股经营，应保留参股身份。",
+      "source_sections_and_physical_pages": [{"section": "第三节／一、主要业务；三、核心竞争力；四、概述及收入构成", "physical_pages": [10, 12, 13, 14, 15, 17, 18]}]
+    },
+    {
+      "id": "C3",
+      "question": "主要赚钱机制",
+      "expected_answer": "公司自营港口通过货物装卸运输及物流服务取得收入，惠盐高速通过车辆通行收费取得收入，仓储及其他服务形成第三类营业收入。另有重要的参股企业权益法投资收益，是利润端主来源，须与这三类合并营业收入分开。2025港口装卸运输占营业收入58.45%、高速29.00%、仓储及其他12.55%，不能仅写港口收费而漏公路/仓储，也不能把参股公司全部收入并入上市公司。",
+      "source_sections_and_physical_pages": [{"section": "第三节／四、主营业务分析", "physical_pages": [14, 15, 17, 18]}, {"section": "五、非主营业务分析", "physical_pages": [23, 24]}]
+    }
+  ],
+  "important_numbers": [
+    {"name": "营业收入合计", "value": "858334827.15", "unit": "人民币元", "period": "2025年度", "subject": "公司合并营业收入", "physical_pages": [17]},
+    {"name": "港口货物装卸运输营业收入", "value": "501702825.18", "revenue_share": "58.45%", "unit": "人民币元", "period": "2025年度", "subject": "公司分行业营业收入", "physical_pages": [17, 18]},
+    {"name": "高速公路收费营业收入", "value": "248952712.31", "revenue_share": "29.00%", "unit": "人民币元", "period": "2025年度", "subject": "公司分行业营业收入", "physical_pages": [17, 18]},
+    {"name": "仓储及其他服务营业收入", "value": "107679289.66", "revenue_share": "12.55%", "unit": "人民币元", "period": "2025年度", "subject": "公司分行业营业收入", "physical_pages": [17, 18]},
+    {"name": "投资收益", "value": "1382139177.86", "unit": "人民币元", "period": "2025年度", "subject": "公司非主营业务分析，主要为权益法核算参股企业投资收益", "qualifier": "占利润总额89.14%，不是营业收入占比", "physical_pages": [23]},
+    {"name": "利润总额", "value": "155045.59", "unit": "人民币万元", "period": "2025年度", "subject": "公司经营结果概述", "physical_pages": [14]},
+    {"name": "自营港口吞吐量", "value": "3692.60", "unit": "万吨", "period": "2025年度", "subject": "公司自营港口经营统计，不含全部参股港口统计", "physical_pages": [15]},
+    {"name": "惠盐高速收费车流量", "value": "5491.39", "unit": "万辆", "period": "2025年度", "subject": "惠盐高速公司路段收费车流量", "physical_pages": [15]}
+  ],
+  "qualifications": [
+    "PDF封面为2025年年报；物理页10印刷页20，后续定位全部使用物理页，未据其他公司的页码取源。",
+    "上市公司自营、控股经营、参股经营及盐田港整个港区不是同一范围。投资收益13.82亿元主要为权益法，不能将参股企业吞吐量/收入或投资收益作为上市公司合并营业收入。",
+    "表格2025/2024列及单位元与概述单位万元已核；跨物理页17—18收入数字在续页换行，用前页完整收入构成核值，不借成本列金额。",
+    "港口布局及工程未来进展不等于全部已投产；惠盐高速收费期限和改扩建状态保留原文时点，不推断永久收费。",
+    "所读主营及非主营分析已经解释主要业务和利润来源，未扩读财务投资收益逐被投单位附注、全部风险/关联交易及全文；参股各企业具体收益分配额未核，不称未披露。供应链细节不另设核心条件。"
+  ],
+  "reference_sent_to_model": false,
+  "model_output_seen": false,
+  "historical_semantic_answers_used": false
+}

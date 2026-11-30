@@ -1,5 +1,9 @@
 # 公司画像分阶段验收计划
 
+2026-11-30 [6.GF正式20已评估完成、结论不通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution-result.md)：20一次入口，18完整/2合同不完整；完整链386/388＝99.48%达99%，自动可用14/20（距首18/终19差4/5）、正式核心51/60＝85%（距95差6条件）。末段全部可见428/430＝99.53%、内容核心57/60只作范围说明，两失败链按预冻记0，不用A保护回算。首读411/431＝95.36%诊断；纯补充157/153总体全查，不凑400。97物理/3703834账本/1 Schema恢复/4905.108业务秒/unknown费用，在已批限内，0热修/额外窗/换样。原writer20安全稿交99股API，478内容538指标、原79/504及运行404实物不改；真实HTTP/局部三读通过。到数结束、不再确认组/21/100/生产；已明确三类根因及后续最小修复方向，清理和Git同卡收口。
+
+2026-11-30用户已批准[6.GE固定20一次正式验收，6.GF执行接续](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-v3-prospective-acceptance-card.md)。名单/公开源/既有DeepSeek与Scorpio-Grok high、原95%/99%/18/19和一次有限资源/停止均沿已批卡，先全20独立参考及代码/预算freeze再发，四类并行读源、首波四类完整后余16。旧GA/S2及原79研究504保护，不再逐股请批、不追加窗/第21/第二组/100/生产；真实实际/独审和清理在同卡交付，不以批准或文档勾选当正式成绩。
+
 2026-11-30 [6.GE正式验收包准备完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/result.md)：固定20/四类各5，沪深各9北2，金融3银行2证券无未见保险；20正式PDFhash/Nov25有效源/206实际seen身份无交集已核。原首次完整自动95%/99%/18/19与一次预算/退出不改，5新adapter接点通过、GD36同hash复用，执行提案authorized:false、0模型/新业务写入。全20独立源参考尚待新整组批准后先冻，不能称已完成源审/真实验收；旧GA/S2失败不重判、原79/504保持，到数明确裁决、无第21家/第二组，全部达标才准备100且另授权。清理/Review/隔离Git同卡收口。
 
 2026-11-29 [6.GD实现与一次已见实效验证完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-20261129/result.md)：新独立wire及36直接/兼容验证通过，一次宁沪原enrich真实返回8叙述/10数字事实，A全核18事实/13指标有源，12修订自己的终核通过、2主体unclear保留；API追加精确增量、actual详情/批量全等，原79/503保持。5物理/143720账本/0恢复/660.978秒、费用unknown，无超时/热修/追加窗。真实证明新结构实际被用且目标说明保留，坏数字隔离来自受控负例，未作未见或单变量因果声明。旧GA99.32%/93.33%/17不改，不自动新20/100/生产；缺精确建造金额/供应链不拒基础说明，清理/Git同卡收口。

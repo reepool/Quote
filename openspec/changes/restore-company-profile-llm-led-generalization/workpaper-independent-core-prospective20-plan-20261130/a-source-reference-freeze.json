@@ -1,0 +1,168 @@
+{
+  "task": "6.GF",
+  "status": "all20_frozen_before_any_send",
+  "companies": [
+    {
+      "instrument_id": "300750.SZ",
+      "group": "manufacturing",
+      "reference_sha256": "4852b56cf6c8b918cf6b0b3957ad13ffa844f7e46f019e6ce443ea4ada19d18f",
+      "conditions": 3,
+      "important_numbers": 8,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "002739.SZ",
+      "group": "services",
+      "reference_sha256": "ad06e8fdbc735e0d00a83c0a58d7fd6fdc6f696610aa778eea0ac7d0a3eaf82c",
+      "conditions": 3,
+      "important_numbers": 8,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "601688.SH",
+      "group": "financial",
+      "reference_sha256": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79",
+      "conditions": 3,
+      "important_numbers": 13,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "600820.SH",
+      "group": "multiple_businesses",
+      "reference_sha256": "8f1629d24cfdd8fecaac6dc8d4b40bad2190399a05ddfe002fffc6d45f046153",
+      "conditions": 3,
+      "important_numbers": 2,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "000625.SZ",
+      "group": "manufacturing",
+      "reference_sha256": "97dd8bb3fdfa1629c2781145b4c7ecff6581bef007aed972f981aa2cdad81fcf",
+      "conditions": 3,
+      "important_numbers": 6,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "000088.SZ",
+      "group": "services",
+      "reference_sha256": "3df94e6309906d5cbc0e0bfb6e963562af22d8af2d9412e88940e1b1ab129b2c",
+      "conditions": 3,
+      "important_numbers": 8,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "002966.SZ",
+      "group": "financial",
+      "reference_sha256": "6a33627ca9064d549af938352356f2312e4108eb405793720f50a9d31f2cfbe8",
+      "conditions": 3,
+      "important_numbers": 10,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "600606.SH",
+      "group": "multiple_businesses",
+      "reference_sha256": "d0c18cc513a71456a4c51ef780974bb9027ef4bccd00ea6db72d1b1778d884b3",
+      "conditions": 3,
+      "important_numbers": 5,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "688981.SH",
+      "group": "manufacturing",
+      "reference_sha256": "d5e6f9c5891f8642bde1e3c14d6548e259df0a5176f6bac760f3b56d2d073645",
+      "conditions": 3,
+      "important_numbers": 6,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "600138.SH",
+      "group": "services",
+      "reference_sha256": "d3251025eb624d557b692efbc4fd23f7753ff81be5358740075d1e0a97c0e93a",
+      "conditions": 3,
+      "important_numbers": 10,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "group": "financial",
+      "reference_sha256": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849",
+      "conditions": 3,
+      "important_numbers": 11,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "000031.SZ",
+      "group": "multiple_businesses",
+      "reference_sha256": "a86110e7cdba0fcacc4d633c1a39404ab08eeb2848c15979c3a28a459476ca88",
+      "conditions": 3,
+      "important_numbers": 4,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "920395.BJ",
+      "group": "manufacturing",
+      "reference_sha256": "b4bcf00a2905f76a263fc6bd75125ea728dc96a67dc6238f17c190c65f1886d0",
+      "conditions": 3,
+      "important_numbers": 4,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "603444.SH",
+      "group": "services",
+      "reference_sha256": "f448d1bb82b6a44e76821db80e405314a832bc5194b573d4f3c9df3beb361471",
+      "conditions": 3,
+      "important_numbers": 8,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "601009.SH",
+      "group": "financial",
+      "reference_sha256": "657193d1cde25ab257801f1f97923052c8e7ecdd3936120215feb48424d0af31",
+      "conditions": 3,
+      "important_numbers": 9,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "group": "multiple_businesses",
+      "reference_sha256": "fc2dd405ee7938c92013e739650e02f5345072ab543f9dd38a5450011082ca2b",
+      "conditions": 3,
+      "important_numbers": 2,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "920371.BJ",
+      "group": "manufacturing",
+      "reference_sha256": "beb5e6c8e72fcfc8a2bdfb48dc1dba56e03d622f30f44a83b0657800ed0bd236",
+      "conditions": 3,
+      "important_numbers": 6,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "600977.SH",
+      "group": "services",
+      "reference_sha256": "54f1ce96cd32938500fcb9825a87f52868b4567e91a40df8a781fda7a3550e36",
+      "conditions": 3,
+      "important_numbers": 10,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "601838.SH",
+      "group": "financial",
+      "reference_sha256": "6344fbadaf1505c1788749ac3d8b22d0b52cb1cb5809cbfe49efe62eac4a4fa3",
+      "conditions": 3,
+      "important_numbers": 10,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    },
+    {
+      "instrument_id": "000069.SZ",
+      "group": "multiple_businesses",
+      "reference_sha256": "2265cd411409754e431f5369fc976204581517629277c40118ea7b7fb00d21df",
+      "conditions": 3,
+      "important_numbers": 4,
+      "source_range": "declared concentrated sections only; not full-report certification"
+    }
+  ],
+  "conditions": 60,
+  "model_calls_so_far": 0
+}

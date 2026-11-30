@@ -1,0 +1,58 @@
+{
+  "task": "6.GE",
+  "execution_task": "6.GF",
+  "authorized": true,
+  "approval_reference": "user-20261130-approved-fixed20-v3-formal-acceptance-once",
+  "plan_sha256": "b64915262cace960220dfdb8b47976f539f812d80b9a8d40d0f5bde019569f2c",
+  "method": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/company-profile-v3-prospective-acceptance-card.md",
+    "sha256": "2e63153c51b6723ff32d67d8c2c6a9322d46a9478f5410187fa6d4a225d01542"
+  },
+  "audit_method": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/reference-and-audit-method.md",
+    "sha256": "019503ab4acfc85ee8de3d4349dac8c7f6c118b88118cdb8cd6e2734724fa6e3"
+  },
+  "runtime_stop_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-stop.json",
+  "full_group_source_references_frozen": true,
+  "source_references": {
+    "300750.SZ": "4852b56cf6c8b918cf6b0b3957ad13ffa844f7e46f019e6ce443ea4ada19d18f",
+    "002739.SZ": "ad06e8fdbc735e0d00a83c0a58d7fd6fdc6f696610aa778eea0ac7d0a3eaf82c",
+    "601688.SH": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79",
+    "600820.SH": "8f1629d24cfdd8fecaac6dc8d4b40bad2190399a05ddfe002fffc6d45f046153",
+    "000625.SZ": "97dd8bb3fdfa1629c2781145b4c7ecff6581bef007aed972f981aa2cdad81fcf",
+    "000088.SZ": "3df94e6309906d5cbc0e0bfb6e963562af22d8af2d9412e88940e1b1ab129b2c",
+    "002966.SZ": "6a33627ca9064d549af938352356f2312e4108eb405793720f50a9d31f2cfbe8",
+    "600606.SH": "d0c18cc513a71456a4c51ef780974bb9027ef4bccd00ea6db72d1b1778d884b3",
+    "688981.SH": "d5e6f9c5891f8642bde1e3c14d6548e259df0a5176f6bac760f3b56d2d073645",
+    "600138.SH": "d3251025eb624d557b692efbc4fd23f7753ff81be5358740075d1e0a97c0e93a",
+    "000750.SZ": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849",
+    "000031.SZ": "a86110e7cdba0fcacc4d633c1a39404ab08eeb2848c15979c3a28a459476ca88",
+    "920395.BJ": "b4bcf00a2905f76a263fc6bd75125ea728dc96a67dc6238f17c190c65f1886d0",
+    "603444.SH": "f448d1bb82b6a44e76821db80e405314a832bc5194b573d4f3c9df3beb361471",
+    "601009.SH": "657193d1cde25ab257801f1f97923052c8e7ecdd3936120215feb48424d0af31",
+    "000058.SZ": "fc2dd405ee7938c92013e739650e02f5345072ab543f9dd38a5450011082ca2b",
+    "920371.BJ": "beb5e6c8e72fcfc8a2bdfb48dc1dba56e03d622f30f44a83b0657800ed0bd236",
+    "600977.SH": "54f1ce96cd32938500fcb9825a87f52868b4567e91a40df8a781fda7a3550e36",
+    "601838.SH": "6344fbadaf1505c1788749ac3d8b22d0b52cb1cb5809cbfe49efe62eac4a4fa3",
+    "000069.SZ": "2265cd411409754e431f5369fc976204581517629277c40118ea7b7fb00d21df"
+  },
+  "fixed_core_denominator": 60,
+  "fixed_company_denominator": 20,
+  "limits": {
+    "company_seconds": 6000,
+    "company_tokens": 1000000,
+    "company_physical": 10,
+    "company_recoveries": 3,
+    "per_logical_recovery": 1,
+    "company_priced_cny": "10",
+    "group_seconds": 30600,
+    "group_tokens": 20000000,
+    "group_physical": 200,
+    "group_priced_cny": "200",
+    "concurrency": 4
+  },
+  "A_references_are_model_inputs": false,
+  "old_data_and_first_scores_unchanged": true,
+  "extra_remedy_windows": 0,
+  "new100_or_production_authorized": false
+}
