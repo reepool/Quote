@@ -220,14 +220,6 @@
         "borrow_idle_capacity": true,
         "members": [
           {
-            "source_label": "scorpio:gemini-3.8-flash-high",
-            "weight": 1,
-            "profiles": {
-              "semantic_extraction": "semantic_extraction__scorpio_gemini",
-              "corporate_action_title_classification": "corporate_action_title_classification__scorpio_gemini"
-            }
-          },
-          {
             "source_label": "zai:glm-5.3-flash",
             "weight": 1,
             "profiles": {
@@ -386,7 +378,7 @@
         "provider_resource": "scorpio:gemini",
         "source_label": "scorpio:gemini-3.8-flash-high",
         "default_workload": "corporate_action_semantic_extraction",
-        "enabled": true,
+        "enabled": false,
         "base_url": "https://scorpio.reepool.com",
         "endpoint": "/v1/chat/completions",
         "api_key_env": "QUOTE_LLM_SCORPIO_GEMINI_API_KEY",
@@ -536,7 +528,7 @@
         "provider_resource": "scorpio:gemini",
         "source_label": "scorpio:gemini-3.8-flash-high",
         "default_workload": "corporate_action_title_classification",
-        "enabled": true,
+        "enabled": false,
         "base_url": "https://scorpio.reepool.com",
         "endpoint": "/v1/chat/completions",
         "api_key_env": "QUOTE_LLM_SCORPIO_GEMINI_API_KEY",

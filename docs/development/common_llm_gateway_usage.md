@@ -8,16 +8,16 @@
 ## 配置与密钥
 
 项目配置 `config/13_llm.json` 只包含非敏感 route、pool 和实际 profile。`shared_semantic`
-当前五个等权成员是 `scorpio:gemini-3.8-flash-high`、`zai:glm-5.3-flash`、`scorpio:grok-4.7`、
+当前四个等权成员是 `zai:glm-5.3-flash`、`scorpio:grok-4.7`、
 `scorpio:deepseek-flash`（模型名 `deepseek-v4-flash`）和 `deepseek:deepseek-flash`。
-`scorpio:gpt-terra-luna` 的两个实际 profile 保留但 `enabled=false`，且不在 pool members 中。
+`scorpio:gpt-terra-luna` 与 `scorpio:gemini-3.8-flash-high` 的实际 profile 保留但 `enabled=false`，且不在 pool members 中。
 各业务仍必须使用自己的独立 enable/write gate，公共路由开启不代表画像等业务自动开启：
 
 - 逻辑 profile：`semantic_extraction`、`corporate_action_title_classification`
 - provider：`openai_compatible`
 - Scorpio base URL：`https://scorpio.reepool.com`；Z.ai 与官方 DeepSeek 使用各自 base URL
-- 池内模型：`gemini-3.8-flash-high`、`glm-5.3-flash`、`grok-4.7`、`deepseek-v4-flash`、`deepseek-flash`
-- 暂不参与负载均衡：`gpt-6.1-terra`
+- 池内模型：`glm-5.3-flash`、`grok-4.7`、`deepseek-v4-flash`、`deepseek-flash`
+- 暂不参与负载均衡：`gpt-6.1-terra`、`gemini-3.8-flash-high`
 - key 环境变量：`QUOTE_LLM_SCORPIO_GROK_API_KEY`、`QUOTE_LLM_SCORPIO_LUNA_API_KEY`、`QUOTE_LLM_SCORPIO_DEEPSEEK_API_KEY`、`QUOTE_LLM_SCORPIO_GEMINI_API_KEY`、`QUOTE_LLM_ZAI_API_KEY`、`QUOTE_LLM_DEEPSEEK_API_KEY`
 - 所有实际 profile 均配置 `reasoning_effort: "high"`；网关将其作为 OpenAI-compatible 请求的顶层 `reasoning_effort` 字段发送。Terra Luna 当前保留该配置，但因上游不可用而保持禁用。
 
@@ -31,8 +31,8 @@
 
 业务只使用 `routes` 中的逻辑 profile；`routes` 指向 pool，pool 的 `members` 再映射到
 实际 profile。负载均衡权重配置在 `llm.pools.shared_semantic.members[*].weight`，运行时比例
-始终以该配置中的当前值为准。当前五个成员权重都是 `1`，在都健康、有容量且不发生借用的
-持续流量下，长期正常调度比例约为各 20%。例如配置为 `3`、`1` 时，
+始终以该配置中的当前值为准。当前四个成员权重都是 `1`，在都健康、有容量且不发生借用的
+持续流量下，长期正常调度比例约为各 25%。例如配置为 `3`、`1` 时，
 长期正常调度比例约为 75% 和 25%。权重必须是正整数，不能用 `0` 禁用成员。
 
 `borrow_idle_capacity=true` 表示首选成员繁忙、熔断或不可用时，健康成员可以借用空闲容量，

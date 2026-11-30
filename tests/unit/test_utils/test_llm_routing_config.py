@@ -410,13 +410,12 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert config.is_logical_profile_enabled("semantic_extraction") is True
     members = config.pools["shared_semantic"].members
     assert [member.source_label for member in members] == [
-        "scorpio:gemini-3.8-flash-high",
         "zai:glm-5.3-flash",
         "scorpio:grok-4.7",
         "scorpio:deepseek-flash",
         "deepseek:deepseek-flash",
     ]
-    assert [member.weight for member in members] == [1, 1, 1, 1, 1]
+    assert [member.weight for member in members] == [1, 1, 1, 1]
     assert config.pools["shared_semantic"].failover.enabled is True
     profiles = config.profiles
     assert {profile.reasoning_effort for profile in profiles.values()} == {"high"}
@@ -448,13 +447,13 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
         profiles["corporate_action_title_classification__scorpio_deepseek"].enabled
         is True
     )
-    assert profiles["semantic_extraction__scorpio_gemini"].enabled is True
+    assert profiles["semantic_extraction__scorpio_gemini"].enabled is False
     assert profiles["semantic_extraction__scorpio_gemini"].max_concurrency == 20
     assert config.provider_resources["scorpio:gemini"].hard_max_concurrency == 20
     assert config.provider_resources["scorpio:gemini"].default_bulk_concurrency == 18
     assert (
         profiles["corporate_action_title_classification__scorpio_gemini"].enabled
-        is True
+        is False
     )
     assert profiles["semantic_extraction__scorpio_grok"].api_key_env == (
         "QUOTE_LLM_SCORPIO_GROK_API_KEY"
@@ -528,7 +527,7 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert "unit-test-key" not in serialized
 
 
-def test_repository_llm_config_routes_five_equal_weight_members():
+def test_repository_llm_config_routes_four_equal_weight_members():
     raw = json.loads(Path("config/13_llm.json").read_text(encoding="utf-8"))["llm"]
     pool = raw["pools"]["shared_semantic"]
 
@@ -539,14 +538,12 @@ def test_repository_llm_config_routes_five_equal_weight_members():
     assert [
         profile.name for profile in config.concrete_profiles_for("semantic_extraction")
     ] == [
-        "semantic_extraction__scorpio_gemini",
         "semantic_extraction__zai",
         "semantic_extraction__scorpio_grok",
         "semantic_extraction__scorpio_deepseek",
         "semantic_extraction__deepseek",
     ]
     assert [member.weight for member in config.pools["shared_semantic"].members] == [
-        1,
         1,
         1,
         1,
