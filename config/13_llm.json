@@ -221,26 +221,26 @@
         "members": [
           {
             "source_label": "scorpio:deepseek-flash",
-            "weight": 5,
+            "weight": 6,
             "profiles": {
               "semantic_extraction": "semantic_extraction__scorpio_deepseek",
               "corporate_action_title_classification": "corporate_action_title_classification__scorpio_deepseek"
             }
           },
           {
-            "source_label": "zai:glm-5.3-flash",
-            "weight": 3,
-            "profiles": {
-              "semantic_extraction": "semantic_extraction__zai",
-              "corporate_action_title_classification": "corporate_action_title_classification__zai"
-            }
-          },
-          {
             "source_label": "deepseek:deepseek-flash",
-            "weight": 2,
+            "weight": 3,
             "profiles": {
               "semantic_extraction": "semantic_extraction__deepseek",
               "corporate_action_title_classification": "corporate_action_title_classification__deepseek"
+            }
+          },
+          {
+            "source_label": "zai:glm-5.3-flash",
+            "weight": 1,
+            "profiles": {
+              "semantic_extraction": "semantic_extraction__zai",
+              "corporate_action_title_classification": "corporate_action_title_classification__zai"
             }
           }
         ],
@@ -314,17 +314,17 @@
       "semantic_extraction": {
         "pool": "shared_semantic",
         "required_structured_output_modes": ["json_object"],
-        "revision": "v3-dual-pool-cost-optimized"
+        "revision": "v4-dual-pool-quality-first"
       },
       "corporate_action_title_classification": {
         "pool": "shared_semantic",
         "required_structured_output_modes": ["json_object"],
-        "revision": "v3-dual-pool-cost-optimized"
+        "revision": "v4-dual-pool-quality-first"
       },
       "workpaper_review": {
         "pool": "workpaper_review",
         "required_structured_output_modes": ["json_object"],
-        "revision": "v3-dual-pool-cost-optimized"
+        "revision": "v4-dual-pool-quality-first"
       }
     },
     "profiles": {
@@ -462,9 +462,9 @@
         "structured_output_mode": "auto",
         "supported_structured_output_modes": ["json_object"],
         "allow_prompt_only": false,
-        "timeout_seconds": 1500,
-        "queue_timeout_seconds": 900,
-        "attempt_timeout_seconds": 420,
+        "timeout_seconds": 2700,
+        "queue_timeout_seconds": 1200,
+        "attempt_timeout_seconds": 900,
         "max_retries": 1,
         "max_schema_repair_attempts": 1,
         "max_concurrency": 20,
@@ -473,7 +473,7 @@
         "max_output_tokens_field": "max_completion_tokens",
         "stream": true,
         "stream_include_usage": true,
-        "reasoning_effort": "medium",
+        "reasoning_effort": "high",
         "max_retry_after_seconds": 30,
         "retry_backoff_seconds": 0.5,
         "retry_jitter_ratio": 0.2,

@@ -34,11 +34,11 @@ Company-profile-side constraints (`research/company_profile/workpaper.py`, `work
 
 ## Decisions
 
-### Decision 1: Dual Pools (`shared_semantic` + `workpaper_review`) and Calibrated Cost-Effective Weights
+### Decision 1: Dual Pools (`shared_semantic` + `workpaper_review`) and Calibrated Quality-First Weights
 - **`shared_semantic`** (`total_concurrency=60`, `queue_size=500`, `max_hops=2`):
-  - `scorpio:deepseek-flash`: `weight=5` (50% share; 3 upstreams, RPM=30, conc=60, `min_output_tokens=32768`, `attempt_timeout_seconds=420`, `max_retries=2`)
-  - `zai:glm-5.3-flash`: `weight=3` (30% share; low cost, `reasoning_effort="medium"`, RPM=15, conc=20, `attempt_timeout_seconds=420`)
-  - `deepseek:deepseek-flash`: `weight=2` (20% share; official anchor, RPM=20, conc=20, `attempt_timeout_seconds=360`)
+  - `scorpio:deepseek-flash`: `weight=6` (60% share; 3 upstreams, RPM=30, conc=60, `min_output_tokens=32768`, `attempt_timeout_seconds=420`, `max_retries=2`)
+  - `deepseek:deepseek-flash`: `weight=3` (30% share; official anchor, RPM=20, conc=20, `attempt_timeout_seconds=360`)
+  - `zai:glm-5.3-flash`: `weight=1` (10% share; quality-first split — `semantic_extraction__zai` retains `reasoning_effort="high"` with `attempt_timeout_seconds=900` / `timeout_seconds=2700` after apples-to-apples A/B testing proved `medium` caused schema violations on complex annual reports while `high` hit 9/9 key numbers in 531s; `corporate_action_title_classification__zai` retains `reasoning_effort="medium"` for flat enum title classification)
   - `scorpio:grok-4.7` removed from `shared_semantic` members (concrete `semantic_extraction__scorpio_grok` kept enabled for legacy direct references).
 - **`workpaper_review`** (`total_concurrency=20`, `queue_size=300`, `max_hops=2`, logical route `workpaper_review`):
   - `scorpio:grok-4.7`: `weight=8` (80% share; `reasoning_effort="high"`, `attempt_timeout_seconds=540`)
@@ -56,7 +56,7 @@ Company-profile-side constraints (`research/company_profile/workpaper.py`, `work
 ### Decision 3: Coherent Timeout Sizing Without Starving Hop 1
 - `_routed_attempt_timeout_seconds` divides remaining logical budget across `eligible_attempt_count = min(len(members), max_hops - failover_count + 1)`.
 - With 3 members and `max_hops=2`, hop 1 receives `timeout_seconds / 3`:
-  - `shared_semantic` (`semantic_extraction__*`): `timeout_seconds=1500` -> hop 1 gets `500s >= 420s`; `queue_timeout_seconds=900`.
+  - `shared_semantic` (`semantic_extraction__*`): `timeout_seconds=1500` -> hop 1 gets `500s >= 420s` (`semantic_extraction__zai` uses `timeout_seconds=2700`, `attempt_timeout_seconds=900`, `queue_timeout_seconds=1200` -> hop 1 gets `900s >= 900s`); other extraction profiles use `queue_timeout_seconds=900`.
   - `shared_semantic` (`corporate_action_title_classification__*`): `timeout_seconds=1320` -> hop 1 gets `440s >= 420s`; `queue_timeout_seconds=900`.
   - `workpaper_review` (`workpaper_review__*`): `timeout_seconds=1800` -> hop 1 gets `600s >= 540s`; `queue_timeout_seconds=1200`.
 - `failover.min_attempt_seconds` raised from `5` to `15` to avoid wasting physical calls when <15s remain on long reasoning endpoints.

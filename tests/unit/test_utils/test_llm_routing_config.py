@@ -416,10 +416,10 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     members = config.pools["shared_semantic"].members
     assert [member.source_label for member in members] == [
         "scorpio:deepseek-flash",
-        "zai:glm-5.3-flash",
         "deepseek:deepseek-flash",
+        "zai:glm-5.3-flash",
     ]
-    assert [member.weight for member in members] == [5, 3, 2]
+    assert [member.weight for member in members] == [6, 3, 1]
     assert config.pools["shared_semantic"].failover.enabled is True
 
     review_pool = config.pools["workpaper_review"]
@@ -506,8 +506,10 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
         "scorpio:deepseek-flash"
     )
     assert profiles["semantic_extraction__zai"].enabled is True
-    assert profiles["semantic_extraction__zai"].reasoning_effort == "medium"
-    assert profiles["semantic_extraction__zai"].attempt_timeout_seconds == 420
+    assert profiles["semantic_extraction__zai"].reasoning_effort == "high"
+    assert profiles["semantic_extraction__zai"].attempt_timeout_seconds == 900
+    assert profiles["semantic_extraction__zai"].timeout_seconds == 2700
+    assert profiles["semantic_extraction__zai"].queue_timeout_seconds == 1200
     assert profiles["corporate_action_title_classification__zai"].enabled is True
     assert profiles["corporate_action_title_classification__zai"].reasoning_effort == "medium"
     assert profiles["semantic_extraction__zai"].api_key_env == (
@@ -582,13 +584,13 @@ def test_repository_llm_config_routes_dual_pools_with_coherent_timeouts_and_tran
         profile.name for profile in config.concrete_profiles_for("semantic_extraction")
     ] == [
         "semantic_extraction__scorpio_deepseek",
-        "semantic_extraction__zai",
         "semantic_extraction__deepseek",
+        "semantic_extraction__zai",
     ]
     assert [member.weight for member in config.pools["shared_semantic"].members] == [
-        5,
+        6,
         3,
-        2,
+        1,
     ]
     assert [
         profile.name for profile in config.concrete_profiles_for("workpaper_review")
