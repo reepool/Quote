@@ -46,7 +46,7 @@ def check_local_metric_units(metric):
     if isinstance(raw, str) and "人民币" in raw and metric.get("currency") not in (None, "人民币", "CNY", "RMB"):
         raise ValueError("currency conflicts with the explicit raw value")
     if isinstance(raw, str) and (match := re.search(r"(人民币)?(万亿元|亿元|百万元|万元|千元|元)(人民币)?$", raw.strip())):
-        declared = {_money_unit_spelling(u) for u in (unit, source) if u is not None}
+        declared = {scale for u in (unit, source) if (scale := _money_unit_spelling(u))}
         if declared and declared != {match[2]}:
             raise ValueError("source_unit cannot relabel the raw monetary magnitude")
     if unit is not None and source is not None and unit != source:

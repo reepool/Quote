@@ -814,7 +814,10 @@ def _check_explicit_money_unit(
                     continue
                 # A paragraph may follow a table on the same source fragment.
                 # Its explicit amount suffix owns the unit, not that old header.
-                inline = re.match(r"\s*(万亿元|亿元|百万元|万元|千元|元)", span.quote[end:])
+                # Raw/null matches already include any literal unit suffix.
+                inline = re.search(r"(万亿元|亿元|百万元|万元|千元|元)(?:人民币)?$", text.strip()) if raw_unit_check else None
+                if inline is None:
+                    inline = re.match(r"\s*(万亿元|亿元|百万元|万元|千元|元)", span.quote[end:])
                 if inline:
                     units.add(inline.group(1))
                     continue

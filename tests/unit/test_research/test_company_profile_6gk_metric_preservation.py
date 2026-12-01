@@ -86,6 +86,57 @@ def test_compound_five_valid_metrics_survive_one_source_format_problem(raw, valu
     paper.validate_pages(pages)
 
 
+@pytest.mark.parametrize("unit,currency", [("美元", "USD"), ("港元", "HKD")])
+def test_foreign_currency_suffix_preserves_valid_metrics_and_source(unit, currency):
+    pages, packet, payload = material(f"100{unit}", "100", unit=unit, source_unit=unit, currency=currency)
+    before = deepcopy(payload)
+    old = bind(packet, payload, GROUPED_DECIMAL_METRIC_FORMAT_POLICY)
+    paper = bind(packet, payload)
+    fact = paper.elements.scale_and_mix.facts[0]
+    assert fact == old.elements.scale_and_mix.facts[0]
+    assert [m.value for m in fact.metrics] == ["100.00"] * 5 + ["100"]
+    assert fact.metrics[5].raw_value == f"100{unit}"
+    assert fact.metrics[5].unit == fact.metrics[5].source_unit == unit
+    assert fact.metrics[5].currency == currency
+    assert fact.metrics[5].uncertainty_reason is None
+    assert payload == before and paper.evidence == packet.evidence
+    assert paper.generation is None and paper.quality_review is None
+    paper.validate_pages(pages)
+
+
+@pytest.mark.parametrize("value,reason", [
+    (None, "保留原文，未作精确标准化"),
+    ("100万元", None),
+])
+def test_nullable_inline_amount_owns_unit_after_an_earlier_table_header(value, reason):
+    pages, packet, payload = material("100万元", value, unit="万元", source_unit="万元",
+        currency="CNY", uncertainty_reason=reason)
+    before = deepcopy(payload)
+    paper = bind(packet, payload)
+    fact = paper.elements.scale_and_mix.facts[0]
+    metric = fact.metrics[5]
+    assert [m.value for m in fact.metrics[:5]] == ["100.00"] * 5
+    assert metric.raw_value == "100万元" and metric.value is None
+    assert metric.unit == metric.source_unit == "万元" and metric.currency == "CNY"
+    assert LOCAL_PRESERVATION_REASON in metric.uncertainty_reason
+    if reason:
+        assert reason in metric.uncertainty_reason
+        assert bind(packet, payload, GROUPED_DECIMAL_METRIC_FORMAT_POLICY).elements.scale_and_mix.facts
+    assert payload == before and paper.evidence == packet.evidence
+    assert paper.generation is None and paper.quality_review is None
+    paper.validate_pages(pages)
+
+
+@pytest.mark.parametrize("value", [None, "100"])
+def test_amount_without_inline_unit_still_obeys_source_table_header(value):
+    _, packet, payload = material("100", value, unit="万元", source_unit="万元",
+        currency="CNY", uncertainty_reason="保留原文，未作精确标准化" if value is None else None)
+    paper = bind(packet, payload)
+    assert not paper.elements.scale_and_mix.facts
+    assert any("source monetary unit conflict" in note for note in paper.standardization_notes)
+    assert paper.elements.business_structure.facts and paper.evidence == packet.evidence
+
+
 @pytest.mark.parametrize("changes", [
     {"value": "13.5%"}, {"value": "-12.5%"},
     {"unit": "万元", "source_unit": "元", "raw_value": "100", "value": None, "uncertainty_reason": "模型未标准化"},
