@@ -1,0 +1,182 @@
+{
+  "physical_requests": 5,
+  "charged_tokens": 106260,
+  "charged_cost_cny": "unknown",
+  "cost_status": "unknown",
+  "billing_mode": "development_unpriced",
+  "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+  "stopped_reason": null,
+  "denied_request": null,
+  "attempts": [
+    {
+      "sequence": 1,
+      "request_id": "be9e4182e205436f9e9f3065819e3cd6",
+      "logical_request_id": "b4c560a4655abbcfe6553a4b73ced337ac7990c157fc6da4b6eb3b62b160e6a4",
+      "source_label": "deepseek:deepseek-flash",
+      "attempt": 1,
+      "profile": "semantic_extraction__deepseek",
+      "provider_resource": "deepseek",
+      "model": "deepseek-flash",
+      "reserved_input_tokens": 111775,
+      "reserved_output_tokens": 2500,
+      "charged_tokens": 37714,
+      "charged_cost_cny": "unknown",
+      "usage": {
+        "input_tokens": 31656,
+        "output_tokens": 6058,
+        "total_tokens": 37714
+      },
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "finish_reason": "stop",
+      "stream_summary": {
+        "event_count": 6059,
+        "content_fragments": 293,
+        "content_chars": 619,
+        "content_sha256": "ad954f05ac3204bd6b1ba2d6e4b4bb1b30a0766fee2cabe9d57e5297c0ceee06",
+        "reasoning_present": true,
+        "reasoning_chars": 22901,
+        "finish_reason": "stop",
+        "done": true,
+        "usage_present": true
+      }
+    },
+    {
+      "sequence": 2,
+      "request_id": "2e6e96784d9c498aa89b84dad550b539",
+      "logical_request_id": "f9719a065dcf42ab2efa2075cb7f9043cba4c69d4d5492a05ef5da74f362d50b",
+      "source_label": "deepseek:deepseek-flash",
+      "attempt": 1,
+      "profile": "semantic_extraction__deepseek",
+      "provider_resource": "deepseek",
+      "model": "deepseek-flash",
+      "reserved_input_tokens": 42791,
+      "reserved_output_tokens": 12000,
+      "charged_tokens": 21471,
+      "charged_cost_cny": "unknown",
+      "usage": {
+        "input_tokens": 8479,
+        "output_tokens": 12992,
+        "total_tokens": 21471
+      },
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "finish_reason": "stop",
+      "stream_summary": {
+        "event_count": 12993,
+        "content_fragments": 2403,
+        "content_chars": 7682,
+        "content_sha256": "c38fd5204a7c3e604a0c49dca2de436b66616d52c55ed4157bd54c7ac8de9ab5",
+        "reasoning_present": true,
+        "reasoning_chars": 38541,
+        "finish_reason": "stop",
+        "done": true,
+        "usage_present": true
+      }
+    },
+    {
+      "sequence": 3,
+      "request_id": "88bbfb680c2846cc9711e0c481eace67",
+      "logical_request_id": "e40be5a75fd6051ebb91f8526779c2e31d26846c77f1832642039e99f07cca7e",
+      "source_label": "scorpio:grok-4.7",
+      "attempt": 1,
+      "profile": "semantic_extraction__scorpio_grok",
+      "provider_resource": "scorpio:grok",
+      "model": "grok-4.7",
+      "reserved_input_tokens": 38343,
+      "reserved_output_tokens": 16384,
+      "charged_tokens": 24798,
+      "charged_cost_cny": "unknown",
+      "usage": {
+        "input_tokens": 10024,
+        "output_tokens": 462,
+        "total_tokens": 24798
+      },
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "finish_reason": "stop",
+      "stream_summary": {
+        "event_count": 621,
+        "content_fragments": 462,
+        "content_chars": 1138,
+        "content_sha256": "b5a6d93501392d4724db8a083f37f13e4b8f31ee1172682531ed17cf9a7eb6b0",
+        "reasoning_present": true,
+        "reasoning_chars": 13266,
+        "finish_reason": "stop",
+        "done": true,
+        "usage_present": true
+      }
+    },
+    {
+      "sequence": 4,
+      "request_id": "d1e2b70321ad466f9202ccfa5a691081",
+      "logical_request_id": "9c72c43c68268f0b0b3645bb1c32f842effadafed0c52961ccbe568e3155ab14",
+      "source_label": "deepseek:deepseek-flash",
+      "attempt": 1,
+      "profile": "semantic_extraction__deepseek",
+      "provider_resource": "deepseek",
+      "model": "deepseek-flash",
+      "reserved_input_tokens": 31246,
+      "reserved_output_tokens": 16384,
+      "charged_tokens": 8407,
+      "charged_cost_cny": "unknown",
+      "usage": {
+        "input_tokens": 6090,
+        "output_tokens": 2317,
+        "total_tokens": 8407
+      },
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "finish_reason": "stop",
+      "stream_summary": {
+        "event_count": 2318,
+        "content_fragments": 199,
+        "content_chars": 508,
+        "content_sha256": "a8335cb0f21e28a7b0289ce2ce22769d979effed342091fc6a1b91153b1b9fc6",
+        "reasoning_present": true,
+        "reasoning_chars": 8113,
+        "finish_reason": "stop",
+        "done": true,
+        "usage_present": true
+      }
+    },
+    {
+      "sequence": 5,
+      "request_id": "7683e7bd696840f5a6530dbebdbecdf7",
+      "logical_request_id": "840301ecb1fe1125bc51c8c3c339baba2af977021df326e6a673ec9f3c1301ef",
+      "source_label": "scorpio:grok-4.7",
+      "attempt": 1,
+      "profile": "semantic_extraction__scorpio_grok",
+      "provider_resource": "scorpio:grok",
+      "model": "grok-4.7",
+      "reserved_input_tokens": 28521,
+      "reserved_output_tokens": 16384,
+      "charged_tokens": 13870,
+      "charged_cost_cny": "unknown",
+      "usage": {
+        "input_tokens": 7568,
+        "output_tokens": 298,
+        "total_tokens": 13870
+      },
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "finish_reason": "stop",
+      "stream_summary": {
+        "event_count": 346,
+        "content_fragments": 298,
+        "content_chars": 648,
+        "content_sha256": "6db08631409bd49abdb86c5537902b65152e51455f65566e98a48306b81b8c2d",
+        "reasoning_present": true,
+        "reasoning_chars": 2820,
+        "finish_reason": "stop",
+        "done": true,
+        "usage_present": true
+      }
+    }
+  ]
+}

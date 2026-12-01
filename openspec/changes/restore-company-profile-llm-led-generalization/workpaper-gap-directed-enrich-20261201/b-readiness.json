@@ -1,0 +1,170 @@
+{
+  "task": "6.GI",
+  "ready": true,
+  "role": "B",
+  "state": "offline_complete_waiting_A_freeze",
+  "plan_sha256": "a2683fd38d8a115bf487278bbd6d5d0fda1fed265b23bd64026af27f3ef99b80",
+  "runtime_sha256": "99e6a6771afae317831c17f5bf43141b7133ae202ad3183f254e6bcf11f402a1",
+  "verification": [
+    {
+      "name": "direct-final",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 159.293,
+      "cases": [
+        "test_saved_plan_limits_parent_questions_and_real_source_bindings",
+        "test_adapter_reloads_json_before_constructing_original_task_service",
+        "test_exact_one_gap_closes_on_each_actual_parent_others_and_prior_facts_survive[601688.SH]",
+        "test_exact_one_gap_closes_on_each_actual_parent_others_and_prior_facts_survive[000750.SZ]",
+        "test_exact_one_gap_closes_on_each_actual_parent_others_and_prior_facts_survive[000058.SZ]",
+        "test_partial_guohai_retains_second_question_and_gap",
+        "test_wrong_report_or_unsupported_facts_cannot_close_a_gap[report]",
+        "test_wrong_report_or_unsupported_facts_cannot_close_a_gap[fact]",
+        "test_wrong_report_or_unsupported_facts_cannot_close_a_gap[source_only]",
+        "test_wrong_report_or_unsupported_facts_cannot_close_a_gap[unverified]",
+        "test_stale_parent_or_gap_is_explicitly_limited_not_closed[gap]",
+        "test_stale_parent_or_gap_is_explicitly_limited_not_closed[parent_hash]",
+        "test_stale_parent_or_gap_is_explicitly_limited_not_closed[parent_work]",
+        "test_empty_gap_decisions_preserve_existing_serialized_workpapers",
+        "test_original_taskservice_enrich_from_disk_plan_is_idempotent_and_three_reads_match"
+      ],
+      "failed_cases": []
+    },
+    {
+      "name": "compat",
+      "tests": 30,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 73.524,
+      "cases": [
+        "test_independent_checked_pending_and_raw_are_distinct",
+        "test_restriction_overrides_model_completed_without_erasing_raw[source_only]",
+        "test_restriction_overrides_model_completed_without_erasing_raw[withheld]",
+        "test_restriction_overrides_model_completed_without_erasing_raw[duplicate]",
+        "test_invalid_or_stale_independent_use_review_rejected[version]",
+        "test_invalid_or_stale_independent_use_review_rejected[fact]",
+        "test_invalid_or_stale_independent_use_review_rejected[hash]",
+        "test_invalid_or_stale_independent_use_review_rejected[evidence]",
+        "test_invalid_or_stale_independent_use_review_rejected[duplicate]",
+        "test_model_cannot_author_independent_review_metadata",
+        "test_actual_model_scope_requires_current_content_binding_not_company_state[completed]",
+        "test_actual_model_scope_requires_current_content_binding_not_company_state[incomplete]",
+        "test_actual_model_scope_requires_current_content_binding_not_company_state[completed_with_open_findings]",
+        "test_legacy_exact_draft_hash_can_bind_unchanged_scope_but_not_changed_text",
+        "test_saved_initial_input_can_bind_only_unchanged_facts_after_repair",
+        "test_retained_initial_reply_cannot_be_relabelled_as_checking_new_seed",
+        "test_review_status_without_actual_accepted_call_never_means_reviewed",
+        "test_repaired_content_needs_matching_final_not_old_initial_id",
+        "test_uncertainty_remains_readable_and_limited_not_forced_exact",
+        "test_source_checked_fact_with_explicit_use_limit_explains_it_in_markdown",
+        "test_original_writer_query_export_csv_and_fresh_read_agree_with_restrictions[False-withheld]",
+        "test_original_writer_query_export_csv_and_fresh_read_agree_with_restrictions[False-source_only]",
+        "test_original_writer_query_export_csv_and_fresh_read_agree_with_restrictions[False-duplicate]",
+        "test_original_writer_query_export_csv_and_fresh_read_agree_with_restrictions[True-withheld]",
+        "test_original_writer_query_export_csv_and_fresh_read_agree_with_restrictions[True-source_only]",
+        "test_original_writer_query_export_csv_and_fresh_read_agree_with_restrictions[True-duplicate]",
+        "test_explicit_research_root_never_falls_back_to_another_dataset",
+        "test_original_task_service_two_supplemental_reads_keep_base_and_target_only_stock",
+        "test_enrichment_source_drift_is_rejected_before_any_model_call",
+        "test_failed_supplement_keeps_the_previously_readable_profile"
+      ],
+      "failed_cases": [
+        {
+          "name": "test_original_task_service_two_supplemental_reads_keep_base_and_target_only_stock",
+          "message": "tests/unit/test_research/test_company_profile_enrichment.py:154: in test_original_task_service_two_supplemental_reads_keep_base_and_target_only_stock\n    assert reader.query(('600000.SH',))['profiles'][0]['work_id'] == 'first-read'\nE   AssertionError: assert 'bp-work-7d7f...fc70f4345c7a3' == 'first-read'\nE     \nE     - first-read\nE     + bp-work-7d7ffe403c2fc70f4345c7a3"
+        }
+      ],
+      "classification": "C: same existing query-ID assertion at HEAD; not changed or hidden"
+    },
+    {
+      "name": "baseline",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 58.212,
+      "cases": [
+        "test_original_task_service_two_supplemental_reads_keep_base_and_target_only_stock"
+      ],
+      "failed_cases": [
+        {
+          "name": "test_original_task_service_two_supplemental_reads_keep_base_and_target_only_stock",
+          "message": "tests/unit/test_research/test_company_profile_enrichment.py:154: in test_original_task_service_two_supplemental_reads_keep_base_and_target_only_stock\n    assert reader.query(('600000.SH',))['profiles'][0]['work_id'] == 'first-read'\nE   AssertionError: assert 'bp-work-7d7f...fc70f4345c7a3' == 'first-read'\nE     \nE     - first-read\nE     + bp-work-7d7ffe403c2fc70f4345c7a3"
+        }
+      ],
+      "classification": "C: same existing query-ID assertion at HEAD; not changed or hidden",
+      "owners_at_HEAD": {
+        "research/company_profile/annual_render.py": "3201db90e7c7c0a8860cd17278fac6192d6c779545007f2be69405d73f9cdada",
+        "research/company_profile/reads.py": "245a6cab3d784c242263db5757512fb9b1218bfae771eef29bfe810465b68135",
+        "research/company_profile/workpaper.py": "0006cc338cbe17367f0651a23b828e7198eb8e7de80a5a0086def32adab4f2b0",
+        "research/company_profile/workpaper_enrichment.py": "4a8249bafe59b0986f50fa8ef2c27dbf371f539073eff1c002bb70266b6c70aa"
+      },
+      "reproducer": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-head-repro.py",
+        "sha256": "357cb8f9fc87a3080b0bcf0bebd189c473794a951690643e9c7cd014454758b9"
+      },
+      "method": "git archive HEAD four affected owners; import finder installed before research package imports"
+    }
+  ],
+  "original_GH_receipt": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/b-postrun-implementation.json",
+    "sha256": "ebc5581a216ca085ae1afda122c0661e4889b92506660c6f33a6e295c42e2ea5",
+    "unchanged_files": {
+      "research/company_profile/workpaper_llm.py": "7dea85d78f1ed716efc762a3cd1337b687e202d31b9e42f7fd6985927672e64b",
+      "research/company_profile/workpaper_review.py": "e8e3c0d8e2c20cc096c665659b3b33227f2508c142b6bdd3d9c467b9a3e53782",
+      "research/company_profile/workpaper_delivery.py": "135f6f67a8fd22196c36982ac110dbf0e2e279d89fc3bc0b0453477ab3cd93db",
+      "research/company_profile/stage5_provider.py": "11b11c299307795fcecc1d49dca09a90052e276fbe00de8a0d59061d9e5d9a3e",
+      "research/company_profile/runtime.py": "3344b38fd1cd3aeb2fc14867140b2b8735c0ec7092acab4aeafdad78fb5b399f",
+      "tests/unit/test_research/test_company_profile_stage_bound_contract.py": "8c63b45643699eb18aaa5fd4d635c84f9414e7908abc7da7cc55060e381059ae",
+      "tests/unit/test_research/test_company_profile_constraint_simplification.py": "3108a26ae2cf3cc5bd7a0fc094deae727c5b9322ab0a444c68aa0ff4ccafdea7",
+      "tests/unit/test_research/test_company_profile_independent_core_policy.py": "bca8cf797b94759b465b608c0ec57b620fbf4e9e6e0ecd0ee7b92e3eca12c615"
+    },
+    "changed_files_covered_by_current_local_checks": [
+      "research/company_profile/workpaper.py"
+    ],
+    "note": "23+116+2 are previous receipts, not new passes; changed local UseReview/reader tested here"
+  },
+  "gap_follow_up": "exact independent source judgment, partial remains open, no same-element semantic inference",
+  "reference_index": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-source-freeze.json",
+    "sha256": "57e9533a404ae2a1641ab85db29e625e3b403c8b115129869f83a223c8b87736"
+  },
+  "actual_source_packet_boundary": "first real select/extract request only after A freeze; original GC source() and TaskService own it",
+  "protection": {
+    "old_research_files_unchanged": 552,
+    "companies": 99,
+    "old_run_files_unchanged": 504,
+    "main_writes": 0
+  },
+  "model_calls": 0,
+  "network_calls": 0,
+  "main_writes": 0,
+  "check_scope": "offline guarded operator and direct tests; no source/model network sends",
+  "excluded_ASGI_check": "Existing api_reads_gap_scope check did not complete; interrupted without a verdict. Not counted as pass. Current actual baseline HTTP200 is A-owned; post-load actual increment HTTP is still required.",
+  "requires": "A guard freeze and fresh private root; B does not initiate suppliers",
+  "limited_review": {
+    "blocking_findings_remaining": 0,
+    "unrelated_existing_failure": "C: original query-ID assertion is identical at HEAD; no expected value or business behavior edited",
+    "unassessed": "Existing ASGI check interrupted, not passed; actual deployed incremental HTTP still requires A verification",
+    "diff_check": "passed",
+    "commit_or_push": false,
+    "A_docs_references_or_existing_dirty_edits": "not modified"
+  },
+  "cleanup": {
+    "completed": true,
+    "removed_paths": [
+      "/home/python/Quote/data/QuoteBak/company-profile-6gi-b-hiZTXdgL",
+      "/home/python/Quote/data/QuoteBak/workpaper-dh-api-t8szp2z1"
+    ],
+    "files_removed": 226,
+    "logical_bytes_removed": 40417056,
+    "handles": "all B command/test processes exited; no .nfs files before removal; scoped SQLite owners finished",
+    "preserved": "active A private root, unknown old workpaper-dh-api-0rpu4_gp, official PDFs/caches, original552 and GF/GH original504 artifacts",
+    "retained_private_copies": 0
+  },
+  "first_preparation_failure": "Wrong local interpretation of _validated_snapshot second result; corrected before plan/model send",
+  "first_direct_failure": "Missing controlled-budget prices then authority in test setup; corrected, no business source or gate changed"
+}

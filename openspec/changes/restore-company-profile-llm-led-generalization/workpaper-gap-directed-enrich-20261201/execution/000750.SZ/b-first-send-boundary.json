@@ -1,0 +1,10 @@
+{
+  "task": "6.GI",
+  "stock": "000750.SZ",
+  "model": "deepseek-flash",
+  "payload_sha256": "f1237e505fe196d7a6cda310177a2fcda2c50863e517b60655e877f599c5ea0b",
+  "plan_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/plans/000750.SZ.json",
+  "plan_sha256": "e0035b631226d741d9110e82b8d779daf7b24f59ed28ca7f062a81b08a9bd9f6",
+  "parent_bound_locally": true,
+  "answers_from_A_injected": false
+}

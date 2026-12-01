@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "host": "api.deepseek.com",
+      "dns_answers": 2,
+      "tls": "TLSv1.3",
+      "model": "deepseek-flash",
+      "logical_seconds": 2450,
+      "physical_seconds": 600
+    },
+    {
+      "host": "scorpio.reepool.com",
+      "dns_answers": 1,
+      "tls": "TLSv1.3",
+      "model": "grok-4.7",
+      "logical_seconds": 2450,
+      "physical_seconds": 1200
+    }
+  ],
+  "supplier_calls": 0
+}

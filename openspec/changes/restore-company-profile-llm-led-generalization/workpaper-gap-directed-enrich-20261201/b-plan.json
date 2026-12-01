@@ -1,0 +1,281 @@
+{
+  "task": "6.GI",
+  "state": "offline_ready_waiting_A_freeze",
+  "knowledge_cutoff": "2026-11-25",
+  "fixed_denominator": 3,
+  "target_question_denominator": 4,
+  "sources": [
+    {
+      "instrument_id": "601688.SH",
+      "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf",
+      "cache_path": "/home/python/Quote/data/filings/announcements/blobs/21/derived/business_profile_pdfium_recovery.v4/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34_57e1dd4f16ef40ff.json.gz",
+      "cache_sha256": "d83a8fc580a6025847bba432d9e3217dda1c14c388446c920a7fb1e7b6d5af88",
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225050753",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "content_hash": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "report": {
+        "instrument_id": "601688.SH",
+        "report_id": "asset_4683ae38e9481bcf96f77a42dafab593",
+        "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-30T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "base_work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+      "checkpoint": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/601688.SH",
+      "before_profile_sha256": "2f24b02b4481d798867963f52ee8cc2fce4bcb4202c0daaed0dbe1d8cf6f3da0",
+      "seed_files": [
+        {
+          "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-208759215fed1989b6cdf8a1.json",
+          "work_id": "bp-work-208759215fed1989b6cdf8a1",
+          "sha256": "2156196536a3777fa0e4437ee6548e765d3ea2315d245fb5eea5bc35ecf11e78"
+        },
+        {
+          "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-b8de10a7267481afab6be704.json",
+          "work_id": "bp-work-b8de10a7267481afab6be704",
+          "sha256": "c54cb25a5c5a6a2ad3f22c1be7157e927309b6e1ebfc638ce1f78a60e715e571"
+        },
+        {
+          "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-a569c78138d1d3fec6851758.json",
+          "work_id": "bp-work-a569c78138d1d3fec6851758",
+          "sha256": "757e52f17ba562426807d118053b487e2869da2e2b9205d3fc8ad005b9c43f4b"
+        },
+        {
+          "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-ce36c5691f1fa668ef4b304e.json",
+          "work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+          "sha256": "cfcc5196a30a8af7b301773fe7a889dd6a8d6504de5a358268b9104fd138c768"
+        }
+      ],
+      "plan_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/plans/601688.SH.json",
+      "plan_sha256": "f3d14877eceb57a0a6e9e135b061845756ce3391656aec3d5c747f3eb468fe60",
+      "parent_workpaper_sha256": "44482c0cd75df5ec8d4e44fceed5857e751778c5d7abc0395801d968eeabb573",
+      "target_gap_sha256": "896e5ad3fb92b6e03e614fdb7972f7fb06e9f191f8e522112462dbabdb0b4dee"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf",
+      "cache_path": "/home/python/Quote/data/filings/announcements/blobs/35/derived/business_profile_pdfium_recovery.v4/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a_57e1dd4f16ef40ff.json.gz",
+      "cache_sha256": "6b35530e38e81d5cb2873f3ffcccb9c84b95aae8fee258f229c2c075cf207efe",
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225045328",
+      "published_at": "2026-03-27T16:00:00+00:00",
+      "content_hash": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "report": {
+        "instrument_id": "000750.SZ",
+        "report_id": "asset_0b80e676aff448e49e47cc497e986e46",
+        "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-27T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "base_work_id": "bp-work-ea210c518cc31f445e5faaf6",
+      "checkpoint": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000750.SZ",
+      "before_profile_sha256": "33b94329a57d9f2ee526909565dcdf59c524fd3e375058cd13d9d56d54384aaa",
+      "seed_files": [
+        {
+          "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-0ea8b13364c8bd2aecb2d9ab.json",
+          "work_id": "bp-work-0ea8b13364c8bd2aecb2d9ab",
+          "sha256": "ea57a328799294dd7cf9f749cf463a9b278cecbbecf0d6bb0d8aff995385fe3f"
+        },
+        {
+          "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-e1113cc7233870682be21dbf.json",
+          "work_id": "bp-work-e1113cc7233870682be21dbf",
+          "sha256": "2c031a00828a9c645e22f528589fa0f994cf15d0680e64b63c637e896edd4f9c"
+        },
+        {
+          "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-ea210c518cc31f445e5faaf6.json",
+          "work_id": "bp-work-ea210c518cc31f445e5faaf6",
+          "sha256": "623af5af22a14b13645e3a03f201b8a73ee344be576a00fb5cc03008a351610d"
+        },
+        {
+          "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-5ed919ece1674c2eb70ecfdc.json",
+          "work_id": "bp-work-5ed919ece1674c2eb70ecfdc",
+          "sha256": "74c01920d9b3dcd95bb4146aa761a36c1b9b0cf8d4e4bec2e0ba9f67277b173e"
+        }
+      ],
+      "plan_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/plans/000750.SZ.json",
+      "plan_sha256": "e0035b631226d741d9110e82b8d779daf7b24f59ed28ca7f062a81b08a9bd9f6",
+      "parent_workpaper_sha256": "47f56dd0b36bc068c90bf14109bdb178547975aab09b46dd4959ec20674d7f5d",
+      "target_gap_sha256": "c3962a59792f840aea31f884f702c144269410351981b628e6c60d00d2d47605"
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/db/db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff.pdf",
+      "cache_path": "/home/python/Quote/data/filings/announcements/blobs/db/derived/business_profile_pdfium_recovery.v4/db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff_57e1dd4f16ef40ff.json.gz",
+      "cache_sha256": "a4b889797989c4c322c0e9b5ce85b32bf95a91fe93042de2c9399ad5ccb2d67d",
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225037485",
+      "published_at": "2026-03-26T16:00:00+00:00",
+      "content_hash": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "report": {
+        "instrument_id": "000058.SZ",
+        "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-26T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "base_work_id": "bp-work-8a09ce7a58df50b8215740f2",
+      "checkpoint": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000058.SZ",
+      "before_profile_sha256": "9ffddfb3972217204772269fce89cb787ff429ad80e3c547ebeb5a26f5c8225d",
+      "seed_files": [
+        {
+          "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-8a09ce7a58df50b8215740f2.json",
+          "work_id": "bp-work-8a09ce7a58df50b8215740f2",
+          "sha256": "c397f99a7453441fffcaab8c679cd8914442d71a9a1e9d8ed2ba01a530137b80"
+        },
+        {
+          "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-e32fc5e73d1dde7bd839a142.json",
+          "work_id": "bp-work-e32fc5e73d1dde7bd839a142",
+          "sha256": "0bb375c8a21e68872d9dea223fe910deaa535b20e571ed477ed3e86ef8eaae94"
+        },
+        {
+          "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-4959688f6dfaf12bae39fc48.json",
+          "work_id": "bp-work-4959688f6dfaf12bae39fc48",
+          "sha256": "fdd7aa39d66d3135713b88f73ff734d8a8c71e757ab3b6fce8170d544e57c961"
+        },
+        {
+          "path": "/home/python/Quote/data/research/company_profile_research_v1_20261123/company_profile_common_core.v1/bp-work-ae7ea301b74edb4c3817d0fb.json",
+          "work_id": "bp-work-ae7ea301b74edb4c3817d0fb",
+          "sha256": "e315a864384473f4eeb408febc91f161f912adbc2a31dec425a7fd1c3ef89f80"
+        }
+      ],
+      "plan_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/plans/000058.SZ.json",
+      "plan_sha256": "4db7570678d5c562754240957842bdf809dd7835316de8a1c7ca3576b31612a1",
+      "parent_workpaper_sha256": "c61e8b74622b1d4edd788c13666774cbcfb85fb76c07eb6622e87b4540c6cca0",
+      "target_gap_sha256": "e2b076d12edd44a3236463513ad634ae2b430bb766096237125a5375287ed893"
+    }
+  ],
+  "limits": {
+    "company_seconds": 6000,
+    "company_tokens": 1000000,
+    "company_physical": 10,
+    "company_recoveries": 3,
+    "per_logical_recovery": 1,
+    "group_seconds": 7200,
+    "group_tokens": 3000000,
+    "group_physical": 30,
+    "concurrency": 3,
+    "company_priced_cny": "10",
+    "group_priced_cny": "30"
+  },
+  "identity": {
+    "semantic_policy": "company_profile_llm_led.v2",
+    "reading_strategy": "chapter_workpaper_v1",
+    "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+    "section_guide_version": "company_profile_section_guide.2026-12-01.earning-mechanisms.v5",
+    "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+    "source_binding_policy": "company_workpaper_source_literals.equivalent-spellings.v9",
+    "workpaper_format_recovery": "local_shape_before_retry.v3",
+    "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+    "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+    "execution_mode": "provider",
+    "semantic_reuse": false,
+    "max_section_characters": 160000,
+    "max_layout_characters": 500000,
+    "workpaper_max_output_tokens": 12000,
+    "logical_request_timeout_seconds": 2450,
+    "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+    "workpaper_review_policy": "company_profile_workpaper_review.v18.stage-bound",
+    "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+    "quality_review_profile": "semantic_extraction__scorpio_grok",
+    "repair_profile": "semantic_extraction__deepseek",
+    "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1",
+    "review_max_output_tokens": 16384
+  },
+  "runtime": {
+    "/home/python/Quote/research/company_profile/__init__.py": "41e5f0c5c3562e789053ce756fe342d1cb8b2c34f4049920eb246855bdbf1364",
+    "/home/python/Quote/research/company_profile/acceptance_policy.py": "d7b96d51401b7c4baac7c56db36d99ae3e5ffb8742c6cac4edc07a7d99776d5c",
+    "/home/python/Quote/research/company_profile/annual_render.py": "1d0797b15ac27b1d59d16fb1a84285153395374dfe92b5dee8827e88b28714a0",
+    "/home/python/Quote/research/company_profile/bounded_entry.py": "03b79a7a11ac325b60e870cda4ed226e870f617d0a2b64f0753d85e72e98f428",
+    "/home/python/Quote/research/company_profile/candidate_registry.py": "c782e7fb85379e07b464a1d90fdbf1b0ab527df287376a9091d2d7b00e0473c4",
+    "/home/python/Quote/research/company_profile/commodity_exposure.py": "15d4cbf467013c23bb65db1fe0d8b9a69f68f323abefe2b0ccd1786c3652b063",
+    "/home/python/Quote/research/company_profile/contracts.py": "bd6d1d8d01e7698affc3801f231a66dd72be849e6c7d59fbf49a4ca5768e789f",
+    "/home/python/Quote/research/company_profile/core_assessment_projection.py": "562a2c95c59b05aaa842d32b1eace6e39b89beaab2a2be00f73b2296eb008737",
+    "/home/python/Quote/research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "/home/python/Quote/research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "/home/python/Quote/research/company_profile/counterparty_research.py": "83a3779d2e6c044acfe3f4e560b59b4a8d631bdcc03af8e8a4b686962b17fd83",
+    "/home/python/Quote/research/company_profile/direct_reading.py": "abe8f222bb15eda8521fe7a8447aeb7d54cc0aa6848579764727a030aa0cc167",
+    "/home/python/Quote/research/company_profile/execution.py": "8649d1c31e081e168994a7fe433fa0b1d41616ea2039b78449b99e96065e2267",
+    "/home/python/Quote/research/company_profile/first_expansion.py": "a37fef38017082f82e71036d470462f08a92ed05324a4685b21572fef91bf661",
+    "/home/python/Quote/research/company_profile/http_tasks.py": "784461fb4e1fd142faf55f47e38d320e20b453878e42c1bb0a289d94bb5bc440",
+    "/home/python/Quote/research/company_profile/legacy_retirement.py": "3e01e1a88369f866790e65a7c4b04a3e9e5e4480fc099eef55303a5e34386b0c",
+    "/home/python/Quote/research/company_profile/live_plan.py": "12b442cd3334e65d4de050daa70043e02b2cb9271b0b90708be36fdd8e0dd856",
+    "/home/python/Quote/research/company_profile/live_run.py": "ee7208f40879a12f2e87270743475a91aaf178a7bc2ec979cb36e059b4fb1933",
+    "/home/python/Quote/research/company_profile/m4_next_batch.py": "a23249872610f38d1294a9945478cacf609455bfd453790044268c3bd9dc565a",
+    "/home/python/Quote/research/company_profile/material_input_research.py": "1e903edfe38d1b0d569299436e59a150ca909570de5ac14c496630831d4d37ab",
+    "/home/python/Quote/research/company_profile/models.py": "e85e4bd785ad698b814b84ecb69cba750f118a37140775d596fe01c3e12e2a2b",
+    "/home/python/Quote/research/company_profile/operating_quantity_research.py": "d2dfadb2a88a5c2267daea7fda53b2147c47af2c1fe43a8eaa96c147452a029d",
+    "/home/python/Quote/research/company_profile/operations.py": "86e66d65176df05a87df4dcc0082abd6be0ef49a44eee10b9707a5a34ae64789",
+    "/home/python/Quote/research/company_profile/operator_closure.py": "529dd42b014449c0ac20c0e5be3180c8c21b4f9df3cb509d5334fe65bb0232dd",
+    "/home/python/Quote/research/company_profile/projection.py": "504f8446256d157219e1d21ce35474b323f3c625a799d5f0a22809d3e656536c",
+    "/home/python/Quote/research/company_profile/publication.py": "d2c43d7a6199f0fbab64915beec8768a65c11df7d67d6615b25bff76300c6f36",
+    "/home/python/Quote/research/company_profile/reading_budget.py": "6713ca5d88c782709ed931c186d52a570689fa6884dc0fb7c98591c6456a1fe0",
+    "/home/python/Quote/research/company_profile/reads.py": "3757be218b7f1bca614dd9a6d554fe5c487a76442e5e1b2dab377745a2bac60f",
+    "/home/python/Quote/research/company_profile/report_interpretation.py": "775f138cb8e964aa554cbc6a1efb1d406beadd535c6f8a1a2b26f03e6e40a937",
+    "/home/python/Quote/research/company_profile/report_wire.py": "aa1a48b0bc71e2633393a3b49731b4c9d914908ab32f7a98e1334ec9d88a74af",
+    "/home/python/Quote/research/company_profile/resource_probe.py": "760686a09cde4d618f2626a03113e2742306e885284c61fda11fb7c16c561216",
+    "/home/python/Quote/research/company_profile/runtime.py": "3344b38fd1cd3aeb2fc14867140b2b8735c0ec7092acab4aeafdad78fb5b399f",
+    "/home/python/Quote/research/company_profile/saved_draft_input.py": "37f1e64aa048b17119acd843af7ca72d826179565aa7521ef71fb16cd761cbc9",
+    "/home/python/Quote/research/company_profile/segment_financial_research.py": "1c0e27469a670e68fb289b4ad3dd86e643189c3874186f724c34f763e04a8d1f",
+    "/home/python/Quote/research/company_profile/shadow_batch.py": "155e54e72c43a841683833e0ec46135ebde8e2572a195284b87b6a23340e4792",
+    "/home/python/Quote/research/company_profile/shadow_batch_audit.py": "04f12d98d3819bfc02c683b3620e83c753be66c6377610ae8076c5153157a2ad",
+    "/home/python/Quote/research/company_profile/shadow_batch_service.py": "bc3be4bd327b49f4abbec98d83cbbd6108993f9ac1253ecf2b42620c0a5dec74",
+    "/home/python/Quote/research/company_profile/shadow_evidence.py": "dc580e45feb9eb55b63e0bea608fe63c4f50bef0e8553eb0ba879da88602970b",
+    "/home/python/Quote/research/company_profile/source_review.py": "4da6bcb7b1aa1be459cb1b232df59a65acef535afc8b8593d8852f26ebe02bf9",
+    "/home/python/Quote/research/company_profile/stage4_restricted_read.py": "f29e14ad0754dd42a0bd950171fb077ebaf7f7175aef12bd55771a82619ccbaf",
+    "/home/python/Quote/research/company_profile/stage5.py": "47de653324c80e1eb1d615e179c2818eafdf568abd328698e92459122244da0c",
+    "/home/python/Quote/research/company_profile/stage5_adjudication.py": "0897c27651a83f86da877d3940c7b21af5ddcc06e92b0ca32ffad94752037773",
+    "/home/python/Quote/research/company_profile/stage5_benchmark.py": "c7cc313671af27e7c66687faf8ff8e774a993c47dd7fd97b2dbf83833d27290c",
+    "/home/python/Quote/research/company_profile/stage5_bundle.py": "008b8c7d4de24ce03a75b95fbf97c47b24663d5950f53600761206e6397921c8",
+    "/home/python/Quote/research/company_profile/stage5_provider.py": "11b11c299307795fcecc1d49dca09a90052e276fbe00de8a0d59061d9e5d9a3e",
+    "/home/python/Quote/research/company_profile/stage5_service.py": "e53776bfe200ab3341f88d22207a41508020b6867ef03c3312ec9ec250957b11",
+    "/home/python/Quote/research/company_profile/task_entry.py": "c010ecb9e897dab8396e837fa2a152a5784f04834525d96dd75cfb746a0d6f95",
+    "/home/python/Quote/research/company_profile/workflow.py": "ea0a0318d2affc207ff43d588d3ed1b03a422b9cfcac0017053499e10046678f",
+    "/home/python/Quote/research/company_profile/workpaper.py": "67bb5224832d3e0dc6d14d96eba9bbeed0d051c3d03eb3e6786d2cae4b841cfd",
+    "/home/python/Quote/research/company_profile/workpaper_delivery.py": "135f6f67a8fd22196c36982ac110dbf0e2e279d89fc3bc0b0453477ab3cd93db",
+    "/home/python/Quote/research/company_profile/workpaper_enrichment.py": "d087eb8849cfabf39cf08669666d3c0ce8484c8ea208d038c7574ff3a234dcc6",
+    "/home/python/Quote/research/company_profile/workpaper_llm.py": "7dea85d78f1ed716efc762a3cd1337b687e202d31b9e42f7fd6985927672e64b",
+    "/home/python/Quote/research/company_profile/workpaper_metric_format.py": "cbec8943722bfa05c4bf88a770f1cddba64225fbf2d894471be896a93d755df4",
+    "/home/python/Quote/research/company_profile/workpaper_review.py": "e8e3c0d8e2c20cc096c665659b3b33227f2508c142b6bdd3d9c467b9a3e53782",
+    "/home/python/Quote/research/company_profile/workpaper_sections.py": "6e00325bb6c5bde12944150206aed3c1c7519ef8e2bd23ea199320a8f0af2c5f",
+    "/home/python/Quote/utils/llm/__init__.py": "25a037dbccd41a9c9f2982061e658f7381d8bf79fdcdbc8abd6d5e1e1fe2ae70",
+    "/home/python/Quote/utils/llm/budget.py": "791cbc2f7ee3d580042e286603c758aa488d094044186c7bdf7f5dc5ac0ea66c",
+    "/home/python/Quote/utils/llm/client.py": "fc44754a0a08a0df8a841f379a06d881ac229e5709136ee06a4029bc968daa85",
+    "/home/python/Quote/utils/llm/config.py": "5327f3d23be58c40eae147bae41ca31761e49ae48a34844dacdab9411944289a",
+    "/home/python/Quote/utils/llm/errors.py": "3625a8325fa761194086e47b161672bb12d1f45b20ab1331b234caa37e7415a6",
+    "/home/python/Quote/utils/llm/models.py": "3337c2936410cb4ac8ee9963ac1ce02caca2b0d2d318c9d17e9a7dee8d4eee84",
+    "/home/python/Quote/utils/llm/rate_limit.py": "edaecaee1df375dfab8e5f3289a364de318fa00c32c233e74788863f730d6cd3",
+    "/home/python/Quote/utils/llm/schema.py": "ec679ed8fec132b3e5e0f8598cca71b772628c73f341658f8c32f690268d6b35",
+    "/home/python/Quote/utils/llm/testing.py": "cca9b7c3ec6c09d20690f4b70b4cfbecc974992f09a8d1f82a9a28ae4e82971a",
+    "/home/python/Quote/utils/llm/transport.py": "a28c0c0e8aa3dffd04347f707f19e2ec5eacba32f21cb4b8f5d782e4f14b974d",
+    "/home/python/Quote/research/storage.py": "119ecf44beae0a1762273d22f83b9744aa7c714e4141a5ba95c48cac2e8bb19c",
+    "/home/python/Quote/config/13_llm.json": "97da40715477cfc67415d60fbac4acc826a8cf8c6e2f48274a2ab933c3f8de24",
+    "/home/python/Quote/config/10_research.json": "5276473312249bac77ec2f4aac74a181e9b3d5f4bed7a9c7e183e943093abb01",
+    "/home/python/Quote/.env": "cdaff5c614ae2269e98f35527d70bc6c141b5f78418f21f020623135c00d907a",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b_operator.py": "162fa8fa3655004ce2f0a78ed4d0f8c32f89b5522bede5c30bc4c9ad950a1214",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-offline-check.py": "e140ea3d7dc5bc40ac415df1b4bbf9c2d3cfcd4ba97af5e4566c811612d792d2",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-gap-effect-20261129/b-operator.py": "580c5ca8f8730b24bc93686f944d41374b69c522e0c6d34ea3cc331b92a61cc1",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/company-profile-gap-directed-enrich-card.md": "1f9f645284d6debdf4ffd504aea5b8113a19e5141c500ad710646f5450de6bd6",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-protection-baseline.json": "19584a11e0f70dbca69a6abb1fded69ee364c5fd9174a03513df17ba096fa1ac"
+  },
+  "runtime_sha256": "99e6a6771afae317831c17f5bf43141b7133ae202ad3183f254e6bcf11f402a1",
+  "profiles_sha256": "30071a9490fd8bf1016c48908655f5130a414c2f71a958d0d65bbf0235258597",
+  "protection": {
+    "old_research_files_unchanged": 552,
+    "companies": 99,
+    "old_run_files_unchanged": 504,
+    "main_writes": 0
+  },
+  "model_calls": 0,
+  "main_writes": 0,
+  "cutoff_limitation": "same existing report/2026-11-25 cutoff, not newly current on Dec1",
+  "source_reference_input": "A pointer/hash index is freeze-only; no A verdict, old answer or gap reason enters payload"
+}

@@ -1,0 +1,420 @@
+{
+  "task": "6.GI",
+  "instrument_id": "000750.SZ",
+  "reviewer": "A independent original-PDF review, 2026-12-01",
+  "method": "A read the original PDF and exact evidence, checking full meaning, subject, period, qualifiers, columns and amounts. Script only binds those judgments to existing objects.",
+  "report": {
+    "instrument_id": "000750.SZ",
+    "report_id": "asset_0b80e676aff448e49e47cc497e986e46",
+    "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-27T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "raw_record_sha256": "8f357ec8718632ba8ca4d847b880d188cbc0fc340e2cfb355173c0cf16716ff2",
+  "source_reference": {
+    "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000750.SZ.json",
+    "reference_sha256": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849",
+    "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+    "source_basis": "Original PDF research61 explicitly records public-fund commission allocation/income; interest note250 distinguishes credit-financing interest, other interest and income/expense/net amounts. Regulator ratios23 are parent-only; no need to re-extract these optional ratios for this question."
+  },
+  "source_pdf_sha256": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+  "independent_reference_input_to_models": false,
+  "source_freeze_sha256": "57e9533a404ae2a1641ab85db29e625e3b403c8b115129869f83a223c8b87736",
+  "source_basis": "Same-hash previously read reference plus actual selected original-PDF pages read in this card; not model self-evaluation.",
+  "original_pages_read_this_card": [
+    31,
+    47,
+    61,
+    250
+  ],
+  "prior_same_hash_original_reading_reused": [
+    60
+  ],
+  "assessed_final_fact_instances": 8,
+  "assessed_metric_instances": 5,
+  "source_supported_final_instances": 8,
+  "duplicate_display_instances": 0,
+  "new_economic_discoveries_equal_fact_count": false,
+  "question_parts": [
+    {
+      "part": "G-credit",
+      "status": "resolved",
+      "supporting_fact_ids": [
+        "rev-narr-credit-model"
+      ],
+      "source_pages": [
+        47,
+        250
+      ],
+      "reason": "客户融资融券信用服务与利息收入已获经营正文及利息附注支持。"
+    },
+    {
+      "part": "G-research",
+      "status": "resolved",
+      "supporting_fact_ids": [
+        "rev-narr-research-commission"
+      ],
+      "source_pages": [
+        61
+      ],
+      "reason": "公司研究业务通过公募佣金分仓取得收入，非只有服务名称或行业背景。"
+    }
+  ],
+  "fact_judgments": [
+    {
+      "fact_id": "rev-credit-margin-interest-2025",
+      "fact_sha256": "2caf27b6179b8fd4112aa8dfb1948914900e0808360dcadb10a8ee93a1b44739",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "reason": "原PDF250利息收入附注融资融券利息596104589.09元相符；是毛利息收入子项，不是公司净额。",
+      "source_verdict": "supported",
+      "final_text": "财务报告利息净收入附注列示，2025年融资融券利息收入为596,104,589.09元。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0007",
+          "section_path": [
+            "第八章 财务报告",
+            "信用业务",
+            "40、 利息净收入"
+          ],
+          "spans": [
+            {
+              "page": 250,
+              "start": 47,
+              "end": 2773,
+              "quote_sha256": "07c76bb4badc4aef8cb49ab3c4e34bc88761c7cb7802769b221b413f0ac915f6"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "index": 0,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "融资融券利息收入",
+            "raw_value": "596,104,589.09",
+            "value": "596104589.09",
+            "unit": "人民币元",
+            "source_unit": "人民币元",
+            "currency": "CNY",
+            "subject_scope": "unclear",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "利息净收入附注表头未明确标注合并或母公司口径"
+          }
+        }
+      ]
+    },
+    {
+      "fact_id": "rev-credit-pledge-interest-2025",
+      "fact_sha256": "014c670bf04748ecc4d2340f394c261b9e63857997d8a2ecd9e6312004905cef",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "reason": "原PDF250股票质押回购利息33614424.27元，属于买入返售金融资产利息43439777.27元中的子项；不重复相加。",
+      "source_verdict": "supported",
+      "final_text": "财务报告利息净收入附注列示，2025年股票质押回购利息收入为33,614,424.27元，包含于买入返售金融资产利息收入43,439,777.27元。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0007",
+          "section_path": [
+            "第八章 财务报告",
+            "信用业务",
+            "40、 利息净收入"
+          ],
+          "spans": [
+            {
+              "page": 250,
+              "start": 47,
+              "end": 2773,
+              "quote_sha256": "07c76bb4badc4aef8cb49ab3c4e34bc88761c7cb7802769b221b413f0ac915f6"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "index": 0,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "股票质押回购利息收入",
+            "raw_value": "33,614,424.27",
+            "value": "33614424.27",
+            "unit": "人民币元",
+            "source_unit": "人民币元",
+            "currency": "CNY",
+            "subject_scope": "unclear",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "利息净收入附注表头未明确标注合并或母公司口径"
+          }
+        },
+        {
+          "index": 1,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "买入返售金融资产利息收入",
+            "raw_value": "43,439,777.27",
+            "value": "43439777.27",
+            "unit": "人民币元",
+            "source_unit": "人民币元",
+            "currency": "CNY",
+            "subject_scope": "unclear",
+            "period": "2025年",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": "利息净收入附注表头未明确标注合并或母公司口径"
+          }
+        }
+      ]
+    },
+    {
+      "fact_id": "rev-credit-scale-2025",
+      "fact_sha256": "c33894a95c1eec69303a58c89147850948568f1fac7f5ae33c442d59b1bee9f6",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "reason": "原PDF47明确年末融资融券规模115.85亿元、维持担保比例约259.01%；保约，不替换成监管比率。",
+      "source_verdict": "supported",
+      "final_text": "公司信用业务聚焦融资融券客群深度经营；截至2025年末，公司融资融券业务规模115.85亿元，融资融券业务信用账户平均维持担保比例约259.01%，业务整体风险可控。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0003",
+          "section_path": [
+            "第三章 管理层讨论与分析",
+            "五、主营业务构成情况",
+            "（一）主营业务分业务情况",
+            "1.财富管理业务",
+            "（4）信用业务"
+          ],
+          "spans": [
+            {
+              "page": 47,
+              "start": 0,
+              "end": 499,
+              "quote_sha256": "1ff11c4ff5daf7ad9b143e7d8fb260e9aba777945a0343ca1183705a74aaac83"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "index": 0,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "融资融券业务规模",
+            "raw_value": "115.85亿元",
+            "value": "115.85",
+            "unit": "亿元",
+            "source_unit": "亿元",
+            "currency": "CNY",
+            "subject_scope": "consolidated_group",
+            "period": "2025年末",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "index": 1,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "融资融券业务信用账户平均维持担保比例",
+            "raw_value": "约259.01%",
+            "value": "259.01",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年末",
+            "comparison_basis": null,
+            "qualifier": "approximate",
+            "uncertainty_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "fact_id": "rev-narr-credit-model",
+      "fact_sha256": "734579b9991a75fd8935669ab1a136b7c768f2957f23a9fef9b6100fff1969f6",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0003",
+        "source-0007"
+      ],
+      "reason": "原PDF47信用业务经营与250融资融券利息科目联合支持以客户信用融资形成利息收入，已实质回答信用融资收入问题。",
+      "source_verdict": "supported",
+      "final_text": "公司信用业务以融资融券客群经营为重点，通过向客户提供融资融券等信用服务形成利息收入。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0003",
+          "section_path": [
+            "第三章 管理层讨论与分析",
+            "五、主营业务构成情况",
+            "（一）主营业务分业务情况",
+            "1.财富管理业务",
+            "（4）信用业务"
+          ],
+          "spans": [
+            {
+              "page": 47,
+              "start": 0,
+              "end": 499,
+              "quote_sha256": "1ff11c4ff5daf7ad9b143e7d8fb260e9aba777945a0343ca1183705a74aaac83"
+            }
+          ]
+        },
+        {
+          "evidence_id": "source-0007",
+          "section_path": [
+            "第八章 财务报告",
+            "信用业务",
+            "40、 利息净收入"
+          ],
+          "spans": [
+            {
+              "page": 250,
+              "start": 47,
+              "end": 2773,
+              "quote_sha256": "07c76bb4badc4aef8cb49ab3c4e34bc88761c7cb7802769b221b413f0ac915f6"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-credit-note",
+      "fact_sha256": "8a6ce1650ef9c1631b0b033a645cdde8b47db1f1356ea62135e8dfc462cc0307",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "reason": "原PDF250利息净收入附注列融资融券、股票质押回购毛利息科目；不把毛额科目当公司净利息收入。",
+      "source_verdict": "supported",
+      "final_text": "财务报告利息净收入附注列示融资融券利息收入和股票质押回购利息收入，信用融资相关收入按利息收入项目核算。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0007",
+          "section_path": [
+            "第八章 财务报告",
+            "信用业务",
+            "40、 利息净收入"
+          ],
+          "spans": [
+            {
+              "page": 250,
+              "start": 47,
+              "end": 2773,
+              "quote_sha256": "07c76bb4badc4aef8cb49ab3c4e34bc88761c7cb7802769b221b413f0ac915f6"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-research-service",
+      "fact_sha256": "4e4ad0bf2ad09e4482a591f6c7e7f6a013c6211a68294876df7d940636896b41",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "reason": "原PDF31一站式研究服务和致力于成为一流市场化智库均有据；初稿把目标写为已实现，真实模型修订及自身终核已恢复限定。",
+      "source_verdict": "supported",
+      "final_text": "公司研究业务为投资者提供研究报告、路演、反路演、调研等一站式研究服务，并致力于成为一流市场化智库。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0001",
+          "section_path": [
+            "第三章 管理层讨论与分析",
+            "一、报告期内公司从事的主要业务",
+            "（五）研究业务"
+          ],
+          "spans": [
+            {
+              "page": 31,
+              "start": 227,
+              "end": 677,
+              "quote_sha256": "9d305a7d95c992f69f36d10a9587e5dcd453902b0d5ae21c350a8c4c48aea277"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-research-commission",
+      "fact_sha256": "c64674e6ac64ad0cd72a68844859623e4732c044adeecc476980802cc2e1c923",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0005"
+      ],
+      "reason": "原PDF61公司研究经营业绩明确公募佣金分仓/公募佣金收入及保险机构突破，已实质回答研究如何赚钱；不套用任意咨询费科目。",
+      "source_verdict": "supported",
+      "final_text": "研究业务通过公募佣金分仓获取公募佣金收入，保险机构客户取得全面突破，为后续规模增长奠定基础。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0005",
+          "section_path": [
+            "第三章 管理层讨论与分析",
+            "五、主营业务构成情况",
+            "（一）主营业务分业务情况",
+            "5.研究业务"
+          ],
+          "spans": [
+            {
+              "page": 61,
+              "start": 0,
+              "end": 628,
+              "quote_sha256": "cb3b13efbfa384db59372c05255e81770f4a54e9ced1e2389b75af848c88502c"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-research-clients",
+      "fact_sha256": "0c99a5a2a6ddb66e480913ea1966cca27afa66e7f6660f8aa0fae84909560fa2",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "reason": "原PDF60为券商研究业务市场环境，保险资管/私募/QFII是行业增长点；最终文本已恢复行业范围，不能当本公司实有客户，unclear及原限定保留。",
+      "source_verdict": "supported",
+      "final_text": "2025年，券商研究业务市场环境显示，服务客群方面，除公募基金外，保险资管、私募基金、QFII等成为行业新增长点。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0004",
+          "section_path": [
+            "第三章 管理层讨论与分析",
+            "五、主营业务构成情况",
+            "（一）主营业务分业务情况",
+            "5.研究业务"
+          ],
+          "spans": [
+            {
+              "page": 60,
+              "start": 445,
+              "end": 826,
+              "quote_sha256": "4f4373e838611b87aad51a72edac71675d3cce396af0b0a0d113c7d7e95b80a0"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    }
+  ],
+  "model_limits_preserved": true,
+  "historical_scores_recomputed": false,
+  "limitation": "Explicit-question enrichment on three seen reports. It does not measure unseen automatic first-read recall, all-market quality or completeness; optional figures and supplier details may remain absent."
+}

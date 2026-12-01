@@ -1,0 +1,20 @@
+{
+  "schema_version": "company_profile_enrichment.v1",
+  "request_id": "6gi-000058-SZ",
+  "base_work_id": "bp-work-8a09ce7a58df50b8215740f2",
+  "base_workpaper_sha256": "c61e8b74622b1d4edd788c13666774cbcfb85fb76c07eb6622e87b4540c6cca0",
+  "report": {
+    "instrument_id": "000058.SZ",
+    "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+    "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-26T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "targets": [
+    {
+      "element": "revenue_model",
+      "question": "请说明新能源业务中电站运营、合同能源管理如何产生收入，区分已有产品销售/建设说明，保原文限定。"
+    }
+  ]
+}

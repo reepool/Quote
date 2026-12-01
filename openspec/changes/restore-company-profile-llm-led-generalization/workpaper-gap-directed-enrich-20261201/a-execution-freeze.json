@@ -1,0 +1,23 @@
+{
+  "task": "6.GI",
+  "authorized": true,
+  "approval_reference": "2026-12-01 user explicitly approved the preceding three-stock gap-directed enrich and incremental-delivery proposal: 同意你的建议，授权实施",
+  "plan_sha256": "a2683fd38d8a115bf487278bbd6d5d0fda1fed265b23bd64026af27f3ef99b80",
+  "card_sha256": "1f9f645284d6debdf4ffd504aea5b8113a19e5141c500ad710646f5450de6bd6",
+  "source_freeze_sha256": "57e9533a404ae2a1641ab85db29e625e3b403c8b115129869f83a223c8b87736",
+  "runtime_sha256": "99e6a6771afae317831c17f5bf43141b7133ae202ad3183f254e6bcf11f402a1",
+  "runtime_stop_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-stop.json",
+  "sample_scope": ["601688.SH", "000750.SZ", "000058.SZ"],
+  "kind": "three_seen_research_question_groups_four_independent_parts_not_formal_first_read_acceptance",
+  "entry_allowance": "one_new_original_TaskService_enrich_per_stock_no_additional_window",
+  "limits": {"company_seconds": 6000, "company_tokens": 1000000, "company_physical": 10,
+    "company_recoveries": 3, "per_logical_recovery": 1, "group_seconds": 7200,
+    "group_tokens": 3000000, "group_physical": 30, "concurrency": 3},
+  "models": "existing official DeepSeek select/extract/necessary one repair; existing Scorpio/Grok grok-4.7 high review/necessary final",
+  "data_scope": "selected public2025 annual-report sections and current public-derived drafts only; parent IDs/hashes local; no independent A answers, old narratives or review annotations as source",
+  "cost_policy": "unpriced cost unknown; priced portion CNY10/company CNY30/group, no total-CNY guarantee",
+  "network_preflight": {"environment": "tool-approved network", "DNS_TLS_checked": true, "hosts": ["api.deepseek.com", "scorpio.reepool.com"]},
+  "implementation_review": "finite pass;15 direct and29 related passed;one unchanged old query-ID assertion reproduced atHEAD not hidden;ASGI not completed not counted;actual HTTP after publication required",
+  "old_scores_changed": false,
+  "production_activation": false
+}

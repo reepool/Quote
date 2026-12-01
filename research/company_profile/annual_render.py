@@ -82,9 +82,17 @@ def _profile_lines(profile: Mapping[str, Any], number: int) -> list[str]:
             out.extend(["本次投影无记录，不代表全报告无遗漏。", ""])
         for item in items:
             status = "历史，已被复核后继替代" if item.get("active") is False else "当前记录"
+            resolution = item.get("gap_resolution")
+            if resolution:
+                status = {"resolved": "本缺项已由有源补读解决", "partial": "已部分补充，仍有缺项",
+                          "unresolved": "补读后仍未解决"}[resolution["status"]]
             detail = "；".join(item.get("reasons", ())) if field == "information_gaps" else item["reason"]
             out.append(f"- {status}／{_text(labels.get(item['element'], item['element']))}：{_text(detail or item.get('status'))}；阅读 {_text(item['reading_work_id'])}。")
-            if item.get("supplemental_reading_work_ids"):
+            if resolution:
+                out.append("  独立源审判定：" + _text(resolution["reason"]) + "；补读 " + _text(resolution["reading_work_id"]) + "。")
+                for question in resolution["remaining_questions"]:
+                    out.append("  仍建议获取：" + _text(question) + "。")
+            elif item.get("supplemental_reading_work_ids"):
                 out.append("  已有相关补读但未全面重评：" + "、".join(_text(wid) for wid in item["supplemental_reading_work_ids"]) + "。")
         out.append("")
     out.extend(["### 逐轮阅读与实际模型", ""])

@@ -1,0 +1,24 @@
+{
+  "schema_version": "company_profile_enrichment.v1",
+  "request_id": "6gi-000750-SZ",
+  "base_work_id": "bp-work-ea210c518cc31f445e5faaf6",
+  "base_workpaper_sha256": "47f56dd0b36bc068c90bf14109bdb178547975aab09b46dd4959ec20674d7f5d",
+  "report": {
+    "instrument_id": "000750.SZ",
+    "report_id": "asset_0b80e676aff448e49e47cc497e986e46",
+    "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-27T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "targets": [
+    {
+      "element": "revenue_model",
+      "question": "请说明信用融资业务如何产生收入。"
+    },
+    {
+      "element": "revenue_model",
+      "question": "请说明研究业务如何产生收入。"
+    }
+  ]
+}

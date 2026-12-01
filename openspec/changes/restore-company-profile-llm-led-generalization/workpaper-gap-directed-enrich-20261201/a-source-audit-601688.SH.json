@@ -1,0 +1,960 @@
+{
+  "task": "6.GI",
+  "instrument_id": "601688.SH",
+  "reviewer": "A independent original-PDF review, 2026-12-01",
+  "method": "A read the original PDF and exact evidence, checking full meaning, subject, period, qualifiers, columns and amounts. Script only binds those judgments to existing objects.",
+  "report": {
+    "instrument_id": "601688.SH",
+    "report_id": "asset_4683ae38e9481bcf96f77a42dafab593",
+    "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-30T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "raw_record_sha256": "b54bf0930aa5d505711c0535babb350d2b628a86957f63f0ec10c58e42849d84",
+  "source_reference": {
+    "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-601688.SH.json",
+    "reference_sha256": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79",
+    "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+    "source_basis": "Same-hash original PDF source already independently read in GF/GH; segment definition338, investment-management47 and composition52 distinguish other operating role from a bare amount. These coordinates are A evidence, never selection rules."
+  },
+  "source_pdf_sha256": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+  "independent_reference_input_to_models": false,
+  "source_freeze_sha256": "57e9533a404ae2a1641ab85db29e625e3b403c8b115129869f83a223c8b87736",
+  "source_basis": "Same-hash previously read reference plus actual selected original-PDF pages read in this card; not model self-evaluation.",
+  "original_pages_read_this_card": [
+    32,
+    33,
+    49,
+    52,
+    338
+  ],
+  "prior_same_hash_original_reading_reused": [
+    31
+  ],
+  "assessed_final_fact_instances": 23,
+  "assessed_metric_instances": 13,
+  "source_supported_final_instances": 23,
+  "duplicate_display_instances": 14,
+  "new_economic_discoveries_equal_fact_count": false,
+  "question_parts": [
+    {
+      "part": "H-other",
+      "status": "resolved",
+      "supporting_fact_ids": [
+        "rev-narr-016"
+      ],
+      "source_pages": [
+        338
+      ],
+      "reason": "原文其他分部定义已说明总部利息/参股联营权益与相关成本；不要求明细金额或把成本写为收入。"
+    }
+  ],
+  "fact_judgments": [
+    {
+      "fact_id": "rev-fact-001",
+      "fact_sha256": "b7f2ef929755f62db590b39b4f2dfd487e23bc8d5b62b478ee678111b6049bd1",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "reason": "原PDF52收入分析表财富管理行的当期金额/占比均相符；父SM-F02已保同一信息。",
+      "source_verdict": "supported",
+      "final_text": "收入分析表列示，财富管理业务2025年度本期收入及占总收入比例分别为1,586,359.29万元和44.30%。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0014",
+          "section_path": [
+            "二、报告期内主要经营情况",
+            "（一）主营业务分析",
+            "2、收入和成本分析"
+          ],
+          "spans": [
+            {
+              "page": 52,
+              "start": 9,
+              "end": 23575,
+              "quote_sha256": "2a8a52417912f471d1a2c5d0fd9490e008bf99d9d19ebbd67642d3920f4699e4"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "index": 0,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "财富管理业务收入",
+            "raw_value": "1,586,359.29",
+            "value": "1586359.29",
+            "unit": "万元",
+            "source_unit": "万元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "index": 1,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "财富管理业务收入占总收入比例",
+            "raw_value": "44.30",
+            "value": "44.30",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "fact_id": "rev-fact-002",
+      "fact_sha256": "4da7225d3bb5744cabcdbae79c279bf0a22e51fa41e98b1b72b72f020b96536a",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "reason": "原PDF52机构服务行的当期金额/占比均相符；父SM-F02已保同一信息。",
+      "source_verdict": "supported",
+      "final_text": "收入分析表列示，机构服务业务2025年度本期收入及占总收入比例分别为693,348.74万元和19.36%。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0014",
+          "section_path": [
+            "二、报告期内主要经营情况",
+            "（一）主营业务分析",
+            "2、收入和成本分析"
+          ],
+          "spans": [
+            {
+              "page": 52,
+              "start": 9,
+              "end": 23575,
+              "quote_sha256": "2a8a52417912f471d1a2c5d0fd9490e008bf99d9d19ebbd67642d3920f4699e4"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "index": 0,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "机构服务业务收入",
+            "raw_value": "693,348.74",
+            "value": "693348.74",
+            "unit": "万元",
+            "source_unit": "万元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "index": 1,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "机构服务业务收入占总收入比例",
+            "raw_value": "19.36",
+            "value": "19.36",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "fact_id": "rev-fact-003",
+      "fact_sha256": "83cd512c838d4eaef071e8b59d006f20dfd895fe0936471be46489d5391d3772",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "reason": "原PDF52投资管理行的当期金额/占比均相符；父SM-F02已保同一信息。",
+      "source_verdict": "supported",
+      "final_text": "收入分析表列示，投资管理业务2025年度本期收入及占总收入比例分别为395,894.96万元和11.06%。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0014",
+          "section_path": [
+            "二、报告期内主要经营情况",
+            "（一）主营业务分析",
+            "2、收入和成本分析"
+          ],
+          "spans": [
+            {
+              "page": 52,
+              "start": 9,
+              "end": 23575,
+              "quote_sha256": "2a8a52417912f471d1a2c5d0fd9490e008bf99d9d19ebbd67642d3920f4699e4"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "index": 0,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "投资管理业务收入",
+            "raw_value": "395,894.96",
+            "value": "395894.96",
+            "unit": "万元",
+            "source_unit": "万元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "index": 1,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "投资管理业务收入占总收入比例",
+            "raw_value": "11.06",
+            "value": "11.06",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "fact_id": "rev-fact-004",
+      "fact_sha256": "b032f5ba00b303003fc550a95c50e08b8afe5331e9508803f680012d61406973",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "reason": "原PDF52国际业务行的当期金额/占比均相符；父SM-F02已保同一信息。",
+      "source_verdict": "supported",
+      "final_text": "收入分析表列示，国际业务2025年度本期收入及占总收入比例分别为591,843.33万元和16.53%。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0014",
+          "section_path": [
+            "二、报告期内主要经营情况",
+            "（一）主营业务分析",
+            "2、收入和成本分析"
+          ],
+          "spans": [
+            {
+              "page": 52,
+              "start": 9,
+              "end": 23575,
+              "quote_sha256": "2a8a52417912f471d1a2c5d0fd9490e008bf99d9d19ebbd67642d3920f4699e4"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "index": 0,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "国际业务收入",
+            "raw_value": "591,843.33",
+            "value": "591843.33",
+            "unit": "万元",
+            "source_unit": "万元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "index": 1,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "国际业务收入占总收入比例",
+            "raw_value": "16.53",
+            "value": "16.53",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "fact_id": "rev-fact-005",
+      "fact_sha256": "b731a16e685fe99429c6ddf28ffa38118c30bd69def5c8c9a8d3d4d8095f472f",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "reason": "原PDF52其他行的当期金额/占比均相符；父SM-F02已保，不将8.75%本身当收入机制。",
+      "source_verdict": "supported",
+      "final_text": "收入分析表列示，其他业务类别2025年度本期收入及占总收入比例分别为313,545.71万元和8.75%。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0014",
+          "section_path": [
+            "二、报告期内主要经营情况",
+            "（一）主营业务分析",
+            "2、收入和成本分析"
+          ],
+          "spans": [
+            {
+              "page": 52,
+              "start": 9,
+              "end": 23575,
+              "quote_sha256": "2a8a52417912f471d1a2c5d0fd9490e008bf99d9d19ebbd67642d3920f4699e4"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "index": 0,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "其他业务类别收入",
+            "raw_value": "313,545.71",
+            "value": "313545.71",
+            "unit": "万元",
+            "source_unit": "万元",
+            "currency": "人民币",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "index": 1,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "其他业务类别收入占总收入比例",
+            "raw_value": "8.75",
+            "value": "8.75",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "fact_id": "rev-fact-006",
+      "fact_sha256": "09826e3c7f7b34216675cdd339885eabf5688539fdd9c2d2a2e104716d2b4b16",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "reason": "原PDF52合计行明确有100.00%，合计金额与说明段同比6.83%均相符；父SM-F01/SM-F02已保。",
+      "source_verdict": "supported",
+      "final_text": "收入分析表合计行及说明段显示，本集团2025年度营业收入合计3,580,992.03万元，占总收入比例100.00%，同比增加6.83%。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0014",
+          "section_path": [
+            "二、报告期内主要经营情况",
+            "（一）主营业务分析",
+            "2、收入和成本分析"
+          ],
+          "spans": [
+            {
+              "page": 52,
+              "start": 9,
+              "end": 23575,
+              "quote_sha256": "2a8a52417912f471d1a2c5d0fd9490e008bf99d9d19ebbd67642d3920f4699e4"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "index": 0,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "营业收入合计",
+            "raw_value": "3,580,992.03",
+            "value": "3580992.03",
+            "unit": "万元",
+            "source_unit": "万元",
+            "currency": "人民币",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "index": 1,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "营业收入合计占总收入比例",
+            "raw_value": "100.00",
+            "value": "100.00",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": null,
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "index": 2,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "营业收入同比",
+            "raw_value": "6.83",
+            "value": "6.83",
+            "unit": "%",
+            "source_unit": "%",
+            "currency": null,
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "comparison_basis": "同比增加",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "fact_id": "rev-narr-001",
+      "fact_sha256": "0fa087ece7a320ef2c30945de8784ac1f8c3bbb7cc873a1b884ea628e729d2f9",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "reason": "原PDF31集团四类业务及境内外客户有据；与父BS-F01实质重复。",
+      "source_verdict": "supported",
+      "final_text": "本集团的主要业务包括财富管理业务、机构服务业务、投资管理业务和国际业务；本集团通过智能化、一体化、国际化的运营方式，为境内外个人、企业及机构客户提供全方位的证券及金融服务。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0002",
+          "section_path": [
+            "二、报告期内公司从事的业务情况"
+          ],
+          "spans": [
+            {
+              "page": 31,
+              "start": 1135,
+              "end": 1593,
+              "quote_sha256": "7e62dbbe32de62fdae7f033b8252c70bb7250672e64035095a29b716db9126a9"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-002",
+      "fact_sha256": "5c2aa9d5f21199b57ee43d3774fadb2dcac2c3a692eef2dd92b1b15aa5e553de",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "reason": "原PDF32财富管理渠道/服务及手续费佣金、利息驱动有据；父PS-F01/RM-F01已保。",
+      "source_verdict": "supported",
+      "final_text": "财富管理业务依托移动客户端APP与PC端专业平台、证券期货分公司与营业部、华泰国际及其下属境外子公司，以线上线下和境内外联动模式，向各类客户提供证券期货期权经纪、金融产品销售、基金投资顾问、资本中介等业务；主要业绩驱动因素包括手续费及佣金收入、利息收入等。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0003",
+          "section_path": [
+            "二、报告期内公司从事的业务情况"
+          ],
+          "spans": [
+            {
+              "page": 32,
+              "start": 0,
+              "end": 1842,
+              "quote_sha256": "133847e620851bbcf32429fc163f1579e463444c230a59380e35925ac7923b50"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-003",
+      "fact_sha256": "b8a59b8fa85ac196370a503ed80afc9383b0525b0a6315c66c56baa7641653e4",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "reason": "原PDF32机构服务以投行为牵引、机构销售为纽带的组织协同及业务构成有据；保有用解释。",
+      "source_verdict": "supported",
+      "final_text": "机构服务业务以投资银行为牵引、以机构销售为纽带，整合投资银行、机构投资者服务和投资交易业务资源，为各类企业及金融机构客户提供综合金融服务，主要包括投资银行业务、主经纪商业务、研究与机构销售业务和投资交易业务。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0003",
+          "section_path": [
+            "二、报告期内公司从事的业务情况"
+          ],
+          "spans": [
+            {
+              "page": 32,
+              "start": 0,
+              "end": 1842,
+              "quote_sha256": "133847e620851bbcf32429fc163f1579e463444c230a59380e35925ac7923b50"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-004",
+      "fact_sha256": "b41bc2d54b8372f4dba377d864cc72f9cc0d35ae8b0fc41944808ef48a78e8ec",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "reason": "原PDF32投资银行服务和承销保荐、财务顾问收费有据；父PS-F01/RM-F01已保。",
+      "source_verdict": "supported",
+      "final_text": "投资银行业务通过境内外股权融资、债券融资、财务顾问、场外业务等提供服务，主要业绩驱动因素包括股票、债券及并购业务的承销保荐费及财务顾问费等。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0003",
+          "section_path": [
+            "二、报告期内公司从事的业务情况"
+          ],
+          "spans": [
+            {
+              "page": 32,
+              "start": 0,
+              "end": 1842,
+              "quote_sha256": "133847e620851bbcf32429fc163f1579e463444c230a59380e35925ac7923b50"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-005",
+      "fact_sha256": "debea94d99a33f7fcdabcbaab5f4892a21cbb5224806a8e376cf3e3ec788e669",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "reason": "原PDF32主经纪商客户/托管及增值服务、相应三类收入驱动有据；保较具体业务说明。",
+      "source_verdict": "supported",
+      "final_text": "主经纪商业务为私募基金、公募基金等各类资管机构提供资产托管和基金服务，并向客户提供交易、融资融券、金融产品销售、衍生品交易和其他增值服务，主要业绩驱动因素包括基金托管费及服务业务费；研究与机构销售业务主要业绩驱动因素包括各类研究及其他机构服务收入；投资交易业务主要业绩驱动因素包括权益、FICC产品及衍生产品的投资收入等。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0003",
+          "section_path": [
+            "二、报告期内公司从事的业务情况"
+          ],
+          "spans": [
+            {
+              "page": 32,
+              "start": 0,
+              "end": 1842,
+              "quote_sha256": "133847e620851bbcf32429fc163f1579e463444c230a59380e35925ac7923b50"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-006",
+      "fact_sha256": "bd41e1a3e9fe94f3c195c95d8922923019efa2c3a1b4aedbf9d09300c87ca42e",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "reason": "原PDF33受托资金、客户资产管理及全资/非控股组织关系、管理费/投资收入有据；保受托角色解释。",
+      "source_verdict": "supported",
+      "final_text": "投资管理业务接受客户资金委托，创设和提供各类金融产品并管理客户资产；证券公司资产管理业务通过全资子公司华泰资管公司经营，私募股权基金管理业务通过全资子公司华泰紫金投资开展，基金公司资产管理业务通过本集团持有非控股权益的南方基金和华泰柏瑞参与经营；主要业绩驱动因素包括管理费收入及投资收入等。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0004",
+          "section_path": [
+            "二、报告期内公司从事的业务情况"
+          ],
+          "spans": [
+            {
+              "page": 33,
+              "start": 0,
+              "end": 1465,
+              "quote_sha256": "5ee1ec03b0585f920ba3608c5fdcc7922a9de454d5efec731462442468eb931c"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-007",
+      "fact_sha256": "34193145d960041040b673f1b303f6ed6ee653abed5b07fa6ee1c42dc7e63ec9",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "reason": "原PDF33境外控股平台、运营主体和国际收入驱动有据；父BS-N01/PS-F02/RM-F02已保。",
+      "source_verdict": "supported",
+      "final_text": "国际业务在境外市场以华泰国际作为拓展海外业务的控股平台，通过其持有的华泰金控（香港）、华泰证券（美国）、新加坡子公司等运营主体经营；国际业务主要业绩驱动因素包括财富管理收入、投资银行收入、投资收入、资产管理收入等。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0004",
+          "section_path": [
+            "二、报告期内公司从事的业务情况"
+          ],
+          "spans": [
+            {
+              "page": 33,
+              "start": 0,
+              "end": 1465,
+              "quote_sha256": "5ee1ec03b0585f920ba3608c5fdcc7922a9de454d5efec731462442468eb931c"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-008",
+      "fact_sha256": "fd9a4ad78a4b88be13087b8607a7ad5a92cbb771b1565305e8512e5e308da402",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0004",
+        "source-0012"
+      ],
+      "reason": "原PDF33/49香港业务主要由华泰金控（香港）经营及综合体系/跨境服务有据；主要由不等于唯一主体，原模型主体枚举限用保持。",
+      "source_verdict": "supported",
+      "final_text": "香港业务主要由华泰国际全资子公司华泰金控（香港）经营，持续深化股权业务、FICC业务、投行业务、财富管理业务和投资管理业务的综合业务体系，为境内外客户提供一站式跨境综合金融服务。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0004",
+          "section_path": [
+            "二、报告期内公司从事的业务情况"
+          ],
+          "spans": [
+            {
+              "page": 33,
+              "start": 0,
+              "end": 1465,
+              "quote_sha256": "5ee1ec03b0585f920ba3608c5fdcc7922a9de454d5efec731462442468eb931c"
+            }
+          ]
+        },
+        {
+          "evidence_id": "source-0012",
+          "section_path": [
+            "私募股权投资基金实施投资项目家数及金额变动情况",
+            "（五）国际业务"
+          ],
+          "spans": [
+            {
+              "page": 49,
+              "start": 0,
+              "end": 2940,
+              "quote_sha256": "36f471170ebf577d6a4e136c2243ef92425698c905f521d210b2f5e819f2edfd"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-009",
+      "fact_sha256": "067b9da77245b8cf7395e2b13115816cb73477915f1375da8fda32eafc5800f4",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "reason": "原PDF33美国主体业务和NYSE IPO主承销商、Nasdaq有限承销资格有据；保公司特色。",
+      "source_verdict": "supported",
+      "final_text": "华泰证券（美国）主要开展投资银行、机构证券等业务，并拥有美国纽约交易所IPO主承销商会员资格以及美国纳斯达克证券交易所有限承销会员资格等资质。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0004",
+          "section_path": [
+            "二、报告期内公司从事的业务情况"
+          ],
+          "spans": [
+            {
+              "page": 33,
+              "start": 0,
+              "end": 1465,
+              "quote_sha256": "5ee1ec03b0585f920ba3608c5fdcc7922a9de454d5efec731462442468eb931c"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-010",
+      "fact_sha256": "cb478762b7990460b2ac48a900bf27d46a0c6c595361b9508701ff35ef67925d",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "reason": "原PDF33新加坡资本市场服务牌照、豁免财顾及交易/企业融资有据；保地域经营资格解释。",
+      "source_verdict": "supported",
+      "final_text": "新加坡子公司拥有新加坡金融管理局颁发的资本市场服务牌照和豁免财务顾问资质，在新加坡开展证券交易及企业融资业务。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0004",
+          "section_path": [
+            "二、报告期内公司从事的业务情况"
+          ],
+          "spans": [
+            {
+              "page": 33,
+              "start": 0,
+              "end": 1465,
+              "quote_sha256": "5ee1ec03b0585f920ba3608c5fdcc7922a9de454d5efec731462442468eb931c"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-011",
+      "fact_sha256": "9dd019a9b56983d24d692ab800e18f0337a5013565f4b32922365233d286fa39",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "reason": "原PDF338分部报告明确五分部、资源配置/评价及利润总额指标；不是凭业务名称推断分部。",
+      "source_verdict": "supported",
+      "final_text": "本集团根据内部组织结构、管理要求及内部报告制度确定财富管理、机构服务、投资管理、国际业务和其他五个报告分部；管理层定期审阅不同分部财务信息以配置资源、评价业绩，业绩评价主要指标为利润总额。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0016",
+          "section_path": [
+            "十三、分部报告"
+          ],
+          "spans": [
+            {
+              "page": 338,
+              "start": 0,
+              "end": 500,
+              "quote_sha256": "ceb8b9e753c983bff330204eaff38ce3506ffec546d6f48c101a3e1e3ba1d51a"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-012",
+      "fact_sha256": "588a156972d584d17194b198d780bf9d45838b1f7a28223ab56684c2e932f2d6",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "reason": "原PDF338财富管理代理/销售/配置/融资及质押回购服务有据；父PS-F01/RM-F01已实质保。",
+      "source_verdict": "supported",
+      "final_text": "财富管理分部代理客户买卖股票、基金、债券及期货，向客户提供各种金融产品销售服务和资产配置服务，此外，本分部亦提供融资融券、股票质押式回购及销售金融产品服务。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0016",
+          "section_path": [
+            "十三、分部报告"
+          ],
+          "spans": [
+            {
+              "page": 338,
+              "start": 0,
+              "end": 500,
+              "quote_sha256": "ceb8b9e753c983bff330204eaff38ce3506ffec546d6f48c101a3e1e3ba1d51a"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-013",
+      "fact_sha256": "684e35f584e714912126b27562fbafb89bf090b55560d4deb063ea817b4c219c",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "reason": "原PDF338机构服务的投行/研究销售/权益固定收益OTC交易有据；父PS-F01已保。",
+      "source_verdict": "supported",
+      "final_text": "机构服务分部主要包括投资银行业务、研究业务与机构销售业务、权益证券投资及交易、固定收益投资及交易、OTC金融产品与交易等业务。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0016",
+          "section_path": [
+            "十三、分部报告"
+          ],
+          "spans": [
+            {
+              "page": 338,
+              "start": 0,
+              "end": 500,
+              "quote_sha256": "ceb8b9e753c983bff330204eaff38ce3506ffec546d6f48c101a3e1e3ba1d51a"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-014",
+      "fact_sha256": "324048ef91100387b4a4460011350e104e548667ef597ec49bdc436ffabde906",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "reason": "原PDF338投资管理分部明确包括私募股权、另类投资及商品交易与套利；不全部归为受托管理资产。",
+      "source_verdict": "supported",
+      "final_text": "投资管理分部主要包括资产管理业务、私募股权投资、另类投资及商品交易与套利。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0016",
+          "section_path": [
+            "十三、分部报告"
+          ],
+          "spans": [
+            {
+              "page": 338,
+              "start": 0,
+              "end": 500,
+              "quote_sha256": "ceb8b9e753c983bff330204eaff38ce3506ffec546d6f48c101a3e1e3ba1d51a"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-015",
+      "fact_sha256": "39a2f256e688e6b656812e08af82b9ff5a856cf879e72dfd43a169b1066e7402",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "reason": "原PDF338国际分部境外子公司海外业务有据；父BS-N01/PS-F02已保。",
+      "source_verdict": "supported",
+      "final_text": "国际业务分部主要包括境外子公司的海外业务。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0016",
+          "section_path": [
+            "十三、分部报告"
+          ],
+          "spans": [
+            {
+              "page": 338,
+              "start": 0,
+              "end": 500,
+              "quote_sha256": "ceb8b9e753c983bff330204eaff38ce3506ffec546d6f48c101a3e1e3ba1d51a"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-016",
+      "fact_sha256": "7c33d41cd2d3dbb2ea47efacbd74a9e63fc59196b98491863d4750265bd417f3",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "reason": "原PDF338其他分部定义明确总部运营、利息收入、母公司参股联营权益，同时列利息支出及中后台成本费用；后两者是成本而非收入。已足答其他分部角色。",
+      "limitation": "分部定义的收入/费用角色与收入分析表其他类别金额的列示基础不同，不能据此把各项等同313545.71万元；利息支出和中后台成本不是收入。",
+      "source_verdict": "supported",
+      "final_text": "其他分部业务主要包括总部的其他运营，主要包括利息收入、母公司参股联营公司所享有的权益、运营资金利息支出以及中后台的成本和费用。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0016",
+          "section_path": [
+            "十三、分部报告"
+          ],
+          "spans": [
+            {
+              "page": 338,
+              "start": 0,
+              "end": 500,
+              "quote_sha256": "ceb8b9e753c983bff330204eaff38ce3506ffec546d6f48c101a3e1e3ba1d51a"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "rev-narr-017",
+      "fact_sha256": "f4f9e0eb7604003f1fbae97279a526808ce75d9df449b42ff679000d3d920915",
+      "disposition": "duplicate",
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "reason": "原PDF52分类和四类增长/可比基数解释有据；父SM-F02/OD-F01/OD-F02/MC-F04已保。",
+      "source_verdict": "supported",
+      "final_text": "收入分析表将业务类别分为财富管理业务、机构服务业务、投资管理业务、国际业务和其他；公司说明财富管理收入受A股市场交投活跃及客户经营影响，机构服务收入受投资银行业务和投资交易业务收入同比增加影响，投资管理收入受私募股权基金及另类投资项目估值同比提升影响，国际业务收入受上年处置子公司一次性损益抬高可比基数影响。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0014",
+          "section_path": [
+            "二、报告期内主要经营情况",
+            "（一）主营业务分析",
+            "2、收入和成本分析"
+          ],
+          "spans": [
+            {
+              "page": 52,
+              "start": 9,
+              "end": 23575,
+              "quote_sha256": "2a8a52417912f471d1a2c5d0fd9490e008bf99d9d19ebbd67642d3920f4699e4"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    }
+  ],
+  "model_limits_preserved": true,
+  "historical_scores_recomputed": false,
+  "limitation": "Explicit-question enrichment on three seen reports. It does not measure unseen automatic first-read recall, all-market quality or completeness; optional figures and supplier details may remain absent."
+}

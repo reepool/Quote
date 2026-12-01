@@ -353,10 +353,14 @@ class CompanyProfileReadService:
                 and fact["fact"] is not None))
             gap["follow_up_state"] = ("supplemented_not_fully_reassessed"
                                       if gap["supplemental_reading_work_ids"] else "no_supplement_yet")
+        from .workpaper_enrichment import apply_enrichment_gap_decisions
+
+        gap_errors = apply_enrichment_gap_decisions(records, facts, gaps, suggestions, superseded)
         return {"schema_version": "company_profile_research_api.v1", "instrument_id": root.report.instrument_id,
             "report": root.report.model_dump(mode="json"), "base_work_id": root.work_id,
             "latest_reading_work_id": readings[-1]["work_id"], "readings": readings, "facts": facts,
             "information_gaps": gaps, "suggested_acquisitions": suggestions,
+            **({"gap_follow_up_errors": gap_errors} if gap_errors else {}),
             "coverage_assessment": "selected_scope_only", "full_report_completeness": "not_assessed",
             "cross_reading_reconciliation": "not_assessed", "research_only": True,
             "production_authorization": PRODUCTION_AUTHORIZATION}

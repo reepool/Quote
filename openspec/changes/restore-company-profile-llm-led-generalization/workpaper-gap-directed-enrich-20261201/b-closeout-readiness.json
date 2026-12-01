@@ -1,0 +1,86 @@
+{
+  "task": "6.GI",
+  "state": "B_parallel_closeout_ready_for_A_source_review",
+  "frozen_runtime_unchanged": true,
+  "plan_sha256": "a2683fd38d8a115bf487278bbd6d5d0fda1fed265b23bd64026af27f3ef99b80",
+  "runtime_sha256": "99e6a6771afae317831c17f5bf43141b7133ae202ad3183f254e6bcf11f402a1",
+  "helpers": {
+    "b-postrun.py": "6c1e6b8696f210b3608644cd9ce622745a39772466d854421a741e100b90a4b7",
+    "b-publish.py": "101e3cc5863f4fb4f931c64b91900c20191160e5b129f7c11480592596d45b4e",
+    "b-closeout-check.py": "4b82ef8fa84010ebadd68b5aa238d206bdeeae8503603b2b76f1828afd47ee3e"
+  },
+  "verification": [
+    {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time": 18.836,
+      "cases": [
+        "test_new_helpers_do_not_change_or_enter_frozen_runtime",
+        "test_terminal_pending_does_not_write_or_collect_inflight_material",
+        "test_resource_accounting_counts_additional_physical_attempts_not_attempt_labels",
+        "test_staged_safe_increment_preserves_parent_and_changes_only_explicit_gap[resolved]",
+        "test_staged_safe_increment_preserves_parent_and_changes_only_explicit_gap[partial]",
+        "test_staged_safe_increment_preserves_parent_and_changes_only_explicit_gap[unresolved]",
+        "test_publication_rejects_unapproved_or_stale_binding_before_writer[missing_object_decision]",
+        "test_publication_rejects_unapproved_or_stale_binding_before_writer[different_parent_gap]",
+        "test_publication_rejects_unapproved_or_stale_binding_before_writer[different_parent_paper]"
+      ]
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time": 9.645,
+      "cases": [
+        "test_source_checked_qualitative_answer_can_resolve_gap_while_subject_remains_limited"
+      ]
+    }
+  ],
+  "new_checks_passed": 10,
+  "prior_checks": "15direct/29compat passed;1query-ID assertion fails unchanged atHEAD;ASGI incomplete not counted",
+  "terminal_resources": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-resource-summary.json",
+    "sha256": "57f874e56e8c4668bc18f8c3529b7a647b3b62b38673ffa7dd1c90edb8f14ae7",
+    "totals": {
+      "physical_requests": 11,
+      "charged_tokens": 298732,
+      "recoveries": 0,
+      "actual_supplier_total_tokens": 298732,
+      "supplier_usage_known_attempts": 11,
+      "supplier_usage_unknown_attempts": 0,
+      "cost_cny": "unknown"
+    }
+  },
+  "original_run_seal": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-original-run-seal.json",
+    "sha256": "3ce8ec62b56df1659f576077d92316071e0decf8482bc23115210eef2a68d10c",
+    "files": 44
+  },
+  "role": "mechanical_only_no_source_truth_created",
+  "B_new_model_calls": 0,
+  "B_main_writes": 0,
+  "restart": false,
+  "commit_or_push": false,
+  "protection": {
+    "old_research_files_unchanged": 552,
+    "companies": 99,
+    "old_run_files_unchanged": 504,
+    "main_writes": 0
+  },
+  "limited_review": {
+    "blocking_remaining": 0,
+    "scope": "new helper correctness, safe incremental preservation and gap bindings; no broader regression"
+  },
+  "real_execution_root": "/home/python/Quote/data/QuoteBak/company-profile-6gi-b-run-T7eQ3pmc",
+  "real_execution_cleanup": "not authorized by A yet; retained and untouched",
+  "new_private_cleanup": {
+    "path": "/home/python/Quote/data/QuoteBak/company-profile-6gi-b-close-iV5APzyJ",
+    "files": 76,
+    "logical_bytes": 12451792,
+    "state": "removed after proof persistence; no .nfs handles, test processes exited; real execution/A roots retained"
+  },
+  "A_documents_and_existing_dirty": "not modified"
+}

@@ -1,0 +1,60 @@
+{
+  "task": "6.GI",
+  "role": "B_mechanical_delivery_close",
+  "state": "completed_pending_A_actual_HTTP_docs_Git",
+  "new_B_model_calls": 0,
+  "new_B_main_writes": 0,
+  "duplicate_publication": false,
+  "restart": false,
+  "commit_or_push": false,
+  "publication": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-publication.json",
+    "sha256": "c2004a98d0908d7777fa7cf382b17a529cd1039a95d3a8abe96cbeaec5bd262a",
+    "state": "published",
+    "A_owned_main_appends": 3
+  },
+  "human_readable": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-annual-profiles.md",
+    "sha256": "4201f0faac34c3d1a20fecdcdefb684f51271de5f027f5d4fe9f47b5dd8b2ec0",
+    "bytes": 358376,
+    "source": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-safe-api3.json",
+    "source_sha256": "fac48bd8932abe2b060c7e7dc35241e0765ff76f8bdceb955227fcf437870b86",
+    "renderer": "research.company_profile.annual_render.render_annual_profiles",
+    "profiles": 3,
+    "exact_renderer_output_confirmed": true,
+    "new_semantic_judgments": 0
+  },
+  "source_review": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-final-review.md",
+    "sha256": "d4279aeac6e7ae5ec9fbf0dd5151e9157b5142cba079259f916bc262a7860574",
+    "A_blocking": 0,
+    "B_nonblocking": 0,
+    "C_existing": "query-ID assertion failure reproduced atHEAD, unchanged",
+    "limitation": "old ASGI incomplete;actualHTTP belongs toA"
+  },
+  "protection": {
+    "frozen_runtime_unchanged": true,
+    "old_research_files_unchanged": 552,
+    "old_GF_GH_artifacts_unchanged": 504,
+    "original_seal_files_unchanged": 44,
+    "original_seal_sha256": "3ce8ec62b56df1659f576077d92316071e0decf8482bc23115210eef2a68d10c",
+    "new_safe_records_exact": true
+  },
+  "cleanup": {
+    "authorized_by": "A explicit after successful publish in current instruction",
+    "path": "/home/python/Quote/data/QuoteBak/company-profile-6gi-b-run-T7eQ3pmc",
+    "deleted": true,
+    "files_removed": 45,
+    "logical_bytes_removed": 10800186,
+    "terminal": "original b-result finished and A publication published",
+    "original_raw_copies_verified": true,
+    "process_check": "approved read-only process environment: original b_operator/private-root pgrep exit1, no matches",
+    "handle_check": "lsof -nP +D exact root exit1, no open file/cwd/SQL handles",
+    "NFS_check": "no .nfs files and no symlinks before removal",
+    "retained": "A backup/private roots untouched;officialPDF/cache,original552/504/44,newraw3,approval/audits and main3safe records retained",
+    "recovery": "temporary DBs and duplicate exports are reconstructable from retained source/receipts;no sole original evidence removed"
+  },
+  "prior_cleanup_receipts": "older resource/readiness flags describe their collection time;not retrospectively edited",
+  "prior_validation": "15direct/29compat plus9+1 closeout checks passed;HEAD old failure and ASGI incomplete remain explicit",
+  "existing_and_parallel_edits": "untouched;A handles seven documents andGit"
+}

@@ -1,0 +1,508 @@
+{
+  "task": "6.GI",
+  "authorized": true,
+  "source_review_complete": true,
+  "b_plan_sha256": "a2683fd38d8a115bf487278bbd6d5d0fda1fed265b23bd64026af27f3ef99b80",
+  "publisher_sha256": "101e3cc5863f4fb4f931c64b91900c20191160e5b129f7c11480592596d45b4e",
+  "original_run_seal_sha256": "3ce8ec62b56df1659f576077d92316071e0decf8482bc23115210eef2a68d10c",
+  "targets": [
+    {
+      "instrument_id": "601688.SH",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/raw3/601688.SH/company_profile_common_core.v1/bp-work-ed54ed78341a8c5fbebb7c4c.json",
+      "raw_record_sha256": "b54bf0930aa5d505711c0535babb350d2b628a86957f63f0ec10c58e42849d84",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-source-audit-601688.SH.json",
+      "audit_sha256": "d85d6a8377a579c8177387f3ec322e90c41511a71fb1532b03bc449fedd93a6f",
+      "before_profile_sha256": "2f24b02b4481d798867963f52ee8cc2fce4bcb4202c0daaed0dbe1d8cf6f3da0",
+      "use_review": {
+        "report": {
+          "instrument_id": "601688.SH",
+          "report_id": "asset_4683ae38e9481bcf96f77a42dafab593",
+          "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+          "report_period": "2025-12-31",
+          "published_at": "2026-03-30T16:00:00+00:00",
+          "document_type": "annual_report"
+        },
+        "reviewer": "A independent original-PDF source review",
+        "reference": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-source-audit-601688.SH.json",
+        "reference_sha256": "d85d6a8377a579c8177387f3ec322e90c41511a71fb1532b03bc449fedd93a6f",
+        "decisions": [
+          {
+            "fact_id": "rev-fact-001",
+            "fact_sha256": "b7f2ef929755f62db590b39b4f2dfd487e23bc8d5b62b478ee678111b6049bd1",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0014"
+            ],
+            "reason": "原PDF52收入分析表财富管理行的当期金额/占比均相符；父SM-F02已保同一信息。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-fact-002",
+            "fact_sha256": "4da7225d3bb5744cabcdbae79c279bf0a22e51fa41e98b1b72b72f020b96536a",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0014"
+            ],
+            "reason": "原PDF52机构服务行的当期金额/占比均相符；父SM-F02已保同一信息。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-fact-003",
+            "fact_sha256": "83cd512c838d4eaef071e8b59d006f20dfd895fe0936471be46489d5391d3772",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0014"
+            ],
+            "reason": "原PDF52投资管理行的当期金额/占比均相符；父SM-F02已保同一信息。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-fact-004",
+            "fact_sha256": "b032f5ba00b303003fc550a95c50e08b8afe5331e9508803f680012d61406973",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0014"
+            ],
+            "reason": "原PDF52国际业务行的当期金额/占比均相符；父SM-F02已保同一信息。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-fact-005",
+            "fact_sha256": "b731a16e685fe99429c6ddf28ffa38118c30bd69def5c8c9a8d3d4d8095f472f",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0014"
+            ],
+            "reason": "原PDF52其他行的当期金额/占比均相符；父SM-F02已保，不将8.75%本身当收入机制。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-fact-006",
+            "fact_sha256": "09826e3c7f7b34216675cdd339885eabf5688539fdd9c2d2a2e104716d2b4b16",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0014"
+            ],
+            "reason": "原PDF52合计行明确有100.00%，合计金额与说明段同比6.83%均相符；父SM-F01/SM-F02已保。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-001",
+            "fact_sha256": "0fa087ece7a320ef2c30945de8784ac1f8c3bbb7cc873a1b884ea628e729d2f9",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "reason": "原PDF31集团四类业务及境内外客户有据；与父BS-F01实质重复。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-002",
+            "fact_sha256": "5c2aa9d5f21199b57ee43d3774fadb2dcac2c3a692eef2dd92b1b15aa5e553de",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "reason": "原PDF32财富管理渠道/服务及手续费佣金、利息驱动有据；父PS-F01/RM-F01已保。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-003",
+            "fact_sha256": "b8a59b8fa85ac196370a503ed80afc9383b0525b0a6315c66c56baa7641653e4",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "reason": "原PDF32机构服务以投行为牵引、机构销售为纽带的组织协同及业务构成有据；保有用解释。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-004",
+            "fact_sha256": "b41bc2d54b8372f4dba377d864cc72f9cc0d35ae8b0fc41944808ef48a78e8ec",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "reason": "原PDF32投资银行服务和承销保荐、财务顾问收费有据；父PS-F01/RM-F01已保。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-005",
+            "fact_sha256": "debea94d99a33f7fcdabcbaab5f4892a21cbb5224806a8e376cf3e3ec788e669",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "reason": "原PDF32主经纪商客户/托管及增值服务、相应三类收入驱动有据；保较具体业务说明。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-006",
+            "fact_sha256": "bd41e1a3e9fe94f3c195c95d8922923019efa2c3a1b4aedbf9d09300c87ca42e",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "reason": "原PDF33受托资金、客户资产管理及全资/非控股组织关系、管理费/投资收入有据；保受托角色解释。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-007",
+            "fact_sha256": "34193145d960041040b673f1b303f6ed6ee653abed5b07fa6ee1c42dc7e63ec9",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "reason": "原PDF33境外控股平台、运营主体和国际收入驱动有据；父BS-N01/PS-F02/RM-F02已保。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-008",
+            "fact_sha256": "fd9a4ad78a4b88be13087b8607a7ad5a92cbb771b1565305e8512e5e308da402",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0004",
+              "source-0012"
+            ],
+            "reason": "原PDF33/49香港业务主要由华泰金控（香港）经营及综合体系/跨境服务有据；主要由不等于唯一主体，原模型主体枚举限用保持。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-009",
+            "fact_sha256": "067b9da77245b8cf7395e2b13115816cb73477915f1375da8fda32eafc5800f4",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "reason": "原PDF33美国主体业务和NYSE IPO主承销商、Nasdaq有限承销资格有据；保公司特色。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-010",
+            "fact_sha256": "cb478762b7990460b2ac48a900bf27d46a0c6c595361b9508701ff35ef67925d",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "reason": "原PDF33新加坡资本市场服务牌照、豁免财顾及交易/企业融资有据；保地域经营资格解释。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-011",
+            "fact_sha256": "9dd019a9b56983d24d692ab800e18f0337a5013565f4b32922365233d286fa39",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0016"
+            ],
+            "reason": "原PDF338分部报告明确五分部、资源配置/评价及利润总额指标；不是凭业务名称推断分部。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-012",
+            "fact_sha256": "588a156972d584d17194b198d780bf9d45838b1f7a28223ab56684c2e932f2d6",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0016"
+            ],
+            "reason": "原PDF338财富管理代理/销售/配置/融资及质押回购服务有据；父PS-F01/RM-F01已实质保。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-013",
+            "fact_sha256": "684e35f584e714912126b27562fbafb89bf090b55560d4deb063ea817b4c219c",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0016"
+            ],
+            "reason": "原PDF338机构服务的投行/研究销售/权益固定收益OTC交易有据；父PS-F01已保。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-014",
+            "fact_sha256": "324048ef91100387b4a4460011350e104e548667ef597ec49bdc436ffabde906",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0016"
+            ],
+            "reason": "原PDF338投资管理分部明确包括私募股权、另类投资及商品交易与套利；不全部归为受托管理资产。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-015",
+            "fact_sha256": "39a2f256e688e6b656812e08af82b9ff5a856cf879e72dfd43a169b1066e7402",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0016"
+            ],
+            "reason": "原PDF338国际分部境外子公司海外业务有据；父BS-N01/PS-F02已保。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-016",
+            "fact_sha256": "7c33d41cd2d3dbb2ea47efacbd74a9e63fc59196b98491863d4750265bd417f3",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0016"
+            ],
+            "reason": "原PDF338其他分部定义明确总部运营、利息收入、母公司参股联营权益，同时列利息支出及中后台成本费用；后两者是成本而非收入。已足答其他分部角色。",
+            "limitation": "分部定义的收入/费用角色与收入分析表其他类别金额的列示基础不同，不能据此把各项等同313545.71万元；利息支出和中后台成本不是收入。"
+          },
+          {
+            "fact_id": "rev-narr-017",
+            "fact_sha256": "f4f9e0eb7604003f1fbae97279a526808ce75d9df449b42ff679000d3d920915",
+            "disposition": "duplicate",
+            "evidence_ids": [
+              "source-0014"
+            ],
+            "reason": "原PDF52分类和四类增长/可比基数解释有据；父SM-F02/OD-F01/OD-F02/MC-F04已保。",
+            "limitation": null
+          }
+        ],
+        "gap_decisions": [
+          {
+            "parent_report": {
+              "instrument_id": "601688.SH",
+              "report_id": "asset_4683ae38e9481bcf96f77a42dafab593",
+              "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+              "report_period": "2025-12-31",
+              "published_at": "2026-03-30T16:00:00+00:00",
+              "document_type": "annual_report"
+            },
+            "parent_work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+            "parent_workpaper_sha256": "44482c0cd75df5ec8d4e44fceed5857e751778c5d7abc0395801d968eeabb573",
+            "parent_gap_sha256": "896e5ad3fb92b6e03e614fdb7972f7fb06e9f191f8e522112462dbabdb0b4dee",
+            "status": "resolved",
+            "supporting_fact_ids": [
+              "rev-narr-016"
+            ],
+            "reason": "原文其他分部定义已说明总部利息/参股联营权益与相关成本；不要求明细金额或把成本写为收入。",
+            "remaining_questions": []
+          }
+        ]
+      }
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/raw3/000750.SZ/company_profile_common_core.v1/bp-work-01d7230c93f3fefe84940a99.json",
+      "raw_record_sha256": "8f357ec8718632ba8ca4d847b880d188cbc0fc340e2cfb355173c0cf16716ff2",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-source-audit-000750.SZ.json",
+      "audit_sha256": "263308f8caaff605352870827814ebfa8fdf81cf5be7128b71a49676cad852b5",
+      "before_profile_sha256": "33b94329a57d9f2ee526909565dcdf59c524fd3e375058cd13d9d56d54384aaa",
+      "use_review": {
+        "report": {
+          "instrument_id": "000750.SZ",
+          "report_id": "asset_0b80e676aff448e49e47cc497e986e46",
+          "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+          "report_period": "2025-12-31",
+          "published_at": "2026-03-27T16:00:00+00:00",
+          "document_type": "annual_report"
+        },
+        "reviewer": "A independent original-PDF source review",
+        "reference": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-source-audit-000750.SZ.json",
+        "reference_sha256": "263308f8caaff605352870827814ebfa8fdf81cf5be7128b71a49676cad852b5",
+        "decisions": [
+          {
+            "fact_id": "rev-credit-margin-interest-2025",
+            "fact_sha256": "2caf27b6179b8fd4112aa8dfb1948914900e0808360dcadb10a8ee93a1b44739",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "reason": "原PDF250利息收入附注融资融券利息596104589.09元相符；是毛利息收入子项，不是公司净额。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-credit-pledge-interest-2025",
+            "fact_sha256": "014c670bf04748ecc4d2340f394c261b9e63857997d8a2ecd9e6312004905cef",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "reason": "原PDF250股票质押回购利息33614424.27元，属于买入返售金融资产利息43439777.27元中的子项；不重复相加。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-credit-scale-2025",
+            "fact_sha256": "c33894a95c1eec69303a58c89147850948568f1fac7f5ae33c442d59b1bee9f6",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "reason": "原PDF47明确年末融资融券规模115.85亿元、维持担保比例约259.01%；保约，不替换成监管比率。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-credit-model",
+            "fact_sha256": "734579b9991a75fd8935669ab1a136b7c768f2957f23a9fef9b6100fff1969f6",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0003",
+              "source-0007"
+            ],
+            "reason": "原PDF47信用业务经营与250融资融券利息科目联合支持以客户信用融资形成利息收入，已实质回答信用融资收入问题。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-credit-note",
+            "fact_sha256": "8a6ce1650ef9c1631b0b033a645cdde8b47db1f1356ea62135e8dfc462cc0307",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0007"
+            ],
+            "reason": "原PDF250利息净收入附注列融资融券、股票质押回购毛利息科目；不把毛额科目当公司净利息收入。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-research-service",
+            "fact_sha256": "4e4ad0bf2ad09e4482a591f6c7e7f6a013c6211a68294876df7d940636896b41",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "reason": "原PDF31一站式研究服务和致力于成为一流市场化智库均有据；初稿把目标写为已实现，真实模型修订及自身终核已恢复限定。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-research-commission",
+            "fact_sha256": "c64674e6ac64ad0cd72a68844859623e4732c044adeecc476980802cc2e1c923",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "reason": "原PDF61公司研究经营业绩明确公募佣金分仓/公募佣金收入及保险机构突破，已实质回答研究如何赚钱；不套用任意咨询费科目。",
+            "limitation": null
+          },
+          {
+            "fact_id": "rev-narr-research-clients",
+            "fact_sha256": "0c99a5a2a6ddb66e480913ea1966cca27afa66e7f6660f8aa0fae84909560fa2",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "reason": "原PDF60为券商研究业务市场环境，保险资管/私募/QFII是行业增长点；最终文本已恢复行业范围，不能当本公司实有客户，unclear及原限定保留。",
+            "limitation": null
+          }
+        ],
+        "gap_decisions": [
+          {
+            "parent_report": {
+              "instrument_id": "000750.SZ",
+              "report_id": "asset_0b80e676aff448e49e47cc497e986e46",
+              "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+              "report_period": "2025-12-31",
+              "published_at": "2026-03-27T16:00:00+00:00",
+              "document_type": "annual_report"
+            },
+            "parent_work_id": "bp-work-ea210c518cc31f445e5faaf6",
+            "parent_workpaper_sha256": "47f56dd0b36bc068c90bf14109bdb178547975aab09b46dd4959ec20674d7f5d",
+            "parent_gap_sha256": "c3962a59792f840aea31f884f702c144269410351981b628e6c60d00d2d47605",
+            "status": "resolved",
+            "supporting_fact_ids": [
+              "rev-narr-credit-model",
+              "rev-narr-research-commission"
+            ],
+            "reason": "客户融资融券信用服务与利息收入已获经营正文及利息附注支持。；公司研究业务通过公募佣金分仓取得收入，非只有服务名称或行业背景。",
+            "remaining_questions": []
+          }
+        ]
+      }
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "raw_record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/raw3/000058.SZ/company_profile_common_core.v1/bp-work-6468f7806c17bb5833c958f1.json",
+      "raw_record_sha256": "d1eaa34f43c0d2cc12bb3f979a15d131ab82026e69a029d85fa978ec0ff3cde6",
+      "audit_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-source-audit-000058.SZ.json",
+      "audit_sha256": "ce84f1919d3248cf6356d3f12eba7b83444744f815edc29ad02ab5176ff441e8",
+      "before_profile_sha256": "9ffddfb3972217204772269fce89cb787ff429ad80e3c547ebeb5a26f5c8225d",
+      "use_review": {
+        "report": {
+          "instrument_id": "000058.SZ",
+          "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+          "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+          "report_period": "2025-12-31",
+          "published_at": "2026-03-26T16:00:00+00:00",
+          "document_type": "annual_report"
+        },
+        "reviewer": "A independent original-PDF source review",
+        "reference": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-source-audit-000058.SZ.json",
+        "reference_sha256": "ce84f1919d3248cf6356d3f12eba7b83444744f815edc29ad02ab5176ff441e8",
+        "decisions": [
+          {
+            "fact_id": "F-REV-001",
+            "fact_sha256": "113e6500c5b96ae6b9aea5de4c4c90dcfd3009ffa8d8f7039167c0160555d828",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0004",
+              "source-0005"
+            ],
+            "reason": "原PDF174—175与客户合同收入按商品服务类型分解，新能源当期收入72476286.11、成本61359433.15元相符；合同表范围不含租赁，不能当公司总收入或电站单项收入。",
+            "limitation": null
+          },
+          {
+            "fact_id": "F-REV-002",
+            "fact_sha256": "f80108e831416e924b0bd04f2efd2b2f737bee8299851f9dc90c7affcfd63046",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0004",
+              "source-0005"
+            ],
+            "reason": "同表上年同期列2024年新能源收入113558281.42、成本96589677.13元相符；前期期间不能当2025当期。",
+            "limitation": null
+          },
+          {
+            "fact_id": "N-REV-001",
+            "fact_sha256": "ce8167895d5837f1130544752f079aea787cbf5ada99cb8b7d3420ead4d54b3d",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "reason": "原PDF130光伏产品收入明确客户签收、收款/权利及经济利益条件和时点义务；原模型只限用主体枚举，叙述保持。",
+            "limitation": null
+          },
+          {
+            "fact_id": "N-REV-002",
+            "fact_sha256": "deb38c0b1ea0631206fc613e74f750580322cda6f3bbab74f2939267612873b6",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "reason": "原PDF130光伏电站电费收入项明确合同能源管理，认可节能效益或实际用电等能源费用，按月确认；足答电站/合同能源管理变现。原主体枚举限用不妨碍有据机制。",
+            "limitation": null
+          },
+          {
+            "fact_id": "N-REV-003",
+            "fact_sha256": "9919ecff51e8e9c4e4cab7adcb0fa09a74defdf29217d104bc54539bd8266a48",
+            "disposition": "source_checked",
+            "evidence_ids": [
+              "source-0002",
+              "source-0003"
+            ],
+            "reason": "原PDF130—131建设工程按时段履约进度/产出法及无法测定时可补偿成本确认条件相符；保原主体枚举限制，不据常识扩展工程模式。",
+            "limitation": null
+          }
+        ],
+        "gap_decisions": [
+          {
+            "parent_report": {
+              "instrument_id": "000058.SZ",
+              "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+              "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+              "report_period": "2025-12-31",
+              "published_at": "2026-03-26T16:00:00+00:00",
+              "document_type": "annual_report"
+            },
+            "parent_work_id": "bp-work-8a09ce7a58df50b8215740f2",
+            "parent_workpaper_sha256": "c61e8b74622b1d4edd788c13666774cbcfb85fb76c07eb6622e87b4540c6cca0",
+            "parent_gap_sha256": "e2b076d12edd44a3236463513ad634ae2b430bb766096237125a5375287ed893",
+            "status": "resolved",
+            "supporting_fact_ids": [
+              "N-REV-002"
+            ],
+            "reason": "电站合同能源管理以认可的节能效益或实际能源费用按月确认，不再只有产品销售/工程。",
+            "remaining_questions": []
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "task": "6.GI",
+  "status": "independent_source_and_question_scope_frozen_before_new_model_send",
+  "approval_reference": "2026-12-01 user: 同意你的建议，授权实施, approving three-stock gap-directed enrich and incremental API delivery",
+  "kind": "explicit_research_enrichment_not_unseen_or_first_read_acceptance",
+  "model_input_allowed": false,
+  "api_baseline_path": "a-api-baseline.json",
+  "api_baseline_note": "Contains full API gap text for local exact binding only; some text contains independent A findings. Model receives neutral questions in the task card, not these findings as answers/evidence.",
+  "question_groups": 3,
+  "independently_judged_question_parts": 4,
+  "sources": {
+    "601688.SH": {
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-601688.SH.json",
+      "reference_sha256": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79",
+      "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "source_basis": "Same-hash original PDF source already independently read in GF/GH; segment definition338, investment-management47 and composition52 distinguish other operating role from a bare amount. These coordinates are A evidence, never selection rules."
+    },
+    "000750.SZ": {
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000750.SZ.json",
+      "reference_sha256": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849",
+      "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "source_basis": "Original PDF research61 explicitly records public-fund commission allocation/income; interest note250 distinguishes credit-financing interest, other interest and income/expense/net amounts. Regulator ratios23 are parent-only; no need to re-extract these optional ratios for this question."
+    },
+    "000058.SZ": {
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000058.SZ.json",
+      "reference_sha256": "fc2dd405ee7938c92013e739650e02f5345072ab543f9dd38a5450011082ca2b",
+      "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "source_basis": "Original PDF operating overview10/11 and revenue-specific method130; electricity/contract-energy monthly recognition differs from photovoltaic product sale and EPC construction. Exact tariff/amount need not be acquired."
+    }
+  },
+  "fixed_parts": [
+    {"id": "H-other", "stock": "601688.SH", "question": "其他业务/分部如何产生收入及其主体范围", "baseline": "not_acquired", "sufficient_source_answer": "Faithful source-backed explanation of headquarters/funding interest and the relevant associate-equity earning role in other, with qualifications; do not equate an other amount with a mechanism or invent cash dividends/amounts."},
+    {"id": "G-credit", "stock": "000750.SZ", "question": "信用融资业务如何产生收入", "baseline": "not_acquired", "sufficient_source_answer": "Credit financing earns disclosed financing interest; retain credit type and distinguish gross interest and net company interest; quantitative detail optional."},
+    {"id": "G-research", "stock": "000750.SZ", "question": "研究业务如何产生收入", "baseline": "source_present_not_retained", "sufficient_source_answer": "Research-related public-fund commission allocation/income is substantively described from the source; not only a research service name or absence from a four-row table; not equated without evidence to every investment-consulting fee."},
+    {"id": "S-station", "stock": "000058.SZ", "question": "电站运营/合同能源管理如何产生收入", "baseline": "not_acquired", "sufficient_source_answer": "Electricity/contract-energy revenue is substantively explained with source qualifications; monthly recognition from agreed energy saving benefits or actual energy usage fees where supplied; not merely panel sales/EPC/projects."}
+  ],
+  "acceptance": [
+    "Each actual new/changed assertion and metric is independently checked against selected source/PDF; statement/subject/period/qualifier/citation/amount errors are local.",
+    "Judge four parts and three question groups separately. G-credit alone cannot resolve a parent gap asking both credit and research mechanisms.",
+    "Show raw-model extraction, automatic review and A-protected research result separately. Incomplete reviews and unverified repair candidates never count as completed automatic results.",
+    "Only exact parent-gap declarations with supported current supplemental facts can become resolved; partial keeps remaining scope, unrelated same-element gaps and prior restrictions stay.",
+    "All original552 current research files and previous GF/GH materials remain unchanged; new history is appended by original writer only. No historical score or first-read/unseen claim is recalculated.",
+    "Do not require optional figures, suppliers, features or accounting tail details to be complete. Useful source-backed findings may remain under existing elements or company features."
+  ],
+  "navigation_diagnostic_already_read_only_checked": "Level4 children exist for Huatai segment accounting definition and Sege electricity revenue; their readable level1/3 parents were also available before. Guohai interest note is level3 and already visible. Depth exposure alone is not proof that these exact omissions are solved.",
+  "new_model_calls_before_this_source_freeze": 0
+}

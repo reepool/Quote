@@ -1,0 +1,123 @@
+{
+  "task": "6.GI",
+  "state": "actual_API_current_gap_baseline_frozen",
+  "http_status": 200,
+  "stocks": [
+    "601688.SH",
+    "000750.SZ",
+    "000058.SZ"
+  ],
+  "companies": [
+    {
+      "instrument_id": "601688.SH",
+      "current_profile_sha256": "2f24b02b4481d798867963f52ee8cc2fce4bcb4202c0daaed0dbe1d8cf6f3da0",
+      "base_work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+      "base_workpaper_sha256": "44482c0cd75df5ec8d4e44fceed5857e751778c5d7abc0395801d968eeabb573",
+      "report": {
+        "instrument_id": "601688.SH",
+        "report_id": "asset_4683ae38e9481bcf96f77a42dafab593",
+        "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-30T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "target_gap": {
+        "reading_work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+        "active": true,
+        "element": "revenue_model",
+        "fact_id": "RM-N01",
+        "status": "unclear",
+        "reasons": [
+          "未获取成功：其他分部的总部资金利息及参股联营权益赚钱角色。当前仅保四主要业务和其他金额；建议按本报告目录精读投资管理/分部业务定义相关子节，不据此称所有主要角色已完整。"
+        ],
+        "review_basis": "independent_source_check",
+        "evidence_ids": [
+          "source-0003",
+          "source-0005",
+          "source-0006"
+        ],
+        "supplemental_reading_work_ids": [],
+        "follow_up_state": "no_supplement_yet"
+      },
+      "target_gap_sha256": "c2f9aeb4da6cd30a692b93fb8ffd55d9ad44b517753215b23731aa3d2d88f386",
+      "fact_id": "RM-N01",
+      "existing_visible_facts": 26,
+      "existing_visible_metrics": 51
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "current_profile_sha256": "33b94329a57d9f2ee526909565dcdf59c524fd3e375058cd13d9d56d54384aaa",
+      "base_work_id": "bp-work-ea210c518cc31f445e5faaf6",
+      "base_workpaper_sha256": "47f56dd0b36bc068c90bf14109bdb178547975aab09b46dd4959ec20674d7f5d",
+      "report": {
+        "instrument_id": "000750.SZ",
+        "report_id": "asset_0b80e676aff448e49e47cc497e986e46",
+        "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-27T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "target_gap": {
+        "reading_work_id": "bp-work-ea210c518cc31f445e5faaf6",
+        "active": true,
+        "element": "revenue_model",
+        "fact_id": "rm-n1",
+        "status": "unclear",
+        "reasons": [
+          "未获取成功：信用融资利息和研究公募佣金/分仓的收入机制。研究佣金原文已读但未保留，信用利息附注未读；建议优先核已读研究段，再按目录定向补读利息收入子节。原复核incomplete，不冒称完整自动审核。"
+        ],
+        "review_basis": "independent_source_check",
+        "evidence_ids": [
+          "source-0008",
+          "source-0010"
+        ],
+        "supplemental_reading_work_ids": [],
+        "follow_up_state": "no_supplement_yet"
+      },
+      "target_gap_sha256": "77a4ab5627710ec06f5a5b3bc57b7af3ed4f0d26283dd51e47ccac1daa39d22b",
+      "fact_id": "rm-n1",
+      "existing_visible_facts": 16,
+      "existing_visible_metrics": 26
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "current_profile_sha256": "9ffddfb3972217204772269fce89cb787ff429ad80e3c547ebeb5a26f5c8225d",
+      "base_work_id": "bp-work-8a09ce7a58df50b8215740f2",
+      "base_workpaper_sha256": "c61e8b74622b1d4edd788c13666774cbcfb85fb76c07eb6622e87b4540c6cca0",
+      "report": {
+        "instrument_id": "000058.SZ",
+        "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-26T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "target_gap": {
+        "reading_work_id": "bp-work-8a09ce7a58df50b8215740f2",
+        "active": true,
+        "element": "revenue_model",
+        "fact_id": "N014",
+        "status": "unclear",
+        "reasons": [
+          "本次只保新能源项目/EPC/组件等已获取机制，电站售电/合同能源运营收入方式未获取；建议按报告目录定向补读收入确认子节。"
+        ],
+        "review_basis": "independent_source_check",
+        "evidence_ids": [
+          "source-0001",
+          "source-0011"
+        ],
+        "supplemental_reading_work_ids": [],
+        "follow_up_state": "no_supplement_yet"
+      },
+      "target_gap_sha256": "aa05fc4351e9538ab9d19c44cd4f2b4276e7b00dae0c12d569f46fe3cb5cf57f",
+      "fact_id": "N014",
+      "existing_visible_facts": 37,
+      "existing_visible_metrics": 33
+    }
+  ],
+  "full_current_profiles_equal_GH_safe_publication": true,
+  "model_calls": 0,
+  "tasks_submitted": 0,
+  "model_input_allowed": false,
+  "reason": "Gap text contains independent human findings; send research questions only, never these answers as source."
+}

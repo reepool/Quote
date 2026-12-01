@@ -1,0 +1,335 @@
+{
+  "task": "6.GI",
+  "instrument_id": "000058.SZ",
+  "reviewer": "A independent original-PDF review, 2026-12-01",
+  "method": "A read the original PDF and exact evidence, checking full meaning, subject, period, qualifiers, columns and amounts. Script only binds those judgments to existing objects.",
+  "report": {
+    "instrument_id": "000058.SZ",
+    "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+    "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+    "report_period": "2025-12-31",
+    "published_at": "2026-03-26T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "raw_record_sha256": "d1eaa34f43c0d2cc12bb3f979a15d131ab82026e69a029d85fa978ec0ff3cde6",
+  "source_reference": {
+    "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000058.SZ.json",
+    "reference_sha256": "fc2dd405ee7938c92013e739650e02f5345072ab543f9dd38a5450011082ca2b",
+    "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+    "source_basis": "Original PDF operating overview10/11 and revenue-specific method130; electricity/contract-energy monthly recognition differs from photovoltaic product sale and EPC construction. Exact tariff/amount need not be acquired."
+  },
+  "source_pdf_sha256": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+  "independent_reference_input_to_models": false,
+  "source_freeze_sha256": "57e9533a404ae2a1641ab85db29e625e3b403c8b115129869f83a223c8b87736",
+  "source_basis": "Same-hash previously read reference plus actual selected original-PDF pages read in this card; not model self-evaluation.",
+  "original_pages_read_this_card": [
+    174,
+    175
+  ],
+  "prior_same_hash_original_reading_reused": [
+    130,
+    131
+  ],
+  "assessed_final_fact_instances": 5,
+  "assessed_metric_instances": 4,
+  "source_supported_final_instances": 5,
+  "duplicate_display_instances": 0,
+  "new_economic_discoveries_equal_fact_count": false,
+  "question_parts": [
+    {
+      "part": "S-station",
+      "status": "resolved",
+      "supporting_fact_ids": [
+        "N-REV-002"
+      ],
+      "source_pages": [
+        130
+      ],
+      "reason": "电站合同能源管理以认可的节能效益或实际能源费用按月确认，不再只有产品销售/工程。"
+    }
+  ],
+  "fact_judgments": [
+    {
+      "fact_id": "F-REV-001",
+      "fact_sha256": "113e6500c5b96ae6b9aea5de4c4c90dcfd3009ffa8d8f7039167c0160555d828",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0004",
+        "source-0005"
+      ],
+      "reason": "原PDF174—175与客户合同收入按商品服务类型分解，新能源当期收入72476286.11、成本61359433.15元相符；合同表范围不含租赁，不能当公司总收入或电站单项收入。",
+      "source_verdict": "supported",
+      "final_text": "在“与客户之间的合同产生的收入按商品或服务类型分解”中，新能源行本期收入为72,476,286.11元、成本为61,359,433.15元。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0004",
+          "section_path": [
+            "第八节 财务报告",
+            "资产组或资产组组合情况",
+            "(二) 合并利润表项目注释",
+            "1. 营业收入/营业成本"
+          ],
+          "spans": [
+            {
+              "page": 174,
+              "start": 1818,
+              "end": 2773,
+              "quote_sha256": "934b34e58cc9577f7d1786f0d686a4e6e0e9b388321ddafb777b8ef83cf67414"
+            }
+          ]
+        },
+        {
+          "evidence_id": "source-0005",
+          "section_path": [
+            "第八节 财务报告",
+            "资产组或资产组组合情况",
+            "(二) 合并利润表项目注释",
+            "1. 营业收入/营业成本"
+          ],
+          "spans": [
+            {
+              "page": 175,
+              "start": 0,
+              "end": 3557,
+              "quote_sha256": "547a2caf5c5bc62ad47ed83a65c7244cf6b917d46a4d1aa5c9b98ffca9f0c8f2"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "index": 0,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "新能源收入（与客户之间的合同产生的收入按商品或服务类型分解，本期数）",
+            "raw_value": "72,476,286.11",
+            "value": "72476286.11",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "与客户之间的合同产生的收入按商品或服务类型分解；本期数",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "index": 1,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "新能源成本（与客户之间的合同产生的收入按商品或服务类型分解，本期数）",
+            "raw_value": "61,359,433.15",
+            "value": "61359433.15",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "comparison_basis": "与客户之间的合同产生的收入按商品或服务类型分解；本期数",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "fact_id": "F-REV-002",
+      "fact_sha256": "f80108e831416e924b0bd04f2efd2b2f737bee8299851f9dc90c7affcfd63046",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0004",
+        "source-0005"
+      ],
+      "reason": "同表上年同期列2024年新能源收入113558281.42、成本96589677.13元相符；前期期间不能当2025当期。",
+      "source_verdict": "supported",
+      "final_text": "在“与客户之间的合同产生的收入按商品或服务类型分解”中，新能源行上年同期收入为113,558,281.42元、成本为96,589,677.13元。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0004",
+          "section_path": [
+            "第八节 财务报告",
+            "资产组或资产组组合情况",
+            "(二) 合并利润表项目注释",
+            "1. 营业收入/营业成本"
+          ],
+          "spans": [
+            {
+              "page": 174,
+              "start": 1818,
+              "end": 2773,
+              "quote_sha256": "934b34e58cc9577f7d1786f0d686a4e6e0e9b388321ddafb777b8ef83cf67414"
+            }
+          ]
+        },
+        {
+          "evidence_id": "source-0005",
+          "section_path": [
+            "第八节 财务报告",
+            "资产组或资产组组合情况",
+            "(二) 合并利润表项目注释",
+            "1. 营业收入/营业成本"
+          ],
+          "spans": [
+            {
+              "page": 175,
+              "start": 0,
+              "end": 3557,
+              "quote_sha256": "547a2caf5c5bc62ad47ed83a65c7244cf6b917d46a4d1aa5c9b98ffca9f0c8f2"
+            }
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "index": 0,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "新能源收入（与客户之间的合同产生的收入按商品或服务类型分解，上年同期数）",
+            "raw_value": "113,558,281.42",
+            "value": "113558281.42",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "business_segment",
+            "period": "2024年度",
+            "comparison_basis": "与客户之间的合同产生的收入按商品或服务类型分解；上年同期数",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        },
+        {
+          "index": 1,
+          "source_verdict": "supported_with_original_qualifiers",
+          "metric": {
+            "name": "新能源成本（与客户之间的合同产生的收入按商品或服务类型分解，上年同期数）",
+            "raw_value": "96,589,677.13",
+            "value": "96589677.13",
+            "unit": "元",
+            "source_unit": "元",
+            "currency": "CNY",
+            "subject_scope": "business_segment",
+            "period": "2024年度",
+            "comparison_basis": "与客户之间的合同产生的收入按商品或服务类型分解；上年同期数",
+            "qualifier": "exact",
+            "uncertainty_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "fact_id": "N-REV-001",
+      "fact_sha256": "ce8167895d5837f1130544752f079aea787cbf5ada99cb8b7d3420ead4d54b3d",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "reason": "原PDF130光伏产品收入明确客户签收、收款/权利及经济利益条件和时点义务；原模型只限用主体枚举，叙述保持。",
+      "source_verdict": "supported",
+      "final_text": "光伏产品销售收入属于在某一时点履行的履约义务，在客户签收、已收取价款或取得收款权利且相关的经济利益很可能流入时确认收入。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0002",
+          "section_path": [
+            "第八节 财务报告",
+            "五、重要会计政策及会计估计",
+            "(二十八) 收入",
+            "3. 收入确认的具体方法"
+          ],
+          "spans": [
+            {
+              "page": 130,
+              "start": 450,
+              "end": 992,
+              "quote_sha256": "4b560cef5791326ea3c1e5bde7c7e18b3622e9f27e77e3242ca2d2f11095d641"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "N-REV-002",
+      "fact_sha256": "deb38c0b1ea0631206fc613e74f750580322cda6f3bbab74f2939267612873b6",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "reason": "原PDF130光伏电站电费收入项明确合同能源管理，认可节能效益或实际用电等能源费用，按月确认；足答电站/合同能源管理变现。原主体枚举限用不妨碍有据机制。",
+      "source_verdict": "supported",
+      "final_text": "光伏电站电费收入对应公司提供的合同能源管理服务，属于在某一时点履行的履约义务；公司按照经双方认可的节能效益或客户实际使用的用电等能源费用按月确认收入。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0002",
+          "section_path": [
+            "第八节 财务报告",
+            "五、重要会计政策及会计估计",
+            "(二十八) 收入",
+            "3. 收入确认的具体方法"
+          ],
+          "spans": [
+            {
+              "page": 130,
+              "start": 450,
+              "end": 992,
+              "quote_sha256": "4b560cef5791326ea3c1e5bde7c7e18b3622e9f27e77e3242ca2d2f11095d641"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "fact_id": "N-REV-003",
+      "fact_sha256": "9919ecff51e8e9c4e4cab7adcb0fa09a74defdf29217d104bc54539bd8266a48",
+      "disposition": "source_checked",
+      "evidence_ids": [
+        "source-0002",
+        "source-0003"
+      ],
+      "reason": "原PDF130—131建设工程按时段履约进度/产出法及无法测定时可补偿成本确认条件相符；保原主体枚举限制，不据常识扩展工程模式。",
+      "source_verdict": "supported",
+      "final_text": "建设工程服务收入作为在某一时段内履行的履约义务，按履约进度确认收入；公司按产出法确定履约进度；履约进度不能合理确定时，若已经发生的成本预计能够得到补偿，按已经发生的成本金额确认收入，直到履约进度能够合理确定为止。",
+      "source_locations": [
+        {
+          "evidence_id": "source-0002",
+          "section_path": [
+            "第八节 财务报告",
+            "五、重要会计政策及会计估计",
+            "(二十八) 收入",
+            "3. 收入确认的具体方法"
+          ],
+          "spans": [
+            {
+              "page": 130,
+              "start": 450,
+              "end": 992,
+              "quote_sha256": "4b560cef5791326ea3c1e5bde7c7e18b3622e9f27e77e3242ca2d2f11095d641"
+            }
+          ]
+        },
+        {
+          "evidence_id": "source-0003",
+          "section_path": [
+            "第八节 财务报告",
+            "五、重要会计政策及会计估计",
+            "(二十八) 收入",
+            "3. 收入确认的具体方法"
+          ],
+          "spans": [
+            {
+              "page": 131,
+              "start": 0,
+              "end": 515,
+              "quote_sha256": "db7cd97f58890e0c9478ab43b1a12f2431796e2dba5a932202493e71f4ac4360"
+            }
+          ]
+        }
+      ],
+      "metrics": []
+    }
+  ],
+  "model_limits_preserved": true,
+  "historical_scores_recomputed": false,
+  "limitation": "Explicit-question enrichment on three seen reports. It does not measure unseen automatic first-read recall, all-market quality or completeness; optional figures and supplier details may remain absent."
+}

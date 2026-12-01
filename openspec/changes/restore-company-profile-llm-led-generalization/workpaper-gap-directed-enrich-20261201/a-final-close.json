@@ -1,0 +1,119 @@
+{
+  "task": "6.GI",
+  "state": "research_increment_complete_actual_service_loading_pending",
+  "main_head_before_this_task": "1d1fda49",
+  "independent_source_review": {
+    "final_fact_instances": 36,
+    "metric_instances": 22,
+    "question_parts_resolved": 4,
+    "groups_resolved": 3
+  },
+  "publication": {
+    "main_writes": 3,
+    "new_visible_facts": 22,
+    "new_visible_metric_instances": 9,
+    "current_three_visible_facts": 101,
+    "current_three_visible_metrics": 119,
+    "query_export_fresh_equal": true,
+    "exact_target_gaps_resolved": 3,
+    "unrelated_gaps_and_parent_restrictions_unchanged": true
+  },
+  "protection": {
+    "old_research_files_unchanged": 552,
+    "original_artifacts_unchanged": 504,
+    "original_GI_sealed_files_unchanged": 44,
+    "new_safe_records_exact": true
+  },
+  "review": {
+    "blocking": 0,
+    "unrelated_HEAD_query_ID_failure_unchanged": true,
+    "direct_checks_passed": 15,
+    "compatibility_checks_passed": 29,
+    "additional_closeout_checks_passed": 10,
+    "ASGI_incomplete_not_counted": true,
+    "openspec_strict": "passed",
+    "task_diff_check": "passed"
+  },
+  "deployed_API": {
+    "task": "6.GI",
+    "state": "service_projection_not_current",
+    "model_calls": 0,
+    "tasks_submitted": 0,
+    "service_identity": "MainPID=2423500\nExecMainStartTimestamp=Tue 2026-12-01 10:09:07 HKT",
+    "service_identity_error": null,
+    "expected_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-safe-api3.json",
+    "details": [
+      {
+        "instrument_id": "601688.SH",
+        "status": 200,
+        "full_projection_equal": false,
+        "actual_sha256": "2f24b02b4481d798867963f52ee8cc2fce4bcb4202c0daaed0dbe1d8cf6f3da0",
+        "expected_sha256": "d261cbb2587442dc4bce1595cc033ee84b92fab252191c81472a49e46bfb8789",
+        "actual_latest_reading_work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+        "expected_latest_reading_work_id": "bp-work-0edac135cd834d84892597f5",
+        "exact_target_gap_resolved": false
+      },
+      {
+        "instrument_id": "000750.SZ",
+        "status": 200,
+        "full_projection_equal": false,
+        "actual_sha256": "33b94329a57d9f2ee526909565dcdf59c524fd3e375058cd13d9d56d54384aaa",
+        "expected_sha256": "04695c82fd3671ddb264f7a0e48e296661fcf016f8a9c9034d8f63cf12554de5",
+        "actual_latest_reading_work_id": "bp-work-ea210c518cc31f445e5faaf6",
+        "expected_latest_reading_work_id": "bp-work-d84abe1cd513b9f564e6da31",
+        "exact_target_gap_resolved": false
+      },
+      {
+        "instrument_id": "000058.SZ",
+        "status": 200,
+        "full_projection_equal": false,
+        "actual_sha256": "9ffddfb3972217204772269fce89cb787ff429ad80e3c547ebeb5a26f5c8225d",
+        "expected_sha256": "91eda30a2e925a2d2bdcff756fb76b26954d5e38d25fb330a4957cdf3bfaa921",
+        "actual_latest_reading_work_id": "bp-work-8a09ce7a58df50b8215740f2",
+        "expected_latest_reading_work_id": "bp-work-5ef1f78ffd36fe6655281e7c",
+        "exact_target_gap_resolved": false
+      }
+    ],
+    "batch_status": 200,
+    "batch_missing_instrument_ids": [],
+    "batch_full_profiles_equal": false,
+    "catalog_companies": 99
+  },
+  "sole_remaining_work": "Reload quote-system, then run a-verify-http.py --result <new a-http-result.json>. No model, task resubmission or publication is required.",
+  "cleanup": {
+    "B_files_removed": 347,
+    "B_logical_bytes_removed": 63669034,
+    "A_private_root": "/home/python/Quote/data/QuoteBak/company-profile-6gi-a-4ho4pIHx",
+    "A_files_removed": 10,
+    "A_logical_bytes_removed": 3195446,
+    "A_explicit_compile_cache_removed": {"files": 2, "logical_bytes": 26800, "reason": "py_compile writes despite dontwritebytecode; both task-owned pyc files and empty cache directory removed before staging"},
+    "A_state": "removed after exact isolated staging;only task-owned baseline/status/helpers;no runtime/SQL handles",
+    "retained": "officialPDF and valid caches, protected history, sole source/real-call evidence and approved JSON/human delivery"
+  },
+  "git": {
+    "seven_shared_documents_own_delta_verified": [
+      "docs/development/company_profile_acceptance_program.md",
+      "docs/development/company_profile_delivery_plan.md",
+      "docs/development/company_profile_product_and_industry_semantic_requirements.md",
+      "openspec/changes/restore-company-profile-llm-led-generalization/design.md",
+      "openspec/changes/restore-company-profile-llm-led-generalization/proposal.md",
+      "openspec/changes/restore-company-profile-llm-led-generalization/review-submission.md",
+      "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md"
+    ],
+    "preexisting_changes_preserved": true,
+    "remaining_action": "ordinary commit and push; outcome reported with actual commit hash in final response"
+  },
+  "additional_model_calls": 0,
+  "human_delivery_formatting": {
+    "path": "b-annual-profiles.md",
+    "original_renderer_sha256": "4201f0faac34c3d1a20fecdcdefb684f51271de5f027f5d4fe9f47b5dd8b2ec0",
+    "current_sha256": "0f889e16b6fc53757b7635f640fa865c88c0c22b76010aebb8bd967a32cb0a56",
+    "current_bytes": 354910,
+    "only_trailing_whitespace_and_EOF_blank_lines_removed": true,
+    "nonwhitespace_content_identical": true,
+    "B_receipt_hash_describes_original_renderer_output_before_this_formatting": true
+  },
+  "restart_performed": false,
+  "new_batch_or_production_authorization": false,
+  "historical_quality_scores_recomputed": false
+}

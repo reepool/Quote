@@ -1,0 +1,718 @@
+{
+  "task": "6.GI",
+  "state": "terminal_resources_and_originals_sealed",
+  "companies": [
+    {
+      "instrument_id": "601688.SH",
+      "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "parent_work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+      "parent_workpaper_sha256": "44482c0cd75df5ec8d4e44fceed5857e751778c5d7abc0395801d968eeabb573",
+      "terminal_state": "finished_pending_A_source_audit",
+      "error_type": null,
+      "error": null,
+      "elapsed_seconds": 553.577,
+      "query_export_fresh_equal": true,
+      "raw_records": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/raw3/601688.SH/company_profile_common_core.v1/bp-work-ed54ed78341a8c5fbebb7c4c.json",
+          "sha256": "b54bf0930aa5d505711c0535babb350d2b628a86957f63f0ec10c58e42849d84",
+          "work_id": "bp-work-ed54ed78341a8c5fbebb7c4c",
+          "review_status": "completed_with_open_findings",
+          "original_receipt_purposes": [
+            "select_profile_sections",
+            "extract_profile_workpaper",
+            "review_profile_workpaper"
+          ]
+        }
+      ],
+      "profile": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/601688.SH/b-profile.json",
+        "sha256": "e7e7e57172087f3361d3f4ae13cae93a4733a437456982e4c68c88601e533542"
+      },
+      "ledger": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/601688.SH/budget.json",
+        "sha256": "aefcad86992186879d857cbac5beb5aa86be74246c09771768cd5d69bb90f0f1"
+      },
+      "physical_requests": 3,
+      "charged_tokens": 117296,
+      "recoveries": 0,
+      "actual_supplier_total_tokens": 117296,
+      "supplier_usage_known_attempts": 3,
+      "supplier_usage_unknown_attempts": 0,
+      "charged_cost_cny": "unknown",
+      "cost_status": "unknown",
+      "cost_cny": "unknown",
+      "ledger_stopped_reason": null,
+      "attempt_metadata": [
+        {
+          "sequence": 1,
+          "logical_request_id": "9fa810eaad67395a0230ce536ee1b0aa56981066c98e70c61f889196732bcf85",
+          "request_id": "7d7ee9c29284425d8b7eaa1df44d3431",
+          "profile": "semantic_extraction__deepseek",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "attempt": 1,
+          "status": "success",
+          "finish_reason": "stop",
+          "charged_tokens": 41251,
+          "cost_status": "unknown",
+          "usage": {
+            "input_tokens": 28443,
+            "output_tokens": 12808,
+            "total_tokens": 41251
+          }
+        },
+        {
+          "sequence": 2,
+          "logical_request_id": "5ef32ea4eed056938bcc3e4f685c1913d562d77be6547a1f9355471d42f9028c",
+          "request_id": "a1d736fcfb664b6bb4b73d265fe8f6eb",
+          "profile": "semantic_extraction__deepseek",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "attempt": 1,
+          "status": "success",
+          "finish_reason": "stop",
+          "charged_tokens": 31665,
+          "cost_status": "unknown",
+          "usage": {
+            "input_tokens": 16597,
+            "output_tokens": 15068,
+            "total_tokens": 31665
+          }
+        },
+        {
+          "sequence": 3,
+          "logical_request_id": "585049f5aefe7774b16d3cd5f662a5c5733ecf6f3b3c7d9b1df053510e638c36",
+          "request_id": "cb9465bfc0ff4698ae46bba74b61e4dd",
+          "profile": "semantic_extraction__scorpio_grok",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "attempt": 1,
+          "status": "success",
+          "finish_reason": "stop",
+          "charged_tokens": 44380,
+          "cost_status": "unknown",
+          "usage": {
+            "input_tokens": 21113,
+            "output_tokens": 448,
+            "total_tokens": 44380
+          }
+        }
+      ],
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/601688.SH/wires/001.json",
+          "sha256": "e1ad14ed056cac953308d2612ccfe01c318238de5c164cf9aa702630de1f2e54",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "status_code": 200,
+          "error_type": null,
+          "physical_timeout_seconds": 600,
+          "request_logical_timeout_seconds": 2450,
+          "elapsed_seconds": 112.53173747903202,
+          "provider_request_id": null,
+          "finish_reasons": [
+            "stop"
+          ],
+          "supplier_usage": {
+            "prompt_tokens": 28443,
+            "completion_tokens": 12808,
+            "total_tokens": 41251,
+            "prompt_tokens_details": {
+              "cached_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 12403
+            },
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 27803
+          }
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/601688.SH/wires/002.json",
+          "sha256": "c6c1f755b5457602bb859ae84d1018b85740df6257fb56b52b8b9062d6c75c7c",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "status_code": 200,
+          "error_type": null,
+          "physical_timeout_seconds": 600,
+          "request_logical_timeout_seconds": 2450,
+          "elapsed_seconds": 76.4504660780076,
+          "provider_request_id": null,
+          "finish_reasons": [
+            "stop"
+          ],
+          "supplier_usage": {
+            "prompt_tokens": 16597,
+            "completion_tokens": 15068,
+            "total_tokens": 31665,
+            "prompt_tokens_details": {
+              "cached_tokens": 2816
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 11734
+            },
+            "prompt_cache_hit_tokens": 2816,
+            "prompt_cache_miss_tokens": 13781
+          }
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/601688.SH/wires/003.json",
+          "sha256": "cb00613011b89ae82d2e5f045811512c9883274ff54f864a90bc5d67339d1bdd",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "status_code": 200,
+          "error_type": null,
+          "physical_timeout_seconds": 1200,
+          "request_logical_timeout_seconds": 2450,
+          "elapsed_seconds": 248.07430951902643,
+          "provider_request_id": "2b4db623-8111-43a7-8808-7a85c76f6284, 13bf70e3-6122-46cc-82d5-16acfd139845",
+          "finish_reasons": [
+            "stop"
+          ],
+          "supplier_usage": {
+            "prompt_tokens": 21113,
+            "completion_tokens": 448,
+            "total_tokens": 44380,
+            "prompt_tokens_details": {
+              "text_tokens": 21113,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 22819,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 612340000
+          }
+        }
+      ]
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "parent_work_id": "bp-work-ea210c518cc31f445e5faaf6",
+      "parent_workpaper_sha256": "47f56dd0b36bc068c90bf14109bdb178547975aab09b46dd4959ec20674d7f5d",
+      "terminal_state": "finished_pending_A_source_audit",
+      "error_type": null,
+      "error": null,
+      "elapsed_seconds": 455.038,
+      "query_export_fresh_equal": true,
+      "raw_records": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/raw3/000750.SZ/company_profile_common_core.v1/bp-work-01d7230c93f3fefe84940a99.json",
+          "sha256": "8f357ec8718632ba8ca4d847b880d188cbc0fc340e2cfb355173c0cf16716ff2",
+          "work_id": "bp-work-01d7230c93f3fefe84940a99",
+          "review_status": "completed",
+          "original_receipt_purposes": [
+            "select_profile_sections",
+            "extract_profile_workpaper",
+            "review_profile_workpaper",
+            "repair_profile_workpaper",
+            "verify_profile_workpaper_repair"
+          ]
+        }
+      ],
+      "profile": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000750.SZ/b-profile.json",
+        "sha256": "b8a9c7eff010888529cc42dcd816b889b8302f51119d7d30a17d91d2acc67674"
+      },
+      "ledger": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000750.SZ/budget.json",
+        "sha256": "58cc974e8259ea1d2af117368c48a2a2da72e88ffc47c1b87a544b600f78e5b2"
+      },
+      "physical_requests": 5,
+      "charged_tokens": 106260,
+      "recoveries": 0,
+      "actual_supplier_total_tokens": 106260,
+      "supplier_usage_known_attempts": 5,
+      "supplier_usage_unknown_attempts": 0,
+      "charged_cost_cny": "unknown",
+      "cost_status": "unknown",
+      "cost_cny": "unknown",
+      "ledger_stopped_reason": null,
+      "attempt_metadata": [
+        {
+          "sequence": 1,
+          "logical_request_id": "b4c560a4655abbcfe6553a4b73ced337ac7990c157fc6da4b6eb3b62b160e6a4",
+          "request_id": "be9e4182e205436f9e9f3065819e3cd6",
+          "profile": "semantic_extraction__deepseek",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "attempt": 1,
+          "status": "success",
+          "finish_reason": "stop",
+          "charged_tokens": 37714,
+          "cost_status": "unknown",
+          "usage": {
+            "input_tokens": 31656,
+            "output_tokens": 6058,
+            "total_tokens": 37714
+          }
+        },
+        {
+          "sequence": 2,
+          "logical_request_id": "f9719a065dcf42ab2efa2075cb7f9043cba4c69d4d5492a05ef5da74f362d50b",
+          "request_id": "2e6e96784d9c498aa89b84dad550b539",
+          "profile": "semantic_extraction__deepseek",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "attempt": 1,
+          "status": "success",
+          "finish_reason": "stop",
+          "charged_tokens": 21471,
+          "cost_status": "unknown",
+          "usage": {
+            "input_tokens": 8479,
+            "output_tokens": 12992,
+            "total_tokens": 21471
+          }
+        },
+        {
+          "sequence": 3,
+          "logical_request_id": "e40be5a75fd6051ebb91f8526779c2e31d26846c77f1832642039e99f07cca7e",
+          "request_id": "88bbfb680c2846cc9711e0c481eace67",
+          "profile": "semantic_extraction__scorpio_grok",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "attempt": 1,
+          "status": "success",
+          "finish_reason": "stop",
+          "charged_tokens": 24798,
+          "cost_status": "unknown",
+          "usage": {
+            "input_tokens": 10024,
+            "output_tokens": 462,
+            "total_tokens": 24798
+          }
+        },
+        {
+          "sequence": 4,
+          "logical_request_id": "9c72c43c68268f0b0b3645bb1c32f842effadafed0c52961ccbe568e3155ab14",
+          "request_id": "d1e2b70321ad466f9202ccfa5a691081",
+          "profile": "semantic_extraction__deepseek",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "attempt": 1,
+          "status": "success",
+          "finish_reason": "stop",
+          "charged_tokens": 8407,
+          "cost_status": "unknown",
+          "usage": {
+            "input_tokens": 6090,
+            "output_tokens": 2317,
+            "total_tokens": 8407
+          }
+        },
+        {
+          "sequence": 5,
+          "logical_request_id": "840301ecb1fe1125bc51c8c3c339baba2af977021df326e6a673ec9f3c1301ef",
+          "request_id": "7683e7bd696840f5a6530dbebdbecdf7",
+          "profile": "semantic_extraction__scorpio_grok",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "attempt": 1,
+          "status": "success",
+          "finish_reason": "stop",
+          "charged_tokens": 13870,
+          "cost_status": "unknown",
+          "usage": {
+            "input_tokens": 7568,
+            "output_tokens": 298,
+            "total_tokens": 13870
+          }
+        }
+      ],
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000750.SZ/wires/001.json",
+          "sha256": "30a6214a2b3bd07cffa90772bf68fe10ebea5a591e7cdc21af678c1274cec4dd",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "status_code": 200,
+          "error_type": null,
+          "physical_timeout_seconds": 600,
+          "request_logical_timeout_seconds": 2450,
+          "elapsed_seconds": 60.831157534965314,
+          "provider_request_id": null,
+          "finish_reasons": [
+            "stop"
+          ],
+          "supplier_usage": {
+            "prompt_tokens": 31656,
+            "completion_tokens": 6058,
+            "total_tokens": 37714,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 5764
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 31272
+          }
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000750.SZ/wires/002.json",
+          "sha256": "b94a72226b9f5f779e29414b5cc79aae556274b27fc6cf3d94c2c804ce7b7685",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "status_code": 200,
+          "error_type": null,
+          "physical_timeout_seconds": 600,
+          "request_logical_timeout_seconds": 2450,
+          "elapsed_seconds": 68.9575982770184,
+          "provider_request_id": null,
+          "finish_reasons": [
+            "stop"
+          ],
+          "supplier_usage": {
+            "prompt_tokens": 8479,
+            "completion_tokens": 12992,
+            "total_tokens": 21471,
+            "prompt_tokens_details": {
+              "cached_tokens": 2816
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 10588
+            },
+            "prompt_cache_hit_tokens": 2816,
+            "prompt_cache_miss_tokens": 5663
+          }
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000750.SZ/wires/003.json",
+          "sha256": "c50703168c9b318323b94ce70e2fff76bfbdd5cf0e26fd656bdc845abcbbb57d",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "status_code": 200,
+          "error_type": null,
+          "physical_timeout_seconds": 1200,
+          "request_logical_timeout_seconds": 2450,
+          "elapsed_seconds": 171.42822097602766,
+          "provider_request_id": "c2c3bf99-47c2-4775-99f2-cf4ef3e497d4, e0f4ddbd-40d5-934f-84b5-ae028b05e5ba",
+          "finish_reasons": [
+            "stop"
+          ],
+          "supplier_usage": {
+            "prompt_tokens": 10024,
+            "completion_tokens": 462,
+            "total_tokens": 24798,
+            "prompt_tokens_details": {
+              "text_tokens": 10024,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 14312,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 363677600
+          }
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000750.SZ/wires/004.json",
+          "sha256": "42429056c0156e46370db0497f0a5be554b6690c000c5d9662bd0d5bfa31281a",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "status_code": 200,
+          "error_type": null,
+          "physical_timeout_seconds": 600,
+          "request_logical_timeout_seconds": 2450,
+          "elapsed_seconds": 13.132296270981897,
+          "provider_request_id": null,
+          "finish_reasons": [
+            "stop"
+          ],
+          "supplier_usage": {
+            "prompt_tokens": 6090,
+            "completion_tokens": 2317,
+            "total_tokens": 8407,
+            "prompt_tokens_details": {
+              "cached_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2117
+            },
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 5450
+          }
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000750.SZ/wires/005.json",
+          "sha256": "83e4c832d963ee67923db769d99f16b09865404aaead928bac786c8ffa153e47",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "status_code": 200,
+          "error_type": null,
+          "physical_timeout_seconds": 1200,
+          "request_logical_timeout_seconds": 2450,
+          "elapsed_seconds": 66.5735429530032,
+          "provider_request_id": "e37613dd-81a3-47c5-bd8d-b50fae6b28e3, 35657c31-e77b-43c8-b7d5-799a29cc240a",
+          "finish_reasons": [
+            "stop"
+          ],
+          "supplier_usage": {
+            "prompt_tokens": 7568,
+            "completion_tokens": 298,
+            "total_tokens": 13870,
+            "prompt_tokens_details": {
+              "text_tokens": 7568,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 6004,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 174148000
+          }
+        }
+      ]
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "parent_work_id": "bp-work-8a09ce7a58df50b8215740f2",
+      "parent_workpaper_sha256": "c61e8b74622b1d4edd788c13666774cbcfb85fb76c07eb6622e87b4540c6cca0",
+      "terminal_state": "finished_pending_A_source_audit",
+      "error_type": null,
+      "error": null,
+      "elapsed_seconds": 381.667,
+      "query_export_fresh_equal": true,
+      "raw_records": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/raw3/000058.SZ/company_profile_common_core.v1/bp-work-6468f7806c17bb5833c958f1.json",
+          "sha256": "d1eaa34f43c0d2cc12bb3f979a15d131ab82026e69a029d85fa978ec0ff3cde6",
+          "work_id": "bp-work-6468f7806c17bb5833c958f1",
+          "review_status": "completed_with_open_findings",
+          "original_receipt_purposes": [
+            "select_profile_sections",
+            "extract_profile_workpaper",
+            "review_profile_workpaper"
+          ]
+        }
+      ],
+      "profile": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000058.SZ/b-profile.json",
+        "sha256": "3f3da7fcbd79c574ce525ff43ff832b23d90f490d7fe07aa4dfe50e1980193af"
+      },
+      "ledger": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000058.SZ/budget.json",
+        "sha256": "efa2d36a9affd47de3403afcaf996ed8e7ae5868b71d7f1db7e40569a51957e7"
+      },
+      "physical_requests": 3,
+      "charged_tokens": 75176,
+      "recoveries": 0,
+      "actual_supplier_total_tokens": 75176,
+      "supplier_usage_known_attempts": 3,
+      "supplier_usage_unknown_attempts": 0,
+      "charged_cost_cny": "unknown",
+      "cost_status": "unknown",
+      "cost_cny": "unknown",
+      "ledger_stopped_reason": null,
+      "attempt_metadata": [
+        {
+          "sequence": 1,
+          "logical_request_id": "96585b2d4b26a07394ef2cf4fd56a6898030af0ffd2b198997b7eedf3ab330a3",
+          "request_id": "81380dcf9355448e84439c3673d78231",
+          "profile": "semantic_extraction__deepseek",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "attempt": 1,
+          "status": "success",
+          "finish_reason": "stop",
+          "charged_tokens": 32281,
+          "cost_status": "unknown",
+          "usage": {
+            "input_tokens": 28880,
+            "output_tokens": 3401,
+            "total_tokens": 32281
+          }
+        },
+        {
+          "sequence": 2,
+          "logical_request_id": "b1a8a405f39cc6c0126e9a91fff3d8e459cdb24d9bfa3f59cc19657d3898d9fb",
+          "request_id": "4ef2332e6b3c40e3ab4830d24a0663f5",
+          "profile": "semantic_extraction__deepseek",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "attempt": 1,
+          "status": "success",
+          "finish_reason": "stop",
+          "charged_tokens": 14385,
+          "cost_status": "unknown",
+          "usage": {
+            "input_tokens": 6367,
+            "output_tokens": 8018,
+            "total_tokens": 14385
+          }
+        },
+        {
+          "sequence": 3,
+          "logical_request_id": "de617c9e23fe6b1d9a018ad489097369155ac6e0fbab2e966f673fb42d14c4cc",
+          "request_id": "160f77dac7fd41da97605d8a4ff280ab",
+          "profile": "semantic_extraction__scorpio_grok",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "attempt": 1,
+          "status": "success",
+          "finish_reason": "stop",
+          "charged_tokens": 28510,
+          "cost_status": "unknown",
+          "usage": {
+            "input_tokens": 7667,
+            "output_tokens": 867,
+            "total_tokens": 28510
+          }
+        }
+      ],
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000058.SZ/wires/001.json",
+          "sha256": "c6a07b90ce02d62da1e371f91a2dc26ded54fa10cd7a4e96f93953627d685453",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "status_code": 200,
+          "error_type": null,
+          "physical_timeout_seconds": 600,
+          "request_logical_timeout_seconds": 2450,
+          "elapsed_seconds": 23.888390114996582,
+          "provider_request_id": null,
+          "finish_reasons": [
+            "stop"
+          ],
+          "supplier_usage": {
+            "prompt_tokens": 28880,
+            "completion_tokens": 3401,
+            "total_tokens": 32281,
+            "prompt_tokens_details": {
+              "cached_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 3117
+            },
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 28240
+          }
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000058.SZ/wires/002.json",
+          "sha256": "5f1b6e2ca952155fe79ad7bd89a6eda67cc1be79eabf37ef35fbc433e8f3428d",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "status_code": 200,
+          "error_type": null,
+          "physical_timeout_seconds": 600,
+          "request_logical_timeout_seconds": 2450,
+          "elapsed_seconds": 44.16588516300544,
+          "provider_request_id": null,
+          "finish_reasons": [
+            "stop"
+          ],
+          "supplier_usage": {
+            "prompt_tokens": 6367,
+            "completion_tokens": 8018,
+            "total_tokens": 14385,
+            "prompt_tokens_details": {
+              "cached_tokens": 2816
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 6620
+            },
+            "prompt_cache_hit_tokens": 2816,
+            "prompt_cache_miss_tokens": 3551
+          }
+        },
+        {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000058.SZ/wires/003.json",
+          "sha256": "e98b795d469755c1c6696f20d0ae783f594bc1750096b4e1a9b877f993c18b99",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "status_code": 200,
+          "error_type": null,
+          "physical_timeout_seconds": 1200,
+          "request_logical_timeout_seconds": 2450,
+          "elapsed_seconds": 233.18060770904412,
+          "provider_request_id": "b11cde1f-aa48-4602-9495-df04d563fbed, b03c2ffa-8338-9090-bba1-f65cd5a431eb",
+          "finish_reasons": [
+            "stop"
+          ],
+          "supplier_usage": {
+            "prompt_tokens": 7667,
+            "completion_tokens": 867,
+            "total_tokens": 28510,
+            "prompt_tokens_details": {
+              "text_tokens": 7667,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 19976,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 471457600
+          }
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "physical_requests": 11,
+    "charged_tokens": 298732,
+    "recoveries": 0,
+    "actual_supplier_total_tokens": 298732,
+    "supplier_usage_known_attempts": 11,
+    "supplier_usage_unknown_attempts": 0,
+    "cost_cny": "unknown"
+  },
+  "business_seconds": 555.225,
+  "protection": {
+    "old_research_files_unchanged": 552,
+    "companies": 99,
+    "old_run_files_unchanged": 504,
+    "main_writes": 0
+  },
+  "new_model_calls": 0,
+  "new_semantic_verdicts": 0,
+  "main_writes": 0,
+  "actual_HTTP": "A pending after safe publication/service loading",
+  "terminal": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-result.json",
+    "sha256": "8a3a0a1758a3afe79c30f5dca45245d9f856dd8ac71edce88cab2f3b133f9c7a"
+  },
+  "original_run_seal": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-original-run-seal.json",
+    "sha256": "3ce8ec62b56df1659f576077d92316071e0decf8482bc23115210eef2a68d10c"
+  },
+  "private_root": "/home/python/Quote/data/QuoteBak/company-profile-6gi-b-run-T7eQ3pmc",
+  "private_cleanup_authorized": false,
+  "quality_checks": "15 direct passed;29 compatibility passed;query-ID failure reproduced at HEAD;ASGI incomplete"
+}

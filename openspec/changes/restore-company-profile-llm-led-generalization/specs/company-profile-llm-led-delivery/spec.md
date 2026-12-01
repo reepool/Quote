@@ -2,6 +2,19 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Source-checked enrichment resolves only its exact parent gap
+The original same-report research reader MAY consume explicit independent gap-resolution metadata on a supplemental reading after source review. Each decision MUST bind the original report, parent reading/workpaper identity and stable gap declaration, and cite supported facts from that supplemental reading. It MUST distinguish resolved, partial and unresolved acquisition, preserve the original gap as history, and update only that declaration's active/current state. A mere same-element fact or a completed execution MUST NOT imply that every gap in the element is resolved. Legacy records without this optional metadata MUST retain their existing serialized shape and behavior. The metadata is local use-review evidence, not an additional mandatory LLM response or model approval.
+
+#### Scenario: One question is answered while another remains in the same element
+- **WHEN** supplemental source-checked content resolves a specific bound revenue-mechanism gap but another gap in revenue_model is unsupported or unaddressed
+- **THEN** the API and export show the exact first gap's resolution and supporting reading/facts, retain its historical statement, and keep the other gap active
+- **AND** an explicitly partial answer does not close a combined gap requiring both mechanisms
+
+#### Scenario: A closure refers to the wrong parent or unsupported supplemental facts
+- **WHEN** report/parent/hash/gap binding is stale or supporting facts are absent, withheld, source-only, or an unverified repair
+- **THEN** that decision cannot close the gap or revive any original assertion, and independent valid supplemental content remains available
+- **AND** read-only planning/GET does not call a model or issue more enrichment tasks
+
 ### Requirement: Stage responsibilities do not request unsolicited repair content
 A new explicitly versioned workpaper identity MUST keep source-reading/checking instructions common while composing authorship only for the current stage. Extraction MAY ask for independent narratives across the eight elements. A targeted repair MUST return only supplied target IDs in the existing typed repaired_facts group; a source-supported qualitative replacement MAY carry empty metrics. Final verification MUST check the actual changed candidates and MUST NOT request a new whole-company narrative. Historical double-group identities and their results remain unchanged. Unknown or duplicate targets and missing final acceptance remain invalid; local filtering MUST NOT invent which unsolicited facts the model intended.
 

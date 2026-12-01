@@ -1,6 +1,8 @@
 """Stock-specific supplemental reading plans; execution stays in TaskService."""
 from __future__ import annotations
 
+import hashlib
+import json
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -41,3 +43,62 @@ def enrichment_plan_from_record(record, *, request_id: str, targets) -> Workpape
         raise ValueError("enrichment requires an existing annual-report workpaper")
     return WorkpaperEnrichmentPlan(request_id=request_id, base_work_id=record.work_id,
         base_workpaper_sha256=workpaper_hash(record.workpaper), report=record.report, targets=targets)
+
+
+def workpaper_gap_hash(gap: dict) -> str:
+    """Hash the original gap declaration, excluding aggregate follow-up state."""
+    aggregate = {"reading_work_id", "active", "superseded_by_review_work_id",
+                 "supplemental_reading_work_ids", "follow_up_state", "gap_resolution"}
+    declaration = {key: value for key, value in gap.items() if key not in aggregate}
+    return hashlib.sha256(json.dumps(declaration, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def apply_enrichment_gap_decisions(records, facts, gaps, suggestions, superseded) -> list[dict]:
+    """Apply exact local judgments; stale bindings stay visible and never close gaps."""
+    from .workpaper_review import workpaper_hash
+
+    errors = []
+    for record in records.values():
+        review = record.workpaper.use_review
+        if review is None or not review.gap_decisions or record.work_id in superseded:
+            continue
+        raw_plan = record.execution.input_identity.processing_identity.get("workpaper_enrichment")
+        plan = WorkpaperEnrichmentPlan.model_validate(raw_plan) if raw_plan else None
+        for decision in review.gap_decisions:
+            parent = records.get(decision.parent_work_id)
+            matching = [gap for gap in gaps if gap["reading_work_id"] == decision.parent_work_id
+                        and workpaper_gap_hash(gap) == decision.parent_gap_sha256]
+            valid = (plan is not None and parent is not None
+                and plan.report == decision.parent_report == parent.report == record.report
+                and plan.base_work_id == decision.parent_work_id
+                and plan.base_workpaper_sha256 == decision.parent_workpaper_sha256 == workpaper_hash(parent.workpaper)
+                and len(matching) == 1 and decision.parent_work_id not in superseded)
+            if valid:
+                gap = matching[0]
+                supported = {entry["fact_id"] for entry in facts
+                    if entry["reading_work_id"] == record.work_id and entry["element"] == gap["element"]
+                    and entry["fact"] is not None and entry["state"] in {"reviewed", "limited"}
+                    and entry["review_basis"] == "independent_source_check"}
+                valid = (gap["element"] in {target.element for target in plan.targets}
+                         and set(decision.supporting_fact_ids) <= supported)
+            if not valid:
+                errors.append({"reading_work_id": record.work_id, "parent_work_id": decision.parent_work_id,
+                    "parent_gap_sha256": decision.parent_gap_sha256,
+                    "reason": "缺口判定的父报告、底稿、原缺项或已核补充绑定不匹配，未关闭缺项。"})
+                continue
+            resolution = {**decision.model_dump(mode="json"), "reading_work_id": record.work_id,
+                          "reviewer": review.reviewer, "reference": review.reference,
+                          "reference_sha256": review.reference_sha256}
+            gap.update(active=decision.status != "resolved", gap_resolution=resolution,
+                       follow_up_state={"resolved": "resolved_by_source_checked_enrichment",
+                                        "partial": "partially_resolved_by_source_checked_enrichment",
+                                        "unresolved": "unresolved_after_source_checked_enrichment"}[decision.status])
+            # Only suggestions explicitly carrying the original declaration are
+            # related; a same-element or same-fact match alone is insufficient.
+            for suggestion in suggestions:
+                if (suggestion["reading_work_id"] == decision.parent_work_id
+                    and suggestion["element"] == gap["element"]
+                    and suggestion.get("fact_id") == gap.get("fact_id")
+                    and suggestion.get("reason") in gap.get("reasons", ())):
+                    suggestion.update(active=decision.status != "resolved", gap_resolution=resolution)
+    return errors

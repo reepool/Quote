@@ -1,0 +1,45 @@
+{
+  "task": "6.GI",
+  "state": "service_projection_not_current",
+  "model_calls": 0,
+  "tasks_submitted": 0,
+  "service_identity": "MainPID=2423500\nExecMainStartTimestamp=Tue 2026-12-01 10:09:07 HKT",
+  "service_identity_error": null,
+  "expected_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/b-safe-api3.json",
+  "details": [
+    {
+      "instrument_id": "601688.SH",
+      "status": 200,
+      "full_projection_equal": false,
+      "actual_sha256": "2f24b02b4481d798867963f52ee8cc2fce4bcb4202c0daaed0dbe1d8cf6f3da0",
+      "expected_sha256": "d261cbb2587442dc4bce1595cc033ee84b92fab252191c81472a49e46bfb8789",
+      "actual_latest_reading_work_id": "bp-work-ce36c5691f1fa668ef4b304e",
+      "expected_latest_reading_work_id": "bp-work-0edac135cd834d84892597f5",
+      "exact_target_gap_resolved": false
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "status": 200,
+      "full_projection_equal": false,
+      "actual_sha256": "33b94329a57d9f2ee526909565dcdf59c524fd3e375058cd13d9d56d54384aaa",
+      "expected_sha256": "04695c82fd3671ddb264f7a0e48e296661fcf016f8a9c9034d8f63cf12554de5",
+      "actual_latest_reading_work_id": "bp-work-ea210c518cc31f445e5faaf6",
+      "expected_latest_reading_work_id": "bp-work-d84abe1cd513b9f564e6da31",
+      "exact_target_gap_resolved": false
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "status": 200,
+      "full_projection_equal": false,
+      "actual_sha256": "9ffddfb3972217204772269fce89cb787ff429ad80e3c547ebeb5a26f5c8225d",
+      "expected_sha256": "91eda30a2e925a2d2bdcff756fb76b26954d5e38d25fb330a4957cdf3bfaa921",
+      "actual_latest_reading_work_id": "bp-work-8a09ce7a58df50b8215740f2",
+      "expected_latest_reading_work_id": "bp-work-5ef1f78ffd36fe6655281e7c",
+      "exact_target_gap_resolved": false
+    }
+  ],
+  "batch_status": 200,
+  "batch_missing_instrument_ids": [],
+  "batch_full_profiles_equal": false,
+  "catalog_companies": 99
+}

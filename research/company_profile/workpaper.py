@@ -1197,6 +1197,31 @@ class WorkpaperUseDecision(_Model):
         return payload
 
 
+class WorkpaperGapDecision(_Model):
+    """Local source judgment about one immutable prior reading gap."""
+
+    parent_report: ReportIdentity
+    parent_work_id: str = Field(min_length=1)
+    parent_workpaper_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    parent_gap_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    status: Literal["resolved", "partial", "unresolved"]
+    supporting_fact_ids: tuple[str, ...] = ()
+    reason: str = Field(min_length=1)
+    remaining_questions: tuple[str, ...] = ()
+
+    @model_validator(mode="after")
+    def explicit_outcome(self):
+        if len(set(self.supporting_fact_ids)) != len(self.supporting_fact_ids):
+            raise ValueError("duplicate supporting gap fact")
+        if self.status in {"resolved", "partial"} and not self.supporting_fact_ids:
+            raise ValueError("gap progress requires source-checked supporting facts")
+        if self.status == "partial" and not self.remaining_questions:
+            raise ValueError("partial gap progress requires remaining questions")
+        if self.status == "resolved" and self.remaining_questions:
+            raise ValueError("resolved gap cannot retain unanswered questions")
+        return self
+
+
 class WorkpaperUseReview(_Model):
     """Locally bound independent source review, never authored by extraction."""
     report: ReportIdentity
@@ -1204,6 +1229,14 @@ class WorkpaperUseReview(_Model):
     reference: str = Field(min_length=1)
     reference_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     decisions: tuple[WorkpaperUseDecision, ...]
+    gap_decisions: tuple[WorkpaperGapDecision, ...] = ()
+
+    @model_serializer(mode="wrap")
+    def preserve_legacy_shape(self, handler):
+        payload = handler(self)
+        if not self.gap_decisions:
+            payload.pop("gap_decisions", None)
+        return payload
 
 
 class CompanyProfileWorkpaper(_Model):
@@ -1319,6 +1352,27 @@ class CompanyProfileWorkpaper(_Model):
                     set(facts[decision.fact_id].evidence_ids) - set(decision.evidence_ids)
                 ):
                     raise ValueError("subject scope restriction must cover all fact evidence")
+            if self.use_review.gap_decisions:
+                from .workpaper_delivery import project_workpaper_delivery
+
+                # An independent judgment cannot promote an unverified repair
+                # candidate into evidence that closes an acquisition gap.
+                automatic = project_workpaper_delivery(self.model_copy(update={"use_review": None}))
+                checked = {d.fact_id: d for d in self.use_review.decisions}
+                supported = {entry["fact_id"] for entry in automatic["facts"]
+                             if entry["fact"] is not None and entry["state"] in {"reviewed", "limited"}
+                             and entry["review_basis"] == "model_source_check"}
+                seen_gaps = set()
+                for gap in self.use_review.gap_decisions:
+                    key = (gap.parent_work_id, gap.parent_gap_sha256)
+                    if gap.parent_report != self.report or key in seen_gaps:
+                        raise ValueError("gap decision has a different report or duplicate parent gap")
+                    seen_gaps.add(key)
+                    for fid in gap.supporting_fact_ids:
+                        decision = checked.get(fid)
+                        if (fid not in supported or decision is None or decision.disposition != "source_checked"
+                            or set(facts[fid].evidence_ids) - set(decision.evidence_ids)):
+                            raise ValueError("gap support requires independent source check and valid model verification")
         return self
 
     def validate_pages(self, pages: Sequence[Mapping]) -> None:
