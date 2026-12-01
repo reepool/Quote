@@ -1,0 +1,37 @@
+{
+  "task": "6.GK B2 routing",
+  "baseline_head": "6ae32995",
+  "state": "completed_pending_A_integration_review",
+  "real_model_requests": 0,
+  "network_calls": 0,
+  "main_research_writes": 0,
+  "git_operations": 0,
+  "source_sha256": {
+    "research/company_profile/task_entry.py": "9722a2da5491d95243be785ec9fd7404bbcdcea73313530694771198709a94fe",
+    "research/company_profile/reading_budget.py": "8df422e7c354b2af9e7dcb46d0c623084484d3cd15bc608317614f997568b316",
+    "research/company_profile/stage5_provider.py": "8ba02115f6283a6e4d2cb7c096919b67fa687e44aea2527b2dcc061a88d2ec54",
+    "research/company_profile/bounded_entry.py": "3f1f15c1411deb885b6ff24523e02e0ab8d5f5af8692cc3e29c330a173de026c",
+    "tests/unit/test_research/test_company_profile_6gk_dual_pool_plan.py": "297daedd63637a2a9547ad4b6ed74020e7e1131acd3ed0b59c8fd14e07bbd28b"
+  },
+  "verification": [
+    {"command": "python -m pytest tests/unit/test_research/test_company_profile_6gk_dual_pool_plan.py -q", "passed": 23, "seconds": 68.53, "transport": "controlled_original_gateway"},
+    {"command": "python -m pytest tests/unit/test_research/test_company_profile_configured_task.py -k 'not explicit_plan_uses_official_source and not initialization and not explicit_job and not cli and not telegram and not scheduler' -q", "passed": 15, "deselected": 23, "seconds": 11.08},
+    {"command": "python -m pytest tests/unit/test_research/test_company_profile_anchor_wire.py -k 'actual or payload or gateway' tests/unit/test_research/test_company_profile_bounded_entry.py -k 'actual or payload or gateway' -q", "passed": 4, "deselected": 46, "seconds": 4.07},
+    {"command": "python -m pytest tests/unit/test_research/test_company_profile_anchor_wire.py::test_gateway_anchor_contract_accepts_only_ids_it_sent tests/unit/test_research/test_company_profile_anchor_wire.py::test_gateway_reuses_only_evidence_ids_on_this_request tests/unit/test_research/test_company_profile_anchor_wire.py::test_gateway_draft_and_verify_use_the_same_id_contract tests/unit/test_research/test_company_profile_bounded_entry.py::test_deepseek_process_uses_documented_max_tokens_only -q", "passed": 4, "seconds": 4.98},
+    {"command": "python -m pytest tests/unit/test_research/test_company_profile_6gk_dual_pool_plan.py::test_bound_meter_carries_actual_member_floor_reasoning_and_schema_mode -q", "passed": 1, "seconds": 3.69},
+    {"command": "python -m pytest tests/unit/test_research/test_company_profile_6gk_dual_pool_plan.py -k 'bound_meter_carries or v4_percent_format' -q", "v4_percent_format_passed": true, "bound_meter_initial_attempt": "unsupported synthetic max_output_tokens field rejected by existing gateway budget; changed test to supported max_completion_tokens and verified separately", "v4_call_seconds": 0.87, "initial_group_seconds": 5.39, "not_claimed_full_group_pass": true}
+  ],
+  "uncompleted_validation": [{"scope": "wider legacy configured_task selection including CLI enrich", "reason": "interrupted waiting in later enrich preparation", "exit_code": 130, "not_counted_pass": true}],
+  "remaining_dependency": null,
+  "current_shared_config_readonly": {
+    "observed_at": "2026-12-01T19:04:00+08:00",
+    "sha256": "58513fecba7aac05d10b0a35f8373473c5324d39d81ef856d7f97d7cff2c34cf",
+    "extract_route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+    "review_route_fingerprint": "109f06bca7ae7ff746cc42a4b3f61631bef285c257dbd08fa9e5c48c91b5b9bd",
+    "zai": {"model": "glm-5.3-flash", "logical_seconds": 2700, "physical_seconds": 900, "reasoning_effort": "high"},
+    "role_logical_min_seconds": {"semantic_extraction": 1500, "workpaper_review": 1800},
+    "modified": false
+  },
+  "cleanup": {"state": "completed", "removed_roots": 16, "removed_files": 337, "released_logical_file_bytes": 13073478, "released_logical_bytes_including_directories": 14406889, "active_handles_before_removal": 0, "retained_evidence": "this handoff and dependency evidence only"},
+  "A_review_and_git_owner": true
+}

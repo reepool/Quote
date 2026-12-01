@@ -11,7 +11,9 @@ from typing import Any
 
 from .models import ReportIdentity
 from .contracts import SemanticProviderError
-from .workpaper_metric_format import METRIC_FORMAT_FLAG, METRIC_FORMAT_POLICIES, RAW_NULL_METRIC_FORMAT_POLICY
+from .workpaper_metric_format import (
+    METRIC_FORMAT_FLAG, METRIC_FORMAT_POLICIES, RAW_NULL_METRIC_FORMAT_POLICY, LOCAL_METRIC_PRESERVATION_POLICY,
+)
 from .workpaper import (
     ELEMENT_LABELS, SUPPLY_CHAIN_LABELS, FEATURE_ELEMENT, CompanyProfileWorkpaper, WorkpaperDraftResponse,
     WorkpaperFormatNormalization, WorkpaperGenerationMetadata,
@@ -463,7 +465,7 @@ def run_workpaper(
     source_identity = (extraction_resume or {}).get("original_processing_identity") or processing_identity
     prompt_version = source_identity.get("prompt_version")
     stage_bound = role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY and prompt_version == WORKPAPER_STAGE_PROMPT_VERSION
-    validation_context = workpaper_validation_context(prompt_version)
+    validation_context = workpaper_validation_context(prompt_version, metric_format_policy)
     guide_version = processing_identity.get("section_guide_version")
     earning_first = guide_version == EARNING_FIRST_SECTION_GUIDE_VERSION
     new_guide = guide_version in {STAGE_SECTION_GUIDE_VERSION, EARNING_FIRST_SECTION_GUIDE_VERSION}
@@ -712,6 +714,8 @@ def run_workpaper(
                               heading_count=sum(new_guide or item.level <= 3 for item in index)),
         local_format_normalization=normalization,
         local_schema_normalization=schema_normalization,
+        local_metric_format_policy=(LOCAL_METRIC_PRESERVATION_POLICY
+            if metric_format_policy == LOCAL_METRIC_PRESERVATION_POLICY else None),
         extraction=failed_call if normalization is not None or schema_normalization is not None else _model_call(
             receipts, purpose="extract_profile_workpaper", request_id=extraction_id,
             section_ids=tuple(item.section_id for item in packet.reading_scope.sections),

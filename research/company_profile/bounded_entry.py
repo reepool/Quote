@@ -1352,7 +1352,15 @@ def _meter_profile(config, binding: dict) -> dict:
     if selected is None:
         selected = config.concrete_profiles_for(logical)[0]
     return {
+        "name": selected.name,
         "model": selected.model,
+        "min_output_tokens": selected.min_output_tokens,
+        "reasoning_effort": selected.reasoning_effort,
+        # Resolve this selected member's output policy against each request's
+        # actual response_schema in reading_budget, including auto mode.
+        "structured_output_mode": selected.structured_output_mode,
+        "supported_structured_output_modes": list(selected.supported_structured_output_modes),
+        "allow_prompt_only": selected.allow_prompt_only,
         "max_output_tokens_field": selected.max_output_tokens_field,
         "stream": bool(selected.stream),
         "stream_include_usage": bool(selected.stream_include_usage),

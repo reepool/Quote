@@ -7,6 +7,8 @@
 
 ## 0. 文档权威关系
 
+2026-12-01 [6.GK代码及离线交付完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-alignment-20261201/implementation/result.md)：v4只对有据纯格式metric保原位null/raw/限定及说明，不连坐合法正文/指标；新task_plan.v2沿原TaskService按职责保两池/许可快照与真实预算/成员归属，继承v24/v18/v6/v9，旧v1及旧消费形状不变。60新受控用例、必要兼容及A挑战成立，现有555研究文件和原GI投影保持。真实多源模型质量未测、0主写/配置/生产变更，不把格式保留或池名当准确率/高阶模型证明。
+
 2026-12-01 [6.GK双池对齐评估](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-alignment-20261201/assessment.md)已核代码与保存回执并同步目标规范，尚未实施：新模式选章/抽取/修订用semantic_extraction，初审/终核用workpaper_review；实际模型/思考强度按成员记录，池名不等于必经Grok。纯格式问题应版本化单指标null保原文而不连坐合法事实，实质数值/量级/引用错误不借null放行；effective输出及任务时限/预算须对齐，旧固定合同/成绩保持。主营三问先行、不新增业务必填或新平台，本轮0真实调用/主写/配置或生产启用。
 
 2026-12-01 [6.GJ结果已裁决](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/result.md)：六份普通流程首次全部完成，机制仍漏；一次共性修复只改通用编号层级v9和显式机制优先v6，保旧v8/v5及v24/v18硬约束，无新字段/轮次。电影具体方法真实恢复且首稿主干改善、深赛格出租补充真final通过；共享网关并行漂移中断四份后继，完整自动质量未通过，不新增样本或回算旧分。原99/555及API保持，普通补充和供应链不强求；下一须先隔离执行快照及明确网关版本，再规划必要审核接续，不再共享源码变动中付费运行。

@@ -37,7 +37,9 @@ from .workpaper import (
 )
 from .models import ReportIdentity
 from .workpaper_sections import SectionPacket, extract_selected_layout, index_sections
-from .workpaper_metric_format import METRIC_FORMAT_FLAG, normalize_directional_metric_format
+from .workpaper_metric_format import (
+    METRIC_FORMAT_FLAG, LOCAL_METRIC_PRESERVATION_POLICY, normalize_directional_metric_format,
+)
 
 REVIEW_POLICY = "company_profile_workpaper_review.v15"
 SUBJECT_REVIEW_POLICY = "company_profile_workpaper_review.v16"
@@ -650,7 +652,7 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
             WorkpaperDraftResponse.model_validate(normalize_workpaper_draft(
                 extraction_payload, metric_format_policy=metric_format_policy,
                 business_role_policy=saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG), prompt_version=saved_identity.get("prompt_version")),
-                context=workpaper_validation_context(saved_identity.get("prompt_version"))),
+                context=workpaper_validation_context(saved_identity.get("prompt_version"), metric_format_policy)),
             report=paper.report, reading_scope=paper.reading_scope, evidence=paper.evidence,
             origin=paper.origin, generation=generation,
         )
@@ -696,7 +698,7 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
             if narrative and raw_fact.get("metrics") not in ([], ()):
                 raise ValueError("narrative_facts requires explicit empty metrics=[]; original metrics not cleared")
             consumed, _ = normalize_directional_metric_format(raw_fact, policy=metric_format_policy)
-            fact = WorkpaperFact.model_validate(consumed, context=workpaper_validation_context(saved_identity.get("prompt_version")))
+            fact = WorkpaperFact.model_validate(consumed, context=workpaper_validation_context(saved_identity.get("prompt_version"), metric_format_policy))
             notes = _check_fact_source(fact, sources, check_units=True,
                 source_spelling=saved_identity.get("prompt_version") == WORKPAPER_STAGE_PROMPT_VERSION)
             if notes:
@@ -1386,7 +1388,7 @@ def review_workpaper(
                         raise ValueError("narrative_facts requires explicit empty metrics=[]; original metrics not cleared")
                     consumed_fact, format_notes = normalize_directional_metric_format(
                         raw_fact, policy=identity.get(METRIC_FORMAT_FLAG))
-                    fact = WorkpaperFact.model_validate(consumed_fact, context=workpaper_validation_context(identity.get("prompt_version")))
+                    fact = WorkpaperFact.model_validate(consumed_fact, context=workpaper_validation_context(identity.get("prompt_version"), identity.get(METRIC_FORMAT_FLAG)))
                     display_notes = _check_fact_source(fact, sources, check_units=True, source_spelling=stage_bound)
                     target_notes.extend(format_notes)
                     if display_notes:
@@ -1482,6 +1484,8 @@ def review_workpaper(
         execution_failure=execution_failure,
         metric_limit_policy=METRIC_LIMIT_POLICY if metric_limits_enabled else None,
         subject_scope_limit_policy=SUBJECT_LIMIT_POLICY if subject_limits_enabled else None,
+        local_metric_format_policy=(LOCAL_METRIC_PRESERVATION_POLICY
+            if identity.get(METRIC_FORMAT_FLAG) == LOCAL_METRIC_PRESERVATION_POLICY else None),
     )
     safe = standardize_workpaper_metrics(_project(paper, review=quality, findings=findings,
         replacements=replacements, scope_note_ids=scope_note_ids))

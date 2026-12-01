@@ -4193,8 +4193,11 @@ class CommonGatewaySemanticProvider:
         if profile_override:
             configured = getattr(self._client, "config", None)
             profile = getattr(configured, "profiles", {}).get(profile_override)
-            if profile is None or not profile.enabled:
-                raise ValueError("workpaper profile override must be an existing enabled profile")
+            route_enabled = (configured is not None
+                and profile_override in getattr(configured, "routes", {})
+                and configured.is_logical_profile_enabled(profile_override))
+            if not (profile is not None and profile.enabled) and not route_enabled:
+                raise ValueError("workpaper profile override must be an existing enabled profile or route")
         if not getattr(self, "offline_only", False) and (
             self.execution_authorization.get("status") != "authorized"
             or self.execution_authorization.get("document_version") != report.document_version

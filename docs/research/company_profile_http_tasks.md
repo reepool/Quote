@@ -130,6 +130,21 @@ export QUOTE_COMPANY_PROFILE_TASK_TOKEN='<dedicated-research-credential>'
 上例总上限为6×每任务预算，不是每次轮询或重启重新授予。未知单价仍为unknown，不能承诺总人民币成本。
 状态响应公开任务数、剩余数、每任务资源上限和整份策略累计上限。
 
+新获授权的双池任务可在同一策略template中使用`company_profile_task_plan.v2`；旧v1仍为固定具体源。v2的`extract`和`review`是运行前冻结的逻辑路由快照，可由实际配置生成：
+
+```python
+from research.company_profile.task_entry import logical_route_snapshot
+from utils.config_manager import UnifiedConfigManager
+
+config = UnifiedConfigManager("config").get_llm_config()
+extract = logical_route_snapshot(config, "semantic_extraction")
+review = logical_route_snapshot(config, "workpaper_review")
+```
+
+将上述两个对象放入已获授权的新template，设置v2及`subject_scope_limits=true`，其余股票/报告、output/checkpoint、次数和预算仍须明确冻结；代码片段只读配置，不调用模型或增加授权。CLI的`--execution-plan-file`与HTTP策略template复用同一计划合同。配置、成员或时限发生变化须重新规划新任务，不能重绑已启动run_id或刷新旧HTTP窗口。
+
+选章/抽取/修订走抽取池，初审/候选终核走源审池。逻辑时限取该role候选配置、计划logical上限及总窗余量的最小值；过短的计划上限仍会截短网关窗口，不能仅靠配置延长来增加已批时间。指定成员的32K输出下限按真实payload预留，实际用量另计；重试/切源共用原累计额度。回执记录实际成员/model/source/reasoning，源审池选中Flash时不会标成Grok高阶。新v2接续当前v24/v18、机制优先v6、章节预处理v9及局部指标保真v4；它不是新的生产或质量通过授权。
+
 策略hash及output/checkpoint配对在两个root首次安装时固定。同范围改policy_id、模型、报告、预算、
 次数或配对root会503，不刷新已占额度；修改环境策略文件不会替换已安装服务。
 后继窗口必须由操作者按下节显式接续，不能删除账本、锁或标记恢复旧额度。

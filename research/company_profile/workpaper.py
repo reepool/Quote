@@ -79,9 +79,10 @@ new fields/IDs outside the stage's explicit targets. No publication approval.
 """
 
 
-def workpaper_validation_context(prompt_version=None):
+def workpaper_validation_context(prompt_version=None, metric_format_policy=None):
     """Internal validation context; retained v23 and absent identities stay strict."""
-    return {"source_spelling_v24": prompt_version == WORKPAPER_STAGE_PROMPT_VERSION}
+    return {"source_spelling_v24": prompt_version == WORKPAPER_STAGE_PROMPT_VERSION,
+            "workpaper_metric_format_policy": metric_format_policy}
 
 
 def _source_spelling_enabled(paper):
@@ -276,6 +277,11 @@ class WorkpaperMetric(_Model):
         raw = str(data.get("raw_value", "")).strip()
         qualifier = ("approximate" if raw.startswith(("近", "约")) else
                      "greater_than" if raw.startswith(("超", "突破")) else "exact")
+        from .workpaper_metric_format import LOCAL_PRESERVATION_REASON, local_metric_qualifier
+
+        if (data.get("value") is None and isinstance(data.get("uncertainty_reason"), str)
+            and LOCAL_PRESERVATION_REASON in data["uncertainty_reason"]):
+            qualifier = local_metric_qualifier(raw)
         if "qualifier" in data and data["qualifier"] != qualifier:
             raise ValueError("metric qualifier must match original raw value")
         result = {**data, "qualifier": qualifier}
@@ -317,7 +323,16 @@ class WorkpaperMetric(_Model):
 
     @model_validator(mode="after")
     def decimal_value(self, info: ValidationInfo):
+        from .workpaper_metric_format import (
+            LOCAL_METRIC_PRESERVATION_POLICY, LOCAL_PRESERVATION_REASON, check_local_metric_units,
+        )
+
         spelling = bool(info.context and info.context.get("source_spelling_v24"))
+        if (info.context and info.context.get("workpaper_metric_format_policy") == LOCAL_METRIC_PRESERVATION_POLICY
+            and not info.context.get("local_metric_preservation_readback")
+            or LOCAL_PRESERVATION_REASON in (self.uncertainty_reason or "")):
+            check_local_metric_units({"unit": self.unit, "source_unit": self.source_unit,
+                                      "raw_value": self.raw_value, "currency": self.currency, "value": self.value})
         decorated = any("人民币" in (unit or "") for unit in (self.unit, self.source_unit))
         if decorated and self.currency not in (None, "人民币", "CNY", "RMB"):
             raise ValueError("currency conflicts with the explicit source unit")
@@ -768,13 +783,13 @@ def _check_explicit_money_unit(
     if not declared:
         return False
     reference = metric.value
-    from .workpaper_metric_format import _ACCOUNTING_REASON, _RAW_NULL_REASON
+    from .workpaper_metric_format import _ACCOUNTING_REASON, _RAW_NULL_REASON, LOCAL_PRESERVATION_REASON
 
     # V2 preserves literal raw/null, including accounting parentheses. Its
     # explicit source unit still governs even without a normalized number.
     # Keep legacy null handling and deserialization unchanged.
     raw_unit_check = reference is None and any(
-        note in (metric.uncertainty_reason or "") for note in (_ACCOUNTING_REASON, _RAW_NULL_REASON)
+        note in (metric.uncertainty_reason or "") for note in (_ACCOUNTING_REASON, _RAW_NULL_REASON, LOCAL_PRESERVATION_REASON)
     )
     if reference is None and not raw_unit_check:
         literal = re.fullmatch(r"(?:近|约|超|突破)?\s*(-?\d[\d,，]*(?:\.\d+)?)\s*(?:万亿元|亿元|百万元|万元|千元|元)?", metric.raw_value)
@@ -888,6 +903,7 @@ class WorkpaperGenerationMetadata(_Model):
     extraction: WorkpaperModelCall
     local_format_normalization: WorkpaperFormatNormalization | None = None
     local_schema_normalization: WorkpaperUnreadNormalization | None = None
+    local_metric_format_policy: Literal["source_metric_unparsed_value_null.v4.local-preservation"] | None = None
 
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
@@ -896,6 +912,8 @@ class WorkpaperGenerationMetadata(_Model):
             payload.pop("local_format_normalization", None)
         if self.local_schema_normalization is None:
             payload.pop("local_schema_normalization", None)
+        if self.local_metric_format_policy is None:
+            payload.pop("local_metric_format_policy", None)
         return payload
 
     @model_validator(mode="after")
@@ -1141,6 +1159,8 @@ class WorkpaperQualityReview(_Model):
     execution_failure: WorkpaperReviewExecutionFailure | None = None
     metric_limit_policy: Literal["source_review_exact_metric_limits.v1"] | None = None
     subject_scope_limit_policy: Literal["source_review_exact_subject_limits.v1"] | None = None
+    # A new repair may use v4 even when its immutable author generation is old.
+    local_metric_format_policy: Literal["source_metric_unparsed_value_null.v4.local-preservation"] | None = None
 
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
@@ -1153,6 +1173,8 @@ class WorkpaperQualityReview(_Model):
             payload.pop("metric_limit_policy", None)
         if self.subject_scope_limit_policy is None:
             payload.pop("subject_scope_limit_policy", None)
+        if self.local_metric_format_policy is None:
+            payload.pop("local_metric_format_policy", None)
         return payload
 
 
@@ -1263,9 +1285,11 @@ class CompanyProfileWorkpaper(_Model):
             get = lambda value, key: value.get(key) if isinstance(value, Mapping) else getattr(value, key, None)
             enabled = (get(generation, "prompt_version") == WORKPAPER_STAGE_PROMPT_VERSION
                        or get(review, "policy_version") == WORKPAPER_STAGE_REVIEW_POLICY)
-            if enabled:
+            local_policy = get(review, "local_metric_format_policy") or get(generation, "local_metric_format_policy")
+            if enabled or local_policy:
                 data = dict(data)
-                context = {"source_spelling_v24": True}
+                context = {"source_spelling_v24": enabled, "workpaper_metric_format_policy": local_policy,
+                           "local_metric_preservation_readback": True}
                 for key, model in (("elements", WorkpaperElements), ("supply_chain", WorkpaperSupplyChain),
                                    ("company_features", WorkpaperElement), ("quality_review", WorkpaperQualityReview)):
                     if isinstance(data.get(key), Mapping):
@@ -1525,7 +1549,7 @@ def normalize_workpaper_draft(data, *, metric_format_policy=None, business_role_
             kept, rejected = [], []
             for fact in element["facts"]:
                 try:
-                    WorkpaperFact.model_validate(fact, context=workpaper_validation_context(prompt_version))
+                    WorkpaperFact.model_validate(fact, context=workpaper_validation_context(prompt_version, metric_format_policy))
                 except ValidationError as exc:
                     errors = exc.errors(include_input=False, include_url=False)
                     if business_role_policy != BUSINESS_ROLE_INDEPENDENT_CORE_POLICY and not all(error["loc"] and error["loc"][0] == "metrics" for error in errors):
@@ -1543,7 +1567,7 @@ def normalize_workpaper_draft(data, *, metric_format_policy=None, business_role_
         payload["elements"] = cleaned
     if payload.get("supply_chain") is not None:
         try:
-            WorkpaperSupplyChain.model_validate(payload["supply_chain"], context=workpaper_validation_context(prompt_version))
+            WorkpaperSupplyChain.model_validate(payload["supply_chain"], context=workpaper_validation_context(prompt_version, metric_format_policy))
         except (ValidationError, ValueError, TypeError):
             payload["supply_chain"] = None
             limitations.append("可选供应链结构无法解析，未作为结论采用；原内容保留在模型回执。")
@@ -1560,7 +1584,7 @@ def normalize_workpaper_draft(data, *, metric_format_policy=None, business_role_
                 kept, rejected = [], []
                 for fact in feature["facts"]:
                     try:
-                        WorkpaperFact.model_validate(fact, context=workpaper_validation_context(prompt_version))
+                        WorkpaperFact.model_validate(fact, context=workpaper_validation_context(prompt_version, metric_format_policy))
                         if fact["fact_id"] in reserved_ids:
                             raise ValueError("duplicate baseline/feature identity")
                     except (ValidationError, ValueError, TypeError):
@@ -1572,7 +1596,7 @@ def normalize_workpaper_draft(data, *, metric_format_policy=None, business_role_
                            "limitations": [*(feature.get("limitations") or ()), *rejected]}
                 if rejected and not kept:
                     feature["status"] = "unclear"
-            payload[FEATURE_ELEMENT] = WorkpaperElement.model_validate(feature, context=workpaper_validation_context(prompt_version)).model_dump(mode="json")
+            payload[FEATURE_ELEMENT] = WorkpaperElement.model_validate(feature, context=workpaper_validation_context(prompt_version, metric_format_policy)).model_dump(mode="json")
         except (ValidationError, ValueError, TypeError):
             payload[FEATURE_ELEMENT] = None
             limitations.append("可选公司特色结构无法解析，未采用；基础画像保留，原内容保留在模型回执。")

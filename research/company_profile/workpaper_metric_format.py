@@ -13,7 +13,8 @@ from decimal import Decimal
 METRIC_FORMAT_POLICY = "source_metric_unparsed_value_null.v1"
 RAW_NULL_METRIC_FORMAT_POLICY = "source_metric_unparsed_value_null.v2.raw-null-accounting"
 GROUPED_DECIMAL_METRIC_FORMAT_POLICY = "source_metric_unparsed_value_null.v3.grouped-decimal"
-METRIC_FORMAT_POLICIES = (METRIC_FORMAT_POLICY, RAW_NULL_METRIC_FORMAT_POLICY, GROUPED_DECIMAL_METRIC_FORMAT_POLICY)
+LOCAL_METRIC_PRESERVATION_POLICY = "source_metric_unparsed_value_null.v4.local-preservation"
+METRIC_FORMAT_POLICIES = (METRIC_FORMAT_POLICY, RAW_NULL_METRIC_FORMAT_POLICY, GROUPED_DECIMAL_METRIC_FORMAT_POLICY, LOCAL_METRIC_PRESERVATION_POLICY)
 METRIC_FORMAT_FLAG = "workpaper_metric_format_policy"
 _DIRECTIONAL_PERCENT = re.compile(r"(?:同比)?(?:下降|增长)[0-9]+(?:\.[0-9]+)?%")
 _DECIMAL_STRING = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
@@ -23,6 +24,119 @@ _ACCOUNTING_REASON = "程序说明：原会计括号写法与模型明确负值�
 _ACCOUNTING_NUMBER = re.compile(r"(?:\((\d+|\d{1,3}(?:,\d{3})+)(\.\d+)?\)|（(\d+|\d{1,3}(?:,\d{3})+)(\.\d+)?）)")
 _GROUPED_DECIMAL = re.compile(r"[+-]?[1-9][0-9]{0,2}(?:,[0-9]{3})+(?:\.[0-9]+)?")
 _PLAIN_DECIMAL = re.compile(r"[+-]?[0-9]+(?:\.[0-9]+)?")
+LOCAL_PRESERVATION_REASON = "程序说明：v4单指标格式保真；保留原文和null，不推断数值或符号。"
+
+
+def local_metric_qualifier(raw):
+    """Only the bounded source spellings observed by the workpaper owner."""
+    raw = raw.strip()
+    if raw.startswith(("近", "约")):
+        return "approximate"
+    if raw.startswith(("超", "突破")) or re.search(r"\d余", raw):
+        return "greater_than"
+    return "exact"
+
+
+def check_local_metric_units(metric):
+    """Also run before null return: uncertainty cannot relabel a magnitude."""
+    from .workpaper import _money_unit_spelling
+
+    unit, source = metric.get("unit"), metric.get("source_unit")
+    raw = metric.get("raw_value")
+    if isinstance(raw, str) and "人民币" in raw and metric.get("currency") not in (None, "人民币", "CNY", "RMB"):
+        raise ValueError("currency conflicts with the explicit raw value")
+    if isinstance(raw, str) and (match := re.search(r"(人民币)?(万亿元|亿元|百万元|万元|千元|元)(人民币)?$", raw.strip())):
+        declared = {_money_unit_spelling(u) for u in (unit, source) if u is not None}
+        if declared and declared != {match[2]}:
+            raise ValueError("source_unit cannot relabel the raw monetary magnitude")
+    if unit is not None and source is not None and unit != source:
+        if not (isinstance(unit, str) and isinstance(source, str) and (
+            ((source, unit) in {("%", "百分点"), ("％", "百分点"), ("个百分点", "百分点")}
+             and (metric.get("value") is not None or isinstance(raw, str) and raw.endswith("个百分点")))
+            or bool(_money_unit_spelling(unit) and _money_unit_spelling(unit) == _money_unit_spelling(source))
+            or source.replace("／", "/") == unit.replace("／", "/"))):
+            raise ValueError("source_unit cannot relabel a numeric magnitude")
+
+
+def _local_number(text, metric):
+    """Read a literal proposal for comparison only, never assign its value."""
+    from .workpaper import _money_unit_spelling
+
+    text = text.strip()
+    if _ACCOUNTING_NUMBER.fullmatch(text):
+        return -Decimal(text[1:-1].replace(",", ""))
+    text = re.sub(r"^(?:超过|突破|近|约|超)\s*", "", text)
+    negative = re.match(r"^(?:同比)?下降", text)
+    text = re.sub(r"^(?:同比)?(?:下降|增长)", "", text)
+    unit = metric.get("source_unit") or metric.get("unit")
+    if unit:
+        if not isinstance(unit, str):
+            return None
+        text = text.replace("／", "/")
+        suffix = unit.replace("／", "/")
+        # A repeated '%' is display decoration, never percentage points.
+        if suffix in {"%", "％"}:
+            text = text.rstrip("%％").strip()
+        elif text.endswith(suffix):
+            text = text[:-len(suffix)].strip()
+        elif (match := re.search(r"(万亿元|亿元|百万元|万元|千元|元)$", text)):
+            if not (_money_unit_spelling(unit) and _money_unit_spelling(unit) == match[1]):
+                return None
+            text = text[:match.start()].strip()
+        elif text.endswith(("万", "亿")) and unit.startswith(text[-1]):
+            # Observed 1,971万 beside 万人次; no magnitude conversion.
+            text = text[:-1].strip()
+    text = text.removesuffix("余").strip()
+    if not (_PLAIN_DECIMAL.fullmatch(text) or _GROUPED_DECIMAL.fullmatch(text)):
+        return None
+    value = Decimal(text.replace(",", ""))
+    return -value if negative else value
+
+
+def _preserve_local_metric(metric):
+    """Salvage known formatting only after checking the explicit proposal."""
+    from pydantic import ValidationError
+    from .workpaper import WorkpaperMetric
+
+    try:
+        check_local_metric_units(metric)
+        WorkpaperMetric.model_validate(metric, context={"source_spelling_v24": True})
+    except ValidationError as exc:
+        allowed = ("metric qualifier must match original raw value", "metric values must be decimal strings",
+                   "normalized value must preserve the original value and unit",
+                   "unnormalized metric requires an uncertainty reason", "unknown unit requires a null normalized value")
+        if any(error["type"] != "value_error" or not any(
+            message in error["msg"] for message in allowed) for error in exc.errors()):
+            return False
+    except ValueError:
+        return False
+    else:
+        if metric.get("value") is not None:
+            return False
+        # New raw/null values still acquire a durable marker for unit checks.
+    raw, value = metric.get("raw_value"), metric.get("value")
+    if not isinstance(raw, str) or not raw.strip() or metric.get("qualifier", "exact") not in {
+        "exact", "approximate", "greater_than"
+    }:
+        return False
+    if metric.get("qualifier", "exact") not in {"exact", local_metric_qualifier(raw)}:
+        return False
+    if (metric.get("unit") == "百分点" and metric.get("source_unit") in {"%", "％", "个百分点"}
+        and not raw.endswith("个百分点")):
+        return False  # A format fallback cannot decide a rate/point interpretation.
+    if value is not None:
+        if not isinstance(value, str):
+            return False
+        reference, proposal = _local_number(raw, metric), _local_number(value, metric)
+        if reference is None or proposal is None or reference != proposal:
+            if not (raw.strip() in {"-", "不适用", "扭亏"} and value.strip() == raw.strip()):
+                return False
+    reason = metric.get("uncertainty_reason")
+    if reason is not None and (not isinstance(reason, str) or not reason.strip()):
+        return False
+    metric.update(value=None, qualifier=local_metric_qualifier(raw),
+        uncertainty_reason="；".join(dict.fromkeys(filter(None, (reason, LOCAL_PRESERVATION_REASON)))))
+    return True
 
 
 def _same_unit_grouped_value(metric):
@@ -72,6 +186,8 @@ def normalize_directional_metric_format(raw_fact, *, policy=None):
     complete accounting parentheses beside an agreeing explicit negative value.
     V3 also removes proper value grouping only beside an agreeing same-unit raw
     number; it preserves the sign/decimal spelling and records the operation.
+    V4 additionally preserves recognized decoration/qualifier spellings at the
+    original metric index, after checking the proposal and explicit units.
     All other fields survive typed/source checks; none are dropped or guessed.
     """
     if policy not in (None, *METRIC_FORMAT_POLICIES):
@@ -87,7 +203,7 @@ def normalize_directional_metric_format(raw_fact, *, policy=None):
         if not isinstance(metric, dict):
             continue
         raw, value = metric.get("raw_value"), metric.get("value")
-        if policy == GROUPED_DECIMAL_METRIC_FORMAT_POLICY:
+        if policy in (GROUPED_DECIMAL_METRIC_FORMAT_POLICY, LOCAL_METRIC_PRESERVATION_POLICY):
             plain = _same_unit_grouped_value(metric)
             if plain is not None:
                 metric["value"] = plain
@@ -95,6 +211,10 @@ def normalize_directional_metric_format(raw_fact, *, policy=None):
                     f"value={value}→{plain}；仅去除正确三位千分组，原raw/单位/符号/期间/引用未改，"
                     "非新的模型源核或语义接受。")
                 continue
+        if policy == LOCAL_METRIC_PRESERVATION_POLICY:
+            if _preserve_local_metric(metric):
+                notes.append(f"事实{copied.get('fact_id', '未知编号')}.metrics.{index}：{LOCAL_PRESERVATION_REASON}")
+            continue  # Do not inherit legacy direction/null shortcuts on conflicts.
         if policy in (RAW_NULL_METRIC_FORMAT_POLICY, GROUPED_DECIMAL_METRIC_FORMAT_POLICY) and isinstance(raw, str) and raw.strip() and _compatible_units(metric):
             reason = metric.get("uncertainty_reason")
             local_reason = None

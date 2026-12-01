@@ -1,5 +1,17 @@
 # 公司画像开发路线纠偏：文档交付与审核
 
+## 417. 6.GK审核补缺后实施：v4局部指标保真与v2双池原入口离线交付完成
+
+用户批注任务卡要求先审核、无问题即实施。A复核6.GK目标与已有依据，按apply/business-first及A/B v3授权两个不重叠写集，保护起点6ae32995及既有dirty，B1格式/B2路由并行，A独审和规范/Git。补清持久policy、旧作者修订、原provider逻辑route guard、实际meter字段及新mode继承v24/v18/v6/v9，不新增模型字段/验证平台。此轮仅离线实现/受控入口，无新付费/样本/窗口/生产授权。
+
+[实现结果](workpaper-dual-pool-alignment-20261201/implementation/result.md)：v4继承v3机械分组，问题metric原位null/raw/source_unit/限定/原因及合法同伴保留，null前仍核明确金额单位/提案冲突；错数/符号/量级/币种/引用及正文源错误不洗白。generation/quality各可选local消费身份空时不序列化，旧作者generation不改，新修订policy随review持久；旧raw-null不因新policy被追溯重解。电影原wireOI-F3/CC-F2/CC-F4新增3有源候选，4合法同伴指标保、3问题值null，CC-F3源不全仍隔离；不是新源核或质量通过。
+
+新task_plan.v2按角色保semantic_extraction/workpaper_review两池，逻辑snapshot先冻完整许可member/resource/model/host、route/config指纹，执行前/逻辑请求/物理发送前重核，不自己分配provider或改变重试策略。时限取候选配置/plan/总余时min，v2准备计总窗，旧v1清池/shape/hash/时钟保持；实际Flash终核不标Grok高阶。reading_budget及bounded_entry meter最窄接点从真实profile带floor/effort/stream/auto output策略，实际schema由gateway原函数解析，不跨配置model猜。A审核期间最新ZAI为high2700/900，按实际快照冻结，未回改公共config。
+
+35格式新例（旧作者修订/ownfinal拒绝/持久三读及源反例）、23路由新例（原provider/super/LlmClient非空first_read→磁盘review→repair/final三读）及后补2实际meter/v4 gateway消费用例通过，共60不同新受控用例。A真实配置3+3snapshot、合法+nullable同伴及明确万元/null不借元放行窄挑战通过，12旧JSON和现555hash/原GI三完整投影保持。必要兼容分列：v1短15、旧report4通过，格式owner回归133过/4旧v21断言失败基线复现归C不改；宽CLI/enrich选择中断不计全过。没有为消除旧失败扩大scope或宣称全仓全绿。
+
+有限Review无新增阻塞；原provider guard和meter接点为本卡直接P2已补，公共网关/共享配置/默认StageBudget与并发不改。GK3—5按实现/离线验收勾完成，95%/99%/真实多源实效仍未测、不回算旧失败或启生产。用法补原HTTP/CLI文档，下一先稳定隔离snapshot再有界真实观察，不重抽99。B1清85文件1028028字节、B2清337文件13073478逻辑字节，A基线/临时helper在隔离暂存后清；必要小回执一套/无测试库全文副本，官方PDF/cache/旧555/既有dirty及并行提交保护。strict/diff、本人普通commit/push同卡完成，实际hash在最终回复。
+
 ## 416. 6.GK对齐双池和指标局部保真：建议主干属实，规范先行，代码/真实验证未实施
 
 用户提供LLM团队双池与全链路约束优化交接，要求充分理解、客观核问题并在必要时同步OpenSpec。A用explore做代码/保存回执离线评估，读唯一产品/验收/当前卡及A/B，基线21d41a38/既有dirty保护；公共团队change、config和utils/llm只读，0模型/网络测试/业务写入/服务或配置操作，不为本轮分析另开运行卡。

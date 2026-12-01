@@ -1,0 +1,23 @@
+{
+  "task": "6.GK",
+  "kind": "implementation_baseline_no_model_calls",
+  "head": "05b54c96820cd2d51cd5152f6daa8b33858825ab",
+  "research_root": "/home/python/Quote/data/research/company_profile_research_v1_20261123",
+  "research_files": 555,
+  "research_tree_sha256": "401ff4947bf18ce09ded0d65cbfe28507dfb12ec54b2d20c18da7675f5251f8f",
+  "original_manifest_reference": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/b-protection-baseline.json",
+  "original_manifest_sha256": "3f5def3ad5e236452b39b8f6df07732ffbad27c56d449ce74331e82de657e299",
+  "protected_readonly_sha256": {
+    "config/13_llm.json": "58513fecba7aac05d10b0a35f8373473c5324d39d81ef856d7f97d7cff2c34cf",
+    "utils/llm/client.py": "2dcd801a5c4f44ccd3fc8d944ffeabe147f0f5ba7b42b62453dded0609b6d001",
+    "utils/llm/models.py": "aa24989a1396726cb6c2242d3a72413d543d9bac9f7987003d0a86eeb2f84241",
+    "utils/llm/budget.py": "d013a3db0a903fa32c0cbf8423e4870efe6b9ba51fe71833e148837057757dd4",
+    "utils/llm/orchestration/pool.py": "a8ec18e2976d9fa2e995c03e586a3e89bfee3db41c85df25b9d73a8c19970a31",
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "tests/unit/test_research/test_company_profile_core_skeleton.py": "f33f5c1b7a21f83e290198f91933afc23ea7bac3d995d81161405e7f58d80182",
+    "tests/unit/test_research/test_company_profile_owned_page_facts.py": "835d3affe911ad88b52b623c1c1fde10c330941a8459765b3368a1631ada8f6a"
+  },
+  "model_calls": 0,
+  "main_writes": 0
+}

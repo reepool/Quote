@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-12-01 6.GK3—5实现/离线验收已收口，见[结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-alignment-20261201/implementation/result.md)：35格式+25路由/集成新用例通过（0真实公司数），原电影3候选/4合法同伴挽回、3null及错误引用仍拒；新v2两池/各成员payload/floor/时限和原两阶段/三读成立。旧owner4版本断言基线复现归C、宽CLI未完成不计通过；旧99/555及原GI三投影保持。本卡0新模型/主写/生产，真实多源实效尚未评，不改变旧质量分或95%/99%，不恢复GJ预算；下一真实观察须先冻结隔离配置/许可成员/公开范围和有限总额。
+
 2026-12-01 6.GK仅完成[双池/局部格式保真评估及规范](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-alignment-20261201/assessment.md)，非新质量测试或旧失败回算。受控反例确认v3能修同值千分组、但百分号装饰/部分限定写法仍会拖整条fact；真实GJ电影回执有相同问题。新逻辑route计划须冻结所有许可候选成员/实际输出floor、角色/思考/预算/截止；逐成功模型归属，Flash源审不虚标高阶。新格式挽回须typed/原文/独立源审及自身final，不能把保留率当准确率。代码实施及真实多源验证未做，未来按新卡另定样本/授权/资源，旧99/555及95%/99%、旧分/窗口和生产边界不变。
 
 2026-12-01 [6.GJ常规自动收口评估结束、未通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/result.md)：首次6完整/18基础问13满足5部分，已审173末段实际实例169完整支持（实例诊断非正式唯一对象准确率）。主A将OCT轻资产细节保补充，未以缺字段拒稿。R1通用源层级v9/机制优先v6三owner修复经12直接+12兼容，电影源/主干实效、S出租final和T租金有改善；共享utils/llm/client.py并行变化触发原冻结保护，H/G/T/M未完成核修、不采纳未final候选。本卡44记账尝试/40有效HTTP、1698974已知usage+478280未知预留=2177254保守账本、0恢复/费用unknown，累计原限内，0主写/新公司/生产。旧GF14/20/85%/99.48%不变；本卡执行和有限修复收尾不等于95%/99%或100家放行，后续先解决执行隔离/版本归属，不追加本卡窗口。

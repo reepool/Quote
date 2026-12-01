@@ -71,12 +71,14 @@ def _profile_payloads(request: ReportSemanticRequestV3):
                 messages=messages,
                 schema=schema,
                 schema_name="company_profile_report_response",
-                mode="json_object",
+                mode=LlmClient._select_output_mode(profile, schema),
                 temperature=0,
-                max_output_tokens=request.max_output_tokens,
+                max_output_tokens=max(request.max_output_tokens, profile.min_output_tokens),
                 max_output_tokens_field=profile.max_output_tokens_field,
                 stream=profile.stream,
                 stream_include_usage=profile.stream_include_usage,
+                disable_thinking=profile.disable_thinking,
+                reasoning_effort=profile.reasoning_effort,
             )
         )
     return built
@@ -85,18 +87,29 @@ def _profile_payloads(request: ReportSemanticRequestV3):
 def _meter_payload(request: ReportSemanticRequestV3, meter: Mapping[str, Any]):
     """The one payload this task will send. Not a second estimate from the pool."""
     messages, schema = _request_messages(request)
+    # This task-bound profile is authoritative. A global lookup by model can
+    # silently mix another source's output floor or reasoning into this plan.
+    mode = str(meter.get("structured_output_mode") or "json_object")
+    if "supported_structured_output_modes" in meter:
+        from types import SimpleNamespace
+
+        mode = LlmClient._select_output_mode(SimpleNamespace(
+            structured_output_mode=mode,
+            supported_structured_output_modes=meter["supported_structured_output_modes"],
+            allow_prompt_only=bool(meter.get("allow_prompt_only"))), schema)
     return LlmClient._build_payload(
         model=str(meter["model"]),
         messages=messages,
         schema=schema,
         schema_name="company_profile_report_response",
-        mode="json_object",
+        mode=mode,
         temperature=0,
-        max_output_tokens=request.max_output_tokens,
+        max_output_tokens=max(request.max_output_tokens, int(meter.get("min_output_tokens") or 0)),
         max_output_tokens_field=str(meter.get("max_output_tokens_field") or "max_tokens"),
         stream=bool(meter.get("stream")),
         stream_include_usage=bool(meter.get("stream_include_usage", True)),
         disable_thinking=bool(meter.get("disable_thinking")),
+        reasoning_effort=str(meter.get("reasoning_effort") or ""),
     )
 
 
@@ -115,7 +128,7 @@ def request_bounds(request: ReportSemanticRequestV3) -> tuple[int, int]:
     reservations = []
     sizes = []
     for payload in payloads:
-        output = payload.get("max_completion_tokens", payload.get("max_tokens"))
+        output = payload.get("max_completion_tokens", payload.get("max_tokens", payload.get("max_output_tokens")))
         declared = int(output or 0)
         if (
             cushion

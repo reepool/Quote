@@ -1,0 +1,14 @@
+{
+  "task": "6.GK",
+  "kind": "A independent backwards compatibility check",
+  "main_research_files_unchanged": 555,
+  "existing_three_complete_profile_projections_equal_GI": true,
+  "source_policy": "optional new metadata omitted from legacy serialization",
+  "model_calls": 0,
+  "main_writes": 0,
+  "profile_sha256": {
+    "601688.SH": "d261cbb2587442dc4bce1595cc033ee84b92fab252191c81472a49e46bfb8789",
+    "000750.SZ": "04695c82fd3671ddb264f7a0e48e296661fcf016f8a9c9034d8f63cf12554de5",
+    "000058.SZ": "91eda30a2e925a2d2bdcff756fb76b26954d5e38d25fb330a4957cdf3bfaa921"
+  }
+}

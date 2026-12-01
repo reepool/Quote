@@ -1,18 +1,28 @@
 """Explicit job-plan dependency wiring; operations remains the business owner."""
 from __future__ import annotations
 
-from dataclasses import replace
-from datetime import date
-from decimal import Decimal
 import hashlib
 import json
 import os
-from pathlib import Path
 import time
+from collections.abc import Callable
+from dataclasses import asdict, replace
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
+
+from utils.config_manager import UnifiedConfigManager
+from utils.llm import LlmClient, load_project_environment
+from utils.llm.budget import (
+    DEVELOPMENT_UNPRICED_BILLING,
+    LlmRunBudget,
+    LogicalRecoveryPolicy,
+)
+from utils.llm.models import project_root
 
 from .models import PRODUCTION_AUTHORIZATION
 from .operations import execute_published_task
@@ -20,10 +30,6 @@ from .publication import load_publication_control, publication_allows_new_writes
 from .stage5_provider import CommonGatewaySemanticProvider
 from .workpaper_enrichment import WorkpaperEnrichmentPlan
 from .workpaper_llm import workpaper_processing_identity
-from utils.config_manager import UnifiedConfigManager
-from utils.llm import LlmClient, load_project_environment
-from utils.llm.budget import DEVELOPMENT_UNPRICED_BILLING, LlmRunBudget, LogicalRecoveryPolicy
-from utils.llm.models import project_root
 
 
 class _PlanModel(BaseModel):
@@ -40,6 +46,51 @@ class _Profile(_PlanModel):
     max_output_tokens_field: Literal["max_tokens", "max_completion_tokens", "max_output_tokens"] | None = None
 
 
+class _RouteMember(_PlanModel):
+    name: str = Field(min_length=1)
+    resource: str = Field(min_length=1)
+    model: str = Field(min_length=1)
+    host: str = Field(min_length=1)
+
+
+class _RouteSnapshot(_PlanModel):
+    name: str = Field(min_length=1)
+    pool: str = Field(min_length=1)
+    route_fingerprint: str = Field(pattern=r"^[0-9a-f]{64}$")
+    config_fingerprint: str = Field(pattern=r"^[0-9a-f]{64}$")
+    logical_seconds: float = Field(gt=0)
+    members: tuple[_RouteMember, ...] = Field(min_length=1)
+
+
+def logical_route_snapshot(config: Any, name: str) -> dict[str, Any]:
+    """Capture a route's permission set before authorizing a v2 task plan.
+
+    The gateway route fingerprint intentionally omits transport/resource timing.
+    Bind that configuration too, without persisting credentials or dispatching.
+    """
+    route = config.route_for_profile(name)
+    description = config.describe_logical_profile(name)
+    if route is None or not description.enabled:
+        raise ValueError("task route must be an enabled configured pool")
+    profiles = config.concrete_profiles_for(name)
+    resources = {config.resource_for_profile(p).name: config.resource_for_profile(p) for p in profiles}
+    contract = {"route": route.safe_dict(), "pool": config.pools[route.pool].safe_dict(),
+        "profiles": [asdict(p) for p in profiles],
+        "resources": {key: asdict(value) for key, value in sorted(resources.items())},
+        "orchestration": asdict(config.orchestration)}
+    return {"name": name, "pool": route.pool,
+        "route_fingerprint": config.route_fingerprint(name),
+        "config_fingerprint": hashlib.sha256(json.dumps(contract, sort_keys=True).encode()).hexdigest(),
+        "logical_seconds": min(p.timeout_seconds for p in profiles),
+        "members": [{"name": p.name, "resource": config.resource_for_profile(p).name,
+            "model": p.model, "host": urlsplit(p.base_url).hostname} for p in profiles]}
+
+
+def _validate_route_snapshot(config: Any, spec: _RouteSnapshot) -> None:
+    if logical_route_snapshot(config, spec.name) != spec.model_dump(mode="json"):
+        raise ValueError("task route configuration or permitted members changed since plan freeze")
+
+
 class _Budget(_PlanModel):
     seconds: float = Field(gt=0, le=12600)
     tokens: int = Field(gt=0, le=3_000_000)
@@ -52,7 +103,7 @@ class _Budget(_PlanModel):
 
 class CompanyProfileTaskPlan(_PlanModel):
     """Parameters of one explicitly authorized research invocation, not a grant."""
-    schema_version: Literal["company_profile_task_plan.v1"]
+    schema_version: Literal["company_profile_task_plan.v1", "company_profile_task_plan.v2"]
     run_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$")
     authorization_status: Literal["planned", "authorized"] = "planned"
     approval_reference: str = ""
@@ -62,8 +113,8 @@ class CompanyProfileTaskPlan(_PlanModel):
     knowledge_cutoff: date
     output_root: Path
     checkpoint_root: Path
-    extract: _Profile
-    review: _Profile
+    extract: _Profile | _RouteSnapshot
+    review: _Profile | _RouteSnapshot
     budget: _Budget
     review_plans: tuple[dict[str, Any], ...] = ()
     enrichment_plan: WorkpaperEnrichmentPlan | None = None
@@ -87,9 +138,20 @@ class CompanyProfileTaskPlan(_PlanModel):
             raise ValueError("task plan requires distinct canonical stocks and their document versions")
         if self.authorization_status == "authorized" and not self.approval_reference.strip():
             raise ValueError("authorized task plan requires its approval reference")
+        routed = self.schema_version == "company_profile_task_plan.v2"
+        if routed:
+            if (not isinstance(self.extract, _RouteSnapshot) or not isinstance(self.review, _RouteSnapshot)
+                or (self.extract.name, self.extract.pool) != ("semantic_extraction", "shared_semantic")
+                or (self.review.name, self.review.pool) != ("workpaper_review", "workpaper_review")):
+                raise ValueError("v2 plans require frozen extraction and review logical pool routes")
+            if "subject_scope_limits" in self.model_fields_set and not self.subject_scope_limits:
+                raise ValueError("v2 plans retain the existing source-review subject limits")
+            self.subject_scope_limits = True
+        elif not isinstance(self.extract, _Profile) or not isinstance(self.review, _Profile):
+            raise ValueError("v1 plans require concrete profile contracts")
         if (self.budget.logical_seconds > self.budget.seconds
             or self.budget.recoveries > self.budget.physical_requests
-            or any(p.attempt_seconds > self.budget.logical_seconds for p in (self.extract, self.review))):
+            or (not routed and any(p.attempt_seconds > self.budget.logical_seconds for p in (self.extract, self.review)))):
             raise ValueError("task plan time/recovery limits are inconsistent")
         if self.action != "review_batch" and self.review_plans:
             raise ValueError("only review_batch can load saved review plans")
@@ -155,11 +217,22 @@ class CompanyProfileLocalTaskPlan(_PlanModel):
 class _PlanProvider(CommonGatewaySemanticProvider):
     """Bind each original gateway request to this invocation's explicit source."""
     document_versions: dict[str, str]
+    route_specs: tuple[_RouteSnapshot, ...] = ()
 
     def workpaper_request(self, **kwargs):
         report = kwargs["report"]
         if self.document_versions.get(report.instrument_id) != report.document_version:
             raise ValueError("task plan does not authorize this stock/report version")
+        if self.route_specs:
+            for spec in self.route_specs:
+                _validate_route_snapshot(self._client.config, spec)
+            is_review = kwargs["purpose"] in {"review_profile_workpaper", "verify_profile_workpaper_repair"}
+            spec = self.route_specs[1 if is_review else 0]
+            kwargs["profile_override"] = spec.name
+            kwargs["timeout_seconds"] = min(spec.logical_seconds, self._timeout_seconds,
+                self.run_budget.remaining_time())
+            if kwargs["timeout_seconds"] <= 0:
+                raise TimeoutError("task budget expired before role request")
         self.execution_authorization["document_version"] = report.document_version
         return super().workpaper_request(**kwargs)
 
@@ -173,10 +246,13 @@ def _save_result(path: Path, value: dict) -> None:
 class _TaskReceiptTransport:
     """Keep this explicit research run's public wire bodies, never credentials."""
 
-    def __init__(self, delegate: Any, directory: Path) -> None:
+    def __init__(self, delegate: Any, directory: Path, before_send: Callable[[], None] | None = None) -> None:
         self.delegate, self.directory, self.sequence = delegate, directory, 0
+        self.before_send = before_send
 
     async def send(self, url, headers, payload, timeout_seconds):
+        if self.before_send is not None:
+            self.before_send()
         self.sequence += 1
         self.directory.mkdir(parents=True, exist_ok=True)
         path = self.directory / f"{self.sequence:03d}.json"
@@ -211,6 +287,7 @@ async def execute_configured_task(
     Reusing a started run_id never constructs a fresh budget. An interrupted run
     remains inspectable; a new execution requires a new bounded authorized plan.
     """
+    entry_started = time.monotonic()
     source = Path(execution_plan_file).read_text(encoding="utf-8")
     metadata = json.loads(source)
     local = isinstance(metadata, dict) and metadata.get("schema_version") == "company_profile_local_task_plan.v1"
@@ -273,8 +350,14 @@ async def execute_configured_task(
     config = llm_config if llm_config is not None else UnifiedConfigManager("config").get_llm_config()
     if not config.enabled:
         raise ValueError("LLM gateway is disabled")
+    routed = plan.schema_version == "company_profile_task_plan.v2"
     profiles = {}
     for spec in (plan.extract, plan.review):
+        if routed:
+            _validate_route_snapshot(config, spec)
+            if any(not os.environ.get(config.profiles[p.name].api_key_env) for p in spec.members):
+                raise ValueError("task route member credentials are not configured")
+            continue
         profile = config.profiles.get(spec.name)
         if (profile is None or not profile.enabled or profile.model != spec.model
             or urlsplit(profile.base_url).hostname != spec.host
@@ -289,11 +372,15 @@ async def execute_configured_task(
         if spec.name in profiles and profiles[spec.name] != bound:
             raise ValueError("one profile cannot carry conflicting task-local settings")
         profiles[spec.name] = bound
-    config = replace(config, profiles=profiles, routes={}, pools={})
+    if not routed:
+        config = replace(config, profiles=profiles, routes={}, pools={})
+    deadline = (entry_started if routed else time.monotonic()) + plan.budget.seconds
+    if deadline <= time.monotonic():
+        raise TimeoutError("task budget expired while preparing route inputs")
     run_root.mkdir(parents=True, exist_ok=True)
     with marker.open("x", encoding="utf-8") as stream:
         json.dump({"plan_sha256": fingerprint}, stream)
-    budget = LlmRunBudget(deadline=time.monotonic()+plan.budget.seconds, prices={},
+    budget = LlmRunBudget(deadline=deadline, prices={},
         max_tokens=plan.budget.tokens, max_requests=plan.budget.physical_requests,
         max_cost_cny=plan.budget.priced_cost_cny, ledger_path=run_root/"budget.json",
         billing_mode=DEVELOPMENT_UNPRICED_BILLING, recovery_policy=LogicalRecoveryPolicy(plan.budget.recoveries, 1),
@@ -301,15 +388,40 @@ async def execute_configured_task(
     client = None
     try:
         client = LlmClient(config, physical_budget=budget)
-        client.transport = _TaskReceiptTransport(client.transport, run_root / "receipts")
+        def check_routes():
+            for spec in (plan.extract, plan.review):
+                _validate_route_snapshot(client.config, spec)
+        client.transport = _TaskReceiptTransport(client.transport, run_root / "receipts",
+            before_send=check_routes if routed else None)
         provider = _PlanProvider(client=client, profile=plan.extract.name, max_output_tokens=12000,
             timeout_seconds=plan.budget.logical_seconds,
             execution_authorization={"status": "authorized", "approval_reference": plan.approval_reference})
         provider.document_versions = plan.document_versions
+        if routed:
+            provider.route_specs = (plan.extract, plan.review)
+        role_options = {}
+        if routed:
+            from .workpaper import BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+
+            role_options["business_role_review_policy"] = BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
         identity = workpaper_processing_identity(real=True, review=True, review_profile=plan.review.name,
-            subject_scope_limits=plan.subject_scope_limits)
+            subject_scope_limits=plan.subject_scope_limits, **role_options)
         identity.update(logical_request_timeout_seconds=plan.budget.logical_seconds,
             review_max_output_tokens=16384, repair_profile=plan.extract.name)
+        if routed:
+            from .workpaper_llm import (
+                EARNING_FIRST_SECTION_GUIDE_VERSION,
+                NESTED_NUMBERING_PREPROCESSING_VERSION,
+            )
+            from .workpaper_metric_format import (
+                LOCAL_METRIC_PRESERVATION_POLICY,
+                METRIC_FORMAT_FLAG,
+            )
+
+            identity[METRIC_FORMAT_FLAG] = LOCAL_METRIC_PRESERVATION_POLICY
+            identity.update(section_guide_version=EARNING_FIRST_SECTION_GUIDE_VERSION,
+                preprocessing_version=NESTED_NUMBERING_PREPROCESSING_VERSION)
+            identity["task_route_snapshots"] = [spec.model_dump(mode="json") for spec in provider.route_specs]
         result = await execute_published_task(action=normalized, provider=provider,
             processing_identity=identity, execution_budget=budget, token_budget=plan.budget.tokens,
             max_items=len(plan.instrument_ids), max_elapsed_seconds=budget.remaining_time(),

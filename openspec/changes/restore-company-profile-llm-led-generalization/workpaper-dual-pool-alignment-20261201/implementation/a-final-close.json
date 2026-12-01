@@ -1,0 +1,65 @@
+{
+  "task": "6.GK",
+  "state": "implementation_and_offline_vertical_slice_completed",
+  "review": {
+    "blocking_remaining": 0,
+    "preexisting_version_assertions_not_modified": 4,
+    "uncompleted_wide_legacy_CLI_selection_not_counted_as_pass": true,
+    "plan_review_corrections": [
+      "durable local metric policy on generation and review",
+      "enabled logical route through the original provider guard",
+      "meter carries actual selected profile floor and output strategy",
+      "new logical mode retains current v24/v18/v6/v9 baseline"
+    ]
+  },
+  "verification": {
+    "new_metric_cases": 35,
+    "new_routing_cases": 25,
+    "new_cases_total": 60,
+    "transport": "controlled/offline; no live model quality claim",
+    "original_TaskService_nonempty_two_stage_and_fresh_equal": true,
+    "old_author_v4_repair_own_final_persist_positive_and_negative": true,
+    "saved_real_movie_source_candidates_restored": 3,
+    "valid_sibling_metrics_kept": 4,
+    "metric_values_null_in_original_positions": 3,
+    "wrong_source_candidate_still_rejected": true,
+    "A_narrow_independent_challenges": "passed",
+    "existing_GI_three_full_projections_unchanged": true,
+    "openspec_strict": "passed",
+    "owned_diff_check": "passed",
+    "tested_source_hashes_match": true
+  },
+  "readonly_scope": {
+    "research_files_unchanged": 555,
+    "existing_companies": 99,
+    "preexisting_four_source_test_files_unchanged": true,
+    "shared_gateway_or_config_modified_by_this_task": false,
+    "baseline_dependency_drift": [],
+    "dependency_drift_policy": "other-team changes are not reverted or included; no live call was made"
+  },
+  "git": {
+    "initial_head": "6ae32995",
+    "A_source_baseline_head": "05b54c96820cd2d51cd5152f6daa8b33858825ab",
+    "concurrent_head_before_own_commit": "e40bea58384fa32390a1a709547ebec21ff902bc",
+    "shared_document_own_deltas_isolated": true,
+    "preexisting_workspace_edits_preserved": true,
+    "outcome": "ordinary owned commit and push reported with actual hash in final response"
+  },
+  "cleanup": {
+    "B1_files_removed": 85,
+    "B1_logical_bytes_removed": 1028028,
+    "B2_files_removed": 337,
+    "B2_logical_file_bytes_removed": 13073478,
+    "A_root": "/home/python/Quote/data/QuoteBak/company-profile-6gk-impl-a-8CdgO9As",
+    "A_files_removed": 11,
+    "A_logical_bytes_removed": 3425654,
+    "A_scope": "nine own document baselines and two staging/cleanup helpers; no business data or sole source evidence",
+    "remaining_evidence": "small handoffs, assessment/result and A checks; no test DB or duplicate full-text export"
+  },
+  "new_model_calls": 0,
+  "main_research_writes": 0,
+  "service_changes": 0,
+  "production_activation": false,
+  "live_dual_pool_semantic_quality": "not assessed; requires a new explicitly bounded run with isolated frozen source/config",
+  "historical_quality_scores_recomputed": false
+}

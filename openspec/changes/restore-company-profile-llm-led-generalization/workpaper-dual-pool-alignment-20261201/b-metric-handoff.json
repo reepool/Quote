@@ -1,0 +1,53 @@
+{
+  "task": "6.GK.B1.metric-preservation",
+  "status": "ready_for_A_review_and_B2_integration",
+  "authorized_baseline": "6ae32995",
+  "policy": "source_metric_unparsed_value_null.v4.local-preservation",
+  "runtime_prompts_unchanged": ["v24", "v18"],
+  "files": {
+    "research/company_profile/workpaper_metric_format.py": "e863c294014844ecfa92a5801467ca83ca95228f1d22d10e6ff0ed567c37fc00",
+    "research/company_profile/workpaper.py": "d7f5d48e1825ed5a1aede04ab4f429645ce727d09766c5f609d6a4f581ae2d44",
+    "research/company_profile/workpaper_llm.py": "ef5e1764dc34e50d1c540e8ce2df74aa93eada9d83ed881914bcb397a448e258",
+    "research/company_profile/workpaper_review.py": "7c7fb30a26eb6ecd2257d9f6f4bf92b2b562662be8b1c8392a77c89af6b0aa1f",
+    "tests/unit/test_research/test_company_profile_6gk_metric_preservation.py": "e94494a3db4b9cab83f72022a6107d88f6310b871974cb58c2e13aca1ad83ed9"
+  },
+  "saved_movie_wire_sha256": "7bedcd7987755bd561d04e2b7f7acc74d7e4e2f43b48c35a30c393bba2eb81fc",
+  "recovered_candidates": {"OI-F3": 3, "CC-F2": 1, "CC-F4": 0},
+  "recovered_metric_positions": 3,
+  "retained_valid_sibling_metrics": 4,
+  "source_rejected_preserved": ["CC-F3"],
+  "tests": {
+    "new_final": {"passed": 35, "failed": 0, "seconds": 20.15},
+    "nullable_unit_reason_challenge": {"passed": 15, "failed": 0, "deselected": 20, "seconds": 3.89},
+    "initial_new_and_legacy_format": {"passed": 125, "failed": 0, "seconds": 52.64, "overlaps_other_runs": true},
+    "owner_regression": {"passed": 133, "failed": 4, "seconds": 203.23},
+    "legacy_json_exact_roundtrips": 12,
+    "preexisting_failures": {
+      "count": 4,
+      "classification": "C",
+      "test": "test_company_profile_workpaper.py::test_workpaper_contract_passes_real_gateway_schema_with_only_transport_replaced",
+      "assertion_line": 543,
+      "expected": "independent-assertions.v21",
+      "baseline_actual": "company_profile_workpaper.2026-11-28.subject-relationships.v22",
+      "baseline_reproduced_parameter": "[False-False]",
+      "baseline_method": "in-memory load of the four 6ae32995 owner files and reloaded section model, no workspace replacement"
+    },
+    "diff_check": "passed",
+    "ast_parse": "passed"
+  },
+  "review": {"new_blocking": 0, "old_tests_modified": false},
+  "external_calls": 0,
+  "production_writes": 0,
+  "service_changes": 0,
+  "git_mutations": 0,
+  "cleanup": {
+    "status": "completed_after_source_hash_and_no_open_handle_checks",
+    "paths": [
+      "/home/python/Quote/data/QuoteBak/company-profile-6gk-b1-16i8EbIw",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gk-b1-tests"
+    ],
+    "files": 85,
+    "logical_bytes": 1028028,
+    "retained": ["b-metric-handoff.md", "b-metric-handoff.json"]
+  }
+}
