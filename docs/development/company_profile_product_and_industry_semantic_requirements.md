@@ -7,6 +7,8 @@
 
 ## 0. 文档权威关系
 
+2026-12-01 [6.GK双池对齐评估](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-alignment-20261201/assessment.md)已核代码与保存回执并同步目标规范，尚未实施：新模式选章/抽取/修订用semantic_extraction，初审/终核用workpaper_review；实际模型/思考强度按成员记录，池名不等于必经Grok。纯格式问题应版本化单指标null保原文而不连坐合法事实，实质数值/量级/引用错误不借null放行；effective输出及任务时限/预算须对齐，旧固定合同/成绩保持。主营三问先行、不新增业务必填或新平台，本轮0真实调用/主写/配置或生产启用。
+
 2026-12-01 [6.GJ结果已裁决](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/result.md)：六份普通流程首次全部完成，机制仍漏；一次共性修复只改通用编号层级v9和显式机制优先v6，保旧v8/v5及v24/v18硬约束，无新字段/轮次。电影具体方法真实恢复且首稿主干改善、深赛格出租补充真final通过；共享网关并行漂移中断四份后继，完整自动质量未通过，不新增样本或回算旧分。原99/555及API保持，普通补充和供应链不强求；下一须先隔离执行快照及明确网关版本，再规划必要审核接续，不再共享源码变动中付费运行。
 
 2026-12-01 [6.GJ常规自动画像质量收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-automatic-core-closeout-card.md)获用户实施授权：在六份已见问题年报上，普通目录选章/首读/源核不带人工逐家研究问题或答案，验证主干及责任/主体是否自主保留。沿v24/v18现有能力和有据最小修复，供应链/普通补充/特色可缺，保开放语言与不确定性；独立源参考、旧安全稿及评分不送模型、不回算，原99/555保护。有限实测与必要一次受影响阶段后继按卡累计限额，非新正式20/100或生产。

@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+当前接续[6.GK双池与指标局部保真对齐](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-dual-pool-alignment-card.md)：本轮只评估并更新规范，后续把格式局部保真、原TaskService逻辑双池接入和真实payload/时限预算对齐合并实施，先保存响应/原两阶段纵向闭环，再按实际瓶颈处理并发。公共网关变更保持边界不改，旧具体源合同不清改，实际模型/route成员如实记录。真实运行先隔离稳定代码/配置并另冻候选数据/预算，不能继续旧GJ或先跑新批；供应链/小字段不追完美，每轮先清后做、必要证据一套后清，原99/555和既有dirty保护。
+
 2026-12-01 [6.GJ已交结果及未通过裁决](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/result.md)：普通6首次全完成但主要机制仍漏；唯一R1修通用供源截断/机制表达优先级，电影实际源恢复、S出租final及T租金有改善。并行共享网关源码变化导致四后继未完成，不把A核对当自动终核或继续补窗口。原99/555与actualAPI保持、0主写，必要证据/清理/本人Git同卡交。下一先隔离执行快照并明确网关版本，再以保存稿/候选定向核清剩余主干，不重抽整组/追尾项或先启新20/100/生产。
 
 当前执行[6.GJ常规自动画像质量收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-automatic-core-closeout-card.md)：用户同意上一建议并授权实施。六份已有问题报告经普通first_read→review_batch、不带人工逐家问题/答案，检验v24/v18及有据共性修复是否自主保主干；A原源18条件/资源先冻，B原owner连续开发/直接验证，获准联网真实运行及有限独审、可靠API交付/清理/Git同卡收口。原99/555/旧失败保护，本卡不是新20/100或正式放行；每股累计6000秒/100万/10物理含3恢复，组12600秒/600万/60物理/并发4，无额外窗口或第七家。

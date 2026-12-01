@@ -2,6 +2,34 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Logical routes preserve the shared extraction and source-review pools
+A new explicitly versioned company-profile task mode MUST submit section selection, extraction and repair generation through logical route semantic_extraction, and original-source review and repair final verification through logical route workpaper_review. It MUST preserve the common gateway pools, membership, physical resource controls and bounded retry/failover behavior instead of rebuilding provider dispatch or clearing routing. Historical concrete-profile task plans MUST retain their frozen behavior. New route plans MUST bind permitted concrete members/resources and configuration fingerprints while recording the actual successful member, model, source and requested reasoning settings; a review-pool name or weight MUST NOT certify that Grok or a different model performed the review.
+
+#### Scenario: The review pool selects a Flash fallback
+- **WHEN** a valid source-review request completes through a configured Flash member
+- **THEN** the workpaper records that actual member/model and original-source review result, and does not label it as Grok or automatically satisfy a separately required high-tier-model condition
+- **AND** retries and failover consume the same task's cumulative physical budget and deadline
+
+### Requirement: Source-faithful metric format preservation does not discard valid sibling metrics
+An explicitly versioned metric-format policy MAY retain a well-formed, independently source-bound fact when only an identifiable metric normalization format is unsupported. It MUST retain that metric at its original index with raw_value, source references and semantic qualifiers, null normalized value and a local program explanation, while preserving the authored narrative and other valid metrics. Any reversible spelling normalization MUST preserve value, sign, magnitude and unit. It MUST NOT null arbitrary validation errors or bypass contradictory numerical proposals, unit/currency conflicts, unknown evidence or unsupported narrative. Typed/source checks and independent semantic review still apply, and a revised candidate still requires its own final verification. The policy identity and persisted results MUST survive serialization and fresh-instance reads; old policies and results MUST remain unchanged.
+
+#### Scenario: One percentage-format metric accompanies valid revenue and cost metrics
+- **WHEN** one locally recoverable metric has a faithful quoted raw expression but an unusable normalized spelling, with no substantive value or unit conflict
+- **THEN** the new policy retains the fact and valid sibling metrics and keeps the problematic metric as explicitly unnormalized at its original index
+- **AND** this local recovery neither marks the fact source-verified nor fabricates a value or zero
+
+#### Scenario: An apparent formatting failure conceals a wrong amount or unit
+- **WHEN** the proposal contradicts raw/source values, signs, magnitudes, currency or cited evidence
+- **THEN** the applicable strict rejection or source-review isolation remains effective, rather than laundering the conflict into null
+
+### Requirement: Task admission reflects effective pool payloads and bounded stage clocks
+The new routed mode MUST plan reservations using each relevant role's permitted concrete profiles and the gateway's effective output limit, including profile.min_output_tokens and the actual output-field, reasoning/thinking, schema and stream options. Physical sends MUST use the same payload semantics and cumulative budget; reserved upper bounds MUST be distinguished from supplier usage and fees. Preparation, queue wait, logical execution, physical attempts and overall task windows MUST be distinguishable and remain bounded by their approved scopes. A larger pool or output floor MUST NOT silently enlarge a task's total allowance, reset deadlines, or authorize higher business concurrency.
+
+#### Scenario: A pool member raises a 2500-token selection request to 32768
+- **WHEN** the permitted concrete profile has min_output_tokens=32768
+- **THEN** preflight and physical admission use that effective output reservation, while the actual accepted response and usage are recorded independently
+- **AND** insufficient task budget stops before sending instead of implicitly allocating a new window
+
 ### Requirement: Nested report numbering preserves complete selected source methods
 An explicitly versioned preprocessing identity MAY distinguish a dotted parenthetical outer item from nondotted numeric child items when building report-local section bounds. Selecting the parent MUST retain its child method text and governing source layout up to the next true outer sibling; original page offsets and quoted spans remain verifiable. The implementation MUST use report syntax rather than company names, page lists or economic keyword rules, and historical preprocessing identities MUST retain their original boundaries and serialized evidence.
 
