@@ -141,21 +141,18 @@ def test_controlled_live_config_is_in_memory_and_quota_bounded():
     assert controlled.enabled is True
     assert controlled.pools["shared_semantic"].enabled is True
     assert controlled.pools["shared_semantic"].total_concurrency == 10
-    assert all(
-        controlled.profiles[name].enabled
-        for name in (
-            "semantic_extraction__scorpio_grok",
-            "semantic_extraction__scorpio_luna",
-        )
+    routed_profiles = (
+        "semantic_extraction__scorpio_deepseek",
+        "semantic_extraction__zai",
+        "semantic_extraction__deepseek",
     )
-    for resource_name in ("scorpio:grok", "scorpio:luna"):
+    routed_resources = ("scorpio:deepseek", "zai", "deepseek")
+    assert all(controlled.profiles[name].enabled for name in routed_profiles)
+    for resource_name in routed_resources:
         resource = controlled.provider_resources[resource_name]
         assert resource.hard_max_concurrency == 10
         assert resource.requests_per_minute == 10
-    for profile_name in (
-        "semantic_extraction__scorpio_grok",
-        "semantic_extraction__scorpio_luna",
-    ):
+    for profile_name in routed_profiles:
         profile = controlled.profiles[profile_name]
         assert profile.max_concurrency == 10
         assert profile.requests_per_minute == 0
@@ -174,14 +171,12 @@ def test_pool_stage_can_exceed_provider_caps_without_overriding_them():
     )
 
     assert controlled.pools["shared_semantic"].total_concurrency == 50
-    assert {
-        resource.hard_max_concurrency
-        for resource in controlled.provider_resources.values()
-    } == {10}
-    assert {
-        resource.requests_per_minute
-        for resource in controlled.provider_resources.values()
-    } == {10}
+    routed_resources = [
+        controlled.resource_for_profile(profile)
+        for profile in controlled.concrete_profiles_for("semantic_extraction")
+    ]
+    assert {resource.hard_max_concurrency for resource in routed_resources} == {10}
+    assert {resource.requests_per_minute for resource in routed_resources} == {10}
 
 
 def test_controlled_live_config_supports_lower_per_resource_caps():
@@ -194,19 +189,19 @@ def test_controlled_live_config_supports_lower_per_resource_caps():
         confirmed_provider_rpm=10,
         timeout_seconds=620,
         resource_concurrency_limits={
-            "scorpio:grok": 8,
-            "scorpio:luna": 1,
+            "scorpio:deepseek": 8,
+            "zai": 1,
         },
     )
 
-    assert controlled.provider_resources["scorpio:grok"].hard_max_concurrency == 8
-    assert controlled.provider_resources["scorpio:luna"].hard_max_concurrency == 1
-    assert controlled.provider_resources["scorpio:luna"].default_bulk_concurrency == 1
+    assert controlled.provider_resources["scorpio:deepseek"].hard_max_concurrency == 8
+    assert controlled.provider_resources["zai"].hard_max_concurrency == 1
+    assert controlled.provider_resources["zai"].default_bulk_concurrency == 1
     assert controlled.profiles[
-        "semantic_extraction__scorpio_grok"
+        "semantic_extraction__scorpio_deepseek"
     ].max_concurrency == 8
     assert controlled.profiles[
-        "semantic_extraction__scorpio_luna"
+        "semantic_extraction__zai"
     ].max_concurrency == 1
 
 
@@ -214,8 +209,8 @@ def test_controlled_live_config_supports_lower_per_resource_caps():
     ("limits", "message"),
     [
         ({"unknown": 1}, "unknown routed provider resource"),
-        ({"scorpio:luna": 0}, "positive integer"),
-        ({"scorpio:luna": 11}, "cannot exceed confirmed"),
+        ({"zai": 0}, "positive integer"),
+        ({"zai": 11}, "cannot exceed confirmed"),
     ],
 )
 def test_controlled_live_config_rejects_invalid_resource_caps(limits, message):

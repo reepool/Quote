@@ -81,7 +81,7 @@ def test_cninfo_corporate_action_llm_job_is_manual_governed_resolution():
     assert title_profile["retry_jitter_ratio"] == 0.5
     assert llm_config["llm"]["profiles"]["semantic_extraction__scorpio_grok"][
         "max_concurrency"
-    ] == 8
+    ] == 10
     assert "高置信结果可写入受治理的 resolved 层" in _format_cninfo_corporate_action_llm_report({
         "status": "dry_run", "dry_run": True, "counts": {}, "targets": {},
     })

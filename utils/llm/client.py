@@ -1149,8 +1149,11 @@ class LlmClient:
                     execution_timeout = (
                         execution_deadline is not None
                         and active_deadline == execution_deadline
-                        and execution_deadline - attempt_started
-                        <= profile.attempt_timeout_seconds
+                        and (
+                            execution_deadline - attempt_started
+                            <= profile.attempt_timeout_seconds + 1e-6
+                            or time.monotonic() >= execution_deadline
+                        )
                     )
                     last_error = (
                         LlmDeadlineExceededError(

@@ -40,7 +40,11 @@ LoggingManager().configure(
     LogConfig(
         level=os.getenv("LOG_LEVEL", "WARNING"),
         enable_console=False,
-        enable_file=True,
+        # Avoid synchronous RotatingFileHandler posix.stat() calls on the NFS
+        # QuoteBak mount during unit tests (40-80ms/log blocks asyncio loops).
+        # Tests that specifically verify file logging configure their own
+        # tmp_path handler explicitly.
+        enable_file=False,
         log_directory=str(_TEST_LOG_DIR),
         system_log_filename="sys.log",
         task_log_filename="task.log",
