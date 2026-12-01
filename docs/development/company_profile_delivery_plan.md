@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-01 6.GI已全部收口：用户重启quote-system后，实际三详情及批量200、完整投影等于安全JSON、精确3缺项已解决、目录99；[在线回执](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-http-result.json)已保存，0新模型/任务/重复写入。后续以现有研究画像使用和具体问题有界补读为主，不重跑本卡三家公司或为普通缺项追加批次；正式质量结论及权限保持。
+
 当前[6.GI三家缺项定向精读](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/result.md)已完成三次原enrich真实调用及A原文核查：华泰其他、国海信用/研究、深赛格电站4子问题均补足，新增展示22内容/9指标实例，3安全增量原writer追加，精确3gap关闭而其他缺项/父内容保留。本地query/export/fresh通过，11物理/298732账本/0恢复/555.225业务秒unknown，旧99/552及504历史不改。下一只需quote-system加载新增元数据后核actual三详情/批量与权威JSON一致；当前旧进程仍返原父稿，权限不足已请用户重启，不追加模型/公司或窗口。必要证据一套后清本人临时物与普通Git同卡收尾；按问题成功不算正式未见验收通过。
 
 2026-12-01 [6.GH最后API加载核验完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-http-result.json)：用户重启quote-system后，四家详情/批量均200、完整内容等于四份安全JSON，目录99、缺项/建议获取可读；0模型/新任务/配置改动，旧权限失败及原质量未达结论保留。6.GH五项全部收口，不再重跑四家或以本次部署核验宣称新语义效果；下一实效验证必须针对已实现的章节/阶段职责变化另行有限规划。本人临时备份/过程物必要证据一套后清理及隔离Git。

@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-12-01 6.GI最后部署核验完成：用户重启后actual三详情/批量200且完整等于交付JSON、3目标gap resolved/active=false、目录99，见[a-http-result](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-http-result.json)。0模型/新任务/重复发布，6.GI4项全部完成；原GF14/20、85%、99.48%及旧正式失败不因在线交付改分，不自动扩量。
+
 2026-12-01 [6.GI定向精读已取得目标内容](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/result.md)：3家公司/4独立子问题均有原文支持，A全查36最终事实/22指标，重复不再展示14，安全增量展示22内容/9指标实例；国海2处真实修订各自终核通过。11物理/298732账本/0恢复/555.225业务秒unknown，原552/504及44原件保护，0额外窗/热修。精确3gap关闭和父内容保持经原reader/query/export/fresh成立，actual仍旧服务父稿，重启后核对尚未完成。此为已见按问题enrich实效，不修改GF14/20/85%/99.48%、旧失败、95%/99%或正式扩量权限。
 
 2026-12-01 6.GH部署尾项已关闭：用户重启后actual四详情/批量200且完整等于安全JSON、目录99、缺项可读，见[a-http-result](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-http-result.json)。0新模型/任务提交，不改变三赚钱目标未改善、GF14/20/85%/99.48%及v24/v18真实实效未测；交付核验完成与语义达标分开，后续不得借本次重启追加真实窗口。

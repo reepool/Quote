@@ -7,6 +7,8 @@
 
 ## 0. 文档权威关系
 
+2026-12-01 6.GI在线交付核验完成：用户重启后，实际三详情及批量完整等于有源安全JSON，3个目标缺项已解决、其余缺项/限制保留，目录99，0新模型或任务。见[a-http-result](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-http-result.json)；本次按需精读卡已收口，不改变正式未见质量及生产权限。
+
 2026-12-01 [6.GI三家明确问题补读结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/result.md)：华泰其他分部、国海信用融资/研究、深赛格电站合同能源四问均获实质有源回答；A全核36事实/22指标，原writer只追加3安全增量，新增展示22条。可选本地独立gap判定只关闭精确关联的3个原缺口，其他缺项/主体不确定及旧数据保留，不新增模型必填；本地三读通过，实际API仍待服务加载。本次是按需精读成功，非未见首读或旧正式分数回算，供应链/特色取舍及95%/99%边界保持。
 
 2026-12-01 [6.GH四家真实实效及原因驱动优化](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/result.md)：三赚钱角色缺口未改善，不能用收入名称/金额或短提示代替语义覆盖；隧道首读已保责任边界，国海旧监管主体错仍在原响应但因另格式先隔离，不冒称复核检出。原运行结束封存后新v24/v18只修已证断点：导航提供全部已索引标题层级、短收入确认/分部定义子节可选；修订只写指定目标，抽取全要素叙述不污染修订/终核；保真同义单位/下降源写法可消费，显式缺项随API交付。新模型实效未测，来源/主体/期间/数值和候选自己终核底线不降，供应链/特色/普通补充仍可缺；旧GF分/99旧记录不改。
