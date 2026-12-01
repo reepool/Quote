@@ -89,19 +89,11 @@ class LlmClient:
         self.physical_budget = physical_budget
         self.config = config if isinstance(config, LlmConfig) else LlmConfig.from_mapping(config)
         if transport is None:
-            max_connections = max(
-                (
-                    resource.http_max_connections
-                    for resource in self.config.provider_resources.values()
-                ),
-                default=100,
-            )
-            max_keepalive_connections = max(
-                (
-                    resource.http_max_keepalive_connections
-                    for resource in self.config.provider_resources.values()
-                ),
-                default=20,
+            (
+                max_connections,
+                max_keepalive_connections,
+            ) = LlmConfig.shared_transport_connection_limits(
+                tuple(self.config.provider_resources.values())
             )
             self.transport = HttpxOpenAICompatibleTransport(
                 max_connections=max_connections,
@@ -705,6 +697,14 @@ class LlmClient:
                 raise LlmConfigurationError("enabled LLM profile requires a model")
             if request.max_output_tokens is not None and request.max_output_tokens <= 0:
                 raise LlmConfigurationError("max_output_tokens must be positive")
+            effective_max_output_tokens: Optional[int]
+            if request.max_output_tokens is not None or profile.min_output_tokens > 0:
+                effective_max_output_tokens = max(
+                    request.max_output_tokens or 0,
+                    profile.min_output_tokens,
+                )
+            else:
+                effective_max_output_tokens = None
             timeout_seconds = float(request.timeout_seconds or profile.timeout_seconds)
             if timeout_seconds <= 0:
                 raise LlmConfigurationError("timeout_seconds must be positive")
@@ -736,7 +736,7 @@ class LlmClient:
                 temperature=(
                     profile.temperature if request.temperature is None else request.temperature
                 ),
-                max_output_tokens=request.max_output_tokens,
+                max_output_tokens=effective_max_output_tokens,
                 max_output_tokens_field=profile.max_output_tokens_field,
                 stream=profile.stream,
                 stream_include_usage=profile.stream_include_usage,
@@ -754,7 +754,7 @@ class LlmClient:
                 "mode": mode,
                 "temperature": payload.get("temperature"),
                 "reasoning_effort": payload.get("reasoning_effort"),
-                "max_output_tokens": request.max_output_tokens,
+                "max_output_tokens": effective_max_output_tokens,
                 "max_output_tokens_field": profile.max_output_tokens_field,
             }
             if profile.stream:
@@ -812,7 +812,7 @@ class LlmClient:
                 queue_timeout_seconds,
                 profile.attempt_timeout_seconds,
                 len(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")),
-                request.max_output_tokens,
+                effective_max_output_tokens,
                 provider_resource.requests_per_minute,
                 profile.requests_per_minute,
                 business_requests_per_minute,
@@ -1046,7 +1046,7 @@ class LlmClient:
                         if _is_output_limit_finish_reason(finish_reason):
                             raise LlmResponseTruncatedError(
                                 finish_reason=finish_reason,
-                                requested_output_tokens=request.max_output_tokens,
+                                requested_output_tokens=effective_max_output_tokens,
                                 observed_output_tokens=(
                                     usage.output_tokens if usage is not None else None
                                 ),
@@ -1058,10 +1058,10 @@ class LlmClient:
                         finish_reason,
                     )
                     if (
-                        request.max_output_tokens is not None
+                        effective_max_output_tokens is not None
                         and usage is not None
                         and usage.output_tokens is not None
-                        and usage.output_tokens > request.max_output_tokens
+                        and usage.output_tokens > effective_max_output_tokens
                     ):
                         warnings.extend(
                             (
@@ -1077,7 +1077,7 @@ class LlmClient:
                             request_id,
                             request_hash,
                             profile.max_output_tokens_field,
-                            request.max_output_tokens,
+                            effective_max_output_tokens,
                             usage.output_tokens,
                             finish_reason,
                         )
@@ -1238,7 +1238,15 @@ class LlmClient:
                         (exc.stream_summary or {}).get("content_chars"),
                         (exc.stream_summary or {}).get("reasoning_present"),
                     )
-                    if (
+                    if isinstance(exc, LlmResponseTruncatedError):
+                        if attempt_count < max_attempts:
+                            # Retry the clean base payload without schema-repair
+                            # prompt bloat (e.g., to reach another upstream behind
+                            # an aggregator); otherwise surface for cross-source failover.
+                            current_payload = payload
+                        else:
+                            raise exc
+                    elif (
                         repair_used < profile.max_schema_repair_attempts
                         and attempt_count < max_attempts
                     ):

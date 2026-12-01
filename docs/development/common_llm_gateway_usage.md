@@ -7,19 +7,29 @@
 
 ## 配置与密钥
 
-项目配置 `config/13_llm.json` 只包含非敏感 route、pool 和实际 profile。`shared_semantic`
-当前四个等权成员是 `zai:glm-5.3-flash`、`scorpio:grok-4.7`、
-`scorpio:deepseek-flash`（模型名 `deepseek-v4-flash`）和 `deepseek:deepseek-flash`。
-`scorpio:gpt-terra-luna` 与 `scorpio:gemini-3.8-flash-high` 的实际 profile 保留但 `enabled=false`，且不在 pool members 中。
-各业务仍必须使用自己的独立 enable/write gate，公共路由开启不代表画像等业务自动开启：
+项目配置 `config/13_llm.json` 只包含非敏感 route、pool 和实际 profile，采用**双负载均衡池**按任务属性分流：
 
-- 逻辑 profile：`semantic_extraction`、`corporate_action_title_classification`
-- provider：`openai_compatible`
-- Scorpio base URL：`https://scorpio.reepool.com`；Z.ai 与官方 DeepSeek 使用各自 base URL
-- 池内模型：`glm-5.3-flash`、`grok-4.7`、`deepseek-v4-flash`、`deepseek-flash`
-- 暂不参与负载均衡：`gpt-6.1-terra`、`gemini-3.8-flash-high`
-- key 环境变量：`QUOTE_LLM_SCORPIO_GROK_API_KEY`、`QUOTE_LLM_SCORPIO_LUNA_API_KEY`、`QUOTE_LLM_SCORPIO_DEEPSEEK_API_KEY`、`QUOTE_LLM_SCORPIO_GEMINI_API_KEY`、`QUOTE_LLM_ZAI_API_KEY`、`QUOTE_LLM_DEEPSEEK_API_KEY`
-- 所有实际 profile 均配置 `reasoning_effort: "high"`；网关将其作为 OpenAI-compatible 请求的顶层 `reasoning_effort` 字段发送。Terra Luna 当前保留该配置，但因上游不可用而保持禁用。
+1. **`shared_semantic` 池（抽取 / 选章节 / 标题分类）**
+   - 逻辑 profile：`semantic_extraction`、`corporate_action_title_classification`
+   - 池容量：`total_concurrency=60`、`queue_size=500`、`borrow_idle_capacity=true`、`failover.max_hops=2`
+   - 成员与权重：
+     - `scorpio:deepseek-flash`（`deepseek-v4-flash`，权重 `5`，约 50%）：3 上游聚合主力，`hard_max_concurrency=60`、`requests_per_minute=30`、`attempt_timeout_seconds=420`、`max_retries=2`、`min_output_tokens=32768`（自动兜底防止严上限上游思考截断）
+     - `zai:glm-5.3-flash`（`glm-5.3-flash`，权重 `3`，约 30%）：低成本主力，`reasoning_effort="medium"`（平衡耗时与抽取深度）、`hard_max_concurrency=20`、`requests_per_minute=15`、`attempt_timeout_seconds=420`
+     - `deepseek:deepseek-flash`（`deepseek-flash`，权重 `2`，约 20%）：官方高质量锚点与高可靠故障转移目标，`hard_max_concurrency=20`、`requests_per_minute=20`、`attempt_timeout_seconds=360`
+2. **`workpaper_review` 池（独立源审查 / 深推理核验）**
+   - 逻辑 profile：`workpaper_review`
+   - 池容量：`total_concurrency=20`、`queue_size=300`、`borrow_idle_capacity=true`、`failover.max_hops=2`
+   - 成员与权重：
+     - `scorpio:grok-4.7`（`grok-4.7`，权重 `8`，约 80%）：独立源审查主力，`reasoning_effort="high"`、`attempt_timeout_seconds=540`、`timeout_seconds=1800`
+     - `deepseek:deepseek-flash`（权重 `1`，约 10% + 闲置借用/故障转移）：`reasoning_effort="high"`、`attempt_timeout_seconds=420`
+     - `scorpio:deepseek-flash`（权重 `1`，约 10% + 闲置借用/故障转移）：`reasoning_effort="high"`、`attempt_timeout_seconds=420`、`max_retries=2`、`min_output_tokens=32768`
+   - 不包含 `zai:glm-5.3-flash`（避免严格审查漏检与严重度降级）。
+
+- 暂不参与负载均衡：`scorpio:gpt-terra-luna`（`gpt-6.1-terra`）与 `scorpio:gemini-3.8-flash-high`（`gemini-3.8-flash-high`）的实际 profile 保留但 `enabled=false`；`semantic_extraction__scorpio_grok` 与 `corporate_action_title_classification__scorpio_grok` 保留启用以兼容直接单源调用，但已从 `shared_semantic` 池移除。
+- provider：`openai_compatible`；Scorpio base URL：`https://scorpio.reepool.com`；Z.ai 与官方 DeepSeek 使用各自 base URL。
+- key 环境变量：`QUOTE_LLM_SCORPIO_GROK_API_KEY`、`QUOTE_LLM_SCORPIO_LUNA_API_KEY`、`QUOTE_LLM_SCORPIO_DEEPSEEK_API_KEY`、`QUOTE_LLM_SCORPIO_GEMINI_API_KEY`、`QUOTE_LLM_ZAI_API_KEY`、`QUOTE_LLM_DEEPSEEK_API_KEY`。
+- 故障转移错误码：双池均启用 `response_truncated` 跨源故障转移与成员健康熔断，并在同源截断重试时使用干净基础 payload 避免 `schema_repair` 提示词膨胀。
+- 各业务仍必须使用自己的独立 enable/write gate，公共路由开启不代表画像等业务自动开启。
 
 本地开发时，将真实值放在项目根目录 `.env`，该文件已被 gitignore 忽略。应用入口显式调用 `load_project_environment()`，且 `override=False`，所以进程已经注入的变量优先。`.env` 不应被提交、写入日志或复制到报告中。
 
@@ -27,22 +37,18 @@
 
 网关只从环境中读取 key。即使 `.env` 存在，profile 仍必须显式启用；缺少 key、错误 URL 或无能力声明时，网络请求前直接失败。
 
-## 路由、权重和单模型配置
+## 路由、权重、超时与单模型配置
 
-业务只使用 `routes` 中的逻辑 profile；`routes` 指向 pool，pool 的 `members` 再映射到
-实际 profile。负载均衡权重配置在 `llm.pools.shared_semantic.members[*].weight`，运行时比例
-始终以该配置中的当前值为准。当前四个成员权重都是 `1`，在都健康、有容量且不发生借用的
-持续流量下，长期正常调度比例约为各 25%。例如配置为 `3`、`1` 时，
-长期正常调度比例约为 75% 和 25%。权重必须是正整数，不能用 `0` 禁用成员。
+业务只使用 `routes` 中的逻辑 profile（`semantic_extraction`、`corporate_action_title_classification`、`workpaper_review`）；`routes` 指向 pool，pool 的 `members` 再映射到实际 profile。负载均衡权重配置在 `llm.pools.<pool>.members[*].weight`，运行时比例始终以该配置中的当前值为准。权重必须是正整数，不能用 `0` 禁用成员。
 
-`borrow_idle_capacity=true` 表示首选成员繁忙、熔断或不可用时，健康成员可以借用空闲容量，
-因此短时间实际比例可能偏离配置权重。若更重视严格比例而不是吞吐，可关闭借用，但故障成员可能
-导致容量闲置。
+`borrow_idle_capacity=true` 表示首选成员繁忙、熔断或不可用时，健康成员可以借用空闲容量，因此短时间实际比例可能偏离配置权重。若更重视严格比例而不是吞吐，可关闭借用，但故障成员可能导致容量闲置。
 
-只使用一个模型时，应从 `members` 删除另一个成员，并可将其两个实际 profile 的 `enabled`
-设为 `false`；不要把权重设为 `0`。单成员池没有跨模型故障转移，可同时将
-`failover.enabled` 设为 `false`；
-同源的有界重试仍由实际 profile 的 `max_retries` 控制。
+超时与连接约束协同规则：
+- 路由首跳分摊窗口为 `timeout_seconds / eligible_attempts`（3 成员 + `max_hops=2` 时分母为 `3`）。当前抽取类 profile 配置 `timeout_seconds=1500`（首跳 `500s >= 420s`）、分类类 `1320`（首跳 `440s >= 420s`）、审查类 `1800`（首跳 `600s >= 540s`），排队超时 `queue_timeout_seconds=900~1200`，避免高并发或长思考请求在排队或首跳即被误杀。
+- 实际 profile 可声明 `min_output_tokens`（如 `scorpio:deepseek` 为 `32768`）与 `disable_thinking`（布尔值）；当 `min_output_tokens > 0` 时，网关自动按 `max(request.max_output_tokens, profile.min_output_tokens)` 发送并计入预算预留。
+- 共享 `HttpxOpenAICompatibleTransport` 连接数按各独立 `provider_resource` 的 `http_max_connections` 求和（受安全上限约束），防止多源高并发时触发 `httpx.PoolTimeout`。
+
+只使用一个模型时，应从 `members` 删除其他成员，并可将其实际 profile 的 `enabled` 设为 `false`；不要把权重设为 `0`。单成员池没有跨模型故障转移，可同时将 `failover.enabled` 设为 `false`；同源的有界重试仍由实际 profile 的 `max_retries` 控制。
 
 ## 最小调用边界
 
@@ -53,7 +59,7 @@ from utils.config_manager import config_manager
 client = LlmClient(config_manager.get_llm_config())
 response = await client.complete(
     LlmRequest(
-        profile="semantic_extraction",
+        profile="semantic_extraction",  # 独立源审查使用 "workpaper_review"
         messages=[
             LlmMessage(
                 role="system",
@@ -69,14 +75,14 @@ response = await client.complete(
         },
         schema_name="semantic_label",
         schema_version="v1",
-        requests_per_minute=5,  # 可选业务级收紧；0/None 继承公共 10
+        requests_per_minute=5,  # 可选业务级收紧；0/None 继承公共限流
         rate_limit_scope="example_semantic_business",
         content_is_untrusted=True,
     )
 )
 ```
 
-并发和 RPM 是两套独立阈值。当前每个 Scorpio provider resource 配置为 `10 RPM`；profile 可配置更低的局部 RPM，业务请求还可通过 `LlmRequest.requests_per_minute` 继续收紧。业务的多个阶段应传入相同 `rate_limit_scope`，例如正文提取和语义复核共同使用一个桶。业务 override 不能高于 profile/provider 父级，否则在网络请求前返回 `configuration_error`。因此默认配置统一，公告解析、画像、供应链等业务又能按自身成本和优先级设置更保守的速率。
+并发和 RPM 是两套独立阈值。当前各 provider resource 独立配置 RPM（如 `scorpio:deepseek` 为 `30 RPM`、`deepseek` 为 `20 RPM`、`zai` 为 `15 RPM`、`scorpio:grok` 为 `10 RPM`）；profile 可配置更低的局部 RPM，业务请求还可通过 `LlmRequest.requests_per_minute` 继续收紧。业务的多个阶段应传入相同 `rate_limit_scope`，例如正文提取和语义复核共同使用一个桶。业务 override 不能高于 profile/provider 父级，否则在网络请求前返回 `configuration_error`。
 
 同一 `rate_limit_scope` 的所有请求必须使用相同的正 RPM；配置冲突会 fail closed，防止一个业务被拆成多个限流桶。RPM 只接受整数或整数字符串，小数和布尔值均视为配置错误。任务报告中的 `effective` RPM 表示继承和业务 override 共同作用后的实际限制。
 

@@ -404,22 +404,43 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert set(config.routes) == {
         "corporate_action_title_classification",
         "semantic_extraction",
+        "workpaper_review",
     }
+    assert config.orchestration.default_queue_size == 500
     assert config.pools["shared_semantic"].enabled is True
-    assert config.pools["shared_semantic"].total_concurrency == 20
+    assert config.pools["shared_semantic"].total_concurrency == 60
+    assert config.pools["shared_semantic"].queue_size == 500
+    assert config.pools["shared_semantic"].failover.max_hops == 2
+    assert "response_truncated" in config.pools["shared_semantic"].failover.on
     assert config.is_logical_profile_enabled("semantic_extraction") is True
     members = config.pools["shared_semantic"].members
     assert [member.source_label for member in members] == [
-        "zai:glm-5.3-flash",
-        "scorpio:grok-4.7",
         "scorpio:deepseek-flash",
+        "zai:glm-5.3-flash",
         "deepseek:deepseek-flash",
     ]
-    assert [member.weight for member in members] == [1, 1, 1, 1]
+    assert [member.weight for member in members] == [5, 3, 2]
     assert config.pools["shared_semantic"].failover.enabled is True
+
+    review_pool = config.pools["workpaper_review"]
+    assert review_pool.enabled is True
+    assert review_pool.total_concurrency == 20
+    assert review_pool.queue_size == 300
+    assert review_pool.failover.enabled is True
+    assert review_pool.failover.max_hops == 2
+    assert "response_truncated" in review_pool.failover.on
+    assert config.is_logical_profile_enabled("workpaper_review") is True
+    assert [member.source_label for member in review_pool.members] == [
+        "scorpio:grok-4.7",
+        "deepseek:deepseek-flash",
+        "scorpio:deepseek-flash",
+    ]
+    assert [member.weight for member in review_pool.members] == [8, 1, 1]
+
     profiles = config.profiles
-    assert {profile.reasoning_effort for profile in profiles.values()} == {"high"}
     assert profiles["semantic_extraction__scorpio_grok"].enabled is True
+    assert profiles["semantic_extraction__scorpio_grok"].attempt_timeout_seconds == 540
+    assert profiles["semantic_extraction__scorpio_grok"].timeout_seconds == 1800
     assert (
         profiles["corporate_action_title_classification__scorpio_grok"].enabled
         is True
@@ -440,12 +461,23 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
         "corporate_action_title_classification__scorpio_luna"
     ].model == "gpt-6.1-terra"
     assert profiles["semantic_extraction__scorpio_deepseek"].enabled is True
-    assert profiles["semantic_extraction__scorpio_deepseek"].max_concurrency == 20
-    assert config.provider_resources["scorpio:deepseek"].hard_max_concurrency == 20
-    assert config.provider_resources["scorpio:deepseek"].default_bulk_concurrency == 18
+    assert profiles["semantic_extraction__scorpio_deepseek"].max_concurrency == 60
+    assert profiles["semantic_extraction__scorpio_deepseek"].attempt_timeout_seconds == 420
+    assert profiles["semantic_extraction__scorpio_deepseek"].timeout_seconds == 1500
+    assert profiles["semantic_extraction__scorpio_deepseek"].queue_timeout_seconds == 900
+    assert profiles["semantic_extraction__scorpio_deepseek"].max_retries == 2
+    assert profiles["semantic_extraction__scorpio_deepseek"].min_output_tokens == 32768
+    assert config.provider_resources["scorpio:deepseek"].hard_max_concurrency == 60
+    assert config.provider_resources["scorpio:deepseek"].default_bulk_concurrency == 54
+    assert config.provider_resources["scorpio:deepseek"].reserved_concurrency == 6
+    assert config.provider_resources["scorpio:deepseek"].requests_per_minute == 30
     assert (
         profiles["corporate_action_title_classification__scorpio_deepseek"].enabled
         is True
+    )
+    assert (
+        profiles["corporate_action_title_classification__scorpio_deepseek"].min_output_tokens
+        == 32768
     )
     assert profiles["semantic_extraction__scorpio_gemini"].enabled is False
     assert profiles["semantic_extraction__scorpio_gemini"].max_concurrency == 20
@@ -474,7 +506,10 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
         "scorpio:deepseek-flash"
     )
     assert profiles["semantic_extraction__zai"].enabled is True
+    assert profiles["semantic_extraction__zai"].reasoning_effort == "medium"
+    assert profiles["semantic_extraction__zai"].attempt_timeout_seconds == 420
     assert profiles["corporate_action_title_classification__zai"].enabled is True
+    assert profiles["corporate_action_title_classification__zai"].reasoning_effort == "medium"
     assert profiles["semantic_extraction__zai"].api_key_env == (
         "QUOTE_LLM_ZAI_API_KEY"
     )
@@ -487,7 +522,9 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     )
     assert profiles["semantic_extraction__zai"].endpoint == "/chat/completions"
     assert config.provider_resources["zai"].hard_max_concurrency == 20
+    assert config.provider_resources["zai"].requests_per_minute == 15
     assert profiles["semantic_extraction__deepseek"].enabled is True
+    assert profiles["semantic_extraction__deepseek"].attempt_timeout_seconds == 360
     assert (
         profiles["corporate_action_title_classification__deepseek"].enabled
         is True
@@ -508,6 +545,14 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
         "/v1/chat/completions"
     )
     assert config.provider_resources["deepseek"].hard_max_concurrency == 20
+    assert config.provider_resources["deepseek"].requests_per_minute == 20
+    assert profiles["workpaper_review__scorpio_grok"].enabled is True
+    assert profiles["workpaper_review__scorpio_grok"].reasoning_effort == "high"
+    assert profiles["workpaper_review__scorpio_grok"].attempt_timeout_seconds == 540
+    assert profiles["workpaper_review__scorpio_grok"].timeout_seconds == 1800
+    assert profiles["workpaper_review__deepseek"].enabled is True
+    assert profiles["workpaper_review__scorpio_deepseek"].enabled is True
+    assert profiles["workpaper_review__scorpio_deepseek"].min_output_tokens == 32768
     assert profiles["semantic_extraction__scorpio_gemini"].api_key_env == (
         "QUOTE_LLM_SCORPIO_GEMINI_API_KEY"
     )
@@ -527,25 +572,75 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert "unit-test-key" not in serialized
 
 
-def test_repository_llm_config_routes_four_equal_weight_members():
+def test_repository_llm_config_routes_dual_pools_with_coherent_timeouts_and_transport_sum():
     raw = json.loads(Path("config/13_llm.json").read_text(encoding="utf-8"))["llm"]
-    pool = raw["pools"]["shared_semantic"]
-
     config = LlmConfig.from_mapping(raw)
 
     assert config.is_logical_profile_enabled("semantic_extraction") is True
-    assert pool["failover"]["enabled"] is True
+    assert config.is_logical_profile_enabled("workpaper_review") is True
     assert [
         profile.name for profile in config.concrete_profiles_for("semantic_extraction")
     ] == [
-        "semantic_extraction__zai",
-        "semantic_extraction__scorpio_grok",
         "semantic_extraction__scorpio_deepseek",
+        "semantic_extraction__zai",
         "semantic_extraction__deepseek",
     ]
     assert [member.weight for member in config.pools["shared_semantic"].members] == [
-        1,
-        1,
+        5,
+        3,
+        2,
+    ]
+    assert [
+        profile.name for profile in config.concrete_profiles_for("workpaper_review")
+    ] == [
+        "workpaper_review__scorpio_grok",
+        "workpaper_review__deepseek",
+        "workpaper_review__scorpio_deepseek",
+    ]
+    assert [member.weight for member in config.pools["workpaper_review"].members] == [
+        8,
         1,
         1,
     ]
+
+    # Verify aggregated transport connections across distinct resources (sum, not max).
+    sem_desc = config.describe_logical_profile("semantic_extraction")
+    assert sem_desc.transport_max_connections == 70 + 24 + 24
+    assert sem_desc.transport_max_keepalive_connections == 60 + 20 + 20
+    rev_desc = config.describe_logical_profile("workpaper_review")
+    assert rev_desc.transport_max_connections == 12 + 24 + 70
+    assert rev_desc.transport_max_keepalive_connections == 10 + 20 + 60
+
+    # Verify hop-1 timeout division never starves any routed profile's attempt_timeout_seconds.
+    for route_name in config.routes:
+        pool = config.pool_for_profile(route_name)
+        assert pool is not None
+        eligible_hops = min(len(pool.members), pool.failover.max_hops + 1)
+        for profile in config.concrete_profiles_for(route_name):
+            assert profile.timeout_seconds / eligible_hops >= profile.attempt_timeout_seconds
+
+
+def test_profile_min_output_tokens_and_disable_thinking_from_mapping_and_fingerprint():
+    raw = _routed_config()
+    base_fp = LlmConfig.from_mapping(raw).route_fingerprint("semantic")
+
+    with_floor = copy.deepcopy(raw)
+    with_floor["profiles"]["semantic__grok"]["min_output_tokens"] = 32768
+    with_floor["profiles"]["semantic__grok"]["disable_thinking"] = True
+    cfg = LlmConfig.from_mapping(with_floor)
+    profile = cfg.profiles["semantic__grok"]
+    assert profile.min_output_tokens == 32768
+    assert profile.disable_thinking is True
+    assert profile.safe_dict()["min_output_tokens"] == 32768
+    assert profile.safe_dict()["disable_thinking"] is True
+    assert cfg.route_fingerprint("semantic") != base_fp
+
+    bad_floor = copy.deepcopy(raw)
+    bad_floor["profiles"]["semantic__grok"]["min_output_tokens"] = True
+    with pytest.raises(ValueError, match="min_output_tokens"):
+        LlmConfig.from_mapping(bad_floor)
+
+    bad_thinking = copy.deepcopy(raw)
+    bad_thinking["profiles"]["semantic__grok"]["disable_thinking"] = "yes"
+    with pytest.raises(ValueError, match="disable_thinking"):
+        LlmConfig.from_mapping(bad_thinking)

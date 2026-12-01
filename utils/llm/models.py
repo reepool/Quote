@@ -14,6 +14,8 @@ ALLOWED_OUTPUT_MODES = {"json_schema", "json_object", "prompt_only", "auto"}
 ALLOWED_MAX_OUTPUT_TOKEN_FIELDS = {"max_tokens", "max_completion_tokens"}
 ALLOWED_ROLES = {"system", "developer", "user", "assistant", "tool"}
 MAX_PROVIDER_CONCURRENCY = 60
+MAX_SHARED_HTTP_CONNECTIONS = 512
+MAX_SHARED_HTTP_KEEPALIVE_CONNECTIONS = 256
 DEFAULT_PROVIDER_REQUESTS_PER_MINUTE = 58
 DEFAULT_QUEUE_TIMEOUT_SECONDS = 3600.0
 ALLOWED_POOL_STRATEGIES = {"weighted_fair"}
@@ -22,6 +24,7 @@ DEFAULT_FAILOVER_CODES = (
     "transient_transport_error",
     "provider_error",
     "response_parse_error",
+    "response_truncated",
     "schema_validation_error",
 )
 _SENSITIVE_LABEL_MARKERS = (
@@ -197,6 +200,7 @@ class LlmProfile:
     requests_per_minute: int = 0
     temperature: float = 0.0
     max_output_tokens_field: str = "max_tokens"
+    min_output_tokens: int = 0
     stream: bool = False
     stream_include_usage: bool = True
     disable_thinking: bool = False
@@ -296,8 +300,19 @@ class LlmProfile:
             ),
             temperature=float(_configured(value, "temperature", 0.0)),
             max_output_tokens_field=max_output_tokens_field,
+            min_output_tokens=_strict_int(
+                _configured(value, "min_output_tokens", 0),
+                field_name=f"LLM profile {name} min_output_tokens",
+                minimum=0,
+            ),
             stream=value.get("stream") is True,
             stream_include_usage=value.get("stream_include_usage", True) is True,
+            disable_thinking=_strict_bool(
+                value,
+                "disable_thinking",
+                field_name=f"LLM profile {name} disable_thinking",
+                default=False,
+            ),
             reasoning_effort=reasoning_effort,
             max_retry_after_seconds=max(
                 0.0, float(_configured(value, "max_retry_after_seconds", 30.0))
@@ -340,8 +355,10 @@ class LlmProfile:
             "requests_per_minute": self.requests_per_minute,
             "temperature": self.temperature,
             "max_output_tokens_field": self.max_output_tokens_field,
+            "min_output_tokens": self.min_output_tokens,
             "stream": self.stream,
             "stream_include_usage": self.stream_include_usage,
+            "disable_thinking": self.disable_thinking,
             "reasoning_effort": self.reasoning_effort,
             "retry_jitter_ratio": self.retry_jitter_ratio,
             "provider_resource": self.provider_resource,
@@ -1220,8 +1237,11 @@ class LlmConfig:
             ),
             "allow_prompt_only": profile.allow_prompt_only,
             "max_output_tokens_field": profile.max_output_tokens_field,
+            "min_output_tokens": profile.min_output_tokens,
             "stream": profile.stream,
             "stream_include_usage": profile.stream_include_usage,
+            "disable_thinking": profile.disable_thinking,
+            "reasoning_effort": profile.reasoning_effort,
         }
 
     def route_fingerprint(self, name: str) -> str:
@@ -1293,6 +1313,29 @@ class LlmConfig:
                 total += sum(profile_limits)
         return total
 
+    @staticmethod
+    def shared_transport_connection_limits(
+        resources: Sequence[ProviderResourceConfig],
+    ) -> tuple[int, int]:
+        distinct: dict[str, ProviderResourceConfig] = {}
+        for resource in resources:
+            distinct[resource.name] = resource
+        if not distinct:
+            return (100, 20)
+        max_connections = min(
+            MAX_SHARED_HTTP_CONNECTIONS,
+            sum(resource.http_max_connections for resource in distinct.values()),
+        )
+        max_keepalive_connections = min(
+            MAX_SHARED_HTTP_KEEPALIVE_CONNECTIONS,
+            max_connections,
+            sum(
+                resource.http_max_keepalive_connections
+                for resource in distinct.values()
+            ),
+        )
+        return (max(1, max_connections), max(1, max_keepalive_connections))
+
     def describe_logical_profile(self, name: str) -> LogicalProfileDescription:
         logical_name = str(name or "").strip()
         profiles = self.concrete_profiles_for(logical_name)
@@ -1337,21 +1380,18 @@ class LlmConfig:
             )
         )
         provider_resource_limits: dict[str, dict[str, int]] = {}
-        transport_max_connections = 0
-        transport_max_keepalive_connections = 0
+        distinct_resources: list[ProviderResourceConfig] = []
         for profile in profiles:
             resource = self.resource_for_profile(profile)
             provider_resource_limits[resource.name] = {
                 "hard_max_concurrency": resource.hard_max_concurrency,
                 "requests_per_minute": resource.requests_per_minute,
             }
-            transport_max_connections = max(
-                transport_max_connections, resource.http_max_connections
-            )
-            transport_max_keepalive_connections = max(
-                transport_max_keepalive_connections,
-                resource.http_max_keepalive_connections,
-            )
+            distinct_resources.append(resource)
+        (
+            transport_max_connections,
+            transport_max_keepalive_connections,
+        ) = self.shared_transport_connection_limits(distinct_resources)
         return LogicalProfileDescription(
             name=logical_name,
             enabled=(

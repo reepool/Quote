@@ -316,7 +316,7 @@ class LlmRunBudget:
             payload_exceeded = self.billing_mode == DEVELOPMENT_UNPRICED_BILLING and (
                 payload_bytes > payload_limit
                 or output > (
-                    16_384
+                    32_768
                     if self.run_authorization == "company_profile_workpaper_development.2026-11-11"
                     else DEVELOPMENT_MAX_OUTPUT_TOKENS
                 )

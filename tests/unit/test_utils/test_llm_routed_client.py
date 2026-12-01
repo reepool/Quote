@@ -951,3 +951,71 @@ async def test_a_transient_source_failure_does_not_ban_the_next_logical_request(
         raise AssertionError("a third send of one logical request was accepted")
     assert len(recovery.attempts) == 2
     assert Decimal(recovery.attempts[0]["charged_tokens"]) > 0
+
+
+@pytest.mark.asyncio
+async def test_response_truncated_fails_over_and_counts_toward_pool_health():
+    truncated = {
+        "status_code": 200,
+        "data": {
+            "id": "trunc-1",
+            "model": "grok-4.5",
+            "choices": [{"message": {"content": '{"label": "cut'}, "finish_reason": "length"}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 20, "total_tokens": 30},
+        },
+    }
+    base = _config(failure_threshold=1, timeout_seconds=5.0, attempt_timeout_seconds=5.0, queue_timeout_seconds=5.0)
+    pool = base.pools["semantic-pool"]
+    config = replace(
+        base,
+        pools={
+            "semantic-pool": replace(
+                pool,
+                failover=replace(
+                    pool.failover,
+                    on=(*pool.failover.on, "response_truncated"),
+                ),
+            )
+        },
+    )
+    transport = ScriptedTransport([
+        truncated,
+        _success("recovered-by-luna", "gpt-5.6-luna"),
+    ])
+    client = _client(config, transport)
+    response = await client.complete(_request(max_output_tokens=20))
+    assert response.data == {"label": "recovered-by-luna"}
+    assert response.source_label == "pipio:gpt-5.6-luna"
+    assert response.failover_count == 1
+    assert response.attempts[0]["error_code"] == "response_truncated"
+    snapshot = next(iter(client.pool_coordinator_registry.snapshots().values()))
+    grok_state = next(m for m in snapshot.members if m.source_label == "pipio:grok-4.5")
+    assert grok_state.circuit_state == "open"
+
+
+def test_default_shared_transport_aggregates_distinct_provider_http_connections():
+    base = _config()
+    config = replace(
+        base,
+        provider_resources={
+            "grok-resource": replace(
+                base.provider_resources["grok-resource"],
+                http_max_connections=70,
+                http_max_keepalive_connections=60,
+            ),
+            "luna-resource": replace(
+                base.provider_resources["luna-resource"],
+                http_max_connections=24,
+                http_max_keepalive_connections=20,
+            ),
+        },
+    )
+    client = LlmClient(
+        config,
+        environment={
+            "TEST_GROK_KEY": "grok-secret",
+            "TEST_LUNA_KEY": "luna-secret",
+        },
+    )
+    assert client.transport._max_connections == 94
+    assert client.transport._max_keepalive_connections == 80

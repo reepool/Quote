@@ -684,6 +684,7 @@ class LlmPoolCoordinator:
             "transient_transport_error",
             "provider_error",
             "response_parse_error",
+            "response_truncated",
             "schema_validation_error",
         }
 

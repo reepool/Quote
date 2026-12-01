@@ -502,3 +502,34 @@ def test_spent_map_and_unknown_body_reject_the_next_source_before_send():
     denied = budget.snapshot()["denied_request"]
     assert denied["required_tokens"] > 38_416
     assert denied["remaining_tokens"] == 120_000 - (29_516 + 52_068)
+
+
+def test_workpaper_development_budget_admits_32768_output_and_rejects_excess():
+    from utils.llm.budget import DEVELOPMENT_UNPRICED_BILLING
+
+    budget = LlmRunBudget(
+        deadline=time.monotonic() + 60,
+        prices={},
+        max_tokens=200_000,
+        max_requests=4,
+        billing_mode=DEVELOPMENT_UNPRICED_BILLING,
+        run_authorization="company_profile_workpaper_development.2026-11-11",
+    )
+    transport = ScriptedTransport([_response({"label": "ok", "score": 1})])
+    client = _client(
+        transport,
+        budget,
+        _config(
+            max_schema_repair_attempts=0,
+            min_output_tokens=32_768,
+            max_output_tokens_field="max_completion_tokens",
+        ),
+    )
+    response = asyncio.run(client.complete(_request(max_output_tokens=2500)))
+    assert response.data == {"label": "ok", "score": 1}
+    assert transport.calls[0]["payload"]["max_completion_tokens"] == 32_768
+    assert budget.snapshot()["attempts"][0]["reserved_output_tokens"] == 32_768
+
+    with pytest.raises(LlmDeadlineExceededError):
+        asyncio.run(client.complete(_request(max_output_tokens=32_769)))
+    assert budget.snapshot()["denied_request"]["reason"] == "payload_not_admitted"

@@ -1408,3 +1408,56 @@ async def test_business_rate_limit_scope_is_shared_across_workloads():
             metadata={"workload": "verify"},
         ))
     assert len(transport.calls) == 2
+
+
+@pytest.mark.asyncio
+async def test_profile_min_output_tokens_and_disable_thinking_apply_to_payload():
+    transport = ScriptedTransport([
+        _response({"label": "ok", "score": 1}),
+        _response({"label": "ok2", "score": 1}),
+    ])
+    client = LlmClient(
+        _config(
+            min_output_tokens=32768,
+            disable_thinking=True,
+            max_output_tokens_field="max_completion_tokens",
+        ),
+        transport=transport,
+        environment={"TEST_LLM_KEY": "unit-secret"},
+    )
+
+    await client.complete(_request(max_output_tokens=2500))
+    assert transport.calls[0]["payload"]["max_completion_tokens"] == 32768
+    assert transport.calls[0]["payload"]["thinking"] == {"type": "disabled"}
+
+    await client.complete(_request(max_output_tokens=40000))
+    assert transport.calls[1]["payload"]["max_completion_tokens"] == 40000
+
+
+@pytest.mark.asyncio
+async def test_truncated_retry_sends_clean_base_payload_without_schema_repair_bloat():
+    truncated = {
+        "choices": [{"message": {"content": '{"label": "cut'}, "finish_reason": "length"}],
+        "usage": {"prompt_tokens": 10, "completion_tokens": 20, "total_tokens": 30},
+        "id": "provider-truncated-1",
+    }
+    transport = ScriptedTransport([
+        truncated,
+        _response({"label": "recovered", "score": 1}),
+    ])
+    client = LlmClient(
+        _config(
+            structured_output_mode="json_object",
+            supported_structured_output_modes=["json_object"],
+            max_retries=1,
+            max_schema_repair_attempts=1,
+        ),
+        transport=transport,
+        environment={"TEST_LLM_KEY": "unit-secret"},
+    )
+
+    response = await client.complete(_request(max_output_tokens=20))
+    assert response.data == {"label": "recovered", "score": 1}
+    assert len(transport.calls) == 2
+    # Second attempt must resend the clean base payload, not append schema_repair.
+    assert transport.calls[1]["payload"]["messages"] == transport.calls[0]["payload"]["messages"]
