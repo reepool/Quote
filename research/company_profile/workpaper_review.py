@@ -940,7 +940,9 @@ def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=Non
             raise ValueError("review seed PDF hash differs from report")
         numbers = sorted({span.page for item in paper.evidence for span in item.source_spans})
         layout_options = {}
-        note_markers = bool(paper.generation and paper.generation.preprocessing_version == "toc_sections_native_layout.v8.structured-note-markers")
+        from .workpaper_llm import NESTED_NUMBERING_PREPROCESSING_VERSION
+        nested_numbering = bool(paper.generation and paper.generation.preprocessing_version == NESTED_NUMBERING_PREPROCESSING_VERSION)
+        note_markers = bool(paper.generation and (nested_numbering or paper.generation.preprocessing_version == "toc_sections_native_layout.v8.structured-note-markers"))
         fallback = paper.reading_scope.transcription_version in {
             "shared-pdf-layout-with-native-fallback.v2", "shared-pdf-layout-with-native-fallback.structured-notes.v3"}
         if note_markers:
@@ -949,7 +951,8 @@ def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=Non
             and fallback):
             if native_pages is None:
                 raise ValueError("ordered-remap review requires the original native pages")
-            by_id = {section.section_id: section for section in index_sections(native_pages)}
+            by_id = {section.section_id: section for section in index_sections(native_pages,
+                nested_parenthetical_items=nested_numbering)}
             if any(section.section_id not in by_id for section in paper.reading_scope.sections):
                 raise ValueError("review source section IDs differ from the native index")
             layout_options["section_bounds"] = tuple(by_id[section.section_id] for section in paper.reading_scope.sections)
@@ -1032,7 +1035,8 @@ def review_workpaper(
     resume: Mapping | None = None,
 ):
     """Bounded local correction; any failure leaves a queryable limited projection."""
-    from .workpaper_llm import _model_call, METRIC_FORMAT_INSTRUCTIONS
+    from .workpaper_llm import (_model_call, METRIC_FORMAT_INSTRUCTIONS,
+        EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_FIRST_INSTRUCTIONS)
 
     facts = _fact_map(paper)
     sources = {item.evidence_id: item for item in paper.evidence}
@@ -1154,6 +1158,9 @@ def review_workpaper(
         if purpose == "review_profile_workpaper" and review_policy == REVIEW_POLICY:
             content = {**content, "scope_review_index": _scope_review_index(paper)}
             instructions = SCOPE_REVIEW_INDEX_INSTRUCTIONS + "\n" + instructions
+        if (purpose == "review_profile_workpaper"
+            and identity.get("section_guide_version") == EARNING_FIRST_SECTION_GUIDE_VERSION):
+            instructions += "\n" + EARNING_FIRST_INSTRUCTIONS
         profile = identity.get("repair_profile" if purpose == "repair_profile_workpaper" else "quality_review_profile")
         options = {"profile_override": profile} if profile else {}
         enrichment = identity.get("workpaper_enrichment")

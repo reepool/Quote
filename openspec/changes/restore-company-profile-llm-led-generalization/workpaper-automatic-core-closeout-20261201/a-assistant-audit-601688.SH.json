@@ -1,0 +1,1384 @@
+{
+  "task": "6.GJ",
+  "instrument_id": "601688.SH",
+  "company_name": "华泰证券",
+  "author_role": "independent_A_source_audit_assistant_not_B",
+  "status": "first_and_automatic_final_source_audited_main_A_adjudication_pending",
+  "authority": "只给独立源审核建议；不写UseReview，不发布，不修改原记录/模型结论或历史分数。",
+  "source_freeze_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/a-source-freeze.json",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf",
+  "pdf_sha256": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+  "same_pdf_hash_checked": true,
+  "reference_sha256_checked": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79",
+  "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-601688.SH.json",
+  "source_review_method": "亲自阅读同hash PDF原文及表格，pypdf layout仅作阅读；原fact hash函数只作精确绑定，不作语义判断。物理页从1起，未用程序匹配判断真值。",
+  "pdf_pages_read_this_audit": [
+    5,
+    6,
+    31,
+    32,
+    33,
+    37,
+    38,
+    39,
+    42,
+    46,
+    47,
+    49,
+    50,
+    51,
+    52,
+    53,
+    338
+  ],
+  "verdict_definition": {
+    "supported": "正文、实际数值/主体期间及证据语义获支持，可含忠实限用。",
+    "false": "有明确错置，或所引证据不能支持已作出的确定断言；具体区分原因，不自动宣称真实世界相反。",
+    "unassessed": "未完成独立核对，不能当正确。"
+  },
+  "stages": [
+    {
+      "stage": "first_read_pending",
+      "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/raw6/company_profile_common_core.v1/bp-work-014857a6502640ae6d168bd3.json",
+      "record_sha256": "931d46901542c1a93072079991fd7de564e02894d50ed9c0a5771a6bdf45ed7a",
+      "work_id": "bp-work-014857a6502640ae6d168bd3",
+      "report": {
+        "instrument_id": "601688.SH",
+        "report_id": "asset_4683ae38e9481bcf96f77a42dafab593",
+        "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-30T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "workpaper_sha256": "81d786a80e181884cebc5ebfd20476e621f4f77059b41ff32ce720f82178119c",
+      "model_review_status": null,
+      "model_findings": null,
+      "fact_rows": [
+        {
+          "element": "business_structure",
+          "fact_id": "BS-001",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "9423c151d402bbb458bdbffc095c89b74b9b8cde2daeca144bb6864de59d3c35",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "pdf_pages": [
+            31
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF31明确科技驱动证券集团、四条主要业务、境内外个人/企业/机构客户及一体化运营，未将一流投行目标写为已实现。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "business_structure",
+          "fact_id": "BS-002",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "38cf3eaa7f39d5b615b911556b2bf761df2f4063ed9dc868971db6bae5cf4589",
+          "evidence_ids": [
+            "source-0003",
+            "source-0014"
+          ],
+          "pdf_pages": [
+            33,
+            49
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF33明示华泰资管/紫金全资、南方基金/华泰柏瑞非控股权益及华泰国际控股平台；PDF49列境外运营主体。受托资管不写为自有资产。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "business_structure",
+          "fact_id": "BS-N01",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "8ffa936992cf500b7a87d69b6bf14339027b2ce2f5b6cc59f1fede3f99c6d0b4",
+          "evidence_ids": [
+            "source-0001",
+            "source-0003"
+          ],
+          "pdf_pages": [
+            31,
+            33
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF31、33支持定位、四条业务及经营平台；与BS-001及BS-002部分同义，已独立核源，非新增主线。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": [
+            "BS-001",
+            "BS-002"
+          ]
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-001",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "b3659b35b172300e02223ffe0ebbbfc1c89b3f5ff81ba8be75f387e2b2b384c9",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "pdf_pages": [
+            32
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF32逐项支持财富、融资信用、投行/PB/研究销售及权益/FICC/衍生交易，保持代理、融资和自营投资角色。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-002",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "cffefdcd05d8e14a430945a6ebff5fe2883f3c635b6981570f87118a530289f8",
+          "evidence_ids": [
+            "source-0003",
+            "source-0014"
+          ],
+          "pdf_pages": [
+            33,
+            49
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF33明确集合/单一/专项/公募、私募股权、参股基金与国际业务；PDF49跨境经营有据。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-N01",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "c9b4563e482d2e356f32b6668a4b5b5d028f85e505b4eeecfe71c4872b56697c",
+          "evidence_ids": [
+            "source-0002",
+            "source-0003"
+          ],
+          "pdf_pages": [
+            32,
+            33
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF32—33支持四条线及其主要服务；为PS-001/002压缩复述，不能重复算新增主线或补齐其他分部机制。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": [
+            "PS-001",
+            "PS-002"
+          ]
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-001",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "aeed894d1a07f1661e68b8594e98a5ee21d1157fbe81def7304d39be705f303d",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "pdf_pages": [
+            32
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF32明确佣金/利息、承销保荐/顾问、托管服务、研究及投资收入；不把交易收入误称全部佣金。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-002",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "39060892e4f1c831a19c1d84cf5c0e3d3f830a31d64442213d818b6cae028299",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "pdf_pages": [
+            33
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF33明确管理费与投资收入，国际业务四类收入驱动，未将投资管理分部总收入等同管理费。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-N01",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "3ca462233586e6cc074f1bca1b9aa1ea230b5d44026a27fa770fa9f2fb3cc038",
+          "evidence_ids": [
+            "source-0002",
+            "source-0003"
+          ],
+          "pdf_pages": [
+            32,
+            33
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF32—33支持收费/利息/投资三类角色及国际综合收入；大体重复RM-001/002，仍未解释其他总部及参股权益来源。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": [
+            "RM-001",
+            "RM-002"
+          ]
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-002",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "180094f6c403fbb28f04575fa967c5c566a625a55aababc27ae028abd6b0744a",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "pdf_pages": [
+            52
+          ],
+          "metric_count": 19,
+          "source_verdict": "supported",
+          "reason": "逐核PDF52本期收入/占比/毛利率、合计成本、合计毛利率及变动列；19指标的数值、人民币万元/%/百分点、2025期及主体语义成立。metric18保原文增加4.89个百分点且value为空，可引用，不强制标准化。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "errors": [],
+            "source_ambiguities": [
+              "位置18保原文增减方向与百分点、value=null，可引用不强求数值归一。"
+            ]
+          },
+          "duplicate_of": []
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-N01",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "9b8d9718a83b477e66d288405dae51c8af4b8cdb415971519e33b961a305bb0c",
+          "evidence_ids": [
+            "source-0016",
+            "source-0017",
+            "source-0009",
+            "source-0011"
+          ],
+          "pdf_pages": [
+            42,
+            46,
+            51,
+            52
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF51总规模、PDF52五行构成、PDF42托管/PB及PDF46资管规模均确实披露；这是披露范围概述，不能当作已恢复全部规模数字或其他机制。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-001",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "6280d74dc6e7db4de5e6f6d7dda229aeedcf4ee6d821878d2f8f1bc4a7ff2ca1",
+          "evidence_ids": [
+            "source-0002",
+            "source-0006"
+          ],
+          "pdf_pages": [
+            32,
+            39
+          ],
+          "metric_count": 1,
+          "source_verdict": "false",
+          "reason": "渠道正文由PDF32支持；PDF39是“公司…在协会登记…3906人”，PDF6释义公司=母公司，与本集团不同。metric0错误地标为consolidated_group；数字3906、年末时点均正确，不能作集团人数确定使用。应局部处理该指标，不否认渠道正文。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0
+            ],
+            "supported_indices": [],
+            "errors": [
+              {
+                "metric_index": 0,
+                "field": "subject_scope",
+                "source_value": "本公司（母公司）3906人",
+                "output_value": "consolidated_group",
+                "reason": "PDF6公司定义及PDF39原句均指母公司，不是集团人数。"
+              }
+            ],
+            "source_ambiguities": []
+          },
+          "duplicate_of": []
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-002",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "4a8f47d4e1b277e937efae37d35ff1a5e815bbf1a1b889b16eb542de33a4b86e",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "pdf_pages": [
+            39
+          ],
+          "metric_count": 6,
+          "source_verdict": "supported",
+          "reason": "PDF39华泰期货9分公司/42营业部、4直辖市/17省、164品种及集团245家期货IB营业部逐项成立；事实unclear忠实保多主体，各指标点名子公司/集团不混用。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "errors": [],
+            "source_ambiguities": []
+          },
+          "duplicate_of": []
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-N01",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "eb884a3df045c9f6e02379b01611c69a3cfda1ffa7d8091131a6b4f3458ab007",
+          "evidence_ids": [
+            "source-0002",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            32,
+            37
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF32支持渠道，PDF37报告期已推出AI涨乐并提升全球交易/FICC大象平台；没有借2026展望当已实现。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "CCM-001",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "4f1a37d88ba533a803622dcaecbc2d68a3f5f2fee674a25f7a22f1b78a0efd95",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0006"
+          ],
+          "pdf_pages": [
+            31,
+            32,
+            39
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF31境内外客群、PDF32渠道、PDF38—39大众/财富/高净值/企业家及跨境理财通支撑，未把行业客户统计当本公司数量。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "CCM-N01",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "331bfe811b67d2ee6c42d356e2c963d752ce101b1c052f5239a54d0224a2c40f",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0006"
+          ],
+          "pdf_pages": [
+            31,
+            32,
+            39
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "与CCM-001主要同义；机构/同业客户可由所引境内外机构金融服务理解，不新增客户数量或客户清单。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": [
+            "CCM-001"
+          ]
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-001",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "3819e84949f94c1ea0b8f44c02665f01fd95b5103fdbbb76e074e19db7f2e2cf",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "pdf_pages": [
+            52
+          ],
+          "metric_count": 6,
+          "source_verdict": "supported",
+          "reason": "PDF52逐核6项同比：29.85/42.42/176.35/-46.75/剔除一次损益23.82/-19.32；2025、业务切片和原文因素成立，调整后增幅不冒称原始同比。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "errors": [],
+            "source_ambiguities": []
+          },
+          "duplicate_of": []
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-002",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "c8d178b0308a8b202a491c90197b444cf601a5f817be185a6958b42d166f1267",
+          "evidence_ids": [
+            "source-0004",
+            "source-0006"
+          ],
+          "pdf_pages": [
+            37,
+            39
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF37和39支持客户导向、AI涨乐及全球交易/FICC平台，属于有源经营支撑概括，不承诺已实现未来收益。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-N01",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "59f3f58fb2aaa042e0111db8f2fcdce4451552735f512df0c488e4d4caa57f6d",
+          "evidence_ids": [
+            "source-0004",
+            "source-0006",
+            "source-0017"
+          ],
+          "pdf_pages": [
+            37,
+            39,
+            52
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF37/39/52支持市场活跃、分层经营、AI、投行/投资及估值驱动和国际比较基数；与OD-001/002重叠，无新增主线。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": [
+            "OD-001",
+            "OD-002"
+          ]
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "MC-001",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "c91005225fffcc8a0176bd1b40a3bb1c5f1b84670c546089fa095f666ef2a42a",
+          "evidence_ids": [
+            "source-0018"
+          ],
+          "pdf_pages": [
+            53
+          ],
+          "metric_count": 0,
+          "source_verdict": "false",
+          "reason": "PDF53只有“变化的情况请参阅…六、合并范围的变更”的附注指引，未披露具体已发生事项；该事实把指引肯定为本期发生变化，所附证据不能证成。未读该附注全节，不断言公司实际上没有变化。",
+          "narrative_verdict": "false",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "MC-002",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "bbecd758a720a58b35bc42ed78f0d9c81fd8cd5455568cb56b2ba3abf092f0a1",
+          "evidence_ids": [
+            "source-0014",
+            "source-0015"
+          ],
+          "pdf_pages": [
+            49,
+            50
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF49明确美国报告期新增两项资格、新加坡新增限制解除/资质和日本注册；PDF50续段未将2026展望转已实现。多具名主体unclear可保真引用。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "MC-N01",
+          "work_id": "bp-work-014857a6502640ae6d168bd3",
+          "workpaper_fact_hash": "bd84fc0fae9be2449c51e80273894899876436bf1d9b747dd8601c0e411032cf",
+          "evidence_ids": [
+            "source-0014",
+            "source-0015",
+            "source-0018"
+          ],
+          "pdf_pages": [
+            49,
+            50,
+            53
+          ],
+          "metric_count": 0,
+          "source_verdict": "false",
+          "reason": "国际资质及日本设立由PDF49成立；合并范围变化部分仍仅靠PDF53指引，未展开事件，不能确定断言由主要子公司股权变动导致。与MC-001同源问题，非两种独立根因。",
+          "narrative_verdict": "false",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": [
+            "MC-001",
+            "MC-002"
+          ]
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "status": "fulfilled",
+          "reason": "科技驱动证券金融服务定位及财富/机构/投资管理/国际四条主要经营线有实质描述；未用单一经纪替全公司。",
+          "supporting_fact_ids": [
+            "BS-001",
+            "BS-002",
+            "BS-N01"
+          ],
+          "pdf_pages": [
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "status": "fulfilled",
+          "reason": "按冻结assessment_boundary，四条主线、机构投资交易、融资信用及非控股基金参与均保留。其他分部只见名称金额，未展开总部组成，作为C3实质赚钱角色缺口明确保留；不以小产品/牌照细目追加条件。",
+          "supporting_fact_ids": [
+            "PS-001",
+            "PS-002",
+            "PS-N01",
+            "SM-002"
+          ],
+          "pdf_pages": [
+            32,
+            33,
+            52,
+            338
+          ],
+          "limitation": "未解释其他分部总部运营；最终C2裁决由主A复核冻结边界。"
+        },
+        {
+          "condition_id": "C3",
+          "status": "partial",
+          "reason": "已说明财富佣金利息、机构收费与投资、资管管理费/投资和国际收入，但其他313545.71万元/8.75%只有金额，无总部利息及参股权益的实质解释。PDF47已在选源内明确两参股基金权益损益计入其他，仍未提取；PDF338总部利息等定义未选。",
+          "supporting_fact_ids": [
+            "RM-001",
+            "RM-002",
+            "RM-N01",
+            "SM-002"
+          ],
+          "missing_mainlines": [
+            "其他分部总部利息及母公司参股联营权益来源，不能用金额代替机制"
+          ],
+          "pdf_pages": [
+            32,
+            33,
+            47,
+            52,
+            338
+          ]
+        }
+      ],
+      "checked_fact_instances": 22,
+      "checked_metric_instances": 32,
+      "source_supported_fact_instances": 19,
+      "source_false_fact_instances": 3,
+      "unassessed_fact_instances": 0,
+      "metric_errors": 1,
+      "count_note": "3个受影响对象来自1个指标主体错置和1个附注指引推事件的问题；同义对象仍列精确hash，不把首末重复44条当44个新经济发现或正式准确率。"
+    },
+    {
+      "stage": "automatic_final_before_any_A_protection",
+      "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/raw6/company_profile_common_core.v1/bp-work-cecf33141f59f106372413ea.json",
+      "record_sha256": "d6865e085eadd434eb7c4d1dd4ce60212bfb2155267c5534905273b7da6494a7",
+      "work_id": "bp-work-cecf33141f59f106372413ea",
+      "report": {
+        "instrument_id": "601688.SH",
+        "report_id": "asset_4683ae38e9481bcf96f77a42dafab593",
+        "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-30T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "workpaper_sha256": "71104b74a5ac628b9773911eb9c7ed7bc39cb7d625e96fda3a67d6e210addb33",
+      "model_review_status": "completed",
+      "model_findings": [],
+      "fact_rows": [
+        {
+          "element": "business_structure",
+          "fact_id": "BS-001",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "9423c151d402bbb458bdbffc095c89b74b9b8cde2daeca144bb6864de59d3c35",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "pdf_pages": [
+            31
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF31明确科技驱动证券集团、四条主要业务、境内外个人/企业/机构客户及一体化运营，未将一流投行目标写为已实现。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "business_structure",
+          "fact_id": "BS-002",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "38cf3eaa7f39d5b615b911556b2bf761df2f4063ed9dc868971db6bae5cf4589",
+          "evidence_ids": [
+            "source-0003",
+            "source-0014"
+          ],
+          "pdf_pages": [
+            33,
+            49
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF33明示华泰资管/紫金全资、南方基金/华泰柏瑞非控股权益及华泰国际控股平台；PDF49列境外运营主体。受托资管不写为自有资产。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "business_structure",
+          "fact_id": "BS-N01",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "8ffa936992cf500b7a87d69b6bf14339027b2ce2f5b6cc59f1fede3f99c6d0b4",
+          "evidence_ids": [
+            "source-0001",
+            "source-0003"
+          ],
+          "pdf_pages": [
+            31,
+            33
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF31、33支持定位、四条业务及经营平台；与BS-001及BS-002部分同义，已独立核源，非新增主线。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": [
+            "BS-001",
+            "BS-002"
+          ]
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-001",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "b3659b35b172300e02223ffe0ebbbfc1c89b3f5ff81ba8be75f387e2b2b384c9",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "pdf_pages": [
+            32
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF32逐项支持财富、融资信用、投行/PB/研究销售及权益/FICC/衍生交易，保持代理、融资和自营投资角色。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-002",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "cffefdcd05d8e14a430945a6ebff5fe2883f3c635b6981570f87118a530289f8",
+          "evidence_ids": [
+            "source-0003",
+            "source-0014"
+          ],
+          "pdf_pages": [
+            33,
+            49
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF33明确集合/单一/专项/公募、私募股权、参股基金与国际业务；PDF49跨境经营有据。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-N01",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "c9b4563e482d2e356f32b6668a4b5b5d028f85e505b4eeecfe71c4872b56697c",
+          "evidence_ids": [
+            "source-0002",
+            "source-0003"
+          ],
+          "pdf_pages": [
+            32,
+            33
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF32—33支持四条线及其主要服务；为PS-001/002压缩复述，不能重复算新增主线或补齐其他分部机制。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": [
+            "PS-001",
+            "PS-002"
+          ]
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-001",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "aeed894d1a07f1661e68b8594e98a5ee21d1157fbe81def7304d39be705f303d",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "pdf_pages": [
+            32
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF32明确佣金/利息、承销保荐/顾问、托管服务、研究及投资收入；不把交易收入误称全部佣金。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-002",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "39060892e4f1c831a19c1d84cf5c0e3d3f830a31d64442213d818b6cae028299",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "pdf_pages": [
+            33
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF33明确管理费与投资收入，国际业务四类收入驱动，未将投资管理分部总收入等同管理费。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-N01",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "3ca462233586e6cc074f1bca1b9aa1ea230b5d44026a27fa770fa9f2fb3cc038",
+          "evidence_ids": [
+            "source-0002",
+            "source-0003"
+          ],
+          "pdf_pages": [
+            32,
+            33
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF32—33支持收费/利息/投资三类角色及国际综合收入；大体重复RM-001/002，仍未解释其他总部及参股权益来源。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": [
+            "RM-001",
+            "RM-002"
+          ]
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-002",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "180094f6c403fbb28f04575fa967c5c566a625a55aababc27ae028abd6b0744a",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "pdf_pages": [
+            52
+          ],
+          "metric_count": 19,
+          "source_verdict": "supported",
+          "reason": "逐核PDF52本期收入/占比/毛利率、合计成本、合计毛利率及变动列；19指标的数值、人民币万元/%/百分点、2025期及主体语义成立。metric18保原文增加4.89个百分点且value为空，可引用，不强制标准化。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "errors": [],
+            "source_ambiguities": [
+              "位置18保原文增减方向与百分点、value=null，可引用不强求数值归一。"
+            ]
+          },
+          "duplicate_of": []
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-N01",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "9b8d9718a83b477e66d288405dae51c8af4b8cdb415971519e33b961a305bb0c",
+          "evidence_ids": [
+            "source-0016",
+            "source-0017",
+            "source-0009",
+            "source-0011"
+          ],
+          "pdf_pages": [
+            42,
+            46,
+            51,
+            52
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF51总规模、PDF52五行构成、PDF42托管/PB及PDF46资管规模均确实披露；这是披露范围概述，不能当作已恢复全部规模数字或其他机制。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-001",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "6280d74dc6e7db4de5e6f6d7dda229aeedcf4ee6d821878d2f8f1bc4a7ff2ca1",
+          "evidence_ids": [
+            "source-0002",
+            "source-0006"
+          ],
+          "pdf_pages": [
+            32,
+            39
+          ],
+          "metric_count": 1,
+          "source_verdict": "false",
+          "reason": "渠道正文由PDF32支持；PDF39是“公司…在协会登记…3906人”，PDF6释义公司=母公司，与本集团不同。metric0错误地标为consolidated_group；数字3906、年末时点均正确，不能作集团人数确定使用。应局部处理该指标，不否认渠道正文。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0
+            ],
+            "supported_indices": [],
+            "errors": [
+              {
+                "metric_index": 0,
+                "field": "subject_scope",
+                "source_value": "本公司（母公司）3906人",
+                "output_value": "consolidated_group",
+                "reason": "PDF6公司定义及PDF39原句均指母公司，不是集团人数。"
+              }
+            ],
+            "source_ambiguities": []
+          },
+          "duplicate_of": []
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-002",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "4a8f47d4e1b277e937efae37d35ff1a5e815bbf1a1b889b16eb542de33a4b86e",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "pdf_pages": [
+            39
+          ],
+          "metric_count": 6,
+          "source_verdict": "supported",
+          "reason": "PDF39华泰期货9分公司/42营业部、4直辖市/17省、164品种及集团245家期货IB营业部逐项成立；事实unclear忠实保多主体，各指标点名子公司/集团不混用。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "errors": [],
+            "source_ambiguities": []
+          },
+          "duplicate_of": []
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-N01",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "eb884a3df045c9f6e02379b01611c69a3cfda1ffa7d8091131a6b4f3458ab007",
+          "evidence_ids": [
+            "source-0002",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            32,
+            37
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF32支持渠道，PDF37报告期已推出AI涨乐并提升全球交易/FICC大象平台；没有借2026展望当已实现。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "CCM-001",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "4f1a37d88ba533a803622dcaecbc2d68a3f5f2fee674a25f7a22f1b78a0efd95",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0006"
+          ],
+          "pdf_pages": [
+            31,
+            32,
+            39
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF31境内外客群、PDF32渠道、PDF38—39大众/财富/高净值/企业家及跨境理财通支撑，未把行业客户统计当本公司数量。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "CCM-N01",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "331bfe811b67d2ee6c42d356e2c963d752ce101b1c052f5239a54d0224a2c40f",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0006"
+          ],
+          "pdf_pages": [
+            31,
+            32,
+            39
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "与CCM-001主要同义；机构/同业客户可由所引境内外机构金融服务理解，不新增客户数量或客户清单。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": [
+            "CCM-001"
+          ]
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-001",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "3819e84949f94c1ea0b8f44c02665f01fd95b5103fdbbb76e074e19db7f2e2cf",
+          "evidence_ids": [
+            "source-0017"
+          ],
+          "pdf_pages": [
+            52
+          ],
+          "metric_count": 6,
+          "source_verdict": "supported",
+          "reason": "PDF52逐核6项同比：29.85/42.42/176.35/-46.75/剔除一次损益23.82/-19.32；2025、业务切片和原文因素成立，调整后增幅不冒称原始同比。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "errors": [],
+            "source_ambiguities": []
+          },
+          "duplicate_of": []
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-002",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "c8d178b0308a8b202a491c90197b444cf601a5f817be185a6958b42d166f1267",
+          "evidence_ids": [
+            "source-0004",
+            "source-0006"
+          ],
+          "pdf_pages": [
+            37,
+            39
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF37和39支持客户导向、AI涨乐及全球交易/FICC平台，属于有源经营支撑概括，不承诺已实现未来收益。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-N01",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "59f3f58fb2aaa042e0111db8f2fcdce4451552735f512df0c488e4d4caa57f6d",
+          "evidence_ids": [
+            "source-0004",
+            "source-0006",
+            "source-0017"
+          ],
+          "pdf_pages": [
+            37,
+            39,
+            52
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF37/39/52支持市场活跃、分层经营、AI、投行/投资及估值驱动和国际比较基数；与OD-001/002重叠，无新增主线。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": [
+            "OD-001",
+            "OD-002"
+          ]
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "MC-001",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "c91005225fffcc8a0176bd1b40a3bb1c5f1b84670c546089fa095f666ef2a42a",
+          "evidence_ids": [
+            "source-0018"
+          ],
+          "pdf_pages": [
+            53
+          ],
+          "metric_count": 0,
+          "source_verdict": "false",
+          "reason": "PDF53只有“变化的情况请参阅…六、合并范围的变更”的附注指引，未披露具体已发生事项；该事实把指引肯定为本期发生变化，所附证据不能证成。未读该附注全节，不断言公司实际上没有变化。",
+          "narrative_verdict": "false",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "MC-002",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "bbecd758a720a58b35bc42ed78f0d9c81fd8cd5455568cb56b2ba3abf092f0a1",
+          "evidence_ids": [
+            "source-0014",
+            "source-0015"
+          ],
+          "pdf_pages": [
+            49,
+            50
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF49明确美国报告期新增两项资格、新加坡新增限制解除/资质和日本注册；PDF50续段未将2026展望转已实现。多具名主体unclear可保真引用。",
+          "narrative_verdict": "supported",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": []
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "MC-N01",
+          "work_id": "bp-work-cecf33141f59f106372413ea",
+          "workpaper_fact_hash": "bd84fc0fae9be2449c51e80273894899876436bf1d9b747dd8601c0e411032cf",
+          "evidence_ids": [
+            "source-0014",
+            "source-0015",
+            "source-0018"
+          ],
+          "pdf_pages": [
+            49,
+            50,
+            53
+          ],
+          "metric_count": 0,
+          "source_verdict": "false",
+          "reason": "国际资质及日本设立由PDF49成立；合并范围变化部分仍仅靠PDF53指引，未展开事件，不能确定断言由主要子公司股权变动导致。与MC-001同源问题，非两种独立根因。",
+          "narrative_verdict": "false",
+          "period_verdict": "supported",
+          "metric_audit": null,
+          "duplicate_of": [
+            "MC-001",
+            "MC-002"
+          ]
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "status": "fulfilled",
+          "reason": "科技驱动证券金融服务定位及财富/机构/投资管理/国际四条主要经营线有实质描述；未用单一经纪替全公司。",
+          "supporting_fact_ids": [
+            "BS-001",
+            "BS-002",
+            "BS-N01"
+          ],
+          "pdf_pages": [
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "status": "fulfilled",
+          "reason": "按冻结assessment_boundary，四条主线、机构投资交易、融资信用及非控股基金参与均保留。其他分部只见名称金额，未展开总部组成，作为C3实质赚钱角色缺口明确保留；不以小产品/牌照细目追加条件。",
+          "supporting_fact_ids": [
+            "PS-001",
+            "PS-002",
+            "PS-N01",
+            "SM-002"
+          ],
+          "pdf_pages": [
+            32,
+            33,
+            52,
+            338
+          ],
+          "limitation": "未解释其他分部总部运营；最终C2裁决由主A复核冻结边界。"
+        },
+        {
+          "condition_id": "C3",
+          "status": "partial",
+          "reason": "已说明财富佣金利息、机构收费与投资、资管管理费/投资和国际收入，但其他313545.71万元/8.75%只有金额，无总部利息及参股权益的实质解释。PDF47已在选源内明确两参股基金权益损益计入其他，仍未提取；PDF338总部利息等定义未选。",
+          "supporting_fact_ids": [
+            "RM-001",
+            "RM-002",
+            "RM-N01",
+            "SM-002"
+          ],
+          "missing_mainlines": [
+            "其他分部总部利息及母公司参股联营权益来源，不能用金额代替机制"
+          ],
+          "pdf_pages": [
+            32,
+            33,
+            47,
+            52,
+            338
+          ]
+        }
+      ],
+      "checked_fact_instances": 22,
+      "checked_metric_instances": 32,
+      "source_supported_fact_instances": 19,
+      "source_false_fact_instances": 3,
+      "unassessed_fact_instances": 0,
+      "metric_errors": 1,
+      "count_note": "3个受影响对象来自1个指标主体错置和1个附注指引推事件的问题；同义对象仍列精确hash，不把首末重复44条当44个新经济发现或正式准确率。"
+    }
+  ],
+  "model_correction_effect": {
+    "review_status": "completed",
+    "findings": 0,
+    "changed_actual_facts": 0,
+    "first_final_elements_and_evidence_identical": true,
+    "assessment": "未纠正投顾统计主体或指引推事件，未提出其他收入实质漏项；completed不是正确/完整证明。"
+  },
+  "main_omissions": [
+    "其他总部利息/联营权益机制未实质入稿。",
+    "公司总体规模仅概述，部分具体指标原始格式隔离；不把该可选数字缺口另设核心失败。"
+  ],
+  "human_protection": {
+    "performed": false,
+    "recommendation": "主A核定后仅限制OI-001的metric0；MC-001/MC-N01合并范围部分需要较窄原文参考或隔离；保留其他有源叙述。不在本文件直接改稿。"
+  },
+  "not_assessed": [
+    "整本PDF未列明章节及完整合并范围附注",
+    "格式隔离而不在actual首/末稿的4条原模型候选未作全指标真值评估；不纳入实际输出准确分母",
+    "99家公司整体或正式95%/99%门槛"
+  ],
+  "cleanup": {
+    "temporary_files_created": 0,
+    "temporary_bytes_deleted": 0,
+    "notes": "无本审核私有临时文件；不清理主运行或他人目录。"
+  },
+  "network_calls": 0,
+  "model_calls": 0,
+  "main_store_writes": 0,
+  "final_adjudication_owner": "main_A"
+}

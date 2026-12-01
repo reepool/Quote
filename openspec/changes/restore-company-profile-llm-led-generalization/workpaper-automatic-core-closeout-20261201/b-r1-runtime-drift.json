@@ -1,0 +1,24 @@
+{
+  "task": "6.GJ.R1",
+  "role": "B",
+  "state": "read_only_diagnosis_after_original_guard_stopped_sends",
+  "runtime_mismatches": [{
+    "path": "/home/python/Quote/utils/llm/client.py",
+    "expected_sha256": "4dbce6982c7c1e668009b39abe71f066e6cda64b29ca1751f380c48e8f83e6d4",
+    "current_sha256": "2dcd801a5c4f44ccd3fc8d944ffeabe147f0f5ba7b42b62453dded0609b6d001",
+    "observed_file_mtime_epoch": 1796110895.7858505,
+    "B_owned_R1_file": false,
+    "modified_or_reverted_by_B": false,
+    "d4d3ab5f_file_sha256": "fc44754a0a08a0df8a841f379a06d881ac229e5709136ee06a4029bc968daa85",
+    "d4d3ab5f_restores_expected_runtime_bytes": false
+  }],
+  "original_guard_trace": "b-r1-operator.py guard: assert all(sha(p) == h for p,h in plan.runtime.files_sha256.items())",
+  "group_stop_reason": "frozen_version_or_method_changed",
+  "R1_three_source_files": "match frozen R1 hashes",
+  "plan_and_scope": "match frozen hashes",
+  "first_sealed134_and_research555": "match original protected hashes",
+  "effect_observed": "H/G/T returned source_review_not_reviewed; S completed_with_open_findings; M still in flight at observation. Final outcome deferred to original terminal.",
+  "new_model_calls_by_B": 0,
+  "main_writes": 0,
+  "action": "No resume/restart/frozen-file edit. New independent postrun records runtime drift and seals actual stopped terminal receipts; A judges execution and quality separately."
+}

@@ -1,0 +1,54 @@
+{
+  "task": "6.GJ.R1",
+  "role": "B",
+  "state": "single_human_readable_diagnostic_delivery_created",
+  "artifact": {
+    "path": "b-r1-profiles.md",
+    "bytes": 447855,
+    "sha256": "bb4a50dc364791d32705906fec307955964187b70fe273f1f4e14333f8ba0627",
+    "renderer": "research.company_profile.annual_render.render_annual_profiles",
+    "original_renderer_body_sha256": "fa477033c6c5848139479bd883a2198d1d39f8d1c7dde98bf7bb1a53f0239dd1",
+    "format_changes": "prepended explicit diagnostic-use boundary and actual A-audit links; renderer body only has trailing whitespace removed",
+    "complete_JSON_copy_saved": false,
+    "same_human_delivery_preexisting": false
+  },
+  "use_boundary": "诊断稿，4份模型流程未完成；S虽完成模型核修仍有独审引文问题；0主发布，不作为全面核准或正式画像结果",
+  "A_audits_linked": [
+    "a-r1-assistant-audit-601688.SH.json",
+    "a-r1-assistant-audit-000750.SZ.json",
+    "a-r1-assistant-audit-000058.SZ.json",
+    "a-r1-main-audit-600820.SH.json",
+    "a-r1-assistant-audit-600977.SH.json"
+  ],
+  "read_projection": {
+    "entry": "CompanyProfileReadService.research_profiles",
+    "source_records": "only2 S required original parent records and5 R1 canonical records",
+    "main99_database_copied": false,
+    "latest_records_match_publiccanonical": true,
+    "in_memory_projection_sha256": "ad4ea199ddf367b0a88dba4d1cf3dc43c3c361c9346c7d5794ef0770d99711c7",
+    "profiles": [
+      {"instrument_id": "601688.SH", "latest_work_id": "bp-work-3248cecc07332677446c92c7", "review_status": "not_reviewed", "visible_fact_instances": 26},
+      {"instrument_id": "000750.SZ", "latest_work_id": "bp-work-a61c303393ef8684f18a69b6", "review_status": "not_reviewed", "visible_fact_instances": 21},
+      {"instrument_id": "000058.SZ", "latest_work_id": "bp-work-e933c69879c9fea23273c4d0", "review_status": "completed_with_open_findings", "visible_fact_instances": 21, "generation_and_old_parent_states": "preserved;3 original readings in lineage"},
+      {"instrument_id": "600820.SH", "latest_work_id": "bp-work-0f4d8e0e3db46722a459c141", "review_status": "not_reviewed", "visible_fact_instances": 37},
+      {"instrument_id": "600977.SH", "latest_work_id": "bp-work-5bae38634374837d76171201", "review_status": "not_reviewed", "visible_fact_instances": 34}
+    ],
+    "visible_instance_count_is_accuracy_score": false
+  },
+  "protection": {
+    "7_source_record_bytes": "unchanged",
+    "main_research555": "hashes unchanged",
+    "historical_GF_GH_GI546": "hashes unchanged",
+    "first_seal134_and_R1_seal80": "hashes unchanged",
+    "new_UseReview": 0,
+    "fact_text_or_model_status_rewritten": false,
+    "frozen_source_test_helper_plan_scope_changed": false,
+    "parallel_HEAD_and_gateway_or_configuration_modified": false,
+    "A_baseline_umauPnTj": "untouched"
+  },
+  "temporary_root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-b-render-7fCq6CS3",
+  "cleanup": {"state": "removed_and_absence_verified", "files_removed": 8, "logical_bytes_removed": 1841732, "open_file_descriptor_owners": [], "source_and_necessary_result_hashes_checked_before_removal": true},
+  "new_model_calls": 0,
+  "main_writes": 0,
+  "commit_or_push": false
+}

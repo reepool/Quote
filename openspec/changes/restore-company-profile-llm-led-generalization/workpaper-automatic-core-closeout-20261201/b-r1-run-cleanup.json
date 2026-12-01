@@ -1,0 +1,29 @@
+{
+  "task": "6.GJ.R1",
+  "role": "B",
+  "authority": "A explicit cleanup authorization after full R1 source audit, public/private canonical hash binding and exec58302 terminal exit0",
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-r1-run-NbbTmSlD",
+  "state": "removed_and_absence_verified",
+  "files_removed": 22,
+  "logical_bytes_removed": 13267357,
+  "removed_types": {".db": 5, ".json": 16, ".lock": 1},
+  "active_process_cwd_root_or_open_fd_owners": [],
+  "NFS_pending_files": 0,
+  "run_lock_exclusive_acquisition": "passed; descriptor closed before deleting the exact root",
+  "persistent_evidence_verified_before_removal": {
+    "first_original_seal_files": 134,
+    "R1_original_seal_files": 80,
+    "R1_public_canonicals": 5,
+    "R1_public_private_record_hashes_equal": true,
+    "S_required_persistent_parent_records": 2,
+    "query_export_fresh_equal": true,
+    "main_research_files_unchanged": 555,
+    "historical_GF_GH_GI_files_unchanged": 546
+  },
+  "preserved": ["official PDF and valid parser cache", "first/R1 canonical and stage/wire/budget evidence", "original seal hashes", "main99/555", "excluded dirty4", "A umauPnTj baseline", "frozen source/test/operator/plan/scope files"],
+  "original_budget_wire_resource_or_seal_rewritten": false,
+  "new_model_calls": 0,
+  "main_writes": 0,
+  "commit_or_push": false,
+  "recovery": "only reproducible private SQLite and duplicate output removed; required authoritative business and audit evidence remains persistent"
+}

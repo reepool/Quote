@@ -1,0 +1,816 @@
+{
+  "task": "6.GJ",
+  "new_model_calls": 0,
+  "current_identity": {
+    "semantic_policy": "company_profile_llm_led.v2",
+    "reading_strategy": "chapter_workpaper_v1",
+    "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+    "section_guide_version": "company_profile_section_guide.2026-12-01.earning-mechanisms.v5",
+    "preprocessing_version": "toc_sections_native_layout.v8.structured-note-markers",
+    "source_binding_policy": "company_workpaper_source_literals.equivalent-spellings.v9",
+    "workpaper_format_recovery": "local_shape_before_retry.v3",
+    "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+    "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+    "execution_mode": "provider",
+    "semantic_reuse": false,
+    "max_section_characters": 160000,
+    "max_layout_characters": 500000,
+    "workpaper_max_output_tokens": 12000,
+    "logical_request_timeout_seconds": 2450,
+    "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+    "workpaper_review_policy": "company_profile_workpaper_review.v18.stage-bound",
+    "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+    "quality_review_profile": "semantic_extraction__scorpio_grok",
+    "repair_profile": "semantic_extraction__deepseek",
+    "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1",
+    "review_max_output_tokens": 16384
+  },
+  "ordinary_vs_targeted": [
+    {
+      "instrument_id": "601688.SH",
+      "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "current_navigation": {
+        "indexed_sections": 1010,
+        "supplied_sections": 1010,
+        "deeper_than_level3": 293,
+        "payload_sha256": "e2d3f913e119cfaf196517294deaae4c705c1894c7873ba2ac9941dec0b941b9",
+        "instructions_sha256": "4f68de9550aced3eb029332418a542bc0af8103a755d8b3c6ca56f72ff7345f4",
+        "ordinary_no_targets": true
+      },
+      "previous_ordinary_navigation": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/execution/601688.SH/run/wires/001.json",
+        "sha256": "8ed7577b92433fa3c6312caa5b9dbcef27f54fd8d61c8ccc8cde345f97fe0e1d",
+        "supplied_sections": 717,
+        "has_targeted_reading": false
+      },
+      "previous_ordinary_extraction": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/execution/601688.SH/run/wires/002.json",
+        "wire_sha256": "da8f9282eed1eebf40debeefd96e52f3b1e4aed01a2c7fb74d7b960e4dd9d80a",
+        "model": "deepseek-flash",
+        "has_targeted_reading": false,
+        "supplied_source_characters": 97631,
+        "source_text_sha256": "d48a3a1e0fca0a852fe7240f59e6118543097f009c7aeba029dfc58f302bbd84",
+        "supplied_sections": [
+          {
+            "section_id": "section-0034",
+            "section_path": [
+              "一、近三年主要会计数据和财务指标"
+            ],
+            "start_page": 24,
+            "end_page": 25,
+            "rationale": "选取近三年主要会计数据和财务指标，补充公司总量规模与三年趋势；选取报告期内公司从事的业务情况，覆盖业务结构、产品/服务、经营模式、客户与渠道；选取经营情况的讨论与分析（含总体经营情况），覆盖报告期经营综述和主要变化；选取报告期内主要经营情况（含主营业务分析、利润表及收入成本分析），覆盖营业收入/成本构成、主要业务权重及净营业收入等表头口径；选取业务类型、利润构成或利润来源重大变动说明，解释利润驱动和实际变化。上述章节均为公司层面经营与收入信息，优先于纯行业背景和泛化竞争力内容。"
+          },
+          {
+            "section_id": "section-0056",
+            "section_path": [
+              "二、报告期内公司从事的业务情况"
+            ],
+            "start_page": 31,
+            "end_page": 33,
+            "rationale": "选取近三年主要会计数据和财务指标，补充公司总量规模与三年趋势；选取报告期内公司从事的业务情况，覆盖业务结构、产品/服务、经营模式、客户与渠道；选取经营情况的讨论与分析（含总体经营情况），覆盖报告期经营综述和主要变化；选取报告期内主要经营情况（含主营业务分析、利润表及收入成本分析），覆盖营业收入/成本构成、主要业务权重及净营业收入等表头口径；选取业务类型、利润构成或利润来源重大变动说明，解释利润驱动和实际变化。上述章节均为公司层面经营与收入信息，优先于纯行业背景和泛化竞争力内容。"
+          },
+          {
+            "section_id": "section-0066",
+            "section_path": [
+              "一、经营情况的讨论与分析"
+            ],
+            "start_page": 37,
+            "end_page": 37,
+            "rationale": "选取近三年主要会计数据和财务指标，补充公司总量规模与三年趋势；选取报告期内公司从事的业务情况，覆盖业务结构、产品/服务、经营模式、客户与渠道；选取经营情况的讨论与分析（含总体经营情况），覆盖报告期经营综述和主要变化；选取报告期内主要经营情况（含主营业务分析、利润表及收入成本分析），覆盖营业收入/成本构成、主要业务权重及净营业收入等表头口径；选取业务类型、利润构成或利润来源重大变动说明，解释利润驱动和实际变化。上述章节均为公司层面经营与收入信息，优先于纯行业背景和泛化竞争力内容。"
+          },
+          {
+            "section_id": "section-0129",
+            "section_path": [
+              "二、报告期内主要经营情况"
+            ],
+            "start_page": 51,
+            "end_page": 53,
+            "rationale": "选取近三年主要会计数据和财务指标，补充公司总量规模与三年趋势；选取报告期内公司从事的业务情况，覆盖业务结构、产品/服务、经营模式、客户与渠道；选取经营情况的讨论与分析（含总体经营情况），覆盖报告期经营综述和主要变化；选取报告期内主要经营情况（含主营业务分析、利润表及收入成本分析），覆盖营业收入/成本构成、主要业务权重及净营业收入等表头口径；选取业务类型、利润构成或利润来源重大变动说明，解释利润驱动和实际变化。上述章节均为公司层面经营与收入信息，优先于纯行业背景和泛化竞争力内容。"
+          },
+          {
+            "section_id": "section-0141",
+            "section_path": [
+              "财富管理业务",
+              "6、本集团业务类型、利润构成或利润来源发生重大变动的详细说明"
+            ],
+            "start_page": 54,
+            "end_page": 55,
+            "rationale": "选取近三年主要会计数据和财务指标，补充公司总量规模与三年趋势；选取报告期内公司从事的业务情况，覆盖业务结构、产品/服务、经营模式、客户与渠道；选取经营情况的讨论与分析（含总体经营情况），覆盖报告期经营综述和主要变化；选取报告期内主要经营情况（含主营业务分析、利润表及收入成本分析），覆盖营业收入/成本构成、主要业务权重及净营业收入等表头口径；选取业务类型、利润构成或利润来源重大变动说明，解释利润驱动和实际变化。上述章节均为公司层面经营与收入信息，优先于纯行业背景和泛化竞争力内容。"
+          }
+        ],
+        "candidate_fields": [
+          "report",
+          "reading_scope",
+          "source_text",
+          "workpaper_business_role_review_policy"
+        ],
+        "target_only_mode": false
+      },
+      "GI_targeted_extraction": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/601688.SH/wires/002.json",
+        "wire_sha256": "c6c1f755b5457602bb859ae84d1018b85740df6257fb56b52b8b9062d6c75c7c",
+        "model": "deepseek-flash",
+        "has_targeted_reading": true,
+        "supplied_source_characters": 87719,
+        "source_text_sha256": "f73f408c7643dee51025dfdc751718c871d692cc58929a86993407d01b91d4f1",
+        "supplied_sections": [
+          {
+            "section_id": "section-0028",
+            "section_path": [
+              "六、公司其他情况",
+              "（三）公司境内外一级子公司情况"
+            ],
+            "start_page": 18,
+            "end_page": 18,
+            "rationale": "选择这些章节以回答其他业务/分部如何产生收入及主体范围：section-0056界定报告期内公司从事的业务及主要业务线/境外主体；section-0028列示境内外一级子公司，限定主体范围；section-0067提供公司层面总体经营情况；section-0074、section-0111、section-0118分别覆盖财富管理、投资管理、国际业务的经营举措与业绩，说明相关收费、利息或投资收益等收入形成机制；section-0132按收入与成本分析及分行业分地区情况给出主要收入构成；section-0964补充报告分部的确定依据与财务信息口径。以上均保留原文限定，不猜测金额。"
+          },
+          {
+            "section_id": "section-0056",
+            "section_path": [
+              "二、报告期内公司从事的业务情况"
+            ],
+            "start_page": 31,
+            "end_page": 33,
+            "rationale": "选择这些章节以回答其他业务/分部如何产生收入及主体范围：section-0056界定报告期内公司从事的业务及主要业务线/境外主体；section-0028列示境内外一级子公司，限定主体范围；section-0067提供公司层面总体经营情况；section-0074、section-0111、section-0118分别覆盖财富管理、投资管理、国际业务的经营举措与业绩，说明相关收费、利息或投资收益等收入形成机制；section-0132按收入与成本分析及分行业分地区情况给出主要收入构成；section-0964补充报告分部的确定依据与财务信息口径。以上均保留原文限定，不猜测金额。"
+          },
+          {
+            "section_id": "section-0067",
+            "section_path": [
+              "一、经营情况的讨论与分析",
+              "（一）总体经营情况"
+            ],
+            "start_page": 37,
+            "end_page": 37,
+            "rationale": "选择这些章节以回答其他业务/分部如何产生收入及主体范围：section-0056界定报告期内公司从事的业务及主要业务线/境外主体；section-0028列示境内外一级子公司，限定主体范围；section-0067提供公司层面总体经营情况；section-0074、section-0111、section-0118分别覆盖财富管理、投资管理、国际业务的经营举措与业绩，说明相关收费、利息或投资收益等收入形成机制；section-0132按收入与成本分析及分行业分地区情况给出主要收入构成；section-0964补充报告分部的确定依据与财务信息口径。以上均保留原文限定，不猜测金额。"
+          },
+          {
+            "section_id": "section-0074",
+            "section_path": [
+              "419.86 万亿元，同比增加 63.36%",
+              "2、经营举措及业绩"
+            ],
+            "start_page": 38,
+            "end_page": 40,
+            "rationale": "选择这些章节以回答其他业务/分部如何产生收入及主体范围：section-0056界定报告期内公司从事的业务及主要业务线/境外主体；section-0028列示境内外一级子公司，限定主体范围；section-0067提供公司层面总体经营情况；section-0074、section-0111、section-0118分别覆盖财富管理、投资管理、国际业务的经营举措与业绩，说明相关收费、利息或投资收益等收入形成机制；section-0132按收入与成本分析及分行业分地区情况给出主要收入构成；section-0964补充报告分部的确定依据与财务信息口径。以上均保留原文限定，不猜测金额。"
+          },
+          {
+            "section_id": "section-0111",
+            "section_path": [
+              "公募基金规模变动情况 证券公司及其子公司私募资产管理产品规模变动情况",
+              "2、经营举措及业绩"
+            ],
+            "start_page": 46,
+            "end_page": 47,
+            "rationale": "选择这些章节以回答其他业务/分部如何产生收入及主体范围：section-0056界定报告期内公司从事的业务及主要业务线/境外主体；section-0028列示境内外一级子公司，限定主体范围；section-0067提供公司层面总体经营情况；section-0074、section-0111、section-0118分别覆盖财富管理、投资管理、国际业务的经营举措与业绩，说明相关收费、利息或投资收益等收入形成机制；section-0132按收入与成本分析及分行业分地区情况给出主要收入构成；section-0964补充报告分部的确定依据与财务信息口径。以上均保留原文限定，不猜测金额。"
+          },
+          {
+            "section_id": "section-0118",
+            "section_path": [
+              "私募股权投资基金实施投资项目家数及金额变动情况",
+              "（五）国际业务"
+            ],
+            "start_page": 48,
+            "end_page": 50,
+            "rationale": "选择这些章节以回答其他业务/分部如何产生收入及主体范围：section-0056界定报告期内公司从事的业务及主要业务线/境外主体；section-0028列示境内外一级子公司，限定主体范围；section-0067提供公司层面总体经营情况；section-0074、section-0111、section-0118分别覆盖财富管理、投资管理、国际业务的经营举措与业绩，说明相关收费、利息或投资收益等收入形成机制；section-0132按收入与成本分析及分行业分地区情况给出主要收入构成；section-0964补充报告分部的确定依据与财务信息口径。以上均保留原文限定，不猜测金额。"
+          },
+          {
+            "section_id": "section-0132",
+            "section_path": [
+              "二、报告期内主要经营情况",
+              "（一）主营业务分析",
+              "2、收入和成本分析"
+            ],
+            "start_page": 52,
+            "end_page": 53,
+            "rationale": "选择这些章节以回答其他业务/分部如何产生收入及主体范围：section-0056界定报告期内公司从事的业务及主要业务线/境外主体；section-0028列示境内外一级子公司，限定主体范围；section-0067提供公司层面总体经营情况；section-0074、section-0111、section-0118分别覆盖财富管理、投资管理、国际业务的经营举措与业绩，说明相关收费、利息或投资收益等收入形成机制；section-0132按收入与成本分析及分行业分地区情况给出主要收入构成；section-0964补充报告分部的确定依据与财务信息口径。以上均保留原文限定，不猜测金额。"
+          },
+          {
+            "section_id": "section-0964",
+            "section_path": [
+              "十三、分部报告"
+            ],
+            "start_page": 338,
+            "end_page": 339,
+            "rationale": "选择这些章节以回答其他业务/分部如何产生收入及主体范围：section-0056界定报告期内公司从事的业务及主要业务线/境外主体；section-0028列示境内外一级子公司，限定主体范围；section-0067提供公司层面总体经营情况；section-0074、section-0111、section-0118分别覆盖财富管理、投资管理、国际业务的经营举措与业绩，说明相关收费、利息或投资收益等收入形成机制；section-0132按收入与成本分析及分行业分地区情况给出主要收入构成；section-0964补充报告分部的确定依据与财务信息口径。以上均保留原文限定，不猜测金额。"
+          }
+        ],
+        "candidate_fields": [
+          "report",
+          "reading_scope",
+          "source_text",
+          "targeted_reading",
+          "workpaper_business_role_review_policy",
+          "workpaper_prompt_version"
+        ],
+        "target_only_mode": true
+      }
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "current_navigation": {
+        "indexed_sections": 1079,
+        "supplied_sections": 1079,
+        "deeper_than_level3": 258,
+        "payload_sha256": "b6db0684c5766b7a0f1ee3c8294a9e47bc740b684ae3f3bb80e4f98bcf3e92cb",
+        "instructions_sha256": "4f68de9550aced3eb029332418a542bc0af8103a755d8b3c6ca56f72ff7345f4",
+        "ordinary_no_targets": true
+      },
+      "previous_ordinary_navigation": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/execution/000750.SZ/run/wires/001.json",
+        "sha256": "4a47cedcfb5e591d4175268e8fa424e7c6c874e8fd75cdc35e38a80b2fdeb5d2",
+        "supplied_sections": 821,
+        "has_targeted_reading": false
+      },
+      "previous_ordinary_extraction": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/execution/000750.SZ/run/wires/002.json",
+        "wire_sha256": "5e16f3c8568599e8a3fff674231aa05c78088e47de913f29f25f91b9d3811461",
+        "model": "deepseek-flash",
+        "has_targeted_reading": false,
+        "supplied_source_characters": 55881,
+        "source_text_sha256": "768f729110000175e5a62aa3674430f0d0dbcfdee5c5dfa36d0437be7899142e",
+        "supplied_sections": [
+          {
+            "section_id": "section-0020",
+            "section_path": [
+              "第二章 公司简介和主要财务指标",
+              "股股东的变更情况",
+              "（一）主要会计数据"
+            ],
+            "start_page": 19,
+            "end_page": 22,
+            "rationale": "选择这些完整且互不重叠的子节：section-0020提供公司本期主要会计数据及收入利润规模；section-0032完整说明财富管理、企业金融、销售交易与投资、投资管理、研究等业务及服务用途；section-0054覆盖主营业务分析、营业收入与支出构成、费用和现金流，回答收入来源和成本结构；section-0068按业务板块展开收入、成本、利润及变化，是判断主要业务权重和经营驱动的主要来源；section-0092说明资产、负债、融资渠道、负债结构和流动性管理，补充证券公司经营所需资金资源和资产负债表特征。整体兼顾业务结构、收入构成、分部表现和资金资源。"
+          },
+          {
+            "section_id": "section-0032",
+            "section_path": [
+              "第三章 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ],
+            "start_page": 28,
+            "end_page": 31,
+            "rationale": "选择这些完整且互不重叠的子节：section-0020提供公司本期主要会计数据及收入利润规模；section-0032完整说明财富管理、企业金融、销售交易与投资、投资管理、研究等业务及服务用途；section-0054覆盖主营业务分析、营业收入与支出构成、费用和现金流，回答收入来源和成本结构；section-0068按业务板块展开收入、成本、利润及变化，是判断主要业务权重和经营驱动的主要来源；section-0092说明资产、负债、融资渠道、负债结构和流动性管理，补充证券公司经营所需资金资源和资产负债表特征。整体兼顾业务结构、收入构成、分部表现和资金资源。"
+          },
+          {
+            "section_id": "section-0054",
+            "section_path": [
+              "第三章 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "start_page": 37,
+            "end_page": 40,
+            "rationale": "选择这些完整且互不重叠的子节：section-0020提供公司本期主要会计数据及收入利润规模；section-0032完整说明财富管理、企业金融、销售交易与投资、投资管理、研究等业务及服务用途；section-0054覆盖主营业务分析、营业收入与支出构成、费用和现金流，回答收入来源和成本结构；section-0068按业务板块展开收入、成本、利润及变化，是判断主要业务权重和经营驱动的主要来源；section-0092说明资产、负债、融资渠道、负债结构和流动性管理，补充证券公司经营所需资金资源和资产负债表特征。整体兼顾业务结构、收入构成、分部表现和资金资源。"
+          },
+          {
+            "section_id": "section-0068",
+            "section_path": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况",
+              "（一）主营业务分业务情况"
+            ],
+            "start_page": 40,
+            "end_page": 62,
+            "rationale": "选择这些完整且互不重叠的子节：section-0020提供公司本期主要会计数据及收入利润规模；section-0032完整说明财富管理、企业金融、销售交易与投资、投资管理、研究等业务及服务用途；section-0054覆盖主营业务分析、营业收入与支出构成、费用和现金流，回答收入来源和成本结构；section-0068按业务板块展开收入、成本、利润及变化，是判断主要业务权重和经营驱动的主要来源；section-0092说明资产、负债、融资渠道、负债结构和流动性管理，补充证券公司经营所需资金资源和资产负债表特征。整体兼顾业务结构、收入构成、分部表现和资金资源。"
+          },
+          {
+            "section_id": "section-0092",
+            "section_path": [
+              "第三章 管理层讨论与分析",
+              "七、资产及负债状况分析"
+            ],
+            "start_page": 64,
+            "end_page": 70,
+            "rationale": "选择这些完整且互不重叠的子节：section-0020提供公司本期主要会计数据及收入利润规模；section-0032完整说明财富管理、企业金融、销售交易与投资、投资管理、研究等业务及服务用途；section-0054覆盖主营业务分析、营业收入与支出构成、费用和现金流，回答收入来源和成本结构；section-0068按业务板块展开收入、成本、利润及变化，是判断主要业务权重和经营驱动的主要来源；section-0092说明资产、负债、融资渠道、负债结构和流动性管理，补充证券公司经营所需资金资源和资产负债表特征。整体兼顾业务结构、收入构成、分部表现和资金资源。"
+          }
+        ],
+        "candidate_fields": [
+          "report",
+          "reading_scope",
+          "source_text",
+          "workpaper_business_role_review_policy"
+        ],
+        "target_only_mode": false
+      },
+      "GI_targeted_extraction": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000750.SZ/wires/002.json",
+        "wire_sha256": "b94a72226b9f5f779e29414b5cc79aae556274b27fc6cf3d94c2c804ce7b7685",
+        "model": "deepseek-flash",
+        "has_targeted_reading": true,
+        "supplied_source_characters": 13294,
+        "source_text_sha256": "8ea2f63d5540927bf1c47c1d1574664a6130c047c0c4d648d317dcc617c7e7b4",
+        "supplied_sections": [
+          {
+            "section_id": "section-0040",
+            "section_path": [
+              "第三章 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务",
+              "（五）研究业务"
+            ],
+            "start_page": 31,
+            "end_page": 31,
+            "rationale": "为回答信用融资业务与研究业务的收入来源，选取直接相关的业务定义和经营讨论：section-0073说明信用业务（融资融券、股票质押式回购等）的开展方式及利息收入逻辑；section-0040给出研究业务的业务定位与服务方式；section-0084补充研究业务的市场环境、经营举措和业绩，便于判断其收入形成路径；section-0903为利息净收入明细，可核对信用融资相关利息收入与支出结构；section-0904为手续费及佣金净收入明细，可核对研究服务相关佣金/手续费收入在收入结构中的体现。以上均为报告内可读的完整子节，且未选择其祖先或子节，避免重复与范围过大。"
+          },
+          {
+            "section_id": "section-0073",
+            "section_path": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况",
+              "（一）主营业务分业务情况",
+              "1.财富管理业务",
+              "（4）信用业务"
+            ],
+            "start_page": 46,
+            "end_page": 47,
+            "rationale": "为回答信用融资业务与研究业务的收入来源，选取直接相关的业务定义和经营讨论：section-0073说明信用业务（融资融券、股票质押式回购等）的开展方式及利息收入逻辑；section-0040给出研究业务的业务定位与服务方式；section-0084补充研究业务的市场环境、经营举措和业绩，便于判断其收入形成路径；section-0903为利息净收入明细，可核对信用融资相关利息收入与支出结构；section-0904为手续费及佣金净收入明细，可核对研究服务相关佣金/手续费收入在收入结构中的体现。以上均为报告内可读的完整子节，且未选择其祖先或子节，避免重复与范围过大。"
+          },
+          {
+            "section_id": "section-0084",
+            "section_path": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况",
+              "（一）主营业务分业务情况",
+              "5.研究业务"
+            ],
+            "start_page": 60,
+            "end_page": 62,
+            "rationale": "为回答信用融资业务与研究业务的收入来源，选取直接相关的业务定义和经营讨论：section-0073说明信用业务（融资融券、股票质押式回购等）的开展方式及利息收入逻辑；section-0040给出研究业务的业务定位与服务方式；section-0084补充研究业务的市场环境、经营举措和业绩，便于判断其收入形成路径；section-0903为利息净收入明细，可核对信用融资相关利息收入与支出结构；section-0904为手续费及佣金净收入明细，可核对研究服务相关佣金/手续费收入在收入结构中的体现。以上均为报告内可读的完整子节，且未选择其祖先或子节，避免重复与范围过大。"
+          },
+          {
+            "section_id": "section-0903",
+            "section_path": [
+              "第八章 财务报告",
+              "信用业务",
+              "40、 利息净收入"
+            ],
+            "start_page": 250,
+            "end_page": 251,
+            "rationale": "为回答信用融资业务与研究业务的收入来源，选取直接相关的业务定义和经营讨论：section-0073说明信用业务（融资融券、股票质押式回购等）的开展方式及利息收入逻辑；section-0040给出研究业务的业务定位与服务方式；section-0084补充研究业务的市场环境、经营举措和业绩，便于判断其收入形成路径；section-0903为利息净收入明细，可核对信用融资相关利息收入与支出结构；section-0904为手续费及佣金净收入明细，可核对研究服务相关佣金/手续费收入在收入结构中的体现。以上均为报告内可读的完整子节，且未选择其祖先或子节，避免重复与范围过大。"
+          },
+          {
+            "section_id": "section-0904",
+            "section_path": [
+              "第八章 财务报告",
+              "信用业务",
+              "41、 手续费及佣金净收入"
+            ],
+            "start_page": 251,
+            "end_page": 253,
+            "rationale": "为回答信用融资业务与研究业务的收入来源，选取直接相关的业务定义和经营讨论：section-0073说明信用业务（融资融券、股票质押式回购等）的开展方式及利息收入逻辑；section-0040给出研究业务的业务定位与服务方式；section-0084补充研究业务的市场环境、经营举措和业绩，便于判断其收入形成路径；section-0903为利息净收入明细，可核对信用融资相关利息收入与支出结构；section-0904为手续费及佣金净收入明细，可核对研究服务相关佣金/手续费收入在收入结构中的体现。以上均为报告内可读的完整子节，且未选择其祖先或子节，避免重复与范围过大。"
+          }
+        ],
+        "candidate_fields": [
+          "report",
+          "reading_scope",
+          "source_text",
+          "targeted_reading",
+          "workpaper_business_role_review_policy",
+          "workpaper_prompt_version"
+        ],
+        "target_only_mode": true
+      }
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "current_navigation": {
+        "indexed_sections": 1087,
+        "supplied_sections": 1087,
+        "deeper_than_level3": 260,
+        "payload_sha256": "e3066dd71599fc88274c25d358ed5a60f69858f12e8925a30744f38c20c41fab",
+        "instructions_sha256": "4f68de9550aced3eb029332418a542bc0af8103a755d8b3c6ca56f72ff7345f4",
+        "ordinary_no_targets": true
+      },
+      "previous_ordinary_navigation": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/execution/000058.SZ/run/wires/001.json",
+        "sha256": "af5c2fc26f881df195d498f7a387d576751834594f176e7b551ffe290270ba11",
+        "supplied_sections": 827,
+        "has_targeted_reading": false
+      },
+      "previous_ordinary_extraction": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/execution/000058.SZ/run/wires/002.json",
+        "wire_sha256": "8d8b55081d732cce212699d6621501c428578469205e9c6ee7403062c3faae58",
+        "model": "deepseek-flash",
+        "has_targeted_reading": false,
+        "supplied_source_characters": 21804,
+        "source_text_sha256": "16d359098adbbc79db516f5b257166502b715e0127bee645d706866f6c0fc362",
+        "supplied_sections": [
+          {
+            "section_id": "section-0018",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ],
+            "start_page": 10,
+            "end_page": 13,
+            "rationale": "选择 section-0018：报告期内公司从事的主要业务，覆盖电子市场流通、检验检测认证、物业经营管理与城市服务、新能源及房地产业务披露，说明业务结构、产品/服务用途与经营模式。选择 section-0059：主营业务分析，含收入与成本，可取得公司期营业收入、成本及主要业务/产品收入构成，用于解释盈利来源与收入权重。选择 section-0102：主要控股参股公司分析，提供主要子公司经营规模与业绩，支撑业务规模及板块权重判断。选择 section-0106：报告期内取得和处置子公司情况，含主要子公司收入、净利润变化原因，补充本期经营驱动与实际变化。上述章节互补，且未同时选取祖先与子节。"
+          },
+          {
+            "section_id": "section-0059",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "start_page": 19,
+            "end_page": 21,
+            "rationale": "选择 section-0018：报告期内公司从事的主要业务，覆盖电子市场流通、检验检测认证、物业经营管理与城市服务、新能源及房地产业务披露，说明业务结构、产品/服务用途与经营模式。选择 section-0059：主营业务分析，含收入与成本，可取得公司期营业收入、成本及主要业务/产品收入构成，用于解释盈利来源与收入权重。选择 section-0102：主要控股参股公司分析，提供主要子公司经营规模与业绩，支撑业务规模及板块权重判断。选择 section-0106：报告期内取得和处置子公司情况，含主要子公司收入、净利润变化原因，补充本期经营驱动与实际变化。上述章节互补，且未同时选取祖先与子节。"
+          },
+          {
+            "section_id": "section-0102",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "九、主要控股参股公司分析"
+            ],
+            "start_page": 28,
+            "end_page": 29,
+            "rationale": "选择 section-0018：报告期内公司从事的主要业务，覆盖电子市场流通、检验检测认证、物业经营管理与城市服务、新能源及房地产业务披露，说明业务结构、产品/服务用途与经营模式。选择 section-0059：主营业务分析，含收入与成本，可取得公司期营业收入、成本及主要业务/产品收入构成，用于解释盈利来源与收入权重。选择 section-0102：主要控股参股公司分析，提供主要子公司经营规模与业绩，支撑业务规模及板块权重判断。选择 section-0106：报告期内取得和处置子公司情况，含主要子公司收入、净利润变化原因，补充本期经营驱动与实际变化。上述章节互补，且未同时选取祖先与子节。"
+          },
+          {
+            "section_id": "section-0106",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "报告期内取得和处置子公司的情况"
+            ],
+            "start_page": 29,
+            "end_page": 30,
+            "rationale": "选择 section-0018：报告期内公司从事的主要业务，覆盖电子市场流通、检验检测认证、物业经营管理与城市服务、新能源及房地产业务披露，说明业务结构、产品/服务用途与经营模式。选择 section-0059：主营业务分析，含收入与成本，可取得公司期营业收入、成本及主要业务/产品收入构成，用于解释盈利来源与收入权重。选择 section-0102：主要控股参股公司分析，提供主要子公司经营规模与业绩，支撑业务规模及板块权重判断。选择 section-0106：报告期内取得和处置子公司情况，含主要子公司收入、净利润变化原因，补充本期经营驱动与实际变化。上述章节互补，且未同时选取祖先与子节。"
+          }
+        ],
+        "candidate_fields": [
+          "report",
+          "reading_scope",
+          "source_text",
+          "workpaper_business_role_review_policy"
+        ],
+        "target_only_mode": false
+      },
+      "GI_targeted_extraction": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/execution/000058.SZ/wires/002.json",
+        "wire_sha256": "5f1b6e2ca952155fe79ad7bd89a6eda67cc1be79eabf37ef35fbc433e8f3428d",
+        "model": "deepseek-flash",
+        "has_targeted_reading": true,
+        "supplied_source_characters": 6657,
+        "source_text_sha256": "5b3405049a60b407b3865710250388353a79575db9fa1b9a48488533111fbd21",
+        "supplied_sections": [
+          {
+            "section_id": "section-0022",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务",
+              "（四）新能源"
+            ],
+            "start_page": 11,
+            "end_page": 11,
+            "rationale": "选择“（四）新能源”正文以获取公司新能源业务模式、电站运营与合同能源管理的收入来源说明；选择“3. 收入确认的具体方法”以覆盖光伏产品销售收入、光伏电站电费收入、建设工程服务收入等具体确认口径，便于区分产品销售、建设服务与电站运营；选择“1. 营业收入/营业成本”以取得收入分解和营业成本列报，核验新能源相关收入分类及规模口径。行业背景、核心竞争力、未来规划及子公司资产利润明细与本次新能源收入模型问题关系较弱，故不扩读。"
+          },
+          {
+            "section_id": "section-0742",
+            "section_path": [
+              "第八节 财务报告",
+              "五、重要会计政策及会计估计",
+              "(二十八) 收入",
+              "3. 收入确认的具体方法"
+            ],
+            "start_page": 130,
+            "end_page": 131,
+            "rationale": "选择“（四）新能源”正文以获取公司新能源业务模式、电站运营与合同能源管理的收入来源说明；选择“3. 收入确认的具体方法”以覆盖光伏产品销售收入、光伏电站电费收入、建设工程服务收入等具体确认口径，便于区分产品销售、建设服务与电站运营；选择“1. 营业收入/营业成本”以取得收入分解和营业成本列报，核验新能源相关收入分类及规模口径。行业背景、核心竞争力、未来规划及子公司资产利润明细与本次新能源收入模型问题关系较弱，故不扩读。"
+          },
+          {
+            "section_id": "section-0911",
+            "section_path": [
+              "第八节 财务报告",
+              "资产组或资产组组合情况",
+              "(二) 合并利润表项目注释",
+              "1. 营业收入/营业成本"
+            ],
+            "start_page": 174,
+            "end_page": 175,
+            "rationale": "选择“（四）新能源”正文以获取公司新能源业务模式、电站运营与合同能源管理的收入来源说明；选择“3. 收入确认的具体方法”以覆盖光伏产品销售收入、光伏电站电费收入、建设工程服务收入等具体确认口径，便于区分产品销售、建设服务与电站运营；选择“1. 营业收入/营业成本”以取得收入分解和营业成本列报，核验新能源相关收入分类及规模口径。行业背景、核心竞争力、未来规划及子公司资产利润明细与本次新能源收入模型问题关系较弱，故不扩读。"
+          }
+        ],
+        "candidate_fields": [
+          "report",
+          "reading_scope",
+          "source_text",
+          "targeted_reading",
+          "workpaper_business_role_review_policy",
+          "workpaper_prompt_version"
+        ],
+        "target_only_mode": true
+      }
+    },
+    {
+      "instrument_id": "600820.SH",
+      "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "current_navigation": {
+        "indexed_sections": 1382,
+        "supplied_sections": 1382,
+        "deeper_than_level3": 426,
+        "payload_sha256": "c355308d64ff19851a2f3bfcd9ac859d36861e693caea7cfd00914be5dd55ec0",
+        "instructions_sha256": "4f68de9550aced3eb029332418a542bc0af8103a755d8b3c6ca56f72ff7345f4",
+        "ordinary_no_targets": true
+      },
+      "previous_ordinary_navigation": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/execution/600820.SH/run/wires/001.json",
+        "sha256": "d44e15b46accf60ea04732934f7bdc5258cdbf0574559392a974f7f48adc7bb9",
+        "supplied_sections": 956,
+        "has_targeted_reading": false
+      },
+      "previous_ordinary_extraction": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/execution/600820.SH/run/wires/002.json",
+        "wire_sha256": "806b56c23acca3c252e7749cc58802e33d078bf6861f73ca4f661e6df2eb2e18",
+        "model": "deepseek-flash",
+        "has_targeted_reading": false,
+        "supplied_source_characters": 24829,
+        "source_text_sha256": "a9c3eda642879b44144cda3977bb8a7f0a8fc624ca94d023458f00ce0c3a50cf",
+        "supplied_sections": [
+          {
+            "section_id": "section-0039",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的业务情况",
+              "1、公司主要业务"
+            ],
+            "start_page": 9,
+            "end_page": 9,
+            "rationale": "选取公司主要业务概述、工程施工、设计咨询、工程施工及设计业务模式、基建投资运营业务模式，覆盖产品/服务、经营角色与资源投入；再取经营情况讨论、报告期内主要经营情况和分行业情况，覆盖公司收入成本、业务权重及本期经营变化。未选第三节整章，避免纳入治理、人事等非经营细节。"
+          },
+          {
+            "section_id": "section-0041",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "①工程施工业务"
+            ],
+            "start_page": 9,
+            "end_page": 10,
+            "rationale": "选取公司主要业务概述、工程施工、设计咨询、工程施工及设计业务模式、基建投资运营业务模式，覆盖产品/服务、经营角色与资源投入；再取经营情况讨论、报告期内主要经营情况和分行业情况，覆盖公司收入成本、业务权重及本期经营变化。未选第三节整章，避免纳入治理、人事等非经营细节。"
+          },
+          {
+            "section_id": "section-0042",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "②工程设计咨询业务"
+            ],
+            "start_page": 10,
+            "end_page": 12,
+            "rationale": "选取公司主要业务概述、工程施工、设计咨询、工程施工及设计业务模式、基建投资运营业务模式，覆盖产品/服务、经营角色与资源投入；再取经营情况讨论、报告期内主要经营情况和分行业情况，覆盖公司收入成本、业务权重及本期经营变化。未选第三节整章，避免纳入治理、人事等非经营细节。"
+          },
+          {
+            "section_id": "section-0050",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "①工程施工及设计业务"
+            ],
+            "start_page": 12,
+            "end_page": 12,
+            "rationale": "选取公司主要业务概述、工程施工、设计咨询、工程施工及设计业务模式、基建投资运营业务模式，覆盖产品/服务、经营角色与资源投入；再取经营情况讨论、报告期内主要经营情况和分行业情况，覆盖公司收入成本、业务权重及本期经营变化。未选第三节整章，避免纳入治理、人事等非经营细节。"
+          },
+          {
+            "section_id": "section-0051",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "②基建投资和运营业务"
+            ],
+            "start_page": 12,
+            "end_page": 13,
+            "rationale": "选取公司主要业务概述、工程施工、设计咨询、工程施工及设计业务模式、基建投资运营业务模式，覆盖产品/服务、经营角色与资源投入；再取经营情况讨论、报告期内主要经营情况和分行业情况，覆盖公司收入成本、业务权重及本期经营变化。未选第三节整章，避免纳入治理、人事等非经营细节。"
+          },
+          {
+            "section_id": "section-0063",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "三、经营情况讨论与分析"
+            ],
+            "start_page": 14,
+            "end_page": 15,
+            "rationale": "选取公司主要业务概述、工程施工、设计咨询、工程施工及设计业务模式、基建投资运营业务模式，覆盖产品/服务、经营角色与资源投入；再取经营情况讨论、报告期内主要经营情况和分行业情况，覆盖公司收入成本、业务权重及本期经营变化。未选第三节整章，避免纳入治理、人事等非经营细节。"
+          },
+          {
+            "section_id": "section-0065",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "五、报告期内主要经营情况"
+            ],
+            "start_page": 15,
+            "end_page": 17,
+            "rationale": "选取公司主要业务概述、工程施工、设计咨询、工程施工及设计业务模式、基建投资运营业务模式，覆盖产品/服务、经营角色与资源投入；再取经营情况讨论、报告期内主要经营情况和分行业情况，覆盖公司收入成本、业务权重及本期经营变化。未选第三节整章，避免纳入治理、人事等非经营细节。"
+          },
+          {
+            "section_id": "section-0099",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "分行业情况"
+            ],
+            "start_page": 18,
+            "end_page": 19,
+            "rationale": "选取公司主要业务概述、工程施工、设计咨询、工程施工及设计业务模式、基建投资运营业务模式，覆盖产品/服务、经营角色与资源投入；再取经营情况讨论、报告期内主要经营情况和分行业情况，覆盖公司收入成本、业务权重及本期经营变化。未选第三节整章，避免纳入治理、人事等非经营细节。"
+          }
+        ],
+        "candidate_fields": [
+          "report",
+          "reading_scope",
+          "source_text",
+          "workpaper_business_role_review_policy"
+        ],
+        "target_only_mode": false
+      }
+    },
+    {
+      "instrument_id": "600977.SH",
+      "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "current_navigation": {
+        "indexed_sections": 1212,
+        "supplied_sections": 1212,
+        "deeper_than_level3": 408,
+        "payload_sha256": "632c4279c51aa055b502cbeee45bd19aba64afc810f10048042ee1b243b1dfad",
+        "instructions_sha256": "4f68de9550aced3eb029332418a542bc0af8103a755d8b3c6ca56f72ff7345f4",
+        "ordinary_no_targets": true
+      },
+      "previous_ordinary_navigation": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600977.SH/run/wires/001.json",
+        "sha256": "8085f7e376a3cda2c4d8b42614b07b02a5de810597188486ce078865aa984cfa",
+        "supplied_sections": 804,
+        "has_targeted_reading": false
+      },
+      "previous_ordinary_extraction": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/600977.SH/run/wires/002.json",
+        "wire_sha256": "0719cd7bc03e647afe29edff563db9cb1d3fa77be39c5a6d639c01386bdc6032",
+        "model": "deepseek-flash",
+        "has_targeted_reading": false,
+        "supplied_source_characters": 21462,
+        "source_text_sha256": "5b08626ad52e8c2dd19c6d1c56fc03c3a82bcf4c7ab906b39cdb36944f1d88e8",
+        "supplied_sections": [
+          {
+            "section_id": "section-0021",
+            "section_path": [
+              "第二节 公司简介和主要财务指标",
+              "七、 近三年主要会计数据和财务指标"
+            ],
+            "start_page": 7,
+            "end_page": 8,
+            "rationale": "section-0021提供近三年主要会计数据和财务指标，可作为公司总营收、利润与规模变化的基线；section-0052集中说明公司六大业务板块、产品/服务用途及经营角色，适合解释业务结构；section-0069为报告期经营情况讨论与分析，覆盖创作、发行、放映、科技、服务、创新等实际经营动作与变化；section-0082提供主营业务分板块的经营数据，能说明主要业务权重、收入成本及毛利情况；section-0089补充利润表及现金流量表相关科目变动，解释本期利润与现金流变化；section-0093给出主营业务分产品收入构成，用于核对收入来源和主业务组合。上述章节共同覆盖业务、产品服务、经营方式、收入变现、规模与本期变化。行业背景、治理、承诺、债券及财务报表附注等与公司层面业务结构和收入解释重叠或关联较弱，暂不展开。"
+          },
+          {
+            "section_id": "section-0052",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的业务情况"
+            ],
+            "start_page": 14,
+            "end_page": 17,
+            "rationale": "section-0021提供近三年主要会计数据和财务指标，可作为公司总营收、利润与规模变化的基线；section-0052集中说明公司六大业务板块、产品/服务用途及经营角色，适合解释业务结构；section-0069为报告期经营情况讨论与分析，覆盖创作、发行、放映、科技、服务、创新等实际经营动作与变化；section-0082提供主营业务分板块的经营数据，能说明主要业务权重、收入成本及毛利情况；section-0089补充利润表及现金流量表相关科目变动，解释本期利润与现金流变化；section-0093给出主营业务分产品收入构成，用于核对收入来源和主业务组合。上述章节共同覆盖业务、产品服务、经营方式、收入变现、规模与本期变化。行业背景、治理、承诺、债券及财务报表附注等与公司层面业务结构和收入解释重叠或关联较弱，暂不展开。"
+          },
+          {
+            "section_id": "section-0069",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "三、经营情况讨论与分析"
+            ],
+            "start_page": 19,
+            "end_page": 21,
+            "rationale": "section-0021提供近三年主要会计数据和财务指标，可作为公司总营收、利润与规模变化的基线；section-0052集中说明公司六大业务板块、产品/服务用途及经营角色，适合解释业务结构；section-0069为报告期经营情况讨论与分析，覆盖创作、发行、放映、科技、服务、创新等实际经营动作与变化；section-0082提供主营业务分板块的经营数据，能说明主要业务权重、收入成本及毛利情况；section-0089补充利润表及现金流量表相关科目变动，解释本期利润与现金流变化；section-0093给出主营业务分产品收入构成，用于核对收入来源和主业务组合。上述章节共同覆盖业务、产品服务、经营方式、收入变现、规模与本期变化。行业背景、治理、承诺、债券及财务报表附注等与公司层面业务结构和收入解释重叠或关联较弱，暂不展开。"
+          },
+          {
+            "section_id": "section-0082",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "五、报告期内主要经营情况",
+              "(一) 主营业务情况"
+            ],
+            "start_page": 22,
+            "end_page": 25,
+            "rationale": "section-0021提供近三年主要会计数据和财务指标，可作为公司总营收、利润与规模变化的基线；section-0052集中说明公司六大业务板块、产品/服务用途及经营角色，适合解释业务结构；section-0069为报告期经营情况讨论与分析，覆盖创作、发行、放映、科技、服务、创新等实际经营动作与变化；section-0082提供主营业务分板块的经营数据，能说明主要业务权重、收入成本及毛利情况；section-0089补充利润表及现金流量表相关科目变动，解释本期利润与现金流变化；section-0093给出主营业务分产品收入构成，用于核对收入来源和主业务组合。上述章节共同覆盖业务、产品服务、经营方式、收入变现、规模与本期变化。行业背景、治理、承诺、债券及财务报表附注等与公司层面业务结构和收入解释重叠或关联较弱，暂不展开。"
+          },
+          {
+            "section_id": "section-0089",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "五、报告期内主要经营情况",
+              "(二) 主营业务分析",
+              "1、 利润表及现金流量表相关科目变动分析表"
+            ],
+            "start_page": 25,
+            "end_page": 26,
+            "rationale": "section-0021提供近三年主要会计数据和财务指标，可作为公司总营收、利润与规模变化的基线；section-0052集中说明公司六大业务板块、产品/服务用途及经营角色，适合解释业务结构；section-0069为报告期经营情况讨论与分析，覆盖创作、发行、放映、科技、服务、创新等实际经营动作与变化；section-0082提供主营业务分板块的经营数据，能说明主要业务权重、收入成本及毛利情况；section-0089补充利润表及现金流量表相关科目变动，解释本期利润与现金流变化；section-0093给出主营业务分产品收入构成，用于核对收入来源和主业务组合。上述章节共同覆盖业务、产品服务、经营方式、收入变现、规模与本期变化。行业背景、治理、承诺、债券及财务报表附注等与公司层面业务结构和收入解释重叠或关联较弱，暂不展开。"
+          },
+          {
+            "section_id": "section-0093",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "主营业务分产品情况"
+            ],
+            "start_page": 26,
+            "end_page": 26,
+            "rationale": "section-0021提供近三年主要会计数据和财务指标，可作为公司总营收、利润与规模变化的基线；section-0052集中说明公司六大业务板块、产品/服务用途及经营角色，适合解释业务结构；section-0069为报告期经营情况讨论与分析，覆盖创作、发行、放映、科技、服务、创新等实际经营动作与变化；section-0082提供主营业务分板块的经营数据，能说明主要业务权重、收入成本及毛利情况；section-0089补充利润表及现金流量表相关科目变动，解释本期利润与现金流变化；section-0093给出主营业务分产品收入构成，用于核对收入来源和主业务组合。上述章节共同覆盖业务、产品服务、经营方式、收入变现、规模与本期变化。行业背景、治理、承诺、债券及财务报表附注等与公司层面业务结构和收入解释重叠或关联较弱，暂不展开。"
+          }
+        ],
+        "candidate_fields": [
+          "report",
+          "reading_scope",
+          "source_text",
+          "workpaper_business_role_review_policy"
+        ],
+        "target_only_mode": false
+      }
+    },
+    {
+      "instrument_id": "000069.SZ",
+      "document_version": "16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab",
+      "current_navigation": {
+        "indexed_sections": 830,
+        "supplied_sections": 830,
+        "deeper_than_level3": 188,
+        "payload_sha256": "b1111f682ba28cff3ff2bf7520fe7ec24dcad0dc9af4071dd1494a54ff03ad71",
+        "instructions_sha256": "4f68de9550aced3eb029332418a542bc0af8103a755d8b3c6ca56f72ff7345f4",
+        "ordinary_no_targets": true
+      },
+      "previous_ordinary_navigation": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000069.SZ/run/wires/001.json",
+        "sha256": "22ccc56c74a57b3a179dc4b88f70e8a1685f9ec0ba9ab62e5232c77518e7be3d",
+        "supplied_sections": 642,
+        "has_targeted_reading": false
+      },
+      "previous_ordinary_extraction": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/execution/000069.SZ/run/wires/002.json",
+        "wire_sha256": "c9028aeddf7efe220423bc1f05e6a14da815c8a97d63c2d5d7c0abb3aba95436",
+        "model": "deepseek-flash",
+        "has_targeted_reading": false,
+        "supplied_source_characters": 51150,
+        "source_text_sha256": "c8426fccb7a9fa0f84ae47368ff2cde9d8d43f3776a95a58bea6c66f007a14e4",
+        "supplied_sections": [
+          {
+            "section_id": "section-0009",
+            "section_path": [
+              "第二节 公司简介和主要财务指标",
+              "六、主要会计数据和财务指标"
+            ],
+            "start_page": 8,
+            "end_page": 9,
+            "rationale": "选择公司主要会计数据和财务指标（section-0009），用于建立报告期营业总收入、利润规模等公司整体财务尺度，避免仅用项目或资产数据替代收入。选择报告期内公司从事的主要业务（section-0017），其完整覆盖文旅与房地产业务结构、房地产项目开发销售出租、土地储备及主要项目经营情况，可说明产品/服务、经营角色、资源投入和销售/出租规模。选择土地一级开发情况及融资途径等相关内容（section-0026），补充房地产开发经营中的土地一二级开发、融资和担保等关键经营资源与资金安排。选择报告期内公司经营情况回顾（section-0036），其包含经营情况概述、主营业务运营效率和收入与成本分析，是理解公司赚钱方式、收入成本构成及主要业务权重的核心段落。选择公司未来发展的展望（section-0072），补充2026年经营计划和可能风险，用于解释经营变化驱动和计划方向，并保留“计划不等同实际”的限定。上述章节不构成祖先与子节重复选择，且覆盖业务、收入、资源、变化与展望的主要信息。"
+          },
+          {
+            "section_id": "section-0017",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ],
+            "start_page": 11,
+            "end_page": 17,
+            "rationale": "选择公司主要会计数据和财务指标（section-0009），用于建立报告期营业总收入、利润规模等公司整体财务尺度，避免仅用项目或资产数据替代收入。选择报告期内公司从事的主要业务（section-0017），其完整覆盖文旅与房地产业务结构、房地产项目开发销售出租、土地储备及主要项目经营情况，可说明产品/服务、经营角色、资源投入和销售/出租规模。选择土地一级开发情况及融资途径等相关内容（section-0026），补充房地产开发经营中的土地一二级开发、融资和担保等关键经营资源与资金安排。选择报告期内公司经营情况回顾（section-0036），其包含经营情况概述、主营业务运营效率和收入与成本分析，是理解公司赚钱方式、收入成本构成及主要业务权重的核心段落。选择公司未来发展的展望（section-0072），补充2026年经营计划和可能风险，用于解释经营变化驱动和计划方向，并保留“计划不等同实际”的限定。上述章节不构成祖先与子节重复选择，且覆盖业务、收入、资源、变化与展望的主要信息。"
+          },
+          {
+            "section_id": "section-0026",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "土地一级开发情况"
+            ],
+            "start_page": 17,
+            "end_page": 19,
+            "rationale": "选择公司主要会计数据和财务指标（section-0009），用于建立报告期营业总收入、利润规模等公司整体财务尺度，避免仅用项目或资产数据替代收入。选择报告期内公司从事的主要业务（section-0017），其完整覆盖文旅与房地产业务结构、房地产项目开发销售出租、土地储备及主要项目经营情况，可说明产品/服务、经营角色、资源投入和销售/出租规模。选择土地一级开发情况及融资途径等相关内容（section-0026），补充房地产开发经营中的土地一二级开发、融资和担保等关键经营资源与资金安排。选择报告期内公司经营情况回顾（section-0036），其包含经营情况概述、主营业务运营效率和收入与成本分析，是理解公司赚钱方式、收入成本构成及主要业务权重的核心段落。选择公司未来发展的展望（section-0072），补充2026年经营计划和可能风险，用于解释经营变化驱动和计划方向，并保留“计划不等同实际”的限定。上述章节不构成祖先与子节重复选择，且覆盖业务、收入、资源、变化与展望的主要信息。"
+          },
+          {
+            "section_id": "section-0036",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "三、核心竞争力分析",
+              "（一）报告期内公司经营情况回顾"
+            ],
+            "start_page": 19,
+            "end_page": 22,
+            "rationale": "选择公司主要会计数据和财务指标（section-0009），用于建立报告期营业总收入、利润规模等公司整体财务尺度，避免仅用项目或资产数据替代收入。选择报告期内公司从事的主要业务（section-0017），其完整覆盖文旅与房地产业务结构、房地产项目开发销售出租、土地储备及主要项目经营情况，可说明产品/服务、经营角色、资源投入和销售/出租规模。选择土地一级开发情况及融资途径等相关内容（section-0026），补充房地产开发经营中的土地一二级开发、融资和担保等关键经营资源与资金安排。选择报告期内公司经营情况回顾（section-0036），其包含经营情况概述、主营业务运营效率和收入与成本分析，是理解公司赚钱方式、收入成本构成及主要业务权重的核心段落。选择公司未来发展的展望（section-0072），补充2026年经营计划和可能风险，用于解释经营变化驱动和计划方向，并保留“计划不等同实际”的限定。上述章节不构成祖先与子节重复选择，且覆盖业务、收入、资源、变化与展望的主要信息。"
+          },
+          {
+            "section_id": "section-0072",
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "十一、公司未来发展的展望"
+            ],
+            "start_page": 27,
+            "end_page": 29,
+            "rationale": "选择公司主要会计数据和财务指标（section-0009），用于建立报告期营业总收入、利润规模等公司整体财务尺度，避免仅用项目或资产数据替代收入。选择报告期内公司从事的主要业务（section-0017），其完整覆盖文旅与房地产业务结构、房地产项目开发销售出租、土地储备及主要项目经营情况，可说明产品/服务、经营角色、资源投入和销售/出租规模。选择土地一级开发情况及融资途径等相关内容（section-0026），补充房地产开发经营中的土地一二级开发、融资和担保等关键经营资源与资金安排。选择报告期内公司经营情况回顾（section-0036），其包含经营情况概述、主营业务运营效率和收入与成本分析，是理解公司赚钱方式、收入成本构成及主要业务权重的核心段落。选择公司未来发展的展望（section-0072），补充2026年经营计划和可能风险，用于解释经营变化驱动和计划方向，并保留“计划不等同实际”的限定。上述章节不构成祖先与子节重复选择，且覆盖业务、收入、资源、变化与展望的主要信息。"
+          }
+        ],
+        "candidate_fields": [
+          "report",
+          "reading_scope",
+          "source_text",
+          "workpaper_business_role_review_policy"
+        ],
+        "target_only_mode": false
+      }
+    }
+  ],
+  "protection": {
+    "research_companies": 99,
+    "old_research_files_unchanged": 555,
+    "original_GF_GH_GI_files_unchanged": 546,
+    "excluded_dirty_unchanged": true,
+    "main_writes": 0,
+    "old_scores_changed": false
+  },
+  "conclusions": [
+    "Current v24/v18 ordinary navigation supplies every indexed level, with no enrichment goal or A answer input.",
+    "GI real sources/answers were produced with targeted_reading; they prove targeted recovery only, not ordinary selection.",
+    "Supplied chapter/metric presence does not prove complete earning meaning or correct responsibilities; A judges actual ordinary outputs.",
+    "GG/GH stage/local-isolation fixes remain current; no additional evidenced P0-P3 application defect identified in this investigation."
+  ]
+}

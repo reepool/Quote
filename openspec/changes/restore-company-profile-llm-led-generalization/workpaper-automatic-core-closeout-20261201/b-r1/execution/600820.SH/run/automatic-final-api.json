@@ -1,0 +1,13 @@
+{
+  "available": null,
+  "report": {
+    "instrument_id": "600820.SH",
+    "report_id": "asset_a1448813733381029a5d57d5207de522",
+    "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-22T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "base_work_id": "bp-work-0f4d8e0e3db46722a459c141",
+  "latest_reading_work_id": "bp-work-0f4d8e0e3db46722a459c141"
+}

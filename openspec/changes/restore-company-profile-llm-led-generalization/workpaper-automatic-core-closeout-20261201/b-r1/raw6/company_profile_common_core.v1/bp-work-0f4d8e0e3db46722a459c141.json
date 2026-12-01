@@ -1,0 +1,4083 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-0f4d8e0e3db46722a459c141",
+  "report": {
+    "instrument_id": "600820.SH",
+    "report_id": "asset_a1448813733381029a5d57d5207de522",
+    "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-22T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "600820.SH",
+      "report_id": "asset_a1448813733381029a5d57d5207de522",
+      "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "600820.SH",
+      "report_id": "asset_a1448813733381029a5d57d5207de522",
+      "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2450,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "quality_review_profile": "semantic_extraction__scorpio_grok",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction__deepseek",
+        "review_max_output_tokens": 16384,
+        "section_guide_version": "company_profile_section_guide.2026-12-01.earning-first.v6",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.equivalent-spellings.v9",
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_max_output_tokens": 12000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_review_execution": "deferred",
+        "workpaper_review_policy": "company_profile_workpaper_review.v18.stage-bound",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 813336,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 89056,
+      "tokens_remaining": 724280
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "600820.SH",
+      "report_id": "asset_a1448813733381029a5d57d5207de522",
+      "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0022",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "七、 近三年主要会计数据和财务指标"
+          ],
+          "start_page": 6,
+          "end_page": 7,
+          "rationale": "先选公司近三年主要会计数据（section-0022）锁定公司期间总规模与利润口径；再选工程施工（section-0041）、工程设计咨询及同一业务说明组（section-0042）说明主要产品/服务与业务构成；选工程施工及设计业务模式（section-0050）和基建投资与运营业务模式（section-0051）解释公司作为承包方、设计方、投资运营方的角色及收费/收益来源；选经营情况讨论与分析（section-0063）补充本期经营变化；选收入和成本分析（section-0068）取得主要业务分部的收入、成本及权重，直接支撑收入构成和主业结构判断。上述组合覆盖业务、产品服务、盈利方式、规模与收入组合，且不选祖先与子节重复项。"
+        },
+        {
+          "section_id": "section-0041",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "①工程施工业务"
+          ],
+          "start_page": 9,
+          "end_page": 10,
+          "rationale": "先选公司近三年主要会计数据（section-0022）锁定公司期间总规模与利润口径；再选工程施工（section-0041）、工程设计咨询及同一业务说明组（section-0042）说明主要产品/服务与业务构成；选工程施工及设计业务模式（section-0050）和基建投资与运营业务模式（section-0051）解释公司作为承包方、设计方、投资运营方的角色及收费/收益来源；选经营情况讨论与分析（section-0063）补充本期经营变化；选收入和成本分析（section-0068）取得主要业务分部的收入、成本及权重，直接支撑收入构成和主业结构判断。上述组合覆盖业务、产品服务、盈利方式、规模与收入组合，且不选祖先与子节重复项。"
+        },
+        {
+          "section_id": "section-0042",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "②工程设计咨询业务"
+          ],
+          "start_page": 10,
+          "end_page": 12,
+          "rationale": "先选公司近三年主要会计数据（section-0022）锁定公司期间总规模与利润口径；再选工程施工（section-0041）、工程设计咨询及同一业务说明组（section-0042）说明主要产品/服务与业务构成；选工程施工及设计业务模式（section-0050）和基建投资与运营业务模式（section-0051）解释公司作为承包方、设计方、投资运营方的角色及收费/收益来源；选经营情况讨论与分析（section-0063）补充本期经营变化；选收入和成本分析（section-0068）取得主要业务分部的收入、成本及权重，直接支撑收入构成和主业结构判断。上述组合覆盖业务、产品服务、盈利方式、规模与收入组合，且不选祖先与子节重复项。"
+        },
+        {
+          "section_id": "section-0050",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "①工程施工及设计业务"
+          ],
+          "start_page": 12,
+          "end_page": 12,
+          "rationale": "先选公司近三年主要会计数据（section-0022）锁定公司期间总规模与利润口径；再选工程施工（section-0041）、工程设计咨询及同一业务说明组（section-0042）说明主要产品/服务与业务构成；选工程施工及设计业务模式（section-0050）和基建投资与运营业务模式（section-0051）解释公司作为承包方、设计方、投资运营方的角色及收费/收益来源；选经营情况讨论与分析（section-0063）补充本期经营变化；选收入和成本分析（section-0068）取得主要业务分部的收入、成本及权重，直接支撑收入构成和主业结构判断。上述组合覆盖业务、产品服务、盈利方式、规模与收入组合，且不选祖先与子节重复项。"
+        },
+        {
+          "section_id": "section-0051",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "②基建投资和运营业务"
+          ],
+          "start_page": 12,
+          "end_page": 13,
+          "rationale": "先选公司近三年主要会计数据（section-0022）锁定公司期间总规模与利润口径；再选工程施工（section-0041）、工程设计咨询及同一业务说明组（section-0042）说明主要产品/服务与业务构成；选工程施工及设计业务模式（section-0050）和基建投资与运营业务模式（section-0051）解释公司作为承包方、设计方、投资运营方的角色及收费/收益来源；选经营情况讨论与分析（section-0063）补充本期经营变化；选收入和成本分析（section-0068）取得主要业务分部的收入、成本及权重，直接支撑收入构成和主业结构判断。上述组合覆盖业务、产品服务、盈利方式、规模与收入组合，且不选祖先与子节重复项。"
+        },
+        {
+          "section_id": "section-0063",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "start_page": 14,
+          "end_page": 15,
+          "rationale": "先选公司近三年主要会计数据（section-0022）锁定公司期间总规模与利润口径；再选工程施工（section-0041）、工程设计咨询及同一业务说明组（section-0042）说明主要产品/服务与业务构成；选工程施工及设计业务模式（section-0050）和基建投资与运营业务模式（section-0051）解释公司作为承包方、设计方、投资运营方的角色及收费/收益来源；选经营情况讨论与分析（section-0063）补充本期经营变化；选收入和成本分析（section-0068）取得主要业务分部的收入、成本及权重，直接支撑收入构成和主业结构判断。上述组合覆盖业务、产品服务、盈利方式、规模与收入组合，且不选祖先与子节重复项。"
+        },
+        {
+          "section_id": "section-0068",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况",
+            "(一) 主营业务分析",
+            "2、 收入和成本分析"
+          ],
+          "start_page": 16,
+          "end_page": 17,
+          "rationale": "先选公司近三年主要会计数据（section-0022）锁定公司期间总规模与利润口径；再选工程施工（section-0041）、工程设计咨询及同一业务说明组（section-0042）说明主要产品/服务与业务构成；选工程施工及设计业务模式（section-0050）和基建投资与运营业务模式（section-0051）解释公司作为承包方、设计方、投资运营方的角色及收费/收益来源；选经营情况讨论与分析（section-0063）补充本期经营变化；选收入和成本分析（section-0068）取得主要业务分部的收入、成本及权重，直接支撑收入构成和主业结构判断。上述组合覆盖业务、产品服务、盈利方式、规模与收入组合，且不选祖先与子节重复项。"
+        }
+      ],
+      "unread_or_deferred": [
+        "section-0057、section-0059：行业分类与行业特点，仅在需要解释行业变动对公司的传导时再读",
+        "section-0086、section-0095、section-0103：分行业毛利率、分地区及客户供应商明细，属于收入组合的细化而非核心盈利机制",
+        "section-0112、section-0142：资产负债结构与主要控股参股公司分析，后置",
+        "section-0737：收入确认会计政策细节，当前已有业务模式说明，非首要",
+        "section-0352、section-0426：债券资料及完整财务报表附注，避免扩读至整份财务报告"
+      ],
+      "selection_rationale": "先选公司近三年主要会计数据（section-0022）锁定公司期间总规模与利润口径；再选工程施工（section-0041）、工程设计咨询及同一业务说明组（section-0042）说明主要产品/服务与业务构成；选工程施工及设计业务模式（section-0050）和基建投资与运营业务模式（section-0051）解释公司作为承包方、设计方、投资运营方的角色及收费/收益来源；选经营情况讨论与分析（section-0063）补充本期经营变化；选收入和成本分析（section-0068）取得主要业务分部的收入、成本及权重，直接支撑收入构成和主业结构判断。上述组合覆盖业务、产品服务、盈利方式、规模与收入组合，且不选祖先与子节重复项。",
+      "stop_reason": "已在管理层讨论与分析及公司简介范围内选取能解释业务结构、主要产品服务、经营角色、收入来源与本期收入组合的核心节；行业背景、细分毛利率/地区/客户供应商明细、资产与子公司分析、会计政策及财务报表附注属于次级或细化资料，当前范围足以回答公司如何经营和赚钱，故在此停止，不声称覆盖整份年报。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "BS-F01",
+            "text": "公司已建、在建和运营的大中型项目（含BT、BOT、PPP模式）为58项。",
+            "subject_scope": "business_segment",
+            "period": "报告期末",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "大中型项目数（含BT、BOT、PPP模式）",
+                "raw_value": "58",
+                "value": "58",
+                "unit": "项",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "报告期末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "BS-N01",
+            "text": "公司业务涵盖工程施工、工程设计咨询、基建投资和运营、城市运营维保及城市公共空间物业管理、数字信息、设备制造、融资租赁和保理等，主要由公司及下属子公司分板块开展。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0005",
+              "source-0006",
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "BS-N02",
+            "text": "工程施工业务分为地下业务及地上业务：地下业务从事隧道、轨道交通、水务、能源和地下空间等大型工程勘察设计及施工；地上业务包括高速公路、铁路、道路、桥梁以及房屋建筑等。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "BS-N03",
+            "text": "基建投资业务主要以PPP、BOT等方式参与国内城市基础设施建设投资和运营，主要由上海隧道、上海基建、城建投资、市政集团等子公司开展。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未在选定章节获取各业务板块资产、员工及组织架构的完整拆分。"
+        ]
+      },
+      "products_services": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "PS-F01",
+            "text": "上海城建隧道装备有限公司具有年产量Φ8米以下盾构40台、Φ10米～Φ16米大盾构6台的生产制造能力。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [
+              {
+                "name": "年产量Φ8米以下盾构",
+                "raw_value": "40",
+                "value": "40",
+                "unit": "台",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "年产量Φ10米～Φ16米大盾构",
+                "raw_value": "6",
+                "value": "6",
+                "unit": "台",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-F02",
+            "text": "公司已承建14米以上超大直径隧道工程项目32项；轨道交通业务累计推进里程约1053公里。",
+            "subject_scope": "business_segment",
+            "period": "报告期末",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [
+              {
+                "name": "14米以上超大直径隧道工程项目数",
+                "raw_value": "32",
+                "value": "32",
+                "unit": "项",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "报告期末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "轨道交通累计推进里程",
+                "raw_value": "约1053",
+                "value": "1053",
+                "unit": "公里",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "报告期末",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-N01",
+            "text": "工程设计咨询业务主要通过下属公司城建设计集团和上能院开展，业务范围包括城市轨道交通、隧道、市政工程、燃气管网、加氢站、天然气储气站、地下管廊、人防设计等地下空间的勘察、设计及相关高端咨询服务；城建设计集团还在城市更新、低空经济、车联网（车路云）、无人驾驶、城市生命线、数据治理、智慧水务等领域开展业务，上能院在储能、光伏、风能、节能环保、智慧管网、碳中和、能源咨询、资源再利用、深海经济、ESG等领域开展业务。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-N02",
+            "text": "城市运营、维保及城市公共空间物业管理业务包括PPP等重资产项目运营和以专业运营服务为主的轻资产运营；轻资产运营主要由上海城建城市运营(集团)有限公司、城盾隧安地下工程有限公司、上海瑞锦诚物业服务有限公司负责，为市政道路、桥梁、高速路网等基础设施提供设施维保、应急保障、智慧管养等服务，为隧道、轨道交通等地下基础设施提供应急抢险和安全运维管养服务，并对外提供运营咨询服务，以及依托物联网技术和智慧物业数字化运营管理平台为人居、工作、公建环境等城市公共空间提供物业服务。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-N03",
+            "text": "数字信息业务主要由全资子公司上海城建数字产业集团有限公司开展，基于高性能CIM城市信息模型技术应用，提供基础设施全生命周期数字化解决方案、软硬件产品和系统集成专业服务，覆盖数字化咨询、智慧基建、智慧交通、智慧环境、智慧医疗、建筑信息化、韧性城市、数据治理、数字孪生、车路协同、行业大模型、工业机器人、智能化安装等领域。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-N04",
+            "text": "设备制造业务主要由全资子公司上海城建隧道装备有限公司负责，能够生产制造直径15m级以上超大直径盾构机，掘进机产品包括土压平衡盾构、泥水平衡盾构、复合铰接式盾构、双模式单护盾TBM掘进机、类矩形盾构、矩形顶管机、地面出入式盾构等，规格覆盖Φ1米以下微型至Φ15米以上超大型，形态涵盖圆形、矩形、类矩形等多种开挖断面。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-N05",
+            "text": "融资租赁业务主要由全资孙公司上海元晟融资租赁有限公司负责，围绕隧道股份产业链上下游提供直接租赁、售后回租、经营性租赁服务，聚焦江苏、浙江等经济发达省份并重点布局基建业务领域；保理业务主要由上海晟元商业保理有限公司负责，主要开展正向保理和反向保理（供应链保理），客户范围主要为公司体系内相关基建企业及部分体系外关联企业。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-N06",
+            "text": "数字盾构业务主要由上海数字盾构技术创新中心开展，融合大数据、5G网络和人工智能等技术，在施工信息精准感知基础上判断盾构状态并认知周边环境特征，实现盾构自动掘进。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取各产品/服务的收入、毛利率及客户结构拆分。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "RM-F01",
+            "text": "工程施工及设计业务涉及工程总承包、施工总承包和专业承包等经营模式，不同模式下勘察设计、原材料采购、施工和项目管理的责任主体不同。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N01",
+            "text": "工程施工及设计业务涉及工程总承包、施工总承包和专业承包等经营模式。工程总承包模式下，总承包商与业主签订总承包合同，合同规定勘察设计、原材料采购、施工、项目管理等工程各环节内容，总承包商再将合同部分内容分包给有资质的分包商，分包商由总承包商统一协调管理并以分包合同对总承包商负责，总承包商以总承包合同对业主负责；施工总承包模式下，总承包商仅对工程施工进行总承包，勘察设计、原材料采购等环节由业主负责；专业承包模式下，专业施工单位就建设项目的某些分项工程实施专业承包。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0008"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N02",
+            "text": "PPP投资模式下，公共政府部门或地方政府通过政府采购形式与中标单位组成的项目签订特许合同，由项目公司负责筹资、建设及经营。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N03",
+            "text": "盾构制造业务主要采取以销定产模式：在业务获得阶段通过向目标客户投标确定购买数量并签订购买合同；设备生产阶段在编制设计方案基础上按设备生产量采购相关材料并安排生产；生产完成后进行测试、安装并移交相关设备；设备使用期还可为客户提供操作培训、维护以及质量跟踪等服务。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N04",
+            "text": "融资租赁业务模式包括售后回租、直接租赁和经营性租赁：售后回租是承租人将自有物所有权转让给出租人后再租回使用并支付租金；直接租赁是出租人根据承租人对租赁物件的特定要求和供货人选择出资购买租赁物件并租给承租人使用，承租人分期支付租金；经营性租赁是出租人将租赁资产反复出租给不同承租人使用并收取租金。保理业务以债权人转让应收账款为前提，集应收账款催收、管理、坏账担保及融资于一体，正向保理债权人为公司成员单位，反向保理（供应链保理）债权人为公司成员单位供应商。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N05",
+            "text": "数字信息业务主要经营模式包括合同项目模式、通用产品模式和运营模式：合同项目模式为开发方与需求方签订合同开发指定项目，合同规定客户需求、开发周期、验收条件等，项目产权通常属于需求方；通用产品模式为开发方立项出资研制产品，产权属于自己，产品具有一定通用性；运营模式通过用户持续使用运营商的产品或服务使运营商持续获益。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取各业务模式对应的收入占比、合同金额及毛利率。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "SM-F01",
+            "text": "2025年公司实现营业收入57,927,229,927.95元，利润总额2,781,893,414.91元，归属于上市公司股东的净利润2,213,961,158.55元，归属于上市公司股东的扣除非经常性损益的净利润2,006,340,614.85元，经营活动产生的现金流量净额2,192,089,410.51元；营业收入同比下降15.82%，利润总额同比下降25.68%，归属于上市公司股东的净利润同比下降22.07%；基本每股收益0.66元/股，加权平均净资产收益率6.60%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入",
+                "raw_value": "57,927,229,927.95",
+                "value": "57927229927.95",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "利润总额",
+                "raw_value": "2,781,893,414.91",
+                "value": "2781893414.91",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "归属于上市公司股东的净利润",
+                "raw_value": "2,213,961,158.55",
+                "value": "2213961158.55",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "归属于上市公司股东的扣除非经常性损益的净利润",
+                "raw_value": "2,006,340,614.85",
+                "value": "2006340614.85",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "经营活动产生的现金流量净额",
+                "raw_value": "2,192,089,410.51",
+                "value": "2192089410.51",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业收入同比增减",
+                "raw_value": "-15.82",
+                "value": "-15.82",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "本期比上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "利润总额同比增减",
+                "raw_value": "-25.68",
+                "value": "-25.68",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "本期比上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "归属于上市公司股东的净利润同比增减",
+                "raw_value": "-22.07",
+                "value": "-22.07",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "本期比上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "基本每股收益",
+                "raw_value": "0.66",
+                "value": "0.66",
+                "unit": "元/股",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "加权平均净资产收益率",
+                "raw_value": "6.60",
+                "value": "6.60",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-F02",
+            "text": "2025年末公司归属于上市公司股东的净资产40,953,058,353.76元，总资产181,804,244,902.78元；归属于上市公司股东的净资产较上年末增长18.24%，总资产较上年末增长5.24%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年末",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "metrics": [
+              {
+                "name": "归属于上市公司股东的净资产",
+                "raw_value": "40,953,058,353.76",
+                "value": "40953058353.76",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "总资产",
+                "raw_value": "181,804,244,902.78",
+                "value": "181804244902.78",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "归属于上市公司股东的净资产较上年末增减",
+                "raw_value": "18.24",
+                "value": "18.24",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": "本期末比上年同期末",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "总资产较上年末增减",
+                "raw_value": "5.24",
+                "value": "5.24",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": "本期末比上年同期末",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-F03",
+            "text": "2025年公司分行业营业收入及占比列示为：施工业45,618,057,289.39元、占比79.23%；设计服务2,364,430,477.83元、占比4.11%；基础设施运营业务4,975,599,463.13元、占比8.64%；机械加工及制造276,698,859.48元、占比0.48%；融资租赁680,192,841.49元、占比1.18%；投资业务2,653,585,518.63元、占比4.61%；数字信息949,396,856.81元、占比1.65%；其他业务59,789,637.44元、占比0.10%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "metrics": [
+              {
+                "name": "施工业营业收入",
+                "raw_value": "45,618,057,289.39",
+                "value": "45618057289.39",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "施工业收入占比",
+                "raw_value": "79.23",
+                "value": "79.23",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "设计服务营业收入",
+                "raw_value": "2,364,430,477.83",
+                "value": "2364430477.83",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "设计服务收入占比",
+                "raw_value": "4.11",
+                "value": "4.11",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "基础设施运营业务营业收入",
+                "raw_value": "4,975,599,463.13",
+                "value": "4975599463.13",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "基础设施运营业务收入占比",
+                "raw_value": "8.64",
+                "value": "8.64",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "机械加工及制造营业收入",
+                "raw_value": "276,698,859.48",
+                "value": "276698859.48",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "机械加工及制造收入占比",
+                "raw_value": "0.48",
+                "value": "0.48",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "融资租赁营业收入",
+                "raw_value": "680,192,841.49",
+                "value": "680192841.49",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "融资租赁收入占比",
+                "raw_value": "1.18",
+                "value": "1.18",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "投资业务营业收入",
+                "raw_value": "2,653,585,518.63",
+                "value": "2653585518.63",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "投资业务收入占比",
+                "raw_value": "4.61",
+                "value": "4.61",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "数字信息营业收入",
+                "raw_value": "949,396,856.81",
+                "value": "949396856.81",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "数字信息收入占比",
+                "raw_value": "1.65",
+                "value": "1.65",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "其他业务营业收入",
+                "raw_value": "59,789,637.44",
+                "value": "59789637.44",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "其他业务收入占比",
+                "raw_value": "0.10",
+                "value": "0.10",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-F04",
+            "text": "2025年公司分行业营业成本为：施工业42,489,244,548.48元、占比85.63%；设计服务1,528,138,929.42元；基础设施运营业务3,696,223,629.49元；机械加工及制造234,225,584.55元；融资租赁0.00元；投资业务816,025,358.91元；数字信息805,852,357.46元；其他业务49,758,813.05元。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013",
+              "source-0014"
+            ],
+            "metrics": [
+              {
+                "name": "施工业营业成本",
+                "raw_value": "42,489,244,548.48",
+                "value": "42489244548.48",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "施工业成本占比",
+                "raw_value": "85.63",
+                "value": "85.63",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "设计服务营业成本",
+                "raw_value": "1,528,138,929.42",
+                "value": "1528138929.42",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "基础设施运营业务营业成本",
+                "raw_value": "3,696,223,629.49",
+                "value": "3696223629.49",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "机械加工及制造营业成本",
+                "raw_value": "234,225,584.55",
+                "value": "234225584.55",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "融资租赁营业成本",
+                "raw_value": "0.00",
+                "value": "0.00",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "投资业务营业成本",
+                "raw_value": "816,025,358.91",
+                "value": "816025358.91",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "数字信息营业成本",
+                "raw_value": "805,852,357.46",
+                "value": "805852357.46",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "其他业务营业成本",
+                "raw_value": "49,758,813.05",
+                "value": "49758813.05",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-N01",
+            "text": "2025年施工业务仍是公司收入的主要来源，占营业收入79.23%，其他各细分业务占主营业务收入的比重总体较小；分行业收入表列示施工业、设计服务、基础设施运营、机械加工及制造、融资租赁、投资业务、数字信息和其他业务。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0013"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未取得分产品、分地区、分销售模式的完整收入成本表；成本表中融资租赁成本为0.00，未进一步解释；未计算或披露各业务毛利率。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "OI-N01",
+            "text": "报告期内公司持续健全质量、环境、职业健康安全管理体系，满足GB/T19001-2016/ISO9001:2015、GB/T50430-2017、GB/T24001-2016/ISO14001:2015、GB/T45001-2020/ISO45001:2018等标准要求并通过体系审核机构认证；公司及下属子公司成立质量安全、环境管理监督小组，对工程施工过程全面管控、检查和监督，并定期组织内部质量检查和互查。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OI-N02",
+            "text": "报告期内公司修订《公司安全管理体系》，重点在数字化建设、供应链管理、出租经营场所、消防安全等方面进行结构优化和内容完善；推进“数智施工”平台在项目端全覆盖使用，实现公司内部安全条线“一个平台”的穿透式监管；探索建立供应链一体化安全管理模式，将安全管理要求与文化认同融入供应商合作全过程。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OI-N03",
+            "text": "公司稳步推进各类重点工程建设，总体达成各项目节点目标；上海市内上海军工路新建工程主线通车、上海轨交18号线二期通车运营、沪嘉高速-嘉闵高架联络线新建工程通车，上海市外及海外项目也按节点推进或取得竣工证书。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取主要原材料采购量、分包成本占比、供应商集中度、设备利用率等投入结构数据。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "CM-N01",
+            "text": "公司工程施工业务市场覆盖上海及全国多地，并在海外新加坡实施项目；轨道交通业务已为南京、杭州、郑州、昆明、武汉、天津、乌鲁木齐、南昌等城市打造当地首条地铁线路；报告期项目分布于上海、长三角、中原、粤港澳大湾区和海外新加坡。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "CM-N02",
+            "text": "PPP投资模式下，公共政府部门或地方政府通过政府采购形式与中标单位组成的项目签订特许合同，由项目公司负责筹资、建设及经营。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "CM-N03",
+            "text": "盾构制造业务在业务获得阶段通过向目标客户投标的方式确定购买数量，并与客户签订购买合同。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "CM-N04",
+            "text": "融资租赁业务聚焦江苏、浙江等经济发达省份，重点布局基建业务领域；保理客户范围主要为公司体系内相关基建企业及部分体系外关联企业。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "选定章节未披露具体客户名称、客户集中度、分地区收入及海外收入占比；不能据项目分布推断收入贡献。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "OD-F01",
+            "text": "2025年公司累计新签各类施工、设计、运营、数字业务订单总量1030.41亿元，较上年同期增长0.02%；年内中标辉县至鄄城（豫鲁界）高速公路辉县至卫辉段项目64.9亿元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "新签各类业务订单总量",
+                "raw_value": "1030.41",
+                "value": "1030.41",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "新签各类业务订单总量同比增减",
+                "raw_value": "0.02",
+                "value": "0.02",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "本期比上年同期",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "辉县至鄄城（豫鲁界）高速公路辉县至卫辉段项目合同金额",
+                "raw_value": "64.9",
+                "value": "64.9",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "具体项目合同金额，非集团整体口径"
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OD-N01",
+            "text": "2025年公司新签各类施工、设计、运营、数字业务订单规模保持增长，施工业务中的道路工程、房产工程和环境工程类同比增幅较大。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OD-N02",
+            "text": "公司通过科创公司孵化机制成立中城交（上海）科技有限公司和中数途（上海）科技有限公司；数智盾构2.0版在上海13号线103标芳乐路站隧道项目上成功应用；成立上海交通行业数据创新实验室，“排水管道典型缺陷图库”等数据产品在上海数据交易所挂牌。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取在手订单余额、分业务订单拆分及订单转化周期。"
+        ]
+      },
+      "material_changes": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "MC-N01",
+            "text": "2025年建筑产业面临传统基建增速趋缓、房地产业持续低迷、经营压力上升、行业竞争加剧；公司围绕重大工程、新兴产业、规范管理等工作主线推进经营，报告期企业发展态势稳健向好。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "MC-N02",
+            "text": "报告期内公司以资本为纽带认购外高桥非公开发行股票，推进以隧道为底层资产的公募REITs项目，并成立新加坡新晟国际投资公司和新加坡科思拓运维公司，推动基建全产业链出海。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "MC-N03",
+            "text": "报告期内公司新增重要非主营业务的说明为不适用。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未获取2026年经营计划、订单取消或延期、重大投资项目收益影响等后续信息。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第二节 公司简介和主要财务指标",
+          "七、 近三年主要会计数据和财务指标"
+        ],
+        "physical_pages": [
+          6
+        ],
+        "source_spans": [
+          {
+            "page": 6,
+            "start": 1979,
+            "end": 2899,
+            "quote": "七、     近三年主要会计数据和财务指标\n\n(一)    主要会计数据\n                                                                                        单位：元          币种：人民币\n\n                主要会计数据                             2025年              2024年          本期比上年同期增                 2023年\n                                                                                           减(%)\n\n 营业收入                                          57,927,229,927.95   68,815,540,736.38            -15.82    74,215,666,600.02\n 利润总额                                           2,781,893,414.91    3,742,990,910.93            -25.68     3,937,871,808.78\n\n 归属于上市公司股东的净利润                                  2,213,961,158.55    2,841,024,204.22            -22.07     2,945,135,638.56\n\n 归属于上市公司股东的扣除非经常性损益的净                           2,006,340,614.85    2,608,405,195.08            -23.08     2,712,555,420.91\n                                                        6 /239"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第二节 公司简介和主要财务指标",
+          "七、 近三年主要会计数据和财务指标"
+        ],
+        "physical_pages": [
+          7
+        ],
+        "source_spans": [
+          {
+            "page": 7,
+            "start": 0,
+            "end": 1904,
+            "quote": "                                          上海隧道工程股份有限公司2025                         年年度报告\n\n\n\n 利润\n\n 经营活动产生的现金流量净额                                          2,192,089,410.51       4,587,096,957.10                  -52.21      3,180,625,672.95\n\n                                                          2025年末                 2024年末            本期末比上年同期                    2023年末\n                                                                                                      末增减（%）\n\n 归属于上市公司股东的净资产                                         40,953,058,353.76      34,636,261,397.79                  18.24      28,949,378,625.62\n 总资产                                                  181,804,244,902.78     172,744,134,701.35                    5.24    161,932,061,870.51\n\n\n\n\n(二)     主要财务指标\n\n                  主要财务指标                                  2025年                 2024年            本期比上年同期增                       2023年\n                                                                                                        减(%)\n 基本每股收益（元／股）                                                        0.66                 0.90                  -26.67                    0.94\n 稀释每股收益（元／股）                                                        0.66                 0.90                  -26.67                    0.94\n 扣除非经常性损益后的基本每股收益（元／股                                               0.59                 0.82                  -28.05                    0.86\n ）\n 加权平均净资产收益率（%）                                                      6.60                 9.40       减少2.8个百分点                           10.33\n 扣除非经常性损益后的加权平均净资产收益                                                5.94                 8.63      减少2.69个百分点                            9.51\n 率（%）\n\n\n\n报告期末公司前三年主要会计数据和财务指标的说明\n√适用        □不适用\n      按照相关会计规定，计算每股收益及加权平均净资产收益率时，归属于上市公司股东的净利\n润要扣除优先股、永续债等其他权益工具的股利或利息及限制性股票的影响，归属于上市公司股\n东的净资产也应扣除其他权益工具的影响。\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "①工程施工业务"
+        ],
+        "physical_pages": [
+          9
+        ],
+        "source_spans": [
+          {
+            "page": 9,
+            "start": 1263,
+            "end": 1712,
+            "quote": "①工程施工业务\n    目前公司工程施工业务主要分为地下业务及地上业务。\n    地下业务方面，公司主要从事隧道、轨道交通、水务、能源和地下空间等大型工程勘察设计\n及施工，目前已承建的             14 米以上超大直径隧道工程项目已达到                       32 项，代表项目如上海长江隧道、\n上海市域铁路机场联络线、上海北横通道、杭州钱江隧道、武汉三阳路隧道、珠海马骝洲交通隧\n道等。凭借盾构法、沉管法、管幕法等领先工艺，公司已在国内外总集成、总承包建设隧道工程\n上百项，产品直径基本涵盖全球现有隧道工程的所有尺寸。\n    轨道交通方面，公司已先后为南京、杭州、郑州、昆明、武汉、天津、乌鲁木齐、南昌等国\n内众多城市成功打造了当地首条地铁线路，累计推进里程约                                    1053 公里。\n\n\n\n                                               9/239"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "①工程施工业务"
+        ],
+        "physical_pages": [
+          10
+        ],
+        "source_spans": [
+          {
+            "page": 10,
+            "start": 0,
+            "end": 327,
+            "quote": "                            上海隧道工程股份有限公司2025           年年度报告\n\n\n    此外，公司还广泛从事引水隧道、电厂取排水隧道以及自来水、污水市政管道安装、城市燃\n气管线及设施施工安装业务等，代表项目包括上海青草沙水源地原水工程、上海竹园污水处理工\n程、上海市苏州河环境综合整治工程等。\n    地上业务方面，包括高速公路、铁路、道路、桥梁以及房屋建筑等。公司全面参与了上海市\n高架、道路、桥梁、机场、火车站交通一体化基础设施建设。在全国范围内，公司广泛参与建设\n了上海东海大桥、上海昆阳路大桥、江西南昌朝阳大桥，以及上海浦东国际机场、浙江杭绍台高\n速公路、上海济阳路快速化改建、沪通铁路等重要工程。\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "②工程设计咨询业务"
+        ],
+        "physical_pages": [
+          10
+        ],
+        "source_spans": [
+          {
+            "page": 10,
+            "start": 327,
+            "end": 3428,
+            "quote": "②工程设计咨询业务\n    目前公司工程设计业务主要通过下属公司——城建设计集团和上能院开展，业务范围包括城\n市轨道交通、隧道、市政工程、燃气管网、加氢站、天然气储气站、地下管廊、人防设计等地下\n空间的勘察、设计，以及相关高端咨询服务。此外，近年来，城建设计集团在城市更新、低空经\n济、车联网（车路云）、无人驾驶、城市生命线、数据治理、智慧水务等，上能院在储能、光伏、\n风能、节能环保、智慧管网、碳中和、能源咨询、资源再利用、深海经济、ESG                                         等领域开展业务。\n    截止报告期末，公司现有资质已完全覆盖公司现有业务范围，主要资质如下：\n         序号                              资质名称                                 资质等级\n           1                      市政公用工程施工总承包                                   特级\n           2                        公路工程施工总承包                                   特级\n           3                        建筑工程施工总承包                                   一级\n           4                        机电工程施工总承包                                   一级\n           5                      石油化工工程施工总承包                                   一级\n           6                        水利水电工程总承包                                   二级\n           7                        通信工程施工总承包                                   二级\n           8                        电力工程施工总承包                                   二级\n           9                       地基基础工程专业承包                                   一级\n          10                         桥梁工程专业承包                                   一级\n          11                         隧道工程专业承包                                   一级\n          12                       公路路面工程专业承包                                   一级\n          13                       公路路基工程专业承包                                   一级\n          14                  公路交通(公路机电)工程专业承包                                  一级\n          15               公路交通工程（公路安全设施）专业承包                                   一级\n          16                       机场场道工程专业承包                                   一级\n          17                     建筑装修装饰工程专业承包                                   一级\n          18                     防水防腐保温工程专业承包                                   一级\n          19                     电子与智能化工程专业承包                                   一级\n          20                        钢结构工程专业承包                                   二级\n          21                  工程设计综合（各行业、各等级）                                 综合甲级\n          22                       工程设计市政行业甲级                                   甲级\n          23                          工程勘察综合类                                 综合甲级\n          24                           工程咨询资信                                 综合甲级\n          25                           城乡规划编制                                   甲级\n\n          26                       建筑行业工程设计专业                                   甲级\n          27                  环境工程（水污染防治）专项设计                                   甲级\n          28                 工程测绘（控制、地形、市政测量）                                   甲级\n          29                             造价咨询                                   甲级\n          30           化工石化医药行业（石油及化工产品储运专业）设计                                  甲级\n          31                           土地规划编制                                   乙级\n          32                     工程设计风景园林工程专项                                   乙级\n\n                                           10 /239"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "②工程设计咨询业务"
+        ],
+        "physical_pages": [
+          11
+        ],
+        "source_spans": [
+          {
+            "page": 11,
+            "start": 0,
+            "end": 2060,
+            "quote": "                          上海隧道工程股份有限公司2025         年年度报告\n\n\n\n         33                 审图（房建、市政、基坑、轨交）                                一类\n         34           压力管道安装资格（GA1、GA2、GB1、GB2、GC1、                       不分级\n                                       GC2）\n         35                        新加坡总承包商                                 一级\n         36                        新加坡土木工程                                 A1级\n\n（2）基建投资业务\n    公司主要以      PPP、BOT   等方式参与国内城市基础设施建设投资和运营，主要由下属子公司—\n—上海隧道、上海基建、城建投资、市政集团等开展，近年来公司已建、在建和运营的大中型项\n目（含   BT、BOT、PPP     模式）58    项。\n\n（3）城市运营、维保及城市公共空间物业管理业务\n    公司运营业务包括两方面，一是               PPP 等重资产项目的运营，二是以提供专业运营服务为主的\n轻资产运营。轻资产运营业务主要由公司下属子公司上海城建城市运营(集团)有限公司、城盾隧\n安地下工程有限公司、上海瑞锦诚物业服务有限公司负责，城市运营主要为市政道路、桥梁、高\n速路网等基础设施提供设施维保、应急保障、智慧管养等运营服务；城盾隧安主要为隧道、轨道\n交通等地下基础设施提供应急抢险，以及面对地下基础设施后市场提供安全运维管养服务；并对\n外提供运营咨询服务；瑞锦诚服务主要依托物联网技术和智慧物业数字化运营管理平台为人居、\n工作、公建环境等城市公共空间提供物业服务。\n\n（4）数字信息业务\n    公司数字信息业务主要由全资子公司——上海城建数字产业集团有限公司开展。作为国家高\n新技术企业，数字集团基于高性能的                 CIM 城市信息模型技术应用，提供基础设施全生命周期的数\n字化解决方案、软硬件产品和系统集成的专业服务。主要业务及产品从项目级建筑信息化技术应\n用到城市级智能监管平台，覆盖数字化咨询、智慧基建、智慧交通、智慧环境、智慧医疗、建筑\n信息化、韧性城市、数据治理、数字孪生、车路协同、行业大模型、工业机器人、智能化安装等\n多个领域。\n\n（5）设备制造业务\n    公司盾构设备相关业务主要由全资子公司——上海城建隧道装备有限公司负责。该公司能够\n生产制造直径      15m  级以上超大直径盾构机，具有年产量Φ8                   米以下盾构     40 台、Φ10    米～Φ16    米\n大盾构   6 台的生产制造能力，拥有中国工程机械协会认证的“全断面隧道掘进机生产企业与服务\n水平一级”资质。掘进机产品主要包括：土压平衡盾构、泥水平衡盾构、复合铰接式盾构、双模\n式单护盾    TBM  掘进机、类矩形盾构、矩形顶管机、地面出入式盾构等，规格大小涵盖：Φ1                                    米以\n下微型至Φ15     米以上超大型，形态涵盖：圆形、矩形、类矩形等多种开挖断面，适应于多种复杂\n地层环境和各类苛刻施工条件，可满足我国城市地下空间开发如大型越江公路隧道、轨道交通、\n人行通道、集成式综合管廊等各类工程建设需求。\n    公司数字盾构业务主要由公司下属上海数字盾构技术创新中心开展，通过融合大数据、5G                                         网\n络和人工智能等新兴技术，在施工信息的精准感知基础上，快速判断盾构状态并认知周边环境特\n征，实现盾构自动掘进。\n\n（6）融资租赁和保理业务\n    公司融资租赁业务主要由全资孙公司——上海元晟融资租赁有限公司负责，主要围绕隧道股\n份产业链上下游，提供直接租赁、售后回租、经营性租赁服务，打造定制化金融解决方案；业务\n区域选择方面，聚焦公司传统重点市场区域，深耕江苏、浙江等经济发达省份，同时积极布局其\n他重点潜力地区；行业选择上，主要围绕隧道股份产业链上下游，重点布局基建业务领域。\n    保理业务主要由公司下属上海晟元商业保理有限公司负责，晟元保理主要业务为正向保理和\n反向保理（即供应链保理）。客户范围主要为公司体系内相关基建企业，及部分体系外关联企业。\n\n2、公司业务经营模式\n（1）基础设施建设业务\n\n                                        11/239"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "②工程设计咨询业务"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "source_spans": [
+          {
+            "page": 12,
+            "start": 0,
+            "end": 59,
+            "quote": "                          上海隧道工程股份有限公司2025         年年度报告\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "①工程施工及设计业务"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "source_spans": [
+          {
+            "page": 12,
+            "start": 59,
+            "end": 414,
+            "quote": "①工程施工及设计业务\n    行业主要的经营模式有工程总承包、施工总承包、专业承包等。\n    工程总承包模式，即总承包商与业主签订总承包合同，合同规定了勘察设计、原材料采购、\n施工、项目管理等工程各环节的内容。总承包商再将合同部分内容分包给有资质的分包商。分包\n商由总承包商统一协调、管理，以分包合同对总承包商负责，总承包商以总承包合同对业主负责。\n工程总承包是建筑企业基于纵向一体化战略的模式，有利于控制项目投资、加快建设周期、提高\n管理效率。\n    施工总承包模式指总承包商仅对工程施工进行总承包，勘察设计、原材料采购等环节由业主\n负责。\n    专业承包模式指专业施工单位就建设项目的某些分项工程（如：桩基工程、防水工程、屋面\n工程、门窗安装工程、通风管道工程、弱电工程、消防工程等）实施专业承包。\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "②基建投资和运营业务"
+        ],
+        "physical_pages": [
+          12
+        ],
+        "source_spans": [
+          {
+            "page": 12,
+            "start": 414,
+            "end": 1813,
+            "quote": "②基建投资和运营业务\n    PPP 投资模式（公私合作模式）：公共政府部门与企业合作模式，政府部门或地方政府通过\n政府采购形式与中标单位组成的项目签订特许合同，由项目公司负责筹资、建设及经营。\n（2）设备制造业务\n    盾构制造业的经营模式主要是以销定产，即通过设备的需求量确定设备的生产规模。具体模\n式为：在业务获得阶段，通过向目标客户投标的方式确定购买数量，并与客户签订购买合同；设\n备生产阶段，在编制设计方案的基础上，按照设备生产量采购相关材料并安排生产；生产完成后\n进行测试、安装并移交相关设备；此外，在设备使用期，制造商还可为客户提供设备的操作培训、\n维护以及质量跟踪等服务。\n（3）融资租赁及保理业务\n    融资租赁行业主要的经营模式有售后回租、直接租赁、经营性租赁模式等。\n    售后回租模式，是指承租人为了实现融资的目的，将其自有物的所有权转让给出租人，再从\n出租人处租回该物使用，并按期向出租人支付租金的交易方式。\n    直接租赁模式，指出租人根据承租人对租赁物件的特定要求和对供货人的选择，出资向供货\n人购买租赁物件，并租给承租人使用，承租人则分期向出租人支付租金的交易方式。\n    经营性租赁模式，是指出租人将自己经营的租赁资产进行反复出租给不同承租人使用，由承\n租人支付租金，直至资产报废或淘汰为止的交易方式。\n    保理业务是以债权人转让其应收账款为前提，集应收账款催收、管理、坏账担保及融资于一\n体的综合性金融服务。正向保理业务的债权人是公司成员单位，反向保理（即供应链保理）的债\n权人是公司成员单位供应商。\n（4）数字信息业务\n    数字信息业务主要的经营模式有合同项目模式、通用产品模式、运营模式等。\n合同项目模式：为主要的经营模式，即开发方与需求方签订合同开发指定项目，合同规定了客户\n需求、开发周期、验收条件等内容，项目的产权通常属于需求方。\n通用产品模式：即开发方立项出资研制产品（产权属于自己），产品具有一定的通用性，适合于\n所有目标消费群体。\n    运营模式：通过用户不断地使用运营商的产品或服务，使运营商持续获益。\n\n3、质量控制评价体系\n    报告期内，公司持续健全和完善安全健康、低碳环保的质量、环境、职业健康安全管理体系：\n质量控制体系满足         GB/T19001-2016/IS09001:2015 标准、GB/T50430-2017《工程建设施工企业质\n量管理规范》标准、GB/T24001-2016/ISO14001:2015《环境管理体系要求及使用指南》标准、\nGB/T45001-2020/IS045001:2018《职业健康安全管理体系要求》等国家及上海市相关标准要求，并\n通过了体系审核机构的认证。公司及下属各子公司成立了质量安全、环境管理监督小组，对工程\n施工过程全面管控、检查和监督，并持续加大日常内部质量检查、监督的力度，定期组织内部质\n量检查和互查，以提高员工的质量意识、整体质量管理和实物质量水平。\n\n4、安全管理体系建设\n    公司持续完善安全管理体系建设，扎实推进安全生产治本攻坚三年行动向纵深发展，持续提\n升本质安全水平，全面构建建设施工领域事故防范的纵深体系，重大安全风险、重大事故隐患处\n                                        12/239"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "②基建投资和运营业务"
+        ],
+        "physical_pages": [
+          13
+        ],
+        "source_spans": [
+          {
+            "page": 13,
+            "start": 0,
+            "end": 332,
+            "quote": "                         上海隧道工程股份有限公司2025         年年度报告\n\n\n于受控状态，全年生产安全状况平稳。期内，修订了《公司安全管理体系》，重点在数字化建设、\n供应链管理、出租经营场所、消防安全等方面进行了结构优化和内容完善；系统性查找和完善安\n全管理体系中的薄弱环节，识别化解各类安全风险隐患，聚焦重点领域，开展专项评估检查等；\n穿透式推进数字化管控，打造数字化智能管理新模式，“数智施工”平台在项目端全覆盖使用，\n实现公司内部安全条线“一个平台”的穿透式监管；探索建立供应链一体化安全管理模式，将安\n全管理要求与文化认同深度融入供应商合作全过程。\n\n\n报告期内公司新增重要非主营业务的说明\n□适用    √不适用\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "三、经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "source_spans": [
+          {
+            "page": 14,
+            "start": 286,
+            "end": 2014,
+            "quote": "三、经营情况讨论与分析\n    2025年是“十四五”规划全面收官之年，中国经济在纷繁复杂的国际国内环境下，持续运行\n在合理区间，国内生产总值（GDP）首次跃上                   140 万亿新台阶，比上年增长            5%，实现了总体平稳、\n稳中有进的良好态势。\n    2025年度，建筑产业面临诸多挑战，传统基建增速趋缓，房地产业持续低迷，经营压力上升，\n行业竞争加剧。面对严峻形势，公司董事会带领全体员工深入贯彻公司“十四五”规划，围绕重\n大工程、新兴产业、规范管理等工作主线，综合施策，攻坚克难，企业发展态势稳健向好，韧性\n活力日益凸显。\n    报告期内，公司累计新签各类施工、设计、运营、数字业务订单总量为                                 1030.41 亿元，较上\n年同期增长     0.02%，年度订单规模持续保持千亿量级，其中施工业务中的道路工程、房产工程和\n环境工程类同比增幅超过            40%。年内公司中标辉县至鄄城（豫鲁界）高速公路辉县至卫辉段项目\n（64.9 亿元）等一批重点工程。\n    期内，公司不断优化安全管理体系，全年生产安全态势保持平稳。\n    公司稳步推进各类重点工程建设，总体达成各项目节点目标。上海市内，上海军工路新建工\n程主线通车、上海轨交           18号线二期通车运营、沪嘉高速-嘉闵高架联络线新建工程通车；上海市\n外长三角区域，杭金衢至杭绍台高速联络线通车、杭州中环柯桥段高架桥高架通车、嘉兴市市区\n快速路环线主线高架贯通；中原区域，河南兰考东坝头黄河大桥主桥合龙、安罗高速正式通车；\n粤港澳大湾区区域，深圳沙湾河水库截排工程、澳门轻轨东线南段、澳门大潭山隧道及连接线工\n程持续推进；海外区域，新加坡深隧道排水系统第二期工程                            T11项目和新加坡大士新生水厂深隧\n道项目均取得公用事业局全工程基本竣工证书，新加坡裕廊线蔡厝港站等地铁站项目也达成重要\n工程节点。\n    2025年，公司持续强化科创体系建设，在科创公司孵化、新兴产业拓展方面取得重要进展。\n公司通过科创公司孵化机制，成立上海首家具有国资背景与业内首个交通领域的垂类大模型企业\n中城交（上海）科技有限公司，并成立聚焦基础设施智慧监测、设施资产数字化管理业务的中数\n途（上海）科技有限公司。期内，公司通过场景赋能，将数智盾构                              2.0 版在上海    13 号线  103 标芳\n乐路站(季乐路站一运乐路站区间)隧道项目上成功应用；公司成立“上海交通行业数据创新实验\n室”，推动交通行业公共数据资源开发利用；“排水管道典型缺陷图库”等数据产品相继在上海\n数据交易所挂牌。\n    资本运作方面，期内公司以             10亿元资金认购上海外高桥集团股份有限公司非公开发行股票，\n继续以资本为纽带，密切与其他企业在项目设计、施工等上下游的合作；公司“东方红隧道股份\n智能运维高速封闭式基础设施证券投资基金”作为国内首单以隧道为底层资产的公募                                       REITs 项目\n取得重要进展，年内在通过国家发改委审核后，已获证监会和上交所正式受理。公司相继成立新\n加坡新晟国际投资公司和新加坡科思拓运维公司，推动公司基建全产业链出海。\n    融资方面，2025      年公司顺利完成        50亿元可续期公司债券和            165亿元超短期融资券的发行工\n作。\n    公司治理方面，年内公司持续推动管理数字化转型；依照《公司法》和其他监管规定，顺利\n完成上市公司监事会改革；公司可持续发展综合实力获得资本市场权威认可，Wing-ESG                                    评级成功\n跃升至   A 级。\n\n\n\n\n\n                                        14/239"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0012",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "三、经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 0,
+            "end": 60,
+            "quote": "                          上海隧道工程股份有限公司2025          年年度报告\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0013",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "五、报告期内主要经营情况",
+          "(一) 主营业务分析",
+          "2、 收入和成本分析"
+        ],
+        "physical_pages": [
+          16
+        ],
+        "source_spans": [
+          {
+            "page": 16,
+            "start": 1953,
+            "end": 4418,
+            "quote": "2、     收入和成本分析\n\n  √适用         □不适用\n         近三年内，公司各分行业营业收入如下表所示：\n                                                                                                          单位:元           币种:人民币\n        分行业                   2023 年营业收入            年度占比           2024 年营业收入             年度占比            2025 年营业收入              年度占比\n                                                      （%）                                   （%）                                     （%）\n(1)施工业                       61,359,789,453.01          83.09     57,238,790,380.34            83.52     45,618,057,289.39             79.23\n(2)设计服务                       2,565,341,331.75           3.47      2,388,319,544.30             3.49      2,364,430,477.83              4.11\n(3)基础设施运营业务                   5,971,854,685.39           8.09      5,028,985,761.66             7.34      4,975,599,463.13              8.64\n(4)机械加工及制造                      291,531,646.73           0.39        155,533,303.97             0.23         276,698,859.48             0.48\n(5)融资租赁                         432,060,056.12           0.59        455,768,685.49             0.66         680,192,841.49             1.18\n(6)投资业务                       2,862,932,646.94           3.88      2,818,385,262.63             4.11      2,653,585,518.63              4.61\n(7)数字信息                         316,858,947.67           0.43        401,446,041.86             0.59         949,396,856.81             1.65\n(8)其他业务                          44,683,491.61           0.06          42,424,311.18            0.06          59,789,637.44             0.10\n         从公司各细分业务近三年营业收入数据可以发现，施工业务仍是公司收入的主要来源，占比\n  75%以上，其他各细分业务占公司主营业务收入的比重总体较小。\n         近三年内，公司各分行业营业成本如下表所示：\n                                                                                                          单位:元           币种:人民币\n        分行业                   2023 年营业成本             年度占比            2024 年营业成本              年度占比           2025  年营业成本            年度占比\n                                                       （%）                                    （%）                                    （%）\n(1)施工业                       57,104,203,677.43            86.10     53,252,863,852.43            88.31      42,489,244,548.48          85.63\n(2)设计服务                       2,119,500,591.57             3.20      1,594,705,052.93              2.64      1,528,138,929.42           3.08\n\n                                                                  16 / 239"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0014",
+        "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "五、报告期内主要经营情况",
+          "(一) 主营业务分析",
+          "2、 收入和成本分析"
+        ],
+        "physical_pages": [
+          17
+        ],
+        "source_spans": [
+          {
+            "page": 17,
+            "start": 0,
+            "end": 1804,
+            "quote": "                                                                  上海隧道工程股份有限公司2025                                           年年度报告\n\n\n\n(3)基础设施运营业务                                  4,909,533,729.44                            7.40           3,796,534,419.08                            6.30            3,696,223,629.49                        7.45\n(4)机械加工及制造                                       273,558,654.74                          0.41               138,240,973.59                          0.23               234,225,584.55                       0.47\n(5)融资租赁                                                           0.00                   0.00                                0.00                   0.00                                0.00                0.00\n(6)投资业务                                      1,614,571,738.01                            2.43           1,152,805,082.65                            1.91               816,025,358.91                       1.64\n(7)数字信息                                          269,359,784.50                          0.41               334,261,740.78                          0.55               805,852,357.46                       1.62\n(8)其他业务                                           28,983,508.22                          0.04                31,048,304.58                          0.05                 49,758,813.05                      0.10\n             从公司各细分业务近三年营业成本数据可以发现，上述各细分业务占公司主营业务成本的比\n    重相对稳定，各业务营业成本的变化与其营业收入的变化相匹配。\n\n\n\n\n    (1).         主营业务分行业、分产品、分地区、分销售模式情况\n                                                                                                                                                           单位：元                     币种：人民币\n\n                                                                                               "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "本工作底稿仅基于选定章节，未覆盖整份年报；未读或未选章节不表示报告未披露。",
+      "未将行业分类、分地区、客户供应商明细、会计政策及完整财务报表附注纳入本次提取。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "section_guide_version": "company_profile_section_guide.2026-12-01.earning-first.v6",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-0f4d8e0e3db46722a459c141:workpaper:sections",
+        "request_hash": "dfe255d740b260c368a152acad5ee06bc9810374e541b28b37f745b6037f2452",
+        "response_hash": "f15278266d5a6b047ac93b49ee51b70645732542626837b5b0681e8c68f38000",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "c15aa3800c18e0a27808bcaf29eef886c3d3df830a0cdcf95b2705681787907f",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 36515,
+          "output_tokens": 10567,
+          "total_tokens": 47082
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 1382,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0085",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0095",
+          "section-0096",
+          "section-0097",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0266",
+          "section-0267",
+          "section-0268",
+          "section-0269",
+          "section-0270",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0278",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0544",
+          "section-0545",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0568",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0581",
+          "section-0582",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0600",
+          "section-0601",
+          "section-0602",
+          "section-0603",
+          "section-0604",
+          "section-0605",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0609",
+          "section-0610",
+          "section-0611",
+          "section-0612",
+          "section-0613",
+          "section-0614",
+          "section-0615",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0619",
+          "section-0620",
+          "section-0621",
+          "section-0622",
+          "section-0623",
+          "section-0624",
+          "section-0625",
+          "section-0626",
+          "section-0627",
+          "section-0628",
+          "section-0629",
+          "section-0630",
+          "section-0631",
+          "section-0632",
+          "section-0633",
+          "section-0634",
+          "section-0635",
+          "section-0636",
+          "section-0637",
+          "section-0638",
+          "section-0639",
+          "section-0640",
+          "section-0641",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0653",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0657",
+          "section-0658",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0662",
+          "section-0663",
+          "section-0664",
+          "section-0665",
+          "section-0666",
+          "section-0667",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0671",
+          "section-0672",
+          "section-0673",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0678",
+          "section-0679",
+          "section-0680",
+          "section-0681",
+          "section-0682",
+          "section-0683",
+          "section-0684",
+          "section-0685",
+          "section-0686",
+          "section-0687",
+          "section-0688",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0699",
+          "section-0700",
+          "section-0701",
+          "section-0702",
+          "section-0703",
+          "section-0704",
+          "section-0705",
+          "section-0706",
+          "section-0707",
+          "section-0708",
+          "section-0709",
+          "section-0710",
+          "section-0711",
+          "section-0712",
+          "section-0713",
+          "section-0714",
+          "section-0715",
+          "section-0716",
+          "section-0717",
+          "section-0718",
+          "section-0719",
+          "section-0720",
+          "section-0721",
+          "section-0722",
+          "section-0723",
+          "section-0724",
+          "section-0725",
+          "section-0726",
+          "section-0727",
+          "section-0728",
+          "section-0729",
+          "section-0730",
+          "section-0731",
+          "section-0732",
+          "section-0733",
+          "section-0734",
+          "section-0735",
+          "section-0736",
+          "section-0737",
+          "section-0738",
+          "section-0739",
+          "section-0740",
+          "section-0741",
+          "section-0742",
+          "section-0743",
+          "section-0744",
+          "section-0745",
+          "section-0746",
+          "section-0747",
+          "section-0748",
+          "section-0749",
+          "section-0750",
+          "section-0751",
+          "section-0752",
+          "section-0753",
+          "section-0754",
+          "section-0755",
+          "section-0756",
+          "section-0757",
+          "section-0758",
+          "section-0759",
+          "section-0760",
+          "section-0761",
+          "section-0762",
+          "section-0763",
+          "section-0764",
+          "section-0765",
+          "section-0766",
+          "section-0767",
+          "section-0768",
+          "section-0769",
+          "section-0770",
+          "section-0771",
+          "section-0772",
+          "section-0773",
+          "section-0774",
+          "section-0775",
+          "section-0776",
+          "section-0777",
+          "section-0778",
+          "section-0779",
+          "section-0780",
+          "section-0781",
+          "section-0782",
+          "section-0783",
+          "section-0784",
+          "section-0785",
+          "section-0786",
+          "section-0787",
+          "section-0788",
+          "section-0789",
+          "section-0790",
+          "section-0791",
+          "section-0792",
+          "section-0793",
+          "section-0794",
+          "section-0795",
+          "section-0796",
+          "section-0797",
+          "section-0798",
+          "section-0799",
+          "section-0800",
+          "section-0801",
+          "section-0802",
+          "section-0803",
+          "section-0804",
+          "section-0805",
+          "section-0806",
+          "section-0807",
+          "section-0808",
+          "section-0809",
+          "section-0810",
+          "section-0811",
+          "section-0812",
+          "section-0813",
+          "section-0814",
+          "section-0815",
+          "section-0816",
+          "section-0817",
+          "section-0818",
+          "section-0819",
+          "section-0820",
+          "section-0821",
+          "section-0822",
+          "section-0823",
+          "section-0824",
+          "section-0825",
+          "section-0826",
+          "section-0827",
+          "section-0828",
+          "section-0829",
+          "section-0830",
+          "section-0831",
+          "section-0832",
+          "section-0833",
+          "section-0834",
+          "section-0835",
+          "section-0836",
+          "section-0837",
+          "section-0838",
+          "section-0839",
+          "section-0840",
+          "section-0841",
+          "section-0842",
+          "section-0843",
+          "section-0844",
+          "section-0845",
+          "section-0846",
+          "section-0847",
+          "section-0848",
+          "section-0849",
+          "section-0850",
+          "section-0851",
+          "section-0852",
+          "section-0853",
+          "section-0854",
+          "section-0855",
+          "section-0856",
+          "section-0857",
+          "section-0858",
+          "section-0859",
+          "section-0860",
+          "section-0861",
+          "section-0862",
+          "section-0863",
+          "section-0864",
+          "section-0865",
+          "section-0866",
+          "section-0867",
+          "section-0868",
+          "section-0869",
+          "section-0870",
+          "section-0871",
+          "section-0872",
+          "section-0873",
+          "section-0874",
+          "section-0875",
+          "section-0876",
+          "section-0877",
+          "section-0878",
+          "section-0879",
+          "section-0880",
+          "section-0881",
+          "section-0882",
+          "section-0883",
+          "section-0884",
+          "section-0885",
+          "section-0886",
+          "section-0887",
+          "section-0888",
+          "section-0889",
+          "section-0890",
+          "section-0891",
+          "section-0892",
+          "section-0893",
+          "section-0894",
+          "section-0895",
+          "section-0896",
+          "section-0897",
+          "section-0898",
+          "section-0899",
+          "section-0900",
+          "section-0901",
+          "section-0902",
+          "section-0903",
+          "section-0904",
+          "section-0905",
+          "section-0906",
+          "section-0907",
+          "section-0908",
+          "section-0909",
+          "section-0910",
+          "section-0911",
+          "section-0912",
+          "section-0913",
+          "section-0914",
+          "section-0915",
+          "section-0916",
+          "section-0917",
+          "section-0918",
+          "section-0919",
+          "section-0920",
+          "section-0921",
+          "section-0922",
+          "section-0923",
+          "section-0924",
+          "section-0925",
+          "section-0926",
+          "section-0927",
+          "section-0928",
+          "section-0929",
+          "section-0930",
+          "section-0931",
+          "section-0932",
+          "section-0933",
+          "section-0934",
+          "section-0935",
+          "section-0936",
+          "section-0937",
+          "section-0938",
+          "section-0939",
+          "section-0940",
+          "section-0941",
+          "section-0942",
+          "section-0943",
+          "section-0944",
+          "section-0945",
+          "section-0946",
+          "section-0947",
+          "section-0948",
+          "section-0949",
+          "section-0950",
+          "section-0951",
+          "section-0952",
+          "section-0953",
+          "section-0954",
+          "section-0955",
+          "section-0956",
+          "section-0957",
+          "section-0958",
+          "section-0959",
+          "section-0960",
+          "section-0961",
+          "section-0962",
+          "section-0963",
+          "section-0964",
+          "section-0965",
+          "section-0966",
+          "section-0967",
+          "section-0968",
+          "section-0969",
+          "section-0970",
+          "section-0971",
+          "section-0972",
+          "section-0973",
+          "section-0974",
+          "section-0975",
+          "section-0976",
+          "section-0977",
+          "section-0978",
+          "section-0979",
+          "section-0980",
+          "section-0981",
+          "section-0982",
+          "section-0983",
+          "section-0984",
+          "section-0985",
+          "section-0986",
+          "section-0987",
+          "section-0988",
+          "section-0989",
+          "section-0990",
+          "section-0991",
+          "section-0992",
+          "section-0993",
+          "section-0994",
+          "section-0995",
+          "section-0996",
+          "section-0997",
+          "section-0998",
+          "section-0999",
+          "section-1000",
+          "section-1001",
+          "section-1002",
+          "section-1003",
+          "section-1004",
+          "section-1005",
+          "section-1006",
+          "section-1007",
+          "section-1008",
+          "section-1009",
+          "section-1010",
+          "section-1011",
+          "section-1012",
+          "section-1013",
+          "section-1014",
+          "section-1015",
+          "section-1016",
+          "section-1017",
+          "section-1018",
+          "section-1019",
+          "section-1020",
+          "section-1021",
+          "section-1022",
+          "section-1023",
+          "section-1024",
+          "section-1025",
+          "section-1026",
+          "section-1027",
+          "section-1028",
+          "section-1029",
+          "section-1030",
+          "section-1031",
+          "section-1032",
+          "section-1033",
+          "section-1034",
+          "section-1035",
+          "section-1036",
+          "section-1037",
+          "section-1038",
+          "section-1039",
+          "section-1040",
+          "section-1041",
+          "section-1042",
+          "section-1043",
+          "section-1044",
+          "section-1045",
+          "section-1046",
+          "section-1047",
+          "section-1048",
+          "section-1049",
+          "section-1050",
+          "section-1051",
+          "section-1052",
+          "section-1053",
+          "section-1054",
+          "section-1055",
+          "section-1056",
+          "section-1057",
+          "section-1058",
+          "section-1059",
+          "section-1060",
+          "section-1061",
+          "section-1062",
+          "section-1063",
+          "section-1064",
+          "section-1065",
+          "section-1066",
+          "section-1067",
+          "section-1068",
+          "section-1069",
+          "section-1070",
+          "section-1071",
+          "section-1072",
+          "section-1073",
+          "section-1074",
+          "section-1075",
+          "section-1076",
+          "section-1077",
+          "section-1078",
+          "section-1079",
+          "section-1080",
+          "section-1081",
+          "section-1082",
+          "section-1083",
+          "section-1084",
+          "section-1085",
+          "section-1086",
+          "section-1087",
+          "section-1088",
+          "section-1089",
+          "section-1090",
+          "section-1091",
+          "section-1092",
+          "section-1093",
+          "section-1094",
+          "section-1095",
+          "section-1096",
+          "section-1097",
+          "section-1098",
+          "section-1099",
+          "section-1100",
+          "section-1101",
+          "section-1102",
+          "section-1103",
+          "section-1104",
+          "section-1105",
+          "section-1106",
+          "section-1107",
+          "section-1108",
+          "section-1109",
+          "section-1110",
+          "section-1111",
+          "section-1112",
+          "section-1113",
+          "section-1114",
+          "section-1115",
+          "section-1116",
+          "section-1117",
+          "section-1118",
+          "section-1119",
+          "section-1120",
+          "section-1121",
+          "section-1122",
+          "section-1123",
+          "section-1124",
+          "section-1125",
+          "section-1126",
+          "section-1127",
+          "section-1128",
+          "section-1129",
+          "section-1130",
+          "section-1131",
+          "section-1132",
+          "section-1133",
+          "section-1134",
+          "section-1135",
+          "section-1136",
+          "section-1137",
+          "section-1138",
+          "section-1139",
+          "section-1140",
+          "section-1141",
+          "section-1142",
+          "section-1143",
+          "section-1144",
+          "section-1145",
+          "section-1146",
+          "section-1147",
+          "section-1148",
+          "section-1149",
+          "section-1150",
+          "section-1151",
+          "section-1152",
+          "section-1153",
+          "section-1154",
+          "section-1155",
+          "section-1156",
+          "section-1157",
+          "section-1158",
+          "section-1159",
+          "section-1160",
+          "section-1161",
+          "section-1162",
+          "section-1163",
+          "section-1164",
+          "section-1165",
+          "section-1166",
+          "section-1167",
+          "section-1168",
+          "section-1169",
+          "section-1170",
+          "section-1171",
+          "section-1172",
+          "section-1173",
+          "section-1174",
+          "section-1175",
+          "section-1176",
+          "section-1177",
+          "section-1178",
+          "section-1179",
+          "section-1180",
+          "section-1181",
+          "section-1182",
+          "section-1183",
+          "section-1184",
+          "section-1185",
+          "section-1186",
+          "section-1187",
+          "section-1188",
+          "section-1189",
+          "section-1190",
+          "section-1191",
+          "section-1192",
+          "section-1193",
+          "section-1194",
+          "section-1195",
+          "section-1196",
+          "section-1197",
+          "section-1198",
+          "section-1199",
+          "section-1200",
+          "section-1201",
+          "section-1202",
+          "section-1203",
+          "section-1204",
+          "section-1205",
+          "section-1206",
+          "section-1207",
+          "section-1208",
+          "section-1209",
+          "section-1210",
+          "section-1211",
+          "section-1212",
+          "section-1213",
+          "section-1214",
+          "section-1215",
+          "section-1216",
+          "section-1217",
+          "section-1218",
+          "section-1219",
+          "section-1220",
+          "section-1221",
+          "section-1222",
+          "section-1223",
+          "section-1224",
+          "section-1225",
+          "section-1226",
+          "section-1227",
+          "section-1228",
+          "section-1229",
+          "section-1230",
+          "section-1231",
+          "section-1232",
+          "section-1233",
+          "section-1234",
+          "section-1235",
+          "section-1236",
+          "section-1237",
+          "section-1238",
+          "section-1239",
+          "section-1240",
+          "section-1241",
+          "section-1242",
+          "section-1243",
+          "section-1244",
+          "section-1245",
+          "section-1246",
+          "section-1247",
+          "section-1248",
+          "section-1249",
+          "section-1250",
+          "section-1251",
+          "section-1252",
+          "section-1253",
+          "section-1254",
+          "section-1255",
+          "section-1256",
+          "section-1257",
+          "section-1258",
+          "section-1259",
+          "section-1260",
+          "section-1261",
+          "section-1262",
+          "section-1263",
+          "section-1264",
+          "section-1265",
+          "section-1266",
+          "section-1267",
+          "section-1268",
+          "section-1269",
+          "section-1270",
+          "section-1271",
+          "section-1272",
+          "section-1273",
+          "section-1274",
+          "section-1275",
+          "section-1276",
+          "section-1277",
+          "section-1278",
+          "section-1279",
+          "section-1280",
+          "section-1281",
+          "section-1282",
+          "section-1283",
+          "section-1284",
+          "section-1285",
+          "section-1286",
+          "section-1287",
+          "section-1288",
+          "section-1289",
+          "section-1290",
+          "section-1291",
+          "section-1292",
+          "section-1293",
+          "section-1294",
+          "section-1295",
+          "section-1296",
+          "section-1297",
+          "section-1298",
+          "section-1299",
+          "section-1300",
+          "section-1301",
+          "section-1302",
+          "section-1303",
+          "section-1304",
+          "section-1305",
+          "section-1306",
+          "section-1307",
+          "section-1308",
+          "section-1309",
+          "section-1310",
+          "section-1311",
+          "section-1312",
+          "section-1313",
+          "section-1314",
+          "section-1315",
+          "section-1316",
+          "section-1317",
+          "section-1318",
+          "section-1319",
+          "section-1320",
+          "section-1321",
+          "section-1322",
+          "section-1323",
+          "section-1324",
+          "section-1325",
+          "section-1326",
+          "section-1327",
+          "section-1328",
+          "section-1329",
+          "section-1330",
+          "section-1331",
+          "section-1332",
+          "section-1333",
+          "section-1334",
+          "section-1335",
+          "section-1336",
+          "section-1337",
+          "section-1338",
+          "section-1339",
+          "section-1340",
+          "section-1341",
+          "section-1342",
+          "section-1343",
+          "section-1344",
+          "section-1345",
+          "section-1346",
+          "section-1347",
+          "section-1348",
+          "section-1349",
+          "section-1350",
+          "section-1351",
+          "section-1352",
+          "section-1353",
+          "section-1354",
+          "section-1355",
+          "section-1356",
+          "section-1357",
+          "section-1358",
+          "section-1359",
+          "section-1360",
+          "section-1361",
+          "section-1362",
+          "section-1363",
+          "section-1364",
+          "section-1365",
+          "section-1366",
+          "section-1367",
+          "section-1368",
+          "section-1369",
+          "section-1370",
+          "section-1371",
+          "section-1372",
+          "section-1373",
+          "section-1374",
+          "section-1375",
+          "section-1376",
+          "section-1377",
+          "section-1378",
+          "section-1379",
+          "section-1380",
+          "section-1381",
+          "section-1382"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-0f4d8e0e3db46722a459c141:workpaper:extract",
+        "request_hash": "6159a38b944d2cf82b754bd67f927580df49115ca6aba0d2ea8cca19da290985",
+        "response_hash": "7d23e1867b637531507404805059320fcbac09aec9dd3bf75bcf7bd76a393133",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "c15aa3800c18e0a27808bcaf29eef886c3d3df830a0cdcf95b2705681787907f",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 11755,
+          "output_tokens": 30219,
+          "total_tokens": 41974
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0022",
+          "section-0041",
+          "section-0042",
+          "section-0050",
+          "section-0051",
+          "section-0063",
+          "section-0068"
+        ],
+        "physical_pages": [
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    "quality_review": null,
+    "standardization_notes": [],
+    "company_features": {
+      "status": "observed",
+      "facts": [
+        {
+          "fact_id": "CF-F01",
+          "text": "公司主要资质包括市政公用工程施工总承包特级、公路工程施工总承包特级、建筑工程施工总承包一级、工程设计综合甲级、工程勘察综合类甲级、工程咨询资信综合甲级等。",
+          "subject_scope": "consolidated_group",
+          "period": "报告期末",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "metrics": [],
+          "uncertainty_reason": null
+        }
+      ],
+      "limitations": [
+        "资质清单为选定章节所列，未覆盖公司全部资质。"
+      ]
+    }
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-0f4d8e0e3db46722a459c141:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "dfe255d740b260c368a152acad5ee06bc9810374e541b28b37f745b6037f2452",
+      "response_hash": "f15278266d5a6b047ac93b49ee51b70645732542626837b5b0681e8c68f38000",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "c15aa3800c18e0a27808bcaf29eef886c3d3df830a0cdcf95b2705681787907f",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0022\",\"section-0041\",\"section-0042\",\"section-0050\",\"section-0051\",\"section-0063\",\"section-0068\"],\"rationale\":\"先选公司近三年主要会计数据（section-0022）锁定公司期间总规模与利润口径；再选工程施工（section-0041）、工程设计咨询及同一业务说明组（section-0042）说明主要产品/服务与业务构成；选工程施工及设计业务模式（section-0050）和基建投资与运营业务模式（section-0051）解释公司作为承包方、设计方、投资运营方的角色及收费/收益来源；选经营情况讨论与分析（section-0063）补充本期经营变化；选收入和成本分析（section-0068）取得主要业务分部的收入、成本及权重，直接支撑收入构成和主业结构判断。上述组合覆盖业务、产品服务、盈利方式、规模与收入组合，且不选祖先与子节重复项。\",\"stop_reason\":\"已在管理层讨论与分析及公司简介范围内选取能解释业务结构、主要产品服务、经营角色、收入来源与本期收入组合的核心节；行业背景、细分毛利率/地区/客户供应商明细、资产与子公司分析、会计政策及财务报表附注属于次级或细化资料，当前范围足以回答公司如何经营和赚钱，故在此停止，不声称覆盖整份年报。\",\"deferred\":[\"section-0057、section-0059：行业分类与行业特点，仅在需要解释行业变动对公司的传导时再读\",\"section-0086、section-0095、section-0103：分行业毛利率、分地区及客户供应商明细，属于收入组合的细化而非核心盈利机制\",\"section-0112、section-0142：资产负债结构与主要控股参股公司分析，后置\",\"section-0737：收入确认会计政策细节，当前已有业务模式说明，非首要\",\"section-0352、section-0426：债券资料及完整财务报表附注，避免扩读至整份财务报告\"]}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0022",
+          "section-0041",
+          "section-0042",
+          "section-0050",
+          "section-0051",
+          "section-0063",
+          "section-0068"
+        ],
+        "rationale": "先选公司近三年主要会计数据（section-0022）锁定公司期间总规模与利润口径；再选工程施工（section-0041）、工程设计咨询及同一业务说明组（section-0042）说明主要产品/服务与业务构成；选工程施工及设计业务模式（section-0050）和基建投资与运营业务模式（section-0051）解释公司作为承包方、设计方、投资运营方的角色及收费/收益来源；选经营情况讨论与分析（section-0063）补充本期经营变化；选收入和成本分析（section-0068）取得主要业务分部的收入、成本及权重，直接支撑收入构成和主业结构判断。上述组合覆盖业务、产品服务、盈利方式、规模与收入组合，且不选祖先与子节重复项。",
+        "stop_reason": "已在管理层讨论与分析及公司简介范围内选取能解释业务结构、主要产品服务、经营角色、收入来源与本期收入组合的核心节；行业背景、细分毛利率/地区/客户供应商明细、资产与子公司分析、会计政策及财务报表附注属于次级或细化资料，当前范围足以回答公司如何经营和赚钱，故在此停止，不声称覆盖整份年报。",
+        "deferred": [
+          "section-0057、section-0059：行业分类与行业特点，仅在需要解释行业变动对公司的传导时再读",
+          "section-0086、section-0095、section-0103：分行业毛利率、分地区及客户供应商明细，属于收入组合的细化而非核心盈利机制",
+          "section-0112、section-0142：资产负债结构与主要控股参股公司分析，后置",
+          "section-0737：收入确认会计政策细节，当前已有业务模式说明，非首要",
+          "section-0352、section-0426：债券资料及完整财务报表附注，避免扩读至整份财务报告"
+        ]
+      },
+      "usage": {
+        "input_tokens": 36515,
+        "output_tokens": 10567,
+        "total_tokens": 47082
+      }
+    },
+    {
+      "request_id": "bp-work-0f4d8e0e3db46722a459c141:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "6159a38b944d2cf82b754bd67f927580df49115ca6aba0d2ea8cca19da290985",
+      "response_hash": "7d23e1867b637531507404805059320fcbac09aec9dd3bf75bcf7bd76a393133",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "c15aa3800c18e0a27808bcaf29eef886c3d3df830a0cdcf95b2705681787907f",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"schema_version\": \"company_profile_workpaper_draft.v1\",\n  \"elements\": {\n    \"business_structure\": {\n      \"status\": \"observed\",\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"BS-N01\",\n          \"text\": \"公司业务涵盖工程施工、工程设计咨询、基建投资和运营、城市运营维保及城市公共空间物业管理、数字信息、设备制造、融资租赁和保理等，主要由公司及下属子公司分板块开展。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0005\",\n            \"source-0006\",\n            \"source-0009\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"BS-N02\",\n          \"text\": \"工程施工业务分为地下业务及地上业务：地下业务从事隧道、轨道交通、水务、能源和地下空间等大型工程勘察设计及施工；地上业务包括高速公路、铁路、道路、桥梁以及房屋建筑等。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0004\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"BS-N03\",\n          \"text\": \"基建投资业务主要以PPP、BOT等方式参与国内城市基础设施建设投资和运营，主要由上海隧道、上海基建、城建投资、市政集团等子公司开展。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0006\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"facts\": [\n        {\n          \"fact_id\": \"BS-F01\",\n          \"text\": \"公司已建、在建和运营的大中型项目（含BT、BOT、PPP模式）为58项。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"报告期末\",\n          \"evidence_ids\": [\n            \"source-0006\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"大中型项目数（含BT、BOT、PPP模式）\",\n              \"raw_value\": \"58\",\n              \"value\": \"58\",\n              \"unit\": \"项\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"报告期末\",\n              \"qualifier\": \"exact\"\n            }\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"未在选定章节获取各业务板块资产、员工及组织架构的完整拆分。\"\n      ]\n    },\n    \"products_services\": {\n      \"status\": \"observed\",\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"PS-N01\",\n          \"text\": \"工程设计咨询业务主要通过下属公司城建设计集团和上能院开展，业务范围包括城市轨道交通、隧道、市政工程、燃气管网、加氢站、天然气储气站、地下管廊、人防设计等地下空间的勘察、设计及相关高端咨询服务；城建设计集团还在城市更新、低空经济、车联网（车路云）、无人驾驶、城市生命线、数据治理、智慧水务等领域开展业务，上能院在储能、光伏、风能、节能环保、智慧管网、碳中和、能源咨询、资源再利用、深海经济、ESG等领域开展业务。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0005\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"PS-N02\",\n          \"text\": \"城市运营、维保及城市公共空间物业管理业务包括PPP等重资产项目运营和以专业运营服务为主的轻资产运营；轻资产运营主要由上海城建城市运营(集团)有限公司、城盾隧安地下工程有限公司、上海瑞锦诚物业服务有限公司负责，为市政道路、桥梁、高速路网等基础设施提供设施维保、应急保障、智慧管养等服务，为隧道、轨道交通等地下基础设施提供应急抢险和安全运维管养服务，并对外提供运营咨询服务，以及依托物联网技术和智慧物业数字化运营管理平台为人居、工作、公建环境等城市公共空间提供物业服务。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0006\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"PS-N03\",\n          \"text\": \"数字信息业务主要由全资子公司上海城建数字产业集团有限公司开展，基于高性能CIM城市信息模型技术应用，提供基础设施全生命周期数字化解决方案、软硬件产品和系统集成专业服务，覆盖数字化咨询、智慧基建、智慧交通、智慧环境、智慧医疗、建筑信息化、韧性城市、数据治理、数字孪生、车路协同、行业大模型、工业机器人、智能化安装等领域。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0006\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"PS-N04\",\n          \"text\": \"设备制造业务主要由全资子公司上海城建隧道装备有限公司负责，能够生产制造直径15m级以上超大直径盾构机，掘进机产品包括土压平衡盾构、泥水平衡盾构、复合铰接式盾构、双模式单护盾TBM掘进机、类矩形盾构、矩形顶管机、地面出入式盾构等，规格覆盖Φ1米以下微型至Φ15米以上超大型，形态涵盖圆形、矩形、类矩形等多种开挖断面。\",\n          \"subject_scope\": \"named_subsidiary\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0006\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"PS-N05\",\n          \"text\": \"融资租赁业务主要由全资孙公司上海元晟融资租赁有限公司负责，围绕隧道股份产业链上下游提供直接租赁、售后回租、经营性租赁服务，聚焦江苏、浙江等经济发达省份并重点布局基建业务领域；保理业务主要由上海晟元商业保理有限公司负责，主要开展正向保理和反向保理（供应链保理），客户范围主要为公司体系内相关基建企业及部分体系外关联企业。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0006\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"PS-N06\",\n          \"text\": \"数字盾构业务主要由上海数字盾构技术创新中心开展，融合大数据、5G网络和人工智能等技术，在施工信息精准感知基础上判断盾构状态并认知周边环境特征，实现盾构自动掘进。\",\n          \"subject_scope\": \"named_subsidiary\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0006\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"facts\": [\n        {\n          \"fact_id\": \"PS-F01\",\n          \"text\": \"上海城建隧道装备有限公司具有年产量Φ8米以下盾构40台、Φ10米～Φ16米大盾构6台的生产制造能力。\",\n          \"subject_scope\": \"named_subsidiary\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0006\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"年产量Φ8米以下盾构\",\n              \"raw_value\": \"40\",\n              \"value\": \"40\",\n              \"unit\": \"台\",\n              \"currency\": null,\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"年产量Φ10米～Φ16米大盾构\",\n              \"raw_value\": \"6\",\n              \"value\": \"6\",\n              \"unit\": \"台\",\n              \"currency\": null,\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"PS-F02\",\n          \"text\": \"公司已承建14米以上超大直径隧道工程项目32项；轨道交通业务累计推进里程约1053公里。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"报告期末\",\n          \"evidence_ids\": [\n            \"source-0003\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"14米以上超大直径隧道工程项目数\",\n              \"raw_value\": \"32\",\n              \"value\": \"32\",\n              \"unit\": \"项\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"报告期末\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"轨道交通累计推进里程\",\n              \"raw_value\": \"约1053\",\n              \"value\": \"1053\",\n              \"unit\": \"公里\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"报告期末\",\n              \"qualifier\": \"approximate\"\n            }\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"未获取各产品/服务的收入、毛利率及客户结构拆分。\"\n      ]\n    },\n    \"revenue_model\": {\n      \"status\": \"observed\",\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"RM-N01\",\n          \"text\": \"工程施工及设计业务涉及工程总承包、施工总承包和专业承包等经营模式。工程总承包模式下，总承包商与业主签订总承包合同，合同规定勘察设计、原材料采购、施工、项目管理等工程各环节内容，总承包商再将合同部分内容分包给有资质的分包商，分包商由总承包商统一协调管理并以分包合同对总承包商负责，总承包商以总承包合同对业主负责；施工总承包模式下，总承包商仅对工程施工进行总承包，勘察设计、原材料采购等环节由业主负责；专业承包模式下，专业施工单位就建设项目的某些分项工程实施专业承包。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0008\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"RM-N02\",\n          \"text\": \"PPP投资模式下，公共政府部门或地方政府通过政府采购形式与中标单位组成的项目签订特许合同，由项目公司负责筹资、建设及经营。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0009\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"RM-N03\",\n          \"text\": \"盾构制造业务主要采取以销定产模式：在业务获得阶段通过向目标客户投标确定购买数量并签订购买合同；设备生产阶段在编制设计方案基础上按设备生产量采购相关材料并安排生产；生产完成后进行测试、安装并移交相关设备；设备使用期还可为客户提供操作培训、维护以及质量跟踪等服务。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0009\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"RM-N04\",\n          \"text\": \"融资租赁业务模式包括售后回租、直接租赁和经营性租赁：售后回租是承租人将自有物所有权转让给出租人后再租回使用并支付租金；直接租赁是出租人根据承租人对租赁物件的特定要求和供货人选择出资购买租赁物件并租给承租人使用，承租人分期支付租金；经营性租赁是出租人将租赁资产反复出租给不同承租人使用并收取租金。保理业务以债权人转让应收账款为前提，集应收账款催收、管理、坏账担保及融资于一体，正向保理债权人为公司成员单位，反向保理（供应链保理）债权人为公司成员单位供应商。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0009\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"RM-N05\",\n          \"text\": \"数字信息业务主要经营模式包括合同项目模式、通用产品模式和运营模式：合同项目模式为开发方与需求方签订合同开发指定项目，合同规定客户需求、开发周期、验收条件等，项目产权通常属于需求方；通用产品模式为开发方立项出资研制产品，产权属于自己，产品具有一定通用性；运营模式通过用户持续使用运营商的产品或服务使运营商持续获益。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0009\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"facts\": [\n        {\n          \"fact_id\": \"RM-F01\",\n          \"text\": \"工程施工及设计业务涉及工程总承包、施工总承包和专业承包等经营模式，不同模式下勘察设计、原材料采购、施工和项目管理的责任主体不同。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0008\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"未获取各业务模式对应的收入占比、合同金额及毛利率。\"\n      ]\n    },\n    \"scale_and_mix\": {\n      \"status\": \"observed\",\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"SM-N01\",\n          \"text\": \"2025年施工业务仍是公司收入的主要来源，占营业收入79.23%，其他各细分业务占主营业务收入的比重总体较小；分行业收入表列示施工业、设计服务、基础设施运营、机械加工及制造、融资租赁、投资业务、数字信息和其他业务。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0013\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"facts\": [\n        {\n          \"fact_id\": \"SM-F01\",\n          \"text\": \"2025年公司实现营业收入57,927,229,927.95元，利润总额2,781,893,414.91元，归属于上市公司股东的净利润2,213,961,158.55元，归属于上市公司股东的扣除非经常性损益的净利润2,006,340,614.85元，经营活动产生的现金流量净额2,192,089,410.51元；营业收入同比下降15.82%，利润总额同比下降25.68%，归属于上市公司股东的净利润同比下降22.07%；基本每股收益0.66元/股，加权平均净资产收益率6.60%。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\",\n            \"source-0002\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"营业收入\",\n              \"raw_value\": \"57,927,229,927.95\",\n              \"value\": \"57927229927.95\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"利润总额\",\n              \"raw_value\": \"2,781,893,414.91\",\n              \"value\": \"2781893414.91\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"归属于上市公司股东的净利润\",\n              \"raw_value\": \"2,213,961,158.55\",\n              \"value\": \"2213961158.55\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"归属于上市公司股东的扣除非经常性损益的净利润\",\n              \"raw_value\": \"2,006,340,614.85\",\n              \"value\": \"2006340614.85\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"经营活动产生的现金流量净额\",\n              \"raw_value\": \"2,192,089,410.51\",\n              \"value\": \"2192089410.51\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"营业收入同比增减\",\n              \"raw_value\": \"-15.82\",\n              \"value\": \"-15.82\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"本期比上年同期\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"利润总额同比增减\",\n              \"raw_value\": \"-25.68\",\n              \"value\": \"-25.68\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"本期比上年同期\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"归属于上市公司股东的净利润同比增减\",\n              \"raw_value\": \"-22.07\",\n              \"value\": \"-22.07\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"本期比上年同期\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"基本每股收益\",\n              \"raw_value\": \"0.66\",\n              \"value\": \"0.66\",\n              \"unit\": \"元/股\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"加权平均净资产收益率\",\n              \"raw_value\": \"6.60\",\n              \"value\": \"6.60\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"SM-F02\",\n          \"text\": \"2025年末公司归属于上市公司股东的净资产40,953,058,353.76元，总资产181,804,244,902.78元；归属于上市公司股东的净资产较上年末增长18.24%，总资产较上年末增长5.24%。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年末\",\n          \"evidence_ids\": [\n            \"source-0002\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"归属于上市公司股东的净资产\",\n              \"raw_value\": \"40,953,058,353.76\",\n              \"value\": \"40953058353.76\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年末\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"总资产\",\n              \"raw_value\": \"181,804,244,902.78\",\n              \"value\": \"181804244902.78\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年末\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"归属于上市公司股东的净资产较上年末增减\",\n              \"raw_value\": \"18.24\",\n              \"value\": \"18.24\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"本期末比上年同期末\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年末\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"总资产较上年末增减\",\n              \"raw_value\": \"5.24\",\n              \"value\": \"5.24\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"本期末比上年同期末\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年末\",\n              \"qualifier\": \"exact\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"SM-F03\",\n          \"text\": \"2025年公司分行业营业收入及占比列示为：施工业45,618,057,289.39元、占比79.23%；设计服务2,364,430,477.83元、占比4.11%；基础设施运营业务4,975,599,463.13元、占比8.64%；机械加工及制造276,698,859.48元、占比0.48%；融资租赁680,192,841.49元、占比1.18%；投资业务2,653,585,518.63元、占比4.61%；数字信息949,396,856.81元、占比1.65%；其他业务59,789,637.44元、占比0.10%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0013\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"施工业营业收入\",\n              \"raw_value\": \"45,618,057,289.39\",\n              \"value\": \"45618057289.39\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"施工业收入占比\",\n              \"raw_value\": \"79.23\",\n              \"value\": \"79.23\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"设计服务营业收入\",\n              \"raw_value\": \"2,364,430,477.83\",\n              \"value\": \"2364430477.83\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"设计服务收入占比\",\n              \"raw_value\": \"4.11\",\n              \"value\": \"4.11\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"基础设施运营业务营业收入\",\n              \"raw_value\": \"4,975,599,463.13\",\n              \"value\": \"4975599463.13\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"基础设施运营业务收入占比\",\n              \"raw_value\": \"8.64\",\n              \"value\": \"8.64\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"机械加工及制造营业收入\",\n              \"raw_value\": \"276,698,859.48\",\n              \"value\": \"276698859.48\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"机械加工及制造收入占比\",\n              \"raw_value\": \"0.48\",\n              \"value\": \"0.48\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"融资租赁营业收入\",\n              \"raw_value\": \"680,192,841.49\",\n              \"value\": \"680192841.49\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"融资租赁收入占比\",\n              \"raw_value\": \"1.18\",\n              \"value\": \"1.18\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"投资业务营业收入\",\n              \"raw_value\": \"2,653,585,518.63\",\n              \"value\": \"2653585518.63\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"投资业务收入占比\",\n              \"raw_value\": \"4.61\",\n              \"value\": \"4.61\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"数字信息营业收入\",\n              \"raw_value\": \"949,396,856.81\",\n              \"value\": \"949396856.81\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"数字信息收入占比\",\n              \"raw_value\": \"1.65\",\n              \"value\": \"1.65\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"其他业务营业收入\",\n              \"raw_value\": \"59,789,637.44\",\n              \"value\": \"59789637.44\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"其他业务收入占比\",\n              \"raw_value\": \"0.10\",\n              \"value\": \"0.10\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"SM-F04\",\n          \"text\": \"2025年公司分行业营业成本为：施工业42,489,244,548.48元、占比85.63%；设计服务1,528,138,929.42元；基础设施运营业务3,696,223,629.49元；机械加工及制造234,225,584.55元；融资租赁0.00元；投资业务816,025,358.91元；数字信息805,852,357.46元；其他业务49,758,813.05元。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0013\",\n            \"source-0014\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"施工业营业成本\",\n              \"raw_value\": \"42,489,244,548.48\",\n              \"value\": \"42489244548.48\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"施工业成本占比\",\n              \"raw_value\": \"85.63\",\n              \"value\": \"85.63\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"设计服务营业成本\",\n              \"raw_value\": \"1,528,138,929.42\",\n              \"value\": \"1528138929.42\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"基础设施运营业务营业成本\",\n              \"raw_value\": \"3,696,223,629.49\",\n              \"value\": \"3696223629.49\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"机械加工及制造营业成本\",\n              \"raw_value\": \"234,225,584.55\",\n              \"value\": \"234225584.55\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"融资租赁营业成本\",\n              \"raw_value\": \"0.00\",\n              \"value\": \"0.00\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"投资业务营业成本\",\n              \"raw_value\": \"816,025,358.91\",\n              \"value\": \"816025358.91\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"数字信息营业成本\",\n              \"raw_value\": \"805,852,357.46\",\n              \"value\": \"805852357.46\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"其他业务营业成本\",\n              \"raw_value\": \"49,758,813.05\",\n              \"value\": \"49758813.05\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            }\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"未取得分产品、分地区、分销售模式的完整收入成本表；成本表中融资租赁成本为0.00，未进一步解释；未计算或披露各业务毛利率。\"\n      ]\n    },\n    \"operations_and_inputs\": {\n      \"status\": \"observed\",\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"OI-N01\",\n          \"text\": \"报告期内公司持续健全质量、环境、职业健康安全管理体系，满足GB/T19001-2016/ISO9001:2015、GB/T50430-2017、GB/T24001-2016/ISO14001:2015、GB/T45001-2020/ISO45001:2018等标准要求并通过体系审核机构认证；公司及下属子公司成立质量安全、环境管理监督小组，对工程施工过程全面管控、检查和监督，并定期组织内部质量检查和互查。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0009\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"OI-N02\",\n          \"text\": \"报告期内公司修订《公司安全管理体系》，重点在数字化建设、供应链管理、出租经营场所、消防安全等方面进行结构优化和内容完善；推进“数智施工”平台在项目端全覆盖使用，实现公司内部安全条线“一个平台”的穿透式监管；探索建立供应链一体化安全管理模式，将安全管理要求与文化认同融入供应商合作全过程。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0010\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"OI-N03\",\n          \"text\": \"公司稳步推进各类重点工程建设，总体达成各项目节点目标；上海市内上海军工路新建工程主线通车、上海轨交18号线二期通车运营、沪嘉高速-嘉闵高架联络线新建工程通车，上海市外及海外项目也按节点推进或取得竣工证书。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0011\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"facts\": [],\n      \"limitations\": [\n        \"未获取主要原材料采购量、分包成本占比、供应商集中度、设备利用率等投入结构数据。\"\n      ]\n    },\n    \"customers_channels_markets\": {\n      \"status\": \"observed\",\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"CM-N01\",\n          \"text\": \"公司工程施工业务市场覆盖上海及全国多地，并在海外新加坡实施项目；轨道交通业务已为南京、杭州、郑州、昆明、武汉、天津、乌鲁木齐、南昌等城市打造当地首条地铁线路；报告期项目分布于上海、长三角、中原、粤港澳大湾区和海外新加坡。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0011\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"CM-N02\",\n          \"text\": \"PPP投资模式下，公共政府部门或地方政府通过政府采购形式与中标单位组成的项目签订特许合同，由项目公司负责筹资、建设及经营。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0009\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"CM-N03\",\n          \"text\": \"盾构制造业务在业务获得阶段通过向目标客户投标的方式确定购买数量，并与客户签订购买合同。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0009\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"CM-N04\",\n          \"text\": \"融资租赁业务聚焦江苏、浙江等经济发达省份，重点布局基建业务领域；保理客户范围主要为公司体系内相关基建企业及部分体系外关联企业。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0006\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"facts\": [],\n      \"limitations\": [\n        \"选定章节未披露具体客户名称、客户集中度、分地区收入及海外收入占比；不能据项目分布推断收入贡献。\"\n      ]\n    },\n    \"operating_drivers\": {\n      \"status\": \"observed\",\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"OD-N01\",\n          \"text\": \"2025年公司新签各类施工、设计、运营、数字业务订单规模保持增长，施工业务中的道路工程、房产工程和环境工程类同比增幅较大。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0011\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"OD-N02\",\n          \"text\": \"公司通过科创公司孵化机制成立中城交（上海）科技有限公司和中数途（上海）科技有限公司；数智盾构2.0版在上海13号线103标芳乐路站隧道项目上成功应用；成立上海交通行业数据创新实验室，“排水管道典型缺陷图库”等数据产品在上海数据交易所挂牌。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0011\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"facts\": [\n        {\n          \"fact_id\": \"OD-F01\",\n          \"text\": \"2025年公司累计新签各类施工、设计、运营、数字业务订单总量1030.41亿元，较上年同期增长0.02%；年内中标辉县至鄄城（豫鲁界）高速公路辉县至卫辉段项目64.9亿元。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0011\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"新签各类业务订单总量\",\n              \"raw_value\": \"1030.41\",\n              \"value\": \"1030.41\",\n              \"unit\": \"亿元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"新签各类业务订单总量同比增减\",\n              \"raw_value\": \"0.02\",\n              \"value\": \"0.02\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"本期比上年同期\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\"\n            },\n            {\n              \"name\": \"辉县至鄄城（豫鲁界）高速公路辉县至卫辉段项目合同金额\",\n              \"raw_value\": \"64.9\",\n              \"value\": \"64.9\",\n              \"unit\": \"亿元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"qualifier\": \"exact\",\n              \"uncertainty_reason\": \"具体项目合同金额，非集团整体口径\"\n            }\n          ]\n        }\n      ],\n      \"limitations\": [\n        \"未获取在手订单余额、分业务订单拆分及订单转化周期。\"\n      ]\n    },\n    \"material_changes\": {\n      \"status\": \"observed\",\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"MC-N01\",\n          \"text\": \"2025年建筑产业面临传统基建增速趋缓、房地产业持续低迷、经营压力上升、行业竞争加剧；公司围绕重大工程、新兴产业、规范管理等工作主线推进经营，报告期企业发展态势稳健向好。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0011\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"MC-N02\",\n          \"text\": \"报告期内公司以资本为纽带认购外高桥非公开发行股票，推进以隧道为底层资产的公募REITs项目，并成立新加坡新晟国际投资公司和新加坡科思拓运维公司，推动基建全产业链出海。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0011\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"MC-N03\",\n          \"text\": \"报告期内公司新增重要非主营业务的说明为不适用。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0010\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"facts\": [],\n      \"limitations\": [\n        \"未获取2026年经营计划、订单取消或延期、重大投资项目收益影响等后续信息。\"\n      ]\n    }\n  },\n  \"company_features\": {\n    \"status\": \"observed\",\n    \"facts\": [\n      {\n        \"fact_id\": \"CF-F01\",\n        \"text\": \"公司主要资质包括市政公用工程施工总承包特级、公路工程施工总承包特级、建筑工程施工总承包一级、工程设计综合甲级、工程勘察综合类甲级、工程咨询资信综合甲级等。\",\n        \"subject_scope\": \"consolidated_group\",\n        \"period\": \"报告期末\",\n        \"evidence_ids\": [\n          \"source-0005\"\n        ],\n        \"metrics\": []\n      }\n    ],\n    \"limitations\": [\n      \"资质清单为选定章节所列，未覆盖公司全部资质。\"\n    ]\n  },\n  \"supply_chain\": null,\n  \"limitations\": [\n    \"本工作底稿仅基于选定章节，未覆盖整份年报；未读或未选章节不表示报告未披露。\",\n    \"未将行业分类、分地区、客户供应商明细、会计政策及完整财务报表附注纳入本次提取。\"\n  ]\n}",
+      "response_payload": {
+        "schema_version": "company_profile_workpaper_draft.v1",
+        "elements": {
+          "business_structure": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "BS-N01",
+                "text": "公司业务涵盖工程施工、工程设计咨询、基建投资和运营、城市运营维保及城市公共空间物业管理、数字信息、设备制造、融资租赁和保理等，主要由公司及下属子公司分板块开展。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0005",
+                  "source-0006",
+                  "source-0009"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "BS-N02",
+                "text": "工程施工业务分为地下业务及地上业务：地下业务从事隧道、轨道交通、水务、能源和地下空间等大型工程勘察设计及施工；地上业务包括高速公路、铁路、道路、桥梁以及房屋建筑等。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "BS-N03",
+                "text": "基建投资业务主要以PPP、BOT等方式参与国内城市基础设施建设投资和运营，主要由上海隧道、上海基建、城建投资、市政集团等子公司开展。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "BS-F01",
+                "text": "公司已建、在建和运营的大中型项目（含BT、BOT、PPP模式）为58项。",
+                "subject_scope": "business_segment",
+                "period": "报告期末",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "大中型项目数（含BT、BOT、PPP模式）",
+                    "raw_value": "58",
+                    "value": "58",
+                    "unit": "项",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "报告期末",
+                    "qualifier": "exact"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "未在选定章节获取各业务板块资产、员工及组织架构的完整拆分。"
+            ]
+          },
+          "products_services": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "PS-N01",
+                "text": "工程设计咨询业务主要通过下属公司城建设计集团和上能院开展，业务范围包括城市轨道交通、隧道、市政工程、燃气管网、加氢站、天然气储气站、地下管廊、人防设计等地下空间的勘察、设计及相关高端咨询服务；城建设计集团还在城市更新、低空经济、车联网（车路云）、无人驾驶、城市生命线、数据治理、智慧水务等领域开展业务，上能院在储能、光伏、风能、节能环保、智慧管网、碳中和、能源咨询、资源再利用、深海经济、ESG等领域开展业务。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0005"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "PS-N02",
+                "text": "城市运营、维保及城市公共空间物业管理业务包括PPP等重资产项目运营和以专业运营服务为主的轻资产运营；轻资产运营主要由上海城建城市运营(集团)有限公司、城盾隧安地下工程有限公司、上海瑞锦诚物业服务有限公司负责，为市政道路、桥梁、高速路网等基础设施提供设施维保、应急保障、智慧管养等服务，为隧道、轨道交通等地下基础设施提供应急抢险和安全运维管养服务，并对外提供运营咨询服务，以及依托物联网技术和智慧物业数字化运营管理平台为人居、工作、公建环境等城市公共空间提供物业服务。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "PS-N03",
+                "text": "数字信息业务主要由全资子公司上海城建数字产业集团有限公司开展，基于高性能CIM城市信息模型技术应用，提供基础设施全生命周期数字化解决方案、软硬件产品和系统集成专业服务，覆盖数字化咨询、智慧基建、智慧交通、智慧环境、智慧医疗、建筑信息化、韧性城市、数据治理、数字孪生、车路协同、行业大模型、工业机器人、智能化安装等领域。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "PS-N04",
+                "text": "设备制造业务主要由全资子公司上海城建隧道装备有限公司负责，能够生产制造直径15m级以上超大直径盾构机，掘进机产品包括土压平衡盾构、泥水平衡盾构、复合铰接式盾构、双模式单护盾TBM掘进机、类矩形盾构、矩形顶管机、地面出入式盾构等，规格覆盖Φ1米以下微型至Φ15米以上超大型，形态涵盖圆形、矩形、类矩形等多种开挖断面。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "PS-N05",
+                "text": "融资租赁业务主要由全资孙公司上海元晟融资租赁有限公司负责，围绕隧道股份产业链上下游提供直接租赁、售后回租、经营性租赁服务，聚焦江苏、浙江等经济发达省份并重点布局基建业务领域；保理业务主要由上海晟元商业保理有限公司负责，主要开展正向保理和反向保理（供应链保理），客户范围主要为公司体系内相关基建企业及部分体系外关联企业。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "PS-N06",
+                "text": "数字盾构业务主要由上海数字盾构技术创新中心开展，融合大数据、5G网络和人工智能等技术，在施工信息精准感知基础上判断盾构状态并认知周边环境特征，实现盾构自动掘进。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "PS-F01",
+                "text": "上海城建隧道装备有限公司具有年产量Φ8米以下盾构40台、Φ10米～Φ16米大盾构6台的生产制造能力。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": [
+                  {
+                    "name": "年产量Φ8米以下盾构",
+                    "raw_value": "40",
+                    "value": "40",
+                    "unit": "台",
+                    "currency": null,
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "年产量Φ10米～Φ16米大盾构",
+                    "raw_value": "6",
+                    "value": "6",
+                    "unit": "台",
+                    "currency": null,
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  }
+                ]
+              },
+              {
+                "fact_id": "PS-F02",
+                "text": "公司已承建14米以上超大直径隧道工程项目32项；轨道交通业务累计推进里程约1053公里。",
+                "subject_scope": "business_segment",
+                "period": "报告期末",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": [
+                  {
+                    "name": "14米以上超大直径隧道工程项目数",
+                    "raw_value": "32",
+                    "value": "32",
+                    "unit": "项",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "报告期末",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "轨道交通累计推进里程",
+                    "raw_value": "约1053",
+                    "value": "1053",
+                    "unit": "公里",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "报告期末",
+                    "qualifier": "approximate"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "未获取各产品/服务的收入、毛利率及客户结构拆分。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "RM-N01",
+                "text": "工程施工及设计业务涉及工程总承包、施工总承包和专业承包等经营模式。工程总承包模式下，总承包商与业主签订总承包合同，合同规定勘察设计、原材料采购、施工、项目管理等工程各环节内容，总承包商再将合同部分内容分包给有资质的分包商，分包商由总承包商统一协调管理并以分包合同对总承包商负责，总承包商以总承包合同对业主负责；施工总承包模式下，总承包商仅对工程施工进行总承包，勘察设计、原材料采购等环节由业主负责；专业承包模式下，专业施工单位就建设项目的某些分项工程实施专业承包。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-N02",
+                "text": "PPP投资模式下，公共政府部门或地方政府通过政府采购形式与中标单位组成的项目签订特许合同，由项目公司负责筹资、建设及经营。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-N03",
+                "text": "盾构制造业务主要采取以销定产模式：在业务获得阶段通过向目标客户投标确定购买数量并签订购买合同；设备生产阶段在编制设计方案基础上按设备生产量采购相关材料并安排生产；生产完成后进行测试、安装并移交相关设备；设备使用期还可为客户提供操作培训、维护以及质量跟踪等服务。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-N04",
+                "text": "融资租赁业务模式包括售后回租、直接租赁和经营性租赁：售后回租是承租人将自有物所有权转让给出租人后再租回使用并支付租金；直接租赁是出租人根据承租人对租赁物件的特定要求和供货人选择出资购买租赁物件并租给承租人使用，承租人分期支付租金；经营性租赁是出租人将租赁资产反复出租给不同承租人使用并收取租金。保理业务以债权人转让应收账款为前提，集应收账款催收、管理、坏账担保及融资于一体，正向保理债权人为公司成员单位，反向保理（供应链保理）债权人为公司成员单位供应商。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-N05",
+                "text": "数字信息业务主要经营模式包括合同项目模式、通用产品模式和运营模式：合同项目模式为开发方与需求方签订合同开发指定项目，合同规定客户需求、开发周期、验收条件等，项目产权通常属于需求方；通用产品模式为开发方立项出资研制产品，产权属于自己，产品具有一定通用性；运营模式通过用户持续使用运营商的产品或服务使运营商持续获益。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "RM-F01",
+                "text": "工程施工及设计业务涉及工程总承包、施工总承包和专业承包等经营模式，不同模式下勘察设计、原材料采购、施工和项目管理的责任主体不同。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0008"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未获取各业务模式对应的收入占比、合同金额及毛利率。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "SM-N01",
+                "text": "2025年施工业务仍是公司收入的主要来源，占营业收入79.23%，其他各细分业务占主营业务收入的比重总体较小；分行业收入表列示施工业、设计服务、基础设施运营、机械加工及制造、融资租赁、投资业务、数字信息和其他业务。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0013"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "SM-F01",
+                "text": "2025年公司实现营业收入57,927,229,927.95元，利润总额2,781,893,414.91元，归属于上市公司股东的净利润2,213,961,158.55元，归属于上市公司股东的扣除非经常性损益的净利润2,006,340,614.85元，经营活动产生的现金流量净额2,192,089,410.51元；营业收入同比下降15.82%，利润总额同比下降25.68%，归属于上市公司股东的净利润同比下降22.07%；基本每股收益0.66元/股，加权平均净资产收益率6.60%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0002"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入",
+                    "raw_value": "57,927,229,927.95",
+                    "value": "57927229927.95",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "利润总额",
+                    "raw_value": "2,781,893,414.91",
+                    "value": "2781893414.91",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "归属于上市公司股东的净利润",
+                    "raw_value": "2,213,961,158.55",
+                    "value": "2213961158.55",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "归属于上市公司股东的扣除非经常性损益的净利润",
+                    "raw_value": "2,006,340,614.85",
+                    "value": "2006340614.85",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "经营活动产生的现金流量净额",
+                    "raw_value": "2,192,089,410.51",
+                    "value": "2192089410.51",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "营业收入同比增减",
+                    "raw_value": "-15.82",
+                    "value": "-15.82",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "本期比上年同期",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "利润总额同比增减",
+                    "raw_value": "-25.68",
+                    "value": "-25.68",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "本期比上年同期",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "归属于上市公司股东的净利润同比增减",
+                    "raw_value": "-22.07",
+                    "value": "-22.07",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "本期比上年同期",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "基本每股收益",
+                    "raw_value": "0.66",
+                    "value": "0.66",
+                    "unit": "元/股",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "加权平均净资产收益率",
+                    "raw_value": "6.60",
+                    "value": "6.60",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  }
+                ]
+              },
+              {
+                "fact_id": "SM-F02",
+                "text": "2025年末公司归属于上市公司股东的净资产40,953,058,353.76元，总资产181,804,244,902.78元；归属于上市公司股东的净资产较上年末增长18.24%，总资产较上年末增长5.24%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "evidence_ids": [
+                  "source-0002"
+                ],
+                "metrics": [
+                  {
+                    "name": "归属于上市公司股东的净资产",
+                    "raw_value": "40,953,058,353.76",
+                    "value": "40953058353.76",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年末",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "总资产",
+                    "raw_value": "181,804,244,902.78",
+                    "value": "181804244902.78",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年末",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "归属于上市公司股东的净资产较上年末增减",
+                    "raw_value": "18.24",
+                    "value": "18.24",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "本期末比上年同期末",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年末",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "总资产较上年末增减",
+                    "raw_value": "5.24",
+                    "value": "5.24",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "本期末比上年同期末",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年末",
+                    "qualifier": "exact"
+                  }
+                ]
+              },
+              {
+                "fact_id": "SM-F03",
+                "text": "2025年公司分行业营业收入及占比列示为：施工业45,618,057,289.39元、占比79.23%；设计服务2,364,430,477.83元、占比4.11%；基础设施运营业务4,975,599,463.13元、占比8.64%；机械加工及制造276,698,859.48元、占比0.48%；融资租赁680,192,841.49元、占比1.18%；投资业务2,653,585,518.63元、占比4.61%；数字信息949,396,856.81元、占比1.65%；其他业务59,789,637.44元、占比0.10%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0013"
+                ],
+                "metrics": [
+                  {
+                    "name": "施工业营业收入",
+                    "raw_value": "45,618,057,289.39",
+                    "value": "45618057289.39",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "施工业收入占比",
+                    "raw_value": "79.23",
+                    "value": "79.23",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "设计服务营业收入",
+                    "raw_value": "2,364,430,477.83",
+                    "value": "2364430477.83",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "设计服务收入占比",
+                    "raw_value": "4.11",
+                    "value": "4.11",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "基础设施运营业务营业收入",
+                    "raw_value": "4,975,599,463.13",
+                    "value": "4975599463.13",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "基础设施运营业务收入占比",
+                    "raw_value": "8.64",
+                    "value": "8.64",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "机械加工及制造营业收入",
+                    "raw_value": "276,698,859.48",
+                    "value": "276698859.48",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "机械加工及制造收入占比",
+                    "raw_value": "0.48",
+                    "value": "0.48",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "融资租赁营业收入",
+                    "raw_value": "680,192,841.49",
+                    "value": "680192841.49",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "融资租赁收入占比",
+                    "raw_value": "1.18",
+                    "value": "1.18",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "投资业务营业收入",
+                    "raw_value": "2,653,585,518.63",
+                    "value": "2653585518.63",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "投资业务收入占比",
+                    "raw_value": "4.61",
+                    "value": "4.61",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "数字信息营业收入",
+                    "raw_value": "949,396,856.81",
+                    "value": "949396856.81",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "数字信息收入占比",
+                    "raw_value": "1.65",
+                    "value": "1.65",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "其他业务营业收入",
+                    "raw_value": "59,789,637.44",
+                    "value": "59789637.44",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "其他业务收入占比",
+                    "raw_value": "0.10",
+                    "value": "0.10",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  }
+                ]
+              },
+              {
+                "fact_id": "SM-F04",
+                "text": "2025年公司分行业营业成本为：施工业42,489,244,548.48元、占比85.63%；设计服务1,528,138,929.42元；基础设施运营业务3,696,223,629.49元；机械加工及制造234,225,584.55元；融资租赁0.00元；投资业务816,025,358.91元；数字信息805,852,357.46元；其他业务49,758,813.05元。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0013",
+                  "source-0014"
+                ],
+                "metrics": [
+                  {
+                    "name": "施工业营业成本",
+                    "raw_value": "42,489,244,548.48",
+                    "value": "42489244548.48",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "施工业成本占比",
+                    "raw_value": "85.63",
+                    "value": "85.63",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "设计服务营业成本",
+                    "raw_value": "1,528,138,929.42",
+                    "value": "1528138929.42",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "基础设施运营业务营业成本",
+                    "raw_value": "3,696,223,629.49",
+                    "value": "3696223629.49",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "机械加工及制造营业成本",
+                    "raw_value": "234,225,584.55",
+                    "value": "234225584.55",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "融资租赁营业成本",
+                    "raw_value": "0.00",
+                    "value": "0.00",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "投资业务营业成本",
+                    "raw_value": "816,025,358.91",
+                    "value": "816025358.91",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "数字信息营业成本",
+                    "raw_value": "805,852,357.46",
+                    "value": "805852357.46",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "其他业务营业成本",
+                    "raw_value": "49,758,813.05",
+                    "value": "49758813.05",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "未取得分产品、分地区、分销售模式的完整收入成本表；成本表中融资租赁成本为0.00，未进一步解释；未计算或披露各业务毛利率。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "OI-N01",
+                "text": "报告期内公司持续健全质量、环境、职业健康安全管理体系，满足GB/T19001-2016/ISO9001:2015、GB/T50430-2017、GB/T24001-2016/ISO14001:2015、GB/T45001-2020/ISO45001:2018等标准要求并通过体系审核机构认证；公司及下属子公司成立质量安全、环境管理监督小组，对工程施工过程全面管控、检查和监督，并定期组织内部质量检查和互查。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "OI-N02",
+                "text": "报告期内公司修订《公司安全管理体系》，重点在数字化建设、供应链管理、出租经营场所、消防安全等方面进行结构优化和内容完善；推进“数智施工”平台在项目端全覆盖使用，实现公司内部安全条线“一个平台”的穿透式监管；探索建立供应链一体化安全管理模式，将安全管理要求与文化认同融入供应商合作全过程。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0010"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "OI-N03",
+                "text": "公司稳步推进各类重点工程建设，总体达成各项目节点目标；上海市内上海军工路新建工程主线通车、上海轨交18号线二期通车运营、沪嘉高速-嘉闵高架联络线新建工程通车，上海市外及海外项目也按节点推进或取得竣工证书。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [],
+            "limitations": [
+              "未获取主要原材料采购量、分包成本占比、供应商集中度、设备利用率等投入结构数据。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "CM-N01",
+                "text": "公司工程施工业务市场覆盖上海及全国多地，并在海外新加坡实施项目；轨道交通业务已为南京、杭州、郑州、昆明、武汉、天津、乌鲁木齐、南昌等城市打造当地首条地铁线路；报告期项目分布于上海、长三角、中原、粤港澳大湾区和海外新加坡。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0011"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "CM-N02",
+                "text": "PPP投资模式下，公共政府部门或地方政府通过政府采购形式与中标单位组成的项目签订特许合同，由项目公司负责筹资、建设及经营。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "CM-N03",
+                "text": "盾构制造业务在业务获得阶段通过向目标客户投标的方式确定购买数量，并与客户签订购买合同。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0009"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "CM-N04",
+                "text": "融资租赁业务聚焦江苏、浙江等经济发达省份，重点布局基建业务领域；保理客户范围主要为公司体系内相关基建企业及部分体系外关联企业。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0006"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [],
+            "limitations": [
+              "选定章节未披露具体客户名称、客户集中度、分地区收入及海外收入占比；不能据项目分布推断收入贡献。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "OD-N01",
+                "text": "2025年公司新签各类施工、设计、运营、数字业务订单规模保持增长，施工业务中的道路工程、房产工程和环境工程类同比增幅较大。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "OD-N02",
+                "text": "公司通过科创公司孵化机制成立中城交（上海）科技有限公司和中数途（上海）科技有限公司；数智盾构2.0版在上海13号线103标芳乐路站隧道项目上成功应用；成立上海交通行业数据创新实验室，“排水管道典型缺陷图库”等数据产品在上海数据交易所挂牌。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "OD-F01",
+                "text": "2025年公司累计新签各类施工、设计、运营、数字业务订单总量1030.41亿元，较上年同期增长0.02%；年内中标辉县至鄄城（豫鲁界）高速公路辉县至卫辉段项目64.9亿元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": [
+                  {
+                    "name": "新签各类业务订单总量",
+                    "raw_value": "1030.41",
+                    "value": "1030.41",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "新签各类业务订单总量同比增减",
+                    "raw_value": "0.02",
+                    "value": "0.02",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "本期比上年同期",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度",
+                    "qualifier": "exact"
+                  },
+                  {
+                    "name": "辉县至鄄城（豫鲁界）高速公路辉县至卫辉段项目合同金额",
+                    "raw_value": "64.9",
+                    "value": "64.9",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "qualifier": "exact",
+                    "uncertainty_reason": "具体项目合同金额，非集团整体口径"
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "未获取在手订单余额、分业务订单拆分及订单转化周期。"
+            ]
+          },
+          "material_changes": {
+            "status": "observed",
+            "narrative_facts": [
+              {
+                "fact_id": "MC-N01",
+                "text": "2025年建筑产业面临传统基建增速趋缓、房地产业持续低迷、经营压力上升、行业竞争加剧；公司围绕重大工程、新兴产业、规范管理等工作主线推进经营，报告期企业发展态势稳健向好。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "MC-N02",
+                "text": "报告期内公司以资本为纽带认购外高桥非公开发行股票，推进以隧道为底层资产的公募REITs项目，并成立新加坡新晟国际投资公司和新加坡科思拓运维公司，推动基建全产业链出海。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "MC-N03",
+                "text": "报告期内公司新增重要非主营业务的说明为不适用。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0010"
+                ],
+                "metrics": []
+              }
+            ],
+            "facts": [],
+            "limitations": [
+              "未获取2026年经营计划、订单取消或延期、重大投资项目收益影响等后续信息。"
+            ]
+          }
+        },
+        "company_features": {
+          "status": "observed",
+          "facts": [
+            {
+              "fact_id": "CF-F01",
+              "text": "公司主要资质包括市政公用工程施工总承包特级、公路工程施工总承包特级、建筑工程施工总承包一级、工程设计综合甲级、工程勘察综合类甲级、工程咨询资信综合甲级等。",
+              "subject_scope": "consolidated_group",
+              "period": "报告期末",
+              "evidence_ids": [
+                "source-0005"
+              ],
+              "metrics": []
+            }
+          ],
+          "limitations": [
+            "资质清单为选定章节所列，未覆盖公司全部资质。"
+          ]
+        },
+        "supply_chain": null,
+        "limitations": [
+          "本工作底稿仅基于选定章节，未覆盖整份年报；未读或未选章节不表示报告未披露。",
+          "未将行业分类、分地区、客户供应商明细、会计政策及完整财务报表附注纳入本次提取。"
+        ]
+      },
+      "usage": {
+        "input_tokens": 11755,
+        "output_tokens": 30219,
+        "total_tokens": 41974
+      }
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # 公司画像分阶段验收计划
 
+2026-12-01 [6.GJ常规自动收口评估结束、未通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/result.md)：首次6完整/18基础问13满足5部分，已审173末段实际实例169完整支持（实例诊断非正式唯一对象准确率）。主A将OCT轻资产细节保补充，未以缺字段拒稿。R1通用源层级v9/机制优先v6三owner修复经12直接+12兼容，电影源/主干实效、S出租final和T租金有改善；共享utils/llm/client.py并行变化触发原冻结保护，H/G/T/M未完成核修、不采纳未final候选。本卡44记账尝试/40有效HTTP、1698974已知usage+478280未知预留=2177254保守账本、0恢复/费用unknown，累计原限内，0主写/新公司/生产。旧GF14/20/85%/99.48%不变；本卡执行和有限修复收尾不等于95%/99%或100家放行，后续先解决执行隔离/版本归属，不追加本卡窗口。
+
+2026-12-01 用户授权[6.GJ常规自动主干质量收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-automatic-core-closeout-card.md)。固定六份已见问题报告/18基础条件、2026-11-25原源，同版普通first_read→review_batch不带GI定向问题，A判据已先冻；真实质量尚未测。每公司本卡累计6000秒/100万保守账本/10物理含3恢复（每逻辑1）、高阶1200物理/2450逻辑及Flash600；组12600秒/600万/60物理、并发4，有价每家10元/组60元、无价unknown。只允许卡内一次必要共性修复及受影响保存阶段后继，不重置额度或重抽整组；不新增公司、正式组或生产。旧GF14/20/85%/99.48%与其他失败保持，六家诊断不替代95%/99%及正式18/19门槛；先清后做/必要证据一套后清/隔离Git同卡完成。
+
 2026-12-01 6.GI最后部署核验完成：用户重启后actual三详情/批量200且完整等于交付JSON、3目标gap resolved/active=false、目录99，见[a-http-result](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-http-result.json)。0模型/新任务/重复发布，6.GI4项全部完成；原GF14/20、85%、99.48%及旧正式失败不因在线交付改分，不自动扩量。
 
 2026-12-01 [6.GI定向精读已取得目标内容](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/result.md)：3家公司/4独立子问题均有原文支持，A全查36最终事实/22指标，重复不再展示14，安全增量展示22内容/9指标实例；国海2处真实修订各自终核通过。11物理/298732账本/0恢复/555.225业务秒unknown，原552/504及44原件保护，0额外窗/热修。精确3gap关闭和父内容保持经原reader/query/export/fresh成立，actual仍旧服务父稿，重启后核对尚未完成。此为已见按问题enrich实效，不修改GF14/20/85%/99.48%、旧失败、95%/99%或正式扩量权限。

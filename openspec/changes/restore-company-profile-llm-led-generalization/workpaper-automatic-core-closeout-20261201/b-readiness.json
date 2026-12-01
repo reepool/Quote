@@ -1,0 +1,90 @@
+{
+  "task": "6.GJ",
+  "role": "B",
+  "state": "offline_ready_waiting_A_freeze",
+  "base_head": "d4d3ab5f",
+  "plan_sha256": "b5eef3933803471f49ec1c50767082d9f6ddd61a86db174a2f40451cde38513d",
+  "runtime_sha256": "a0cd97f50fa03b4e16951c986ec567ebbbfdc8322f9f14ec315d9e1b9ada129b",
+  "card_sha256": "c411debc60dcc25e6e35527e834ddf2c669b914281e80b54a9bb5f92690a7230",
+  "source_freeze_sha256": "aa5cd294e61d0b1a6349c65ddc4b23308d09a1042db4cd2c9b846f2c7038296c",
+  "source_references_hashed": 6,
+  "business_source_changes": [],
+  "new_version_created": false,
+  "diagnosis": "No new evidenced P0-P3 application defect identified. Current ordinary v24/v18 contains the GG/GH deep-heading, stage-only repair and local finding-isolation fixes. GI had targeted_reading and is not ordinary-path evidence. Test those actual implemented changes without per-stock hints; do not manufacture v25 or rescore old cohorts.",
+  "source_sha256": {
+    "research/company_profile/workpaper_llm.py": "7dea85d78f1ed716efc762a3cd1337b687e202d31b9e42f7fd6985927672e64b",
+    "research/company_profile/workpaper_sections.py": "6e00325bb6c5bde12944150206aed3c1c7519ef8e2bd23ea199320a8f0af2c5f",
+    "research/company_profile/workpaper_review.py": "e8e3c0d8e2c20cc096c665659b3b33227f2508c142b6bdd3d9c467b9a3e53782",
+    "research/company_profile/workpaper.py": "67bb5224832d3e0dc6d14d96eba9bbeed0d051c3d03eb3e6786d2cae4b841cfd",
+    "tests/unit/test_research/test_company_profile_6gj_automatic_core.py": "d9e16cf7915fec39173999b1b79acb22214ec73ee307e1f1aa42fc18f9aaa330"
+  },
+  "verification": {
+    "environment": "source /home/python/Quote/scripts/quote_dev_env.sh; Quote Python; fresh QuoteBak test root; external DNS/connections denied",
+    "unique_direct_passed": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds_reported": 76.81,
+    "junit_seconds": 76.323,
+    "command": "/home/python/miniconda3/envs/Quote/bin/python -m pytest tests/unit/test_research/test_company_profile_6gj_automatic_core.py openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/b-offline-check.py tests/unit/test_research/test_company_profile_constraint_simplification.py::test_context_binding_does_not_approve_bad_or_unknown_opinions -q --tb=short --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6gj-b-h5Mj8LFi/pytest -o cache_dir=/home/python/Quote/data/QuoteBak/company-profile-6gj-b-h5Mj8LFi/cache --junitxml=/home/python/Quote/data/QuoteBak/company-profile-6gj-b-h5Mj8LFi/tests.xml",
+    "original_TaskService": "first_read ordinary, saved JSON review plan, new service review_batch; nonempty business and earning-role repair; five scripted physical calls; all model payloads lack enrichment targets/A use review/old profile; query/export/fresh equality; original record hashes preserved; repeated plan sends0",
+    "original_TaskService_call_seconds": 55.92,
+    "negative_evidence": "unknown target/no own final never adopted; original Guohai unsolicited six narrative IDs still rejected; eight invalid/stale/unknown finding-binding cases retain unrelated checked business",
+    "adapter_after_source_index_fix": {
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds_reported": 15.03,
+      "junit_seconds": 14.925,
+      "overlap": "all7 overlap initial19, not additive",
+      "command": "/home/python/miniconda3/envs/Quote/bin/python -m pytest openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/b-offline-check.py -q --tb=short --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6gj-b-h5Mj8LFi/adapter-final -o cache_dir=/home/python/Quote/data/QuoteBak/company-profile-6gj-b-h5Mj8LFi/cache --junitxml=/home/python/Quote/data/QuoteBak/company-profile-6gj-b-h5Mj8LFi/adapter-final.xml",
+      "checks": "source freeze sources-list pointer whitelist; six exact typed first_read plans; profile/provider logical2450/physical1200 or600; saved plan roundtrip; changed reference/seventh stock/budget/unauthorized reject before start; original scheduler dispatches6 and second run blocked"
+    },
+    "saved_real_input_comparison": "b-saved-input-check.json; six real source caches/current ordinary navigation, prior GF/GH ordinary packets and GI three targeted packets; zero model construction/sends; all indexed headings supplied, no targeted_reading",
+    "unchanged_hash_reuse": "GH postrun23+116 and A2 source/stage challenges reused where source hashes match; not rerun or newly counted. workpaper.py changed only by the GI gap metadata already reviewed, no GJ application changes.",
+    "AST": "four clean application files and new test parsed",
+    "diff_check": "passed"
+  },
+  "review": {
+    "class": "P0-P3 direct-chain only",
+    "fixed": "new operator assumed references map; adapted actual A sources list using instrument_id/reference_path/reference_sha256 only and revalidated; final card/tests/helper runtime rebound",
+    "new_business_blockers": [],
+    "out_of_scope": "no title/page/stock rules, publication helper, semantic loop, new schema fields or version; excluded dirty core files and shared documents untouched"
+  },
+  "protection": {
+    "research_companies": 99,
+    "research_files": 555,
+    "GF_original_files": 404,
+    "GH_original_files": 98,
+    "GI_original_files": 44,
+    "excluded_dirty_files": 4,
+    "all_hashes_unchanged": true,
+    "main_writes": 0,
+    "old_scores_changed": false
+  },
+  "new_model_calls": 0,
+  "network_tests_by_B": 0,
+  "service_restart": false,
+  "commit_or_push": false,
+  "limitations": [
+    "Controlled replies and old-response replay establish engineering readiness, not improved model semantics or unseen95/99 acceptance.",
+    "Actual run, model quality audit, source semantics and any decision to preserve99/555 or append genuinely useful source-checked content belong to A.",
+    "No whole-group redraw or extra window. Any necessary saved-stage follow-up must stay within this card's original cumulative limits and be frozen separately by A."
+  ],
+  "cleanup": {
+    "root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-b-h5Mj8LFi",
+    "files": 359,
+    "bytes": 1578842,
+    "state": "removed_after_necessary_results_persisted; no_open_handles; absence_verified",
+    "sources_and_caches": "preserved",
+    "old_GI_private_roots": "absent at development start",
+    "A_parallel_roots": "untouched"
+  },
+  "efficiency": {
+    "active_development_minutes": "approximately25; no separate exact timer",
+    "handoff_waiting": "none; A source preparation overlapped",
+    "new_real_attempts": 0,
+    "duplicate_root_recurrence": "none; seven adapter tests rerun only after real A index contract adaptation"
+  }
+}

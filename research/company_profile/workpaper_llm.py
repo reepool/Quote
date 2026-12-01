@@ -32,6 +32,8 @@ from .workpaper_sections import (
 WORKPAPER_PROMPT_VERSION = "company_profile_workpaper.2026-11-28.subject-relationships.v22"
 SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-11-15.company-features.v4"
 STAGE_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-mechanisms.v5"
+EARNING_FIRST_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-first.v6"
+NESTED_NUMBERING_PREPROCESSING_VERSION = "toc_sections_native_layout.v9.nested-parenthetical-items"
 SECTION_GUIDE = (
     {"questions": "做什么、产品/服务用途、怎么经营", "sources": "公司业务/经营模式；公司经营讨论/经营综述/业务回顾的实质子节，优先于纯行业背景和泛化核心竞争力", "priority": "primary"},
     {"questions": "怎么赚钱、公司收入与主要业务权重", "sources": "公司经营综述的收入总额；主营业务分析/收入和成本分析/利润表分析/财务情况分析中的营业收入或收入构成子节；结合各业务板块经营情况", "priority": "primary"},
@@ -46,6 +48,22 @@ STAGE_SECTION_GUIDE = (
     {"questions": "公司期间规模及主要业务权重", "sources": "公司综述、主要收入构成/分部对外收入；次要子公司资产/利润、排名明细后置", "priority": "primary"},
     *SECTION_GUIDE[2:4], *SECTION_GUIDE[5:],
 )
+EARNING_FIRST_SECTION_GUIDE = (
+    {"questions": "各实质主要业务由谁承担什么角色、以什么经济对价取得收入或收益", "sources": "业务/经营模式的收费或收益说明；短的收入具体方法、分部业务定义及必要的报告内主体/角色释义。优先于逐板块经营业绩、同比和毛利数字；具体会计确认条件只是支持，不能代替怎么赚钱", "priority": "primary"},
+    STAGE_SECTION_GUIDE[0],
+    *STAGE_SECTION_GUIDE[2:],
+)
+EARNING_FIRST_INSTRUCTIONS = """Prioritize the economic explanation of each material business:
+what the report-local actor actually does and what consideration or earnings it receives.
+Mode names, revenue amounts and accounting recognition conditions alone do not explain
+how it earns. Preserve explicit earning mechanisms already in the supplied source before
+allocating output to business performance, growth, margins or secondary table figures.
+Useful figures and autonomous company features may remain; optional gaps need not be filled.
+Read report-local actor definitions when needed; never infer roles or earnings from names.
+In source review compare these substantive explanations with the supplied source and use
+the existing omission finding for a real material gap; do not invent unread content or
+request another stage. This priority does not relax source, subject, period or own-final checks.
+"""
 WORKPAPER_READING_STRATEGY = "chapter_workpaper_v1"
 AUTO_FORMAT_RECOVERY = "local_shape_before_retry.v3"
 ENRICHMENT_UNREAD_RECOVERY = "empty_non_target_unread_status.v1"
@@ -446,13 +464,17 @@ def run_workpaper(
     prompt_version = source_identity.get("prompt_version")
     stage_bound = role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY and prompt_version == WORKPAPER_STAGE_PROMPT_VERSION
     validation_context = workpaper_validation_context(prompt_version)
-    new_guide = processing_identity.get("section_guide_version") == STAGE_SECTION_GUIDE_VERSION
+    guide_version = processing_identity.get("section_guide_version")
+    earning_first = guide_version == EARNING_FIRST_SECTION_GUIDE_VERSION
+    new_guide = guide_version in {STAGE_SECTION_GUIDE_VERSION, EARNING_FIRST_SECTION_GUIDE_VERSION}
     preprocessing = source_identity.get("preprocessing_version")
-    note_markers = preprocessing == "toc_sections_native_layout.v8.structured-note-markers"
+    nested_numbering = preprocessing == NESTED_NUMBERING_PREPROCESSING_VERSION
+    note_markers = nested_numbering or preprocessing == "toc_sections_native_layout.v8.structured-note-markers"
     ordered_remap = note_markers or preprocessing == "toc_sections_native_layout.v7.ordered-section-remap"
     local_sections = ordered_remap or preprocessing == "toc_sections_native_layout.v6.footer-safe-local-sections"
     new_preprocessing = local_sections or preprocessing == "toc_sections_native_layout.v5.plain-headings-local-layout"
-    index = index_sections(pages, legacy_numbered_only=not new_preprocessing, exclude_footer_labels=local_sections)
+    index = index_sections(pages, legacy_numbered_only=not new_preprocessing, exclude_footer_labels=local_sections,
+        nested_parenthetical_items=nested_numbering)
     selection_id = f"{work_id}:workpaper:sections"
     extraction_id = f"{work_id}:workpaper:extract"
     path_ids = {section.section_path: section.section_id for section in index}
@@ -521,11 +543,13 @@ def run_workpaper(
                     for section in index if new_guide or section.level <= 3
                 ],
                 "max_selected_characters": limit,
-                "section_guide_version": STAGE_SECTION_GUIDE_VERSION if new_guide else SECTION_GUIDE_VERSION,
-                "reading_questions": STAGE_SECTION_GUIDE if new_guide else SECTION_GUIDE,
+                "section_guide_version": guide_version if new_guide else SECTION_GUIDE_VERSION,
+                "reading_questions": EARNING_FIRST_SECTION_GUIDE if earning_first else STAGE_SECTION_GUIDE if new_guide else SECTION_GUIDE,
                 **reading_targets,
             },
-            instructions=(STAGE_SELECTION_INSTRUCTIONS if new_guide else SELECTION_INSTRUCTIONS) + ("\nFor this supplemental reading, select complete report-local subsections answering targeted_reading only; do not repeat a whole-company first read." if enrichment else ""), response_model=SectionSelection,
+            instructions=(STAGE_SELECTION_INSTRUCTIONS if new_guide else SELECTION_INSTRUCTIONS)
+                + ("\n" + EARNING_FIRST_INSTRUCTIONS + "\nSelect compact earning/segment definitions as primary sources when useful, including report-local actor definitions. An oversized financial-report chapter is not a reason to defer all readable children; do not expand to every note." if earning_first else "")
+                + ("\nFor this supplemental reading, select complete report-local subsections answering targeted_reading only; do not repeat a whole-company first read." if enrichment else ""), response_model=SectionSelection,
             max_output_tokens=2500, timeout_seconds=timeout,
         )
     selection = SectionSelection.model_validate(selected)
@@ -605,6 +629,7 @@ def run_workpaper(
                 + ("\n" + WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS if role_policy is not None else "")
                 + ("\n" + WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS if role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY) else "")
                 + ("\n" + WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else ""))
+                + ("\n" + EARNING_FIRST_INSTRUCTIONS if earning_first else "")
                 + ("\nThis is a supplemental reading: answer only targeted_reading questions from these original sections. Do not regenerate unrelated profile content. Keep required element keys; non-target elements have no facts and an explicit not-read-for-this-task limitation. Retain any remaining uncertainty; an answer does not establish exhaustive coverage." if enrichment else ""),
                 response_model=WorkpaperDraftResponse,
                 max_output_tokens=int(processing_identity.get("workpaper_max_output_tokens", 12_000)),

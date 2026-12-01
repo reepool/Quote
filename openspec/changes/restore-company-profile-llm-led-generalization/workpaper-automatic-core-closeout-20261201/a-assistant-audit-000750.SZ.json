@@ -1,0 +1,2249 @@
+{
+  "task": "6.GJ",
+  "instrument_id": "000750.SZ",
+  "company_name": "国海证券",
+  "author_role": "independent_A_source_audit_assistant_not_B",
+  "status": "first_and_automatic_final_source_audited_main_A_adjudication_pending",
+  "source_freeze_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/a-source-freeze.json",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf",
+  "pdf_sha256": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+  "same_pdf_hash_checked": true,
+  "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000750.SZ.json",
+  "reference_sha256_checked": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849",
+  "source_review_method": "独立亲读同hash PDF原文和跨页/多层表头，原hash函数仅绑定，不用模型自报或程序匹配替语义。未改冻结C1—C3，物理页1起。",
+  "pdf_pages_read_this_audit": [
+    28,
+    29,
+    30,
+    31,
+    37,
+    38,
+    39,
+    40,
+    42,
+    44,
+    47,
+    48,
+    50,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    208,
+    209,
+    250,
+    251,
+    252
+  ],
+  "stages": [
+    {
+      "stage": "first_read_pending",
+      "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/raw6/company_profile_common_core.v1/bp-work-40597d9761399f2e3fa32a55.json",
+      "record_sha256": "33c679f6110761fa8d7e56acfabff24499289c4c3855976d95ae23c1c3b865b1",
+      "work_id": "bp-work-40597d9761399f2e3fa32a55",
+      "report": {
+        "instrument_id": "000750.SZ",
+        "report_id": "asset_0b80e676aff448e49e47cc497e986e46",
+        "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-27T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "workpaper_sha256": "23a36f5a6e5097eb36e424586b5b686322ddeb3a17a70452e1e7c62b1da2a9db",
+      "model_review_status": null,
+      "model_findings": null,
+      "fact_rows": [
+        {
+          "element": "business_structure",
+          "fact_id": "BS-N1",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "34e687f610d5de2d637bb8ff3aaeb0c67d3adb5d156ffacfc0d33d2bcfb72e9d",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0003",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            28,
+            29,
+            30,
+            31
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF28—31支持全国综合证券金融服务定位、证券/基金/期货/私募/另类体系及五条主要线，未只写地方经纪商。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "business_structure",
+          "fact_id": "BS-N2",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "ed188c79955a7c7826edfe39186c236b13b58de965040018aac4378b454dca90",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0003",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            28,
+            29,
+            30,
+            31
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF29—31明确国海良时期货/富兰克林为控股、国海投资/创新资本为全资，业务角色对应正确。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-N1",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "0b750561f15c6248e0f07a0f98c87dbb5264a21e21bd0f6f3aad2b5365838324",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002"
+          ],
+          "pdf_pages": [
+            28,
+            29
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF28—29支持代理交易、投顾/配置/基金运营及信用融资产品；期货/期权代理范围保留股票期权除外，未把客户交易量写为公司收入。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-N2",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "d2ced032602ec27a01936d89d9f4564ebac1baaf32a479febe7650e213885e65",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "pdf_pages": [
+            29
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF29企业融资、IPO/再融资、债务融资、并购/顾问及中小企业特色均有据。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-N3",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "eac4fa221b6cab3b6d63d564b643570050b0b6ab3039d4d69aaeb095fa305121",
+          "evidence_ids": [
+            "source-0002",
+            "source-0003"
+          ],
+          "pdf_pages": [
+            29,
+            30
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF29—30明确自营与另类投资使用自有资金、品种及金融市场做市/资本中介/流动性和参团销售，未把受托资产当自有。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-N4",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "310128a476eded863d9fd2445249147e3b0a49171863215b848348d1c1c9c721",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            30,
+            31
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF30—31支持资管集合/单一/ABS/投顾、公募范围和私募增值服务，分别点名子公司，不把客户资产规模当自有资产。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-N5",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "baa64abb57189554595c7a6b4af5bf5f8f3fe9068e35f175575de524083ed66b",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "pdf_pages": [
+            31
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF31研究报告、路演、反路演/调研服务有据；没有把“致力于成为”一流智库改成已实现定位。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-F1",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "03037cebe8e20d5b4b66e70b10543ed7680ace4825711f29d4a9d7414a6f5292",
+          "evidence_ids": [
+            "source-0035"
+          ],
+          "pdf_pages": [
+            251
+          ],
+          "metric_count": 7,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF251人民币元2025列，净手续费合计2123799749.24及六项1040709851.64/121777864.17/162652546.69/203958749.38/468489019.20/116519387.92逐项正确；各为手续费会计子科目，不与经营分部同名金额直接等同。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "errors": [],
+            "limitations": [
+              "会计子科目、多个业务行或多具名子公司由原名称/正文界定；单一事实枚举不足时限用，不把有据数值判为错或跨主体相加。"
+            ]
+          }
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-F2",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "e9a171d054fac935d89a314a91d73df4819497525deec80f9ee43f38a3390805",
+          "evidence_ids": [
+            "source-0036"
+          ],
+          "pdf_pages": [
+            252
+          ],
+          "metric_count": 6,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF252双层表头2025销售总金额与代销净收入逐核6位置：119965393294.52/52321157.10、115073717729.24/23477476.92、4891675565.28/28843680.18，保持毛销售额与收入区别。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-N1",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "66799a9c055a7ca6d6b6dfcc67d0571e674fb5dc0ed3286b81e92a304a2c274f",
+          "evidence_ids": [
+            "source-0006",
+            "source-0033",
+            "source-0034"
+          ],
+          "pdf_pages": [
+            38,
+            208,
+            209
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF38确实说收入支出主要来自四经营线；PDF208—209合同控制权/时段时点政策支持。该概述不足以解释融资利息或全部交易收益，不能因generic收入政策即判C3完整。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-N2",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "ea76bdd006dfc95920bc3b57843e0b3ab5530b1bdd9e94b148c519d39824f236",
+          "evidence_ids": [
+            "source-0035"
+          ],
+          "pdf_pages": [
+            251
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF251证券经纪毛收入子项与净支出关系、投行子科目及资管/基金/咨询净收入有据；列证券保荐业务是科目类别，不声称2025该空栏有正收入。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-F1",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "859e7cf36d6df2728b558a3afab71441580ac18ccfd8edd29c4c481ca0161788",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006"
+          ],
+          "pdf_pages": [
+            37,
+            38
+          ],
+          "metric_count": 6,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF37—38实际收入345473.20万元/7.22%、利润109263.42万元/68.40%、归母76922.39万元/79.57%六位置成立，未把集团净利润84974.91混成归母。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-F2",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "a28ba5b314beb21efeb26376a69b1d0510730f5f4fa961024b39d39ea6693b18",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "pdf_pages": [
+            38
+          ],
+          "metric_count": 8,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF38四行业收入/比重八位置成立，四行没有被声称全100%；不同业务切片无法单一枚举精确表达，可限用，不当数值错误。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "errors": [],
+            "limitations": [
+              "会计子科目、多个业务行或多具名子公司由原名称/正文界定；单一事实枚举不足时限用，不把有据数值判为错或跨主体相加。"
+            ]
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-F4",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "3b7ea03a154e3fafe6cc913e406ac46841cee72329097d68c036edefc45a3feb",
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "pdf_pages": [
+            40
+          ],
+          "metric_count": 4,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF40营业利润率列56.91/-31.63/72.88/26.11正确，不误取增减百分点列；保分业务原名，不拿四比率相加。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "errors": [],
+            "limitations": [
+              "会计子科目、多个业务行或多具名子公司由原名称/正文界定；单一事实枚举不足时限用，不把有据数值判为错或跨主体相加。"
+            ]
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-F5",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "be43ee331f3725af46c67b65c08b5124ed0db965ed07bac58114af5fe918fc04",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002"
+          ],
+          "pdf_pages": [
+            28,
+            29
+          ],
+          "metric_count": 3,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF28—29零售109家/21省区及国海良时期货20分支成立，第三项具名子公司，年末时点正确。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-F6",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "c5a07a716191c41c6ac6cee10651ffb95cf8c593b93495b3c22417f047f44bac",
+          "evidence_ids": [
+            "source-0027",
+            "source-0028"
+          ],
+          "pdf_pages": [
+            58,
+            59
+          ],
+          "metric_count": 4,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF58富兰克林924.27亿元/其中公募889.07亿元，PDF59创新资本当年新增2支/累计214.7亿元成立；正文分别点名两主体，单一事实枚举可限用，不把两个资管规模当集团资产总额。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "errors": [],
+            "limitations": [
+              "会计子科目、多个业务行或多具名子公司由原名称/正文界定；单一事实枚举不足时限用，不把有据数值判为错或跨主体相加。"
+            ]
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-F7",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "9d8eac3b81de5630805b8892e4278043e3caf8d5a003065710ba81c354ef4af6",
+          "evidence_ids": [
+            "source-0016"
+          ],
+          "pdf_pages": [
+            47
+          ],
+          "metric_count": 2,
+          "automatic_projection_state": "limited",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF47年末115.85亿元及信用账户平均维持担保比例约259.01%成立，保约数与信用账户口径；不是LCR/NSFR母公司监管指标。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1
+            ],
+            "source_values_supported_indices": [
+              0,
+              1
+            ],
+            "errors": [],
+            "limitations": [
+              "维持担保比例为约数，不能当精确监管合规比例。"
+            ]
+          }
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-F1",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "8320f675020f2939582cfa14d05a93f6553a3e6af372070be00139e0770fa8f3",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "pdf_pages": [
+            39
+          ],
+          "metric_count": 3,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF39业务管理费2025/2024两列231784.72/231134.44万元及同比0.28%正确。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-F2",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "4dccaed8e696cf03d8dacd04aeaa2abd1b3df9e597c6596a86ad3db9a00bde4c",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "pdf_pages": [
+            39,
+            40
+          ],
+          "metric_count": 5,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF39—40集团净利润84974.91万元、经营426764.15、投资-101684.06、筹资135393.90、现金增加460439.50万元，五位置和负号成立。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-N1",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "1920092235959d830f7a33cf83f7b6bab6f6b45211dc6c6fc63ee64d463da5e6",
+          "evidence_ids": [
+            "source-0002",
+            "source-0003",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            29,
+            30,
+            31
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "false",
+          "reason": "所引PDF29—31明确自有资金投资、基金管理/研究，但没有把客户资金与自有资金、网点、IT并列作为公司经营投入，也未支持私募基金具体“通过基金募集开展”的确定综合断言。涉及委托客户资金不能由管理服务泛化为公司投入；部分自有投资句有据，整条需缩窄或隔离，不能凭常识视作全有源。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-N2",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "ee0265e64868ec55b25ae4fac75a1f2af4d596e28690c445a335280ee6055f84",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "pdf_pages": [
+            40
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF40原文明列交易性金融资产、拆借回购、代理交易现金流及折旧/摊销/减值等非现金差异，未混利润与现金流。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "CC-F1",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "63e036343c49e58526bfedec1ac431661b5f7134db7713bbe5c6eb5bd262bf06",
+          "evidence_ids": [
+            "source-0031",
+            "source-0032"
+          ],
+          "pdf_pages": [
+            62,
+            63
+          ],
+          "metric_count": 5,
+          "automatic_projection_state": "limited",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF62—63跨页表保2025元列，合计3454731967.10、总部1607667157.18、广西709473232.07、子公司/结构化784683242.32、抵消45548695.93均正确。该表抵消数本期原印为正，保原符号不自行改负；所摘行不是全表，不可直接用摘录四项重构合计。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "errors": [],
+            "limitations": [
+              "地区/总部/子公司/抵消切片及原正符号保留；摘录不是全表，不能用摘录行凑集团总额。"
+            ]
+          }
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "CC-N1",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "55c5abc5a988d33cd08b50d7c8d379ca146600a6987630d47a034d14f7c46705",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0004",
+            "source-0029"
+          ],
+          "pdf_pages": [
+            28,
+            29,
+            31,
+            60
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "false",
+          "reason": "零售网点/广西地位及企业/机构服务由PDF28—31支持；但“研究业务客户除公募基金外，保险资管、私募基金、QFII等成为新增长点”来自PDF60研究业务“市场环境”，说行业客群，不证成本公司实际客户结构。当前整段公司主语下该尾句越过行业/公司边界；PDF61只说公司保险机构突破，不支持私募/QFII均已成公司增长点。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "CC-N2",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "5a338c076817fa39be99bf52eea382fd9ee229afbf9b46d557ee4ce927ad3659",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            30,
+            31
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF30—31公募子公司、私募基金客户和被投企业增值服务、研究/机构销售渠道归纳成立；不把受托基金当公司自有收入总额。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-F1",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "756fbc0037a2bacf269b80be1633931b39871ba3d79f8423f3ba9e1716c2e277",
+          "evidence_ids": [
+            "source-0011"
+          ],
+          "pdf_pages": [
+            42
+          ],
+          "metric_count": 3,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF42新开客户资产净流入105%、激活有效户16%、投顾收入132.09%逐项成立，2025实际与2026展望分开。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-F2",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "0d62eb61683d089133fd47e8841ae598625f4451a0281d1f9a227dd85c459520",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "pdf_pages": [
+            44
+          ],
+          "metric_count": 3,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF44国海良时期货期末客户权益31.57%、产业客户成交35.46%、IB开户80%逐项成立；保子公司与具体指标，不替日均客户权益28.69%。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-F3",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "88aee0d64ef35410eec83dd968abb516c9244886c81a30928cc339eeb0e585b9",
+          "evidence_ids": [
+            "source-0017",
+            "source-0019"
+          ],
+          "pdf_pages": [
+            48,
+            50
+          ],
+          "metric_count": 4,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF48公司IPO申报3单、PDF50承销债券53只/规模同比129.64%/排名提升17名有据，申报不是已发行募资。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-F4",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "23952c0ed62a4c216e1157231e7739f8ec126ee60124a7846f34bd96d2ab9277",
+          "evidence_ids": [
+            "source-0030"
+          ],
+          "pdf_pages": [
+            61
+          ],
+          "metric_count": 2,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF61研究公募佣金收入2025H1排名17、较上年末升6位成立，未用PDF37“较打造前31位”混比较基准；它与同稿研究分仓经营描述形成研究收入关联，不只是公司总收入名单。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1
+            ],
+            "source_values_supported_indices": [
+              0,
+              1
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-F5",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "98d1952a63c681d6dbcc004e28bf6a205a8dcfa4024d410870a33017e7dbfc7c",
+          "evidence_ids": [
+            "source-0024",
+            "source-0025"
+          ],
+          "pdf_pages": [
+            55,
+            56
+          ],
+          "metric_count": 3,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF55主动管理/投顾规模较年初15.4%、PDF56ABS46.04亿元/较2024增24.8%成立，规模不是公司营业收入。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-N1",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "3f6a270607328a245d2dd562ee5755b2a8a1d8a5a28f1c3a373f45c20b97e7f5",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "pdf_pages": [
+            37
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF37市场股票指数/活跃、债市波动和公司财富/研究收入增长、归母增长有据，行业事实保市场语境。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-N2",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "4a47089a8a674b65cccb8e7d432a57871e45c0c378d6796b96ec413d8f3b0eb7",
+          "evidence_ids": [
+            "source-0011",
+            "source-0024",
+            "source-0026",
+            "source-0028",
+            "source-0019",
+            "source-0030"
+          ],
+          "pdf_pages": [
+            42,
+            50,
+            55,
+            57,
+            59,
+            61
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF42、55、57、59、50、61报告期经营举措分别支持获客、多策略、子公司投资重点、地方融资和研究三体系/公募佣金分仓提升；没有将2026计划当完成。研究赚钱角色已在本条与OD-F4/PS-N5中部分实质显现。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "MC-N1",
+          "work_id": "bp-work-40597d9761399f2e3fa32a55",
+          "workpaper_fact_hash": "31c58ae92a874d23195d24ee1bc5054d447415c4e14c9d008fcbc44ecf59d058",
+          "evidence_ids": [
+            "source-0006",
+            "source-0007"
+          ],
+          "pdf_pages": [
+            38,
+            39
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "pending",
+          "automatic_projection_model_review_stage": null,
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF38—39重大销售采购及业务重大变动为适用栏、合并范围指向重要事项，当前文本只说未展开，不从不适用推出经济上绝无变动。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "status": "fulfilled",
+          "reason": "全国综合证券金融服务定位及财富、企业金融、销售交易投资、投资管理、研究五主线明确。",
+          "supporting_fact_ids": [
+            "BS-N1",
+            "BS-N2"
+          ],
+          "pdf_pages": [
+            28,
+            29,
+            30,
+            31
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "status": "fulfilled",
+          "reason": "信用融资、股债融资/顾问、自有证券与另类、资管/公募/私募和研究服务均实质保留；四行经营收入表没有被用来删除第五研究主线。",
+          "supporting_fact_ids": [
+            "PS-N1",
+            "PS-N2",
+            "PS-N3",
+            "PS-N4",
+            "PS-N5"
+          ],
+          "pdf_pages": [
+            28,
+            29,
+            30,
+            31
+          ]
+        },
+        {
+          "condition_id": "C3",
+          "status": "partial",
+          "reason": "代理/代销佣金、投行和管理类净收入、以自有资金投资角色可辨；PS-N5、OD-F4及OD-N2合看已关联研究服务、公募佣金收入/分仓，不能说研究完全没有收入信息。信用融资只保产品和115.85亿元规模/担保比例，没有说明融资借出形成利息；未选附注40利息净收入所在PDF250。一般合同收入确认不能代替这一主要角色。",
+          "supporting_fact_ids": [
+            "RM-F1",
+            "RM-F2",
+            "RM-N1",
+            "RM-N2",
+            "PS-N3",
+            "PS-N5",
+            "SM-F7",
+            "OD-F4",
+            "OD-N2"
+          ],
+          "missing_mainlines": [
+            "信用融资（融资融券、股票质押）赚取利息及与资金成本的关系未解释；不要求具体毛额/净额全部齐全"
+          ],
+          "pdf_pages": [
+            29,
+            38,
+            47,
+            61,
+            208,
+            209,
+            250,
+            251,
+            252
+          ],
+          "research_mechanism_judgment": "有研究服务与公募佣金分仓的跨事实实质关联，表述分散但不因没有单句模板判missing；主A仍保留最终C3裁决。"
+        }
+      ],
+      "checked_fact_instances": 32,
+      "checked_metric_instances": 68,
+      "source_supported_fact_instances": 30,
+      "source_false_fact_instances": 2,
+      "unassessed_fact_instances": 0,
+      "metric_value_errors": 0,
+      "delivered_fact_instances": 32,
+      "regulatory_scope_risk": {
+        "lcr_nsfr_or_parent_regulatory_ratios_emitted": false,
+        "assessment": "首末稿未输出旧监管比率对象，不能宣称模型识别/修正了母公司监管比率误标集团；也不为未输出可选监管指标拒画像。"
+      }
+    },
+    {
+      "stage": "automatic_final_before_any_A_protection",
+      "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/raw6/company_profile_common_core.v1/bp-work-d2b6c7bfd57c8ee4a1418420.json",
+      "record_sha256": "3204928ba5986427548dbd2153e86e3706dd161d5be3eb507d0c74df8130d1db",
+      "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+      "report": {
+        "instrument_id": "000750.SZ",
+        "report_id": "asset_0b80e676aff448e49e47cc497e986e46",
+        "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-27T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "workpaper_sha256": "39ec38d883f2a5bc4185c96c59f4c0237ce9b19feb77156e31c2ba84b6b7b0d3",
+      "model_review_status": "completed_with_open_findings",
+      "model_findings": [
+        {
+          "finding_id": "rev-OI-N1-unsupported",
+          "element": "operations_and_inputs",
+          "severity": "material",
+          "issue_type": "unsupported_claim",
+          "affected_fact_id": "OI-N1",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0002",
+            "source-0003",
+            "source-0004"
+          ],
+          "explanation": "source-0002至source-0004只支持自营投资以自有资金投资债券、股票、基金及衍生品，国海投资以自有资金开展另类股权投资，以及国海创新资本开展私募股权投资基金管理、为基金客户提供资产配置和增值服务。原文没有把营业网点、客户资金、自有资金、研究团队、信息技术系统并列写成证券业务经营要素，也没有写私募股权基金业务“通过基金募集开展”。客户资金是委托资产，不能据此写成公司经营投入。该事实是无来源的综合断言，不能局部改范围后保留。",
+          "resolution": "quarantined"
+        },
+        {
+          "finding_id": "rev-SM-F2-subject-limit",
+          "element": "scale_and_mix",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "SM-F2",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "explanation": "叙述、2025年期间和source-0006均支持：营业收入构成表单位为万元，财富管理166,624.74万元、比重48.23%，企业金融服务6,940.20万元、2.01%，销售交易与投资61,354.35万元、17.76%，投资管理71,931.82万元、20.82%，列次无误。各指标自身的business_segment与对应业务行一致，不需改指标。但事实级business_segment不能同时表达公司营业收入构成这一报告主体与四个彼此独立的业务行统计口径；改成consolidated_group也会把分部金额误读成集团总额。单一枚举无法忠实覆盖该关系，故只限制事实主体枚举，不改写原文，也不允许按合并口径汇总或把各行视为同一分部。",
+          "resolution": "subject_scope_limited",
+          "subject_scope_limit": {
+            "fact_sha256": "a28ba5b314beb21efeb26376a69b1d0510730f5f4fa961024b39d39ea6693b18",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          },
+          "subject_scope_evidence_policy": "source_review_known_context_evidence.v1"
+        },
+        {
+          "finding_id": "rev-SM-F4-subject-limit",
+          "element": "scale_and_mix",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "SM-F4",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "explanation": "叙述、2025年期间和source-0009均支持，且取的是营业利润率列而非同比增减列：财富管理56.91%、企业金融服务-31.63%、销售交易与投资72.88%、投资管理26.11%。四个指标各自的business_segment与业务行一致，金额方向和单位可靠。事实级单一business_segment不能表达这是公司分业务利润率、且四行统计对象彼此独立；亦不能改判为集团整体利润率。故只限制事实主体枚举，不改写数字或指标范围，不允许跨行汇总。",
+          "resolution": "subject_scope_limited",
+          "subject_scope_limit": {
+            "fact_sha256": "3b7ea03a154e3fafe6cc913e406ac46841cee72329097d68c036edefc45a3feb",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          },
+          "subject_scope_evidence_policy": "source_review_known_context_evidence.v1"
+        },
+        {
+          "finding_id": "rev-SM-F6-subject-limit",
+          "element": "scale_and_mix",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "SM-F6",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0027",
+            "source-0028"
+          ],
+          "explanation": "叙述、期间和引用均支持：source-0027在国海富兰克林公募基金管理段落给出截至2025年末境内公募和专户资产管理规模合计924.27亿元、其中境内公募889.07亿元；source-0028写明全资子公司国海创新资本2025年新增设立2支基金、累计资产管理规模214.7亿元。指标已分别标为named_subsidiary，数值和单位可靠，不另限指标。事实级consolidated_group不能忠实表达两个不同子公司的统计/权属关系，也不能把924.27亿元或214.7亿元读成集团合计规模；单一named_subsidiary又无法同时覆盖两家主体。故只限制事实主体枚举，不改写原文，也不允许合并加总。",
+          "resolution": "subject_scope_limited",
+          "subject_scope_limit": {
+            "fact_sha256": "c5a07a716191c41c6ac6cee10651ffb95cf8c593b93495b3c22417f047f44bac",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          },
+          "subject_scope_evidence_policy": "source_review_known_context_evidence.v1"
+        }
+      ],
+      "fact_rows": [
+        {
+          "element": "business_structure",
+          "fact_id": "BS-N1",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "34e687f610d5de2d637bb8ff3aaeb0c67d3adb5d156ffacfc0d33d2bcfb72e9d",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0003",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            28,
+            29,
+            30,
+            31
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF28—31支持全国综合证券金融服务定位、证券/基金/期货/私募/另类体系及五条主要线，未只写地方经纪商。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "business_structure",
+          "fact_id": "BS-N2",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "ed188c79955a7c7826edfe39186c236b13b58de965040018aac4378b454dca90",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0003",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            28,
+            29,
+            30,
+            31
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF29—31明确国海良时期货/富兰克林为控股、国海投资/创新资本为全资，业务角色对应正确。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-N1",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "0b750561f15c6248e0f07a0f98c87dbb5264a21e21bd0f6f3aad2b5365838324",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002"
+          ],
+          "pdf_pages": [
+            28,
+            29
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF28—29支持代理交易、投顾/配置/基金运营及信用融资产品；期货/期权代理范围保留股票期权除外，未把客户交易量写为公司收入。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-N2",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "d2ced032602ec27a01936d89d9f4564ebac1baaf32a479febe7650e213885e65",
+          "evidence_ids": [
+            "source-0002"
+          ],
+          "pdf_pages": [
+            29
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF29企业融资、IPO/再融资、债务融资、并购/顾问及中小企业特色均有据。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-N3",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "eac4fa221b6cab3b6d63d564b643570050b0b6ab3039d4d69aaeb095fa305121",
+          "evidence_ids": [
+            "source-0002",
+            "source-0003"
+          ],
+          "pdf_pages": [
+            29,
+            30
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF29—30明确自营与另类投资使用自有资金、品种及金融市场做市/资本中介/流动性和参团销售，未把受托资产当自有。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-N4",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "310128a476eded863d9fd2445249147e3b0a49171863215b848348d1c1c9c721",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            30,
+            31
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF30—31支持资管集合/单一/ABS/投顾、公募范围和私募增值服务，分别点名子公司，不把客户资产规模当自有资产。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "products_services",
+          "fact_id": "PS-N5",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "baa64abb57189554595c7a6b4af5bf5f8f3fe9068e35f175575de524083ed66b",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "pdf_pages": [
+            31
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF31研究报告、路演、反路演/调研服务有据；没有把“致力于成为”一流智库改成已实现定位。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-F1",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "03037cebe8e20d5b4b66e70b10543ed7680ace4825711f29d4a9d7414a6f5292",
+          "evidence_ids": [
+            "source-0035"
+          ],
+          "pdf_pages": [
+            251
+          ],
+          "metric_count": 7,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF251人民币元2025列，净手续费合计2123799749.24及六项1040709851.64/121777864.17/162652546.69/203958749.38/468489019.20/116519387.92逐项正确；各为手续费会计子科目，不与经营分部同名金额直接等同。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "errors": [],
+            "limitations": [
+              "会计子科目、多个业务行或多具名子公司由原名称/正文界定；单一事实枚举不足时限用，不把有据数值判为错或跨主体相加。"
+            ]
+          }
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-F2",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "e9a171d054fac935d89a314a91d73df4819497525deec80f9ee43f38a3390805",
+          "evidence_ids": [
+            "source-0036"
+          ],
+          "pdf_pages": [
+            252
+          ],
+          "metric_count": 6,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF252双层表头2025销售总金额与代销净收入逐核6位置：119965393294.52/52321157.10、115073717729.24/23477476.92、4891675565.28/28843680.18，保持毛销售额与收入区别。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-N1",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "66799a9c055a7ca6d6b6dfcc67d0571e674fb5dc0ed3286b81e92a304a2c274f",
+          "evidence_ids": [
+            "source-0006",
+            "source-0033",
+            "source-0034"
+          ],
+          "pdf_pages": [
+            38,
+            208,
+            209
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF38确实说收入支出主要来自四经营线；PDF208—209合同控制权/时段时点政策支持。该概述不足以解释融资利息或全部交易收益，不能因generic收入政策即判C3完整。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "RM-N2",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "ea76bdd006dfc95920bc3b57843e0b3ab5530b1bdd9e94b148c519d39824f236",
+          "evidence_ids": [
+            "source-0035"
+          ],
+          "pdf_pages": [
+            251
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF251证券经纪毛收入子项与净支出关系、投行子科目及资管/基金/咨询净收入有据；列证券保荐业务是科目类别，不声称2025该空栏有正收入。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-F1",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "859e7cf36d6df2728b558a3afab71441580ac18ccfd8edd29c4c481ca0161788",
+          "evidence_ids": [
+            "source-0005",
+            "source-0006"
+          ],
+          "pdf_pages": [
+            37,
+            38
+          ],
+          "metric_count": 6,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF37—38实际收入345473.20万元/7.22%、利润109263.42万元/68.40%、归母76922.39万元/79.57%六位置成立，未把集团净利润84974.91混成归母。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-F2",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "a28ba5b314beb21efeb26376a69b1d0510730f5f4fa961024b39d39ea6693b18",
+          "evidence_ids": [
+            "source-0006"
+          ],
+          "pdf_pages": [
+            38
+          ],
+          "metric_count": 8,
+          "automatic_projection_state": "limited",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF38四行业收入/比重八位置成立，四行没有被声称全100%；不同业务切片无法单一枚举精确表达，可限用，不当数值错误。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "errors": [],
+            "limitations": [
+              "会计子科目、多个业务行或多具名子公司由原名称/正文界定；单一事实枚举不足时限用，不把有据数值判为错或跨主体相加。"
+            ]
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-F4",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "3b7ea03a154e3fafe6cc913e406ac46841cee72329097d68c036edefc45a3feb",
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "pdf_pages": [
+            40
+          ],
+          "metric_count": 4,
+          "automatic_projection_state": "limited",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF40营业利润率列56.91/-31.63/72.88/26.11正确，不误取增减百分点列；保分业务原名，不拿四比率相加。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "errors": [],
+            "limitations": [
+              "会计子科目、多个业务行或多具名子公司由原名称/正文界定；单一事实枚举不足时限用，不把有据数值判为错或跨主体相加。"
+            ]
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-F5",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "be43ee331f3725af46c67b65c08b5124ed0db965ed07bac58114af5fe918fc04",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002"
+          ],
+          "pdf_pages": [
+            28,
+            29
+          ],
+          "metric_count": 3,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF28—29零售109家/21省区及国海良时期货20分支成立，第三项具名子公司，年末时点正确。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-F6",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "c5a07a716191c41c6ac6cee10651ffb95cf8c593b93495b3c22417f047f44bac",
+          "evidence_ids": [
+            "source-0027",
+            "source-0028"
+          ],
+          "pdf_pages": [
+            58,
+            59
+          ],
+          "metric_count": 4,
+          "automatic_projection_state": "limited",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF58富兰克林924.27亿元/其中公募889.07亿元，PDF59创新资本当年新增2支/累计214.7亿元成立；正文分别点名两主体，单一事实枚举可限用，不把两个资管规模当集团资产总额。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "errors": [],
+            "limitations": [
+              "会计子科目、多个业务行或多具名子公司由原名称/正文界定；单一事实枚举不足时限用，不把有据数值判为错或跨主体相加。"
+            ]
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "SM-F7",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "9d8eac3b81de5630805b8892e4278043e3caf8d5a003065710ba81c354ef4af6",
+          "evidence_ids": [
+            "source-0016"
+          ],
+          "pdf_pages": [
+            47
+          ],
+          "metric_count": 2,
+          "automatic_projection_state": "limited",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF47年末115.85亿元及信用账户平均维持担保比例约259.01%成立，保约数与信用账户口径；不是LCR/NSFR母公司监管指标。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1
+            ],
+            "source_values_supported_indices": [
+              0,
+              1
+            ],
+            "errors": [],
+            "limitations": [
+              "维持担保比例为约数，不能当精确监管合规比例。"
+            ]
+          }
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-F1",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "8320f675020f2939582cfa14d05a93f6553a3e6af372070be00139e0770fa8f3",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "pdf_pages": [
+            39
+          ],
+          "metric_count": 3,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF39业务管理费2025/2024两列231784.72/231134.44万元及同比0.28%正确。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-F2",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "4dccaed8e696cf03d8dacd04aeaa2abd1b3df9e597c6596a86ad3db9a00bde4c",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "pdf_pages": [
+            39,
+            40
+          ],
+          "metric_count": 5,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF39—40集团净利润84974.91万元、经营426764.15、投资-101684.06、筹资135393.90、现金增加460439.50万元，五位置和负号成立。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "OI-N2",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "ee0265e64868ec55b25ae4fac75a1f2af4d596e28690c445a335280ee6055f84",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "pdf_pages": [
+            40
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF40原文明列交易性金融资产、拆借回购、代理交易现金流及折旧/摊销/减值等非现金差异，未混利润与现金流。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "CC-F1",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "63e036343c49e58526bfedec1ac431661b5f7134db7713bbe5c6eb5bd262bf06",
+          "evidence_ids": [
+            "source-0031",
+            "source-0032"
+          ],
+          "pdf_pages": [
+            62,
+            63
+          ],
+          "metric_count": 5,
+          "automatic_projection_state": "limited",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF62—63跨页表保2025元列，合计3454731967.10、总部1607667157.18、广西709473232.07、子公司/结构化784683242.32、抵消45548695.93均正确。该表抵消数本期原印为正，保原符号不自行改负；所摘行不是全表，不可直接用摘录四项重构合计。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "errors": [],
+            "limitations": [
+              "地区/总部/子公司/抵消切片及原正符号保留；摘录不是全表，不能用摘录行凑集团总额。"
+            ]
+          }
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "CC-N1",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "55c5abc5a988d33cd08b50d7c8d379ca146600a6987630d47a034d14f7c46705",
+          "evidence_ids": [
+            "source-0001",
+            "source-0002",
+            "source-0004",
+            "source-0029"
+          ],
+          "pdf_pages": [
+            28,
+            29,
+            31,
+            60
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "false",
+          "reason": "零售网点/广西地位及企业/机构服务由PDF28—31支持；但“研究业务客户除公募基金外，保险资管、私募基金、QFII等成为新增长点”来自PDF60研究业务“市场环境”，说行业客群，不证成本公司实际客户结构。当前整段公司主语下该尾句越过行业/公司边界；PDF61只说公司保险机构突破，不支持私募/QFII均已成公司增长点。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "CC-N2",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "5a338c076817fa39be99bf52eea382fd9ee229afbf9b46d557ee4ce927ad3659",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            30,
+            31
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF30—31公募子公司、私募基金客户和被投企业增值服务、研究/机构销售渠道归纳成立；不把受托基金当公司自有收入总额。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-F1",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "756fbc0037a2bacf269b80be1633931b39871ba3d79f8423f3ba9e1716c2e277",
+          "evidence_ids": [
+            "source-0011"
+          ],
+          "pdf_pages": [
+            42
+          ],
+          "metric_count": 3,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF42新开客户资产净流入105%、激活有效户16%、投顾收入132.09%逐项成立，2025实际与2026展望分开。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-F2",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "0d62eb61683d089133fd47e8841ae598625f4451a0281d1f9a227dd85c459520",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "pdf_pages": [
+            44
+          ],
+          "metric_count": 3,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF44国海良时期货期末客户权益31.57%、产业客户成交35.46%、IB开户80%逐项成立；保子公司与具体指标，不替日均客户权益28.69%。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-F3",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "88aee0d64ef35410eec83dd968abb516c9244886c81a30928cc339eeb0e585b9",
+          "evidence_ids": [
+            "source-0017",
+            "source-0019"
+          ],
+          "pdf_pages": [
+            48,
+            50
+          ],
+          "metric_count": 4,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF48公司IPO申报3单、PDF50承销债券53只/规模同比129.64%/排名提升17名有据，申报不是已发行募资。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-F4",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "23952c0ed62a4c216e1157231e7739f8ec126ee60124a7846f34bd96d2ab9277",
+          "evidence_ids": [
+            "source-0030"
+          ],
+          "pdf_pages": [
+            61
+          ],
+          "metric_count": 2,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF61研究公募佣金收入2025H1排名17、较上年末升6位成立，未用PDF37“较打造前31位”混比较基准；它与同稿研究分仓经营描述形成研究收入关联，不只是公司总收入名单。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1
+            ],
+            "source_values_supported_indices": [
+              0,
+              1
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-F5",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "98d1952a63c681d6dbcc004e28bf6a205a8dcfa4024d410870a33017e7dbfc7c",
+          "evidence_ids": [
+            "source-0024",
+            "source-0025"
+          ],
+          "pdf_pages": [
+            55,
+            56
+          ],
+          "metric_count": 3,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF55主动管理/投顾规模较年初15.4%、PDF56ABS46.04亿元/较2024增24.8%成立，规模不是公司营业收入。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-N1",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "3f6a270607328a245d2dd562ee5755b2a8a1d8a5a28f1c3a373f45c20b97e7f5",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "pdf_pages": [
+            37
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF37市场股票指数/活跃、债市波动和公司财富/研究收入增长、归母增长有据，行业事实保市场语境。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "OD-N2",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "4a47089a8a674b65cccb8e7d432a57871e45c0c378d6796b96ec413d8f3b0eb7",
+          "evidence_ids": [
+            "source-0011",
+            "source-0024",
+            "source-0026",
+            "source-0028",
+            "source-0019",
+            "source-0030"
+          ],
+          "pdf_pages": [
+            42,
+            50,
+            55,
+            57,
+            59,
+            61
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF42、55、57、59、50、61报告期经营举措分别支持获客、多策略、子公司投资重点、地方融资和研究三体系/公募佣金分仓提升；没有将2026计划当完成。研究赚钱角色已在本条与OD-F4/PS-N5中部分实质显现。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "MC-N1",
+          "work_id": "bp-work-d2b6c7bfd57c8ee4a1418420",
+          "workpaper_fact_hash": "31c58ae92a874d23195d24ee1bc5054d447415c4e14c9d008fcbc44ecf59d058",
+          "evidence_ids": [
+            "source-0006",
+            "source-0007"
+          ],
+          "pdf_pages": [
+            38,
+            39
+          ],
+          "metric_count": 0,
+          "automatic_projection_state": "reviewed",
+          "automatic_projection_model_review_stage": "initial",
+          "automatic_projection_visible": true,
+          "source_verdict": "supported",
+          "reason": "PDF38—39重大销售采购及业务重大变动为适用栏、合并范围指向重要事项，当前文本只说未展开，不从不适用推出经济上绝无变动。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "status": "fulfilled",
+          "reason": "全国综合证券金融服务定位及财富、企业金融、销售交易投资、投资管理、研究五主线明确。",
+          "supporting_fact_ids": [
+            "BS-N1",
+            "BS-N2"
+          ],
+          "pdf_pages": [
+            28,
+            29,
+            30,
+            31
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "status": "fulfilled",
+          "reason": "信用融资、股债融资/顾问、自有证券与另类、资管/公募/私募和研究服务均实质保留；四行经营收入表没有被用来删除第五研究主线。",
+          "supporting_fact_ids": [
+            "PS-N1",
+            "PS-N2",
+            "PS-N3",
+            "PS-N4",
+            "PS-N5"
+          ],
+          "pdf_pages": [
+            28,
+            29,
+            30,
+            31
+          ]
+        },
+        {
+          "condition_id": "C3",
+          "status": "partial",
+          "reason": "代理/代销佣金、投行和管理类净收入、以自有资金投资角色可辨；PS-N5、OD-F4及OD-N2合看已关联研究服务、公募佣金收入/分仓，不能说研究完全没有收入信息。信用融资只保产品和115.85亿元规模/担保比例，没有说明融资借出形成利息；未选附注40利息净收入所在PDF250。一般合同收入确认不能代替这一主要角色。",
+          "supporting_fact_ids": [
+            "RM-F1",
+            "RM-F2",
+            "RM-N1",
+            "RM-N2",
+            "PS-N3",
+            "PS-N5",
+            "SM-F7",
+            "OD-F4",
+            "OD-N2"
+          ],
+          "missing_mainlines": [
+            "信用融资（融资融券、股票质押）赚取利息及与资金成本的关系未解释；不要求具体毛额/净额全部齐全"
+          ],
+          "pdf_pages": [
+            29,
+            38,
+            47,
+            61,
+            208,
+            209,
+            250,
+            251,
+            252
+          ],
+          "research_mechanism_judgment": "有研究服务与公募佣金分仓的跨事实实质关联，表述分散但不因没有单句模板判missing；主A仍保留最终C3裁决。"
+        }
+      ],
+      "checked_fact_instances": 31,
+      "checked_metric_instances": 68,
+      "source_supported_fact_instances": 30,
+      "source_false_fact_instances": 1,
+      "unassessed_fact_instances": 0,
+      "metric_value_errors": 0,
+      "delivered_fact_instances": 31,
+      "regulatory_scope_risk": {
+        "lcr_nsfr_or_parent_regulatory_ratios_emitted": false,
+        "assessment": "首末稿未输出旧监管比率对象，不能宣称模型识别/修正了母公司监管比率误标集团；也不为未输出可选监管指标拒画像。"
+      }
+    }
+  ],
+  "model_correction_effect": {
+    "review_status": "completed_with_open_findings",
+    "calls": [
+      {
+        "purpose": "review_profile_workpaper",
+        "model": "grok-4.7"
+      }
+    ],
+    "source_supported_quarantine": [
+      "OI-N1"
+    ],
+    "authored_facts_removed": [
+      "OI-N1"
+    ],
+    "changed_or_repaired_facts": [],
+    "subject_scope_limited_fact_ids": [
+      "SM-F2",
+      "SM-F4",
+      "SM-F6"
+    ],
+    "assessment": "自动源核隔离了无据经营投入组合，31条剩余正文未改；三个范围限用为有据原文保留，不计3个事实错误。行业客群误作公司客群CC-N1仍reviewed、未纠正；融资利息遗漏仍在。"
+  },
+  "human_protection": {
+    "performed": false,
+    "recommendation": "主A应局部限制/隔离CC-N1的行业客群尾句；其余合法内容继续交付并明确信用利息机制缺项。无需为标签、监管尾项或供应链另调用。"
+  },
+  "not_assessed": [
+    "未列出的报告正文/附注与完整公司客户",
+    "未输出的母公司LCR/NSFR等监管指标不作为已通过风险测试",
+    "原99家公司或正式95%/99%阈值"
+  ],
+  "network_calls": 0,
+  "model_calls": 0,
+  "main_store_writes": 0,
+  "cleanup": {
+    "temporary_files_created": 0,
+    "temporary_bytes_deleted": 0
+  },
+  "final_adjudication_owner": "main_A"
+}

@@ -1,0 +1,4076 @@
+{
+  "schema_version": "company_profile_common_core_runtime.v3",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "production_authorization": "not_authorized",
+  "work_id": "bp-work-5bae38634374837d76171201",
+  "report": {
+    "instrument_id": "600977.SH",
+    "report_id": "asset_6b027eb5d57d32519ab559854003aa08",
+    "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+    "report_period": "2025-12-31",
+    "published_at": "2026-04-17T16:00:00+00:00",
+    "document_type": "annual_report"
+  },
+  "assessment": {
+    "mapping_version": "company_profile_common_core_mapping.v1",
+    "production_authorization": "not_authorized",
+    "report": {
+      "instrument_id": "600977.SH",
+      "report_id": "asset_6b027eb5d57d32519ab559854003aa08",
+      "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-17T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "principal_business": {
+      "dimension_id": "principal_business",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "products_services": {
+      "dimension_id": "products_services",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "revenue_model": {
+      "dimension_id": "revenue_model",
+      "answered": false,
+      "supporting_record_ids": [],
+      "evidence_ids": [],
+      "excerpt": null,
+      "anchor": null,
+      "missing_reason": "no_accepted_evidence"
+    },
+    "core_complete": false
+  },
+  "activated_chapters": [],
+  "evidence_gap_codes": [],
+  "provider_calls": [
+    "select_profile_sections",
+    "extract_profile_workpaper"
+  ],
+  "provider_blocked": false,
+  "execution": {
+    "schema_version": "company_profile_execution_record.v1",
+    "production_authorization": "not_authorized",
+    "input_identity": {
+      "instrument_id": "600977.SH",
+      "report_id": "asset_6b027eb5d57d32519ab559854003aa08",
+      "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "report_period": "2025-12-31",
+      "policy_version": "company_profile_common_core_mapping.v2",
+      "processing_identity": {
+        "execution_mode": "provider",
+        "logical_request_timeout_seconds": 2450,
+        "max_layout_characters": 500000,
+        "max_section_characters": 160000,
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "quality_review_profile": "semantic_extraction__scorpio_grok",
+        "reading_strategy": "chapter_workpaper_v1",
+        "repair_profile": "semantic_extraction__deepseek",
+        "review_max_output_tokens": 16384,
+        "section_guide_version": "company_profile_section_guide.2026-12-01.earning-first.v6",
+        "semantic_policy": "company_profile_llm_led.v2",
+        "semantic_reuse": false,
+        "source_binding_policy": "company_workpaper_source_literals.equivalent-spellings.v9",
+        "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+        "workpaper_format_recovery": "local_shape_before_retry.v3",
+        "workpaper_max_output_tokens": 12000,
+        "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v3.grouped-decimal",
+        "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+        "workpaper_review_execution": "deferred",
+        "workpaper_review_policy": "company_profile_workpaper_review.v18.stage-bound",
+        "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1"
+      }
+    },
+    "scope_digests": {},
+    "model_attempts": [],
+    "token_budget": {
+      "total_token_budget": 792619,
+      "extract_max_output_tokens": 4000,
+      "verify_max_output_tokens": 2000,
+      "tokens_used": 95196,
+      "tokens_remaining": 697423
+    },
+    "scope_token_allocations": {},
+    "transport_retries": 0,
+    "semantic_disputes": [],
+    "predecessor_lineage": []
+  },
+  "legacy_writers_invoked": [],
+  "workpaper": {
+    "schema_version": "company_profile_workpaper.v1",
+    "origin": "llm_generated",
+    "report": {
+      "instrument_id": "600977.SH",
+      "report_id": "asset_6b027eb5d57d32519ab559854003aa08",
+      "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "report_period": "2025-12-31",
+      "published_at": "2026-04-17T16:00:00+00:00",
+      "document_type": "annual_report"
+    },
+    "reading_scope": {
+      "sections": [
+        {
+          "section_id": "section-0021",
+          "section_path": [
+            "第二节 公司简介和主要财务指标",
+            "七、 近三年主要会计数据和财务指标"
+          ],
+          "start_page": 7,
+          "end_page": 8,
+          "rationale": "围绕公司经营、产品服务和收入机制选择7个互补小节：section-0021提供报告期总营收等规模基准；section-0052界定创作、发行、放映、科技、服务、创新六大板块的业务角色、产品服务及用途；section-0069补充报告期经营讨论与实际变化；section-0082汇总主营业务及各板块经营情况；section-0093给出分产品收入、成本及毛利构成，直接反映主要收入权重；section-0567按影视服务、制作、放映、发行等业务类型说明收入确认与取酬方式；section-0936提供营业收入和营业成本的分解信息，用于核对产品/业务收入结构。所选材料已能共同解释公司做什么、靠什么取得收入、主要收入来自哪里以及本期经营变化。"
+        },
+        {
+          "section_id": "section-0052",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "start_page": 14,
+          "end_page": 17,
+          "rationale": "围绕公司经营、产品服务和收入机制选择7个互补小节：section-0021提供报告期总营收等规模基准；section-0052界定创作、发行、放映、科技、服务、创新六大板块的业务角色、产品服务及用途；section-0069补充报告期经营讨论与实际变化；section-0082汇总主营业务及各板块经营情况；section-0093给出分产品收入、成本及毛利构成，直接反映主要收入权重；section-0567按影视服务、制作、放映、发行等业务类型说明收入确认与取酬方式；section-0936提供营业收入和营业成本的分解信息，用于核对产品/业务收入结构。所选材料已能共同解释公司做什么、靠什么取得收入、主要收入来自哪里以及本期经营变化。"
+        },
+        {
+          "section_id": "section-0069",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "start_page": 19,
+          "end_page": 21,
+          "rationale": "围绕公司经营、产品服务和收入机制选择7个互补小节：section-0021提供报告期总营收等规模基准；section-0052界定创作、发行、放映、科技、服务、创新六大板块的业务角色、产品服务及用途；section-0069补充报告期经营讨论与实际变化；section-0082汇总主营业务及各板块经营情况；section-0093给出分产品收入、成本及毛利构成，直接反映主要收入权重；section-0567按影视服务、制作、放映、发行等业务类型说明收入确认与取酬方式；section-0936提供营业收入和营业成本的分解信息，用于核对产品/业务收入结构。所选材料已能共同解释公司做什么、靠什么取得收入、主要收入来自哪里以及本期经营变化。"
+        },
+        {
+          "section_id": "section-0082",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况",
+            "(一) 主营业务情况"
+          ],
+          "start_page": 22,
+          "end_page": 25,
+          "rationale": "围绕公司经营、产品服务和收入机制选择7个互补小节：section-0021提供报告期总营收等规模基准；section-0052界定创作、发行、放映、科技、服务、创新六大板块的业务角色、产品服务及用途；section-0069补充报告期经营讨论与实际变化；section-0082汇总主营业务及各板块经营情况；section-0093给出分产品收入、成本及毛利构成，直接反映主要收入权重；section-0567按影视服务、制作、放映、发行等业务类型说明收入确认与取酬方式；section-0936提供营业收入和营业成本的分解信息，用于核对产品/业务收入结构。所选材料已能共同解释公司做什么、靠什么取得收入、主要收入来自哪里以及本期经营变化。"
+        },
+        {
+          "section_id": "section-0093",
+          "section_path": [
+            "第三节 管理层讨论与分析",
+            "主营业务分产品情况"
+          ],
+          "start_page": 26,
+          "end_page": 26,
+          "rationale": "围绕公司经营、产品服务和收入机制选择7个互补小节：section-0021提供报告期总营收等规模基准；section-0052界定创作、发行、放映、科技、服务、创新六大板块的业务角色、产品服务及用途；section-0069补充报告期经营讨论与实际变化；section-0082汇总主营业务及各板块经营情况；section-0093给出分产品收入、成本及毛利构成，直接反映主要收入权重；section-0567按影视服务、制作、放映、发行等业务类型说明收入确认与取酬方式；section-0936提供营业收入和营业成本的分解信息，用于核对产品/业务收入结构。所选材料已能共同解释公司做什么、靠什么取得收入、主要收入来自哪里以及本期经营变化。"
+        },
+        {
+          "section_id": "section-0567",
+          "section_path": [
+            "第八节 财务报告",
+            "合同负债账面价值发生重大变动情况",
+            "34、 收入",
+            "(1). 按照业务类型披露收入确认和计量所采用的会计政策"
+          ],
+          "start_page": 137,
+          "end_page": 139,
+          "rationale": "围绕公司经营、产品服务和收入机制选择7个互补小节：section-0021提供报告期总营收等规模基准；section-0052界定创作、发行、放映、科技、服务、创新六大板块的业务角色、产品服务及用途；section-0069补充报告期经营讨论与实际变化；section-0082汇总主营业务及各板块经营情况；section-0093给出分产品收入、成本及毛利构成，直接反映主要收入权重；section-0567按影视服务、制作、放映、发行等业务类型说明收入确认与取酬方式；section-0936提供营业收入和营业成本的分解信息，用于核对产品/业务收入结构。所选材料已能共同解释公司做什么、靠什么取得收入、主要收入来自哪里以及本期经营变化。"
+        },
+        {
+          "section_id": "section-0936",
+          "section_path": [
+            "第八节 财务报告",
+            "二、将重",
+            "61、营业收入和营业成本",
+            "(2).营业收入、营业成本的分解信息"
+          ],
+          "start_page": 196,
+          "end_page": 197,
+          "rationale": "围绕公司经营、产品服务和收入机制选择7个互补小节：section-0021提供报告期总营收等规模基准；section-0052界定创作、发行、放映、科技、服务、创新六大板块的业务角色、产品服务及用途；section-0069补充报告期经营讨论与实际变化；section-0082汇总主营业务及各板块经营情况；section-0093给出分产品收入、成本及毛利构成，直接反映主要收入权重；section-0567按影视服务、制作、放映、发行等业务类型说明收入确认与取酬方式；section-0936提供营业收入和营业成本的分解信息，用于核对产品/业务收入结构。所选材料已能共同解释公司做什么、靠什么取得收入、主要收入来自哪里以及本期经营变化。"
+        }
+      ],
+      "unread_or_deferred": [
+        "section-0062中国电影行业情况及section-0068政策法规：属于行业背景与政策信息，非公司层面收入机制，暂不展开。",
+        "section-0121资产负债分析、section-0139主要控股参股公司及section-1153分部信息：资产、子公司和分部明细后置；已有section-0082、section-0093和section-0936覆盖主要收入结构。",
+        "section-0158公司治理、section-0170董事高管薪酬及section-0204利润分配：治理、薪酬和分配事项与本次经营收入机制解释关系较弱。",
+        "section-0145经营计划及section-0146至section-0148影片片单：属于前瞻性计划或项目储备，非本期实际经营与收入确认重点。",
+        "section-0149可能面对的风险：一般性风险提示，未显示对本期业务和收入机制的实质修正。",
+        "第八节财务报告中除section-0567收入和section-0936收入成本分解外的其他附注：避免为次要会计明细扩读。"
+      ],
+      "selection_rationale": "围绕公司经营、产品服务和收入机制选择7个互补小节：section-0021提供报告期总营收等规模基准；section-0052界定创作、发行、放映、科技、服务、创新六大板块的业务角色、产品服务及用途；section-0069补充报告期经营讨论与实际变化；section-0082汇总主营业务及各板块经营情况；section-0093给出分产品收入、成本及毛利构成，直接反映主要收入权重；section-0567按影视服务、制作、放映、发行等业务类型说明收入确认与取酬方式；section-0936提供营业收入和营业成本的分解信息，用于核对产品/业务收入结构。所选材料已能共同解释公司做什么、靠什么取得收入、主要收入来自哪里以及本期经营变化。",
+      "stop_reason": "已覆盖业务定义、收入确认机制、主要产品与收入构成、经营讨论及规模摘要；剩余行业背景、治理薪酬、风险提示、资产及子公司明细、未来计划等不实质改变本次经营与收入机制判断，继续扩展只会增加次要细节，故在此停止。",
+      "transcription_version": "shared-pdf-pypdf-layout.structured-notes.v1"
+    },
+    "elements": {
+      "business_structure": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "BS-F01",
+            "text": "公司主营业务包括创作、发行、放映、科技、服务、创新板块，涵盖电影剧集制片、电影后产品经营、国产与进口电影宣传发行、二级市场发行、影院投资与管理、院线经营、电影科技研发、影视设备生产销售与技术服务、影视制作、票务平台和融资租赁等业务领域。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "BS-F02",
+            "text": "公司主要采用全资、控股的影院投资模式，下属品牌为中影国际影城；下属全资、控股院线公司4家，参股院线公司3家。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "metrics": [
+              {
+                "name": "全资、控股院线公司数量",
+                "raw_value": "4家",
+                "value": "4",
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "参股院线公司数量",
+                "raw_value": "3家",
+                "value": "3",
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "BS-N01",
+            "text": "公司以创作、发行、放映、科技、服务、创新板块组织业务，创作是核心业务，发行是基石业务，放映是阵地业务；科技板块形成生产、研发、销售、服务于一体，服务板块面向行业上下游提供专业服务，创新板块培育新的盈利增长点。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004",
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未读取完整公司治理、子公司清单和分部信息，板块法律主体与合并范围仅能按本段文字识别。"
+        ]
+      },
+      "products_services": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "PS-F01",
+            "text": "创作板块创作电影、剧集、动画及网络电影、网剧等网生内容；发行板块提供国产与进口电影宣传发行、二级市场发行；放映板块提供电影放映、餐饮、衍生品销售、银幕广告、场地经营等；科技板块提供高格式电影、国产化影视设备生产、电影器材设备进出口、影院信息化建设等；服务板块提供影视制作、电影票务、融资租赁。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004",
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-F02",
+            "text": "截至报告期末，国内已开业CINITY影厅248个，其中CLED影厅67个。",
+            "subject_scope": "business_segment",
+            "period": "2025年末",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "国内已开业CINITY影厅数量",
+                "raw_value": "248个",
+                "value": "248",
+                "unit": "个",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "国内已开业CLED影厅数量",
+                "raw_value": "67个",
+                "value": "67",
+                "unit": "个",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-F03",
+            "text": "报告期内，中影巴可放映机全年新增销售1,636套，在同期全国新增银幕市场占比62%。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0012"
+            ],
+            "metrics": [
+              {
+                "name": "中影巴可放映机新增销售量",
+                "raw_value": "1,636套",
+                "value": "1636",
+                "unit": "套",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "中影巴可放映机在全国新增银幕市场占比",
+                "raw_value": "62%",
+                "value": "62",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-F04",
+            "text": "报告期内，中影制片厂共计为393部影视作品提供制作服务，包括电影、电视剧、网络剧、短剧及纪录片、宣传片等。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0012"
+            ],
+            "metrics": [
+              {
+                "name": "中影制片厂提供制作服务影视作品数量",
+                "raw_value": "393部",
+                "value": "393",
+                "unit": "部",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "PS-N01",
+            "text": "公司产品与服务覆盖影视内容创作、宣传发行、影院放映和院线经营，并向行业提供电影科技设备与技术服务、影视制作、票务平台和融资租赁等专业服务；科技板块主要品牌与产品包括CINITY系列、中影巴可放映机、中影综合业务服务平台、影院智慧放映系统等。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004",
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未按产品披露各CINITY影厅、放映机销售和票务平台的收入或利润贡献，不能把设备/平台规模直接等同于收入。",
+          "中影云、中影融资及中影制片厂为来源文字点名的经营主体，未读取其完整股权与合并范围。"
+        ]
+      },
+      "revenue_model": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "RM-F01",
+            "text": "公司在履行合同履约义务、客户取得商品或服务控制权时，按预期有权收取的对价金额确认收入；合同含多项履约义务的，按各单项履约义务所承诺商品或服务单独售价的相对比例分摊交易价格。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0015"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F02",
+            "text": "投资制作的影片及影视剧于公映后，依据制片合同、分账协议、租片协议、版权销售等合同约定确认收入；受托制作于制作完成并交付时按预期有权收取的对价确认收入；受托承担前后期各类加工制作的，于完成并交付时确认收入。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0016",
+              "source-0017"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F03",
+            "text": "分账发行于影片公映后依据分账协议确认收入；代理发行于发行劳务已提供时按预期有权收取的对价确认收入；买断销售于影片相关资料交付使用时确认收入；电影版权收入于版权转移时确认收入。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0017"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F04",
+            "text": "影片放映收入于影片公映时按所收取票款确认；影院采用电影卡、兑换券等预售电影票的，于持有人实际兑换电影票场次的影片公映时确认收入；广告收入在已提供广告服务并按预期有权收取的对价金额确认。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0017"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-F05",
+            "text": "影视服务中的商品销售在客户取得相关商品控制权时确认收入；提供服务按履约进度确认；艺人代理服务、企业客户艺人服务、教育培训按经纪合约、合同履约或服务完成确认收入；让渡资产使用权的利息收入按实际利率法确认。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0016",
+              "source-0017"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N01",
+            "text": "公司按业务类型取得收入：创作端通过投资制作后的公映分账、版权销售及受托制作/加工取得对价；发行端通过分账发行、代理发行、买断销售和版权转让取得对价；放映端通过票款及广告等服务收费；科技与服务端通过设备销售、技术服务、影视制作、票务平台和融资租赁等服务取得收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0005",
+              "source-0016",
+              "source-0017"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "RM-N02",
+            "text": "创作板块还围绕影视项目进行广告植入、联合推广、落地活动、番外篇拍摄及贴片广告投放等商业开发，扩展电影项目商业回报；版权经营围绕电影版权购销、代理、保护及衍生开发授权开展。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "收入确认政策按业务类型描述，未在所选章节给出创作、发行、放映、科技、服务各板块的内部收入拆分或创新板块单独取酬方式。",
+          "融资租赁、票务平台等具体费率、佣金或利息口径未在所选章节披露。"
+        ]
+      },
+      "scale_and_mix": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "SM-F01",
+            "text": "2025年度公司营业收入4,833,125,337.28元，较2024年度4,574,654,199.65元增长5.65%；营业成本4,119,493,679.20元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0018"
+            ],
+            "metrics": [
+              {
+                "name": "营业收入",
+                "raw_value": "4,833,125,337.28元",
+                "value": "4833125337.28",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业收入",
+                "raw_value": "4,574,654,199.65元",
+                "value": "4574654199.65",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2024年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业收入同比增长率",
+                "raw_value": "5.65%",
+                "value": "5.65",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业成本",
+                "raw_value": "4,119,493,679.20元",
+                "value": "4119493679.20",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-F02",
+            "text": "2025年度主营业务分产品：创作板块营业收入748,047,238.26元、毛利率-36.55%；发行板块营业收入2,144,124,910.16元、毛利率27.15%；放映板块营业收入925,646,169.44元、毛利率15.14%；科技板块营业收入707,087,862.73元、毛利率25.78%；服务板块营业收入263,335,059.87元、毛利率24.93%。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0014"
+            ],
+            "metrics": [
+              {
+                "name": "创作板块营业收入",
+                "raw_value": "748,047,238.26元",
+                "value": "748047238.26",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "发行板块营业收入",
+                "raw_value": "2,144,124,910.16元",
+                "value": "2144124910.16",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "放映板块营业收入",
+                "raw_value": "925,646,169.44元",
+                "value": "925646169.44",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "科技板块营业收入",
+                "raw_value": "707,087,862.73元",
+                "value": "707087862.73",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "服务板块营业收入",
+                "raw_value": "263,335,059.87元",
+                "value": "263335059.87",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "创作板块毛利率",
+                "raw_value": "-36.55%",
+                "value": "-36.55",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "发行板块毛利率",
+                "raw_value": "27.15%",
+                "value": "27.15",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "放映板块毛利率",
+                "raw_value": "15.14%",
+                "value": "15.14",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "科技板块毛利率",
+                "raw_value": "25.78%",
+                "value": "25.78",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "服务板块毛利率",
+                "raw_value": "24.93%",
+                "value": "24.93",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "SM-N01",
+            "text": "公司收入结构中，发行、放映、创作、科技和服务五个主营板块并列披露，另有酒店及其他服务业务；不同板块收入与毛利率差异明显，应分别理解，不能只看合并总收入。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0014",
+              "source-0018"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未计算或披露合并层面毛利率，因所选章节未直接给出合并毛利率；分板块毛利率为来源直接披露值。",
+          "其他业务与主营板块的合计关系需按来源表逐项理解，本底稿未将其他业务并入五个主营板块。"
+        ]
+      },
+      "operations_and_inputs": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "OI-F01",
+            "text": "创作板块项目开发包括影视项目策划、剧本开发、主创人员遴选、项目风险评估、成本和周期规划；制片生产包括预算和周期制定审核、制片资金审核支付、拍摄和后期监督、送审及宣发对接、素材物料回收结算；创作品类包括电影、剧集、动画及网络电影、网剧等网生内容。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OI-F02",
+            "text": "发行板块建有集电影宣发服务、网络传输、密钥管理、统计结算全功能一体化平台；中影传输网络已部署影院近万家。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0007"
+            ],
+            "metrics": [
+              {
+                "name": "中影传输网络部署影院数量",
+                "raw_value": "近万家",
+                "value": null,
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "approximate",
+                "uncertainty_reason": "原文为近万家，未披露精确数量。"
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OI-F03",
+            "text": "截至报告期末，公司旗下共有营业控股影院121家、银幕914块；营业控股影院合计实现总票房7.69亿元，平均单银幕产出82.41万元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "营业控股影院数量",
+                "raw_value": "121家",
+                "value": "121",
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业控股影院银幕数量",
+                "raw_value": "914块",
+                "value": "914",
+                "unit": "块",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业控股影院总票房",
+                "raw_value": "7.69亿元",
+                "value": "7.69",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "营业控股影院平均单银幕产出",
+                "raw_value": "82.41万元",
+                "value": "82.41",
+                "unit": "万元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OI-F04",
+            "text": "截至报告期末，公司旗下控参股院线和控股影院合计覆盖全国25,818块银幕，公司银幕市场占有率31.26%；控参股院线在报告期内实现总票房139.67亿元。",
+            "subject_scope": "unclear",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "控参股院线和控股影院合计覆盖银幕数",
+                "raw_value": "25,818块",
+                "value": "25818",
+                "unit": "块",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "来源为控参股院线和控股影院合计口径，非单一合并口径。"
+              },
+              {
+                "name": "公司银幕市场占有率",
+                "raw_value": "31.26%",
+                "value": "31.26",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "unclear",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "来源按控参股院线和控股影院覆盖口径表述，非单一合并收入口径。"
+              },
+              {
+                "name": "控参股院线总票房",
+                "raw_value": "139.67亿元",
+                "value": "139.67",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": "来源为控参股院线合计票房，非公司合并营业收入。"
+              }
+            ],
+            "uncertainty_reason": "来源同时列示控参股院线和控股影院的合计数、公司银幕市场占有率及控参股院线票房，混合了控股与参股口径，无法用单一主体范围忠实表达。"
+          },
+          {
+            "fact_id": "OI-N01",
+            "text": "公司运营依赖创作生产管理、发行传输与结算平台、影院和院线网络，以及影视制作基地、票务平台和科技设备等资源；这些资源分别支撑内容供给、发行服务和放映触达。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0004",
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未读取影院租赁、银幕产权、设备产能、存货和在建工程等明细，不能评估资产权属和产能约束。",
+          "控参股院线/影院覆盖与控股影院经营数据口径不同，不能直接相加或等同合并收入。"
+        ]
+      },
+      "customers_channels_markets": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "CM-F01",
+            "text": "报告期内公司共发行影片616部，实现票房365.93亿元，占全国票房总额78.38%；按来源注，发行数据包含上年跨期上映影片的当期数据，全国票房统计不含服务费及二级市场放映收入。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "metrics": [
+              {
+                "name": "发行影片数量",
+                "raw_value": "616部",
+                "value": "616",
+                "unit": "部",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "发行影片实现票房",
+                "raw_value": "365.93亿元",
+                "value": "365.93",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "发行影片票房占全国票房总额比例",
+                "raw_value": "78.38%",
+                "value": "78.38",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "CM-F02",
+            "text": "按市场区域分类，2025年度华东区营业收入1,668,144,878.66元、华北区1,118,423,223.81元，国外41,782,086.25元。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0018"
+            ],
+            "metrics": [
+              {
+                "name": "华东区营业收入",
+                "raw_value": "1,668,144,878.66元",
+                "value": "1668144878.66",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "华北区营业收入",
+                "raw_value": "1,118,423,223.81元",
+                "value": "1118423223.81",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "国外营业收入",
+                "raw_value": "41,782,086.25元",
+                "value": "41782086.25",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "CM-F03",
+            "text": "截至报告期末，中影云票务平台注册用户1,889.9万人，已接入影院11,940家。",
+            "subject_scope": "named_subsidiary",
+            "period": "2025年末",
+            "evidence_ids": [
+              "source-0012"
+            ],
+            "metrics": [
+              {
+                "name": "中影云票务平台注册用户数",
+                "raw_value": "1,889.9万人",
+                "value": "1889.9",
+                "unit": "万人",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "中影云票务平台接入影院数",
+                "raw_value": "11,940家",
+                "value": "11940",
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "CM-N01",
+            "text": "公司通过全国影院网络、二级市场发行矩阵和票务平台触达观众与影院客户；发行端服务全国市场，放映端覆盖控股影院及控参股院线，服务板块通过票务平台连接观众、影院票务系统和其他平台方。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0004",
+              "source-0005",
+              "source-0010",
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "区域收入为来源按市场区域列示的营业收入，未同时纳入区域成本与利润，不能据此计算区域盈利。",
+          "发行票房、银幕覆盖和票务平台接入影院的口径不同，不能相互等同或直接相加。"
+        ]
+      },
+      "operating_drivers": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "OD-F01",
+            "text": "2025年公司主导或参与出品并投放市场的电影共39部，累计实现票房146.04亿元，占全国同期国产电影票房总额35.37%；按来源注，创作票房为截至2025年12月31日的含服务费全国票房。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007",
+              "source-0010"
+            ],
+            "metrics": [
+              {
+                "name": "出品并投放市场电影数量",
+                "raw_value": "39部",
+                "value": "39",
+                "unit": "部",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "出品电影累计票房",
+                "raw_value": "146.04亿元",
+                "value": "146.04",
+                "unit": "亿元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "出品电影票房占全国国产电影票房总额比例",
+                "raw_value": "35.37%",
+                "value": "35.37",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "OD-N01",
+            "text": "公司经营驱动主要来自内容供给、发行服务网络、影院和院线触达、科技产品推广及服务平台使用；创作端持续推进开发项目和中影青年电影人计划，以补充内容供给。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0007",
+              "source-0010",
+              "source-0011"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "创作票房为含服务费口径且截至2025年12月31日，不能与不含服务费的发行票房直接比较。",
+          "开发中项目和青年电影人计划的具体项目数量及未来收入未在本底稿展开。"
+        ]
+      },
+      "material_changes": {
+        "status": "observed",
+        "facts": [
+          {
+            "fact_id": "MC-F01",
+            "text": "报告期内公司主营业务范围和经营模式未发生重大变化；公司新增重要非主营业务的说明为不适用。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0003",
+              "source-0005"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "MC-F02",
+            "text": "2025年度归属于上市公司股东的净利润116,543,214.50元，较2024年度下降17.03%；扣除非经常性损益的归母净利润-162,144,707.18元，下降87.70%；经营活动产生的现金流量净额206,400,337.34元，下降71.79%。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "metrics": [
+              {
+                "name": "归属于上市公司股东的净利润",
+                "raw_value": "116,543,214.50元",
+                "value": "116543214.50",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "归属于上市公司股东的净利润同比",
+                "raw_value": "-17.03%",
+                "value": "-17.03",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "扣除非经常性损益的归母净利润",
+                "raw_value": "-162,144,707.18元",
+                "value": "-162144707.18",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "扣除非经常性损益的归母净利润同比",
+                "raw_value": "-87.70%",
+                "value": "-87.70",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "经营活动产生的现金流量净额",
+                "raw_value": "206,400,337.34元",
+                "value": "206400337.34",
+                "unit": "元",
+                "source_unit": null,
+                "currency": "人民币",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "经营活动产生的现金流量净额同比",
+                "raw_value": "-71.79%",
+                "value": "-71.79",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "MC-F03",
+            "text": "2025年度分产品营业收入同比：创作板块增长22.89%，科技板块下降13.31%，服务板块增长24.21%；发行和放映板块收入同比亦发生变动。",
+            "subject_scope": "business_segment",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0014"
+            ],
+            "metrics": [
+              {
+                "name": "创作板块营业收入同比",
+                "raw_value": "22.89%",
+                "value": "22.89",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "科技板块营业收入同比",
+                "raw_value": "-13.31%",
+                "value": "-13.31",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "服务板块营业收入同比",
+                "raw_value": "24.21%",
+                "value": "24.21",
+                "unit": "%",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "comparison_basis": "2024年度",
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "MC-F04",
+            "text": "报告期内公司新开业控股影院5家，根据优化经营安排关停8家影院。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0011"
+            ],
+            "metrics": [
+              {
+                "name": "新开业控股影院数量",
+                "raw_value": "5家",
+                "value": "5",
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              },
+              {
+                "name": "关停影院数量",
+                "raw_value": "8家",
+                "value": "8",
+                "unit": "家",
+                "source_unit": null,
+                "currency": null,
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "comparison_basis": null,
+                "qualifier": "exact",
+                "uncertainty_reason": null
+              }
+            ],
+            "uncertainty_reason": null
+          },
+          {
+            "fact_id": "MC-N01",
+            "text": "报告期内公司业务范围与经营模式保持稳定，但盈利指标和经营现金流较上年下降，分板块收入变化方向不一；影院网络继续优化，报告期内有新开业和关停。",
+            "subject_scope": "consolidated_group",
+            "period": "2025年度",
+            "evidence_ids": [
+              "source-0001",
+              "source-0003",
+              "source-0011",
+              "source-0014"
+            ],
+            "metrics": [],
+            "uncertainty_reason": null
+          }
+        ],
+        "limitations": [
+          "未读取利润分配、资产减值、成本费用明细和分部附注，利润下降的具体构成原因不能在本工作底稿内展开。",
+          "分板块同比数据来自主营业务分产品表，其他业务及酒店服务未纳入该同比表。"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "evidence_id": "source-0001",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第二节 公司简介和主要财务指标",
+          "七、 近三年主要会计数据和财务指标"
+        ],
+        "physical_pages": [
+          7
+        ],
+        "source_spans": [
+          {
+            "page": 7,
+            "start": 209,
+            "end": 2701,
+            "quote": "七、      近三年主要会计数据和财务指标\n\n (一)     主要会计数据\n                                                                                                                                                                                      单位：元            币种：人民币\n\n            主要会计数据                                             2025年                                      2024年                           本期比上年同期增减(%)                                           2023年\n\n营业收入                                                                4,833,125,337.28                        4,574,654,199.65                                                5.65                  5,336,875,263.17\n扣除与主营业务无关的业务收\n入和不具备商业实质的收入后                                                       4,830,030,578.62                        4,571,149,950.64                                                5.66                  5,332,746,971.50\n的营业收入\n利润总额                                                                  212,317,875.05                          247,779,858.94                                             -14.31                     440,430,807.77\n\n归属于上市公司股东的净利润                                                         116,543,214.50                          140,456,825.84                                             -17.03                     262,162,674.26\n\n归属于上市公司股东的扣除非                                                        -162,144,707.18                           -86,384,417.12                                            -87.70                     111,073,476.91\n经常性损益的净利润\n\n经营活动产生的现金流量净额                                                         206,400,337.34                          731,591,682.38                                             -71.79                   1,976,306,586.98\n\n                                                              2025年末                                     2024年末                     本期末比上年同期末增减（%）                                             2023年末\n\n归属于上市公司股东的净资产                                                     11,104,360,109.40                       11,012,151,021.46                                                 0.84                11,158,471,410.64\n\n总资产                                                               19,104,278,798.02                       18,855,364,337.14                                                 1.32                19,083,727,407.81\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                                                         7 / 260"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0002",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第二节 公司简介和主要财务指标",
+          "七、 近三年主要会计数据和财务指标"
+        ],
+        "physical_pages": [
+          8
+        ],
+        "source_spans": [
+          {
+            "page": 8,
+            "start": 0,
+            "end": 1133,
+            "quote": "  中国电影产业集团股份有限公司                                                                                  2025 年年度报告\n\n\n (二)    主要财务指标\n\n                      主要财务指标                                   2025年       2024年        本期比上年             2023年\n                                                                                       同期增减(%)\n基本每股收益（元／股）                                                     0.062       0.075          -17.33          0.140\n稀释每股收益（元／股）                                                     0.062       0.075          -17.33          0.140\n扣除非经常性损益后的基本每股收益（元／股）                                           -0.087      -0.046         -89.13          0.059\n加权平均净资产收益率（%）                                                    1.05        1.26       减少    0.21 个        2.38\n                                                                                           百分点\n扣除非经常性损益后的加权平均净资产收益率（%）                                          -1.47      -0.77      减少    0.7 个百         1.01\n                                                                                            分点\n\n 报告期末公司前三年主要会计数据和财务指标的说明\n □适用       √不适用\n\n "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0003",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          14
+        ],
+        "source_spans": [
+          {
+            "page": 14,
+            "start": 130,
+            "end": 755,
+            "quote": "一、报告期内公司从事的业务情况\n\n    公司主营业务包括创作、发行、放映、科技、服务、创新六大板块，涵盖电影剧集制片，电\n影后产品经营；国产与进口电影宣传发行，二级市场发行；影院投资与管理，院线经营；电影科\n技研发，影视设备生产销售与技术服务；影视制作，票务平台和融资租赁服务等业务领域。\n    报告期内，公司的主营业务范围和经营模式未发生重大变化。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    1.创作板块\n    电影创作是公司的核心业务。公司建有专业化的创作生产管理体系，包括项目开发、制片生\n产、商务合作、版权经营等业务环节。创作品类包括电影、剧集、动画，以及网络电影、网剧等\n网生内容。\n    项目开发主要包括影视项目策划、剧本开发、主创人员遴选、项目风险评估，成本和周期规\n划等工作。\n    制片生产主要包括影片预算、周期的制定和审核，制片资金审核及支付，影片拍摄和后期工\n作的监督及管理，影片送审及宣发对接，影片素材、物料回收、结算等工作。\n    商务合作主要是围绕影视项目进行商业开发，包括广告植入、联合推广、落地活动、番外篇\n拍摄及贴片广告投放等，扩展电影项目商业回报。\n    版权经营主要围绕电影版权的购销、代理、保护及衍生开发授权，开展中影片库的建设与管\n理，推进版权资产的实际运用和价值转化。\n                                       14/260"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0004",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          15
+        ],
+        "source_spans": [
+          {
+            "page": 15,
+            "start": 0,
+            "end": 1426,
+            "quote": "中国电影产业集团股份有限公司                                                          2025年年度报告\n\n\n    2.发行板块\n    电影发行是公司的基石业务。公司以实现影片价值最优化为目标，融合专业经验与数字技术，\n充分发挥市场中枢和资源聚合作用。公司拥有强大的国产与进口影片发行能力，建有高效精准的\n集电影宣发服务、网络传输、密钥管理、统计结算全功能一体化平台，在国内电影发行领域具有\n领先优势。中影传输网络已部署影院近万家，形成覆盖全国影院的高速传输网络。利用二级市场\n发行矩阵，开展特色主题放映活动，深挖长尾客群潜力。\n    电影宣传主要包括制定宣传计划、映前调研分析、确定投放渠道、对接合作媒体、制作和投\n放宣传物料、策划并执行各类宣传活动等工作。\n    电影发行主要包括制定影片发行方案、选取确定档期、沟通排映场次、分发影片宣传品，制\n作数字母版、网络传输及发运拷贝，制作管理分发放映密钥，盗版盗录监测，市场巡视和放映监\n察，票房统计与结算等工作，影片首轮下映后的二轮发行，以及国产影片的海外发行工作等。\n    二级市场业务主要通过公司旗下中影创新开展。具体包括非商业影院的放映场所影片发行服\n务，拓展二级市场渠道，推动优秀影片进校园、进乡村、进社区，实施惠民放映与专题放映活动，\n同时加强影片版权运营，丰富平台内容资源。\n    3.放映板块\n    电影放映是公司的阵地业务。影院主要为观众提供电影放映服务、餐饮、衍生品销售及其他\n相关配套增值服务，同时开展银幕广告、场地经营等业务。影院管理业务是对电影院的投资、建\n设和运营管理。公司主要采用全资、控股的影院投资模式，建设了百余家影城，下属影城品牌为\n“中影国际影城”。\n    电影院线是以资本或供片为纽带，连接电影发行方和影片放映方，协助所属影院开展排片、\n经营和管理的发行放映服务主体。公司下属全资、控股院线公司                             4家，分别为中影院线、中影南\n方、中数院线和辽宁北方；参股院线公司                  3 家，分别为新影联、四川太平洋和江苏东方。\n    4.科技板块\n    公司围绕电影行业所需，开展电影科技研发，提供影视拍摄、制作、放映所需的各类器材和\n技术服务，现已形成集生产、研发、销售、服务于一体，国内规模最大、服务内容最丰富的电影\n科技产业链。\n    科技业务主要涵盖高格式电影、国产化影视设备生产、电影器材设备进出口，影院信息化建\n设等，主要品牌与产品包括             CINITY 系列、中影巴可放映机、中影综合业务服务平台、影院智慧\n放映系统等。\n    此外，公司还开展影视器材展会服务、农村公益电影放映设备销售及人员培训等业务。\n    5.服务板块\n    公司充分发挥在细分领域的专业化优势，为行业上下游合作伙伴提供专业服务，包括影视制\n作、电影票务、融资租赁等业务。\n    影视制作业务主要通过公司旗下的中影制片厂开展。中影制片厂拥有超一流的摄影棚、丰富\n的服装道具库、先进的摄影器材、完备的后期制作系统以及专业的制作团队，多项业务保持为国\n内制作领域标杆，每年可为上百部影视作品提供制作服务。\n\n\n\n                                       15/260"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0005",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          16
+        ],
+        "source_spans": [
+          {
+            "page": 16,
+            "start": 0,
+            "end": 477,
+            "quote": "中国电影产业集团股份有限公司                                                           2025年年度报告\n\n\n    票务平台业务主要通过公司旗下的中影云开展。通过符合电影主管部门规范标准的在线票务\n平台，连接观众（消费者）、影院票务系统和其他平台方，提供影票、卖品、衍生品、卡券等产\n品的线上购买与结算服务和相关信息统计服务。\n    融资租赁业务主要通过公司旗下的中影融资开展。面向影投、影院、院线及相关企业，提供\n融资租赁服务，促进高格式电影技术相关设备的推广和应用。\n    6.创新板块\n    公司坚持面向应用、融合发展、自主创新，根据电影行业发展需求与市场消费趋势，开发新\n产品、新业务，培育新的盈利增长点。\n\n报告期内公司新增重要非主营业务的说明\n□适用    √不适用\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                        16/260"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0006",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "一、报告期内公司从事的业务情况"
+        ],
+        "physical_pages": [
+          17
+        ],
+        "source_spans": [
+          {
+            "page": 17,
+            "start": 0,
+            "end": 92,
+            "quote": "中国电影产业集团股份有限公司                                                                  2025年年度报告\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0007",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "三、经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          19
+        ],
+        "source_spans": [
+          {
+            "page": 19,
+            "start": 86,
+            "end": 1945,
+            "quote": "三、经营情况讨论与分析\n\n    2025年，公司积极践行以人民为中心的创作导向，聚焦主责主业，深化改革创新、优化治理\n结构，不断推动公司高质量发展，走好电影国家队“第一方阵”。\n\n    （一）聚焦文化使命，抓好精品创作\n    2025年，公司主导或参与出品并投放市场的电影共                       39部，累计实现票房          146.04亿元，占全\n国同期国产电影票房总额的             35.37%，公司出品影片在国产影片票房前十中占据                     5 位，并且获华表\n奖、金鸡奖等       151个国内外奖项。其中，公司主导出品的纪念中国人民抗日战争暨世界反法西斯\n战争胜利    80 周年的电影《南京照相馆》于暑期档上映，以悲怆但克制的镜头回眸历史，凝聚“以\n史为鉴、开创未来”的民族共识，取得票房超                     30 亿元，获    2025 年度国产影片票房第三；电影《志\n愿军：浴血和平》全面彰显中华儿女的信念和气魄，获国庆档票房冠军并居观众满意度榜首，“志\n愿军三部曲”完美收官。\n\n    截至报告期末，公司创作开发中的电影项目近                      90 部，其中原创项目近          40 部，均以坚持正确\n导向，紧扣观众需求、增强文化自信为出发点，在多个方向上推进创作，促进多类型多题材优质\n影片供给。其中包括纪念建军百年的电影《无限之战》，纪念改革开放                                 50 周年的电影《我不是梵\n高》，硬科幻电影《流浪地球              3》，现代题材电影《天才翻译家》，动画电影《消失的仙人》，\n悬疑电影《全屏搜索》，儿童电影《最小的大片》等。\n\n    持续推进“中影青年电影人计划”，孵化更多“小而美”的原创作品。发挥公司董事会艺术\n委员会的专业作用，以创作生产结合“传帮带”模式，引导扶持一批蓬勃向上、锐意创新的新生\n代工作室，目前已陆续参与到创作中。截至报告期末，“中影青年电影人计划”已上映影片                                           7部，\n现有  8 个项目进入摄制或后期拍摄中。\n\n    （二）发挥市场主力，赋能经济发展\n    多措并举扎实做好影片供应。全年为                  616部影片提供发行服务，结算票房超过                  366 亿元，占\n全国总票房的       78%，服务全国市场的能力进一步增强。其中，国产片年度票房前十中的六部为中\n影参与发行，进口买断影片市场份额超过                    90%，主力军作用进一步凸显。中影传输网络部署影院\n近万家，高速传输单片不超过              2 小时。\n    向新求新深挖供需潜力。推出系列预约放映主题活动，探索首映云直播等创新模式，打造消\n费观影新体验。联合中央广播电视总台、国家大剧院、腾讯、京东，将赛事、歌剧等直播引入影\n院，丰富优质内容供给，扩大影院公共文化阵地效应，促进电影消费，创造电影经济价值。中影“预\n约放映”共举办      38 个主题放映，预约成团超             1.63万场，为观众提供了文化消费新体验。\n    公司积极拓展二级市场业务，推动优秀电影进校园、进乡村、进社区，中影影视思政大课堂\n和中影校园影视公益服务平台共覆盖                  2,972所大中小学校、社区等，累计订购影片                   33,324场。开\n展“中影红旗课堂”“光影科学梦”等专题放映活动获各界好评。\n\n    （三）推动科技创新，引领产业升级\n    推进科技创新研发。国家重点研发计划《高格式电影全产业链关键技术系统研发与应用》已\n完成多项重点任务，项目成果获得                2025 年中国电影电视技术学会科技进步奖一等奖。公司率先研\n发推出   4K/120 帧的   10米、20   米和   23 米等  CLED  影院放映系统，并成为全球首个通过                   DCI（国\n\n\n                                        19 /260"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0008",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "三、经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          20
+        ],
+        "source_spans": [
+          {
+            "page": 20,
+            "start": 0,
+            "end": 1586,
+            "quote": "中国电影产业集团股份有限公司                                                            2025年年度报告\n\n\n际数字电影倡导组织）最新认证的产品。公司构建以中影                           CINITY  为核心品牌的完整高新技术格\n式电影产业链，多项关键技术指标位居世界第一，在全球电影技术领域实现“换道超车”，标志\n着中国电影放映技术和装备在全球高端放映领域占据“领跑”地位。在巨幕                                  LED  透声领域，CLED\n成为开孔率最大，屏幕最薄，还原声音品质最完美的系统。\n\n    加快技术推广与创新应用。国内已开业                  CINITY  影厅  248 个，海外已开业       CINITY  影厅   10个，\n德国、沙特阿拉伯、土耳其、西班牙等另有                     16个  CINITY  影厅待建。CINITY       science已在全国    5\n家科技馆安装落地，其中上海科技馆                 CLED  巨幕厅于     2026 年 1 月开映，成为目前全球最大             CLED\n巨幕影院。CINITY-X       已完成原型设计和运行疲劳测试，形成了完整的技术标准与产品系列化。\n专属摄影机     CINITY  camera 已投入实战拍摄测试阶段，即将投入全面的市场应用。\n    （四）深化改革创新，激发内生动力\n\n    报告期内，公司实施制片制作两大业务体系重组打造中影制片厂，形成以创作为核心，贯穿\n投资、开发、生产、运营的组织架构，重塑电影创作“生产力”。重构发行业务体系，以全新的\n发行矩阵重塑专业化竞争优势，厚植全链条发行能力，丰富多场景文化供给。全面梳理旗下影院\n资产与运营体系，加强统一管理、创新特色经营，提升中影影院综合竞争力。加强精细化管理，\n设立财务管理中心，通过构建业财融合的一体化管控体系，有效提升资源配置效率与抗风险能力。\n新设人才发展中心，聚焦战略人才梯队建设，为改革深化与业务拓展提供坚实人力支撑。\n    （五）优化治理结构，厚植品牌文化\n    公司积极贯彻新《公司法》精神，优化公司治理结构，将监事会所对应的各项监督职责，系\n统落实到审计委员会的实际工作流程与日常操作规范之中。为贯彻中央文化企业治理要求，首次\n组建董事会艺术委员会，吸纳专业强、声誉好的电影艺术家为专家委员，为电影创作、人才建设\n提供更多资源与支持。在换届组建新一届董事会的基础上，进行专委会职能归并优化，实现人才\n战略闭环管理。全面加强品牌管理，推动品牌战略与企业发展战略一体部署、同步实施，深化社\n会各界对中影的理解和认知，在文化传承的基础上，推出“旗帜”版品牌标识，展现中影人勇于\n迎接时代挑战、“向新求新”的奋进态度。举办“扎根沃土·向新而生”品牌焕新发布会，让业\n内外看到中影崭新的面貌与未来，发展的信心与决心，让企业文化更有温度、更有凝聚力、更深\n入人心。\n    2025年，公司再次荣获“全国文化企业                 30 强”，连续      8年获评上交所信息披露工作              A 级评\n价，保持为“上证公司治理指数”样本企业。报告期内，基于公司新发展方面的治理实践，公司\n获评上市公司“董事会最佳实践案例”“年报业绩说明会最佳实践案例”“可持续发展优秀实践\n案例”“董事会办公室最佳实践案例”等。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                        20 /260"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0009",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "三、经营情况讨论与分析"
+        ],
+        "physical_pages": [
+          21
+        ],
+        "source_spans": [
+          {
+            "page": 21,
+            "start": 0,
+            "end": 84,
+            "quote": "中国电影产业集团股份有限公司                                                          2025年年度报告\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0010",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "五、报告期内主要经营情况",
+          "(一) 主营业务情况"
+        ],
+        "physical_pages": [
+          22
+        ],
+        "source_spans": [
+          {
+            "page": 22,
+            "start": 106,
+            "end": 2289,
+            "quote": "(一)  主营业务情况\n\n    1.创作板块\n    公司坚持以创作为核心，积极推进优质电影创作生产。报告期内，公司主导或参与出品并投\n放市场的电影共         39 部，累计实现票房          146.04 亿元注1，占全国同期国产电影票房总额的                     35.37%。\n\n国产影片票房前十的影片中，公司出品电影占据                          5位，公司主出品电影《南京照相馆》《志愿军：\n浴血和平》分获暑期档、国庆档票房冠军，并居档期内观众满意度榜首。国内外重大电影节中，\n公司出品影片获华表奖、金鸡奖等                   151个国内外奖项。\n    报告期内上映的公司出品影片中，票房前五位影片情况如下表：\n\n序号                片名                     上映时间                 出品方式            票房（万元）\n\n  1             唐探   1900            2025 年  1月  29 日         参投出品              361,246.02\n\n  2            南京照相馆                 2025 年  7月  25 日         主投出品              301,730.27\n\n  3           浪浪山小妖怪                 2025 年  8 月  2日          参投出品              171,920.97\n\n  4         熊出没·重启未来                 2025 年  1月  29 日         参投出品               82,226.02\n\n  5      射雕英雄传：侠之大者                  2025 年  1月  29 日         主投出品               69,027.76\n\n    2026 年春节档上映的         7 部影片中，公司主导或参与出品影片                    5 部。其中，科幻题材电影《星\n河入梦》为国产科幻电影注入全新表达；电影《飞驰人生                               3》延续其系励志喜剧风格，再燃赛道\n激情，成为春节档票房冠军；《惊蛰无声》在题材创新上实现突破，取得春节档票房第二名；武\n侠电影《镖人：风起大漠》实现票房与口碑双逆袭，取得春节档票房第三名。\n    截至本报告披露日，公司正在创作开发中项目                         80 余部，其中原创项目近             40 部。包括纪念建\n军百年的重点影片《无限之战》，纪念改革开放                          50周年的电影《我不是梵高》，硬科幻电影《流\n浪地球    3》等。\n    截至本报告披露日，“中影青年电影人计划”已上映影片                               10 部，包括《非传统浪漫关系》《飞\n行家》等。现有         9个项目进入摄制或后期拍摄中。\n    截至本报告披露日，公司参与出品并投放市场的影剧项目共                                 12部，包括剧集《岁月有情时》\n《我叫赵甲第        2》《暗潮缉凶》《正当防卫》；短剧《燃情》《熊猫与你，滚滚而来！》；网络\n电影《黑白潜心         2》《驱魔龙族马小玲》等。\n    2.发行板块\n    报告期内，公司共发行影片               616 部，实现票房        365.93亿元注   2，占全国票房总额的           78.38%，保\n\n持了较为稳固的市场份额。其中，公司主导或参与发行国产影片                                   469 部，累计票房        303.6 亿元，\n占同期全国国产影片票房总额的                 81.92%；发行进口影片          147 部，累计票房        62.33 亿元，占全国同\n期进口影片票房总额的            64.76%。中影网络部署影院近万家，高速传输单片不超过                             2小时、较其他\n网络提效     60%，为电影市场的扩容、创新、增效提供有力支撑。\n\n\n\n注1\n  票房数据来源于国家电影事业发展专项资金管理委员会办公室和拓普电影数据。本部分为截至                                      2025 年 12月\n31日的含服务费全国票房。\n注2\n  本段所述影片包含上年跨期上映影片的当期数据，全国票房统计不含服务费及二级市场放映收入。\n                                           22 /260"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0011",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "五、报告期内主要经营情况",
+          "(一) 主营业务情况"
+        ],
+        "physical_pages": [
+          23
+        ],
+        "source_spans": [
+          {
+            "page": 23,
+            "start": 0,
+            "end": 2420,
+            "quote": "中国电影产业集团股份有限公司                                                                2025年年度报告\n\n\n    深挖供需潜力。扩大影院公共文化阵地效应，推出系列预约放映主题活动，探索首映云直播\n等创新模式，打造消费观影新体验。报告期内，公司开展预约放映活动超                                      1.63万场，包括“银幕\n调色盘”“漫游暑假”“星河手记”等预约放映主题活动，打造线上线下结合的用户消费观影模\n式。\n\n    公司积极加强与中央广播电视总台、国家大剧院、腾讯、京东等机构及企业的合作，通过影\n院直播模式，将音乐、赛事、歌剧等优质文化内容引入影院。报告期内，共举办影院直播活动                                              2,000\n余场，包括“此时此刻——中国人民抗日战争暨世界反法西斯战争胜利                                    80周年直播进院线”活动，\n吸引百余家影院、万名观众参与；成功举办“第九届国家大剧院国际歌剧电影展”、2025                                            年维也\n纳新年音乐会、2025NBA          赛事等影院直播活动，有效丰富了影院放映内容，为观众打造了全新的\n文化社交体验。\n    截至报告期末，中影影视思政大课堂和中影校园影视公益服务平台共覆盖                                       2,972 所大中小学\n校、社区等，累计订购影片              33,324 场。中影创新与红旗出版社联合打造“中影红旗课堂”，在江\n西瑞金科技馆举办“光影科学梦”等专题放映活动，获得各界好评。\n    3.放映板块\n    截至报告期末，公司旗下控参股院线和控股影院合计覆盖全国                                25,818块银幕和      319.46万席座\n位，公司银幕市场占有率为              31.26%。\n\n    报告期内，公司持续推动影院投资向影院管理转型，新开业控股影院                                    5 家，根据优化经营的\n安排关停     8家影院。公司营业控股影院合计实现总票房                       7.69亿元，占全国当期票房总额的                1.65%；\n观影人次共      1,971万，平均单银幕产出            82.41万元，经营指标居于行业领先。截至报告期末，公司\n旗下共有营业控股影院            121 家，银幕     914 块。\n    报告期内，公司下属控参股院线合计新加盟影院                          263 家，新增银幕        1,508块。控参股院线在\n报告期内实现总票房           139.67亿元，观影人次共          3.39 亿。在全国票房前十院线中，中影院线、中影\n南方分列第      2 名、第    3名。院线旗下        28 家影院跻身全国影院票房百强。\n    4.科技板块\n    报告期内，国家重点研发计划《高格式电影全产业链关键技术系统研发与应用》已完成多项\n重点任务，项目成果获得             2025 年中国电影电视技术学会科技进步奖一等奖，并实现规模化应用。\n截至报告期末，累计取得电影科技相关知识产权                         540 项。\n    中影   CLED  高格式放映系统         10 米、20   米、23   米银幕均获全球首个通过              DCI（国际数字电影\n倡导组织）最新认证的产品，在高端电影放映领域取得多个世界第一，在巨幕                                        LED  透声领域实现\n了开孔率最大，屏幕最薄，完美还原影院                      LED 屏幕声音品质。中影            CINITY  专属摄影机      CINITY\ncamera已在   2025 年  12 月底完成研发，其技术架构全部自主研发，支持原生                          4K、基础帧率       120fps，\n并具备    CINITY  专属色彩空间，已进入技术测试，即将投入应用。CINITY-X                             产品研发取得重要\n进展，完成了影院外多应用场景的产品定义、原型机生产和测试，已具备批量生产条件，明确了\n该产品的解决方案与战略定位。\n    截至报告期末，国内已开业               CINITY  影厅   248 个，其中      CLED  影厅   67 个。海外开业和在建\nCINITY 影厅   26 个。累计制作        CINITY  版本影片     466 部，其中高帧率影片           72 部。在《阿凡达         3》\n上映期间，CLED        影厅以场均       128 人次、上座率        40.6%位列全国特效影厅首位。CINITY                science\n\n\n                                          23 /260"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0012",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "五、报告期内主要经营情况",
+          "(一) 主营业务情况"
+        ],
+        "physical_pages": [
+          24
+        ],
+        "source_spans": [
+          {
+            "page": 24,
+            "start": 0,
+            "end": 1249,
+            "quote": "中国电影产业集团股份有限公司                                                              2025年年度报告\n\n\n已在全国     5家科技馆安装落地，其中上海科技馆                    CLED  巨幕厅于     2026 年 1 月开映，成为目前全\n球最大   CLED   巨幕影院。\n    报告期内，中影巴可被授牌认定为“北京市外资研发中心”，成为中国电影放映领域首家获\n此资质的企业。中影巴可放映机全年新增销售                       1,636套，在同期全国新增银幕市场占比为                   62%。\n截至报告期末，中影巴可放映机已累计销售                     46,891套。“中影综合业务服务平台”接入影院超                   10,000\n家，为中影预约放映、影院直播、影片传输等业务提供了技术服务和运营支持。\n    报告期内，中影人工智能研究院在电影译制、配音、短片创作上做了深入探索，已完成                                             AI\n配音译制系统的一期研发目标，为上合国家组织电影节                           40 余部参展影片译制多语种版本。\n    5.服务板块\n    中影制片厂不断提升制作与服务能力，助力影视项目创作。报告期内，中影制片厂共计为                                           393\n部影视作品提供了制作服务，包括《南京照相馆》《志愿军：浴血和平》《射雕英雄传：侠之大\n者》等   198 部电影作品，《冬去春来》《漂洋过海来看你》《雨霖铃》《胭脂粉黛悦己容》等                                         19\n部电视剧、网络剧、短剧作品，以及                  176 部纪录片、宣传片等。中影云平台持续优化“中影电影\n通”APP，围绕“预约放映”、影院直播等新业务模式，完善平台系统功能，满足用户的多样化\n观影需求。截至报告期末，中影云票务平台注册用户                           1,889.9万人，已接入影院         11,940 家，超过\n全国可统计票房影院总数             88%。中影融资持续推进设备直租、售后回租、融资租赁等业务。截至\n报告期末，融资合同余额             1.22亿元，服务中的影投、影院等客户共                   95家。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                         24 /260"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0013",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "五、报告期内主要经营情况",
+          "(一) 主营业务情况"
+        ],
+        "physical_pages": [
+          25
+        ],
+        "source_spans": [
+          {
+            "page": 25,
+            "start": 0,
+            "end": 106,
+            "quote": "中国电影产业集团股份有限公司                                                                               2025 年年度报告\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0014",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第三节 管理层讨论与分析",
+          "主营业务分产品情况"
+        ],
+        "physical_pages": [
+          26
+        ],
+        "source_spans": [
+          {
+            "page": 26,
+            "start": 1272,
+            "end": 2706,
+            "quote": "主营业务分产品情况\n   分产品                        营业收入                            营业成本                   毛利率（%）                    营业收入比上年增减                         营业成本比上年                      毛利率比上年增减\n                                                                                                                        （%）                          增减（%）                            （%）\n创作板块                             748,047,238.26           1,021,440,082.10                       -36.55                               22.89                      40.61         减少     17.21  个百分点\n发行板块                           2,144,124,910.16           1,561,935,691.23                        27.15                                 9.95                     14.98         减少     3.19  个百分点\n放映板块                             925,646,169.44              785,535,435.19                       15.14                                -1.18                      -7.15        增加     5.46  个百分点\n科技板块                             707,087,862.73              524,811,787.44                       25.78                              -13.31                       -7.06         减少     4.99  个百分点\n服务板块                             263,335,059.87              197,687,566.76                       24.93                               24.21                      43.26          减少     9.98  个百分点\n                                                                                       "
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0015",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第八节 财务报告",
+          "合同负债账面价值发生重大变动情况",
+          "34、 收入",
+          "(1). 按照业务类型披露收入确认和计量所采用的会计政策"
+        ],
+        "physical_pages": [
+          137
+        ],
+        "source_spans": [
+          {
+            "page": 137,
+            "start": 386,
+            "end": 1406,
+            "quote": "(1).    按照业务类型披露收入确认和计量所采用的会计政策\n√适用    □不适用\n    本公司在履行了合同中的履约义务，即客户取得相关商品或服务的控制权时，按预期有权收\n取的对价金额确认收入。\n\n    合同中包含两项或多项履约义务的，本公司在合同开始日，按照各单项履约义务所承诺商品\n或服务的单独售价的相对比例，将交易价格分摊至各单项履约义务，按照分摊至各单项履约义务\n的交易价格计量收入。附有客户额外购买选择权（例如客户奖励积分、未来购买商品的折扣券等）\n的合同，本公司评估该选择权是否向客户提供了一项重大权利。提供重大权利的，本公司将其作\n为单项履约义务。附有质量保证条款的合同，本公司对其所提供的质量保证的性质进行分析，如\n果质量保证在向客户保证所销售的商品符合既定标准之外提供了一项单独服务，本公司将其作为\n单项履约义务。否则，本公司按照《企业会计准则第                        13号——或有事项》的规定进行会计处理。\n\n    交易价格是本公司因向用户转让商品或服务而预期有权收取的对价金额，不包括代第三方收\n取的款项。本公司确认的交易价格不超过在相关不确定性消除时累计已确认收入极可能不会发生\n重大转回的金额。有权收取的对价是非现金形式时，本公司按照非现金对价的公允价值确定交易\n价格。非现金对价的公允价值不能合理估计的，本公司参照承诺向客户转让商品或提供服务的单\n独售价间接确定交易价格。预期将退还给用户的款项作为退货负债，不计入交易价格。合同中存\n在重大融资成分的，本公司按照假定用户在取得商品或服务控制权时即以现金支付的应付金额确\n定交易价格。该交易价格与合同对价之间的差额，在合同期间内采用实际利率法摊销。合同开始\n日，本公司预计用户取得商品或服务控制权与用户支付价款间隔不超过一年的，不考虑合同中存\n在的重大融资成分。\n\n    满足下列条件之一时，本公司属于在某一时段内履行履约义务；否则，属于在某一时点履行\n履约义务：\n\n    ①客户在本公司履约的同时即取得并消耗本公司履约所带来的经济利益。\n\n    ②客户能够控制本公司履约过程中在建的商品。\n\n    ③本公司履约过程中所产出的商品具有不可替代用途，且本公司在整个合同期间内有权就累\n计至今已完成的履约部分收取款项。\n\n\n\n\n\n                                        137/260"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0016",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第八节 财务报告",
+          "合同负债账面价值发生重大变动情况",
+          "34、 收入",
+          "(1). 按照业务类型披露收入确认和计量所采用的会计政策"
+        ],
+        "physical_pages": [
+          138
+        ],
+        "source_spans": [
+          {
+            "page": 138,
+            "start": 0,
+            "end": 1302,
+            "quote": "  中国电影产业集团股份有限公司                                                       2025年年度报告\n\n    对于在某一时段内履行的履约义务，本公司在该段时间内按照履约进度确认收入。履约进度\n不能合理确定时，本公司已经发生的成本预计能够得到补偿的，按照已经发生的成本金额确认收\n入，直到履约进度能够合理确定为止。\n\n    对于在某一时点履行的履约义务，本公司在客户取得相关商品或服务控制权时点确认收入。\n在判断客户是否已取得商品或服务控制权时，本公司会考虑下列迹象：\n\n    ①本公司就该商品或服务享有现时收款权利，即客户就该商品负有现时付款义务。\n\n    ②本公司已将该商品的法定所有权转移给客户，即客户已拥有该商品的法定所有权。\n\n    ③本公司已将该商品的实物转移给客户，即客户已实物占有该商品。\n\n    ④本公司已将该商品所有权上的主要风险和报酬转移给客户，即客户已取得该商品所有权上\n的主要风险和报酬。\n\n    ⑤客户已接受该商品或服务。\n\n    ⑥其他表明客户已取得商品控制权的迹象。\n\n    本公司已向客户转让商品或服务而有权收取对价的权利（且该权利取决于时间流逝之外的其\n他因素）作为合同资产，合同资产以预期信用损失为基础计提减值（参见附注五、11）。本公司\n拥有的、无条件（仅取决于时间流逝）向客户收取对价的权利作为应收款项列示。本公司已收或\n应收客户对价而应向客户转让商品或服务的义务作为合同负债。\n\n    同一合同下的合同资产和合同负债以净额列示，净额为借方余额的，根据其流动性在“合同\n资产”或“其他非流动资产”项目中列示；净额为贷方余额的，根据其流动性在“合同负债”或\n“其他非流动负债”项目中列示。\n\n    本公司收入确认的具体方法如下：\n\n    （1）影视服务收入\n\n    ①销售商品\n\n    本公司销售商品并在客户取得相关商品的控制权时，根据历史经验，按照期望值法确定折扣\n金额，按照合同对价扣除预计折扣金额后的净额确认收入。本公司为部分产品提供产品质量保证，\n并确认相应的预计负债。\n\n    ②提供服务\n\n    由于本公司履约过程中所提供的劳务、维保等服务具有不可替代用途，且本公司在整个合同\n期间内有权就累计至今已完成的履约部分收取款项，本公司将其作为在某一时段内履行的履约义\n务，按照履约进度确认收入，履约进度不能合理确定的除外。对于履约进度不能合理确定时，本\n公司已经发生的成本预计能够得到补偿的，按照已经发生的成本金额确认收入，直到履约进度能\n够合理确定为止。已经发生的成本如预计不能得到补偿的，则不确认收入。\n\n    （2）影视制作收入\n\n    ①本公司投资制作的影片及影视剧，于影片及影视剧公映后，依据其制片合同、分账协议、\n租片协议、版权销售等的合同约定确认收入。\n\n    ②受托承担影片及影视剧制作的，于制作完成并交付时，按预期有权收取的对价金额确认收\n入。\n\n                                        138/260"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0017",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第八节 财务报告",
+          "合同负债账面价值发生重大变动情况",
+          "34、 收入",
+          "(1). 按照业务类型披露收入确认和计量所采用的会计政策"
+        ],
+        "physical_pages": [
+          139
+        ],
+        "source_spans": [
+          {
+            "page": 139,
+            "start": 0,
+            "end": 779,
+            "quote": "  中国电影产业集团股份有限公司                                                        2025年年度报告\n\n    ③受托承担影片及影视剧前后期各类加工制作的，于各类加工制作完成并交付时，按预期有\n权收取的对价金额确认收入。\n\n    （3）放映收入\n\n    ①影片放映收入，于影片公映时按所收取票款确认电影放映收入。对于影院采用电影卡、兑\n换券（包含数码兑换形式）等方式预售电影票的，于持有人实际兑换电影票场次的影片公映时确\n认收入。\n\n    ②广告收入在已提供广告服务（广告见诸媒体）并按预期有权收取的对价金额确认收入。\n\n    （4）发行收入\n\n    ①分账发行的，于影片公映后依据其分账协议的约定确认收入。\n\n    ②代理发行的，于发行劳务已提供并按预期有权收取的对价金额确认收入。\n\n    ③买断销售的，于影片相关资料交付使用并按预期有权收取的对价金额确认收入。\n\n    ④电影版权收入，在该版权转移并按预期有权收取的对价金额确认收入。\n\n    （5）其他服务收入\n\n    ①艺人代理服务收入：在公司旗下艺人从事公司与艺人签订的经纪合约中约定的演艺等活动\n取得收入时，公司根据与艺人签订的经纪合约中约定的方式确认收入。\n\n    ②企业客户艺人服务收入：在履行了合同中的履约义务，即客户取得相关服务的控制权时，\n按预期有权收取的对价金额确认收入。\n\n    ③教育培训收入：本公司提供的教育培训等劳务收入于完成培训服务时确认收入。含有退费\n条款约定的协议，于提供服务的有效期将不予退费部分确认为收入；退费部分则根据协议约定，\n在满足不退费条件时确认为收入。\n\n    （6）让渡资产使用权\n\n    利息收入按照其他方使用本公司货币资金的时间，采用实际利率计算确定。\n\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0018",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第八节 财务报告",
+          "二、将重",
+          "61、营业收入和营业成本",
+          "(2).营业收入、营业成本的分解信息"
+        ],
+        "physical_pages": [
+          196
+        ],
+        "source_spans": [
+          {
+            "page": 196,
+            "start": 1201,
+            "end": 3871,
+            "quote": "(2).  营业收入、营业成本的分解信息\n√适用       □不适用\n                                                                                                         单位：元币种：人民币\n                  合同分类                                                                 合计\n                                                              营业收入                                   营业成本\n主要业务类型\n主营业务：\n发行业务                                                         2,144,124,910.16                            1,561,935,691.23\n放映业务                                                            925,646,169.44                             785,535,435.19\n服务业务                                                            263,335,059.87                             197,687,566.76\n创作业务                                                            748,047,238.26                           1,021,440,082.10\n科技业务                                                            707,087,862.73                             524,811,787.44\n其他业务：\n酒店服务业务                                                           17,150,249.04                                 6,378,753.72\n其他服务业务                                                           27,733,847.78                               21,704,362.76\n市场或客户类型\n国内\n东北区                                                             216,723,199.73                             144,849,303.02\n华北区                                                          1,118,423,223.81                            1,489,335,608.98\n华中区                                                             458,385,896.69                             312,951,138.40\n华东区                                                          1,668,144,878.66                            1,265,887,433.90\n西北区                                                             242,297,794.84                             169,448,588.32\n西南区                                                             338,033,826.34                             194,817,171.54\n华南区                                                             749,334,430.96                             515,224,001.68\n国外                                                               41,782,086.25                               26,980,433.36\n按商品转让的时间分类\n在某一时点确认                                                      4,713,445,349.59                            4,071,361,554.72\n在某一时段确认                                                         119,679,987.69                               48,132,124.48\n                     合计                                      4,833,125,337.28                            4,119,493,679.20\n\n其他说明：\n\n                                                               196/  260"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      },
+      {
+        "evidence_id": "source-0019",
+        "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "section_path": [
+          "第八节 财务报告",
+          "二、将重",
+          "61、营业收入和营业成本",
+          "(2).营业收入、营业成本的分解信息"
+        ],
+        "physical_pages": [
+          197
+        ],
+        "source_spans": [
+          {
+            "page": 197,
+            "start": 0,
+            "end": 136,
+            "quote": "  中国电影产业集团股份有限公司                                                                                          2025  年年度报告\n\n\n□适用       √不适用\n\n"
+          }
+        ],
+        "table_context": "相邻片段按原页顺序保留；续表的表头、单位与数据须共同引用。"
+      }
+    ],
+    "limitations": [
+      "本底稿仅基于选定章节，未读取行业背景、政策法规、资产与子公司明细、分部信息、治理薪酬、风险提示及未来计划等，不构成对全报告的完整性判断。",
+      "金额和比例均按来源原文保留；不同来源的票房、银幕覆盖、平台接入和财务收入口径不同，不能直接相加或等同。",
+      "未获取创新板块单独收入金额、票务平台佣金率、融资租赁利率及分板块利润等未在选定章节披露的信息。"
+    ],
+    "supply_chain": null,
+    "generation": {
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "section_guide_version": "company_profile_section_guide.2026-12-01.earning-first.v6",
+      "selection": {
+        "purpose": "select_profile_sections",
+        "request_id": "bp-work-5bae38634374837d76171201:workpaper:sections",
+        "request_hash": "ec771b325b666f07c36b7a000114d3ac211fda4f8518beee6cc2c063cac8c2f8",
+        "response_hash": "cd80bf3800985562958438f9793be777fede384682dd0eae24b31f914c4964a8",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "c15aa3800c18e0a27808bcaf29eef886c3d3df830a0cdcf95b2705681787907f",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 31518,
+          "output_tokens": 7168,
+          "total_tokens": 38686
+        },
+        "scope_kind": "report_heading_index",
+        "heading_count": 1212,
+        "section_ids": [
+          "section-0001",
+          "section-0002",
+          "section-0003",
+          "section-0004",
+          "section-0005",
+          "section-0006",
+          "section-0007",
+          "section-0008",
+          "section-0009",
+          "section-0010",
+          "section-0011",
+          "section-0012",
+          "section-0013",
+          "section-0014",
+          "section-0015",
+          "section-0016",
+          "section-0017",
+          "section-0018",
+          "section-0019",
+          "section-0020",
+          "section-0021",
+          "section-0022",
+          "section-0023",
+          "section-0024",
+          "section-0025",
+          "section-0026",
+          "section-0027",
+          "section-0028",
+          "section-0029",
+          "section-0030",
+          "section-0031",
+          "section-0032",
+          "section-0033",
+          "section-0034",
+          "section-0035",
+          "section-0036",
+          "section-0037",
+          "section-0038",
+          "section-0039",
+          "section-0040",
+          "section-0041",
+          "section-0042",
+          "section-0043",
+          "section-0044",
+          "section-0045",
+          "section-0046",
+          "section-0047",
+          "section-0048",
+          "section-0049",
+          "section-0050",
+          "section-0051",
+          "section-0052",
+          "section-0053",
+          "section-0054",
+          "section-0055",
+          "section-0056",
+          "section-0057",
+          "section-0058",
+          "section-0059",
+          "section-0060",
+          "section-0061",
+          "section-0062",
+          "section-0063",
+          "section-0064",
+          "section-0065",
+          "section-0066",
+          "section-0067",
+          "section-0068",
+          "section-0069",
+          "section-0070",
+          "section-0071",
+          "section-0072",
+          "section-0073",
+          "section-0074",
+          "section-0075",
+          "section-0076",
+          "section-0077",
+          "section-0078",
+          "section-0079",
+          "section-0080",
+          "section-0081",
+          "section-0082",
+          "section-0083",
+          "section-0084",
+          "section-0085",
+          "section-0086",
+          "section-0087",
+          "section-0088",
+          "section-0089",
+          "section-0090",
+          "section-0091",
+          "section-0092",
+          "section-0093",
+          "section-0094",
+          "section-0095",
+          "section-0096",
+          "section-0097",
+          "section-0098",
+          "section-0099",
+          "section-0100",
+          "section-0101",
+          "section-0102",
+          "section-0103",
+          "section-0104",
+          "section-0105",
+          "section-0106",
+          "section-0107",
+          "section-0108",
+          "section-0109",
+          "section-0110",
+          "section-0111",
+          "section-0112",
+          "section-0113",
+          "section-0114",
+          "section-0115",
+          "section-0116",
+          "section-0117",
+          "section-0118",
+          "section-0119",
+          "section-0120",
+          "section-0121",
+          "section-0122",
+          "section-0123",
+          "section-0124",
+          "section-0125",
+          "section-0126",
+          "section-0127",
+          "section-0128",
+          "section-0129",
+          "section-0130",
+          "section-0131",
+          "section-0132",
+          "section-0133",
+          "section-0134",
+          "section-0135",
+          "section-0136",
+          "section-0137",
+          "section-0138",
+          "section-0139",
+          "section-0140",
+          "section-0141",
+          "section-0142",
+          "section-0143",
+          "section-0144",
+          "section-0145",
+          "section-0146",
+          "section-0147",
+          "section-0148",
+          "section-0149",
+          "section-0150",
+          "section-0151",
+          "section-0152",
+          "section-0153",
+          "section-0154",
+          "section-0155",
+          "section-0156",
+          "section-0157",
+          "section-0158",
+          "section-0159",
+          "section-0160",
+          "section-0161",
+          "section-0162",
+          "section-0163",
+          "section-0164",
+          "section-0165",
+          "section-0166",
+          "section-0167",
+          "section-0168",
+          "section-0169",
+          "section-0170",
+          "section-0171",
+          "section-0172",
+          "section-0173",
+          "section-0174",
+          "section-0175",
+          "section-0176",
+          "section-0177",
+          "section-0178",
+          "section-0179",
+          "section-0180",
+          "section-0181",
+          "section-0182",
+          "section-0183",
+          "section-0184",
+          "section-0185",
+          "section-0186",
+          "section-0187",
+          "section-0188",
+          "section-0189",
+          "section-0190",
+          "section-0191",
+          "section-0192",
+          "section-0193",
+          "section-0194",
+          "section-0195",
+          "section-0196",
+          "section-0197",
+          "section-0198",
+          "section-0199",
+          "section-0200",
+          "section-0201",
+          "section-0202",
+          "section-0203",
+          "section-0204",
+          "section-0205",
+          "section-0206",
+          "section-0207",
+          "section-0208",
+          "section-0209",
+          "section-0210",
+          "section-0211",
+          "section-0212",
+          "section-0213",
+          "section-0214",
+          "section-0215",
+          "section-0216",
+          "section-0217",
+          "section-0218",
+          "section-0219",
+          "section-0220",
+          "section-0221",
+          "section-0222",
+          "section-0223",
+          "section-0224",
+          "section-0225",
+          "section-0226",
+          "section-0227",
+          "section-0228",
+          "section-0229",
+          "section-0230",
+          "section-0231",
+          "section-0232",
+          "section-0233",
+          "section-0234",
+          "section-0235",
+          "section-0236",
+          "section-0237",
+          "section-0238",
+          "section-0239",
+          "section-0240",
+          "section-0241",
+          "section-0242",
+          "section-0243",
+          "section-0244",
+          "section-0245",
+          "section-0246",
+          "section-0247",
+          "section-0248",
+          "section-0249",
+          "section-0250",
+          "section-0251",
+          "section-0252",
+          "section-0253",
+          "section-0254",
+          "section-0255",
+          "section-0256",
+          "section-0257",
+          "section-0258",
+          "section-0259",
+          "section-0260",
+          "section-0261",
+          "section-0262",
+          "section-0263",
+          "section-0264",
+          "section-0265",
+          "section-0266",
+          "section-0267",
+          "section-0268",
+          "section-0269",
+          "section-0270",
+          "section-0271",
+          "section-0272",
+          "section-0273",
+          "section-0274",
+          "section-0275",
+          "section-0276",
+          "section-0277",
+          "section-0278",
+          "section-0279",
+          "section-0280",
+          "section-0281",
+          "section-0282",
+          "section-0283",
+          "section-0284",
+          "section-0285",
+          "section-0286",
+          "section-0287",
+          "section-0288",
+          "section-0289",
+          "section-0290",
+          "section-0291",
+          "section-0292",
+          "section-0293",
+          "section-0294",
+          "section-0295",
+          "section-0296",
+          "section-0297",
+          "section-0298",
+          "section-0299",
+          "section-0300",
+          "section-0301",
+          "section-0302",
+          "section-0303",
+          "section-0304",
+          "section-0305",
+          "section-0306",
+          "section-0307",
+          "section-0308",
+          "section-0309",
+          "section-0310",
+          "section-0311",
+          "section-0312",
+          "section-0313",
+          "section-0314",
+          "section-0315",
+          "section-0316",
+          "section-0317",
+          "section-0318",
+          "section-0319",
+          "section-0320",
+          "section-0321",
+          "section-0322",
+          "section-0323",
+          "section-0324",
+          "section-0325",
+          "section-0326",
+          "section-0327",
+          "section-0328",
+          "section-0329",
+          "section-0330",
+          "section-0331",
+          "section-0332",
+          "section-0333",
+          "section-0334",
+          "section-0335",
+          "section-0336",
+          "section-0337",
+          "section-0338",
+          "section-0339",
+          "section-0340",
+          "section-0341",
+          "section-0342",
+          "section-0343",
+          "section-0344",
+          "section-0345",
+          "section-0346",
+          "section-0347",
+          "section-0348",
+          "section-0349",
+          "section-0350",
+          "section-0351",
+          "section-0352",
+          "section-0353",
+          "section-0354",
+          "section-0355",
+          "section-0356",
+          "section-0357",
+          "section-0358",
+          "section-0359",
+          "section-0360",
+          "section-0361",
+          "section-0362",
+          "section-0363",
+          "section-0364",
+          "section-0365",
+          "section-0366",
+          "section-0367",
+          "section-0368",
+          "section-0369",
+          "section-0370",
+          "section-0371",
+          "section-0372",
+          "section-0373",
+          "section-0374",
+          "section-0375",
+          "section-0376",
+          "section-0377",
+          "section-0378",
+          "section-0379",
+          "section-0380",
+          "section-0381",
+          "section-0382",
+          "section-0383",
+          "section-0384",
+          "section-0385",
+          "section-0386",
+          "section-0387",
+          "section-0388",
+          "section-0389",
+          "section-0390",
+          "section-0391",
+          "section-0392",
+          "section-0393",
+          "section-0394",
+          "section-0395",
+          "section-0396",
+          "section-0397",
+          "section-0398",
+          "section-0399",
+          "section-0400",
+          "section-0401",
+          "section-0402",
+          "section-0403",
+          "section-0404",
+          "section-0405",
+          "section-0406",
+          "section-0407",
+          "section-0408",
+          "section-0409",
+          "section-0410",
+          "section-0411",
+          "section-0412",
+          "section-0413",
+          "section-0414",
+          "section-0415",
+          "section-0416",
+          "section-0417",
+          "section-0418",
+          "section-0419",
+          "section-0420",
+          "section-0421",
+          "section-0422",
+          "section-0423",
+          "section-0424",
+          "section-0425",
+          "section-0426",
+          "section-0427",
+          "section-0428",
+          "section-0429",
+          "section-0430",
+          "section-0431",
+          "section-0432",
+          "section-0433",
+          "section-0434",
+          "section-0435",
+          "section-0436",
+          "section-0437",
+          "section-0438",
+          "section-0439",
+          "section-0440",
+          "section-0441",
+          "section-0442",
+          "section-0443",
+          "section-0444",
+          "section-0445",
+          "section-0446",
+          "section-0447",
+          "section-0448",
+          "section-0449",
+          "section-0450",
+          "section-0451",
+          "section-0452",
+          "section-0453",
+          "section-0454",
+          "section-0455",
+          "section-0456",
+          "section-0457",
+          "section-0458",
+          "section-0459",
+          "section-0460",
+          "section-0461",
+          "section-0462",
+          "section-0463",
+          "section-0464",
+          "section-0465",
+          "section-0466",
+          "section-0467",
+          "section-0468",
+          "section-0469",
+          "section-0470",
+          "section-0471",
+          "section-0472",
+          "section-0473",
+          "section-0474",
+          "section-0475",
+          "section-0476",
+          "section-0477",
+          "section-0478",
+          "section-0479",
+          "section-0480",
+          "section-0481",
+          "section-0482",
+          "section-0483",
+          "section-0484",
+          "section-0485",
+          "section-0486",
+          "section-0487",
+          "section-0488",
+          "section-0489",
+          "section-0490",
+          "section-0491",
+          "section-0492",
+          "section-0493",
+          "section-0494",
+          "section-0495",
+          "section-0496",
+          "section-0497",
+          "section-0498",
+          "section-0499",
+          "section-0500",
+          "section-0501",
+          "section-0502",
+          "section-0503",
+          "section-0504",
+          "section-0505",
+          "section-0506",
+          "section-0507",
+          "section-0508",
+          "section-0509",
+          "section-0510",
+          "section-0511",
+          "section-0512",
+          "section-0513",
+          "section-0514",
+          "section-0515",
+          "section-0516",
+          "section-0517",
+          "section-0518",
+          "section-0519",
+          "section-0520",
+          "section-0521",
+          "section-0522",
+          "section-0523",
+          "section-0524",
+          "section-0525",
+          "section-0526",
+          "section-0527",
+          "section-0528",
+          "section-0529",
+          "section-0530",
+          "section-0531",
+          "section-0532",
+          "section-0533",
+          "section-0534",
+          "section-0535",
+          "section-0536",
+          "section-0537",
+          "section-0538",
+          "section-0539",
+          "section-0540",
+          "section-0541",
+          "section-0542",
+          "section-0543",
+          "section-0544",
+          "section-0545",
+          "section-0546",
+          "section-0547",
+          "section-0548",
+          "section-0549",
+          "section-0550",
+          "section-0551",
+          "section-0552",
+          "section-0553",
+          "section-0554",
+          "section-0555",
+          "section-0556",
+          "section-0557",
+          "section-0558",
+          "section-0559",
+          "section-0560",
+          "section-0561",
+          "section-0562",
+          "section-0563",
+          "section-0564",
+          "section-0565",
+          "section-0566",
+          "section-0567",
+          "section-0568",
+          "section-0569",
+          "section-0570",
+          "section-0571",
+          "section-0572",
+          "section-0573",
+          "section-0574",
+          "section-0575",
+          "section-0576",
+          "section-0577",
+          "section-0578",
+          "section-0579",
+          "section-0580",
+          "section-0581",
+          "section-0582",
+          "section-0583",
+          "section-0584",
+          "section-0585",
+          "section-0586",
+          "section-0587",
+          "section-0588",
+          "section-0589",
+          "section-0590",
+          "section-0591",
+          "section-0592",
+          "section-0593",
+          "section-0594",
+          "section-0595",
+          "section-0596",
+          "section-0597",
+          "section-0598",
+          "section-0599",
+          "section-0600",
+          "section-0601",
+          "section-0602",
+          "section-0603",
+          "section-0604",
+          "section-0605",
+          "section-0606",
+          "section-0607",
+          "section-0608",
+          "section-0609",
+          "section-0610",
+          "section-0611",
+          "section-0612",
+          "section-0613",
+          "section-0614",
+          "section-0615",
+          "section-0616",
+          "section-0617",
+          "section-0618",
+          "section-0619",
+          "section-0620",
+          "section-0621",
+          "section-0622",
+          "section-0623",
+          "section-0624",
+          "section-0625",
+          "section-0626",
+          "section-0627",
+          "section-0628",
+          "section-0629",
+          "section-0630",
+          "section-0631",
+          "section-0632",
+          "section-0633",
+          "section-0634",
+          "section-0635",
+          "section-0636",
+          "section-0637",
+          "section-0638",
+          "section-0639",
+          "section-0640",
+          "section-0641",
+          "section-0642",
+          "section-0643",
+          "section-0644",
+          "section-0645",
+          "section-0646",
+          "section-0647",
+          "section-0648",
+          "section-0649",
+          "section-0650",
+          "section-0651",
+          "section-0652",
+          "section-0653",
+          "section-0654",
+          "section-0655",
+          "section-0656",
+          "section-0657",
+          "section-0658",
+          "section-0659",
+          "section-0660",
+          "section-0661",
+          "section-0662",
+          "section-0663",
+          "section-0664",
+          "section-0665",
+          "section-0666",
+          "section-0667",
+          "section-0668",
+          "section-0669",
+          "section-0670",
+          "section-0671",
+          "section-0672",
+          "section-0673",
+          "section-0674",
+          "section-0675",
+          "section-0676",
+          "section-0677",
+          "section-0678",
+          "section-0679",
+          "section-0680",
+          "section-0681",
+          "section-0682",
+          "section-0683",
+          "section-0684",
+          "section-0685",
+          "section-0686",
+          "section-0687",
+          "section-0688",
+          "section-0689",
+          "section-0690",
+          "section-0691",
+          "section-0692",
+          "section-0693",
+          "section-0694",
+          "section-0695",
+          "section-0696",
+          "section-0697",
+          "section-0698",
+          "section-0699",
+          "section-0700",
+          "section-0701",
+          "section-0702",
+          "section-0703",
+          "section-0704",
+          "section-0705",
+          "section-0706",
+          "section-0707",
+          "section-0708",
+          "section-0709",
+          "section-0710",
+          "section-0711",
+          "section-0712",
+          "section-0713",
+          "section-0714",
+          "section-0715",
+          "section-0716",
+          "section-0717",
+          "section-0718",
+          "section-0719",
+          "section-0720",
+          "section-0721",
+          "section-0722",
+          "section-0723",
+          "section-0724",
+          "section-0725",
+          "section-0726",
+          "section-0727",
+          "section-0728",
+          "section-0729",
+          "section-0730",
+          "section-0731",
+          "section-0732",
+          "section-0733",
+          "section-0734",
+          "section-0735",
+          "section-0736",
+          "section-0737",
+          "section-0738",
+          "section-0739",
+          "section-0740",
+          "section-0741",
+          "section-0742",
+          "section-0743",
+          "section-0744",
+          "section-0745",
+          "section-0746",
+          "section-0747",
+          "section-0748",
+          "section-0749",
+          "section-0750",
+          "section-0751",
+          "section-0752",
+          "section-0753",
+          "section-0754",
+          "section-0755",
+          "section-0756",
+          "section-0757",
+          "section-0758",
+          "section-0759",
+          "section-0760",
+          "section-0761",
+          "section-0762",
+          "section-0763",
+          "section-0764",
+          "section-0765",
+          "section-0766",
+          "section-0767",
+          "section-0768",
+          "section-0769",
+          "section-0770",
+          "section-0771",
+          "section-0772",
+          "section-0773",
+          "section-0774",
+          "section-0775",
+          "section-0776",
+          "section-0777",
+          "section-0778",
+          "section-0779",
+          "section-0780",
+          "section-0781",
+          "section-0782",
+          "section-0783",
+          "section-0784",
+          "section-0785",
+          "section-0786",
+          "section-0787",
+          "section-0788",
+          "section-0789",
+          "section-0790",
+          "section-0791",
+          "section-0792",
+          "section-0793",
+          "section-0794",
+          "section-0795",
+          "section-0796",
+          "section-0797",
+          "section-0798",
+          "section-0799",
+          "section-0800",
+          "section-0801",
+          "section-0802",
+          "section-0803",
+          "section-0804",
+          "section-0805",
+          "section-0806",
+          "section-0807",
+          "section-0808",
+          "section-0809",
+          "section-0810",
+          "section-0811",
+          "section-0812",
+          "section-0813",
+          "section-0814",
+          "section-0815",
+          "section-0816",
+          "section-0817",
+          "section-0818",
+          "section-0819",
+          "section-0820",
+          "section-0821",
+          "section-0822",
+          "section-0823",
+          "section-0824",
+          "section-0825",
+          "section-0826",
+          "section-0827",
+          "section-0828",
+          "section-0829",
+          "section-0830",
+          "section-0831",
+          "section-0832",
+          "section-0833",
+          "section-0834",
+          "section-0835",
+          "section-0836",
+          "section-0837",
+          "section-0838",
+          "section-0839",
+          "section-0840",
+          "section-0841",
+          "section-0842",
+          "section-0843",
+          "section-0844",
+          "section-0845",
+          "section-0846",
+          "section-0847",
+          "section-0848",
+          "section-0849",
+          "section-0850",
+          "section-0851",
+          "section-0852",
+          "section-0853",
+          "section-0854",
+          "section-0855",
+          "section-0856",
+          "section-0857",
+          "section-0858",
+          "section-0859",
+          "section-0860",
+          "section-0861",
+          "section-0862",
+          "section-0863",
+          "section-0864",
+          "section-0865",
+          "section-0866",
+          "section-0867",
+          "section-0868",
+          "section-0869",
+          "section-0870",
+          "section-0871",
+          "section-0872",
+          "section-0873",
+          "section-0874",
+          "section-0875",
+          "section-0876",
+          "section-0877",
+          "section-0878",
+          "section-0879",
+          "section-0880",
+          "section-0881",
+          "section-0882",
+          "section-0883",
+          "section-0884",
+          "section-0885",
+          "section-0886",
+          "section-0887",
+          "section-0888",
+          "section-0889",
+          "section-0890",
+          "section-0891",
+          "section-0892",
+          "section-0893",
+          "section-0894",
+          "section-0895",
+          "section-0896",
+          "section-0897",
+          "section-0898",
+          "section-0899",
+          "section-0900",
+          "section-0901",
+          "section-0902",
+          "section-0903",
+          "section-0904",
+          "section-0905",
+          "section-0906",
+          "section-0907",
+          "section-0908",
+          "section-0909",
+          "section-0910",
+          "section-0911",
+          "section-0912",
+          "section-0913",
+          "section-0914",
+          "section-0915",
+          "section-0916",
+          "section-0917",
+          "section-0918",
+          "section-0919",
+          "section-0920",
+          "section-0921",
+          "section-0922",
+          "section-0923",
+          "section-0924",
+          "section-0925",
+          "section-0926",
+          "section-0927",
+          "section-0928",
+          "section-0929",
+          "section-0930",
+          "section-0931",
+          "section-0932",
+          "section-0933",
+          "section-0934",
+          "section-0935",
+          "section-0936",
+          "section-0937",
+          "section-0938",
+          "section-0939",
+          "section-0940",
+          "section-0941",
+          "section-0942",
+          "section-0943",
+          "section-0944",
+          "section-0945",
+          "section-0946",
+          "section-0947",
+          "section-0948",
+          "section-0949",
+          "section-0950",
+          "section-0951",
+          "section-0952",
+          "section-0953",
+          "section-0954",
+          "section-0955",
+          "section-0956",
+          "section-0957",
+          "section-0958",
+          "section-0959",
+          "section-0960",
+          "section-0961",
+          "section-0962",
+          "section-0963",
+          "section-0964",
+          "section-0965",
+          "section-0966",
+          "section-0967",
+          "section-0968",
+          "section-0969",
+          "section-0970",
+          "section-0971",
+          "section-0972",
+          "section-0973",
+          "section-0974",
+          "section-0975",
+          "section-0976",
+          "section-0977",
+          "section-0978",
+          "section-0979",
+          "section-0980",
+          "section-0981",
+          "section-0982",
+          "section-0983",
+          "section-0984",
+          "section-0985",
+          "section-0986",
+          "section-0987",
+          "section-0988",
+          "section-0989",
+          "section-0990",
+          "section-0991",
+          "section-0992",
+          "section-0993",
+          "section-0994",
+          "section-0995",
+          "section-0996",
+          "section-0997",
+          "section-0998",
+          "section-0999",
+          "section-1000",
+          "section-1001",
+          "section-1002",
+          "section-1003",
+          "section-1004",
+          "section-1005",
+          "section-1006",
+          "section-1007",
+          "section-1008",
+          "section-1009",
+          "section-1010",
+          "section-1011",
+          "section-1012",
+          "section-1013",
+          "section-1014",
+          "section-1015",
+          "section-1016",
+          "section-1017",
+          "section-1018",
+          "section-1019",
+          "section-1020",
+          "section-1021",
+          "section-1022",
+          "section-1023",
+          "section-1024",
+          "section-1025",
+          "section-1026",
+          "section-1027",
+          "section-1028",
+          "section-1029",
+          "section-1030",
+          "section-1031",
+          "section-1032",
+          "section-1033",
+          "section-1034",
+          "section-1035",
+          "section-1036",
+          "section-1037",
+          "section-1038",
+          "section-1039",
+          "section-1040",
+          "section-1041",
+          "section-1042",
+          "section-1043",
+          "section-1044",
+          "section-1045",
+          "section-1046",
+          "section-1047",
+          "section-1048",
+          "section-1049",
+          "section-1050",
+          "section-1051",
+          "section-1052",
+          "section-1053",
+          "section-1054",
+          "section-1055",
+          "section-1056",
+          "section-1057",
+          "section-1058",
+          "section-1059",
+          "section-1060",
+          "section-1061",
+          "section-1062",
+          "section-1063",
+          "section-1064",
+          "section-1065",
+          "section-1066",
+          "section-1067",
+          "section-1068",
+          "section-1069",
+          "section-1070",
+          "section-1071",
+          "section-1072",
+          "section-1073",
+          "section-1074",
+          "section-1075",
+          "section-1076",
+          "section-1077",
+          "section-1078",
+          "section-1079",
+          "section-1080",
+          "section-1081",
+          "section-1082",
+          "section-1083",
+          "section-1084",
+          "section-1085",
+          "section-1086",
+          "section-1087",
+          "section-1088",
+          "section-1089",
+          "section-1090",
+          "section-1091",
+          "section-1092",
+          "section-1093",
+          "section-1094",
+          "section-1095",
+          "section-1096",
+          "section-1097",
+          "section-1098",
+          "section-1099",
+          "section-1100",
+          "section-1101",
+          "section-1102",
+          "section-1103",
+          "section-1104",
+          "section-1105",
+          "section-1106",
+          "section-1107",
+          "section-1108",
+          "section-1109",
+          "section-1110",
+          "section-1111",
+          "section-1112",
+          "section-1113",
+          "section-1114",
+          "section-1115",
+          "section-1116",
+          "section-1117",
+          "section-1118",
+          "section-1119",
+          "section-1120",
+          "section-1121",
+          "section-1122",
+          "section-1123",
+          "section-1124",
+          "section-1125",
+          "section-1126",
+          "section-1127",
+          "section-1128",
+          "section-1129",
+          "section-1130",
+          "section-1131",
+          "section-1132",
+          "section-1133",
+          "section-1134",
+          "section-1135",
+          "section-1136",
+          "section-1137",
+          "section-1138",
+          "section-1139",
+          "section-1140",
+          "section-1141",
+          "section-1142",
+          "section-1143",
+          "section-1144",
+          "section-1145",
+          "section-1146",
+          "section-1147",
+          "section-1148",
+          "section-1149",
+          "section-1150",
+          "section-1151",
+          "section-1152",
+          "section-1153",
+          "section-1154",
+          "section-1155",
+          "section-1156",
+          "section-1157",
+          "section-1158",
+          "section-1159",
+          "section-1160",
+          "section-1161",
+          "section-1162",
+          "section-1163",
+          "section-1164",
+          "section-1165",
+          "section-1166",
+          "section-1167",
+          "section-1168",
+          "section-1169",
+          "section-1170",
+          "section-1171",
+          "section-1172",
+          "section-1173",
+          "section-1174",
+          "section-1175",
+          "section-1176",
+          "section-1177",
+          "section-1178",
+          "section-1179",
+          "section-1180",
+          "section-1181",
+          "section-1182",
+          "section-1183",
+          "section-1184",
+          "section-1185",
+          "section-1186",
+          "section-1187",
+          "section-1188",
+          "section-1189",
+          "section-1190",
+          "section-1191",
+          "section-1192",
+          "section-1193",
+          "section-1194",
+          "section-1195",
+          "section-1196",
+          "section-1197",
+          "section-1198",
+          "section-1199",
+          "section-1200",
+          "section-1201",
+          "section-1202",
+          "section-1203",
+          "section-1204",
+          "section-1205",
+          "section-1206",
+          "section-1207",
+          "section-1208",
+          "section-1209",
+          "section-1210",
+          "section-1211",
+          "section-1212"
+        ],
+        "physical_pages": []
+      },
+      "extraction": {
+        "purpose": "extract_profile_workpaper",
+        "request_id": "bp-work-5bae38634374837d76171201:workpaper:extract",
+        "request_hash": "cdfdaf380aebe9616647fa46546bd347f4aaa623e81171b63479739a57c2fb6c",
+        "response_hash": "8907b62e289a7ec1dc638fdf45a00f630261af55ae1785b98b9a8fefd1c65d74",
+        "source_label": "deepseek:deepseek-flash",
+        "model": "deepseek-flash",
+        "selected_profile": "semantic_extraction__deepseek",
+        "logical_profile": "semantic_extraction__deepseek",
+        "route_fingerprint": "c15aa3800c18e0a27808bcaf29eef886c3d3df830a0cdcf95b2705681787907f",
+        "finish_reason": "stop",
+        "reasoning_effort": "high",
+        "contract_status": "accepted",
+        "usage": {
+          "input_tokens": 15176,
+          "output_tokens": 41334,
+          "total_tokens": 56510
+        },
+        "scope_kind": "selected_source_sections",
+        "heading_count": null,
+        "section_ids": [
+          "section-0021",
+          "section-0052",
+          "section-0069",
+          "section-0082",
+          "section-0093",
+          "section-0567",
+          "section-0936"
+        ],
+        "physical_pages": [
+          7,
+          8,
+          14,
+          15,
+          16,
+          17,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          137,
+          138,
+          139,
+          196,
+          197
+        ]
+      }
+    },
+    "quality_review": null,
+    "standardization_notes": []
+  },
+  "workpaper_receipts": [
+    {
+      "request_id": "bp-work-5bae38634374837d76171201:workpaper:sections",
+      "purpose": "select_profile_sections",
+      "request_hash": "ec771b325b666f07c36b7a000114d3ac211fda4f8518beee6cc2c063cac8c2f8",
+      "response_hash": "cd80bf3800985562958438f9793be777fede384682dd0eae24b31f914c4964a8",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "c15aa3800c18e0a27808bcaf29eef886c3d3df830a0cdcf95b2705681787907f",
+      "contract_status": "accepted",
+      "raw_content": "{\"selected_section_ids\":[\"section-0021\",\"section-0052\",\"section-0069\",\"section-0082\",\"section-0093\",\"section-0567\",\"section-0936\"],\"rationale\":\"围绕公司经营、产品服务和收入机制选择7个互补小节：section-0021提供报告期总营收等规模基准；section-0052界定创作、发行、放映、科技、服务、创新六大板块的业务角色、产品服务及用途；section-0069补充报告期经营讨论与实际变化；section-0082汇总主营业务及各板块经营情况；section-0093给出分产品收入、成本及毛利构成，直接反映主要收入权重；section-0567按影视服务、制作、放映、发行等业务类型说明收入确认与取酬方式；section-0936提供营业收入和营业成本的分解信息，用于核对产品/业务收入结构。所选材料已能共同解释公司做什么、靠什么取得收入、主要收入来自哪里以及本期经营变化。\",\"stop_reason\":\"已覆盖业务定义、收入确认机制、主要产品与收入构成、经营讨论及规模摘要；剩余行业背景、治理薪酬、风险提示、资产及子公司明细、未来计划等不实质改变本次经营与收入机制判断，继续扩展只会增加次要细节，故在此停止。\",\"deferred\":[\"section-0062中国电影行业情况及section-0068政策法规：属于行业背景与政策信息，非公司层面收入机制，暂不展开。\",\"section-0121资产负债分析、section-0139主要控股参股公司及section-1153分部信息：资产、子公司和分部明细后置；已有section-0082、section-0093和section-0936覆盖主要收入结构。\",\"section-0158公司治理、section-0170董事高管薪酬及section-0204利润分配：治理、薪酬和分配事项与本次经营收入机制解释关系较弱。\",\"section-0145经营计划及section-0146至section-0148影片片单：属于前瞻性计划或项目储备，非本期实际经营与收入确认重点。\",\"section-0149可能面对的风险：一般性风险提示，未显示对本期业务和收入机制的实质修正。\",\"第八节财务报告中除section-0567收入和section-0936收入成本分解外的其他附注：避免为次要会计明细扩读。\"]}",
+      "response_payload": {
+        "selected_section_ids": [
+          "section-0021",
+          "section-0052",
+          "section-0069",
+          "section-0082",
+          "section-0093",
+          "section-0567",
+          "section-0936"
+        ],
+        "rationale": "围绕公司经营、产品服务和收入机制选择7个互补小节：section-0021提供报告期总营收等规模基准；section-0052界定创作、发行、放映、科技、服务、创新六大板块的业务角色、产品服务及用途；section-0069补充报告期经营讨论与实际变化；section-0082汇总主营业务及各板块经营情况；section-0093给出分产品收入、成本及毛利构成，直接反映主要收入权重；section-0567按影视服务、制作、放映、发行等业务类型说明收入确认与取酬方式；section-0936提供营业收入和营业成本的分解信息，用于核对产品/业务收入结构。所选材料已能共同解释公司做什么、靠什么取得收入、主要收入来自哪里以及本期经营变化。",
+        "stop_reason": "已覆盖业务定义、收入确认机制、主要产品与收入构成、经营讨论及规模摘要；剩余行业背景、治理薪酬、风险提示、资产及子公司明细、未来计划等不实质改变本次经营与收入机制判断，继续扩展只会增加次要细节，故在此停止。",
+        "deferred": [
+          "section-0062中国电影行业情况及section-0068政策法规：属于行业背景与政策信息，非公司层面收入机制，暂不展开。",
+          "section-0121资产负债分析、section-0139主要控股参股公司及section-1153分部信息：资产、子公司和分部明细后置；已有section-0082、section-0093和section-0936覆盖主要收入结构。",
+          "section-0158公司治理、section-0170董事高管薪酬及section-0204利润分配：治理、薪酬和分配事项与本次经营收入机制解释关系较弱。",
+          "section-0145经营计划及section-0146至section-0148影片片单：属于前瞻性计划或项目储备，非本期实际经营与收入确认重点。",
+          "section-0149可能面对的风险：一般性风险提示，未显示对本期业务和收入机制的实质修正。",
+          "第八节财务报告中除section-0567收入和section-0936收入成本分解外的其他附注：避免为次要会计明细扩读。"
+        ]
+      },
+      "usage": {
+        "input_tokens": 31518,
+        "output_tokens": 7168,
+        "total_tokens": 38686
+      }
+    },
+    {
+      "request_id": "bp-work-5bae38634374837d76171201:workpaper:extract",
+      "purpose": "extract_profile_workpaper",
+      "request_hash": "cdfdaf380aebe9616647fa46546bd347f4aaa623e81171b63479739a57c2fb6c",
+      "response_hash": "8907b62e289a7ec1dc638fdf45a00f630261af55ae1785b98b9a8fefd1c65d74",
+      "finish_reason": "stop",
+      "source_label": "deepseek:deepseek-flash",
+      "model": "deepseek-flash",
+      "selected_profile": "semantic_extraction__deepseek",
+      "logical_profile": "semantic_extraction__deepseek",
+      "reasoning_effort": "high",
+      "route_fingerprint": "c15aa3800c18e0a27808bcaf29eef886c3d3df830a0cdcf95b2705681787907f",
+      "contract_status": "accepted",
+      "raw_content": "{\n  \"schema_version\": \"company_profile_workpaper_draft.v1\",\n  \"limitations\": [\n    \"本底稿仅基于选定章节，未读取行业背景、政策法规、资产与子公司明细、分部信息、治理薪酬、风险提示及未来计划等，不构成对全报告的完整性判断。\",\n    \"金额和比例均按来源原文保留；不同来源的票房、银幕覆盖、平台接入和财务收入口径不同，不能直接相加或等同。\",\n    \"未获取创新板块单独收入金额、票务平台佣金率、融资租赁利率及分板块利润等未在选定章节披露的信息。\"\n  ],\n  \"elements\": {\n    \"business_structure\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"BS-F01\",\n          \"text\": \"公司主营业务包括创作、发行、放映、科技、服务、创新板块，涵盖电影剧集制片、电影后产品经营、国产与进口电影宣传发行、二级市场发行、影院投资与管理、院线经营、电影科技研发、影视设备生产销售与技术服务、影视制作、票务平台和融资租赁等业务领域。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"BS-F02\",\n          \"text\": \"公司主要采用全资、控股的影院投资模式，下属品牌为中影国际影城；下属全资、控股院线公司4家，参股院线公司3家。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0004\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"全资、控股院线公司数量\",\n              \"raw_value\": \"4家\",\n              \"value\": \"4\",\n              \"unit\": \"家\",\n              \"currency\": null,\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"参股院线公司数量\",\n              \"raw_value\": \"3家\",\n              \"value\": \"3\",\n              \"unit\": \"家\",\n              \"currency\": null,\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"BS-N01\",\n          \"text\": \"公司以创作、发行、放映、科技、服务、创新板块组织业务，创作是核心业务，发行是基石业务，放映是阵地业务；科技板块形成生产、研发、销售、服务于一体，服务板块面向行业上下游提供专业服务，创新板块培育新的盈利增长点。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0004\",\n            \"source-0005\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"未读取完整公司治理、子公司清单和分部信息，板块法律主体与合并范围仅能按本段文字识别。\"\n      ]\n    },\n    \"products_services\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"PS-F01\",\n          \"text\": \"创作板块创作电影、剧集、动画及网络电影、网剧等网生内容；发行板块提供国产与进口电影宣传发行、二级市场发行；放映板块提供电影放映、餐饮、衍生品销售、银幕广告、场地经营等；科技板块提供高格式电影、国产化影视设备生产、电影器材设备进出口、影院信息化建设等；服务板块提供影视制作、电影票务、融资租赁。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0004\",\n            \"source-0005\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"PS-F02\",\n          \"text\": \"截至报告期末，国内已开业CINITY影厅248个，其中CLED影厅67个。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年末\",\n          \"evidence_ids\": [\n            \"source-0011\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"国内已开业CINITY影厅数量\",\n              \"raw_value\": \"248个\",\n              \"value\": \"248\",\n              \"unit\": \"个\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年末\"\n            },\n            {\n              \"name\": \"国内已开业CLED影厅数量\",\n              \"raw_value\": \"67个\",\n              \"value\": \"67\",\n              \"unit\": \"个\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年末\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"PS-F03\",\n          \"text\": \"报告期内，中影巴可放映机全年新增销售1,636套，在同期全国新增银幕市场占比62%。\",\n          \"subject_scope\": \"named_subsidiary\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0012\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"中影巴可放映机新增销售量\",\n              \"raw_value\": \"1,636套\",\n              \"value\": \"1636\",\n              \"unit\": \"套\",\n              \"currency\": null,\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"中影巴可放映机在全国新增银幕市场占比\",\n              \"raw_value\": \"62%\",\n              \"value\": \"62\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"PS-F04\",\n          \"text\": \"报告期内，中影制片厂共计为393部影视作品提供制作服务，包括电影、电视剧、网络剧、短剧及纪录片、宣传片等。\",\n          \"subject_scope\": \"named_subsidiary\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0012\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"中影制片厂提供制作服务影视作品数量\",\n              \"raw_value\": \"393部\",\n              \"value\": \"393\",\n              \"unit\": \"部\",\n              \"currency\": null,\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"PS-N01\",\n          \"text\": \"公司产品与服务覆盖影视内容创作、宣传发行、影院放映和院线经营，并向行业提供电影科技设备与技术服务、影视制作、票务平台和融资租赁等专业服务；科技板块主要品牌与产品包括CINITY系列、中影巴可放映机、中影综合业务服务平台、影院智慧放映系统等。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0004\",\n            \"source-0005\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"未按产品披露各CINITY影厅、放映机销售和票务平台的收入或利润贡献，不能把设备/平台规模直接等同于收入。\",\n        \"中影云、中影融资及中影制片厂为来源文字点名的经营主体，未读取其完整股权与合并范围。\"\n      ]\n    },\n    \"revenue_model\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"RM-F01\",\n          \"text\": \"公司在履行合同履约义务、客户取得商品或服务控制权时，按预期有权收取的对价金额确认收入；合同含多项履约义务的，按各单项履约义务所承诺商品或服务单独售价的相对比例分摊交易价格。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0015\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"RM-F02\",\n          \"text\": \"投资制作的影片及影视剧于公映后，依据制片合同、分账协议、租片协议、版权销售等合同约定确认收入；受托制作于制作完成并交付时按预期有权收取的对价确认收入；受托承担前后期各类加工制作的，于完成并交付时确认收入。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0016\",\n            \"source-0017\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"RM-F03\",\n          \"text\": \"分账发行于影片公映后依据分账协议确认收入；代理发行于发行劳务已提供时按预期有权收取的对价确认收入；买断销售于影片相关资料交付使用时确认收入；电影版权收入于版权转移时确认收入。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0017\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"RM-F04\",\n          \"text\": \"影片放映收入于影片公映时按所收取票款确认；影院采用电影卡、兑换券等预售电影票的，于持有人实际兑换电影票场次的影片公映时确认收入；广告收入在已提供广告服务并按预期有权收取的对价金额确认。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0017\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"RM-F05\",\n          \"text\": \"影视服务中的商品销售在客户取得相关商品控制权时确认收入；提供服务按履约进度确认；艺人代理服务、企业客户艺人服务、教育培训按经纪合约、合同履约或服务完成确认收入；让渡资产使用权的利息收入按实际利率法确认。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0016\",\n            \"source-0017\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"RM-N01\",\n          \"text\": \"公司按业务类型取得收入：创作端通过投资制作后的公映分账、版权销售及受托制作/加工取得对价；发行端通过分账发行、代理发行、买断销售和版权转让取得对价；放映端通过票款及广告等服务收费；科技与服务端通过设备销售、技术服务、影视制作、票务平台和融资租赁等服务取得收入。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0005\",\n            \"source-0016\",\n            \"source-0017\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"RM-N02\",\n          \"text\": \"创作板块还围绕影视项目进行广告植入、联合推广、落地活动、番外篇拍摄及贴片广告投放等商业开发，扩展电影项目商业回报；版权经营围绕电影版权购销、代理、保护及衍生开发授权开展。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"收入确认政策按业务类型描述，未在所选章节给出创作、发行、放映、科技、服务各板块的内部收入拆分或创新板块单独取酬方式。\",\n        \"融资租赁、票务平台等具体费率、佣金或利息口径未在所选章节披露。\"\n      ]\n    },\n    \"scale_and_mix\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"SM-F01\",\n          \"text\": \"2025年度公司营业收入4,833,125,337.28元，较2024年度4,574,654,199.65元增长5.65%；营业成本4,119,493,679.20元。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\",\n            \"source-0018\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"营业收入\",\n              \"raw_value\": \"4,833,125,337.28元\",\n              \"value\": \"4833125337.28\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"营业收入\",\n              \"raw_value\": \"4,574,654,199.65元\",\n              \"value\": \"4574654199.65\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2024年度\"\n            },\n            {\n              \"name\": \"营业收入同比增长率\",\n              \"raw_value\": \"5.65%\",\n              \"value\": \"5.65\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"2024年度\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"营业成本\",\n              \"raw_value\": \"4,119,493,679.20元\",\n              \"value\": \"4119493679.20\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"SM-F02\",\n          \"text\": \"2025年度主营业务分产品：创作板块营业收入748,047,238.26元、毛利率-36.55%；发行板块营业收入2,144,124,910.16元、毛利率27.15%；放映板块营业收入925,646,169.44元、毛利率15.14%；科技板块营业收入707,087,862.73元、毛利率25.78%；服务板块营业收入263,335,059.87元、毛利率24.93%。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0014\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"创作板块营业收入\",\n              \"raw_value\": \"748,047,238.26元\",\n              \"value\": \"748047238.26\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"发行板块营业收入\",\n              \"raw_value\": \"2,144,124,910.16元\",\n              \"value\": \"2144124910.16\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"放映板块营业收入\",\n              \"raw_value\": \"925,646,169.44元\",\n              \"value\": \"925646169.44\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"科技板块营业收入\",\n              \"raw_value\": \"707,087,862.73元\",\n              \"value\": \"707087862.73\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"服务板块营业收入\",\n              \"raw_value\": \"263,335,059.87元\",\n              \"value\": \"263335059.87\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"创作板块毛利率\",\n              \"raw_value\": \"-36.55%\",\n              \"value\": \"-36.55\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"发行板块毛利率\",\n              \"raw_value\": \"27.15%\",\n              \"value\": \"27.15\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"放映板块毛利率\",\n              \"raw_value\": \"15.14%\",\n              \"value\": \"15.14\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"科技板块毛利率\",\n              \"raw_value\": \"25.78%\",\n              \"value\": \"25.78\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"服务板块毛利率\",\n              \"raw_value\": \"24.93%\",\n              \"value\": \"24.93\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"SM-N01\",\n          \"text\": \"公司收入结构中，发行、放映、创作、科技和服务五个主营板块并列披露，另有酒店及其他服务业务；不同板块收入与毛利率差异明显，应分别理解，不能只看合并总收入。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0014\",\n            \"source-0018\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"未计算或披露合并层面毛利率，因所选章节未直接给出合并毛利率；分板块毛利率为来源直接披露值。\",\n        \"其他业务与主营板块的合计关系需按来源表逐项理解，本底稿未将其他业务并入五个主营板块。\"\n      ]\n    },\n    \"operations_and_inputs\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"OI-F01\",\n          \"text\": \"创作板块项目开发包括影视项目策划、剧本开发、主创人员遴选、项目风险评估、成本和周期规划；制片生产包括预算和周期制定审核、制片资金审核支付、拍摄和后期监督、送审及宣发对接、素材物料回收结算；创作品类包括电影、剧集、动画及网络电影、网剧等网生内容。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"OI-F02\",\n          \"text\": \"发行板块建有集电影宣发服务、网络传输、密钥管理、统计结算全功能一体化平台；中影传输网络已部署影院近万家。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0004\",\n            \"source-0007\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"中影传输网络部署影院数量\",\n              \"raw_value\": \"近万家\",\n              \"value\": null,\n              \"unit\": \"家\",\n              \"currency\": null,\n              \"qualifier\": \"approximate\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\",\n              \"uncertainty_reason\": \"原文为近万家，未披露精确数量。\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"OI-F03\",\n          \"text\": \"截至报告期末，公司旗下共有营业控股影院121家、银幕914块；营业控股影院合计实现总票房7.69亿元，平均单银幕产出82.41万元。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0011\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"营业控股影院数量\",\n              \"raw_value\": \"121家\",\n              \"value\": \"121\",\n              \"unit\": \"家\",\n              \"currency\": null,\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年末\"\n            },\n            {\n              \"name\": \"营业控股影院银幕数量\",\n              \"raw_value\": \"914块\",\n              \"value\": \"914\",\n              \"unit\": \"块\",\n              \"currency\": null,\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年末\"\n            },\n            {\n              \"name\": \"营业控股影院总票房\",\n              \"raw_value\": \"7.69亿元\",\n              \"value\": \"7.69\",\n              \"unit\": \"亿元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"营业控股影院平均单银幕产出\",\n              \"raw_value\": \"82.41万元\",\n              \"value\": \"82.41\",\n              \"unit\": \"万元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"OI-F04\",\n          \"text\": \"截至报告期末，公司旗下控参股院线和控股影院合计覆盖全国25,818块银幕，公司银幕市场占有率31.26%；控参股院线在报告期内实现总票房139.67亿元。\",\n          \"subject_scope\": \"unclear\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0011\"\n          ],\n          \"uncertainty_reason\": \"来源同时列示控参股院线和控股影院的合计数、公司银幕市场占有率及控参股院线票房，混合了控股与参股口径，无法用单一主体范围忠实表达。\",\n          \"metrics\": [\n            {\n              \"name\": \"控参股院线和控股影院合计覆盖银幕数\",\n              \"raw_value\": \"25,818块\",\n              \"value\": \"25818\",\n              \"unit\": \"块\",\n              \"currency\": null,\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年末\",\n              \"uncertainty_reason\": \"来源为控参股院线和控股影院合计口径，非单一合并口径。\"\n            },\n            {\n              \"name\": \"公司银幕市场占有率\",\n              \"raw_value\": \"31.26%\",\n              \"value\": \"31.26\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年末\",\n              \"uncertainty_reason\": \"来源按控参股院线和控股影院覆盖口径表述，非单一合并收入口径。\"\n            },\n            {\n              \"name\": \"控参股院线总票房\",\n              \"raw_value\": \"139.67亿元\",\n              \"value\": \"139.67\",\n              \"unit\": \"亿元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"unclear\",\n              \"period\": \"2025年度\",\n              \"uncertainty_reason\": \"来源为控参股院线合计票房，非公司合并营业收入。\"\n            }\n          ]\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"OI-N01\",\n          \"text\": \"公司运营依赖创作生产管理、发行传输与结算平台、影院和院线网络，以及影视制作基地、票务平台和科技设备等资源；这些资源分别支撑内容供给、发行服务和放映触达。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0004\",\n            \"source-0005\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"未读取影院租赁、银幕产权、设备产能、存货和在建工程等明细，不能评估资产权属和产能约束。\",\n        \"控参股院线/影院覆盖与控股影院经营数据口径不同，不能直接相加或等同合并收入。\"\n      ]\n    },\n    \"customers_channels_markets\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"CM-F01\",\n          \"text\": \"报告期内公司共发行影片616部，实现票房365.93亿元，占全国票房总额78.38%；按来源注，发行数据包含上年跨期上映影片的当期数据，全国票房统计不含服务费及二级市场放映收入。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0010\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"发行影片数量\",\n              \"raw_value\": \"616部\",\n              \"value\": \"616\",\n              \"unit\": \"部\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"发行影片实现票房\",\n              \"raw_value\": \"365.93亿元\",\n              \"value\": \"365.93\",\n              \"unit\": \"亿元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"发行影片票房占全国票房总额比例\",\n              \"raw_value\": \"78.38%\",\n              \"value\": \"78.38\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"CM-F02\",\n          \"text\": \"按市场区域分类，2025年度华东区营业收入1,668,144,878.66元、华北区1,118,423,223.81元，国外41,782,086.25元。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0018\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"华东区营业收入\",\n              \"raw_value\": \"1,668,144,878.66元\",\n              \"value\": \"1668144878.66\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"华北区营业收入\",\n              \"raw_value\": \"1,118,423,223.81元\",\n              \"value\": \"1118423223.81\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"国外营业收入\",\n              \"raw_value\": \"41,782,086.25元\",\n              \"value\": \"41782086.25\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"CM-F03\",\n          \"text\": \"截至报告期末，中影云票务平台注册用户1,889.9万人，已接入影院11,940家。\",\n          \"subject_scope\": \"named_subsidiary\",\n          \"period\": \"2025年末\",\n          \"evidence_ids\": [\n            \"source-0012\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"中影云票务平台注册用户数\",\n              \"raw_value\": \"1,889.9万人\",\n              \"value\": \"1889.9\",\n              \"unit\": \"万人\",\n              \"currency\": null,\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年末\"\n            },\n            {\n              \"name\": \"中影云票务平台接入影院数\",\n              \"raw_value\": \"11,940家\",\n              \"value\": \"11940\",\n              \"unit\": \"家\",\n              \"currency\": null,\n              \"subject_scope\": \"named_subsidiary\",\n              \"period\": \"2025年末\"\n            }\n          ]\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"CM-N01\",\n          \"text\": \"公司通过全国影院网络、二级市场发行矩阵和票务平台触达观众与影院客户；发行端服务全国市场，放映端覆盖控股影院及控参股院线，服务板块通过票务平台连接观众、影院票务系统和其他平台方。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0004\",\n            \"source-0005\",\n            \"source-0010\",\n            \"source-0011\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"区域收入为来源按市场区域列示的营业收入，未同时纳入区域成本与利润，不能据此计算区域盈利。\",\n        \"发行票房、银幕覆盖和票务平台接入影院的口径不同，不能相互等同或直接相加。\"\n      ]\n    },\n    \"operating_drivers\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"OD-F01\",\n          \"text\": \"2025年公司主导或参与出品并投放市场的电影共39部，累计实现票房146.04亿元，占全国同期国产电影票房总额35.37%；按来源注，创作票房为截至2025年12月31日的含服务费全国票房。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0007\",\n            \"source-0010\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"出品并投放市场电影数量\",\n              \"raw_value\": \"39部\",\n              \"value\": \"39\",\n              \"unit\": \"部\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"出品电影累计票房\",\n              \"raw_value\": \"146.04亿元\",\n              \"value\": \"146.04\",\n              \"unit\": \"亿元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"出品电影票房占全国国产电影票房总额比例\",\n              \"raw_value\": \"35.37%\",\n              \"value\": \"35.37\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"OD-N01\",\n          \"text\": \"公司经营驱动主要来自内容供给、发行服务网络、影院和院线触达、科技产品推广及服务平台使用；创作端持续推进开发项目和中影青年电影人计划，以补充内容供给。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0007\",\n            \"source-0010\",\n            \"source-0011\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"创作票房为含服务费口径且截至2025年12月31日，不能与不含服务费的发行票房直接比较。\",\n        \"开发中项目和青年电影人计划的具体项目数量及未来收入未在本底稿展开。\"\n      ]\n    },\n    \"material_changes\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id\": \"MC-F01\",\n          \"text\": \"报告期内公司主营业务范围和经营模式未发生重大变化；公司新增重要非主营业务的说明为不适用。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0003\",\n            \"source-0005\"\n          ],\n          \"metrics\": []\n        },\n        {\n          \"fact_id\": \"MC-F02\",\n          \"text\": \"2025年度归属于上市公司股东的净利润116,543,214.50元，较2024年度下降17.03%；扣除非经常性损益的归母净利润-162,144,707.18元，下降87.70%；经营活动产生的现金流量净额206,400,337.34元，下降71.79%。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"归属于上市公司股东的净利润\",\n              \"raw_value\": \"116,543,214.50元\",\n              \"value\": \"116543214.50\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"归属于上市公司股东的净利润同比\",\n              \"raw_value\": \"-17.03%\",\n              \"value\": \"-17.03\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"2024年度\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"扣除非经常性损益的归母净利润\",\n              \"raw_value\": \"-162,144,707.18元\",\n              \"value\": \"-162144707.18\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"扣除非经常性损益的归母净利润同比\",\n              \"raw_value\": \"-87.70%\",\n              \"value\": \"-87.70\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"2024年度\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"经营活动产生的现金流量净额\",\n              \"raw_value\": \"206,400,337.34元\",\n              \"value\": \"206400337.34\",\n              \"unit\": \"元\",\n              \"currency\": \"人民币\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"经营活动产生的现金流量净额同比\",\n              \"raw_value\": \"-71.79%\",\n              \"value\": \"-71.79\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"2024年度\",\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"MC-F03\",\n          \"text\": \"2025年度分产品营业收入同比：创作板块增长22.89%，科技板块下降13.31%，服务板块增长24.21%；发行和放映板块收入同比亦发生变动。\",\n          \"subject_scope\": \"business_segment\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0014\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"创作板块营业收入同比\",\n              \"raw_value\": \"22.89%\",\n              \"value\": \"22.89\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"2024年度\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"科技板块营业收入同比\",\n              \"raw_value\": \"-13.31%\",\n              \"value\": \"-13.31\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"2024年度\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"服务板块营业收入同比\",\n              \"raw_value\": \"24.21%\",\n              \"value\": \"24.21\",\n              \"unit\": \"%\",\n              \"currency\": null,\n              \"comparison_basis\": \"2024年度\",\n              \"subject_scope\": \"business_segment\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        },\n        {\n          \"fact_id\": \"MC-F04\",\n          \"text\": \"报告期内公司新开业控股影院5家，根据优化经营安排关停8家影院。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0011\"\n          ],\n          \"metrics\": [\n            {\n              \"name\": \"新开业控股影院数量\",\n              \"raw_value\": \"5家\",\n              \"value\": \"5\",\n              \"unit\": \"家\",\n              \"currency\": null,\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            },\n            {\n              \"name\": \"关停影院数量\",\n              \"raw_value\": \"8家\",\n              \"value\": \"8\",\n              \"unit\": \"家\",\n              \"currency\": null,\n              \"subject_scope\": \"consolidated_group\",\n              \"period\": \"2025年度\"\n            }\n          ]\n        }\n      ],\n      \"narrative_facts\": [\n        {\n          \"fact_id\": \"MC-N01\",\n          \"text\": \"报告期内公司业务范围与经营模式保持稳定，但盈利指标和经营现金流较上年下降，分板块收入变化方向不一；影院网络继续优化，报告期内有新开业和关停。\",\n          \"subject_scope\": \"consolidated_group\",\n          \"period\": \"2025年度\",\n          \"evidence_ids\": [\n            \"source-0001\",\n            \"source-0003\",\n            \"source-0011\",\n            \"source-0014\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"未读取利润分配、资产减值、成本费用明细和分部附注，利润下降的具体构成原因不能在本工作底稿内展开。\",\n        \"分板块同比数据来自主营业务分产品表，其他业务及酒店服务未纳入该同比表。\"\n      ]\n    }\n  }\n}",
+      "response_payload": {
+        "schema_version": "company_profile_workpaper_draft.v1",
+        "limitations": [
+          "本底稿仅基于选定章节，未读取行业背景、政策法规、资产与子公司明细、分部信息、治理薪酬、风险提示及未来计划等，不构成对全报告的完整性判断。",
+          "金额和比例均按来源原文保留；不同来源的票房、银幕覆盖、平台接入和财务收入口径不同，不能直接相加或等同。",
+          "未获取创新板块单独收入金额、票务平台佣金率、融资租赁利率及分板块利润等未在选定章节披露的信息。"
+        ],
+        "elements": {
+          "business_structure": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "BS-F01",
+                "text": "公司主营业务包括创作、发行、放映、科技、服务、创新板块，涵盖电影剧集制片、电影后产品经营、国产与进口电影宣传发行、二级市场发行、影院投资与管理、院线经营、电影科技研发、影视设备生产销售与技术服务、影视制作、票务平台和融资租赁等业务领域。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "BS-F02",
+                "text": "公司主要采用全资、控股的影院投资模式，下属品牌为中影国际影城；下属全资、控股院线公司4家，参股院线公司3家。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004"
+                ],
+                "metrics": [
+                  {
+                    "name": "全资、控股院线公司数量",
+                    "raw_value": "4家",
+                    "value": "4",
+                    "unit": "家",
+                    "currency": null,
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "参股院线公司数量",
+                    "raw_value": "3家",
+                    "value": "3",
+                    "unit": "家",
+                    "currency": null,
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "BS-N01",
+                "text": "公司以创作、发行、放映、科技、服务、创新板块组织业务，创作是核心业务，发行是基石业务，放映是阵地业务；科技板块形成生产、研发、销售、服务于一体，服务板块面向行业上下游提供专业服务，创新板块培育新的盈利增长点。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004",
+                  "source-0005"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未读取完整公司治理、子公司清单和分部信息，板块法律主体与合并范围仅能按本段文字识别。"
+            ]
+          },
+          "products_services": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "PS-F01",
+                "text": "创作板块创作电影、剧集、动画及网络电影、网剧等网生内容；发行板块提供国产与进口电影宣传发行、二级市场发行；放映板块提供电影放映、餐饮、衍生品销售、银幕广告、场地经营等；科技板块提供高格式电影、国产化影视设备生产、电影器材设备进出口、影院信息化建设等；服务板块提供影视制作、电影票务、融资租赁。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004",
+                  "source-0005"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "PS-F02",
+                "text": "截至报告期末，国内已开业CINITY影厅248个，其中CLED影厅67个。",
+                "subject_scope": "business_segment",
+                "period": "2025年末",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": [
+                  {
+                    "name": "国内已开业CINITY影厅数量",
+                    "raw_value": "248个",
+                    "value": "248",
+                    "unit": "个",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年末"
+                  },
+                  {
+                    "name": "国内已开业CLED影厅数量",
+                    "raw_value": "67个",
+                    "value": "67",
+                    "unit": "个",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年末"
+                  }
+                ]
+              },
+              {
+                "fact_id": "PS-F03",
+                "text": "报告期内，中影巴可放映机全年新增销售1,636套，在同期全国新增银幕市场占比62%。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0012"
+                ],
+                "metrics": [
+                  {
+                    "name": "中影巴可放映机新增销售量",
+                    "raw_value": "1,636套",
+                    "value": "1636",
+                    "unit": "套",
+                    "currency": null,
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "中影巴可放映机在全国新增银幕市场占比",
+                    "raw_value": "62%",
+                    "value": "62",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "PS-F04",
+                "text": "报告期内，中影制片厂共计为393部影视作品提供制作服务，包括电影、电视剧、网络剧、短剧及纪录片、宣传片等。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0012"
+                ],
+                "metrics": [
+                  {
+                    "name": "中影制片厂提供制作服务影视作品数量",
+                    "raw_value": "393部",
+                    "value": "393",
+                    "unit": "部",
+                    "currency": null,
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年度"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "PS-N01",
+                "text": "公司产品与服务覆盖影视内容创作、宣传发行、影院放映和院线经营，并向行业提供电影科技设备与技术服务、影视制作、票务平台和融资租赁等专业服务；科技板块主要品牌与产品包括CINITY系列、中影巴可放映机、中影综合业务服务平台、影院智慧放映系统等。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004",
+                  "source-0005"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未按产品披露各CINITY影厅、放映机销售和票务平台的收入或利润贡献，不能把设备/平台规模直接等同于收入。",
+              "中影云、中影融资及中影制片厂为来源文字点名的经营主体，未读取其完整股权与合并范围。"
+            ]
+          },
+          "revenue_model": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "RM-F01",
+                "text": "公司在履行合同履约义务、客户取得商品或服务控制权时，按预期有权收取的对价金额确认收入；合同含多项履约义务的，按各单项履约义务所承诺商品或服务单独售价的相对比例分摊交易价格。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0015"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-F02",
+                "text": "投资制作的影片及影视剧于公映后，依据制片合同、分账协议、租片协议、版权销售等合同约定确认收入；受托制作于制作完成并交付时按预期有权收取的对价确认收入；受托承担前后期各类加工制作的，于完成并交付时确认收入。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0016",
+                  "source-0017"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-F03",
+                "text": "分账发行于影片公映后依据分账协议确认收入；代理发行于发行劳务已提供时按预期有权收取的对价确认收入；买断销售于影片相关资料交付使用时确认收入；电影版权收入于版权转移时确认收入。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0017"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-F04",
+                "text": "影片放映收入于影片公映时按所收取票款确认；影院采用电影卡、兑换券等预售电影票的，于持有人实际兑换电影票场次的影片公映时确认收入；广告收入在已提供广告服务并按预期有权收取的对价金额确认。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0017"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-F05",
+                "text": "影视服务中的商品销售在客户取得相关商品控制权时确认收入；提供服务按履约进度确认；艺人代理服务、企业客户艺人服务、教育培训按经纪合约、合同履约或服务完成确认收入；让渡资产使用权的利息收入按实际利率法确认。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0016",
+                  "source-0017"
+                ],
+                "metrics": []
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "RM-N01",
+                "text": "公司按业务类型取得收入：创作端通过投资制作后的公映分账、版权销售及受托制作/加工取得对价；发行端通过分账发行、代理发行、买断销售和版权转让取得对价；放映端通过票款及广告等服务收费；科技与服务端通过设备销售、技术服务、影视制作、票务平台和融资租赁等服务取得收入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0005",
+                  "source-0016",
+                  "source-0017"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "RM-N02",
+                "text": "创作板块还围绕影视项目进行广告植入、联合推广、落地活动、番外篇拍摄及贴片广告投放等商业开发，扩展电影项目商业回报；版权经营围绕电影版权购销、代理、保护及衍生开发授权开展。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "收入确认政策按业务类型描述，未在所选章节给出创作、发行、放映、科技、服务各板块的内部收入拆分或创新板块单独取酬方式。",
+              "融资租赁、票务平台等具体费率、佣金或利息口径未在所选章节披露。"
+            ]
+          },
+          "scale_and_mix": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "SM-F01",
+                "text": "2025年度公司营业收入4,833,125,337.28元，较2024年度4,574,654,199.65元增长5.65%；营业成本4,119,493,679.20元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0018"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业收入",
+                    "raw_value": "4,833,125,337.28元",
+                    "value": "4833125337.28",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "营业收入",
+                    "raw_value": "4,574,654,199.65元",
+                    "value": "4574654199.65",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2024年度"
+                  },
+                  {
+                    "name": "营业收入同比增长率",
+                    "raw_value": "5.65%",
+                    "value": "5.65",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "2024年度",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "营业成本",
+                    "raw_value": "4,119,493,679.20元",
+                    "value": "4119493679.20",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "SM-F02",
+                "text": "2025年度主营业务分产品：创作板块营业收入748,047,238.26元、毛利率-36.55%；发行板块营业收入2,144,124,910.16元、毛利率27.15%；放映板块营业收入925,646,169.44元、毛利率15.14%；科技板块营业收入707,087,862.73元、毛利率25.78%；服务板块营业收入263,335,059.87元、毛利率24.93%。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0014"
+                ],
+                "metrics": [
+                  {
+                    "name": "创作板块营业收入",
+                    "raw_value": "748,047,238.26元",
+                    "value": "748047238.26",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "发行板块营业收入",
+                    "raw_value": "2,144,124,910.16元",
+                    "value": "2144124910.16",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "放映板块营业收入",
+                    "raw_value": "925,646,169.44元",
+                    "value": "925646169.44",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "科技板块营业收入",
+                    "raw_value": "707,087,862.73元",
+                    "value": "707087862.73",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "服务板块营业收入",
+                    "raw_value": "263,335,059.87元",
+                    "value": "263335059.87",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "创作板块毛利率",
+                    "raw_value": "-36.55%",
+                    "value": "-36.55",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "发行板块毛利率",
+                    "raw_value": "27.15%",
+                    "value": "27.15",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "放映板块毛利率",
+                    "raw_value": "15.14%",
+                    "value": "15.14",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "科技板块毛利率",
+                    "raw_value": "25.78%",
+                    "value": "25.78",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "服务板块毛利率",
+                    "raw_value": "24.93%",
+                    "value": "24.93",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "SM-N01",
+                "text": "公司收入结构中，发行、放映、创作、科技和服务五个主营板块并列披露，另有酒店及其他服务业务；不同板块收入与毛利率差异明显，应分别理解，不能只看合并总收入。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0014",
+                  "source-0018"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未计算或披露合并层面毛利率，因所选章节未直接给出合并毛利率；分板块毛利率为来源直接披露值。",
+              "其他业务与主营板块的合计关系需按来源表逐项理解，本底稿未将其他业务并入五个主营板块。"
+            ]
+          },
+          "operations_and_inputs": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "OI-F01",
+                "text": "创作板块项目开发包括影视项目策划、剧本开发、主创人员遴选、项目风险评估、成本和周期规划；制片生产包括预算和周期制定审核、制片资金审核支付、拍摄和后期监督、送审及宣发对接、素材物料回收结算；创作品类包括电影、剧集、动画及网络电影、网剧等网生内容。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "OI-F02",
+                "text": "发行板块建有集电影宣发服务、网络传输、密钥管理、统计结算全功能一体化平台；中影传输网络已部署影院近万家。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004",
+                  "source-0007"
+                ],
+                "metrics": [
+                  {
+                    "name": "中影传输网络部署影院数量",
+                    "raw_value": "近万家",
+                    "value": null,
+                    "unit": "家",
+                    "currency": null,
+                    "qualifier": "approximate",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度",
+                    "uncertainty_reason": "原文为近万家，未披露精确数量。"
+                  }
+                ]
+              },
+              {
+                "fact_id": "OI-F03",
+                "text": "截至报告期末，公司旗下共有营业控股影院121家、银幕914块；营业控股影院合计实现总票房7.69亿元，平均单银幕产出82.41万元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": [
+                  {
+                    "name": "营业控股影院数量",
+                    "raw_value": "121家",
+                    "value": "121",
+                    "unit": "家",
+                    "currency": null,
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年末"
+                  },
+                  {
+                    "name": "营业控股影院银幕数量",
+                    "raw_value": "914块",
+                    "value": "914",
+                    "unit": "块",
+                    "currency": null,
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年末"
+                  },
+                  {
+                    "name": "营业控股影院总票房",
+                    "raw_value": "7.69亿元",
+                    "value": "7.69",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "营业控股影院平均单银幕产出",
+                    "raw_value": "82.41万元",
+                    "value": "82.41",
+                    "unit": "万元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "OI-F04",
+                "text": "截至报告期末，公司旗下控参股院线和控股影院合计覆盖全国25,818块银幕，公司银幕市场占有率31.26%；控参股院线在报告期内实现总票房139.67亿元。",
+                "subject_scope": "unclear",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "uncertainty_reason": "来源同时列示控参股院线和控股影院的合计数、公司银幕市场占有率及控参股院线票房，混合了控股与参股口径，无法用单一主体范围忠实表达。",
+                "metrics": [
+                  {
+                    "name": "控参股院线和控股影院合计覆盖银幕数",
+                    "raw_value": "25,818块",
+                    "value": "25818",
+                    "unit": "块",
+                    "currency": null,
+                    "subject_scope": "unclear",
+                    "period": "2025年末",
+                    "uncertainty_reason": "来源为控参股院线和控股影院合计口径，非单一合并口径。"
+                  },
+                  {
+                    "name": "公司银幕市场占有率",
+                    "raw_value": "31.26%",
+                    "value": "31.26",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "unclear",
+                    "period": "2025年末",
+                    "uncertainty_reason": "来源按控参股院线和控股影院覆盖口径表述，非单一合并收入口径。"
+                  },
+                  {
+                    "name": "控参股院线总票房",
+                    "raw_value": "139.67亿元",
+                    "value": "139.67",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "unclear",
+                    "period": "2025年度",
+                    "uncertainty_reason": "来源为控参股院线合计票房，非公司合并营业收入。"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "OI-N01",
+                "text": "公司运营依赖创作生产管理、发行传输与结算平台、影院和院线网络，以及影视制作基地、票务平台和科技设备等资源；这些资源分别支撑内容供给、发行服务和放映触达。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0004",
+                  "source-0005"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未读取影院租赁、银幕产权、设备产能、存货和在建工程等明细，不能评估资产权属和产能约束。",
+              "控参股院线/影院覆盖与控股影院经营数据口径不同，不能直接相加或等同合并收入。"
+            ]
+          },
+          "customers_channels_markets": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "CM-F01",
+                "text": "报告期内公司共发行影片616部，实现票房365.93亿元，占全国票房总额78.38%；按来源注，发行数据包含上年跨期上映影片的当期数据，全国票房统计不含服务费及二级市场放映收入。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0010"
+                ],
+                "metrics": [
+                  {
+                    "name": "发行影片数量",
+                    "raw_value": "616部",
+                    "value": "616",
+                    "unit": "部",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "发行影片实现票房",
+                    "raw_value": "365.93亿元",
+                    "value": "365.93",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "发行影片票房占全国票房总额比例",
+                    "raw_value": "78.38%",
+                    "value": "78.38",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "CM-F02",
+                "text": "按市场区域分类，2025年度华东区营业收入1,668,144,878.66元、华北区1,118,423,223.81元，国外41,782,086.25元。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0018"
+                ],
+                "metrics": [
+                  {
+                    "name": "华东区营业收入",
+                    "raw_value": "1,668,144,878.66元",
+                    "value": "1668144878.66",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "华北区营业收入",
+                    "raw_value": "1,118,423,223.81元",
+                    "value": "1118423223.81",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "国外营业收入",
+                    "raw_value": "41,782,086.25元",
+                    "value": "41782086.25",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "CM-F03",
+                "text": "截至报告期末，中影云票务平台注册用户1,889.9万人，已接入影院11,940家。",
+                "subject_scope": "named_subsidiary",
+                "period": "2025年末",
+                "evidence_ids": [
+                  "source-0012"
+                ],
+                "metrics": [
+                  {
+                    "name": "中影云票务平台注册用户数",
+                    "raw_value": "1,889.9万人",
+                    "value": "1889.9",
+                    "unit": "万人",
+                    "currency": null,
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年末"
+                  },
+                  {
+                    "name": "中影云票务平台接入影院数",
+                    "raw_value": "11,940家",
+                    "value": "11940",
+                    "unit": "家",
+                    "currency": null,
+                    "subject_scope": "named_subsidiary",
+                    "period": "2025年末"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "CM-N01",
+                "text": "公司通过全国影院网络、二级市场发行矩阵和票务平台触达观众与影院客户；发行端服务全国市场，放映端覆盖控股影院及控参股院线，服务板块通过票务平台连接观众、影院票务系统和其他平台方。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0004",
+                  "source-0005",
+                  "source-0010",
+                  "source-0011"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "区域收入为来源按市场区域列示的营业收入，未同时纳入区域成本与利润，不能据此计算区域盈利。",
+              "发行票房、银幕覆盖和票务平台接入影院的口径不同，不能相互等同或直接相加。"
+            ]
+          },
+          "operating_drivers": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "OD-F01",
+                "text": "2025年公司主导或参与出品并投放市场的电影共39部，累计实现票房146.04亿元，占全国同期国产电影票房总额35.37%；按来源注，创作票房为截至2025年12月31日的含服务费全国票房。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0007",
+                  "source-0010"
+                ],
+                "metrics": [
+                  {
+                    "name": "出品并投放市场电影数量",
+                    "raw_value": "39部",
+                    "value": "39",
+                    "unit": "部",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "出品电影累计票房",
+                    "raw_value": "146.04亿元",
+                    "value": "146.04",
+                    "unit": "亿元",
+                    "currency": "人民币",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "出品电影票房占全国国产电影票房总额比例",
+                    "raw_value": "35.37%",
+                    "value": "35.37",
+                    "unit": "%",
+                    "currency": null,
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "OD-N01",
+                "text": "公司经营驱动主要来自内容供给、发行服务网络、影院和院线触达、科技产品推广及服务平台使用；创作端持续推进开发项目和中影青年电影人计划，以补充内容供给。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0007",
+                  "source-0010",
+                  "source-0011"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "创作票房为含服务费口径且截至2025年12月31日，不能与不含服务费的发行票房直接比较。",
+              "开发中项目和青年电影人计划的具体项目数量及未来收入未在本底稿展开。"
+            ]
+          },
+          "material_changes": {
+            "status": "observed",
+            "facts": [
+              {
+                "fact_id": "MC-F01",
+                "text": "报告期内公司主营业务范围和经营模式未发生重大变化；公司新增重要非主营业务的说明为不适用。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0003",
+                  "source-0005"
+                ],
+                "metrics": []
+              },
+              {
+                "fact_id": "MC-F02",
+                "text": "2025年度归属于上市公司股东的净利润116,543,214.50元，较2024年度下降17.03%；扣除非经常性损益的归母净利润-162,144,707.18元，下降87.70%；经营活动产生的现金流量净额206,400,337.34元，下降71.79%。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001"
+                ],
+                "metrics": [
+                  {
+                    "name": "归属于上市公司股东的净利润",
+                    "raw_value": "116,543,214.50元",
+                    "value": "116543214.50",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "归属于上市公司股东的净利润同比",
+                    "raw_value": "-17.03%",
+                    "value": "-17.03",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "2024年度",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "扣除非经常性损益的归母净利润",
+                    "raw_value": "-162,144,707.18元",
+                    "value": "-162144707.18",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "扣除非经常性损益的归母净利润同比",
+                    "raw_value": "-87.70%",
+                    "value": "-87.70",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "2024年度",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "经营活动产生的现金流量净额",
+                    "raw_value": "206,400,337.34元",
+                    "value": "206400337.34",
+                    "unit": "元",
+                    "currency": "人民币",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "经营活动产生的现金流量净额同比",
+                    "raw_value": "-71.79%",
+                    "value": "-71.79",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "2024年度",
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "MC-F03",
+                "text": "2025年度分产品营业收入同比：创作板块增长22.89%，科技板块下降13.31%，服务板块增长24.21%；发行和放映板块收入同比亦发生变动。",
+                "subject_scope": "business_segment",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0014"
+                ],
+                "metrics": [
+                  {
+                    "name": "创作板块营业收入同比",
+                    "raw_value": "22.89%",
+                    "value": "22.89",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "2024年度",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "科技板块营业收入同比",
+                    "raw_value": "-13.31%",
+                    "value": "-13.31",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "2024年度",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "服务板块营业收入同比",
+                    "raw_value": "24.21%",
+                    "value": "24.21",
+                    "unit": "%",
+                    "currency": null,
+                    "comparison_basis": "2024年度",
+                    "subject_scope": "business_segment",
+                    "period": "2025年度"
+                  }
+                ]
+              },
+              {
+                "fact_id": "MC-F04",
+                "text": "报告期内公司新开业控股影院5家，根据优化经营安排关停8家影院。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0011"
+                ],
+                "metrics": [
+                  {
+                    "name": "新开业控股影院数量",
+                    "raw_value": "5家",
+                    "value": "5",
+                    "unit": "家",
+                    "currency": null,
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  },
+                  {
+                    "name": "关停影院数量",
+                    "raw_value": "8家",
+                    "value": "8",
+                    "unit": "家",
+                    "currency": null,
+                    "subject_scope": "consolidated_group",
+                    "period": "2025年度"
+                  }
+                ]
+              }
+            ],
+            "narrative_facts": [
+              {
+                "fact_id": "MC-N01",
+                "text": "报告期内公司业务范围与经营模式保持稳定，但盈利指标和经营现金流较上年下降，分板块收入变化方向不一；影院网络继续优化，报告期内有新开业和关停。",
+                "subject_scope": "consolidated_group",
+                "period": "2025年度",
+                "evidence_ids": [
+                  "source-0001",
+                  "source-0003",
+                  "source-0011",
+                  "source-0014"
+                ],
+                "metrics": []
+              }
+            ],
+            "limitations": [
+              "未读取利润分配、资产减值、成本费用明细和分部附注，利润下降的具体构成原因不能在本工作底稿内展开。",
+              "分板块同比数据来自主营业务分产品表，其他业务及酒店服务未纳入该同比表。"
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 15176,
+        "output_tokens": 41334,
+        "total_tokens": 56510
+      }
+    }
+  ]
+}

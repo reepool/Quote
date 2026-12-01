@@ -1,0 +1,112 @@
+{
+  "task": "6.GJ",
+  "state": "implementation_and_bounded_evaluation_closed_complete_automatic_quality_not_passed",
+  "own_changes": {
+    "application_files": [
+      "workpaper_sections.py",
+      "workpaper_llm.py",
+      "workpaper_review.py"
+    ],
+    "shared_document_deltas": [
+      "docs/development/company_profile_acceptance_program.md",
+      "docs/development/company_profile_delivery_plan.md",
+      "docs/development/company_profile_product_and_industry_semantic_requirements.md",
+      "openspec/changes/restore-company-profile-llm-led-generalization/design.md",
+      "openspec/changes/restore-company-profile-llm-led-generalization/proposal.md",
+      "openspec/changes/restore-company-profile-llm-led-generalization/review-submission.md",
+      "openspec/changes/restore-company-profile-llm-led-generalization/specs/company-profile-llm-led-delivery/spec.md",
+      "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md"
+    ],
+    "preexisting_changes_preserved": true
+  },
+  "independent_source_review": "first6 and R1 actual canonical outputs audited, unverified candidates not adopted; see A audit files and adjudication",
+  "baseline_head": "d4d3ab5f",
+  "concurrent_head_before_own_commit": "24811a9a951c1bfbc200d4feae741a6591b3e84e",
+  "concurrent_gateway_change": "Not owned, modified, reverted or staged by A/B; R1 guard stopped four needed stages. No additional sends/window.",
+  "code_review": {
+    "blocking_implementation_findings": 0,
+    "R1_direct_passed": 12,
+    "R1_legacy_passed": 12,
+    "first_direct_passed": 19,
+    "openspec_strict": "passed",
+    "own_diff_check": "passed",
+    "postrun_tests_not_rerun": true
+  },
+  "resources": {
+    "admitted_attempts": 44,
+    "HTTP200": 40,
+    "known_supplier_tokens": 1698974,
+    "unknown_reserved_tokens": 478280,
+    "conservative_ledger": 2177254,
+    "recoveries": 0,
+    "cost_cny": "unknown"
+  },
+  "seals": {
+    "b-original-run-seal.json": {
+      "sha256": "a6927be5d9cca96e9f7213f7ebff9cba82be8632a09d020980ea72a7d258858e",
+      "files": 134
+    },
+    "b-r1-original-run-seal.json": {
+      "sha256": "567fe7926ebb361a007b1359327ceeadffbb6c941c6141df6410bccb79cce22a",
+      "files": 80
+    }
+  },
+  "protected": {
+    "research_files": 555,
+    "companies": 99,
+    "GF_GH_GI_files": 546,
+    "excluded_dirty_files": 4,
+    "all_bytes_exact": true
+  },
+  "existing_API_preserved": true,
+  "main_research_writes": 0,
+  "new_production_or_cohort": false,
+  "historical_scores_recomputed": false,
+  "cleanup": {
+    "B": [
+      {
+        "receipt": "b-cleanup-receipt.json",
+        "root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-b-h5Mj8LFi",
+        "files": 359,
+        "bytes": 1578842
+      },
+      {
+        "receipt": "b-r1-cleanup.json",
+        "root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-r1-b-AHFhNUm8",
+        "files": 45,
+        "bytes": 5195261
+      },
+      {
+        "receipt": "b-first-run-cleanup.json",
+        "root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-run-WkQAHLTE",
+        "files": 7,
+        "bytes": 7348224
+      },
+      {
+        "receipt": "b-r1-run-cleanup.json",
+        "root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-r1-run-NbbTmSlD",
+        "files": 22,
+        "bytes": 13267357
+      }
+    ],
+    "B_files_removed": 433,
+    "B_bytes_removed": 27389684,
+    "A_root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-a-umauPnTj",
+    "A_files_removed": 12,
+    "A_bytes_removed": 3407701,
+    "A_scope": "own eight document baselines and four helpers only; no runtime/data asset; all isolation proved before removal",
+    "duplicate_export_copies": "removed by TemporaryDirectory; separate small receipts",
+    "derived_summary_duplicate_bytes_removed": 918290
+  },
+  "remaining": "Runtime isolation/owned gateway snapshot and separately bounded necessary source-review continuation; formal95/99 and S3 not passed or authorized",
+  "human_delivery_final_formatting": {
+    "path": "b-r1-profiles.md",
+    "B_original_delivery_sha256": "bb4a50dc364791d32705906fec307955964187b70fe273f1f4e14333f8ba0627",
+    "current_sha256": "e9b9478d9aa1221ca90f3e34614c6f3aee6f6182ce49712547fa6b78a50b0fda",
+    "current_bytes": 447854,
+    "only_one_EOF_blank_line_removed": true,
+    "nonwhitespace_content_identical": true,
+    "B_receipt_describes_original_render_before_this_final_formatting": true
+  },
+  "git": "only owned staged paths; ordinary commit and push outcome reported with actual hash in final response"
+}

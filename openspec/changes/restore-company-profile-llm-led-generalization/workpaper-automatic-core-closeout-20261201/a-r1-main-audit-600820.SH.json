@@ -1,0 +1,884 @@
+{
+  "task": "6.GJ.R1",
+  "instrument_id": "600820.SH",
+  "reviewer": "main A original-PDF source review",
+  "stage": "new_R1_first_draft_only_source_review_not_completed",
+  "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/b-r1/raw6/company_profile_common_core.v1/bp-work-0f4d8e0e3db46722a459c141.json",
+  "record_sha256": "81cccbb63f8609b966402ad589af67799c5b6df543c8073726971653ae054592",
+  "work_id": "bp-work-0f4d8e0e3db46722a459c141",
+  "checked_fact_instances": 37,
+  "checked_metric_instances": 47,
+  "unassessed": 0,
+  "original_PDF_pages_read_this_card": [
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17
+  ],
+  "independent_reference_reused": "original frozen GF same-hash reference; no reference answers were model inputs",
+  "fact_rows": [
+    {
+      "fact_id": "BS-F01",
+      "fact_sha256": "1d8c55612640860ff742f9a1c43907420731d3a0e663eedbb388d9e58409715f",
+      "source_verdict": "unsupported_period",
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "PDF_pages": [
+        11
+      ],
+      "reason": "PDF11为近年来已建/在建/运营项目58项，R1首稿仍标报告期末时点，期间不支持；本轮无最终修订采纳。",
+      "metrics": [
+        {
+          "index": 0,
+          "name": "大中型项目数（含BT、BOT、PPP模式）",
+          "raw_value": "58",
+          "original_amount_supported": true,
+          "limitation": "period must remain source近年来"
+        }
+      ]
+    },
+    {
+      "fact_id": "BS-N01",
+      "fact_sha256": "acc874c3f9ad684409170c1e3d894873e90780ce08007f4bc918ad9ef74b4aeb",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0003",
+        "source-0005",
+        "source-0006",
+        "source-0009"
+      ],
+      "PDF_pages": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "reason": "PDF9—12八类实际经营与经营者有据，综合主业定位成立。",
+      "metrics": []
+    },
+    {
+      "fact_id": "BS-N02",
+      "fact_sha256": "dd821c65c0ade559989d024994a74aa84887e43bec47ec276c9dcbdcca3981f1",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0003",
+        "source-0004"
+      ],
+      "PDF_pages": [
+        9,
+        10
+      ],
+      "reason": "PDF9—10地下/地上施工业务范围有据。",
+      "metrics": []
+    },
+    {
+      "fact_id": "BS-N03",
+      "fact_sha256": "ba2b3b2532e2ba4245a7c34c8436ee0547fdb6dd3c6734cf3e17153afeea47e6",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "PDF_pages": [
+        11
+      ],
+      "reason": "PDF11PPP/BOT基础设施建设投资运营及四子公司有据。",
+      "metrics": []
+    },
+    {
+      "fact_id": "PS-F01",
+      "fact_sha256": "6086cf6fbbb86ff5e3131157f86354799e51b5948434cbb9d9f570f678bb867f",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "PDF_pages": [
+        11
+      ],
+      "reason": "PDF11盾构制造能力40台/6台有据，正文明确制造能力，不当2025已生产台数。",
+      "metrics": [
+        {
+          "index": 0,
+          "name": "年产量Φ8米以下盾构",
+          "raw_value": "40",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 1,
+          "name": "年产量Φ10米～Φ16米大盾构",
+          "raw_value": "6",
+          "original_amount_supported": true,
+          "limitation": null
+        }
+      ]
+    },
+    {
+      "fact_id": "PS-F02",
+      "fact_sha256": "361705cfff21ca26102c83a0bcc97e3a8109200f61eafbe4c5d3532e8f9bacd7",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "PDF_pages": [
+        9
+      ],
+      "reason": "PDF9超大直径项目32项、累计轨道里程约1053公里有据，约与累计保留。",
+      "metrics": [
+        {
+          "index": 0,
+          "name": "14米以上超大直径隧道工程项目数",
+          "raw_value": "32",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 1,
+          "name": "轨道交通累计推进里程",
+          "raw_value": "约1053",
+          "original_amount_supported": true,
+          "limitation": null
+        }
+      ]
+    },
+    {
+      "fact_id": "PS-N01",
+      "fact_sha256": "9ea659d27631294c36b7085cfaa8c1955b1cc9bf7eb814dd8aaba638d5578f84",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0005"
+      ],
+      "PDF_pages": [
+        10
+      ],
+      "reason": "PDF10设计咨询及两经营主体各自拓展领域有据，不将相关投入当已发生销售。",
+      "metrics": []
+    },
+    {
+      "fact_id": "PS-N02",
+      "fact_sha256": "a2379dff074f73ee676ad5133503cd40728ff64379c2285c6ab02bc44d2e2c97",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "PDF_pages": [
+        11
+      ],
+      "reason": "PDF11重资产PPP、轻资产运维、应急、咨询和城市公共空间物业服务有据。",
+      "metrics": []
+    },
+    {
+      "fact_id": "PS-N03",
+      "fact_sha256": "d36b4c115a3acc5019c6ed4baecde2211a34f88fd596710760501c4c386e1b40",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "PDF_pages": [
+        11
+      ],
+      "reason": "PDF11CIM全生命周期数字方案/软硬件/集成领域有据。",
+      "metrics": []
+    },
+    {
+      "fact_id": "PS-N04",
+      "fact_sha256": "9b629acfea07bf9c2e6d81a279292494bc920a02199c964e1fe84eb8a2276c53",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "PDF_pages": [
+        11
+      ],
+      "reason": "PDF11盾构类型尺寸及装备全资关系有据，型号边界按原文引用。",
+      "metrics": []
+    },
+    {
+      "fact_id": "PS-N05",
+      "fact_sha256": "838d77270ddabbd30ad24f52565a3c3b3695aa0a81a05e4ce397c992cee2fc48",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "PDF_pages": [
+        11
+      ],
+      "reason": "PDF11融资租赁主体、基建产业链/地区与保理客户/类型有据，未把代管资产当自有。",
+      "metrics": []
+    },
+    {
+      "fact_id": "PS-N06",
+      "fact_sha256": "2fe6e782e2e2035b53ff3eb556bd56a4d9958d22000b9be18b0cfa6f0063d4bf",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "PDF_pages": [
+        11
+      ],
+      "reason": "PDF11数字盾构中心、技术融合及自动掘进说明有据，技术版本名不是经济金额。",
+      "metrics": []
+    },
+    {
+      "fact_id": "RM-F01",
+      "fact_sha256": "3254331ea3900c02d8b5d9b6a04c871915f821e0ab85fbea9599856c83d74d88",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "PDF_pages": [
+        12
+      ],
+      "reason": "PDF12三承包模式责任不同有据；与RM-N01重叠，不计新增发现。",
+      "metrics": []
+    },
+    {
+      "fact_id": "RM-N01",
+      "fact_sha256": "d294a61f98ae1cbf30960e36ed0b7e5dc70ed61193998ef7feb8dac95aefa2e1",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "PDF_pages": [
+        12
+      ],
+      "reason": "PDF12完整区分工程总承包/施工总承包/专业承包，设计采购由谁承担保留正确。",
+      "metrics": []
+    },
+    {
+      "fact_id": "RM-N02",
+      "fact_sha256": "8bd81e51d480e269ebd70bb7ab7e1a3dde438e8ea99cc954ec3467b828c349b7",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "PDF_pages": [
+        12
+      ],
+      "reason": "PDF12PPP筹资建设经营的特许合同角色有据；仍未展开投资对价/回报来源。",
+      "metrics": []
+    },
+    {
+      "fact_id": "RM-N03",
+      "fact_sha256": "f1873ed5efd3cb1e6c13fa4cffd20b2af2e498e09245283a7578ffedae05b7b9",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "PDF_pages": [
+        12
+      ],
+      "reason": "PDF12按需投标签合同、按量采购制造移交及售后服务有据。",
+      "metrics": []
+    },
+    {
+      "fact_id": "RM-N04",
+      "fact_sha256": "9acee1522ed0da75d19f59703eab6c2580c21ec2b6aa3cbc6b4a8ae969c114a4",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "PDF_pages": [
+        12
+      ],
+      "reason": "PDF12实际租金支付/收取及三租赁方式已保，保理应收与融资等服务亦有据；较首次只列模式实质改善。",
+      "metrics": []
+    },
+    {
+      "fact_id": "RM-N05",
+      "fact_sha256": "83c44351277d00abd624d30b40e19657e35558e9efcb37300d05ed3573a53a3c",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "PDF_pages": [
+        12
+      ],
+      "reason": "PDF12数字项目产权、通用产品自有及运营持续获益有据。",
+      "metrics": []
+    },
+    {
+      "fact_id": "SM-F01",
+      "fact_sha256": "8906ee25c196cd0743a6e2f4ef5542df6a82e8e1756a9be3d47b49c5e10cd08e",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0001",
+        "source-0002"
+      ],
+      "PDF_pages": [
+        6,
+        7
+      ],
+      "reason": "PDF6—7逐列核2025收入/利润总额/归母/扣非/现金流、三同比、EPS与ROE全部相符，跨页表头保留。",
+      "metrics": [
+        {
+          "index": 0,
+          "name": "营业收入",
+          "raw_value": "57,927,229,927.95",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 1,
+          "name": "利润总额",
+          "raw_value": "2,781,893,414.91",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 2,
+          "name": "归属于上市公司股东的净利润",
+          "raw_value": "2,213,961,158.55",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 3,
+          "name": "归属于上市公司股东的扣除非经常性损益的净利润",
+          "raw_value": "2,006,340,614.85",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 4,
+          "name": "经营活动产生的现金流量净额",
+          "raw_value": "2,192,089,410.51",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 5,
+          "name": "营业收入同比增减",
+          "raw_value": "-15.82",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 6,
+          "name": "利润总额同比增减",
+          "raw_value": "-25.68",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 7,
+          "name": "归属于上市公司股东的净利润同比增减",
+          "raw_value": "-22.07",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 8,
+          "name": "基本每股收益",
+          "raw_value": "0.66",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 9,
+          "name": "加权平均净资产收益率",
+          "raw_value": "6.60",
+          "original_amount_supported": true,
+          "limitation": null
+        }
+      ]
+    },
+    {
+      "fact_id": "SM-F02",
+      "fact_sha256": "b48d7173edbf7aff4a5017504b4278ec7b7c79e0b95ac7f0701fc38913a89a32",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "PDF_pages": [
+        7
+      ],
+      "reason": "PDF7年末归母净资产40953058353.76、资产181804244902.78元和18.24%/5.24%相符。",
+      "metrics": [
+        {
+          "index": 0,
+          "name": "归属于上市公司股东的净资产",
+          "raw_value": "40,953,058,353.76",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 1,
+          "name": "总资产",
+          "raw_value": "181,804,244,902.78",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 2,
+          "name": "归属于上市公司股东的净资产较上年末增减",
+          "raw_value": "18.24",
+          "original_amount_supported": true,
+          "limitation": null
+        },
+        {
+          "index": 3,
+          "name": "总资产较上年末增减",
+          "raw_value": "5.24",
+          "original_amount_supported": true,
+          "limitation": null
+        }
+      ]
+    },
+    {
+      "fact_id": "SM-F03",
+      "fact_sha256": "e282d8abd6ce8b766d93e1390710d9d9f5e59e1f2b5c7c48aa61484d7524ecbd",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0013"
+      ],
+      "PDF_pages": [
+        16
+      ],
+      "reason": "PDF16八收入行及年度占比逐列相符；占比仅按该分行业表原列，不自行改集团财务总收入分母。",
+      "metrics": [
+        {
+          "index": 0,
+          "name": "施工业营业收入",
+          "raw_value": "45,618,057,289.39",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 1,
+          "name": "施工业收入占比",
+          "raw_value": "79.23",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 2,
+          "name": "设计服务营业收入",
+          "raw_value": "2,364,430,477.83",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 3,
+          "name": "设计服务收入占比",
+          "raw_value": "4.11",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 4,
+          "name": "基础设施运营业务营业收入",
+          "raw_value": "4,975,599,463.13",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 5,
+          "name": "基础设施运营业务收入占比",
+          "raw_value": "8.64",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 6,
+          "name": "机械加工及制造营业收入",
+          "raw_value": "276,698,859.48",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 7,
+          "name": "机械加工及制造收入占比",
+          "raw_value": "0.48",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 8,
+          "name": "融资租赁营业收入",
+          "raw_value": "680,192,841.49",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 9,
+          "name": "融资租赁收入占比",
+          "raw_value": "1.18",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 10,
+          "name": "投资业务营业收入",
+          "raw_value": "2,653,585,518.63",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 11,
+          "name": "投资业务收入占比",
+          "raw_value": "4.61",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 12,
+          "name": "数字信息营业收入",
+          "raw_value": "949,396,856.81",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 13,
+          "name": "数字信息收入占比",
+          "raw_value": "1.65",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 14,
+          "name": "其他业务营业收入",
+          "raw_value": "59,789,637.44",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 15,
+          "name": "其他业务收入占比",
+          "raw_value": "0.10",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        }
+      ]
+    },
+    {
+      "fact_id": "SM-F04",
+      "fact_sha256": "3db4b489b3391cadcfe1aa4443de55530280fcaa18d88dbcc43b59cbf9c9808a",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0013",
+        "source-0014"
+      ],
+      "PDF_pages": [
+        16,
+        17
+      ],
+      "reason": "PDF16—17八成本行及施工85.63%相符，租赁0是表内营业成本，不推零融资成本。",
+      "metrics": [
+        {
+          "index": 0,
+          "name": "施工业营业成本",
+          "raw_value": "42,489,244,548.48",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 1,
+          "name": "施工业成本占比",
+          "raw_value": "85.63",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 2,
+          "name": "设计服务营业成本",
+          "raw_value": "1,528,138,929.42",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 3,
+          "name": "基础设施运营业务营业成本",
+          "raw_value": "3,696,223,629.49",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 4,
+          "name": "机械加工及制造营业成本",
+          "raw_value": "234,225,584.55",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 5,
+          "name": "融资租赁营业成本",
+          "raw_value": "0.00",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 6,
+          "name": "投资业务营业成本",
+          "raw_value": "816,025,358.91",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 7,
+          "name": "数字信息营业成本",
+          "raw_value": "805,852,357.46",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 8,
+          "name": "其他业务营业成本",
+          "raw_value": "49,758,813.05",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        }
+      ]
+    },
+    {
+      "fact_id": "SM-N01",
+      "fact_sha256": "e1840479236301ed46af79526d83f65e5630ce42ec55de4fb2efc238ee6bc3fb",
+      "source_verdict": "supported_with_source_basis_limit",
+      "evidence_ids": [
+        "source-0013"
+      ],
+      "PDF_pages": [
+        16
+      ],
+      "reason": "PDF16施工主导/原表79.23%有据，但营业收入占比的分母只能按分行业原表引用，不能据此重新归为集团总收入比重。",
+      "metrics": []
+    },
+    {
+      "fact_id": "OI-N01",
+      "fact_sha256": "baf5b477ff531cab7ac4819a2c97acab301bf2251c8bec308bcaa71846cad225",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "PDF_pages": [
+        12
+      ],
+      "reason": "PDF12原质量/安全/环境体系和标准/认证监督内容有据。",
+      "metrics": []
+    },
+    {
+      "fact_id": "OI-N02",
+      "fact_sha256": "144602de5970e4cb7449359f7426a301b8fb18db8cee0b66f698df971b2caf0d",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0010"
+      ],
+      "PDF_pages": [
+        13
+      ],
+      "reason": "PDF13期内安全管理修订、平台项目端使用及供应链探索限定有据。",
+      "metrics": []
+    },
+    {
+      "fact_id": "OI-N03",
+      "fact_sha256": "705a652f4000e08268806ac0658f575a7ee135f0ae345b196bff42127eba6ff2",
+      "source_verdict": "supported_with_source_basis_limit",
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "PDF_pages": [
+        14
+      ],
+      "reason": "PDF14国内工程节点有据；海外原文为全工程基本竣工证书，首稿概称竣工证书，保基本竣工限定后引用，不能当全部工程已最终竣工。",
+      "metrics": []
+    },
+    {
+      "fact_id": "CM-N01",
+      "fact_sha256": "051d3c548f3b64e8166528b0b6df630793cb24f8c1b15f535801c02cfea5f982",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0003",
+        "source-0011"
+      ],
+      "PDF_pages": [
+        9,
+        14
+      ],
+      "reason": "PDF9/14所列国内及新加坡项目市场有据。",
+      "metrics": []
+    },
+    {
+      "fact_id": "CM-N02",
+      "fact_sha256": "dbe477af22ed5589d0fcf96febb6c187d35a99d1d2153c0bcf07599971bb567c",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "PDF_pages": [
+        12
+      ],
+      "reason": "PDF12PPP特许合同/筹建经营有据，与RM-N02重复。",
+      "metrics": []
+    },
+    {
+      "fact_id": "CM-N03",
+      "fact_sha256": "295d484771a9dbf5d690f4a4f4ceda7abc6727b8fd14a3ef6ef17c5eaf7a75ef",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "PDF_pages": [
+        12
+      ],
+      "reason": "PDF12装备向客户投标/购买合同有据，与RM-N03局部重复。",
+      "metrics": []
+    },
+    {
+      "fact_id": "CM-N04",
+      "fact_sha256": "160d341587f4663297b3f693238ace9ffaee88507e66ec9483d54b5a66a1fa23",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "PDF_pages": [
+        11
+      ],
+      "reason": "PDF11租赁地区/行业和保理客户范围有据。",
+      "metrics": []
+    },
+    {
+      "fact_id": "OD-F01",
+      "fact_sha256": "6626f196af98f303ff64fc804dd944ed821651aa732ad2bc590cfdaa03acebff",
+      "source_verdict": "supported_with_source_basis_limit",
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "PDF_pages": [
+        14
+      ],
+      "reason": "PDF14四类订单1030.41亿元/+0.02%及中标64.9亿元相符；指标合同金额只能按原中标金额引用，四类订单不能外推所有业务订单。",
+      "metrics": [
+        {
+          "index": 0,
+          "name": "新签各类业务订单总量",
+          "raw_value": "1030.41",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 1,
+          "name": "新签各类业务订单总量同比增减",
+          "raw_value": "0.02",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        },
+        {
+          "index": 2,
+          "name": "辉县至鄄城（豫鲁界）高速公路辉县至卫辉段项目合同金额",
+          "raw_value": "64.9",
+          "original_amount_supported": true,
+          "limitation": "preserve literal table or bid/order basis"
+        }
+      ]
+    },
+    {
+      "fact_id": "OD-N01",
+      "fact_sha256": "6a14ab08cf3008fc47dcca89493b165966168f80ef6ae34c0c8f83a13acd045e",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "PDF_pages": [
+        14
+      ],
+      "reason": "PDF14订单规模变化与三工程类同比增幅有据，正文未伪造量化因果。",
+      "metrics": []
+    },
+    {
+      "fact_id": "OD-N02",
+      "fact_sha256": "33d531c40466a1086d18bcba2226beacdd3262579b90e07b64b29703ef7d9fbf",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "PDF_pages": [
+        14
+      ],
+      "reason": "PDF14两新主体/应用/实验室及数据挂牌有据。",
+      "metrics": []
+    },
+    {
+      "fact_id": "MC-N01",
+      "fact_sha256": "7af2de8342d36c94a19189975c0dae9164a1f54806ea0329217aab1eb4a9dbc2",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "PDF_pages": [
+        14
+      ],
+      "reason": "PDF14建筑行业背景与本报告经营讨论并陈，保行业/公司语境而不当公司财务数据。",
+      "metrics": []
+    },
+    {
+      "fact_id": "MC-N02",
+      "fact_sha256": "07d89ddc9dee3ef1b00f301084be9fc8f491ba882528486817628716d6ac46b6",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "PDF_pages": [
+        14
+      ],
+      "reason": "PDF14认购、推进REITs与新加坡公司有据，推进不当已经发行完成。",
+      "metrics": []
+    },
+    {
+      "fact_id": "MC-N03",
+      "fact_sha256": "30567ad2fa8cedc14bf0bf3911d98f0b0fb9210056b9e1c272cd6a87842eb10f",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0010"
+      ],
+      "PDF_pages": [
+        13
+      ],
+      "reason": "PDF13仅说新增重要非主营业务说明不适用，首稿保该披露项目语境，不推无任何经营变化。",
+      "metrics": []
+    },
+    {
+      "fact_id": "CF-F01",
+      "fact_sha256": "e2a280dc08f970e8e5897d4ee34d335a0e163575033274f41806322cece91e75",
+      "source_verdict": "supported",
+      "evidence_ids": [
+        "source-0005"
+      ],
+      "PDF_pages": [
+        10
+      ],
+      "reason": "PDF10主要施工/设计/勘察/咨询资质及等级均有原表支持；是可选公司特色，未当完成门槛。",
+      "metrics": []
+    }
+  ],
+  "core_conditions": [
+    {
+      "id": "C1",
+      "status": "fulfilled"
+    },
+    {
+      "id": "C2",
+      "status": "fulfilled"
+    },
+    {
+      "id": "C3",
+      "status": "partial",
+      "reason": "Rental consideration and digital continuous-operation earning explanations now present. PPP/investment still mainly mode names without concrete investment return explanation; source25/109-110 not supplied. No tariff/optional-amount gate added."
+    }
+  ],
+  "actual_improvement": [
+    "R1 ordinary author retained supplied rental and digital earning details instead of mode names only.",
+    "Construction/engineering contracting responsibility remains correctly separated."
+  ],
+  "model_review_status": "not completed after initial review; own repair/final missing because runtime freeze guard rejected next send",
+  "automatic_final_candidates_adopted": 0,
+  "complete_automatic_quality_pass": false,
+  "main_research_writes": 0,
+  "model_calls_by_A_audit": 0,
+  "historical_scores_changed": false
+}

@@ -1,0 +1,15 @@
+{
+  "task": "6.GJ.R1",
+  "role": "B",
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-r1-b-AHFhNUm8",
+  "state": "removed_after_test_results_persisted; absence_verified",
+  "files_removed": 45,
+  "logical_bytes_removed": 5195261,
+  "open_file_descriptors_before_removal": 0,
+  "persistent_result": "b-r1-readiness.json",
+  "tests_preserved_as": "test source plus exact result counts/scopes/times/hash in readiness; temporary databases and junit copies removed",
+  "active_R1_run_roots_touched": false,
+  "unused_OCT_draft_plan": "removed only the B-owned planned review file after A excluded OCT; no attempts or original records deleted",
+  "frozen_R1_readiness_plan_or_runtime_rewritten": false,
+  "official_sources_caches_main_and_parallel_files": "preserved"
+}

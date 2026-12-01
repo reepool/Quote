@@ -1,0 +1,37 @@
+{
+  "schema_version": "company_profile_task_control.v1",
+  "state": "completed",
+  "run_id": "company_profile_common_core-dd31b6f7b461",
+  "action": "run",
+  "started_at": "2026-12-01T15:33:44.612776+08:00",
+  "updated_at": "2026-12-01T15:43:29.193555+08:00",
+  "finished_at": "2026-12-01T15:43:29.193555+08:00",
+  "stop_requested": false,
+  "reason": null,
+  "parameters": {
+    "knowledge_cutoff": "2026-11-25",
+    "instrument_ids": [
+      "600820.SH"
+    ],
+    "max_items": 1,
+    "token_budget": 813336,
+    "max_elapsed_seconds": 1273.4843705144012
+  },
+  "latest_result": {
+    "action": "review_batch",
+    "state": "completed",
+    "items": [
+      {
+        "instrument_id": "600820.SH",
+        "request_id": "6fn-review-600820-SH",
+        "state": "incomplete",
+        "work_id": "bp-work-b8caa9b3dab5a0c7d1563787",
+        "review_status": "not_reviewed"
+      }
+    ],
+    "stop_reason": null,
+    "remaining_request_ids": [],
+    "research_only": true,
+    "production_authorization": "not_authorized"
+  }
+}

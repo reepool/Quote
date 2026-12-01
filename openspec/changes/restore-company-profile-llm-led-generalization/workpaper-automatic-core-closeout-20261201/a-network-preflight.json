@@ -1,0 +1,27 @@
+{
+  "task": "6.GJ",
+  "environment": "approved_network_execution",
+  "providers": [
+    {
+      "host": "api.deepseek.com",
+      "DNS": true,
+      "TLS": "TLSv1.3",
+      "addresses": [
+        "61.170.66.121",
+        "61.170.82.99"
+      ],
+      "certificate_verified": true
+    },
+    {
+      "host": "scorpio.reepool.com",
+      "DNS": true,
+      "TLS": "TLSv1.3",
+      "addresses": [
+        "176.126.114.194"
+      ],
+      "certificate_verified": true
+    }
+  ],
+  "model_calls": 0,
+  "tasks_submitted": 0
+}

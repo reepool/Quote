@@ -1,0 +1,62 @@
+{
+  "task": "6.GJ",
+  "role": "B",
+  "state": "original_first_run_sealed_and_current_snapshot_reconfirmed",
+  "scope": "metadata/hash/ordinary-mode identity only; no A semantic verdicts",
+  "authoritative_summary": {
+    "path": "b-resource-summary.json",
+    "sha256": "4fd1cf398054d445825be7746268edd8b7541f528ebafb09ff6b64e6931cc9f4",
+    "rewritten": false
+  },
+  "authoritative_seal": {
+    "path": "b-original-run-seal.json",
+    "sha256": "a6927be5d9cca96e9f7213f7ebff9cba82be8632a09d020980ea72a7d258858e",
+    "files": 134,
+    "logical_bytes": 16229518,
+    "mismatches": [],
+    "rewritten": false
+  },
+  "first_run_counts": {
+    "companies": 6,
+    "canonical_raw_records": 12,
+    "wire_receipts": 24,
+    "companies_with_all_seven_stage_artifacts": 6,
+    "stage_artifacts": ["first-result.json", "first-api.json", "review-plan.json", "b-review-plan-disk-read.json", "automatic-final-api.json", "result.json", "budget.json"],
+    "physical_requests": 24,
+    "charged_tokens": 978139,
+    "supplier_total_tokens": 978139,
+    "known_usage_attempts": 24,
+    "unknown_usage_attempts": 0,
+    "recoveries": 0,
+    "business_seconds": 1594.87805599696,
+    "cost_cny": "unknown"
+  },
+  "frozen_snapshot": {
+    "runtime_files": 337,
+    "runtime_bundle_sha256": "a0cd97f50fa03b4e16951c986ec567ebbbfdc8322f9f14ec315d9e1b9ada129b",
+    "runtime_mismatches": [],
+    "plan_sha256": "b5eef3933803471f49ec1c50767082d9f6ddd61a86db174a2f40451cde38513d",
+    "execution_freeze_sha256": "f06f882631b4019afe374c3f90a1105e09833afd5a24b219c37542ff0878f396",
+    "source_freeze_sha256": "aa5cd294e61d0b1a6349c65ddc4b23308d09a1042db4cd2c9b846f2c7038296c",
+    "card_sha256": "c411debc60dcc25e6e35527e834ddf2c669b914281e80b54a9bb5f92690a7230",
+    "all_current_files_match_frozen_sha256": true,
+    "raw12_execution_identities_match": true,
+    "raw12_enrichment_absent": true,
+    "raw12_A_use_review_absent": true,
+    "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+    "review_policy": "company_profile_workpaper_review.v18.stage-bound",
+    "section_guide": "company_profile_section_guide.2026-12-01.earning-mechanisms.v5"
+  },
+  "protection": {
+    "main_research_files": 555,
+    "main_and_GF_GH_GI_original_hashes": "unchanged",
+    "excluded_dirty_four_hashes": "unchanged",
+    "private_root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-run-WkQAHLTE",
+    "private_root_retained": true,
+    "private_cleanup_performed": false
+  },
+  "new_model_calls": 0,
+  "main_writes": 0,
+  "frozen_code_or_plan_changes": 0,
+  "remaining_decision": "A source/quality adjudication and any explicitly bounded single common strategy correction; B has not implemented v6 or resumed a saved stage."
+}

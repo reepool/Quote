@@ -1,0 +1,85 @@
+{
+  "task": "6.GJ.R1",
+  "role": "B",
+  "state": "offline_ready_waiting_A_new_freeze",
+  "plan_sha256": "3b835238028adce1f0700df7c5a7c8230bb926674ed11fdf684dabd21ad26aaa",
+  "scope_sha256": "d84ee648408dda7eebbe5667527304247a830641b5e7fece16d245984238b252",
+  "runtime_bundle_sha256": "ade9d155a0bbd1f6cfd49145c6125bd2ce940b3361c95c0ece9544b87d5feef6",
+  "original_first_seal_sha256": "a6927be5d9cca96e9f7213f7ebff9cba82be8632a09d020980ea72a7d258858e",
+  "business_source_changes": [
+    "research/company_profile/workpaper_sections.py",
+    "research/company_profile/workpaper_llm.py",
+    "research/company_profile/workpaper_review.py"
+  ],
+  "unchanged_direct_owners": ["workpaper.py", "stage5_provider.py", "runtime.py", "reads.py", "operations.py"],
+  "source_sha256": {
+    "research/company_profile/workpaper_sections.py": "24c7997518e05419aaa9f7c74de40b1abc5850043e62ec567a53b458a7d6fcca",
+    "research/company_profile/workpaper_llm.py": "76355e267ec84358f24592a030288b09ae789a52613bea47e8b8b29b403c06e6",
+    "research/company_profile/workpaper_review.py": "d9382b8091c3c5c00431f6a6adf224d05c040e298ec1d7d8ab651d5c505e67e4",
+    "b-r1-operator.py": "4010d561fe6d267058026f022d7ed53ecda5ddd81b6a906c52622573c1b8a4d7",
+    "b-r1-offline-check.py": "e57a2b85a6e84e4efdd69bbc81d6167fa8a2ebed168b87c2d4e098d326607e19"
+  },
+  "processing_identity": {
+    "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+    "review_policy": "company_profile_workpaper_review.v18.stage-bound",
+    "section_guide": "company_profile_section_guide.2026-12-01.earning-first.v6",
+    "preprocessing": "toc_sections_native_layout.v9.nested-parenthetical-items",
+    "new_schema_or_field_or_stage": false,
+    "old_v5_v8_defaults": "unchanged; old six real navigation payload and instruction hashes match"
+  },
+  "P2_evidence": {
+    "instrument_id_for_test_only": "600977.SH",
+    "actual_saved_section": "section-0567",
+    "old_v8_native_end": [138, 697],
+    "old_v8_layout_spans": [[137, 386, 1406], [138, 0, 780]],
+    "new_v9_native_end": [139, 680],
+    "new_v9_layout_spans": [[137, 386, 1406], [138, 0, 1302], [139, 0, 779]],
+    "new_stop": "next dotted outer item (2).; before next policy34/35 sibling",
+    "production_rule": "syntactic numeric parenthetical style only; no stock/page/title/business-word special case",
+    "source_coordinates": "each span equals its original layout-page slice; offsets/headers/continuations not rewritten"
+  },
+  "verification": {
+    "direct_unique_passed": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "core8": {"passed": 8, "seconds": 66.47, "scope": "actual movie boundary and next outer item, generic cross-page syntax, all6 old-v5 bytes, v6 all five wires, original ordinary TaskService nonempty first_read/saved-plan/new-instance review_batch and three-read consistency, unknown/no-final/rejected-final negatives"},
+    "cumulative_and_saved3": {"passed": 3, "seconds": 64.66, "scope": "original epoch+6000 and first-ledger subtraction, expired-original deadline rejects, actual saved Sege current draft through original TaskService with one controlled review/no selection/no extraction/no old opinions, query/export/fresh and original seed hashes unchanged"},
+    "dispatcher1": {"passed": 1, "seconds": 5.27, "scope": "reused original scheduler dispatches exactly5/no OCT and blocks second run"},
+    "related_legacy": {"passed": 12, "seconds": 13.63, "scope": "ordered source remap/old v7-v8 navigation extraction, retained EPS slash/new-vs-old identity, decline source policy, wrong-unit/magnitude/currency/number/sign negatives"},
+    "commands": [
+      "python -m pytest <this-directory>/b-r1-offline-check.py -q --tb=short (initial8 before three appended recovery tests and one dispatch test)",
+      "python -m pytest <this-directory>/b-r1-offline-check.py -q --tb=short -k 'remaining_budgets or expired_original or saved_current'",
+      "python -m pytest <this-directory>/b-r1-offline-check.py -q --tb=short -k 'five_only_dispatch'",
+      "python -m pytest tests/unit/test_research/test_company_profile_workpaper_ordered_remap.py tests/unit/test_research/test_company_profile_stage_bound_contract.py::test_saved_eps_glyphs_preserved_and_old_identity_still_rejects tests/unit/test_research/test_company_profile_stage_bound_contract.py::test_actual_tunnel_decline_spelling_passes_only_new_source_policy tests/unit/test_research/test_company_profile_stage_bound_contract.py::test_equivalent_glyph_policy_does_not_allow_bad_numbers_units_or_currency -q --tb=short"
+    ],
+    "environment": "quote_dev_env.sh; Quote Python; all outputs under one company-profile-6gj-r1-b QuoteBak root; DNS/connections rejected; all replies controlled",
+    "diff_check": "passed",
+    "AST": "passed",
+    "snapshot_scope": "Application3 unchanged across staged tests. Added tests are append-only; no repeated ordinary57.66s test after adding unrelated budget/dispatch checks. Old19/GH116 not rerun."
+  },
+  "run_scope": {
+    "source_and_downstream": ["601688.SH", "000750.SZ", "600820.SH", "600977.SH"],
+    "saved_current_draft_review_only": ["000058.SZ"],
+    "excluded_zero_calls_no_transfer": ["000069.SZ"],
+    "first_group_epoch": 1796105698.0371659,
+    "absolute_deadline_epoch_all5": 1796111698.0371659,
+    "deadline_local": "2026-12-01 15:54:58.037+08:00",
+    "remaining_physical_by_fixed_order": [7, 7, 5, 5, 5],
+    "remaining_tokens_by_fixed_order": [869342, 831642, 837043, 813336, 792619],
+    "new_ledger": "residual caps only; first ledger immutable; public prior_logical_attempts retains recovery history",
+    "original_root": "retained; no cleanup or mutation",
+    "main_writes": 0,
+    "publication": "none; private seeds only and new canonical output, no raw/safe duplicate main write"
+  },
+  "review": {
+    "new_blocking_findings": [],
+    "A_pre_review": "A reviewed minimal3-source diff and cumulative/source/current-draft plan approach; final freeze belongs to A",
+    "limits": "Offline tests establish wiring and exact source restoration, not new model semantics or rescored first-run quality. No R1 model sent by B."
+  },
+  "new_model_calls": 0,
+  "network_calls_by_B": 0,
+  "service_restart": false,
+  "commit_or_push": false,
+  "cleanup": {"root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-r1-b-AHFhNUm8", "state": "necessary_results_persisted_pending_removal", "unused_OCT_draft_plan": "B-owned unused new plan removed after exclusion; no source/original record removed"}
+}

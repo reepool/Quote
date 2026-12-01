@@ -1,0 +1,22 @@
+{
+  "task": "6.GJ",
+  "role": "B",
+  "authority": "A explicit exact-root cleanup authorization after exec4136 exit0 and R1 dependency review",
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-run-WkQAHLTE",
+  "state": "removed_and_absence_verified",
+  "files_removed": 7,
+  "logical_bytes_removed": 7348224,
+  "active_process_cwd_root_or_fd_owners": [],
+  "NFS_pending_files": 0,
+  "run_lock_exclusive_acquisition": "passed; lock descriptor closed before deletion",
+  "prerequisites": {
+    "first_run_terminal": true,
+    "first_query_export_fresh_equal": true,
+    "first_seal_134_hashes_match": true,
+    "R1_dependencies": "persistent raw6, first-stage ledger, official PDF/cache; no first private SQLite dependency"
+  },
+  "preserved": ["original first134 sealed files", "first resource summary", "official PDF and cache", "main99/555", "current R1 plan and frozen source/helper files", "parallel roots"],
+  "first_seal_or_resource_observation_rewritten": false,
+  "new_model_calls": 0,
+  "main_writes": 0
+}

@@ -1,0 +1,47 @@
+{
+  "task": "6.GJ",
+  "phase": "first_ordinary_v24_v18_guide_v5_before_R1",
+  "kind": "six_seen_problem_reports_development_diagnostic",
+  "formal_scores_recomputed": false,
+  "frozen_reports": 6,
+  "frozen_basic_questions": 18,
+  "completed_automatic_pipelines": 6,
+  "basic_questions_fulfilled": 13,
+  "basic_questions_partial": 5,
+  "basic_question_micro_ratio": "13/18",
+  "reports_with_all_three_basic_questions_substantively_answered": 1,
+  "core_counting_basis": "Main A source adjudication; each company C1/C2/C3 has equal weight. Partial does not count as fulfilled. Optional detailed features are not promoted to mandatory subconditions.",
+  "companies": [
+    {"instrument_id": "601688.SH", "C1": "fulfilled", "C2": "fulfilled", "C3": "partial", "remaining": "Other-category funding/associate-equity earning role is not substantively explained.", "known_unsupported_actual_objects": ["OI-001.metric0", "MC-001", "MC-N01 consolidation-change clause"]},
+    {"instrument_id": "000750.SZ", "C1": "fulfilled", "C2": "fulfilled", "C3": "partial", "remaining": "Credit-financing interest earning role is not explained.", "known_unsupported_actual_objects": ["CC-N1 industry customers attributed to company"]},
+    {"instrument_id": "000058.SZ", "C1": "fulfilled", "C2": "fulfilled", "C3": "partial", "remaining": "Electricity mechanism is present; own-property letting in electronic-market business was omitted."},
+    {"instrument_id": "600820.SH", "C1": "fulfilled", "C2": "fulfilled", "C3": "partial", "remaining": "Retains contracting/investment/leasing mode names and figures but lacks substantive investment-return and rental earning descriptions."},
+    {"instrument_id": "600977.SH", "C1": "fulfilled", "C2": "fulfilled", "C3": "partial", "remaining": "Specific production/distribution and professional-service earning roles not retained; selected general revenue policy stops before business methods."},
+    {"instrument_id": "000069.SZ", "C1": "fulfilled", "C2": "fulfilled", "C3": "fulfilled", "remaining_optional": "Light-asset agency-construction and external-operation detail remains a useful supplement, not another mandatory basic gate.", "main_A_overrides_assistant_partial_recommendation": true}
+  ],
+  "source_check": {
+    "first_actual_fact_instances": 174,
+    "automatic_final_actual_fact_instances": 173,
+    "actual_raw_metric_instances_per_layer": 289,
+    "all_actual_first_and_final_objects_source_audited": true,
+    "unassessed_actual_objects": 0,
+    "automatic_final_source_supported_fact_instances": 169,
+    "automatic_final_not_fully_supported_fact_instances": 4,
+    "automatic_final_instance_support_ratio": "169/173",
+    "ratio_scope": "Diagnostic actual-instance support, not a formal semantically deduplicated unique-object accuracy or an estimate for all99 companies. MC-001/MC-N01 share one unsupported event-reference root, and compound/parallel-lane overlaps are explicitly retained in individual audits.",
+    "unique_unsupported_issue_families": ["Huatai parent/company versus group investment-adviser count", "Huatai event assertion from an unexpanded report cross-reference", "Guohai industry-versus-company customer scope"],
+    "rejected_raw_candidates": "Separately retained and audited where stated by reviewer; not silently counted as accepted profile facts or model-corrected content."
+  },
+  "main_findings": [
+    "The previous concrete GG/GH engineering changes reach the ordinary path; all six current pipelines complete. This does not establish complete business meaning.",
+    "Some selected information is general performance/accounting text, not concrete economic earning mechanisms. Selected-section presence and fact counts cannot stand in for semantic coverage.",
+    "Movie source section0567 was cut at the next same-ranked nondotted numeric heading, before its specific revenue methods; explicit hierarchy/source-boundary correction is warranted.",
+    "Several material mechanisms were already supplied but not retained or requested as omissions by review. A common business-priority strategy change is warranted; no stock/page-specific rules or mandatory new output fields follow.",
+    "Faithful uncertainty, numerical scope limits, useful features and optional supply-chain or ordinary details remain deliverable. OCT receives no extra call for its optional light-asset detail."
+  ],
+  "resources": {"physical_requests": 24, "charged_tokens": 978139, "recoveries": 0, "supplier_usage_total": 978139, "business_seconds": 1594.87805599696, "cost_cny": "unknown"},
+  "main_research_writes": 0,
+  "research_catalog_companies": 99,
+  "protected_research_files": 555,
+  "next": "One causal R1 source-boundary/reading-priority correction and only five necessary follow-ups within original cumulative resources and absolute deadlines. Initial observations remain sealed. No new formal20/100 or production."
+}

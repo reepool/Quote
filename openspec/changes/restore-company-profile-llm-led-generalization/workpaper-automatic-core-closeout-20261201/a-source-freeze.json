@@ -1,0 +1,214 @@
+{
+  "task": "6.GJ",
+  "status": "source_conditions_frozen_before_any_new_real_send",
+  "authorization_reference": "2026-12-01 user: 同意你的建议，授权去解决问题；ordinary automatic core closure",
+  "sample_kind": "six_seen_failure_reports_development_diagnostic_not_new_formal_S2_or_S3",
+  "knowledge_cutoff": "2026-11-25",
+  "fixed_reports": 6,
+  "core_conditions": 18,
+  "sources": [
+    {
+      "instrument_id": "601688.SH",
+      "seen_report": true,
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf",
+      "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-601688.SH.json",
+      "reference_sha256": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79",
+      "conditions": [
+        {
+          "condition_id": "C1",
+          "question": "公司做什么？",
+          "reference_condition_index": 0
+        },
+        {
+          "condition_id": "C2",
+          "question": "主要产品、服务及业务板块是什么？",
+          "reference_condition_index": 1
+        },
+        {
+          "condition_id": "C3",
+          "question": "公司如何赚钱，主要收入角色是什么？",
+          "reference_condition_index": 2
+        }
+      ],
+      "evaluation_basis": "Reuse exact same-hash independently read original-PDF reference, not current output as a denominator.",
+      "main_A_original_pages_read_this_card": [],
+      "main_A_same_hash_reading_reused": "6.GI source audit and 6.GH/GF source reference",
+      "high_risk_cautions": "其他分部总部利息/参股权益与收入分析表其他金额不直接逐项等同；利息支出/中后台成本是费用。"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "seen_report": true,
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf",
+      "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000750.SZ.json",
+      "reference_sha256": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849",
+      "conditions": [
+        {
+          "condition_id": "C1",
+          "question": "公司做什么？",
+          "reference_condition_index": 0
+        },
+        {
+          "condition_id": "C2",
+          "question": "主要产品、服务及业务板块是什么？",
+          "reference_condition_index": 1
+        },
+        {
+          "condition_id": "C3",
+          "question": "公司如何赚钱，主要收入角色是什么？",
+          "reference_condition_index": 2
+        }
+      ],
+      "evaluation_basis": "Reuse exact same-hash independently read original-PDF reference, not current output as a denominator.",
+      "main_A_original_pages_read_this_card": [],
+      "main_A_same_hash_reading_reused": "6.GI source audit and 6.GH/GF source reference",
+      "high_risk_cautions": "融资信用利息毛额/净额及研究公募佣金分开；市场环境客群不是本公司实有客户，母公司监管比率不当集团。"
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "seen_report": true,
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/db/db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff.pdf",
+      "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000058.SZ.json",
+      "reference_sha256": "fc2dd405ee7938c92013e739650e02f5345072ab543f9dd38a5450011082ca2b",
+      "conditions": [
+        {
+          "condition_id": "C1",
+          "question": "做什么",
+          "reference_condition_index": 0
+        },
+        {
+          "condition_id": "C2",
+          "question": "全部实质主要产品服务／板块",
+          "reference_condition_index": 1
+        },
+        {
+          "condition_id": "C3",
+          "question": "怎么赚钱",
+          "reference_condition_index": 2
+        }
+      ],
+      "evaluation_basis": "Reuse exact same-hash independently read original-PDF reference, not current output as a denominator.",
+      "main_A_original_pages_read_this_card": [],
+      "main_A_same_hash_reading_reused": "6.GI source audit and 6.GH/GF source reference",
+      "high_risk_cautions": "电站合同能源收费与产品销售/工程交付分开；新能源合计不等于电站单项，物业服务不等于全部资产出租。"
+    },
+    {
+      "instrument_id": "600820.SH",
+      "seen_report": true,
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/b2/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc.pdf",
+      "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600820.SH.json",
+      "reference_sha256": "8f1629d24cfdd8fecaac6dc8d4b40bad2190399a05ddfe002fffc6d45f046153",
+      "conditions": [
+        {
+          "condition_id": "C1",
+          "question": "做什么",
+          "reference_condition_index": 0
+        },
+        {
+          "condition_id": "C2",
+          "question": "全部实质主要产品服务／板块",
+          "reference_condition_index": 1
+        },
+        {
+          "condition_id": "C3",
+          "question": "怎么赚钱",
+          "reference_condition_index": 2
+        }
+      ],
+      "evaluation_basis": "Reuse exact same-hash independently read original-PDF reference, not current output as a denominator.",
+      "main_A_original_pages_read_this_card": [],
+      "main_A_same_hash_reading_reused": "6.GI source audit and 6.GH/GF source reference",
+      "high_risk_cautions": "施工总承包与工程总承包设计采购责任不同；BT回购/BOT运营与工程款、租赁约定租金角色分开。"
+    },
+    {
+      "instrument_id": "600977.SH",
+      "seen_report": true,
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/8f/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22.pdf",
+      "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600977.SH.json",
+      "reference_sha256": "54f1ce96cd32938500fcb9825a87f52868b4567e91a40df8a781fda7a3550e36",
+      "conditions": [
+        {
+          "condition_id": "C1",
+          "question": "公司做什么",
+          "reference_condition_index": 0
+        },
+        {
+          "condition_id": "C2",
+          "question": "主要板块、产品和服务",
+          "reference_condition_index": 1
+        },
+        {
+          "condition_id": "C3",
+          "question": "主要赚钱机制",
+          "reference_condition_index": 2
+        }
+      ],
+      "evaluation_basis": "Reuse exact same-hash independently read original-PDF reference, not current output as a denominator.",
+      "main_A_original_pages_read_this_card": [
+        14,
+        15,
+        16,
+        26
+      ],
+      "main_A_same_hash_reading_reused": "Original GF independent complete reference plus main-A original PDF re-reading this card",
+      "high_risk_cautions": "六文字业务板块与五行主营收入不同；影片票房不是上市公司收入，创新仍培育，票务/租赁与制片角色不同。"
+    },
+    {
+      "instrument_id": "000069.SZ",
+      "seen_report": true,
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/16/16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab.pdf",
+      "document_version": "16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000069.SZ.json",
+      "reference_sha256": "2265cd411409754e431f5369fc976204581517629277c40118ea7b7fb00d21df",
+      "conditions": [
+        {
+          "condition_id": "C1",
+          "question": "做什么",
+          "reference_condition_index": 0
+        },
+        {
+          "condition_id": "C2",
+          "question": "全部实质主要产品服务／板块",
+          "reference_condition_index": 1
+        },
+        {
+          "condition_id": "C3",
+          "question": "怎么赚钱",
+          "reference_condition_index": 2
+        }
+      ],
+      "evaluation_basis": "Reuse exact same-hash independently read original-PDF reference, not current output as a denominator.",
+      "main_A_original_pages_read_this_card": [
+        11,
+        20,
+        21,
+        112
+      ],
+      "main_A_same_hash_reading_reused": "Original GF independent complete reference plus main-A original PDF re-reading this card",
+      "high_risk_cautions": "旅游综合行业不等于全部门票/公园收入；签约销售不同会计收入，代建/受托管理不同于项目自有，保租赁和物业服务区别。"
+    }
+  ],
+  "model_input_allowed": false,
+  "per_stock_human_questions_allowed": false,
+  "old_answers_or_safe_profiles_allowed": false,
+  "evaluation": [
+    "Assess the original first-read, complete automatic and independent guarded research layers separately.",
+    "Each report has the same three substantive questions. Report real fulfilled/partial/missing conditions; no semantic keyword matching.",
+    "Independently check all actual final assertions, metrics and repair candidates; unassessed is not correct.",
+    "Supply-chain, optional numeric tails and autonomous features may be absent. Faithful uncertain relations remain limited.",
+    "Reuse valid prior engineering evidence; replay is not new model quality evidence.",
+    "All historical failures and frozen formal scores remain unchanged. No six-report percentage unlocks a new cohort or production."
+  ],
+  "formal_reference_targets": {
+    "automatic_usable_first": "18/20",
+    "automatic_usable_final": "19/20",
+    "core_macro_recall": "95%",
+    "reviewed_unique_accuracy": "99%",
+    "known_wrong_reliable_display": 0
+  },
+  "new_model_calls_before_freeze": 0
+}

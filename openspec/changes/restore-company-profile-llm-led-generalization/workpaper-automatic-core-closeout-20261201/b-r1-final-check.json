@@ -1,0 +1,95 @@
+{
+  "task": "6.GJ.R1",
+  "role": "B",
+  "state": "terminal_mechanical_handoff_complete_no_further_sends",
+  "classification": {
+    "execution_failure": "environment_parallel_runtime_drift",
+    "runtime_file": "/home/python/Quote/utils/llm/client.py",
+    "expected_sha256": "4dbce6982c7c1e668009b39abe71f066e6cda64b29ca1751f380c48e8f83e6d4",
+    "current_sha256": "2dcd801a5c4f44ccd3fc8d944ffeabe147f0f5ba7b42b62453dded0609b6d001",
+    "B_modified_reverted_staged_or_rebound_client": false,
+    "LLM_business_error_judgment": "none by B; four incomplete workflows are not classified as four LLM content failures",
+    "S_completed_model_result": "A independently judges actual source quality",
+    "automatic_recovery_or_new_window": false
+  },
+  "review": {
+    "scope": "only3 owned application-source diffs and direct R1 execution adapter; P0-P3 correctness/compatibility",
+    "blocking_implementation_findings_remaining": [],
+    "A_nonblocking_style_note": "Shared earning-priority paragraph mentions source review in selection/extraction; understood, no scope expansion or rewrite",
+    "unrelated_parallel_change": "utils/llm/client.py kept untouched; no rollback, staging, commit or hot rebind",
+    "actual_fixes": "explicit-v9 numeric-parenthetical nesting restores full selected source subsection; explicit-v6 strategy prioritizes economic role in selection/extraction/same source review; original v5/v8, v24/v18 and own-final/type/source guards preserved",
+    "diff_check": "passed"
+  },
+  "application_sha256": {
+    "research/company_profile/workpaper_sections.py": "24c7997518e05419aaa9f7c74de40b1abc5850043e62ec567a53b458a7d6fcca",
+    "research/company_profile/workpaper_llm.py": "76355e267ec84358f24592a030288b09ae789a52613bea47e8b8b29b403c06e6",
+    "research/company_profile/workpaper_review.py": "d9382b8091c3c5c00431f6a6adf224d05c040e298ec1d7d8ab651d5c505e67e4"
+  },
+  "verification": {
+    "R1_direct": 12,
+    "R1_relevant_legacy": 12,
+    "receipt": "b-r1-readiness.json",
+    "receipt_sha256": "5fabcd5239a8950cfec6bf65e14272be1b0f4a3226bfeeb4d02987c8dbda2b74",
+    "test_source": "b-r1-offline-check.py",
+    "test_source_sha256": "e57a2b85a6e84e4efdd69bbc81d6167fa8a2ebed168b87c2d4e098d326607e19",
+    "new_retests_after_freeze": 0,
+    "R1_query_export_fresh_equal": true,
+    "temporary_readview": "only2 S parent records plus5 R1 records; no99-company copy;23 temporary files/6728035 bytes removed",
+    "runtime_original_and_test_checks_are_not_model_accuracy_scores": true
+  },
+  "outcomes": {
+    "S": "completed_with_open_findings;3 new HTTP200 requests",
+    "H_G_T_M": "source_review_not_reviewed after guard blocked needed later stages; unverified candidates not promoted",
+    "OCT": "0 R1 calls; original budget not transferred",
+    "main_research_writes": 0,
+    "raw_R1_records": 5,
+    "actual_HTTP_or_API_publication": "not performed by B"
+  },
+  "resources": {
+    "R1_budget_attempt_records": 20,
+    "R1_budget_attempt_definition": "20 admitted physical attempt entries; not20 supplier sends",
+    "R1_attempts_with_supplier_usage": 16,
+    "R1_attempts_without_supplier_usage": 4,
+    "R1_supplier_HTTP200_responses": 16,
+    "R1_guard_blocked_before_delegate_attempts": 4,
+    "R1_guard_errors": "Guarded.state.admit_send raised AssertionError for frozen hash drift before delegate.send; these4 are local guard rejections, not supplier timeouts or LLM failures",
+    "R1_guard_failure_wire_observation": "last wire for each of4 affected workflows: elapsed approximately0.1–2.1 seconds, no response; budget status failed_or_cancelled",
+    "R1_unknown_supplier_usage": "unknown; not reported as0",
+    "R1_known_supplier_total_tokens": 720835,
+    "R1_unknown_usage_reservation_tokens": 478280,
+    "R1_conservative_charged_tokens": 1199115,
+    "R1_recoveries": 0,
+    "R1_business_seconds": 1024.071273820009,
+    "first_plus_R1_budget_attempt_records": 44,
+    "first_plus_R1_actual_HTTP200_responses": 40,
+    "first_plus_R1_supplier_total_tokens_known": 1698974,
+    "first_plus_R1_conservative_charged_tokens": 2177254,
+    "cost_cny": "unknown",
+    "unknown_usage_treated_as_zero_or_refunded": false,
+    "per_company_first_plus_R1_attempts": {"601688.SH": 8, "000750.SZ": 8, "000058.SZ": 8, "600820.SH": 9, "600977.SH": 8},
+    "absolute_deadline_epoch": 1796111698.0371659,
+    "observed_all_wire_receipt_completions_before_original_deadline": true,
+    "actual_send_start_wall_timestamps": "not independently persisted; no precision inferred from receipt mtime",
+    "all_original_cumulative_resource_caps": "preserved; no second repair or rollover"
+  },
+  "protected_artifacts": {
+    "first_seal": {"files": 134, "sha256": "a6927be5d9cca96e9f7213f7ebff9cba82be8632a09d020980ea72a7d258858e", "all_bytes_match": true},
+    "R1_seal": {"files": 80, "sha256": "567fe7926ebb361a007b1359327ceeadffbb6c941c6141df6410bccb79cce22a", "all_bytes_match": true},
+    "historical_GF_GH_GI": {"files": 546, "all_bytes_match": true},
+    "main_research": {"companies": 99, "files": 555, "all_bytes_match": true},
+    "excluded_dirty_four": "all_bytes_match",
+    "R1_resource_summary_sha256": "8646f31f26efe5bcd53257fb30eb2254393848b5815bb8d7cb7e6fbd4fd2b1ff",
+    "first_derived_summary": {"bytes": 72513, "sha256": "5248d7a0500409b03761682fbff3b000d499f5ccf656602b03d562a59e83bbcf", "removed_duplicate_bytes": 918290, "receipt": "b-derived-summary-reduction.json"}
+  },
+  "cleanup": {
+    "first_private_root": "removed; b-first-run-cleanup.json",
+    "B_R1_test_root": "removed; b-r1-cleanup.json",
+    "R1_private_root": "/home/python/Quote/data/QuoteBak/company-profile-6gj-r1-run-NbbTmSlD",
+    "R1_private_root_state": "retained pending A public-canonical audit binding and explicit cleanup instruction",
+    "R1_temp_readview_export": "removed",
+    "official_sources_and_valid_cache": "preserved"
+  },
+  "B_new_model_calls": 0,
+  "commit_or_push": false,
+  "remaining_owner": "A semantic judgment, research delivery choice, final OpenSpec state and isolated Git; no further B repair window"
+}

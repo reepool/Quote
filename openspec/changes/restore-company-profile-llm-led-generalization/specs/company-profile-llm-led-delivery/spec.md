@@ -2,6 +2,30 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Nested report numbering preserves complete selected source methods
+An explicitly versioned preprocessing identity MAY distinguish a dotted parenthetical outer item from nondotted numeric child items when building report-local section bounds. Selecting the parent MUST retain its child method text and governing source layout up to the next true outer sibling; original page offsets and quoted spans remain verifiable. The implementation MUST use report syntax rather than company names, page lists or economic keyword rules, and historical preprocessing identities MUST retain their original boundaries and serialized evidence.
+
+#### Scenario: A selected accounting-policy item contains several numbered business methods
+- **WHEN** a report has an outer `(1).` item followed across pages by nondotted `(1)`, `(2)` business method children and a later outer `(2).` item
+- **THEN** the explicit new preprocessing supplies the complete selected parent and its method children, stops before the next outer item, and keeps headers, page coordinates and continuations intact
+- **AND** the legacy preprocessing retains its historical input without rewriting old model results
+
+### Requirement: An explicit reading policy prioritizes economic earning explanations
+Within existing selection, extraction and source review stages, a versioned reading policy MAY prioritize what each material report-local business does and what economic consideration or earnings it receives before secondary performance figures. Business names, revenue amounts and generic recognition conditions alone MUST NOT be treated as complete economic explanations. Useful figures, faithful uncertainty and autonomous features remain allowed; optional supplements do not become required fields or new model stages. Old policy inputs retain their original instructions and evidence identities.
+
+#### Scenario: Supplied operating text explains both a business mode and its consideration
+- **WHEN** the selected text supplies a material earning relationship but the draft only repeats the mode name and amounts
+- **THEN** the new source-review policy can identify the substantive omission through the existing finding and bounded repair contract
+- **AND** it cannot invent unread source content, request an unlimited reading loop, or waive exact source/subject/period and candidate final-verification checks
+
+### Requirement: Ordinary automatic closure is evaluated without human missing-answer hints
+The ordinary first-read and source-review path MUST derive its source selection and business explanation from the report-local directory and selected original text. A seen-report diagnostic MUST distinguish that behavior from explicit question-directed enrichment and MUST NOT feed independent reference answers, old safe narratives or human answer-bearing gap notes into model inputs. Existing good content, faithful uncertainty and optional features MAY remain available despite local mistakes or unacquired supplements. An implemented strategy is not a measured generalization improvement until its actual ordinary-path results are checked against independent original-source conditions.
+
+#### Scenario: A targeted read succeeds after a general read omitted an earning role
+- **WHEN** a later approved diagnostic examines the ordinary automatic path
+- **THEN** it executes without the earlier stock-specific enrichment questions or answer-bearing reference material, reports real source availability and retained main-business meaning, and preserves all previous scores
+- **AND** optional missing numbers, supply-chain details and features do not create extra paid stages or reject otherwise useful content
+
 ### Requirement: Source-checked enrichment resolves only its exact parent gap
 The original same-report research reader MAY consume explicit independent gap-resolution metadata on a supplemental reading after source review. Each decision MUST bind the original report, parent reading/workpaper identity and stable gap declaration, and cite supported facts from that supplemental reading. It MUST distinguish resolved, partial and unresolved acquisition, preserve the original gap as history, and update only that declaration's active/current state. A mere same-element fact or a completed execution MUST NOT imply that every gap in the element is resolved. Legacy records without this optional metadata MUST retain their existing serialized shape and behavior. The metadata is local use-review evidence, not an additional mandatory LLM response or model approval.
 

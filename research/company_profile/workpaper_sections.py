@@ -109,7 +109,7 @@ class SectionPacket(_Model):
         return "\n".join(out)
 
 
-def _level(title: str) -> int:
+def _level(title: str, *, nested_parenthetical_items: bool = False) -> int:
     decimal = re.match(r"^(\d+(?:\.\d+)+)\s", title)
     if decimal:
         return len(decimal.group(1).split(".")) - 1
@@ -121,6 +121,8 @@ def _level(title: str) -> int:
         return 2
     if re.match(r"^[0-9]", title):
         return 3
+    if nested_parenthetical_items and re.match(r"^[（(][0-9]{1,3}[）)](?![.．])", title):
+        return 5
     return 4
 
 
@@ -137,6 +139,7 @@ def _source_pages(pages: Sequence[Mapping]) -> dict[int, str]:
 def index_sections(
     pages: Sequence[Mapping], *, legacy_numbered_only: bool = False,
     exclude_footer_labels: bool = True,
+    nested_parenthetical_items: bool = False,
 ) -> tuple[IndexedSection, ...]:
     """Index real headings; directory entries locate structure, not answers."""
     by_page = _source_pages(pages)
@@ -174,7 +177,7 @@ def index_sections(
                     plain = False
             if (match or plain) and not _numeric_table_row(stripped, legacy=legacy_numbered_only) and len(stripped) <= 150 and not re.search(r"\.{3,}|…{2,}", stripped):
                 title = re.split(r"[。；]", stripped, maxsplit=1)[0].strip()
-                level = _level(title) if match else 1
+                level = _level(title, nested_parenthetical_items=nested_parenthetical_items) if match else 1
                 start = offset + leading
                 while stack and stack[-1]["level"] >= level:
                     closed = stack.pop()

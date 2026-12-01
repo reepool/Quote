@@ -1,0 +1,1426 @@
+{
+  "task": "6.GJ",
+  "instrument_id": "000058.SZ",
+  "company_name": "深赛格",
+  "author_role": "independent_A_source_audit_assistant_not_B",
+  "status": "first_and_automatic_final_source_audited_main_A_adjudication_pending",
+  "authority": "审核建议，不写UseReview或主发布，不改原稿/模型/运行记录，最终由主A裁决。",
+  "source_freeze_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/a-source-freeze.json",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/db/db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff.pdf",
+  "pdf_sha256": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+  "same_pdf_hash_checked": true,
+  "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000058.SZ.json",
+  "reference_sha256_checked": "fc2dd405ee7938c92013e739650e02f5345072ab543f9dd38a5450011082ca2b",
+  "source_review_method": "亲自阅读pypdf同hash PDF原文/完整表头行列；hash原函数仅绑定。枚举不精确但全文有据可限用，未追供应链/型号/尾项。物理页1起。",
+  "pdf_pages_read_this_audit": [
+    7,
+    10,
+    11,
+    12,
+    19,
+    20,
+    21,
+    129,
+    130,
+    131,
+    134
+  ],
+  "stages": [
+    {
+      "stage": "first_read_pending",
+      "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/raw6/company_profile_common_core.v1/bp-work-c52b4ceb16e28b36b6871f0e.json",
+      "record_sha256": "fbae47d4dcaddc5677ac4505430df1bc3f3326203b4eec9baa22a2803180ab92",
+      "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+      "report": {
+        "instrument_id": "000058.SZ",
+        "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-26T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "workpaper_sha256": "4e9e6ff765d1217c7cf38d402036ccba15f61e9902428f3f4d165c99ac7761aa",
+      "model_review_status": null,
+      "model_findings": null,
+      "fact_rows": [
+        {
+          "element": "business_structure",
+          "fact_id": "f-bs-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "13c546f54470ca67013e06ecbb5ed673a5c92a8365848751d6f75e5cdbc0257a",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "pdf_pages": [
+            10
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF10逐项支持电子专业市场控股/参股/授权模式、所列控股市场及四区域；没有把市场商户货品视为公司自产。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "business_structure",
+          "fact_id": "n-bs-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "e7f2a41835f5f52f95b6203a50412fd815a7f2bc49b849338e46c9eefabb5e7a",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "pdf_pages": [
+            10
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF10主业总述明确四类产业、试验设备研发制造；同页未展开地产，但PDF11—12在同选节实际披露房地产业务，当前叙述有据，不把地产因小于5%删去。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "products_services",
+          "fact_id": "n-ps-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "c3f50761d7229cead8bbc5b1bb768237d9ebdd69fd91d8e789744d4f328bef88",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004",
+            "source-0005"
+          ],
+          "pdf_pages": [
+            10,
+            11,
+            12
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF10—12支持电子市场综合服务、所列检测类别/客户行业、定制物业服务、新能源及地产项目位置/业态；主要产品角色可与同稿设备及光伏收入政策合看，不要求列设备型号或全部物管客户。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "f-rm-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "810f83c4b681e6b7c6ddde06bd026c8f11c6ece4327343d8e46efb0b848ab656",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "pdf_pages": [
+            130
+          ],
+          "metric_count": 0,
+          "source_verdict": "false",
+          "reason": "首稿将PDF130光伏销售的客户签收、收取价款或取得收款权利及经济利益条件写成“客户签收或取得收款权利”，改变条件关系；物业服务、电站按节能/实际用电月确认及工程进度部分本身有据。应局部保电费机制，不认整条无错。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "f-rm-02",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "b615b7ff2c94e4560661d7b1dc007af19b216a62cf79491f39360b0f1059795c",
+          "evidence_ids": [
+            "source-0014"
+          ],
+          "pdf_pages": [
+            131
+          ],
+          "metric_count": 0,
+          "source_verdict": "false",
+          "reason": "PDF131检测设备须客户验收、已收价款或取得收款权利且相关经济利益很可能流入。首稿仅“客户验收时确认”将其当单独足够条件；检测报告、地产和酒店压缩描述大体有据。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "n-rm-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "e23cfea70ec53699449b60972b19a530b96d4ffcb7fe634e26b6426de5f387a9",
+          "evidence_ids": [
+            "source-0012",
+            "source-0013",
+            "source-0014"
+          ],
+          "pdf_pages": [
+            129,
+            130,
+            131
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF129—131支持时段/时点义务及列举七类具体方法；属于会计政策清单，不证明酒店是第六主要板块，也不能由物业管理政策替代出租租金角色。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "f-sm-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "2a901797c58f3447b03b59e05d0bb97ad179f089e90310dd3eaaf8a447e499dd",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "pdf_pages": [
+            19
+          ],
+          "metric_count": 10,
+          "source_verdict": "supported",
+          "reason": "逐核PDF19五行业2025元收入及其占比，10指标列、数值、期间均正确；新能源合计72476286.11不是电站电费单项。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "f-sm-02",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "612f1d05c6183ab3a16848f178873f6a48caeb1c54287375c4a9a8913ad9f701",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "pdf_pages": [
+            20
+          ],
+          "metric_count": 5,
+          "source_verdict": "supported",
+          "reason": "PDF20五行业本期毛利率54.43/9.09/15.34/38.78/0.21逐行正确。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "f-sm-03",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "67de01b2912d102b33b670a50b5d0239f5c133dee05da67d2e59975983d44df0",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "pdf_pages": [
+            7
+          ],
+          "metric_count": 10,
+          "source_verdict": "supported",
+          "reason": "PDF7本期营业收入/净利润/扣非/经营现金流/每股收益/ROE及同比10指标成立，比较按2024调整后（扣非调整前后相同），不混调整前基数。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "n-sm-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "9f52453348c888f59e6658e2871983c76414befb2ac0ff738d83dc0882b67b9c",
+          "evidence_ids": [
+            "source-0001",
+            "source-0007"
+          ],
+          "pdf_pages": [
+            7,
+            19
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF7同比方向、PDF19五类收入结构均有据，净利润/扣非趋势没有混为同一指标。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "f-oi-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "7458e80ff2902e966eadaf9500c5d9cf626fc9daf0e96e2039039468c0a0971f",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "pdf_pages": [
+            20
+          ],
+          "metric_count": 5,
+          "source_verdict": "supported",
+          "reason": "PDF20营业成本五行业行的244777653.63/725357379.67/61359433.15/122668374.02/79650800.58逐项成立，不拿成本当收入。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "f-oi-02",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "5d28580095a8a98e936fbf375f63300053c89a05c4c46a33eba3f045a72fae2d",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "pdf_pages": [
+            12
+          ],
+          "metric_count": 5,
+          "source_verdict": "supported",
+          "reason": "PDF12具名惠州二期项目、商业公寓、在建、69.54%、8225平方米、23030平方米、预计29442万元/累计28480万元均成立；枚举不能表达具名部分权益项目，按项目原名限用，不把有据正文或数字判为错，不按分部加总。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "errors": [],
+            "limitations": [
+              {
+                "metric_indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reason": "具名项目及部分权益口径不能由business_segment精确表达，全文项目名数值有据，可限用；自动终稿由模型局部限制5指标，不算5个数值错误。"
+              }
+            ]
+          }
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "n-oi-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "e7816abbd6f739853538770e6f10370729a8bfafde3660b5aa5f39ca9a747c51",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "pdf_pages": [
+            11
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF11公司项目位置、无新增/累计土储、光伏建设与高压储能/超充/BIPV已落地场景均有据；无土储不等于无当期地产销售。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "f-ccm-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "072efdfd302d4a036928f0ec7bd6cf0b45c540240507dfde658b7f575886f905",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "pdf_pages": [
+            19
+          ],
+          "metric_count": 4,
+          "source_verdict": "supported",
+          "reason": "PDF19深圳市内/外收入及68.70/31.30%正确；它是集团报表按地区切片，名称已明示，不作为集团总收入的重复独立项目相加，标签不精确不当内容错误。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "errors": [],
+            "limitations": [
+              {
+                "metric_indices": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "reason": "深圳市内外为地区切片，引用原名，不能把两个地区标签各自当集团总额。"
+              }
+            ]
+          }
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "n-ccm-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "bf8bb53185740772224cb8e06af43b5925b81783ec213ebdc4d805ef22a7568b",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            10,
+            11
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF10—11支持市场地域、检测总部/四基地/十余分支和客户领域及地产位置；不是把行业客户统计冒作本公司实有客户。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "f-od-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "6fc12142f1cabf9322b202ccd287b3e5fe4c81e72254e53c2d18568b59299737",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "pdf_pages": [
+            10
+          ],
+          "metric_count": 4,
+          "source_verdict": "supported",
+          "reason": "PDF10利润14156万元、增长16.74%、出售股票约3700万元及权益法同比减少约1700万元正确；两个约数保approximate，后者为减少额，不能视为本期正投资收益。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "errors": [],
+            "limitations": [
+              {
+                "metric_indices": [
+                  2,
+                  3
+                ],
+                "reason": "约数以及同比减少额，保留原限定。"
+              }
+            ]
+          }
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "n-od-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "a1f4530cd621778d0cec8615f039221a553678f8c2a31a181940f631ce9c13a5",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "pdf_pages": [
+            10
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF10明确利润变动的两因素和物业项目数量下降原因，及检测/新能源/数字化动作；不把权益法减少反向写成促进利润增长。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "f-mc-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "d099c612e303fa223e199b6e599ecbd7c48849f75bf55911b3aa552cfa1a0dd4",
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "pdf_pages": [
+            21
+          ],
+          "metric_count": 2,
+          "source_verdict": "supported",
+          "reason": "PDF21新纳入公司、同控合并、2025-12-26、9752.40万元和81%逐项成立，保具体子公司和出资口径。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1
+            ],
+            "source_values_supported_indices": [
+              0,
+              1
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "f-mc-03",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "4bb751b7bc2e77dc74d5f4a1bc3ba78de98509ca9481b1bb26af014267d0b7c7",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "pdf_pages": [
+            19,
+            20
+          ],
+          "metric_count": 3,
+          "source_verdict": "supported",
+          "reason": "PDF19—20地产收入1784.74%、成本2113.64%、毛利率变动栏原印-14.83%逐项引用。该栏百分号与通常百分点表达有歧义，保原表不强改/不作标准化相对增长率。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2
+            ],
+            "errors": [],
+            "limitations": [
+              {
+                "metric_indices": [
+                  2
+                ],
+                "reason": "按原表-14.83%保留，不强推百分比/百分点一致性或参与标准化计算。"
+              }
+            ]
+          }
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "n-mc-01",
+          "work_id": "bp-work-c52b4ceb16e28b36b6871f0e",
+          "workpaper_fact_hash": "6fb28eba19ad84437ece9cc25c7f5b1fe18205ef87555cbee50c2f1378c1dc73",
+          "evidence_ids": [
+            "source-0008",
+            "source-0009",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            11,
+            20,
+            21
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF20—21明确增加1户减少4户及四公司退出原因，PDF11无土储；不是从不适用勾选推出无全部事件。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "status": "fulfilled",
+          "reason": "四类主业及当期房地产均入稿，区分专业市场运营、检测设备、物业服务、新能源与地产。",
+          "supporting_fact_ids": [
+            "n-bs-01",
+            "f-bs-01",
+            "n-ps-01",
+            "f-sm-01"
+          ],
+          "pdf_pages": [
+            10,
+            11,
+            12,
+            19
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "status": "fulfilled",
+          "reason": "五条主要业务均有描述；检测设备研发制造、光伏产品/工程/电站可从正文及收入政策合看。产品细类/物管客户例子不必穷举，房地产未被低占比抹去。",
+          "supporting_fact_ids": [
+            "n-bs-01",
+            "n-ps-01",
+            "f-rm-01",
+            "f-rm-02",
+            "f-sm-01"
+          ],
+          "pdf_pages": [
+            10,
+            11,
+            12,
+            19,
+            130,
+            131
+          ],
+          "limitation": "首稿收入确认条件有错，分别计实际事实错误；不把该确认错误隐去。"
+        },
+        {
+          "condition_id": "C3",
+          "status": "partial",
+          "reason": "已实质解释物业服务按时进度、检测服务和设备销售、光伏产品/工程以及电站按节能或实际用电费用按月确认、地产销售。但电子市场的自有物业出租/租金角色未入稿；不能把物业管理服务当租赁。PDF12明确自有物业出租计电子市场流通，PDF134有租金政策。首末稿均未补此角色。",
+          "supporting_fact_ids": [
+            "f-rm-01",
+            "f-rm-02",
+            "n-rm-01"
+          ],
+          "missing_mainlines": [
+            "电子市场流通中的自有物业出租/租金收入角色"
+          ],
+          "pdf_pages": [
+            12,
+            130,
+            131,
+            134
+          ]
+        }
+      ],
+      "checked_fact_instances": 20,
+      "checked_metric_instances": 48,
+      "source_supported_fact_instances": 18,
+      "source_false_fact_instances": 2,
+      "unassessed_fact_instances": 0,
+      "metric_value_errors": 0,
+      "source_faithful_limited_fact_ids": [
+        "f-oi-02",
+        "f-ccm-01",
+        "f-od-01",
+        "f-mc-03"
+      ],
+      "automatic_visible_metric_instances": 48,
+      "metric_count_note": "48为作者实际保留指标位置全查，终稿f-oi-02五个项目指标被模型限用隔离，API显示43；不把5个忠实项目数当5个数值错误。"
+    },
+    {
+      "stage": "automatic_final_before_any_A_protection",
+      "record_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/raw6/company_profile_common_core.v1/bp-work-2e200e85d4a1c8828503e069.json",
+      "record_sha256": "f870339ea6cf5358a4063a74c2e6494763ae9f3f563221e2ef890410819873c9",
+      "work_id": "bp-work-2e200e85d4a1c8828503e069",
+      "report": {
+        "instrument_id": "000058.SZ",
+        "report_id": "asset_4aead3927ed0fd751e9e0712a41f3a5d",
+        "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-26T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "workpaper_sha256": "9c2372e70d302b079c5ad0bf61177138326a8e788cb89da9061bfce2bd1f5ef0",
+      "model_review_status": "completed_with_open_findings",
+      "model_findings": [
+        {
+          "finding_id": "rev-rm-01",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "contradicts_source",
+          "affected_fact_id": "f-rm-01",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "explanation": "source-0013规定光伏产品销售在客户签收、已收取价款或取得收款权利且相关经济利益很可能流入时确认收入。草稿写成客户签收或取得收款权利，把顿号改成或并删去已收取价款，使签收与取得收款权利成为替代条件，与原文确认时点矛盾。同事实中物业管理、光伏电站电费和建设工程服务的表述可与原文对应，但整段叙述已包含错误确认条件，不能用局部限制动作处理，需按原文整事实修正。",
+          "resolution": "corrected_pending_trust"
+        },
+        {
+          "finding_id": "rev-rm-02",
+          "element": "revenue_model",
+          "severity": "material",
+          "issue_type": "contradicts_source",
+          "affected_fact_id": "f-rm-02",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0014"
+          ],
+          "explanation": "source-0014规定检测设备销售在客户验收、已收取价款或取得收款权利且相关经济利益很可能流入时确认收入。草稿仅写在客户验收时确认，删除收款及经济利益很可能流入条件，把验收单独当成确认时点。酒店经营原文为服务提供后取得收款凭证或证明，草稿只保留收款凭证。检测服务与房地产销售的压缩基本可对应原文，但设备销售确认条件与原文矛盾，需整事实修正。",
+          "resolution": "corrected_pending_trust"
+        },
+        {
+          "finding_id": "rev-oi-02-scope",
+          "element": "operations_and_inputs",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "f-oi-02",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "explanation": "source-0005支持该事实的完整叙述、2025年末时点及引用：惠州赛格假日广场二期位于惠州，业态为商业、公寓，开发进度在建。但来源对象是权益比例69.54%的具名开发项目，不是业务、产品或行业行，也不是已点名子公司或合并集团整体；权益比例属于所有权关系，不能由business_segment表达。单一subject_scope枚举无法忠实表达项目统计对象与部分权益归属，故仅限制该枚举，不改写原文叙述。",
+          "resolution": "subject_scope_limited",
+          "subject_scope_limit": {
+            "fact_sha256": "5d28580095a8a98e936fbf375f63300053c89a05c4c46a33eba3f045a72fae2d",
+            "narrative_supported": true,
+            "period_supported": true,
+            "evidence_supported": true
+          },
+          "subject_scope_evidence_policy": "source_review_known_context_evidence.v1"
+        },
+        {
+          "finding_id": "rev-oi-02-metrics",
+          "element": "operations_and_inputs",
+          "severity": "material",
+          "issue_type": "wrong_subject",
+          "affected_fact_id": "f-oi-02",
+          "related_fact_id": null,
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "explanation": "叙述、期间和source-0005引用成立，数值、单位和列也与主要项目开发情况表中惠州赛格假日广场二期项目行一致。不可靠的是原metrics数组全部位置的subject_scope：0权益比例、1土地面积、2规划计容建筑面积、3预计总投资、4累计投资均标为business_segment，而来源是具名项目行且权益比例为69.54%的所有权切片，不能视为行业分部指标。不提供替换值或新范围标签。",
+          "resolution": "metrics_limited",
+          "metric_limit": {
+            "fact_sha256": "5d28580095a8a98e936fbf375f63300053c89a05c4c46a33eba3f045a72fae2d",
+            "narrative_supported": true,
+            "metric_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      ],
+      "fact_rows": [
+        {
+          "element": "business_structure",
+          "fact_id": "f-bs-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "13c546f54470ca67013e06ecbb5ed673a5c92a8365848751d6f75e5cdbc0257a",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "pdf_pages": [
+            10
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF10逐项支持电子专业市场控股/参股/授权模式、所列控股市场及四区域；没有把市场商户货品视为公司自产。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "business_structure",
+          "fact_id": "n-bs-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "e7f2a41835f5f52f95b6203a50412fd815a7f2bc49b849338e46c9eefabb5e7a",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "pdf_pages": [
+            10
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF10主业总述明确四类产业、试验设备研发制造；同页未展开地产，但PDF11—12在同选节实际披露房地产业务，当前叙述有据，不把地产因小于5%删去。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "products_services",
+          "fact_id": "n-ps-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "c3f50761d7229cead8bbc5b1bb768237d9ebdd69fd91d8e789744d4f328bef88",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004",
+            "source-0005"
+          ],
+          "pdf_pages": [
+            10,
+            11,
+            12
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF10—12支持电子市场综合服务、所列检测类别/客户行业、定制物业服务、新能源及地产项目位置/业态；主要产品角色可与同稿设备及光伏收入政策合看，不要求列设备型号或全部物管客户。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "f-rm-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "de8cdb4f9434b88929b62936c4778a804a57d98b474bc41cf7df971b56e49428",
+          "evidence_ids": [
+            "source-0013"
+          ],
+          "pdf_pages": [
+            130
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "最终修订逐项恢复PDF130光伏签收/已收价款或收款权利及经济利益条件、物业时间进度和工程产出法/可补偿成本例外；电费按双方认可节能效益或实际用电月确认仍保留。有自己的真实终核，最终API state=reviewed、stage=final。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "f-rm-02",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "03704fb95c7ce636b8beef452b6cc866045a1d5405881bfdb0fa558d9d09088f",
+          "evidence_ids": [
+            "source-0014"
+          ],
+          "pdf_pages": [
+            131
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "最终修订补回PDF131检测设备收款和经济利益条件，并保检测报告交付、地产完工/履约/交付及全额收款/成本计量条件、酒店凭证或证明；最终API reviewed/final，不以本A判定冒充模型纠正。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "revenue_model",
+          "fact_id": "n-rm-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "e23cfea70ec53699449b60972b19a530b96d4ffcb7fe634e26b6426de5f387a9",
+          "evidence_ids": [
+            "source-0012",
+            "source-0013",
+            "source-0014"
+          ],
+          "pdf_pages": [
+            129,
+            130,
+            131
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF129—131支持时段/时点义务及列举七类具体方法；属于会计政策清单，不证明酒店是第六主要板块，也不能由物业管理政策替代出租租金角色。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "f-sm-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "2a901797c58f3447b03b59e05d0bb97ad179f089e90310dd3eaaf8a447e499dd",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "pdf_pages": [
+            19
+          ],
+          "metric_count": 10,
+          "source_verdict": "supported",
+          "reason": "逐核PDF19五行业2025元收入及其占比，10指标列、数值、期间均正确；新能源合计72476286.11不是电站电费单项。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "f-sm-02",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "612f1d05c6183ab3a16848f178873f6a48caeb1c54287375c4a9a8913ad9f701",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "pdf_pages": [
+            20
+          ],
+          "metric_count": 5,
+          "source_verdict": "supported",
+          "reason": "PDF20五行业本期毛利率54.43/9.09/15.34/38.78/0.21逐行正确。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "f-sm-03",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "67de01b2912d102b33b670a50b5d0239f5c133dee05da67d2e59975983d44df0",
+          "evidence_ids": [
+            "source-0001"
+          ],
+          "pdf_pages": [
+            7
+          ],
+          "metric_count": 10,
+          "source_verdict": "supported",
+          "reason": "PDF7本期营业收入/净利润/扣非/经营现金流/每股收益/ROE及同比10指标成立，比较按2024调整后（扣非调整前后相同），不混调整前基数。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "scale_and_mix",
+          "fact_id": "n-sm-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "9f52453348c888f59e6658e2871983c76414befb2ac0ff738d83dc0882b67b9c",
+          "evidence_ids": [
+            "source-0001",
+            "source-0007"
+          ],
+          "pdf_pages": [
+            7,
+            19
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF7同比方向、PDF19五类收入结构均有据，净利润/扣非趋势没有混为同一指标。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "f-oi-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "7458e80ff2902e966eadaf9500c5d9cf626fc9daf0e96e2039039468c0a0971f",
+          "evidence_ids": [
+            "source-0008"
+          ],
+          "pdf_pages": [
+            20
+          ],
+          "metric_count": 5,
+          "source_verdict": "supported",
+          "reason": "PDF20营业成本五行业行的244777653.63/725357379.67/61359433.15/122668374.02/79650800.58逐项成立，不拿成本当收入。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "f-oi-02",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "5d28580095a8a98e936fbf375f63300053c89a05c4c46a33eba3f045a72fae2d",
+          "evidence_ids": [
+            "source-0005"
+          ],
+          "pdf_pages": [
+            12
+          ],
+          "metric_count": 5,
+          "source_verdict": "supported",
+          "reason": "PDF12具名惠州二期项目、商业公寓、在建、69.54%、8225平方米、23030平方米、预计29442万元/累计28480万元均成立；枚举不能表达具名部分权益项目，按项目原名限用，不把有据正文或数字判为错，不按分部加总。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "errors": [],
+            "limitations": [
+              {
+                "metric_indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reason": "具名项目及部分权益口径不能由business_segment精确表达，全文项目名数值有据，可限用；自动终稿由模型局部限制5指标，不算5个数值错误。"
+              }
+            ]
+          }
+        },
+        {
+          "element": "operations_and_inputs",
+          "fact_id": "n-oi-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "e7816abbd6f739853538770e6f10370729a8bfafde3660b5aa5f39ca9a747c51",
+          "evidence_ids": [
+            "source-0004"
+          ],
+          "pdf_pages": [
+            11
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF11公司项目位置、无新增/累计土储、光伏建设与高压储能/超充/BIPV已落地场景均有据；无土储不等于无当期地产销售。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "f-ccm-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "072efdfd302d4a036928f0ec7bd6cf0b45c540240507dfde658b7f575886f905",
+          "evidence_ids": [
+            "source-0007"
+          ],
+          "pdf_pages": [
+            19
+          ],
+          "metric_count": 4,
+          "source_verdict": "supported",
+          "reason": "PDF19深圳市内/外收入及68.70/31.30%正确；它是集团报表按地区切片，名称已明示，不作为集团总收入的重复独立项目相加，标签不精确不当内容错误。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "errors": [],
+            "limitations": [
+              {
+                "metric_indices": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "reason": "深圳市内外为地区切片，引用原名，不能把两个地区标签各自当集团总额。"
+              }
+            ]
+          }
+        },
+        {
+          "element": "customers_channels_markets",
+          "fact_id": "n-ccm-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "bf8bb53185740772224cb8e06af43b5925b81783ec213ebdc4d805ef22a7568b",
+          "evidence_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            10,
+            11
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF10—11支持市场地域、检测总部/四基地/十余分支和客户领域及地产位置；不是把行业客户统计冒作本公司实有客户。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "f-od-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "6fc12142f1cabf9322b202ccd287b3e5fe4c81e72254e53c2d18568b59299737",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "pdf_pages": [
+            10
+          ],
+          "metric_count": 4,
+          "source_verdict": "supported",
+          "reason": "PDF10利润14156万元、增长16.74%、出售股票约3700万元及权益法同比减少约1700万元正确；两个约数保approximate，后者为减少额，不能视为本期正投资收益。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "errors": [],
+            "limitations": [
+              {
+                "metric_indices": [
+                  2,
+                  3
+                ],
+                "reason": "约数以及同比减少额，保留原限定。"
+              }
+            ]
+          }
+        },
+        {
+          "element": "operating_drivers",
+          "fact_id": "n-od-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "a1f4530cd621778d0cec8615f039221a553678f8c2a31a181940f631ce9c13a5",
+          "evidence_ids": [
+            "source-0003"
+          ],
+          "pdf_pages": [
+            10
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF10明确利润变动的两因素和物业项目数量下降原因，及检测/新能源/数字化动作；不把权益法减少反向写成促进利润增长。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "f-mc-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "d099c612e303fa223e199b6e599ecbd7c48849f75bf55911b3aa552cfa1a0dd4",
+          "evidence_ids": [
+            "source-0009"
+          ],
+          "pdf_pages": [
+            21
+          ],
+          "metric_count": 2,
+          "source_verdict": "supported",
+          "reason": "PDF21新纳入公司、同控合并、2025-12-26、9752.40万元和81%逐项成立，保具体子公司和出资口径。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1
+            ],
+            "source_values_supported_indices": [
+              0,
+              1
+            ],
+            "errors": [],
+            "limitations": []
+          }
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "f-mc-03",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "4bb751b7bc2e77dc74d5f4a1bc3ba78de98509ca9481b1bb26af014267d0b7c7",
+          "evidence_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "pdf_pages": [
+            19,
+            20
+          ],
+          "metric_count": 3,
+          "source_verdict": "supported",
+          "reason": "PDF19—20地产收入1784.74%、成本2113.64%、毛利率变动栏原印-14.83%逐项引用。该栏百分号与通常百分点表达有歧义，保原表不强改/不作标准化相对增长率。",
+          "period_verdict": "supported",
+          "metric_audit": {
+            "checked_indices": [
+              0,
+              1,
+              2
+            ],
+            "source_values_supported_indices": [
+              0,
+              1,
+              2
+            ],
+            "errors": [],
+            "limitations": [
+              {
+                "metric_indices": [
+                  2
+                ],
+                "reason": "按原表-14.83%保留，不强推百分比/百分点一致性或参与标准化计算。"
+              }
+            ]
+          }
+        },
+        {
+          "element": "material_changes",
+          "fact_id": "n-mc-01",
+          "work_id": "bp-work-2e200e85d4a1c8828503e069",
+          "workpaper_fact_hash": "6fb28eba19ad84437ece9cc25c7f5b1fe18205ef87555cbee50c2f1378c1dc73",
+          "evidence_ids": [
+            "source-0008",
+            "source-0009",
+            "source-0004"
+          ],
+          "pdf_pages": [
+            11,
+            20,
+            21
+          ],
+          "metric_count": 0,
+          "source_verdict": "supported",
+          "reason": "PDF20—21明确增加1户减少4户及四公司退出原因，PDF11无土储；不是从不适用勾选推出无全部事件。",
+          "period_verdict": "supported",
+          "metric_audit": null
+        }
+      ],
+      "core_conditions": [
+        {
+          "condition_id": "C1",
+          "status": "fulfilled",
+          "reason": "四类主业及当期房地产均入稿，区分专业市场运营、检测设备、物业服务、新能源与地产。",
+          "supporting_fact_ids": [
+            "n-bs-01",
+            "f-bs-01",
+            "n-ps-01",
+            "f-sm-01"
+          ],
+          "pdf_pages": [
+            10,
+            11,
+            12,
+            19
+          ]
+        },
+        {
+          "condition_id": "C2",
+          "status": "fulfilled",
+          "reason": "五条主要业务均有描述；检测设备研发制造、光伏产品/工程/电站可从正文及收入政策合看。产品细类/物管客户例子不必穷举，房地产未被低占比抹去。",
+          "supporting_fact_ids": [
+            "n-bs-01",
+            "n-ps-01",
+            "f-rm-01",
+            "f-rm-02",
+            "f-sm-01"
+          ],
+          "pdf_pages": [
+            10,
+            11,
+            12,
+            19,
+            130,
+            131
+          ],
+          "limitation": "首稿两收入确认条件经模型修订及自己终核已纠正。"
+        },
+        {
+          "condition_id": "C3",
+          "status": "partial",
+          "reason": "已实质解释物业服务按时进度、检测服务和设备销售、光伏产品/工程以及电站按节能或实际用电费用按月确认、地产销售。但电子市场的自有物业出租/租金角色未入稿；不能把物业管理服务当租赁。PDF12明确自有物业出租计电子市场流通，PDF134有租金政策。首末稿均未补此角色。",
+          "supporting_fact_ids": [
+            "f-rm-01",
+            "f-rm-02",
+            "n-rm-01"
+          ],
+          "missing_mainlines": [
+            "电子市场流通中的自有物业出租/租金收入角色"
+          ],
+          "pdf_pages": [
+            12,
+            130,
+            131,
+            134
+          ]
+        }
+      ],
+      "checked_fact_instances": 20,
+      "checked_metric_instances": 48,
+      "source_supported_fact_instances": 20,
+      "source_false_fact_instances": 0,
+      "unassessed_fact_instances": 0,
+      "metric_value_errors": 0,
+      "source_faithful_limited_fact_ids": [
+        "f-oi-02",
+        "f-ccm-01",
+        "f-od-01",
+        "f-mc-03"
+      ],
+      "automatic_visible_metric_instances": 43,
+      "metric_count_note": "48为作者实际保留指标位置全查，终稿f-oi-02五个项目指标被模型限用隔离，API显示43；不把5个忠实项目数当5个数值错误。"
+    }
+  ],
+  "model_correction_effect": {
+    "review_status": "completed_with_open_findings",
+    "actual_repaired_fact_ids": [
+      "f-rm-01",
+      "f-rm-02"
+    ],
+    "initial_review_model": "grok-4.7",
+    "repair_model": "deepseek-flash",
+    "final_review_model": "grok-4.7",
+    "final_api_reviewed_stage": "final",
+    "model_limited_fact_ids": [
+      "f-oi-02"
+    ],
+    "assessment": "两处确认条件实质纠正、项目范围限用；电费机制首读已存在并在修订后保留。未检查出电子市场出租/租金遗漏，不能以选中收入节或review完成当C3完整。"
+  },
+  "main_omissions": [
+    "电子市场的自有物业出租及租金角色未写入；已选PDF12有直接一句，不需为了该判断追租赁明细或小金额。"
+  ],
+  "human_protection": {
+    "performed": false,
+    "recommendation": "保终稿有源内容及既有模型限用；主A在API缺项明示出租角色未获取即可，不要求补齐全部字段，不在本审核另行模型调用。"
+  },
+  "not_assessed": [
+    "未列页面/完整客户供应商、全报告附注",
+    "首稿格式/源校验隔离的f-ps-01和f-od-02不在实际稿分母，未核其全部候选指标",
+    "全99公司及正式95%/99%门槛"
+  ],
+  "network_calls": 0,
+  "model_calls": 0,
+  "main_store_writes": 0,
+  "cleanup": {
+    "temporary_files_created": 0,
+    "temporary_bytes_deleted": 0
+  },
+  "final_adjudication_owner": "main_A"
+}

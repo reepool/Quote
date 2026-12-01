@@ -1,0 +1,21 @@
+{
+  "task": "6.GJ",
+  "role": "B",
+  "authority": "A authorized nonblocking metadata-only reduction after R1 readiness; original canonical and stage views remain sealed",
+  "path": "b-resource-summary.json",
+  "previous_sha256": "4fd1cf398054d445825be7746268edd8b7541f528ebafb09ff6b64e6931cc9f4",
+  "current_sha256": "5248d7a0500409b03761682fbff3b000d499f5ccf656602b03d562a59e83bbcf",
+  "old_bytes": 990803,
+  "new_bytes": 72513,
+  "duplicate_derived_bytes_removed": 918290,
+  "operation": "12 derived first/final readings arrays replaced by reading_count and reading_work_ids; paths/hashes/available/report/base/latest retained",
+  "resource_counts_and_original_observations": "unchanged",
+  "original_first_seal_134_hashes": "unchanged",
+  "R1_frozen_snapshot": "unchanged",
+  "full_stage_views_and_raw_records": "unchanged; unique authoritative sealed originals",
+  "giant_derived_backup_created": false,
+  "old_historical_snapshot_hash_mentions": "retain their original point-in-time value; this receipt identifies current derived summary hash",
+  "frozen_postrun_source_changed": false,
+  "new_model_calls": 0,
+  "main_writes": 0
+}

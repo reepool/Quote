@@ -1,5 +1,9 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-01 [6.GJ已交结果及未通过裁决](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/result.md)：普通6首次全完成但主要机制仍漏；唯一R1修通用供源截断/机制表达优先级，电影实际源恢复、S出租final及T租金有改善。并行共享网关源码变化导致四后继未完成，不把A核对当自动终核或继续补窗口。原99/555与actualAPI保持、0主写，必要证据/清理/本人Git同卡交。下一先隔离执行快照并明确网关版本，再以保存稿/候选定向核清剩余主干，不重抽整组/追尾项或先启新20/100/生产。
+
+当前执行[6.GJ常规自动画像质量收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-automatic-core-closeout-card.md)：用户同意上一建议并授权实施。六份已有问题报告经普通first_read→review_batch、不带人工逐家问题/答案，检验v24/v18及有据共性修复是否自主保主干；A原源18条件/资源先冻，B原owner连续开发/直接验证，获准联网真实运行及有限独审、可靠API交付/清理/Git同卡收口。原99/555/旧失败保护，本卡不是新20/100或正式放行；每股累计6000秒/100万/10物理含3恢复，组12600秒/600万/60物理/并发4，无额外窗口或第七家。
+
 2026-12-01 6.GI已全部收口：用户重启quote-system后，实际三详情及批量200、完整投影等于安全JSON、精确3缺项已解决、目录99；[在线回执](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-http-result.json)已保存，0新模型/任务/重复写入。后续以现有研究画像使用和具体问题有界补读为主，不重跑本卡三家公司或为普通缺项追加批次；正式质量结论及权限保持。
 
 当前[6.GI三家缺项定向精读](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/result.md)已完成三次原enrich真实调用及A原文核查：华泰其他、国海信用/研究、深赛格电站4子问题均补足，新增展示22内容/9指标实例，3安全增量原writer追加，精确3gap关闭而其他缺项/父内容保留。本地query/export/fresh通过，11物理/298732账本/0恢复/555.225业务秒unknown，旧99/552及504历史不改。下一只需quote-system加载新增元数据后核actual三详情/批量与权威JSON一致；当前旧进程仍返原父稿，权限不足已请用户重启，不追加模型/公司或窗口。必要证据一套后清本人临时物与普通Git同卡收尾；按问题成功不算正式未见验收通过。

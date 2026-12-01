@@ -7,6 +7,10 @@
 
 ## 0. 文档权威关系
 
+2026-12-01 [6.GJ结果已裁决](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/result.md)：六份普通流程首次全部完成，机制仍漏；一次共性修复只改通用编号层级v9和显式机制优先v6，保旧v8/v5及v24/v18硬约束，无新字段/轮次。电影具体方法真实恢复且首稿主干改善、深赛格出租补充真final通过；共享网关并行漂移中断四份后继，完整自动质量未通过，不新增样本或回算旧分。原99/555及API保持，普通补充和供应链不强求；下一须先隔离执行快照及明确网关版本，再规划必要审核接续，不再共享源码变动中付费运行。
+
+2026-12-01 [6.GJ常规自动画像质量收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-automatic-core-closeout-card.md)获用户实施授权：在六份已见问题年报上，普通目录选章/首读/源核不带人工逐家研究问题或答案，验证主干及责任/主体是否自主保留。沿v24/v18现有能力和有据最小修复，供应链/普通补充/特色可缺，保开放语言与不确定性；独立源参考、旧安全稿及评分不送模型、不回算，原99/555保护。有限实测与必要一次受影响阶段后继按卡累计限额，非新正式20/100或生产。
+
 2026-12-01 6.GI在线交付核验完成：用户重启后，实际三详情及批量完整等于有源安全JSON，3个目标缺项已解决、其余缺项/限制保留，目录99，0新模型或任务。见[a-http-result](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/a-http-result.json)；本次按需精读卡已收口，不改变正式未见质量及生产权限。
 
 2026-12-01 [6.GI三家明确问题补读结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-gap-directed-enrich-20261201/result.md)：华泰其他分部、国海信用融资/研究、深赛格电站合同能源四问均获实质有源回答；A全核36事实/22指标，原writer只追加3安全增量，新增展示22条。可选本地独立gap判定只关闭精确关联的3个原缺口，其他缺项/主体不确定及旧数据保留，不新增模型必填；本地三读通过，实际API仍待服务加载。本次是按需精读成功，非未见首读或旧正式分数回算，供应链/特色取舍及95%/99%边界保持。
