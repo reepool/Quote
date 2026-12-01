@@ -1,0 +1,12 @@
+{
+  "task": "6.GL",
+  "passed": [
+    "original v2 configured TaskService: 4 nonempty facts; saved review -> repair -> own final -> query/export/fresh; actual member attribution",
+    "GL shared adapter: 3 nonempty facts; one client/budget/absolute deadline; original saved-plan TaskService stages, query/export/fresh; v4/v24/v18/v6/v9",
+    "actual inherited group run passes real TASK guard and stops at offline preflight sentinel; no start marker; GL/6 labels"
+  ],
+  "supplier_sends": 0,
+  "real_network_probes": 0,
+  "GK60_and_142_reused": true,
+  "tests_root_cleaned": true
+}

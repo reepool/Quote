@@ -1,0 +1,19 @@
+--- a/research/company_profile/core_evidence_selection.py
++++ b/research/company_profile/core_evidence_selection.py
+@@ -91,6 +91,7 @@
+     "营业收入构成",
+ )
+ CORE_SEGMENT_HEADINGS = _SEGMENT_HEADINGS
++CORE_FINANCIAL_HEADINGS = _SEGMENT_HEADINGS + _INCOME_ANALYSIS_HEADINGS
+ _ALL_HEADINGS = (
+     _OVERVIEW_HEADINGS
+     + _OVERVIEW_FIELD_LABELS
+@@ -1390,7 +1391,7 @@
+     for field_id in span.field_ids:
+         digest = hashlib.sha256(
+             f"{report.report_id}:{span.chapter_task}:{field_id}:"
+-            f"{span.page}:{span.excerpt}".encode()
++            f"{span.page}:{span.section_title}:{span.excerpt}".encode()
+         ).hexdigest()[:16]
+         items.append(
+             PreparedEvidence(

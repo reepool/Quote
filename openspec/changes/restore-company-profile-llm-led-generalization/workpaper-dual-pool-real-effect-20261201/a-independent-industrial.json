@@ -1,0 +1,4499 @@
+{
+  "task": "6.GL",
+  "audit_identity": "first_group_original_independent_industrial_source_audit",
+  "status": "all_three_assigned_runs_terminal_independent_review_complete_pending_main_A_adjudication",
+  "reviewer_role": "A独立原文审核助手；非B自评",
+  "assigned_stocks": [
+    "000058.SZ",
+    "600820.SH",
+    "600977.SH"
+  ],
+  "authoritative_adjudicator": "A最终亲核；本文件是首次独审证据及建议，不改卡、原执行、旧分或R1结果。",
+  "scope_and_method": {
+    "card_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/company-profile-dual-pool-real-effect-card.md",
+    "evidence_root": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201",
+    "reference_first": true,
+    "same_hash_pdf_and_cache_read_only": true,
+    "actual_outputs_and_all_visible_metrics_checked": true,
+    "source_quote_method": "逐段把实际API evidence/source_spans.quote与同hash原PDF的pypdf版面文本比对（只忽略空白），再独立阅读有关章节、表头和续页判断语义。缓存pypdfium正文及同hash也核；不以数值匹配、API state或finding/accepted=true当独立真值。",
+    "pdf_cache_primary_core_pages_normalized_text_equal": true,
+    "full_report_read": false,
+    "not_read": "未逐页读取三份全报告、所有客户供应商和财报附注；未读不声称未披露。",
+    "all_actual_final_factual_narratives_reviewed": true,
+    "extra_narrative_numbers_checked": "正文中未结构化的数量、规格以及修订后重复出现的数字也按原页核；不按数字出现次数或testcount扩分母。",
+    "writes": "仅本文件；未改主研究库、原件、运行代码、任务卡或Git，未发任何模型/网络调用，未spawn任务。",
+    "frozen_first_audit": "只覆盖原首组；后继R1不得回写本文件或回算本次首次成绩。",
+    "metric_check_dimensions": [
+      "主体及统计切片",
+      "期间/实际或计划时点",
+      "币种、单位与数量级",
+      "正负及同比/百分点",
+      "近似、大于、未披露或null",
+      "完整引文、表头与实际续页"
+    ]
+  },
+  "counting_policy": {
+    "primary_id_key": "(instrument_id,fact_id)，同一层同一对象只计一次；首读与末段分列，不相加为新对象。",
+    "semantic_deduplication": {
+      "000058.SZ": {
+        "CM-F1": "PS-F1",
+        "OI-F1": "PS-F1",
+        "OI-F5": "PS-F5",
+        "MC-F4": "PS-F5"
+      },
+      "600820.SH": {},
+      "600977.SH": {}
+    },
+    "semantic_dedup_explanation": "深赛格CM-F1/OI-F1重复PS-F1的市场经营主张，OI-F5/MC-F4为PS-F5地产事实子集，保留逐ID审核但语义去重后不重复计分。其他综合叙述有额外范围、排序或原因主张，只是部分重叠，未强行合并。",
+    "metric_key": "同一证券、事实ID、指标原位置；期间/引用修订不增加独立指标。被隔离候选、superseded空行及重复正文数字不混入可见分母。",
+    "incomplete_chain": "中国电影首读及末段内容可独立源核，但完整自动层为failed，准确率不可评估、固定公司分母保留，核心完成计0；不以人工保护晋升。",
+    "unknown_dimension_or_null": "忠实原文null、近似/大于限定和主体枚举不清可以限用，不作错误；有据正文与合法同伴独立保留。",
+    "core_policy": "按公司做什么、主要产品服务、主要赚钱角色的实质回答，不以型号/逐产品/全部附注齐全为门槛。OCT不在本助手范围，不改旧GJ主A轻资产可缺裁决。",
+    "metric_detail_reference": "各对象指标计数覆盖原API fact.metrics的全部原位置；已核支持项的原名称、值、单位、主体、期间及完整引文只引用带hash原件。仅在metric_exceptions_and_use_limits保问题/限制的零基indices与短说明，未改变任何原指标判定。",
+    "compact_metric_verdicts": "所有metrics_checked位置均已经独立核对；其原判定为支持，唯一非支持的逐指标判定在metric_verdict_exceptions及对应零基indices中完整保留。这里是对已完成审核记录的压缩，不把未核项默认正确。新增末稿对象的首读verdict=null、metrics_checked=0表示当时没有输出，不是通过。"
+  },
+  "companies": {
+    "000058.SZ": {
+      "first_read": {
+        "artifact_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000058.SZ/run/first-api.json",
+        "artifact_sha256": "ccd1690bfb9a27839036be7d7723cc9af6387fb76f06721f57e3d61b67195c58",
+        "active_objects": 49,
+        "structured_metrics": 50,
+        "superseded_null_rows_excluded": 0,
+        "statistics": {
+          "actual_unique_id_objects": 49,
+          "supported_unique_id_objects": 46,
+          "partial_unique_id_objects": 3,
+          "error_unique_id_objects": 0,
+          "unverified_unique_id_objects": 0,
+          "semantic_unique_objects": 45,
+          "semantic_supported_objects": 42,
+          "semantic_partial_objects": 3,
+          "semantic_supported_ratio": 0.9333333333333333,
+          "ratio_scope": "仅所列已审事实对象；不是全稿所有说明/缺项准确率、未见样本质量或完整自动成功率。缺项错误和执行失败另列。"
+        }
+      },
+      "last_actual_api": {
+        "artifact_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000058.SZ/run/automatic-final-api.json",
+        "artifact_sha256": "19990c16803affa636870677e3fd836fe4601e01d108b09ff30726622cede0ba",
+        "active_objects": 49,
+        "structured_metrics": 49,
+        "superseded_null_rows_excluded": 49,
+        "statistics": {
+          "actual_unique_id_objects": 49,
+          "supported_unique_id_objects": 49,
+          "partial_unique_id_objects": 0,
+          "error_unique_id_objects": 0,
+          "unverified_unique_id_objects": 0,
+          "semantic_unique_objects": 45,
+          "semantic_supported_objects": 45,
+          "semantic_partial_objects": 0,
+          "semantic_supported_ratio": 1,
+          "ratio_scope": "仅所列已审事实对象；不是全稿所有说明/缺项准确率、未见样本质量或完整自动成功率。缺项错误和执行失败另列。"
+        }
+      },
+      "object_verdicts": [
+        {
+          "id": "BS-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            10
+          ],
+          "reason": "第10页明确四类主营，属于公司集团业务总述；未把商户电子货品当作公司自产。"
+        },
+        {
+          "id": "BS-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            10
+          ],
+          "reason": "第10页载明检测布局、新能源场景拓宽和传统服务数字化。"
+        },
+        {
+          "id": "BS-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0007"
+          ],
+          "pages": [
+            10,
+            19
+          ],
+          "reason": "第10页四类总述与第19页房地产开发收入行并存，未遗漏地产实际收入边界。"
+        },
+        {
+          "id": "BS-N2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            10
+          ],
+          "reason": "第10页原文战略方针与传统、战略新兴业务升级表述一致。"
+        },
+        {
+          "id": "PS-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            10
+          ],
+          "reason": "第10页支持两市场品牌、控参股及授权方式、区域和所列控股市场；未等同全资持有。"
+        },
+        {
+          "id": "PS-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pages": [
+            10,
+            11
+          ],
+          "reason": "第10—11页支持试验设备研制、检测能力、资质和服务领域，检测投入设备未被当成全部销售产品。"
+        },
+        {
+          "id": "PS-F3",
+          "verdicts": {
+            "first_read": "部分",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pages": [
+            10,
+            11
+          ],
+          "reason": "第10页支持专业化定制化界定，第11页支持智慧物业及电梯改造；末稿已补齐两个证据绑定。",
+          "first_read_issue": "正文有据，但专业化、定制化界定在source-0003；首次只绑source-0004，引用覆盖不足。",
+          "first_read_source_ids": [
+            "source-0004"
+          ]
+        },
+        {
+          "id": "PS-F4",
+          "verdicts": {
+            "first_read": "部分",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pages": [
+            10,
+            11
+          ],
+          "reason": "第10页支持新能源范围，第11页支持分布式建设、储能、超充和BIPV交付；末稿已补齐两个证据绑定。",
+          "first_read_issue": "正文有据，但新能源核心界定在source-0003；首次只绑source-0004，引用覆盖不足。",
+          "first_read_source_ids": [
+            "source-0004"
+          ]
+        },
+        {
+          "id": "PS-F5",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "pages": [
+            11,
+            12
+          ],
+          "reason": "第11—12页支持项目地域、业态、无土地储备及惠州二期在建；未把未来销售计划写成已售。"
+        },
+        {
+          "id": "PS-F6",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            131
+          ],
+          "reason": "第131页确有酒店收入政策；原稿保unclear及分部未明确限制，不将其升级为独立主要业务或已发生金额。"
+        },
+        {
+          "id": "PS-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0004",
+            "source-0010"
+          ],
+          "pages": [
+            10,
+            11,
+            131
+          ],
+          "reason": "第10—11、131页支持各业务服务形态及地产销售；属于有源业务归纳。"
+        },
+        {
+          "id": "RM-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0005"
+          ],
+          "pages": [
+            10,
+            12
+          ],
+          "reason": "第10、12页明确市场运营及自有物业出租归属，已回答出租运营角色；不要求猜租金费率。"
+        },
+        {
+          "id": "RM-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0009"
+          ],
+          "pages": [
+            130
+          ],
+          "reason": "第130页明确物业服务按时间进度确认，与资产出租不同。"
+        },
+        {
+          "id": "RM-F3",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0009"
+          ],
+          "pages": [
+            130
+          ],
+          "reason": "第130页明确光伏产品销售与合同能源管理电费按双方认可效益或实际能源费用按月确认，三种角色未混同。"
+        },
+        {
+          "id": "RM-F4",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0009"
+          ],
+          "pages": [
+            130,
+            131
+          ],
+          "reason": "第130页工程服务按产出法履约进度、不能合理确定时按可补偿成本确认；续页131补足最后收句。保unclear未擅自绑定新能源分部。"
+        },
+        {
+          "id": "RM-F5",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            131
+          ],
+          "reason": "第131页分别支持检测服务交报告收费和设备验收销售收入。"
+        },
+        {
+          "id": "RM-F6",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            131
+          ],
+          "reason": "第131页支持完工验收、履约交房、收齐款项及成本可靠计量条件，未将预售等同结算。"
+        },
+        {
+          "id": "RM-F7",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            131
+          ],
+          "reason": "第131页酒店收入政策原文存在，保unclear而未虚构其2025独立分部规模。"
+        },
+        {
+          "id": "RM-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0009",
+            "source-0010"
+          ],
+          "pages": [
+            130,
+            131
+          ],
+          "reason": "第130—131页所列各类收入确认方式一致；这里是政策归纳而非声称酒店成为新增主业。"
+        },
+        {
+          "id": "SM-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 2,
+            "last_actual_api": 2
+          },
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页2025列及较2024调整后比较，第19页收入表交叉支持；元与同比负号正确。"
+        },
+        {
+          "id": "SM-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 5,
+            "last_actual_api": 5
+          },
+          "source_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "pages": [
+            19,
+            20
+          ],
+          "reason": "第19—20页电子市场收入、占比、同比、毛利及毛利变化逐列一致。末项忠实保留原表百分号，不误报模型单位错误。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                4
+              ],
+              "note": "原表以%列示毛利率同比差值；忠实引用，不作为毛利率相对增速再计算。"
+            }
+          ]
+        },
+        {
+          "id": "SM-F3",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 5,
+            "last_actual_api": 5
+          },
+          "source_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "pages": [
+            19,
+            20
+          ],
+          "reason": "第19—20页物业城市服务收入、占比、同比、毛利及变化逐列一致。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                4
+              ],
+              "note": "原表以%列示毛利率同比差值；忠实引用，不作为毛利率相对增速再计算。"
+            }
+          ]
+        },
+        {
+          "id": "SM-F4",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 5,
+            "last_actual_api": 5
+          },
+          "source_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "pages": [
+            19,
+            20
+          ],
+          "reason": "第19—20页新能源收入、占比、下降方向、毛利及变化逐列一致。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                4
+              ],
+              "note": "原表以%列示毛利率同比差值；忠实引用，不作为毛利率相对增速再计算。"
+            }
+          ]
+        },
+        {
+          "id": "SM-F5",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 5,
+            "last_actual_api": 5
+          },
+          "source_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "pages": [
+            19,
+            20
+          ],
+          "reason": "第19—20页检测收入、占比、下降方向、毛利及变化逐列一致。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                4
+              ],
+              "note": "原表以%列示毛利率同比差值；忠实引用，不作为毛利率相对增速再计算。"
+            }
+          ]
+        },
+        {
+          "id": "SM-F6",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 5,
+            "last_actual_api": 5
+          },
+          "source_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "pages": [
+            19,
+            20
+          ],
+          "reason": "第19—20页地产收入、低基数同比、毛利及下降方向逐列一致，未借列为成本。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                4
+              ],
+              "note": "原表以%列示毛利率同比差值；忠实引用，不作为毛利率相对增速再计算。"
+            }
+          ]
+        },
+        {
+          "id": "SM-F7",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 4,
+            "last_actual_api": 4
+          },
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页归母及扣非归母2025金额、较2024调整后同比一致；两种净利润未混为利润总额。"
+        },
+        {
+          "id": "SM-F8",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 6,
+            "last_actual_api": 6
+          },
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页现金流、EPS、ROE及调整后比较一致；ROE变化1.13%为原表原写法，只按披露差值引用。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                5
+              ],
+              "note": "1.13%是原表写法；只按披露的ROE差值使用。"
+            }
+          ]
+        },
+        {
+          "id": "SM-F9",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 4,
+            "last_actual_api": 4
+          },
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页2025年末资产、归母净资产及较2024年末调整后下降值一致，年末存量未当全年流量。"
+        },
+        {
+          "id": "SM-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "pages": [
+            19,
+            20
+          ],
+          "reason": "第19—20页收入排序及毛利差异支持，未自造收益预测。"
+        },
+        {
+          "id": "OI-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            10
+          ],
+          "reason": "第10页支持各市场经营方式；持股及权属未逐一说明的限制适当。",
+          "semantic_duplicate_of": "PS-F1"
+        },
+        {
+          "id": "OI-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pages": [
+            10,
+            11
+          ],
+          "reason": "第10—11页支持检测服务网络、资质和购入检测仪器；仪器是投入。"
+        },
+        {
+          "id": "OI-F3",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pages": [
+            10,
+            11
+          ],
+          "reason": "第10—11页分别支持在管项目减少及物业数字化、改造动作。"
+        },
+        {
+          "id": "OI-F4",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 1,
+            "last_actual_api": 1
+          },
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            11
+          ],
+          "reason": "第11页支持投资建设、累计绿色电力突破1.8亿千瓦时及新项目；指标保大于限定和累计期间。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0
+              ],
+              "note": "保留原文近似或大于限定，不当精确等值。"
+            }
+          ]
+        },
+        {
+          "id": "OI-F5",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "pages": [
+            11,
+            12
+          ],
+          "reason": "第11—12页支持地域、无土地储备和在建项目；为PS-F5的重复子集。",
+          "semantic_duplicate_of": "PS-F5"
+        },
+        {
+          "id": "OI-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0004",
+            "source-0009",
+            "source-0010"
+          ],
+          "pages": [
+            10,
+            11,
+            130,
+            131
+          ],
+          "reason": "第10—11、130—131页支持公司经营角色，参股授权及能源管理没有被推为全资自有。"
+        },
+        {
+          "id": "CM-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            10
+          ],
+          "reason": "第10页支持市场网络及控股经营市场，与PS-F1重复。",
+          "semantic_duplicate_of": "PS-F1"
+        },
+        {
+          "id": "CM-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            11
+          ],
+          "reason": "第11页支持检测产业客户与科研院所，不虚构具名交易关系。"
+        },
+        {
+          "id": "CM-F3",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            10
+          ],
+          "reason": "第10页支持商户、采购商服务及品牌出海、数字化赋能。"
+        },
+        {
+          "id": "CM-F4",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0007"
+          ],
+          "pages": [
+            19
+          ],
+          "reason": "第19页确列深圳市内外，分销售模式栏为空；未把选页空白扩成全报告未披露。"
+        },
+        {
+          "id": "CM-F5",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            11
+          ],
+          "reason": "第11页支持深圳辐射全国、BIPV及赛事/交通枢纽应用场景。"
+        },
+        {
+          "id": "CM-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0004",
+            "source-0007",
+            "source-0010"
+          ],
+          "pages": [
+            10,
+            11,
+            19,
+            131
+          ],
+          "reason": "第10—11、19、131页可归纳这些客户、场景及购房者；客户集中度和费率未被猜填。"
+        },
+        {
+          "id": "OD-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 1,
+            "last_actual_api": 1
+          },
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            10
+          ],
+          "reason": "第10页在管物业减少及收入约下降10400万元一致；保约数，不与精确元表强行相等。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0
+              ],
+              "note": "保留原文近似或大于限定，不当精确等值。"
+            }
+          ]
+        },
+        {
+          "id": "OD-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 4,
+            "last_actual_api": 4
+          },
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            10
+          ],
+          "reason": "第10页利润总额及投资收益原因、约3700/1700万元均一致；减少额保正数配名称中的减少，不误判漏负号。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                2,
+                3
+              ],
+              "note": "保留原文近似或大于限定，不当精确等值。"
+            },
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                3
+              ],
+              "note": "名称是同比减少额，正数1700与减少方向并存，不擅自加负号。"
+            }
+          ]
+        },
+        {
+          "id": "OD-N1",
+          "verdicts": {
+            "first_read": "部分",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0007",
+            "source-0008"
+          ],
+          "pages": [
+            10,
+            19,
+            20
+          ],
+          "reason": "末稿按第10页分别表述营业收入原因和利润原因，已不把投资收益写成营业收入或把收入表变化混成共同利润归因。",
+          "first_read_issue": "将收入与利润驱动并列混写，不能据此把股票投资收益当营业收入或把分行业收入变化当已披露利润原因。"
+        },
+        {
+          "id": "MC-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页同一控制下合并、调整前后收入及归母利润支持重述说明。"
+        },
+        {
+          "id": "MC-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 2,
+            "last_actual_api": 2
+          },
+          "source_ids": [
+            "source-0008"
+          ],
+          "pages": [
+            20
+          ],
+          "reason": "第20页明确合并范围增加1户、减少4户。"
+        },
+        {
+          "id": "MC-F3",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 1,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            11
+          ],
+          "reason": "第11页支持项目落地及超千万级销售额原句；末稿保正文、隔离未明示量纲和单项目口径的指标，不把null当错误。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0
+              ],
+              "note": "保真raw/null；未披露精确值或未标准化方向不等于数值错误，不生成确定值。"
+            },
+            {
+              "stages": [
+                "first_read"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0
+              ],
+              "note": "保留原文近似或大于限定，不当精确等值。"
+            }
+          ],
+          "withheld_metrics": [
+            {
+              "original_metric_index": 0,
+              "name": "首个单体BIPV项目销售额",
+              "state": "withheld",
+              "independent_verdict": "原文叙述有据，保raw/null并局部限用；不把未知量纲或单项目枚举不清判作数值错误。"
+            }
+          ]
+        },
+        {
+          "id": "MC-F4",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            11
+          ],
+          "reason": "第11页支持无新增/累计土地储备及地域，为PS-F5的重复子集。",
+          "semantic_duplicate_of": "PS-F5"
+        },
+        {
+          "id": "MC-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0001",
+            "source-0004",
+            "source-0008"
+          ],
+          "pages": [
+            7,
+            11,
+            20
+          ],
+          "reason": "第7、11、20页分别支持重述、范围户数及新能源/地产事项，未改旧口径。"
+        }
+      ],
+      "execution": {
+        "instrument_id": "000058.SZ",
+        "budget_shared_exact_instance": true,
+        "state": "completed",
+        "review_status": "completed_with_open_findings",
+        "unchanged_budget_deadline": true,
+        "execution_root_key": null,
+        "first_readable": true,
+        "elapsed_seconds": 776.7904225710081,
+        "physical_requests": 5,
+        "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000058.SZ/run/result.json",
+        "result_sha256": "9fda4c8236c0d2fa3c4bac5c20150180192c6c64fd44c1f21164e1ca1d75c691",
+        "attempts": [
+          {
+            "sequence": 1,
+            "source": "scorpio:deepseek-flash",
+            "profile": "semantic_extraction__scorpio_deepseek",
+            "model": "deepseek-v4-flash",
+            "attempt": 1,
+            "status": "success",
+            "error_code": null,
+            "finish_reason": "stop"
+          },
+          {
+            "sequence": 2,
+            "source": "scorpio:deepseek-flash",
+            "profile": "semantic_extraction__scorpio_deepseek",
+            "model": "deepseek-v4-flash",
+            "attempt": 1,
+            "status": "success",
+            "error_code": null,
+            "finish_reason": "stop"
+          },
+          {
+            "sequence": 3,
+            "source": "scorpio:grok-4.7",
+            "profile": "workpaper_review__scorpio_grok",
+            "model": "grok-4.7",
+            "attempt": 1,
+            "status": "success",
+            "error_code": null,
+            "finish_reason": "stop"
+          },
+          {
+            "sequence": 4,
+            "source": "scorpio:deepseek-flash",
+            "profile": "semantic_extraction__scorpio_deepseek",
+            "model": "deepseek-v4-flash",
+            "attempt": 1,
+            "status": "success",
+            "error_code": null,
+            "finish_reason": "stop"
+          },
+          {
+            "sequence": 5,
+            "source": "deepseek:deepseek-flash",
+            "profile": "workpaper_review__deepseek",
+            "model": "deepseek-flash",
+            "attempt": 1,
+            "status": "success",
+            "error_code": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "wire_trace": [
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000058.SZ/run/wires/001.json",
+            "sha256": "fde1ce02ba999dafe864f756b87d9a6e8ffd72d9df45a0fa28ac8f42bbb4dedb",
+            "host": "scorpio.reepool.com",
+            "request_model": "deepseek-v4-flash",
+            "response_model": "deepseek-v4-flash",
+            "has_content": true,
+            "finish_reason": "stop",
+            "error_type": null,
+            "elapsed_seconds": 41.03259522601729
+          },
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000058.SZ/run/wires/002.json",
+            "sha256": "0ce3ac084943c1cd85cf5a2d88b87df92aef4926bffef708ebe12e7dbc32a870",
+            "host": "scorpio.reepool.com",
+            "request_model": "deepseek-v4-flash",
+            "response_model": "deepseek-v4-flash",
+            "has_content": true,
+            "finish_reason": "stop",
+            "error_type": null,
+            "elapsed_seconds": 189.97196452500066
+          },
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000058.SZ/run/wires/003.json",
+            "sha256": "d2bde10ee41f3fe62df4bef17e5ce26c075182c5f063c58abbc9520d44e6c0ab",
+            "host": "scorpio.reepool.com",
+            "request_model": "grok-4.7",
+            "response_model": "grok-4.7",
+            "has_content": true,
+            "finish_reason": "stop",
+            "error_type": null,
+            "elapsed_seconds": 371.91381139401346
+          },
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000058.SZ/run/wires/004.json",
+            "sha256": "2532aa1c1b00c18aaa154b0d99d2988b6d24bce5c8c3ca9306871912d088b732",
+            "host": "scorpio.reepool.com",
+            "request_model": "deepseek-v4-flash",
+            "response_model": "deepseek-v4-flash",
+            "has_content": true,
+            "finish_reason": "stop",
+            "error_type": null,
+            "elapsed_seconds": 26.711565128003713
+          },
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000058.SZ/run/wires/005.json",
+            "sha256": "60ab7f434272e9077b175de03e3a709bf666cc9466d86ed6be2d5b389569f3c4",
+            "host": "api.deepseek.com",
+            "request_model": "deepseek-flash",
+            "response_model": "deepseek-flash",
+            "has_content": true,
+            "finish_reason": "stop",
+            "error_type": null,
+            "elapsed_seconds": 16.408661467023194
+          }
+        ]
+      },
+      "core_assessment": {
+        "content_conditions": [
+          {
+            "id": "C1",
+            "verdict": "fully",
+            "pages": [
+              10,
+              11,
+              12,
+              19
+            ],
+            "reason": "四类主业与房地产实际收入边界均已回答；市场流通未被误作公司生产全部电子货品。",
+            "support_ids": [
+              "BS-F1",
+              "BS-N1",
+              "PS-F5"
+            ]
+          },
+          {
+            "id": "C2",
+            "verdict": "fully",
+            "pages": [
+              10,
+              11,
+              12,
+              19,
+              130,
+              131
+            ],
+            "reason": "已实质覆盖市场运营、检测及设备、专业物业服务、新能源产品/建设/能源运营和地产销售。碲化镉型号、医院学校后勤细目未展开是补充限制，不把逐产品齐全加为新门槛。",
+            "support_ids": [
+              "PS-F1",
+              "PS-F2",
+              "PS-F3",
+              "PS-F4",
+              "PS-F5",
+              "RM-F3",
+              "RM-F5",
+              "OI-N1"
+            ]
+          },
+          {
+            "id": "C3",
+            "verdict": "fully",
+            "pages": [
+              10,
+              12,
+              130,
+              131,
+              134
+            ],
+            "reason": "市场运营及自有物业出租、物业服务、检测服务与设备销售、光伏产品/建设/合同能源管理电费和地产销售的主要变现角色均已出现。租金直线法及费率细节不作为本卡新增门槛。",
+            "support_ids": [
+              "RM-F1",
+              "RM-F2",
+              "RM-F3",
+              "RM-F4",
+              "RM-F5",
+              "RM-F6"
+            ]
+          }
+        ],
+        "first_read_content_reference": "content_conditions",
+        "last_actual_content_reference": "content_conditions",
+        "complete_automatic": {
+          "state": "completed_with_open_findings",
+          "conditions": [
+            {
+              "id": "C1",
+              "verdict": "fully",
+              "reason_reference": "content_conditions/C1"
+            },
+            {
+              "id": "C2",
+              "verdict": "fully",
+              "reason_reference": "content_conditions/C2"
+            },
+            {
+              "id": "C3",
+              "verdict": "fully",
+              "reason_reference": "content_conditions/C3"
+            }
+          ],
+          "fully": 3,
+          "denominator": 3
+        },
+        "independent_research_protection_recommendation": {
+          "conditions_reference": "content_conditions",
+          "actual_protection_written": false,
+          "reason": "仅建议A按成立的事实和现有限制使用；不写研究库、不手填缺项、不回算自动成绩。"
+        }
+      },
+      "auxiliary_narratives_review": {
+        "verdict": "除S-GAP-COST过宽否定外，其余限定与选读范围一致；出租角色已出现，缺具体费率不等于角色缺失。",
+        "original_content_reference": {
+          "artifact_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000058.SZ/run/automatic-final-api.json",
+          "artifact_sha256": "19990c16803affa636870677e3fd836fe4601e01d108b09ff30726622cede0ba",
+          "fields": [
+            "information_gaps[active=true]",
+            "readings[].limitations"
+          ]
+        },
+        "included_in_fact_object_accuracy_denominator": false,
+        "reason": "缺项/限制按各实际说明另审，不拆成testcount制造准确率分母；S错误明确列入remaining_findings，未宣称全稿100%正确。"
+      },
+      "actual_repairs": {
+        "accepted_repaired_fact_ids": [
+          "OD-N1",
+          "PS-F3",
+          "PS-F4"
+        ],
+        "actual_acceptance_wire": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000058.SZ/run/wires/005.json",
+        "final_actual_model": "deepseek-flash / api.deepseek.com",
+        "independently_source_supported": true,
+        "movie_note": null
+      }
+    },
+    "600820.SH": {
+      "first_read": {
+        "artifact_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/first-api.json",
+        "artifact_sha256": "6e8bd87d512b9aef41955c27fb57ab89cd197c870b8c8fd70538b37f195f2864",
+        "active_objects": 22,
+        "structured_metrics": 42,
+        "superseded_null_rows_excluded": 0,
+        "statistics": {
+          "actual_unique_id_objects": 22,
+          "supported_unique_id_objects": 20,
+          "partial_unique_id_objects": 2,
+          "error_unique_id_objects": 0,
+          "unverified_unique_id_objects": 0,
+          "semantic_unique_objects": 22,
+          "semantic_supported_objects": 20,
+          "semantic_partial_objects": 2,
+          "semantic_supported_ratio": 0.9090909090909091,
+          "ratio_scope": "仅所列已审事实对象；不是全稿所有说明/缺项准确率、未见样本质量或完整自动成功率。缺项错误和执行失败另列。"
+        }
+      },
+      "last_actual_api": {
+        "artifact_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/automatic-final-api.json",
+        "artifact_sha256": "2f6ed7fff1eeec8c6d627c5293f1cd062b653a37713c73f214cfb01f39b55a8f",
+        "active_objects": 23,
+        "structured_metrics": 49,
+        "superseded_null_rows_excluded": 22,
+        "statistics": {
+          "actual_unique_id_objects": 23,
+          "supported_unique_id_objects": 23,
+          "partial_unique_id_objects": 0,
+          "error_unique_id_objects": 0,
+          "unverified_unique_id_objects": 0,
+          "semantic_unique_objects": 23,
+          "semantic_supported_objects": 23,
+          "semantic_partial_objects": 0,
+          "semantic_supported_ratio": 1,
+          "ratio_scope": "仅所列已审事实对象；不是全稿所有说明/缺项准确率、未见样本质量或完整自动成功率。缺项错误和执行失败另列。"
+        }
+      },
+      "object_verdicts": [
+        {
+          "id": "bs-001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            9
+          ],
+          "reason": "第9页明确投资、设计、施工、运营物业、盾构配套及类金融/新兴业务，未缩成仅隧道施工。"
+        },
+        {
+          "id": "bs-n001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0001",
+            "source-0005"
+          ],
+          "pages": [
+            9,
+            11
+          ],
+          "reason": "第9、11页支持全生命周期及多元板块的有源归纳。"
+        },
+        {
+          "id": "ps-001",
+          "verdicts": {
+            "first_read": "部分",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 2,
+            "last_actual_api": 2
+          },
+          "source_ids": [
+            "source-0002",
+            "source-0003",
+            "source-0004"
+          ],
+          "pages": [
+            9,
+            10
+          ],
+          "reason": "第9—10页支持工程、设计范围；末稿两指标已由未明示的期末改回原文目前/累计，约1053保近似。",
+          "first_read_issue": "原页为目前/累计，首次正文和两指标扩大成截至报告期末，截止日支持不足。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read"
+              ],
+              "verdict": "部分",
+              "indices": [
+                0,
+                1
+              ],
+              "note": "原文只明示目前/累计，首次把截止日定为期末；数字本身有据。"
+            },
+            {
+              "stages": [
+                "first_read"
+              ],
+              "verdict": "部分",
+              "indices": [
+                1
+              ],
+              "note": "保留原文近似或大于限定，不当精确等值。"
+            },
+            {
+              "stages": [
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                1
+              ],
+              "note": "保留原文近似或大于限定，不当精确等值。"
+            }
+          ],
+          "metric_verdict_exceptions": {
+            "first_read": {
+              "部分": 2
+            }
+          }
+        },
+        {
+          "id": "ps-002",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 2,
+            "last_actual_api": 2
+          },
+          "source_ids": [
+            "source-0005"
+          ],
+          "pages": [
+            11
+          ],
+          "reason": "第11页支持重轻运营、物业、数字产品、盾构产能和租赁保理；40/6台为年生产能力，不是2025实际产量。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0,
+                1
+              ],
+              "note": "盾构年生产能力，非2025实际产量。"
+            }
+          ]
+        },
+        {
+          "id": "ps-n001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0001",
+            "source-0005"
+          ],
+          "pages": [
+            9,
+            11
+          ],
+          "reason": "第9—11页支持投资设计建设到运营服务及装备金融组合，未声称统一产权。"
+        },
+        {
+          "id": "rm-001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0007",
+            "source-0008"
+          ],
+          "pages": [
+            12
+          ],
+          "reason": "第12页合同责任、PPP项目公司、按订单制造、租金、保理和数字信息模式均有源；施工总包采购责任按原文，不凭常识改写。"
+        },
+        {
+          "id": "rm-n001",
+          "verdicts": {
+            "first_read": "部分",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0005",
+            "source-0007",
+            "source-0008"
+          ],
+          "pages": [
+            11,
+            12
+          ],
+          "reason": "末稿依第11—12页把PPP重资产及专业服务轻资产并列，纠正首次整体以轻资产为主的无据概括。仍未实质说明投资回报的取得方式。",
+          "first_read_issue": "城市运营整体以轻资产为主无原文主次依据；第11页是PPP重资产与专业轻资产并列。"
+        },
+        {
+          "id": "sm-001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 8,
+            "last_actual_api": 8
+          },
+          "source_ids": [
+            "source-0012"
+          ],
+          "pages": [
+            15
+          ],
+          "reason": "第15页总收入、归母/扣非归母、EPS及年末资产净资产逐项一致；EPS元为原文明示写法，名称已含每股。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                5
+              ],
+              "note": "原文EPS单位写元，指标名已表明每股；不另判单位错误。"
+            }
+          ]
+        },
+        {
+          "id": "sm-003",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 9,
+            "last_actual_api": 9
+          },
+          "source_ids": [
+            "source-0014",
+            "source-0015"
+          ],
+          "pages": [
+            17
+          ],
+          "reason": "第17页各分行业行的收入、毛利及同比逐项一致；末稿事实unclear只限制跨行归并，指标仍按具名行使用。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "note": "各指标按本行具名业务使用；不因事实枚举unclear否定有据数值，不跨行当集团总额。"
+            }
+          ]
+        },
+        {
+          "id": "sm-004",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 12,
+            "last_actual_api": 12
+          },
+          "source_ids": [
+            "source-0014",
+            "source-0015"
+          ],
+          "pages": [
+            17
+          ],
+          "reason": "第17页机械、租赁、数字、其他四行逐项一致；租赁100%毛利仅是表列口径，不推出零资金成本。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "note": "各指标按本行具名业务使用；不因事实枚举unclear否定有据数值，不跨行当集团总额。"
+            },
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                4
+              ],
+              "note": "100%为原表融资租赁毛利率，不能解释成没有资金成本。"
+            }
+          ]
+        },
+        {
+          "id": "sm-n001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0013",
+            "source-0015"
+          ],
+          "pages": [
+            16,
+            17
+          ],
+          "reason": "第16—17页明确施工为收入主业及各行毛利差异，未把分行业分母改为集团总额。"
+        },
+        {
+          "id": "oi-001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0002",
+            "source-0005",
+            "source-0008"
+          ],
+          "pages": [
+            9,
+            11,
+            12
+          ],
+          "reason": "第9、11—12页施工工艺、以销定产流程及数字盾构技术有据。"
+        },
+        {
+          "id": "oi-n001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0002",
+            "source-0005"
+          ],
+          "pages": [
+            9,
+            11
+          ],
+          "reason": "第9—12页可支持施工、装备智能化及前端设计/数字化的职责归纳。"
+        },
+        {
+          "id": "cm-001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0005",
+            "source-0010"
+          ],
+          "pages": [
+            11,
+            14
+          ],
+          "reason": "第11、14页支持项目地域及具名项目、租赁市场选择和保理客户范围。"
+        },
+        {
+          "id": "cm-n001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0005",
+            "source-0010"
+          ],
+          "pages": [
+            11,
+            14
+          ],
+          "reason": "第11、14页支持业主基础设施需求、运营场景及产业链金融客户的归纳。"
+        },
+        {
+          "id": "od-001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 2,
+            "last_actual_api": 2
+          },
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            14
+          ],
+          "reason": "第14页新签订单1030.41亿元、同比0.02%一致；是订单，不是确认收入。"
+        },
+        {
+          "id": "od-002",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 4,
+            "last_actual_api": 4
+          },
+          "source_ids": [
+            "source-0013"
+          ],
+          "pages": [
+            16
+          ],
+          "reason": "第16页三类现金流金额、经营现金流同比及正负方向一致。"
+        },
+        {
+          "id": "od-n001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0010",
+            "source-0013"
+          ],
+          "pages": [
+            14,
+            16
+          ],
+          "reason": "第14、16页支持行业压力、订单稳定、施工收入和现金回款下降及科创布局，未用新订单代替营收。"
+        },
+        {
+          "id": "mc-001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0009",
+            "source-0013"
+          ],
+          "pages": [
+            13,
+            16
+          ],
+          "reason": "第13、16页适用状态支持未新增重要非主营/无重大业务类型等变化，不推为全部事项无变化。"
+        },
+        {
+          "id": "mc-002",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 3,
+            "last_actual_api": 3
+          },
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            14
+          ],
+          "reason": "第14页10亿元认购、50亿债、165亿超短融及REITs受理进展一致，未把受理当发行完成。"
+        },
+        {
+          "id": "mc-n001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0009",
+            "source-0010",
+            "source-0013"
+          ],
+          "pages": [
+            13,
+            14,
+            16
+          ],
+          "reason": "第13—14、16页支持非主营/重大变化边界与资本运作主线。"
+        },
+        {
+          "id": "cf-001",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            14
+          ],
+          "reason": "第14页成立科创企业、实验室、数据挂牌及ESG A级均原文；成立不表示全资持有，未推股比。"
+        },
+        {
+          "id": "review-add:rev-sm-construction-omission",
+          "verdicts": {
+            "first_read": null,
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 7
+          },
+          "source_ids": [
+            "source-0013",
+            "source-0015"
+          ],
+          "pages": [
+            16,
+            17
+          ],
+          "reason": "第16—17页支持新增施工收入45618057289.39元、79.23%分行业占比、成本/毛利和三种同比；百分点下降保raw/null，未当集团收入占比。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                1
+              ],
+              "note": "79.23%为原分行业表年度占比，不改称集团营业收入占比。"
+            },
+            {
+              "stages": [
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                6
+              ],
+              "note": "保真raw/null；未披露精确值或未标准化方向不等于数值错误，不生成确定值。"
+            }
+          ]
+        }
+      ],
+      "execution": {
+        "instrument_id": "600820.SH",
+        "budget_shared_exact_instance": true,
+        "state": "completed",
+        "review_status": "completed_with_open_findings",
+        "unchanged_budget_deadline": true,
+        "execution_root_key": null,
+        "first_readable": true,
+        "elapsed_seconds": 940.6857796520344,
+        "physical_requests": 5,
+        "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/result.json",
+        "result_sha256": "29b2606a9184e9681cf464ac582653dde99a86cc3fda7708d89f499495399095",
+        "attempts": [
+          {
+            "sequence": 1,
+            "source": "scorpio:deepseek-flash",
+            "profile": "semantic_extraction__scorpio_deepseek",
+            "model": "deepseek-v4-flash",
+            "attempt": 1,
+            "status": "success",
+            "error_code": null,
+            "finish_reason": "stop"
+          },
+          {
+            "sequence": 2,
+            "source": "deepseek:deepseek-flash",
+            "profile": "semantic_extraction__deepseek",
+            "model": "deepseek-flash",
+            "attempt": 1,
+            "status": "success",
+            "error_code": null,
+            "finish_reason": "stop"
+          },
+          {
+            "sequence": 3,
+            "source": "scorpio:grok-4.7",
+            "profile": "workpaper_review__scorpio_grok",
+            "model": "grok-4.7",
+            "attempt": 1,
+            "status": "success",
+            "error_code": null,
+            "finish_reason": "stop"
+          },
+          {
+            "sequence": 4,
+            "source": "scorpio:deepseek-flash",
+            "profile": "semantic_extraction__scorpio_deepseek",
+            "model": "deepseek-v4-flash",
+            "attempt": 1,
+            "status": "success",
+            "error_code": null,
+            "finish_reason": "stop"
+          },
+          {
+            "sequence": 5,
+            "source": "scorpio:grok-4.7",
+            "profile": "workpaper_review__scorpio_grok",
+            "model": "grok-4.7",
+            "attempt": 1,
+            "status": "success",
+            "error_code": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "wire_trace": [
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/wires/001.json",
+            "sha256": "85793a22643814c66bcc6eb32166afb1d2d07f0c286f083b4a8e5be1f3883b17",
+            "host": "scorpio.reepool.com",
+            "request_model": "deepseek-v4-flash",
+            "response_model": "deepseek-v4.1-flash-1017",
+            "has_content": true,
+            "finish_reason": "stop",
+            "error_type": null,
+            "elapsed_seconds": 112.98577581997961
+          },
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/wires/002.json",
+            "sha256": "354e634f80a3628f32e3ad0956a1a183ac1d1748e79e8bff772794c905e30097",
+            "host": "api.deepseek.com",
+            "request_model": "deepseek-flash",
+            "response_model": "deepseek-flash",
+            "has_content": true,
+            "finish_reason": "stop",
+            "error_type": null,
+            "elapsed_seconds": 192.12652107398026
+          },
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/wires/003.json",
+            "sha256": "adca9fcc9202d5569e89701d610cfdf39a8a4bbbbc1543943d3f581dc2c66bd2",
+            "host": "scorpio.reepool.com",
+            "request_model": "grok-4.7",
+            "response_model": "grok-4.7",
+            "has_content": true,
+            "finish_reason": "stop",
+            "error_type": null,
+            "elapsed_seconds": 348.3375993940281
+          },
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/wires/004.json",
+            "sha256": "800a01f2e7b49288b587a19e50a30915abb214842a635d38a3855be0f89afd0a",
+            "host": "scorpio.reepool.com",
+            "request_model": "deepseek-v4-flash",
+            "response_model": "deepseek-v4-flash",
+            "has_content": true,
+            "finish_reason": "stop",
+            "error_type": null,
+            "elapsed_seconds": 30.928230313991662
+          },
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/wires/005.json",
+            "sha256": "72ae7e2c28fe99e1f40f65eead9c4db6b4277e5503c1379e221bc2d1121b84aa",
+            "host": "scorpio.reepool.com",
+            "request_model": "grok-4.7",
+            "response_model": "grok-4.7",
+            "has_content": true,
+            "finish_reason": "stop",
+            "error_type": null,
+            "elapsed_seconds": 133.5346797950333
+          }
+        ]
+      },
+      "core_assessment": {
+        "content_conditions": [
+          {
+            "id": "C1",
+            "verdict": "fully",
+            "pages": [
+              9,
+              10,
+              11,
+              16
+            ],
+            "reason": "投资、设计、施工、运营物业、盾构装备、数字和产业金融的综合经营范围有源，施工主业明确。",
+            "support_ids": [
+              "bs-001",
+              "bs-n001",
+              "sm-n001"
+            ]
+          },
+          {
+            "id": "C2",
+            "verdict": "fully",
+            "pages": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "reason": "基础设施建设设计、投资、重轻资产运营物业、数字信息、设备和租赁保理均已实质呈现；不追全部设备型号或项目附注。",
+            "support_ids": [
+              "ps-001",
+              "ps-002",
+              "ps-n001",
+              "rm-001"
+            ]
+          },
+          {
+            "id": "C3",
+            "verdict": "partial",
+            "pages": [
+              11,
+              12,
+              25,
+              109,
+              110
+            ],
+            "reason": "已有承包设计、按订单交付设备、租金与保理、数字合同产品运营及重轻资产运营角色；末稿也修正了轻资产主次。但基建投资仍只说项目公司筹资建设经营，没有说明建设后的BT回购或特许期经营取得回报这一主要收益角色。这里只建议保留一个实质机制缺口，不要求每种项目收费、每项补助或全部确认政策齐全。由A亲核是否已达到本卡最低实质口径。",
+            "support_ids": [
+              "rm-001",
+              "rm-n001"
+            ],
+            "missing_source_excerpt": "第25页：无运营的BT项目移交业主后按合同支付回购款；BOT或PPP由项目公司在约定特许期运营设施并获取运营收入。"
+          }
+        ],
+        "first_read_content_reference": "content_conditions",
+        "last_actual_content_reference": "content_conditions",
+        "complete_automatic": {
+          "state": "completed_with_open_findings",
+          "conditions": [
+            {
+              "id": "C1",
+              "verdict": "fully",
+              "reason_reference": "content_conditions/C1"
+            },
+            {
+              "id": "C2",
+              "verdict": "fully",
+              "reason_reference": "content_conditions/C2"
+            },
+            {
+              "id": "C3",
+              "verdict": "partial",
+              "reason_reference": "content_conditions/C3"
+            }
+          ],
+          "fully": 2,
+          "denominator": 3
+        },
+        "independent_research_protection_recommendation": {
+          "conditions_reference": "content_conditions",
+          "actual_protection_written": false,
+          "reason": "仅建议A按成立的事实和现有限制使用；不写研究库、不手填缺项、不回算自动成绩。"
+        }
+      },
+      "auxiliary_narratives_review": {
+        "verdict": "实际缺项和跨行主体限制已核；原sm-002仍未采用的历史格式说明不能解释为新增施工行不存在。",
+        "original_content_reference": {
+          "artifact_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/automatic-final-api.json",
+          "artifact_sha256": "2f6ed7fff1eeec8c6d627c5293f1cd062b653a37713c73f214cfb01f39b55a8f",
+          "fields": [
+            "information_gaps[active=true]",
+            "readings[].limitations"
+          ]
+        },
+        "included_in_fact_object_accuracy_denominator": false,
+        "reason": "缺项/限制按各实际说明另审，不拆成testcount制造准确率分母；S错误明确列入remaining_findings，未宣称全稿100%正确。"
+      },
+      "actual_repairs": {
+        "accepted_repaired_fact_ids": [
+          "ps-001",
+          "rm-n001",
+          "review-add:rev-sm-construction-omission"
+        ],
+        "actual_acceptance_wire": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/wires/005.json",
+        "final_actual_model": "grok-4.7 / scorpio.reepool.com",
+        "independently_source_supported": true,
+        "movie_note": null
+      }
+    },
+    "600977.SH": {
+      "first_read": {
+        "artifact_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600977.SH/run/first-api.json",
+        "artifact_sha256": "bcb608c19dd3fb59a48c84cb76010a76b1cbc0d95b0f212ccf75d40beed74228",
+        "active_objects": 39,
+        "structured_metrics": 67,
+        "superseded_null_rows_excluded": 0,
+        "statistics": {
+          "actual_unique_id_objects": 39,
+          "supported_unique_id_objects": 38,
+          "partial_unique_id_objects": 1,
+          "error_unique_id_objects": 0,
+          "unverified_unique_id_objects": 0,
+          "semantic_unique_objects": 39,
+          "semantic_supported_objects": 38,
+          "semantic_partial_objects": 1,
+          "semantic_supported_ratio": 0.9743589743589743,
+          "ratio_scope": "仅所列已审事实对象；不是全稿所有说明/缺项准确率、未见样本质量或完整自动成功率。缺项错误和执行失败另列。"
+        }
+      },
+      "last_actual_api": {
+        "artifact_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600977.SH/run/automatic-final-api.json",
+        "artifact_sha256": "6ee4bc7c490abc61b8575157b89f4982578b23c80154d8644c9f8a915c85ac0a",
+        "active_objects": 39,
+        "structured_metrics": 67,
+        "superseded_null_rows_excluded": 39,
+        "statistics": {
+          "actual_unique_id_objects": 39,
+          "supported_unique_id_objects": 38,
+          "partial_unique_id_objects": 1,
+          "error_unique_id_objects": 0,
+          "unverified_unique_id_objects": 0,
+          "semantic_unique_objects": 39,
+          "semantic_supported_objects": 38,
+          "semantic_partial_objects": 1,
+          "semantic_supported_ratio": 0.9743589743589743,
+          "ratio_scope": "仅所列已审事实对象；不是全稿所有说明/缺项准确率、未见样本质量或完整自动成功率。缺项错误和执行失败另列。"
+        }
+      },
+      "object_verdicts": [
+        {
+          "id": "BS-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 2,
+            "last_actual_api": 2
+          },
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            15
+          ],
+          "reason": "第15页明确全资控股4家、参股3家及各名称，未将参股并表。"
+        },
+        {
+          "id": "BS-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            14
+          ],
+          "reason": "第14页完整六板块及主营范围模式未重大变化，电影全链条与设备服务同时保留。"
+        },
+        {
+          "id": "BS-N2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "pages": [
+            15,
+            16
+          ],
+          "reason": "第15—16页具名经营者、影院投资模式及百余家影城均有源。"
+        },
+        {
+          "id": "PS-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            14
+          ],
+          "reason": "第14页创作品类、制作环节、商业合作及版权经营逐项有据。"
+        },
+        {
+          "id": "PS-N2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            15
+          ],
+          "reason": "第15页国产进口发行、传输密钥结算及二级市场服务有据；影院近万保近似。"
+        },
+        {
+          "id": "PS-N3",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            15
+          ],
+          "reason": "第15页票务放映、餐饮衍生品、广告、场地及院线服务均保留，未仅当影院持有人。"
+        },
+        {
+          "id": "PS-N4",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            15
+          ],
+          "reason": "第15页影视设备研发生产销售及技术服务、品牌和信息系统有据。"
+        },
+        {
+          "id": "PS-N5",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0004",
+            "source-0005",
+            "source-0006"
+          ],
+          "pages": [
+            15,
+            16,
+            17
+          ],
+          "reason": "第15—17页专业制作、票务、租赁及创新培育定位有据，创新未补造独立收入。"
+        },
+        {
+          "id": "RM-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0013"
+          ],
+          "pages": [
+            137
+          ],
+          "reason": "第137页收入总原则、代收排除及一年内融资成分简化政策一致。"
+        },
+        {
+          "id": "RM-N2",
+          "verdicts": {
+            "first_read": "部分",
+            "last_actual_api": "部分"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0014"
+          ],
+          "pages": [
+            138,
+            139
+          ],
+          "reason": "前后期加工制作交付一句依据在第139页，首次仅绑第138页source-0014。",
+          "local_protection_suggestion": "仅为前后期加工句补绑已存在的source-0015；未落实前不把整条标完整引文支持，其余独立叙述保留。"
+        },
+        {
+          "id": "RM-N3",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0015"
+          ],
+          "pages": [
+            139
+          ],
+          "reason": "第139页实际兑票公映、广告服务、分账/代理/买断/版权四发行方式有据，预售未当收入。"
+        },
+        {
+          "id": "RM-N4",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0015"
+          ],
+          "pages": [
+            139
+          ],
+          "reason": "第139页其他服务和利息政策有据；这是政策列举，未声称艺人/培训是2025新主业。"
+        },
+        {
+          "id": "SM-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 4,
+            "last_actual_api": 4
+          },
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页营业收入和扣除非主业/无商业实质后的收入及两同比均一致，不与主营业务47.88亿元混同。"
+        },
+        {
+          "id": "SM-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 2,
+            "last_actual_api": 2
+          },
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页归母利润116543214.50元及-17.03%一致。"
+        },
+        {
+          "id": "SM-F3",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 1,
+            "last_actual_api": 1
+          },
+          "source_ids": [
+            "source-0011"
+          ],
+          "pages": [
+            26
+          ],
+          "reason": "第26页正文确披露47.88亿元；为披露精度下的主营收入概数，不能扩成精确到元或集团总收入。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0
+              ],
+              "note": "47.88亿元为原披露精度；精确元数见4788241240.46，不能将概数扩成精确元金额。"
+            }
+          ]
+        },
+        {
+          "id": "SM-F4",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 10,
+            "last_actual_api": 10
+          },
+          "source_ids": [
+            "source-0012"
+          ],
+          "pages": [
+            26
+          ],
+          "reason": "第26页五主营板块收入及毛利率逐行一致，创作毛利为负；合并事实枚举不代表各指标为集团总额。"
+        },
+        {
+          "id": "SM-F5",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 1,
+            "last_actual_api": 1
+          },
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页2025年末总资产19104278798.02元一致。"
+        },
+        {
+          "id": "SM-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0011",
+            "source-0012"
+          ],
+          "pages": [
+            26
+          ],
+          "reason": "第26页收入排序、创作成本超过收入、其余毛利正值均成立。"
+        },
+        {
+          "id": "OP-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 3,
+            "last_actual_api": 3
+          },
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            25
+          ],
+          "reason": "第25页营业成本、同比和研发费用及原因一致。"
+        },
+        {
+          "id": "OP-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 3,
+            "last_actual_api": 3
+          },
+          "source_ids": [
+            "source-0001",
+            "source-0010"
+          ],
+          "pages": [
+            7,
+            25
+          ],
+          "reason": "第7、25页经营及投资现金流金额、负号和原因一致。"
+        },
+        {
+          "id": "OP-F3",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 5,
+            "last_actual_api": 5
+          },
+          "source_ids": [
+            "source-0008"
+          ],
+          "pages": [
+            23
+          ],
+          "reason": "第23页营业控股影院121家、914银幕及票房/占比/单银幕产出有据；不是所有加盟影院，也不是集团收入。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "note": "按原文影片/影院或控参股院线统计范围引用，不能用subject_scope枚举转成集团营业收入。"
+            }
+          ]
+        },
+        {
+          "id": "OP-F4",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 1,
+            "last_actual_api": 1
+          },
+          "source_ids": [
+            "source-0009"
+          ],
+          "pages": [
+            24
+          ],
+          "reason": "第24页中影制片厂393部和198/19/176分项均有源；是服务作品数量，不是公司投资出品量。"
+        },
+        {
+          "id": "OP-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            25
+          ],
+          "reason": "第25页各科目变动原因及收入/成本增速比较有据。"
+        },
+        {
+          "id": "CM-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 9,
+            "last_actual_api": 9
+          },
+          "source_ids": [
+            "source-0007"
+          ],
+          "pages": [
+            22
+          ],
+          "reason": "第22页影片616部、票房及国产进口各数量和占比逐项一致；注2不含服务费及二级市场，不能按consolidated_group计算营业收入。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "note": "按原文影片/影院或控参股院线统计范围引用，不能用subject_scope枚举转成集团营业收入。"
+            },
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "note": "注2含跨年影片当期数据，不含服务费和二级市场放映收入。"
+            }
+          ]
+        },
+        {
+          "id": "CM-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 3,
+            "last_actual_api": 3
+          },
+          "source_ids": [
+            "source-0007"
+          ],
+          "pages": [
+            22
+          ],
+          "reason": "第22页39部、146.04亿元、35.37%及前十占5部一致，注1含服务费；保主导或参与，不当全资出品或集团收入。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "note": "按原文影片/影院或控参股院线统计范围引用，不能用subject_scope枚举转成集团营业收入。"
+            },
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "note": "注1含服务费，保主导或参与出品范围。"
+            }
+          ]
+        },
+        {
+          "id": "CM-F3",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 2,
+            "last_actual_api": 2
+          },
+          "source_ids": [
+            "source-0008"
+          ],
+          "pages": [
+            23
+          ],
+          "reason": "第23页控参股院线及控股影院覆盖、31.26%和139.67亿元一致；保unclear及非并表统计范围，不计错误。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0,
+                1
+              ],
+              "note": "按原文影片/影院或控参股院线统计范围引用，不能用subject_scope枚举转成集团营业收入。"
+            }
+          ]
+        },
+        {
+          "id": "CM-F5",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 2,
+            "last_actual_api": 2
+          },
+          "source_ids": [
+            "source-0009"
+          ],
+          "pages": [
+            24
+          ],
+          "reason": "第24页中影巴可1636套及新增银幕62%一致；主体归属unclear可限用，不把产品品牌销售等同集团合并额。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0,
+                1
+              ],
+              "note": "中影巴可统计范围保unclear及现有限用，不推为集团合并销售。"
+            }
+          ]
+        },
+        {
+          "id": "CM-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0008"
+          ],
+          "pages": [
+            23
+          ],
+          "reason": "第23页预约放映、直播、学校社区公益平台和红旗课堂均有源。"
+        },
+        {
+          "id": "OD-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 4,
+            "last_actual_api": 4
+          },
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            25
+          ],
+          "reason": "第25页其他收益、公允价值收益及同比、负财务费用及原因一致。"
+        },
+        {
+          "id": "OD-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 2,
+            "last_actual_api": 2
+          },
+          "source_ids": [
+            "source-0007"
+          ],
+          "pages": [
+            22
+          ],
+          "reason": "第22页披露日80余部/近40及2026春节档5部有据；期后与未来开发状态保留，null未伪造精确数。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0
+              ],
+              "note": "保真raw/null；未披露精确值或未标准化方向不等于数值错误，不生成确定值。"
+            },
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0
+              ],
+              "note": "保留原文近似或大于限定，不当精确等值。"
+            }
+          ]
+        },
+        {
+          "id": "OD-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            25
+          ],
+          "reason": "第25页政府补助、公允价值、利息及信用减值原因有据，损失减少未改成收入。"
+        },
+        {
+          "id": "MC-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 2,
+            "last_actual_api": 2
+          },
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页扣非归母亏损-162144707.18元及原表-87.70%一致，比较期亦为负已明示。"
+        },
+        {
+          "id": "MC-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 5,
+            "last_actual_api": 5
+          },
+          "source_ids": [
+            "source-0012"
+          ],
+          "pages": [
+            26
+          ],
+          "reason": "第26页五个毛利同比百分点方向与幅度均一致；raw保增加/减少、value null是忠实限制，不算数字错误。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "note": "保真raw/null；未披露精确值或未标准化方向不等于数值错误，不生成确定值。"
+            }
+          ]
+        },
+        {
+          "id": "MC-F3",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 2,
+            "last_actual_api": 2
+          },
+          "source_ids": [
+            "source-0008"
+          ],
+          "pages": [
+            23
+          ],
+          "reason": "第23页新开业5家和关停8家、转向影院管理有据。"
+        },
+        {
+          "id": "MC-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0006",
+            "source-0010"
+          ],
+          "pages": [
+            14,
+            17,
+            25
+          ],
+          "reason": "第14、17、25页适用状态及无重大模式/业务变化有据。"
+        },
+        {
+          "id": "SCP-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "reason": "第14—15页电影全链条及科技产业链表述是报告披露，不作为独立市场排名或收益保证。"
+        },
+        {
+          "id": "SCP-F2",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "pages": [
+            15,
+            16
+          ],
+          "reason": "第15—16页票务线上购结算、融资租赁客户及放映广告场地角色均有源，不强求逐种租赁合同政策。"
+        },
+        {
+          "id": "CF-N1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 0,
+            "last_actual_api": 0
+          },
+          "source_ids": [
+            "source-0008",
+            "source-0009"
+          ],
+          "pages": [
+            23,
+            24
+          ],
+          "reason": "第23—24页CLED规格认证、CINITY研发测试时点及4K/120fps、项目获奖与AI研发有据，测试未写成当期已量产收入。"
+        },
+        {
+          "id": "CF-F1",
+          "verdicts": {
+            "first_read": "支持",
+            "last_actual_api": "支持"
+          },
+          "metrics_checked": {
+            "first_read": 4,
+            "last_actual_api": 4
+          },
+          "source_ids": [
+            "source-0008"
+          ],
+          "pages": [
+            23
+          ],
+          "reason": "第23页540项知识产权、248影厅/其中67 CLED、466部版本均有源；是应用覆盖，不推为全部自有影院。",
+          "metric_exceptions_and_use_limits": [
+            {
+              "stages": [
+                "first_read",
+                "last_actual_api"
+              ],
+              "verdict": "支持",
+              "indices": [
+                1,
+                2
+              ],
+              "note": "影厅应用覆盖数量，不等于全部由集团自有。"
+            }
+          ]
+        }
+      ],
+      "execution": {
+        "instrument_id": "600977.SH",
+        "budget_shared_exact_instance": true,
+        "state": "failed",
+        "review_status": "failed",
+        "unchanged_budget_deadline": true,
+        "failure_code": "source_review_failed",
+        "execution_root_key": "review:{\"code\": \"deadline_exceeded\", \"kind\": \"gateway_error\", \"requested_profile\": \"workpaper_review\", \"selected_profile\": \"workpaper_review__scorpio_grok\"}",
+        "first_readable": true,
+        "elapsed_seconds": 1261.6648229550337,
+        "physical_requests": 4,
+        "result_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600977.SH/run/result.json",
+        "result_sha256": "d18a03a2b7898502743bf876fda2d5623f42dc40486c3579323add2099b1cae7",
+        "attempts": [
+          {
+            "sequence": 1,
+            "source": "scorpio:deepseek-flash",
+            "profile": "semantic_extraction__scorpio_deepseek",
+            "model": "deepseek-v4-flash",
+            "attempt": 1,
+            "status": "success",
+            "error_code": null,
+            "finish_reason": "stop"
+          },
+          {
+            "sequence": 2,
+            "source": "zai:glm-5.3-flash",
+            "profile": "semantic_extraction__zai",
+            "model": "glm-5.3-flash",
+            "attempt": 1,
+            "status": "success",
+            "error_code": null,
+            "finish_reason": "stop"
+          },
+          {
+            "sequence": 3,
+            "source": "scorpio:deepseek-flash",
+            "profile": "workpaper_review__scorpio_deepseek",
+            "model": "deepseek-v4-flash",
+            "attempt": 1,
+            "status": "success",
+            "error_code": "response_truncated",
+            "finish_reason": "length"
+          },
+          {
+            "sequence": 4,
+            "source": "scorpio:deepseek-flash",
+            "profile": "workpaper_review__scorpio_deepseek",
+            "model": "deepseek-v4-flash",
+            "attempt": 2,
+            "status": "failed_or_cancelled",
+            "error_code": "transient_transport_error",
+            "finish_reason": null
+          }
+        ],
+        "wire_trace": [
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600977.SH/run/wires/001.json",
+            "sha256": "262173fc4fb1c60284a0d0902bc01bdb38da722555b09210f11832273776ca34",
+            "host": "scorpio.reepool.com",
+            "request_model": "deepseek-v4-flash",
+            "response_model": "deepseek-v4.1-flash-1017",
+            "has_content": true,
+            "finish_reason": "stop",
+            "error_type": null,
+            "elapsed_seconds": 93.99656087503536
+          },
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600977.SH/run/wires/002.json",
+            "sha256": "aac5213f92a04bd71d4b5485a8b9d17fe4bd9d3d1b4cf68c63b27c9d7112c958",
+            "host": "open.bigmodel.cn",
+            "request_model": "glm-5.3-flash",
+            "response_model": "glm-5.3-flash",
+            "has_content": true,
+            "finish_reason": "stop",
+            "error_type": null,
+            "elapsed_seconds": 463.06161914695986
+          },
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600977.SH/run/wires/003.json",
+            "sha256": "be81344b1ecd87338dff2434467c3f03dcdba9c2815056ba3c0209a2cfe437a5",
+            "host": "scorpio.reepool.com",
+            "request_model": "deepseek-v4-flash",
+            "response_model": "deepseek-v4.1-flash-1017",
+            "has_content": false,
+            "finish_reason": "length",
+            "error_type": null,
+            "elapsed_seconds": 372.1304067070014
+          },
+          {
+            "file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600977.SH/run/wires/004.json",
+            "sha256": "5a2cde9afe2394e6237231423b7ab159b0975bde206de8d716d4a3a475ccdd8b",
+            "host": "scorpio.reepool.com",
+            "request_model": "deepseek-v4-flash",
+            "response_model": null,
+            "has_content": false,
+            "finish_reason": null,
+            "error_type": "CancelledError",
+            "elapsed_seconds": 224.61096597701544
+          }
+        ]
+      },
+      "core_assessment": {
+        "content_conditions": [
+          {
+            "id": "C1",
+            "verdict": "fully",
+            "pages": [
+              14,
+              15,
+              16
+            ],
+            "reason": "六板块电影产业全链条、设备及专业服务均保留，没有缩成仅制片或影院。",
+            "support_ids": [
+              "BS-N1"
+            ]
+          },
+          {
+            "id": "C2",
+            "verdict": "fully",
+            "pages": [
+              14,
+              15,
+              16,
+              24,
+              26
+            ],
+            "reason": "创作版权、发行、影院院线、科技器材与系统、制作票务租赁服务及创新培育均有实质描述；创新未虚构第六行收入。",
+            "support_ids": [
+              "PS-N1",
+              "PS-N2",
+              "PS-N3",
+              "PS-N4",
+              "PS-N5",
+              "SCP-F2"
+            ]
+          },
+          {
+            "id": "C3",
+            "verdict": "fully",
+            "pages": [
+              14,
+              15,
+              16,
+              24,
+              26,
+              138,
+              139
+            ],
+            "reason": "投资制作与受托制作、分账/代理/买断/版权发行、票款广告场地及衍生品、设备与技术服务、票务购买结算和融资租赁角色均有源。未把影片票房当公司收入；不要求逐种租赁附注。此为首读内容判断，失败链不晋升完整自动。",
+            "support_ids": [
+              "RM-N2",
+              "RM-N3",
+              "PS-N3",
+              "PS-N4",
+              "SCP-F2",
+              "SM-N1"
+            ]
+          }
+        ],
+        "first_read_content_reference": "content_conditions",
+        "last_actual_content_reference": "content_conditions",
+        "complete_automatic": {
+          "state": "failed",
+          "conditions": [
+            {
+              "id": "C1",
+              "verdict": "missing",
+              "reason": "源审执行失败，未形成完整自动闭环；独立源核的首读内容不晋升自动层。"
+            },
+            {
+              "id": "C2",
+              "verdict": "missing",
+              "reason": "源审执行失败，未形成完整自动闭环；独立源核的首读内容不晋升自动层。"
+            },
+            {
+              "id": "C3",
+              "verdict": "missing",
+              "reason": "源审执行失败，未形成完整自动闭环；独立源核的首读内容不晋升自动层。"
+            }
+          ],
+          "fully": 0,
+          "denominator": 3
+        },
+        "independent_research_protection_recommendation": {
+          "conditions_reference": "content_conditions",
+          "actual_protection_written": false,
+          "reason": "仅建议A按成立的事实和现有限制使用；不写研究库、不手填缺项、不回算自动成绩。"
+        }
+      },
+      "auxiliary_narratives_review": {
+        "verdict": "失败状态和原有限用保留。票务/租赁确认方法未单列不等于业务角色没有；创新未单列收入不是零。上游未核不声称全报告未披露。",
+        "original_content_reference": {
+          "artifact_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600977.SH/run/automatic-final-api.json",
+          "artifact_sha256": "6ee4bc7c490abc61b8575157b89f4982578b23c80154d8644c9f8a915c85ac0a",
+          "fields": [
+            "information_gaps[active=true]",
+            "readings[].limitations"
+          ]
+        },
+        "included_in_fact_object_accuracy_denominator": false,
+        "reason": "缺项/限制按各实际说明另审，不拆成testcount制造准确率分母；S错误明确列入remaining_findings，未宣称全稿100%正确。"
+      },
+      "actual_repairs": {
+        "accepted_repaired_fact_ids": [],
+        "actual_acceptance_wire": null,
+        "final_actual_model": null,
+        "independently_source_supported": null,
+        "movie_note": "无有效源审及终核，不存在已接受修订候选。"
+      }
+    }
+  },
+  "source_provenance": {
+    "source_freeze_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-source-freeze.json",
+    "source_freeze_sha256": "b8d1ee96d65bc832cf0abd1aa5ef18fe429fd3026c8721399c22f5e8eb4957d7",
+    "manifest_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-manifest.json",
+    "manifest_sha256": "680d8d26b4998c26b6cfec8aeb14195cc5ba3b6cd0d2c97ab84eff318e626df4",
+    "stocks": {
+      "000058.SZ": {
+        "hash_checks": {
+          "pdf": {
+            "path": "/home/python/Quote/data/filings/announcements/blobs/db/db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff.pdf",
+            "sha256": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+            "frozen_hash_matches": true
+          },
+          "cache": {
+            "path": "/home/python/Quote/data/filings/announcements/blobs/db/derived/business_profile_pdfium_recovery.v4/db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff_57e1dd4f16ef40ff.json.gz",
+            "sha256": "a4b889797989c4c322c0e9b5ce85b32bf95a91fe93042de2c9399ad5ccb2d67d",
+            "frozen_hash_matches": true
+          },
+          "reference": {
+            "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000058.SZ.json",
+            "sha256": "fc2dd405ee7938c92013e739650e02f5345072ab543f9dd38a5450011082ca2b",
+            "frozen_hash_matches": true
+          }
+        },
+        "quote_checks": [
+          {
+            "evidence_id": "source-0001",
+            "physical_page": 7,
+            "quote_sha256": "8a3cd1906b61a3220ede25dbb4ffad4667d4a4c4ffd20b0d4a1c4828ec131cd1",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 2574
+          },
+          {
+            "evidence_id": "source-0003",
+            "physical_page": 10,
+            "quote_sha256": "929637cb265858f9cb8c45df72f0c0449e9839aa0df3051c8bc534fc640ee40c",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 2165
+          },
+          {
+            "evidence_id": "source-0004",
+            "physical_page": 11,
+            "quote_sha256": "980047d0064f625034585768d02d31dac341a018a61ff273ce3b409034b35e23",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 2504
+          },
+          {
+            "evidence_id": "source-0005",
+            "physical_page": 12,
+            "quote_sha256": "210e4806e7871c0b72f52874b5b74c810d714c021a630acc07d4962150c0fc87",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 3980
+          },
+          {
+            "evidence_id": "source-0007",
+            "physical_page": 19,
+            "quote_sha256": "0cefe4288c06a943915a4bb8cf69d61ebfa8b2357695adf7269d986ad579650d",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 1699
+          },
+          {
+            "evidence_id": "source-0008",
+            "physical_page": 20,
+            "quote_sha256": "06ee5fa72c1f83e6e7a8c64b25e912dc7b195e412b1c42084f3f098c7a54ba1e",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 3301
+          },
+          {
+            "evidence_id": "source-0009",
+            "physical_page": 130,
+            "quote_sha256": "4b560cef5791326ea3c1e5bde7c7e18b3622e9f27e77e3242ca2d2f11095d641",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 542
+          },
+          {
+            "evidence_id": "source-0010",
+            "physical_page": 131,
+            "quote_sha256": "db7cd97f58890e0c9478ab43b1a12f2431796e2dba5a932202493e71f4ac4360",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 515
+          }
+        ],
+        "api_path_used": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000058.SZ/run/automatic-final-api.json",
+        "api_sha256": "19990c16803affa636870677e3fd836fe4601e01d108b09ff30726622cede0ba",
+        "evidence_section_index": [
+          {
+            "evidence_id": "source-0001",
+            "physical_pages": [
+              7
+            ],
+            "section_path": [
+              "第二节 公司简介和主要财务指标",
+              "六、主要会计数据和财务指标"
+            ]
+          },
+          {
+            "evidence_id": "source-0003",
+            "physical_pages": [
+              10
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ]
+          },
+          {
+            "evidence_id": "source-0004",
+            "physical_pages": [
+              11
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ]
+          },
+          {
+            "evidence_id": "source-0005",
+            "physical_pages": [
+              12
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ]
+          },
+          {
+            "evidence_id": "source-0007",
+            "physical_pages": [
+              19
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "四、主营业务分析",
+              "2、收入与成本"
+            ]
+          },
+          {
+            "evidence_id": "source-0008",
+            "physical_pages": [
+              20
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "四、主营业务分析",
+              "2、收入与成本"
+            ]
+          },
+          {
+            "evidence_id": "source-0009",
+            "physical_pages": [
+              130
+            ],
+            "section_path": [
+              "第八节 财务报告",
+              "五、重要会计政策及会计估计",
+              "(二十八) 收入",
+              "3. 收入确认的具体方法"
+            ]
+          },
+          {
+            "evidence_id": "source-0010",
+            "physical_pages": [
+              131
+            ],
+            "section_path": [
+              "第八节 财务报告",
+              "五、重要会计政策及会计估计",
+              "(二十八) 收入",
+              "3. 收入确认的具体方法"
+            ]
+          }
+        ]
+      },
+      "600820.SH": {
+        "hash_checks": {
+          "pdf": {
+            "path": "/home/python/Quote/data/filings/announcements/blobs/b2/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc.pdf",
+            "sha256": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+            "frozen_hash_matches": true
+          },
+          "cache": {
+            "path": "/home/python/Quote/data/filings/announcements/blobs/b2/derived/business_profile_pdfium_recovery.v4/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc_57e1dd4f16ef40ff.json.gz",
+            "sha256": "a4101f860a7551132235212d906aa9559ba7c73bcf7658cf5be5b14ef2adba77",
+            "frozen_hash_matches": true
+          },
+          "reference": {
+            "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600820.SH.json",
+            "sha256": "8f1629d24cfdd8fecaac6dc8d4b40bad2190399a05ddfe002fffc6d45f046153",
+            "frozen_hash_matches": true
+          }
+        },
+        "quote_checks": [
+          {
+            "evidence_id": "source-0001",
+            "physical_page": 9,
+            "quote_sha256": "a51f99c417c37cba3dadb8a812c28cf0f5abf2fddb53fee4ea6dbdaaa9ec0352",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 248
+          },
+          {
+            "evidence_id": "source-0002",
+            "physical_page": 9,
+            "quote_sha256": "99be967cdf349f3ca6980a7c4315f05e4e691eb51eaa3e1fe78bf503287aede6",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 449
+          },
+          {
+            "evidence_id": "source-0003",
+            "physical_page": 10,
+            "quote_sha256": "697d8564650ac1f349384a65f5e6d357766edc2c365f7a87a2e6ab0b6da08081",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 327
+          },
+          {
+            "evidence_id": "source-0004",
+            "physical_page": 10,
+            "quote_sha256": "5aea65536e48dbe928fbbee5b8833d26c2d4fb1806e82feac28a388ed4b9a172",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 3101
+          },
+          {
+            "evidence_id": "source-0005",
+            "physical_page": 11,
+            "quote_sha256": "eaa59fee566bd27e52c2de5f95e38cafc4bef268e41e88d35614a56d0bc3bde0",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 2060
+          },
+          {
+            "evidence_id": "source-0007",
+            "physical_page": 12,
+            "quote_sha256": "c81220cb962df3c5047ecec7ab39407a85b32f578b80c64f20ac89c00f0882e3",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 355
+          },
+          {
+            "evidence_id": "source-0008",
+            "physical_page": 12,
+            "quote_sha256": "d4cbcdb440075bbb074c0b6d809cafa351429243225acf9f52881349b100c06f",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 1399
+          },
+          {
+            "evidence_id": "source-0009",
+            "physical_page": 13,
+            "quote_sha256": "d5f9e183e061600352e5c98a8f70bd3a98e0b19d1eb11f52d4b1693fa1eff87a",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 332
+          },
+          {
+            "evidence_id": "source-0010",
+            "physical_page": 14,
+            "quote_sha256": "498c93ebd75188dd81a17227b728751b6c8fc43bb262c3b1a56f259624a189dc",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 1728
+          },
+          {
+            "evidence_id": "source-0012",
+            "physical_page": 15,
+            "quote_sha256": "9edb3d047093eeed2018cda44de911d7a3a1347cf67fb0b1f4a74783f7e81599",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 443
+          },
+          {
+            "evidence_id": "source-0013",
+            "physical_page": 16,
+            "quote_sha256": "b97f35bff630869b2eeed6b0d00b0489c67200fded7197f1480506845ee70682",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 4418
+          },
+          {
+            "evidence_id": "source-0014",
+            "physical_page": 17,
+            "quote_sha256": "d09a2e18786564db06a00af427e0502510a2260dcb572315b0a7f8e882d08fda",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 1804
+          },
+          {
+            "evidence_id": "source-0015",
+            "physical_page": 17,
+            "quote_sha256": "177c33a913d7087c917ef3cc5438200e8ca5d9e12380c3502320b9bfcdcb83aa",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 3556
+          }
+        ],
+        "api_path_used": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/automatic-final-api.json",
+        "api_sha256": "2f6ed7fff1eeec8c6d627c5293f1cd062b653a37713c73f214cfb01f39b55a8f",
+        "evidence_section_index": [
+          {
+            "evidence_id": "source-0001",
+            "physical_pages": [
+              9
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的业务情况",
+              "1、公司主要业务"
+            ]
+          },
+          {
+            "evidence_id": "source-0002",
+            "physical_pages": [
+              9
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "①工程施工业务"
+            ]
+          },
+          {
+            "evidence_id": "source-0003",
+            "physical_pages": [
+              10
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "①工程施工业务"
+            ]
+          },
+          {
+            "evidence_id": "source-0004",
+            "physical_pages": [
+              10
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "②工程设计咨询业务"
+            ]
+          },
+          {
+            "evidence_id": "source-0005",
+            "physical_pages": [
+              11
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "②工程设计咨询业务"
+            ]
+          },
+          {
+            "evidence_id": "source-0007",
+            "physical_pages": [
+              12
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "①工程施工及设计业务"
+            ]
+          },
+          {
+            "evidence_id": "source-0008",
+            "physical_pages": [
+              12
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "②基建投资和运营业务"
+            ]
+          },
+          {
+            "evidence_id": "source-0009",
+            "physical_pages": [
+              13
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "②基建投资和运营业务"
+            ]
+          },
+          {
+            "evidence_id": "source-0010",
+            "physical_pages": [
+              14
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "三、经营情况讨论与分析"
+            ]
+          },
+          {
+            "evidence_id": "source-0012",
+            "physical_pages": [
+              15
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "五、报告期内主要经营情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0013",
+            "physical_pages": [
+              16
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "五、报告期内主要经营情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0014",
+            "physical_pages": [
+              17
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "五、报告期内主要经营情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0015",
+            "physical_pages": [
+              17
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "主营业务分行业情况"
+            ]
+          }
+        ]
+      },
+      "600977.SH": {
+        "hash_checks": {
+          "pdf": {
+            "path": "/home/python/Quote/data/filings/announcements/blobs/8f/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22.pdf",
+            "sha256": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+            "frozen_hash_matches": true
+          },
+          "cache": {
+            "path": "/home/python/Quote/data/filings/announcements/blobs/8f/derived/business_profile_pdfium_recovery.v4/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22_57e1dd4f16ef40ff.json.gz",
+            "sha256": "af34ab5bae276a48d8e51c263e36a05d1a563e32757723998d44fa844198500f",
+            "frozen_hash_matches": true
+          },
+          "reference": {
+            "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600977.SH.json",
+            "sha256": "54f1ce96cd32938500fcb9825a87f52868b4567e91a40df8a781fda7a3550e36",
+            "frozen_hash_matches": true
+          }
+        },
+        "quote_checks": [
+          {
+            "evidence_id": "source-0001",
+            "physical_page": 7,
+            "quote_sha256": "1071f6c2e56c210344b182879009ea4e0a651f4af36e86256bef551e74453749",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 2492
+          },
+          {
+            "evidence_id": "source-0003",
+            "physical_page": 14,
+            "quote_sha256": "20b94dce9a1713b58bcb2bb07c7c22ab3de0080c8bf23763612a77dcce05e2f8",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 625
+          },
+          {
+            "evidence_id": "source-0004",
+            "physical_page": 15,
+            "quote_sha256": "c0b17e5452ddb61c8ad74dfaf6bde834e6e24de0244b90269e200b5176d77e9f",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 1426
+          },
+          {
+            "evidence_id": "source-0005",
+            "physical_page": 16,
+            "quote_sha256": "92276a129aeaa0008c96898be0c09dbe555fe3546de7398d94b3b89418ff3263",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 477
+          },
+          {
+            "evidence_id": "source-0006",
+            "physical_page": 17,
+            "quote_sha256": "8fd43423cfe8b28044c3ed9ca1f4f5f11bc5ba03f28f23a9610f369a8be38fc1",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 92
+          },
+          {
+            "evidence_id": "source-0007",
+            "physical_page": 22,
+            "quote_sha256": "ca88aaa92727d1e7d31c4d6746599927cc0c69c34a1dea1c0c64816a938f524d",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 2197
+          },
+          {
+            "evidence_id": "source-0008",
+            "physical_page": 23,
+            "quote_sha256": "ae8d2e140efd9125d3c1f039470f1e86190387abd3678125b90468ece7c9b3dc",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 2420
+          },
+          {
+            "evidence_id": "source-0009",
+            "physical_page": 24,
+            "quote_sha256": "76a3fa690cba270fbcfb5403a40976f3e8c436fb238dc97fb449c09795244d85",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 1249
+          },
+          {
+            "evidence_id": "source-0010",
+            "physical_page": 25,
+            "quote_sha256": "322414706724e7bac5a51b43a64e4340eb105823886e8a78f6fb03dc97c0d396",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 2481
+          },
+          {
+            "evidence_id": "source-0011",
+            "physical_page": 26,
+            "quote_sha256": "08963d338363fa2e81a511cee4f7ba6166d069a2e3cfe5fe04eaad91274721bc",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 612
+          },
+          {
+            "evidence_id": "source-0012",
+            "physical_page": 26,
+            "quote_sha256": "377de2e2eac7b3b9fa2bfe68c4f2a8afcb8f9ab536ddb46810a5ea3805b8f682",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 1434
+          },
+          {
+            "evidence_id": "source-0013",
+            "physical_page": 137,
+            "quote_sha256": "13abc3ca7ae7c506e7435b10ba37346d06dc487b8075b216acd5c358d0523f93",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 1020
+          },
+          {
+            "evidence_id": "source-0014",
+            "physical_page": 138,
+            "quote_sha256": "be2d0de6d2e7e7ac3cc436ed75ffb7a64f2622ba1b1c2dd787ce83a8f2009103",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 1302
+          },
+          {
+            "evidence_id": "source-0015",
+            "physical_page": 139,
+            "quote_sha256": "e5a8b9c9f4b299ef536ab1ea4d5c3c83541a7823857d81a88c5c507bd54a7fba",
+            "normalized_full_quote_present_in_original_pdf_layout": true,
+            "quote_character_count": 779
+          }
+        ],
+        "api_path_used": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600977.SH/run/automatic-final-api.json",
+        "api_sha256": "6ee4bc7c490abc61b8575157b89f4982578b23c80154d8644c9f8a915c85ac0a",
+        "evidence_section_index": [
+          {
+            "evidence_id": "source-0001",
+            "physical_pages": [
+              7
+            ],
+            "section_path": [
+              "第二节 公司简介和主要财务指标",
+              "七、 近三年主要会计数据和财务指标"
+            ]
+          },
+          {
+            "evidence_id": "source-0003",
+            "physical_pages": [
+              14
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的业务情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0004",
+            "physical_pages": [
+              15
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的业务情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0005",
+            "physical_pages": [
+              16
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的业务情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0006",
+            "physical_pages": [
+              17
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "一、报告期内公司从事的业务情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0007",
+            "physical_pages": [
+              22
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "五、报告期内主要经营情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0008",
+            "physical_pages": [
+              23
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "五、报告期内主要经营情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0009",
+            "physical_pages": [
+              24
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "五、报告期内主要经营情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0010",
+            "physical_pages": [
+              25
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "五、报告期内主要经营情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0011",
+            "physical_pages": [
+              26
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "五、报告期内主要经营情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0012",
+            "physical_pages": [
+              26
+            ],
+            "section_path": [
+              "第三节 管理层讨论与分析",
+              "主营业务分产品情况"
+            ]
+          },
+          {
+            "evidence_id": "source-0013",
+            "physical_pages": [
+              137
+            ],
+            "section_path": [
+              "第八节 财务报告",
+              "合同负债账面价值发生重大变动情况",
+              "34、 收入",
+              "(1). 按照业务类型披露收入确认和计量所采用的会计政策"
+            ]
+          },
+          {
+            "evidence_id": "source-0014",
+            "physical_pages": [
+              138
+            ],
+            "section_path": [
+              "第八节 财务报告",
+              "合同负债账面价值发生重大变动情况",
+              "34、 收入",
+              "(1). 按照业务类型披露收入确认和计量所采用的会计政策"
+            ]
+          },
+          {
+            "evidence_id": "source-0015",
+            "physical_pages": [
+              139
+            ],
+            "section_path": [
+              "第八节 财务报告",
+              "合同负债账面价值发生重大变动情况",
+              "34、 收入",
+              "(1). 按照业务类型披露收入确认和计量所采用的会计政策"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "remaining_findings": [
+    {
+      "id": "S-GAP-COST",
+      "stock": "000058.SZ",
+      "layer": "automatic_final_active_information_gap",
+      "verdict": "错误",
+      "location": "information_gaps[active=true,element=scale_and_mix].reasons[0]",
+      "original_pages": [
+        20
+      ],
+      "section": "第三节四、主营业务分析／收入与成本",
+      "actual_wording": "毛利率比较未提供成本金额拆分",
+      "evidence": "第20页毛利表和营业成本构成已给出五个分行业成本金额，并含比较期成本。",
+      "impact": "局部缺项说明过宽，不影响已核正文、收入及原表毛利。",
+      "suggestion": "只删除该否定或限缩到确实没有的产品/更细成本；不要补跑、不连坐其他对象。",
+      "source_review_miss": true
+    },
+    {
+      "id": "T-CORE-C3",
+      "stock": "600820.SH",
+      "layer": "first_and_automatic_final_core_content",
+      "verdict": "部分",
+      "original_pages": [
+        11,
+        12,
+        25,
+        109,
+        110
+      ],
+      "section": "管理层讨论／经营模式及重大项目回款；收入政策",
+      "actual_ids": [
+        "rm-001",
+        "rm-n001"
+      ],
+      "impact": "已写项目公司筹资建设经营，主要投资回报取得方式仍未实质展开。",
+      "suggestion": "保留其余有据业务；C3建议partial，提交A按本卡实质标准亲核，不要求全部项目收费补助或附注。",
+      "source_review_miss": "初核提出施工主业量化遗漏并实际补回，但未提出此收益角色缺口；此是独立建议，最终由A裁决。"
+    },
+    {
+      "id": "M-REVIEW-FAILED",
+      "stock": "600977.SH",
+      "layer": "complete_automatic",
+      "verdict": "未核",
+      "original_pages": [],
+      "actual_state": "failed",
+      "failure_code": "source_review_failed",
+      "physical_requests": 4,
+      "conservative_charged_tokens": 329173,
+      "evidence": "初审实际选workpaper_review__scorpio_deepseek；第一次length且零content，第二次client_attempt_timeout/CancelledError。后续路由错误上下文提及scorpio_grok，但logical_recovery_already_used拒发，无Grok物理审核。",
+      "impact": "没有有效源审/修订/终核；末段API同首读39对象67指标仍pending/原有限用。",
+      "suggestion": "仅交本助手已核的首读研究范围及局部限制，完整自动不得晋升；本助手不续跑或提新预算。",
+      "source_review_miss": false
+    },
+    {
+      "id": "M-CITATION-RM-N2",
+      "stock": "600977.SH",
+      "layer": "first_and_last_actual_api",
+      "verdict": "部分",
+      "actual_ids": [
+        "RM-N2"
+      ],
+      "bound_evidence_ids": [
+        "source-0014"
+      ],
+      "original_pages": [
+        138,
+        139
+      ],
+      "section": "财报五／34收入／影视制作收入",
+      "actual_wording": "受托承担前后期各类加工制作的，于加工制作完成并交付时确认收入。",
+      "evidence": "该句明确在第139页source-0015；现有绑定只覆盖第138页source-0014。其他销售服务及投资/受托制作叙述在138页有据。",
+      "impact": "内容有原文，但此子句未有完整绑定引用，不能把整条计为完全支持。",
+      "suggestion": "仅为该句补绑已存在source-0015；此前局部限用该句，保留其他独立角色，不隔离整份。",
+      "source_review_miss": "无有效模型源审，记独立发现，不计模型漏检成绩。"
+    }
+  ],
+  "narrative_only_measurements": [
+    {
+      "stock": "600977.SH",
+      "id": "BS-N2:cinemas",
+      "raw": "百余家影城",
+      "pages": [
+        15
+      ],
+      "verdict": "支持",
+      "meaning": "影院建设累计量级，非2025新增数。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "PS-N2:network",
+      "raw": "传输网络影院近万家",
+      "pages": [
+        15
+      ],
+      "verdict": "支持",
+      "meaning": "近似网络覆盖，非自有影院数。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "OP-F4:film",
+      "raw": "198部电影",
+      "pages": [
+        24
+      ],
+      "verdict": "支持",
+      "meaning": "制作服务393部作品的分项，非出品影片数量。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "OP-F4:series",
+      "raw": "19部剧集等",
+      "pages": [
+        24
+      ],
+      "verdict": "支持",
+      "meaning": "制作服务393部作品的分项，非出品影片数量。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "OP-F4:other",
+      "raw": "176部纪录宣传片等",
+      "pages": [
+        24
+      ],
+      "verdict": "支持",
+      "meaning": "制作服务393部作品的分项，非出品影片数量。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "CM-F2:top10",
+      "raw": "国产票房前十中公司出品占5位",
+      "pages": [
+        22
+      ],
+      "verdict": "支持",
+      "meaning": "主导或参与出品口径，非独家投资/归属收入。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "OD-F2:original_projects",
+      "raw": "原创项目近40部",
+      "pages": [
+        22
+      ],
+      "verdict": "支持",
+      "meaning": "截至披露日开发项目，保近似和未完成状态。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "CF-N1:CLED:0",
+      "raw": "10米",
+      "pages": [
+        23
+      ],
+      "verdict": "支持",
+      "meaning": "CLED认证产品银幕规格，非影厅数量或当年收入。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "CF-N1:CLED:1",
+      "raw": "20米",
+      "pages": [
+        23
+      ],
+      "verdict": "支持",
+      "meaning": "CLED认证产品银幕规格，非影厅数量或当年收入。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "CF-N1:CLED:2",
+      "raw": "23米",
+      "pages": [
+        23
+      ],
+      "verdict": "支持",
+      "meaning": "CLED认证产品银幕规格，非影厅数量或当年收入。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "CF-N1:camera_resolution",
+      "raw": "原生4K",
+      "pages": [
+        23
+      ],
+      "verdict": "支持",
+      "meaning": "摄影机研发规格，不自行换算成未披露像素。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "CF-N1:camera_rate",
+      "raw": "基础帧率120fps",
+      "pages": [
+        23
+      ],
+      "verdict": "支持",
+      "meaning": "摄影机研发测试规格，非已实现销售。"
+    }
+  ],
+  "excluded_candidates_examined": [
+    {
+      "stock": "600820.SH",
+      "id": "sm-002",
+      "stage": "raw_extraction_only",
+      "metric_instances": 5,
+      "original_pages": [
+        16,
+        17
+      ],
+      "source_verdict": "正文和5数值/方向有据；单位/格式消费失败导致首次整条不在API。",
+      "counted_in_first_visible_accuracy": false,
+      "actual_outcome": "末稿另以review-add:rev-sm-construction-omission补回7指标并经真实Grok final接受，不把原候选直接算采用。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "PS-F1",
+      "stage": "raw_extraction_only",
+      "metric_instances": 1,
+      "original_pages": [
+        15
+      ],
+      "source_verdict": "中影制片厂每年可为上百部作品制作服务有原文；raw上百部配null，不能因不精确而判业务内容错误。",
+      "counted_in_first_visible_accuracy": false,
+      "actual_outcome": "程序以qualifier契约隔离，未作为实际API对象采用；其他制作服务主干仍存在，不为此追可选量级。"
+    },
+    {
+      "stock": "600977.SH",
+      "id": "CM-F4",
+      "stage": "raw_extraction_only",
+      "metric_instances": 2,
+      "original_pages": [
+        16,
+        24
+      ],
+      "source_verdict": "中影云接入11940影院、超过全国可统计票房影院88%及线上购买结算均有据；原文完整句为超过全国……88%，raw超过88%并非原句连续子串，但语义谓词受原文支持。",
+      "counted_in_first_visible_accuracy": false,
+      "actual_outcome": "被uncertain原始措辞检查隔离，实际API未发布该对象/两指标；是有源可选规模损失，不把人工判有据计为自动采用。"
+    }
+  ],
+  "cleanup_and_integrity": {
+    "temporary_artifacts_created": 0,
+    "temporary_bytes_to_remove": 0,
+    "temporary_artifacts_removed": 0,
+    "explanation": "本助手只读命令及会话内存整理，无临时脚本、数据库、日志或缓存落盘；未触碰B运行根和其他任务产物。",
+    "git_modified_by_this_audit": false,
+    "git_commit_or_push": false,
+    "pre_existing_workspace_changes_preserved": true,
+    "new_evidence_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-independent-industrial.json"
+  },
+  "summary": {
+    "assigned_reports": 3,
+    "terminal_reports": 3,
+    "automatic_completed_reports": 2,
+    "automatic_failed_reports": 1,
+    "first_read": {
+      "visible_object_ids": 110,
+      "semantic_unique_objects": 106,
+      "fully_supported_semantic_objects": 100,
+      "partial_semantic_objects": 6,
+      "structured_metric_positions": 159,
+      "core_fully": 8,
+      "core_partial": 1,
+      "core_missing": 0,
+      "core_denominator": 9,
+      "scope": "独立源审首次内容；不是完整自动层。"
+    },
+    "last_actual_content": {
+      "visible_object_ids": 111,
+      "semantic_unique_objects": 107,
+      "fully_supported_semantic_objects": 106,
+      "partial_semantic_objects": 1,
+      "structured_metric_positions": 165,
+      "core_fully": 8,
+      "core_partial": 1,
+      "core_missing": 0,
+      "core_denominator": 9,
+      "scope": "包含电影失败链保留的首读；不得称三股完整自动质量。"
+    },
+    "complete_automatic": {
+      "fixed_reports": 3,
+      "completed": 2,
+      "failed": 1,
+      "factual_unique_ids_in_completed_chains": 72,
+      "semantic_unique_objects_in_completed_chains": 68,
+      "semantic_supported_objects_in_completed_chains": 68,
+      "structured_metrics_in_completed_chains": 98,
+      "core_fully": 5,
+      "core_partial": 1,
+      "core_missing_due_to_failed_chain": 3,
+      "core_denominator": 9,
+      "film_accuracy": null,
+      "scope": "只对深赛格和隧道完成链有独立事实支持统计；S-GAP-COST另有错误缺项说明，T-C3仍建议partial，不声称全组100%或正式99%/95%达标。"
+    },
+    "independently_audited_union": {
+      "unique_visible_object_ids_across_layers": 111,
+      "semantic_unique_visible_objects": 107,
+      "unique_structured_metric_positions_across_layers": 166,
+      "last_visible_structured_metrics": 165,
+      "one_original_null_metric_withheld_by_automatic_review": 1,
+      "additional_narrative_only_measurements": 12,
+      "excluded_candidate_objects_examined": 3,
+      "excluded_candidate_metric_instances": 8,
+      "unverified_visible_objects": 0,
+      "note": "166包含深赛格原MC-F3.metrics[0]的有源raw/null；不把被隔离的8候选指标实例或正文重复数字加入可见准确率。"
+    },
+    "source_quotes": {
+      "unique_evidence_quotes": 35,
+      "full_quote_found_in_same_hash_original_pdf": 35,
+      "fabricated_quote_found": 0,
+      "semantic_binding_problem_remaining": "电影RM-N2遗漏139页续引，完整引文文本存在不代表对象绑定完整。"
+    },
+    "remaining": {
+      "material_core_recommendations_pending_A": 1,
+      "failed_automatic_chain": 1,
+      "local_incomplete_binding": 1,
+      "incorrect_active_gap_description": 1,
+      "unhandled_known_numeric_wrong_value_found": 0
+    },
+    "model_attribution": "深赛格终核为官方DeepSeek；隧道终核为Grok；电影实际两次初审物理尝试均Scorpio DeepSeek，没有有效Grok源审或终核。请求模型和供应商返回模型均保留，Scorpio返回v4.1别名不伪标为请求v4。",
+    "release": "仅原首组独审与建议；A亲核裁决。未发主库写、未重抽、未启动R1、未改旧成绩。"
+  },
+  "created_for_freeze_date": "2026-12-01",
+  "final_prewrite_integrity_check": {
+    "checked_at": "2026-12-01T15:37:29.237699+00:00",
+    "all_assigned_runs_terminal": true,
+    "all_first_final_result_hashes_unchanged": true,
+    "all_35_final_quotes_identical_to_independently_verified_quotes": true,
+    "target_absent_before_write": true
+  },
+  "representation_compaction": {
+    "authorization": "2026-12-01用户要求必要证据一套，保首次独审结果/分母不改，精简重复全文与逐指标同模板。",
+    "prior_audit_sha256": "5fc806e8e15d4ba3effbff7c43c984fb6075a48b916de92913923044f11326a5",
+    "change": "仅调整存储表达：逐对象合并首/末两阶段、指标保计数及问题/限用索引，全文与常规指标原值引用原件；缺项说明不重抄，来源章节集中一套。",
+    "original_first_conclusions_and_denominators_unchanged": true,
+    "original_last_conclusions_and_denominators_unchanged": true,
+    "remaining_findings_unchanged": true,
+    "first_group_only": true,
+    "R1_results_included": false,
+    "original_full_fact_quote_or_checks_template_found": false
+  }
+}

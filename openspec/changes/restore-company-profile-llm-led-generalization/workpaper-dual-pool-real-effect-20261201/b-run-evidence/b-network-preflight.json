@@ -1,0 +1,20 @@
+{
+  "observations": [
+    {
+      "host": "api.deepseek.com",
+      "dns_answers": 2,
+      "tls": "TLSv1.3"
+    },
+    {
+      "host": "open.bigmodel.cn",
+      "dns_answers": 2,
+      "tls": "TLSv1.3"
+    },
+    {
+      "host": "scorpio.reepool.com",
+      "dns_answers": 1,
+      "tls": "TLSv1.3"
+    }
+  ],
+  "supplier_sends": 0
+}

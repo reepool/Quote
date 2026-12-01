@@ -1,0 +1,489 @@
+{
+  "task": "6.GL.R1",
+  "authorized": false,
+  "fixed_denominator": 4,
+  "original_fixed_denominator": 6,
+  "sources": [
+    {
+      "instrument_id": "601688.SH",
+      "name": "华泰证券",
+      "exchange": "SSE",
+      "group": "financial",
+      "asset_id": "asset_4683ae38e9481bcf96f77a42dafab593",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225050753",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "content_hash": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf",
+      "pdf_sha256": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "title": "华泰证券股份有限公司2025年年度报告",
+      "variant": "original",
+      "group_position": 1,
+      "page_count": 384,
+      "resolved_asset_id": "asset_4683ae38e9481bcf96f77a42dafab593",
+      "cache_path": "/home/python/Quote/data/filings/announcements/blobs/21/derived/business_profile_pdfium_recovery.v4/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34_57e1dd4f16ef40ff.json.gz",
+      "cache_sha256": "d83a8fc580a6025847bba432d9e3217dda1c14c388446c920a7fb1e7b6d5af88",
+      "cache_preparation": "existing_verified",
+      "cumulative": {
+        "original_ledger": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/601688.SH/run/budget.json",
+        "original_ledger_sha256": "9ecc6bb8bf8c83dc18ed890f166ecda85b21d9eff30476728009a622579189fa",
+        "first_physical": 2,
+        "first_tokens": 278091,
+        "first_recoveries": 1,
+        "first_known_priced_cny": "0",
+        "remaining_physical": 8,
+        "remaining_tokens": 721909,
+        "remaining_recoveries": 2,
+        "original_started_marker": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/601688.SH/run/started.json",
+          "sha256": "e14e0e38d6ee8a1ea032796b661c43990f84aae1fb00d458b2e50de9c63c60f3",
+          "mtime_ns": 1796137418711353196,
+          "ctime_ns": 1796137418711353196,
+          "payload_started_epoch": null
+        },
+        "absolute_deadline_epoch": 1796143422.5545378,
+        "deadline_basis": "conservative earlier original group epoch+6000; A must explicitly freeze this bound",
+        "group_absolute_deadline_epoch": 1796150022.5545378
+      },
+      "r1_mode": "source_and_downstream",
+      "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-plans/601688.SH.json",
+      "plan_sha256": "ec5d53237139a15aeb4ca7440a2d0e51c46551b4487d6297b3b99860b5dd6a1b"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "name": "国海证券",
+      "exchange": "SZSE",
+      "group": "financial",
+      "asset_id": "asset_0b80e676aff448e49e47cc497e986e46",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225045328",
+      "published_at": "2026-03-27T16:00:00+00:00",
+      "content_hash": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf",
+      "pdf_sha256": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "title": "2025年年度报告",
+      "variant": "original",
+      "group_position": 1,
+      "page_count": 317,
+      "resolved_asset_id": "asset_0b80e676aff448e49e47cc497e986e46",
+      "cache_path": "/home/python/Quote/data/filings/announcements/blobs/35/derived/business_profile_pdfium_recovery.v4/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a_57e1dd4f16ef40ff.json.gz",
+      "cache_sha256": "6b35530e38e81d5cb2873f3ffcccb9c84b95aae8fee258f229c2c075cf207efe",
+      "cache_preparation": "existing_verified",
+      "cumulative": {
+        "original_ledger": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000750.SZ/run/budget.json",
+        "original_ledger_sha256": "76427dc19a1213500e4a0c0327da41ba48c45d2c95006b460a1c78f22e9574ec",
+        "first_physical": 5,
+        "first_tokens": 198782,
+        "first_recoveries": 0,
+        "first_known_priced_cny": "0",
+        "remaining_physical": 5,
+        "remaining_tokens": 801218,
+        "remaining_recoveries": 3,
+        "original_started_marker": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/000750.SZ/run/started.json",
+          "sha256": "8e1a1154161ba527331d16692e5ead7e94d4f8aea3570ca21b90c715e9117d26",
+          "mtime_ns": 1796137418739353783,
+          "ctime_ns": 1796137418739353783,
+          "payload_started_epoch": null
+        },
+        "absolute_deadline_epoch": 1796143422.5545378,
+        "deadline_basis": "conservative earlier original group epoch+6000; A must explicitly freeze this bound",
+        "group_absolute_deadline_epoch": 1796150022.5545378
+      },
+      "r1_mode": "source_and_downstream",
+      "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-plans/000750.SZ.json",
+      "plan_sha256": "b3767ed86e13f0282960a611366856a09e81f2d87c942e382ab77fb019493ebc"
+    },
+    {
+      "instrument_id": "600820.SH",
+      "name": "隧道股份",
+      "exchange": "SSE",
+      "group": "multiple_businesses",
+      "asset_id": "asset_a1448813733381029a5d57d5207de522",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225144064",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "content_hash": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/b2/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc.pdf",
+      "pdf_sha256": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "title": "上海隧道工程股份有限公司2025年年度报告",
+      "variant": "original",
+      "group_position": 1,
+      "page_count": 239,
+      "resolved_asset_id": "asset_a1448813733381029a5d57d5207de522",
+      "cache_path": "/home/python/Quote/data/filings/announcements/blobs/b2/derived/business_profile_pdfium_recovery.v4/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc_57e1dd4f16ef40ff.json.gz",
+      "cache_sha256": "a4101f860a7551132235212d906aa9559ba7c73bcf7658cf5be5b14ef2adba77",
+      "cache_preparation": "existing_verified",
+      "cumulative": {
+        "original_ledger": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/budget.json",
+        "original_ledger_sha256": "e84beee9bf36f661aade98ea3f21e30f268846ea80d5e6dcfea0a5d7916ff47f",
+        "first_physical": 5,
+        "first_tokens": 193959,
+        "first_recoveries": 0,
+        "first_known_priced_cny": "0",
+        "remaining_physical": 5,
+        "remaining_tokens": 806041,
+        "remaining_recoveries": 3,
+        "original_started_marker": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600820.SH/run/started.json",
+          "sha256": "576f64359701766defd307960e158f5c5dc2c59e4910d31cc062caf5ef518765",
+          "mtime_ns": 1796137418807355209,
+          "ctime_ns": 1796137418807355209,
+          "payload_started_epoch": null
+        },
+        "absolute_deadline_epoch": 1796143422.5545378,
+        "deadline_basis": "conservative earlier original group epoch+6000; A must explicitly freeze this bound",
+        "group_absolute_deadline_epoch": 1796150022.5545378
+      },
+      "r1_mode": "source_and_downstream",
+      "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-plans/600820.SH.json",
+      "plan_sha256": "28be61e28478d1a87f26d35ad626665f13c5765e4f9dc3736748baba06a62ae0"
+    },
+    {
+      "instrument_id": "600977.SH",
+      "name": "中国电影",
+      "exchange": "SSE",
+      "group": "services",
+      "asset_id": "asset_6b027eb5d57d32519ab559854003aa08",
+      "fiscal_year": 2025,
+      "report_period": "2025-12-31",
+      "source": "cninfo",
+      "source_announcement_id": "1225121079",
+      "published_at": "2026-04-17T16:00:00+00:00",
+      "content_hash": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/8f/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22.pdf",
+      "pdf_sha256": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "title": "中国电影2025年年度报告",
+      "variant": "original",
+      "group_position": 1,
+      "page_count": 260,
+      "resolved_asset_id": "asset_6b027eb5d57d32519ab559854003aa08",
+      "cache_path": "/home/python/Quote/data/filings/announcements/blobs/8f/derived/business_profile_pdfium_recovery.v4/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22_57e1dd4f16ef40ff.json.gz",
+      "cache_sha256": "af34ab5bae276a48d8e51c263e36a05d1a563e32757723998d44fa844198500f",
+      "cache_preparation": "existing_verified",
+      "cumulative": {
+        "original_ledger": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600977.SH/run/budget.json",
+        "original_ledger_sha256": "fa7d8e5b9ee5f367fb1f1d57cb487d86ee6af9826ecd6667db0c4176f33fd861",
+        "first_physical": 4,
+        "first_tokens": 329173,
+        "first_recoveries": 1,
+        "first_known_priced_cny": "0",
+        "remaining_physical": 6,
+        "remaining_tokens": 670827,
+        "remaining_recoveries": 2,
+        "original_started_marker": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600977.SH/run/started.json",
+          "sha256": "b1d7f0c265b7bf24d46ac79685d9376b2ae66d15af8f62b3341213b045dc742e",
+          "mtime_ns": 1796137603307224421,
+          "ctime_ns": 1796137603307224421,
+          "payload_started_epoch": null
+        },
+        "absolute_deadline_epoch": 1796143422.5545378,
+        "deadline_basis": "conservative earlier original group epoch+6000; A must explicitly freeze this bound",
+        "group_absolute_deadline_epoch": 1796150022.5545378
+      },
+      "r1_mode": "saved_review_only",
+      "plan_path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-plans/600977.SH.json",
+      "plan_sha256": "bdb5ecf2fdb63390eeeaef6fc8fb2f0bbfb91a086a3ec56c148a6c33ffabf1ca"
+    }
+  ],
+  "limits": {
+    "company_seconds": 6000,
+    "company_tokens": 1000000,
+    "company_physical": 10,
+    "company_recoveries": 3,
+    "per_logical_recovery": 3,
+    "company_priced_cny": "10",
+    "group_seconds": 12600,
+    "group_tokens": 6000000,
+    "group_physical": 60,
+    "group_priced_cny": "60",
+    "concurrency": 4
+  },
+  "runtime": {
+    "profiles_sha256": "9648bb554e1ae2017934df414bb7fe738839c7981187ed05ba74f8d53037ceaf",
+    "credential_present": {
+      "semantic_extraction__scorpio_deepseek": true,
+      "semantic_extraction__deepseek": true,
+      "semantic_extraction__zai": true,
+      "workpaper_review__scorpio_grok": true,
+      "workpaper_review__deepseek": true,
+      "workpaper_review__scorpio_deepseek": true
+    },
+    "route_snapshots": [
+      {
+        "name": "semantic_extraction",
+        "pool": "shared_semantic",
+        "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+        "config_fingerprint": "ffee218ace46efc7d32387e0e2f1b80793b75ef7d873abc2cea5741111d77e80",
+        "logical_seconds": 1500.0,
+        "members": [
+          {
+            "name": "semantic_extraction__scorpio_deepseek",
+            "resource": "scorpio:deepseek",
+            "model": "deepseek-v4-flash",
+            "host": "scorpio.reepool.com"
+          },
+          {
+            "name": "semantic_extraction__deepseek",
+            "resource": "deepseek",
+            "model": "deepseek-flash",
+            "host": "api.deepseek.com"
+          },
+          {
+            "name": "semantic_extraction__zai",
+            "resource": "zai",
+            "model": "glm-5.3-flash",
+            "host": "open.bigmodel.cn"
+          }
+        ]
+      },
+      {
+        "name": "workpaper_review",
+        "pool": "workpaper_review",
+        "route_fingerprint": "109f06bca7ae7ff746cc42a4b3f61631bef285c257dbd08fa9e5c48c91b5b9bd",
+        "config_fingerprint": "7bb5f6639c8236d5c4ee9ac4607a110013068ef7e573d523f70a5a7bbc1c7220",
+        "logical_seconds": 1800.0,
+        "members": [
+          {
+            "name": "workpaper_review__scorpio_grok",
+            "resource": "scorpio:grok",
+            "model": "grok-4.7",
+            "host": "scorpio.reepool.com"
+          },
+          {
+            "name": "workpaper_review__deepseek",
+            "resource": "deepseek",
+            "model": "deepseek-flash",
+            "host": "api.deepseek.com"
+          },
+          {
+            "name": "workpaper_review__scorpio_deepseek",
+            "resource": "scorpio:deepseek",
+            "model": "deepseek-v4-flash",
+            "host": "scorpio.reepool.com"
+          }
+        ]
+      }
+    ],
+    "members": [
+      {
+        "name": "semantic_extraction__scorpio_deepseek",
+        "model": "deepseek-v4-flash",
+        "host": "scorpio.reepool.com",
+        "provider_resource": "scorpio:deepseek",
+        "source_label": "scorpio:deepseek-flash",
+        "timeout_seconds": 1500.0,
+        "attempt_timeout_seconds": 420.0,
+        "queue_timeout_seconds": 900.0,
+        "min_output_tokens": 32768,
+        "reasoning_effort": "high",
+        "disable_thinking": false,
+        "max_output_tokens_field": "max_completion_tokens",
+        "stream": true,
+        "structured_output_mode": "auto",
+        "max_retries": 2,
+        "max_schema_repair_attempts": 1
+      },
+      {
+        "name": "semantic_extraction__deepseek",
+        "model": "deepseek-flash",
+        "host": "api.deepseek.com",
+        "provider_resource": "deepseek",
+        "source_label": "deepseek:deepseek-flash",
+        "timeout_seconds": 1500.0,
+        "attempt_timeout_seconds": 360.0,
+        "queue_timeout_seconds": 900.0,
+        "min_output_tokens": 0,
+        "reasoning_effort": "high",
+        "disable_thinking": false,
+        "max_output_tokens_field": "max_completion_tokens",
+        "stream": true,
+        "structured_output_mode": "auto",
+        "max_retries": 1,
+        "max_schema_repair_attempts": 1
+      },
+      {
+        "name": "semantic_extraction__zai",
+        "model": "glm-5.3-flash",
+        "host": "open.bigmodel.cn",
+        "provider_resource": "zai",
+        "source_label": "zai:glm-5.3-flash",
+        "timeout_seconds": 2700.0,
+        "attempt_timeout_seconds": 900.0,
+        "queue_timeout_seconds": 1200.0,
+        "min_output_tokens": 0,
+        "reasoning_effort": "high",
+        "disable_thinking": false,
+        "max_output_tokens_field": "max_completion_tokens",
+        "stream": true,
+        "structured_output_mode": "auto",
+        "max_retries": 1,
+        "max_schema_repair_attempts": 1
+      },
+      {
+        "name": "workpaper_review__scorpio_grok",
+        "model": "grok-4.7",
+        "host": "scorpio.reepool.com",
+        "provider_resource": "scorpio:grok",
+        "source_label": "scorpio:grok-4.7",
+        "timeout_seconds": 1800.0,
+        "attempt_timeout_seconds": 540.0,
+        "queue_timeout_seconds": 1200.0,
+        "min_output_tokens": 0,
+        "reasoning_effort": "high",
+        "disable_thinking": false,
+        "max_output_tokens_field": "max_completion_tokens",
+        "stream": true,
+        "structured_output_mode": "auto",
+        "max_retries": 1,
+        "max_schema_repair_attempts": 1
+      },
+      {
+        "name": "workpaper_review__deepseek",
+        "model": "deepseek-flash",
+        "host": "api.deepseek.com",
+        "provider_resource": "deepseek",
+        "source_label": "deepseek:deepseek-flash",
+        "timeout_seconds": 1800.0,
+        "attempt_timeout_seconds": 420.0,
+        "queue_timeout_seconds": 1200.0,
+        "min_output_tokens": 0,
+        "reasoning_effort": "high",
+        "disable_thinking": false,
+        "max_output_tokens_field": "max_completion_tokens",
+        "stream": true,
+        "structured_output_mode": "auto",
+        "max_retries": 1,
+        "max_schema_repair_attempts": 1
+      },
+      {
+        "name": "workpaper_review__scorpio_deepseek",
+        "model": "deepseek-v4-flash",
+        "host": "scorpio.reepool.com",
+        "provider_resource": "scorpio:deepseek",
+        "source_label": "scorpio:deepseek-flash",
+        "timeout_seconds": 1800.0,
+        "attempt_timeout_seconds": 420.0,
+        "queue_timeout_seconds": 1200.0,
+        "min_output_tokens": 32768,
+        "reasoning_effort": "high",
+        "disable_thinking": false,
+        "max_output_tokens_field": "max_completion_tokens",
+        "stream": true,
+        "structured_output_mode": "auto",
+        "max_retries": 2,
+        "max_schema_repair_attempts": 1
+      }
+    ],
+    "processing_identity": {
+      "semantic_policy": "company_profile_llm_led.v2",
+      "reading_strategy": "chapter_workpaper_v1",
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "section_guide_version": "company_profile_section_guide.2026-12-01.earning-consideration.v7",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "source_binding_policy": "company_workpaper_source_literals.equivalent-spellings.v9",
+      "workpaper_format_recovery": "local_shape_before_retry.v3",
+      "workpaper_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+      "product_contract": "company_profile_product_contract.2026-11-11.chapter-workpaper.v9",
+      "execution_mode": "provider",
+      "semantic_reuse": false,
+      "max_section_characters": 160000,
+      "max_layout_characters": 500000,
+      "workpaper_max_output_tokens": 12000,
+      "logical_request_timeout_seconds": 2450,
+      "workpaper_business_role_review_policy": "source_business_roles.v3.independent-narratives",
+      "workpaper_review_policy": "company_profile_workpaper_review.v18.stage-bound",
+      "workpaper_metric_limit_policy": "source_review_exact_metric_limits.v1",
+      "quality_review_profile": "workpaper_review",
+      "repair_profile": "semantic_extraction",
+      "workpaper_subject_scope_limit_policy": "source_review_exact_subject_limits.v1",
+      "review_max_output_tokens": 16384,
+      "task_route_snapshots": [
+        {
+          "name": "semantic_extraction",
+          "pool": "shared_semantic",
+          "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+          "config_fingerprint": "ffee218ace46efc7d32387e0e2f1b80793b75ef7d873abc2cea5741111d77e80",
+          "logical_seconds": 1500.0,
+          "members": [
+            {
+              "name": "semantic_extraction__scorpio_deepseek",
+              "resource": "scorpio:deepseek",
+              "model": "deepseek-v4-flash",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "semantic_extraction__deepseek",
+              "resource": "deepseek",
+              "model": "deepseek-flash",
+              "host": "api.deepseek.com"
+            },
+            {
+              "name": "semantic_extraction__zai",
+              "resource": "zai",
+              "model": "glm-5.3-flash",
+              "host": "open.bigmodel.cn"
+            }
+          ]
+        },
+        {
+          "name": "workpaper_review",
+          "pool": "workpaper_review",
+          "route_fingerprint": "109f06bca7ae7ff746cc42a4b3f61631bef285c257dbd08fa9e5c48c91b5b9bd",
+          "config_fingerprint": "7bb5f6639c8236d5c4ee9ac4607a110013068ef7e573d523f70a5a7bbc1c7220",
+          "logical_seconds": 1800.0,
+          "members": [
+            {
+              "name": "workpaper_review__scorpio_grok",
+              "resource": "scorpio:grok",
+              "model": "grok-4.7",
+              "host": "scorpio.reepool.com"
+            },
+            {
+              "name": "workpaper_review__deepseek",
+              "resource": "deepseek",
+              "model": "deepseek-flash",
+              "host": "api.deepseek.com"
+            },
+            {
+              "name": "workpaper_review__scorpio_deepseek",
+              "resource": "scorpio:deepseek",
+              "model": "deepseek-v4-flash",
+              "host": "scorpio.reepool.com"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "section_guide_version": "company_profile_section_guide.2026-12-01.earning-consideration.v7",
+  "first_root": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l",
+  "first_seal_sha256": "b96b6421a8ae43658a21a28f993e07b6f965542e656320ccc78adf259d40fbb4",
+  "first_resource_summary_sha256": "a6a8ff31e8093d77cae475b0271aa196c5760babc7f1b8258936d83689bf6277",
+  "cause_sha256": "ebd3fe5ea334bbd29e55d7ce0c17e257aec259657ab0c52e19a0865bf0767419",
+  "B2_owner_sha256": {
+    "research/company_profile/workpaper_llm.py": "35d2d0366eb12f0b9bb8b980dcc079a1fafb354fe68721ddb2973959fe1ec0ef",
+    "research/company_profile/workpaper_review.py": "554b48027b66f3f5d8b3d50209253fb03965062a3ba0e9ab1de5c5a6d65f7f8e"
+  },
+  "B3_owner_sha256": "2bb065036d78d3d74bad1668c59d09c5ef0ab8a6f5c36d53efa1e77487be6a1e",
+  "B4_owner_sha256": "96acb3ae96d8ba8206babbb07e02347e55fb656a41ca391d8290ba1f6050a134",
+  "group_absolute_deadline_epoch": 1796150022.5545378,
+  "roots": {
+    "temporary_db": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_",
+    "output": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-output",
+    "checkpoint": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution"
+  },
+  "single_run_lock": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-run.lock",
+  "accounting": "first immutable totals + R1 delta ledgers; prior attempts constrain recovery only"
+}

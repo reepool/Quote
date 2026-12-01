@@ -1,0 +1,160 @@
+--- a/research/company_profile/workpaper_llm.py
++++ b/research/company_profile/workpaper_llm.py
+@@ -35,6 +35,7 @@
+ SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-11-15.company-features.v4"
+ STAGE_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-mechanisms.v5"
+ EARNING_FIRST_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-first.v6"
++EARNING_CONSIDERATION_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-consideration.v7"
+ NESTED_NUMBERING_PREPROCESSING_VERSION = "toc_sections_native_layout.v9.nested-parenthetical-items"
+ SECTION_GUIDE = (
+     {"questions": "做什么、产品/服务用途、怎么经营", "sources": "公司业务/经营模式；公司经营讨论/经营综述/业务回顾的实质子节，优先于纯行业背景和泛化核心竞争力", "priority": "primary"},
+@@ -65,6 +66,26 @@
+ In source review compare these substantive explanations with the supplied source and use
+ the existing omission finding for a real material gap; do not invent unread content or
+ request another stage. This priority does not relax source, subject, period or own-final checks.
++"""
++EARNING_CONSIDERATION_SECTION_GUIDE = (
++    {"questions": "各实质主要角色付出/交付什么，取得何种对价或收益", "sources": "业务章节若只列服务、经营模式或规模而未解释收入角色，优先补选少量紧凑的本报告收入项目、分部业务定义或具体业务收入附注，区别于一般会计确认时点。销售/服务费用、利息/投资回报、租赁/经营收费是通用指引，不是行业清单；不读整份财报或所有表", "priority": "primary"},
++    *EARNING_FIRST_SECTION_GUIDE[1:],
++)
++EARNING_CONSIDERATION_INSTRUCTIONS = """When business sections only list services, modes or scale without explaining earning roles,
++prefer a few compact report-local income items, segment definitions or specific business-income
++notes. Distinguish consideration from generic accounting recognition timing; do not read the
++whole financial report or all tables. Sales/service fees, interest/investment returns and
++leasing/operating charges are general reading hints, not an industry checklist.
++In extraction, explain each material main role's source-supported contribution/delivery and
++consideration/return. 'Conducts X to earn business income' is circular, not an explanation.
++If the source does not explain the consideration, retain an explicit gap; never guess charges.
++Preserve explicit earning roles before rankings or performance figures; autonomous company
++features and supply-chain detail beyond the basics remain optional.
++In initial review, independently read the source's main earning roles before comparing the
++draft. Use existing possible_omission findings for real material gaps, retaining correct
++original business descriptions. Repair only requested targets; final verification checks
++those candidates against their own source. Keep the existing single repair/own-final process
++and all source, subject, period, numeric and schema constraints.
+ """
+ WORKPAPER_READING_STRATEGY = "chapter_workpaper_v1"
+ AUTO_FORMAT_RECOVERY = "local_shape_before_retry.v3"
+@@ -468,7 +489,9 @@
+     validation_context = workpaper_validation_context(prompt_version, metric_format_policy)
+     guide_version = processing_identity.get("section_guide_version")
+     earning_first = guide_version == EARNING_FIRST_SECTION_GUIDE_VERSION
+-    new_guide = guide_version in {STAGE_SECTION_GUIDE_VERSION, EARNING_FIRST_SECTION_GUIDE_VERSION}
++    earning_consideration = guide_version == EARNING_CONSIDERATION_SECTION_GUIDE_VERSION
++    new_guide = guide_version in {STAGE_SECTION_GUIDE_VERSION, EARNING_FIRST_SECTION_GUIDE_VERSION,
++                                 EARNING_CONSIDERATION_SECTION_GUIDE_VERSION}
+     preprocessing = source_identity.get("preprocessing_version")
+     nested_numbering = preprocessing == NESTED_NUMBERING_PREPROCESSING_VERSION
+     note_markers = nested_numbering or preprocessing == "toc_sections_native_layout.v8.structured-note-markers"
+@@ -546,11 +569,12 @@
+                 ],
+                 "max_selected_characters": limit,
+                 "section_guide_version": guide_version if new_guide else SECTION_GUIDE_VERSION,
+-                "reading_questions": EARNING_FIRST_SECTION_GUIDE if earning_first else STAGE_SECTION_GUIDE if new_guide else SECTION_GUIDE,
++                "reading_questions": EARNING_CONSIDERATION_SECTION_GUIDE if earning_consideration else EARNING_FIRST_SECTION_GUIDE if earning_first else STAGE_SECTION_GUIDE if new_guide else SECTION_GUIDE,
+                 **reading_targets,
+             },
+             instructions=(STAGE_SELECTION_INSTRUCTIONS if new_guide else SELECTION_INSTRUCTIONS)
+                 + ("\n" + EARNING_FIRST_INSTRUCTIONS + "\nSelect compact earning/segment definitions as primary sources when useful, including report-local actor definitions. An oversized financial-report chapter is not a reason to defer all readable children; do not expand to every note." if earning_first else "")
++                + ("\n" + EARNING_CONSIDERATION_INSTRUCTIONS if earning_consideration else "")
+                 + ("\nFor this supplemental reading, select complete report-local subsections answering targeted_reading only; do not repeat a whole-company first read." if enrichment else ""), response_model=SectionSelection,
+             max_output_tokens=2500, timeout_seconds=timeout,
+         )
+@@ -632,6 +656,7 @@
+                 + ("\n" + WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS if role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY) else "")
+                 + ("\n" + WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else ""))
+                 + ("\n" + EARNING_FIRST_INSTRUCTIONS if earning_first else "")
++                + ("\n" + EARNING_CONSIDERATION_INSTRUCTIONS if earning_consideration else "")
+                 + ("\nThis is a supplemental reading: answer only targeted_reading questions from these original sections. Do not regenerate unrelated profile content. Keep required element keys; non-target elements have no facts and an explicit not-read-for-this-task limitation. Retain any remaining uncertainty; an answer does not establish exhaustive coverage." if enrichment else ""),
+                 response_model=WorkpaperDraftResponse,
+                 max_output_tokens=int(processing_identity.get("workpaper_max_output_tokens", 12_000)),
+--- a/research/company_profile/workpaper_review.py
++++ b/research/company_profile/workpaper_review.py
+@@ -1038,7 +1038,8 @@
+ ):
+     """Bounded local correction; any failure leaves a queryable limited projection."""
+     from .workpaper_llm import (_model_call, METRIC_FORMAT_INSTRUCTIONS,
+-        EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_FIRST_INSTRUCTIONS)
++        EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_FIRST_INSTRUCTIONS,
++        EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_INSTRUCTIONS)
+ 
+     facts = _fact_map(paper)
+     sources = {item.evidence_id: item for item in paper.evidence}
+@@ -1163,6 +1164,8 @@
+         if (purpose == "review_profile_workpaper"
+             and identity.get("section_guide_version") == EARNING_FIRST_SECTION_GUIDE_VERSION):
+             instructions += "\n" + EARNING_FIRST_INSTRUCTIONS
++        if identity.get("section_guide_version") == EARNING_CONSIDERATION_SECTION_GUIDE_VERSION:
++            instructions += "\n" + EARNING_CONSIDERATION_INSTRUCTIONS
+         profile = identity.get("repair_profile" if purpose == "repair_profile_workpaper" else "quality_review_profile")
+         options = {"profile_override": profile} if profile else {}
+         enrichment = identity.get("workpaper_enrichment")
+--- a/research/company_profile/task_entry.py
++++ b/research/company_profile/task_entry.py
+@@ -101,6 +101,19 @@
+     billing_mode: Literal["development_unpriced"]
+ 
+ 
++class _RouteBudget(_Budget):
++    """Explicit v2 allocation within the unchanged company recovery total."""
++    max_per_logical_request: int = Field(ge=0)
++
++
++class _ZeroRecoveryPolicy(LogicalRecoveryPolicy):
++    """Use the gateway's existing zero-recovery admission without changing utils."""
++
++    def __post_init__(self) -> None:
++        if self.max_recoveries < 1 or self.max_per_logical_request != 0:
++            raise ValueError("zero-recovery policy requires a positive company limit and zero per request")
++
++
+ class CompanyProfileTaskPlan(_PlanModel):
+     """Parameters of one explicitly authorized research invocation, not a grant."""
+     schema_version: Literal["company_profile_task_plan.v1", "company_profile_task_plan.v2"]
+@@ -115,7 +128,7 @@
+     checkpoint_root: Path
+     extract: _Profile | _RouteSnapshot
+     review: _Profile | _RouteSnapshot
+-    budget: _Budget
++    budget: _Budget | _RouteBudget
+     review_plans: tuple[dict[str, Any], ...] = ()
+     enrichment_plan: WorkpaperEnrichmentPlan | None = None
+     subject_scope_limits: bool = False
+@@ -149,6 +162,11 @@
+             self.subject_scope_limits = True
+         elif not isinstance(self.extract, _Profile) or not isinstance(self.review, _Profile):
+             raise ValueError("v1 plans require concrete profile contracts")
++        if isinstance(self.budget, _RouteBudget):
++            if not routed:
++                raise ValueError("max_per_logical_request requires an explicit v2 task plan")
++            if self.budget.max_per_logical_request > self.budget.recoveries:
++                raise ValueError("max_per_logical_request cannot exceed company recoveries")
+         if (self.budget.logical_seconds > self.budget.seconds
+             or self.budget.recoveries > self.budget.physical_requests
+             or (not routed and any(p.attempt_seconds > self.budget.logical_seconds for p in (self.extract, self.review)))):
+@@ -380,10 +398,12 @@
+     run_root.mkdir(parents=True, exist_ok=True)
+     with marker.open("x", encoding="utf-8") as stream:
+         json.dump({"plan_sha256": fingerprint}, stream)
++    per_logical = plan.budget.max_per_logical_request if isinstance(plan.budget, _RouteBudget) else 1
++    policy_type = _ZeroRecoveryPolicy if per_logical == 0 else LogicalRecoveryPolicy
+     budget = LlmRunBudget(deadline=deadline, prices={},
+         max_tokens=plan.budget.tokens, max_requests=plan.budget.physical_requests,
+         max_cost_cny=plan.budget.priced_cost_cny, ledger_path=run_root/"budget.json",
+-        billing_mode=DEVELOPMENT_UNPRICED_BILLING, recovery_policy=LogicalRecoveryPolicy(plan.budget.recoveries, 1),
++        billing_mode=DEVELOPMENT_UNPRICED_BILLING, recovery_policy=policy_type(plan.budget.recoveries, per_logical),
+         run_authorization="company_profile_workpaper_development.2026-11-11")
+     client = None
+     try:
+--- a/research/company_profile/workpaper_metric_format.py
++++ b/research/company_profile/workpaper_metric_format.py
+@@ -87,6 +87,9 @@
+             # Observed 1,971万 beside 万人次; no magnitude conversion.
+             text = text[:-1].strip()
+     text = text.removesuffix("余").strip()
++    # Arabic ordinal spelling is comparison-only; preserved values remain null.
++    if re.fullmatch(r"第[0-9]+", text):
++        text = text[1:]
+     if not (_PLAIN_DECIMAL.fullmatch(text) or _GROUPED_DECIMAL.fullmatch(text)):
+         return None
+     value = Decimal(text.replace(",", ""))

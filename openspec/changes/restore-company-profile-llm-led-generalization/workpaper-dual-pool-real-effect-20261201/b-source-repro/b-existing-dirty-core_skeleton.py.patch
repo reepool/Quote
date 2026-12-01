@@ -1,0 +1,20 @@
+--- a/research/company_profile/core_skeleton.py
++++ b/research/company_profile/core_skeleton.py
+@@ -20,7 +20,7 @@
+     project_core_assessment,
+ )
+ from .core_evidence_selection import (
+-    CORE_SEGMENT_HEADINGS,
++    CORE_FINANCIAL_HEADINGS,
+     CoreEvidenceSelection,
+     ReportPageText,
+     explicit_material_input_names,
+@@ -123,7 +123,7 @@
+         for item in pages
+     )
+     has_segment = any(
+-        owned_section_heading(text, CORE_SEGMENT_HEADINGS) for text in texts
++        owned_section_heading(text, CORE_FINANCIAL_HEADINGS) for text in texts
+     )
+     has_material = any(
+         explicit_material_input_names(

@@ -1,5 +1,11 @@
 ## Context
 
+### 6.GL isolated dual-pool real effect
+
+Outcome: six first attempts and the single bounded successor terminated. The source-guidance v7, explicit v2 logical-recovery allocation and narrow ordinal-spelling preservation stay in the original owners; legacy defaults and hard source checks remain unchanged. Real routing/failover and partial business improvements were observed, while income-role omissions, scope/citation misses and one request-exhausted chain remain. Keep first/automatic/guarded layers and the two snapshots separate; no formal cohort or production follows this failed quality assessment. Existing99/555 remain unwritten. See the same-card result and original seals.
+
+Use the original task-plan v2 two-stage service in a private frozen application/configuration snapshot for the six seen GJ reports. Same-hash PDF/cache and independent three-question references are reused, with no old answers or per-stock questions in model inputs. Preserve the two logical pools, actual member attribution, cumulative task budgets and source checks. Compare first-read, automatic and guarded research layers; release only useful safe increments through existing owners. No new dispatch framework, formal cohort or production follows. The bounded run, one possible saved-stage successor and cleanup follow company-profile-dual-pool-real-effect-card.md.
+
 ### 6.GK dual-pool alignment and local metric preservation
 
 Implemented outcome: explicit v4 retains recoverable metrics at their original positions, with optional generation/review consumption identity that survives old-author repair and fresh reads without reinterpreting legacy fields. New task-plan v2 preserves both common pools and freezes permitted members plus route/config fingerprints; role-specific deadlines remain capped by the approved task. Narrow provider and meter-builder integrations make the original gateway path usable without new dispatch or validation layers. Sixty new controlled/offline cases and targeted legacy checks establish nonempty two-stage behavior, physical budget/payload parity and compatibility; no live model quality or production claim follows. Legacy v1 and existing99/555 delivery remain unchanged.

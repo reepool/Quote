@@ -1,0 +1,28 @@
+{
+  "task": "6.GL.R1",
+  "instrument_id": "601688.SH",
+  "mode": "source_and_downstream",
+  "started_epoch": 1796140473.740821,
+  "original_cumulative": {
+    "original_ledger": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/601688.SH/run/budget.json",
+    "original_ledger_sha256": "9ecc6bb8bf8c83dc18ed890f166ecda85b21d9eff30476728009a622579189fa",
+    "first_physical": 2,
+    "first_tokens": 278091,
+    "first_recoveries": 1,
+    "first_known_priced_cny": "0",
+    "remaining_physical": 8,
+    "remaining_tokens": 721909,
+    "remaining_recoveries": 2,
+    "original_started_marker": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/601688.SH/run/started.json",
+      "sha256": "e14e0e38d6ee8a1ea032796b661c43990f84aae1fb00d458b2e50de9c63c60f3",
+      "mtime_ns": 1796137418711353196,
+      "ctime_ns": 1796137418711353196,
+      "payload_started_epoch": null
+    },
+    "absolute_deadline_epoch": 1796143422.5545378,
+    "deadline_basis": "conservative earlier original group epoch+6000; A must explicitly freeze this bound",
+    "group_absolute_deadline_epoch": 1796150022.5545378
+  },
+  "same_card_successor": true
+}

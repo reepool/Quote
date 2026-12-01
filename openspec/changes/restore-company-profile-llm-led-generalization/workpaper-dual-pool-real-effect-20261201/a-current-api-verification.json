@@ -1,0 +1,19 @@
+{
+  "task": "6.GL",
+  "purpose": "Read-only existing research API check; no GL publication or model trigger",
+  "network": "approved_network_environment; direct no-proxy LAN 192.168.188.66:8000",
+  "prior_attempt": "Default urllib environment six-request check timed out; preserved as an environment read failure. Service active; subsequent direct localhost and LAN DeepSEG both HTTP200. No service restart or configuration change.",
+  "all_six_current_profiles_http_200": true,
+  "new_tasks_submitted": 0,
+  "model_calls": 0,
+  "main_writes": 0,
+  "results": [
+    {"instrument_id":"601688.SH","status":200,"response_sha256":"a514cfd0ffe773147d8d033585b49e1dcbfa6a9bd884104029dbd0afefe68c60","base_work_id":"bp-work-ce36c5691f1fa668ef4b304e","latest_reading_work_id":"bp-work-0edac135cd834d84892597f5","visible_facts":35,"information_gaps":14},
+    {"instrument_id":"000750.SZ","status":200,"response_sha256":"e4d7b6e85d3a075c7c1d0a6bc492eef3d4edae54e29cefb0bd8f5aa536caba02","base_work_id":"bp-work-e1113cc7233870682be21dbf","latest_reading_work_id":"bp-work-d84abe1cd513b9f564e6da31","visible_facts":24,"information_gaps":23},
+    {"instrument_id":"000058.SZ","status":200,"response_sha256":"fa5ea3aacf27defd18fbc61698ada902f9b2085cf2eb6b197b0e5a6a6762c4d3","base_work_id":"bp-work-8a09ce7a58df50b8215740f2","latest_reading_work_id":"bp-work-5ef1f78ffd36fe6655281e7c","visible_facts":42,"information_gaps":16},
+    {"instrument_id":"600820.SH","status":200,"response_sha256":"67a96cfd319ff001dac3c2722b2256a885ce4e6bbdd2dec334cfd220a6487712","base_work_id":"bp-work-53b938fb48e28383db489f25","latest_reading_work_id":"bp-work-09b44ff5d5ddebe6aae560be","visible_facts":23,"information_gaps":20},
+    {"instrument_id":"600977.SH","status":200,"response_sha256":"ab1e9cedb51a56a215f3c0b90f4131d7a46c2dbd7e01395a683fbc02fc1cb69e","base_work_id":"bp-work-710b8ace48fd6cccf379a7b2","latest_reading_work_id":"bp-work-dcf2e1fd6b0c006be179ea1c","visible_facts":26,"information_gaps":23},
+    {"instrument_id":"000069.SZ","status":200,"response_sha256":"2c23ec26dc36b8ac2b5877528da06870396aa0f39de31d2dfee6ac9966af0561","base_work_id":"bp-work-9d5b329bf035ec456348a610","latest_reading_work_id":"bp-work-bbb1ff33687eb50b23c737ac","visible_facts":23,"information_gaps":16}
+  ],
+  "limitation": "Existing delivery availability only. Not a full-object equality check, new GL API publication, autonomous quality measurement or production approval. Old99/555 file protection separately checked by original owner."
+}

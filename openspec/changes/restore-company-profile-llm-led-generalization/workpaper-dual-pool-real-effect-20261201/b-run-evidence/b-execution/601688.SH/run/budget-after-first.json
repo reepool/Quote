@@ -1,0 +1,80 @@
+{
+  "physical_requests": 2,
+  "charged_tokens": 278091,
+  "charged_cost_cny": "unknown",
+  "cost_status": "unknown",
+  "billing_mode": "development_unpriced",
+  "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+  "stopped_reason": null,
+  "denied_request": {
+    "request_id": "6b36587148f341d7af78b8ebc46e4540",
+    "logical_request_id": "d784d72b43060c8716385a5e3a793a06a949a58827f003b75639d914d582b193",
+    "attempt": 1,
+    "payload_utf8_bytes": 105860,
+    "reason": "logical_recovery_already_used"
+  },
+  "attempts": [
+    {
+      "sequence": 1,
+      "request_id": "387802e4059f437d94a3611af5e12236",
+      "logical_request_id": "d784d72b43060c8716385a5e3a793a06a949a58827f003b75639d914d582b193",
+      "source_label": "scorpio:deepseek-flash",
+      "attempt": 1,
+      "profile": "semantic_extraction__scorpio_deepseek",
+      "provider_resource": "scorpio:deepseek",
+      "model": "deepseek-v4-flash",
+      "reserved_input_tokens": 106121,
+      "reserved_output_tokens": 32768,
+      "charged_tokens": 138889,
+      "charged_cost_cny": "unknown",
+      "usage": null,
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "stream_summary": {
+        "event_count": 4412,
+        "content_fragments": 0,
+        "content_chars": 0,
+        "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reasoning_present": true,
+        "reasoning_chars": 14516,
+        "finish_reason": null,
+        "done": false,
+        "usage_present": false
+      },
+      "usage_status": "unknown_reserved",
+      "error_code": "response_parse_error"
+    },
+    {
+      "sequence": 2,
+      "request_id": "387802e4059f437d94a3611af5e12236",
+      "logical_request_id": "d784d72b43060c8716385a5e3a793a06a949a58827f003b75639d914d582b193",
+      "source_label": "scorpio:deepseek-flash",
+      "attempt": 2,
+      "profile": "semantic_extraction__scorpio_deepseek",
+      "provider_resource": "scorpio:deepseek",
+      "model": "deepseek-v4-flash",
+      "reserved_input_tokens": 106434,
+      "reserved_output_tokens": 32768,
+      "charged_tokens": 139202,
+      "charged_cost_cny": "unknown",
+      "usage": null,
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "stream_summary": {
+        "event_count": 5112,
+        "content_fragments": 0,
+        "content_chars": 0,
+        "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reasoning_present": true,
+        "reasoning_chars": 17938,
+        "finish_reason": null,
+        "done": false,
+        "usage_present": false
+      },
+      "usage_status": "unknown_reserved",
+      "error_code": "response_parse_error"
+    }
+  ]
+}

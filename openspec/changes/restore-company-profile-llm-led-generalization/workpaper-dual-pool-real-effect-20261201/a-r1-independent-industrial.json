@@ -1,0 +1,1985 @@
+{
+  "task": "6.GL.R1",
+  "status": "assigned_T_M_terminal_independent_review_complete",
+  "reviewer": "A独立原文审核助手，非B自评；最终裁决由A亲核",
+  "scope": [
+    "600820.SH",
+    "600977.SH"
+  ],
+  "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_",
+  "first_audit": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-independent-industrial.json",
+    "sha256": "ccc1728dca333ad0c18b0e5bf17322902fc453cf224db563d3694eba3e093f93",
+    "unchanged": true,
+    "policy": "R1独立记录；首组结论、分母和失败不回算。"
+  },
+  "contract": {
+    "card": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/company-profile-dual-pool-real-effect-card.md",
+    "r1_freeze": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-r1-execution-freeze.json",
+    "same_source_conditions": true,
+    "original_six_report_conditions": 18,
+    "assigned_condition_denominator": 6,
+    "interpretation": "按三问整体实质回答。PPP运营收费权和确定现金收款权可以成立主要对价机制，不要求BT/通行费/每种补贴穷举。未知截止、近似/null及枚举不清按局部限用；不追可选明细。"
+  },
+  "method": {
+    "source_review_reused": "首次同hash原PDF/cache及独立参考，复用首组对象源核；T的新稿/新指标及M实际修订和限制位置另核。",
+    "final_source": "T使用实际automatic-final-api；M专门review_batch分支未生成该文件，使用result.action_states指向的最新bp-work-431225...原writer记录及真实review/repair/verify回执，曾以原只读reader确认39有效对象/63指标。",
+    "full_quote_check": "只忽略空白，将实际引用全文与同hash PDF版面文本逐段核对；本文件只留引用id、章页及quote hash。",
+    "not_truth": "API state、finding、accepted标志只证明执行处置，不代替原文语义判断。",
+    "metrics": "各可见指标已核主体切片、期间/计划、单位币种、正负量级、近似/null含义和完整表头/续页。常规正确指标只记数量，不重复原值。",
+    "limits": "未逐页核全文或全部附注；未评范围不宣称正确或未披露。没有新增模型/网络、主库写、运行代码/卡/Git修改，也未建议续窗。"
+  },
+  "summary": {
+    "reports": 2,
+    "terminal": 2,
+    "completed": 2,
+    "r1_input": {
+      "objects": 70,
+      "structured_metrics": 109,
+      "meaning": "T重新选章抽取31/42；M复用v6保存稿39/67，没有重抽电影。"
+    },
+    "final": {
+      "unique_object_ids": 70,
+      "fully_supported_objects": 69,
+      "partly_supported_objects": 1,
+      "wrong_objects": 0,
+      "unverified_visible_objects": 0,
+      "visible_structured_metrics": 105,
+      "supported_object_ratio": 0.9857142857142858,
+      "ratio_scope": "仅本次两股实际有效事实对象的独立源核；RM-N2因引用不完整计partial，不当完全正确。补充gap问题另列，不称全稿100%。",
+      "core_fully": 6,
+      "core_partial": 0,
+      "core_missing": 0,
+      "core_denominator": 6,
+      "source_backed_but_withheld_metric_positions": 4,
+      "known_wrong_visible_numeric_values_found": 0,
+      "full_source_quotes_checked": 27,
+      "full_quote_matches": 27
+    },
+    "independent_diagnosis": "T R1补出PPP运营收费与确定现金对价，C3较首组有实质改善。M R1完成原保存稿的真实源审与MC-N1引用修订，主干和generation仍v6；局部限制不等于模型重抽或首组成功。",
+    "completion_boundary": "两股R1审核结束，剩余局部限制交A；不追加运行、不更改首组、不据这两份已见诊断宣称正式20/100达标。"
+  },
+  "companies": {
+    "600820.SH": {
+      "state": "completed",
+      "review_status": "completed",
+      "work_id": "bp-work-7b808ac55afb6d601e69604d",
+      "generation_guide": "company_profile_section_guide.2026-12-01.earning-consideration.v7",
+      "input": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600820.SH/run/first-api.json",
+        "sha256": "d858b6fb13a08e66f486d5fd6960ce69a1dfbf91f84897846294ba6c3c029103",
+        "objects": 31,
+        "metrics": 42,
+        "mode": "source_and_downstream_v7"
+      },
+      "final": {
+        "kind": "actual_final_api",
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600820.SH/run/automatic-final-api.json",
+        "sha256": "7d216ba8382dc490c96e1b84875fabb2f98f4ab941609aec56956cea9a72c978",
+        "objects": 31,
+        "visible_metrics": 42,
+        "superseded_null_rows_excluded": 31,
+        "all_fact_payloads_unchanged_from_r1_first": true
+      },
+      "core_conditions": [
+        {
+          "id": "C1",
+          "verdict": "fully",
+          "pages": [
+            9,
+            10,
+            11,
+            16
+          ],
+          "supports": [
+            "BS-01",
+            "BS-02",
+            "N-BS-01"
+          ],
+          "reason": "投资设计施工运营物业、装备、数字和产业金融的城市基础设施组合有源，施工主业明确。"
+        },
+        {
+          "id": "C2",
+          "verdict": "fully",
+          "pages": [
+            9,
+            10,
+            11,
+            12,
+            109,
+            110
+          ],
+          "supports": [
+            "PS-01",
+            "PS-02",
+            "PS-03",
+            "PS-04",
+            "RM-01"
+          ],
+          "reason": "工程设计、投资、重轻运营物业、数字、盾构/构件和租赁保理均实质保留，不逐型号加门槛。"
+        },
+        {
+          "id": "C3",
+          "verdict": "fully",
+          "pages": [
+            11,
+            12,
+            109,
+            110
+          ],
+          "supports": [
+            "RM-01",
+            "RM-02",
+            "RM-03",
+            "OI-01",
+            "CM-02"
+          ],
+          "reason": "承包设计与设备服务、PPP运营收费权及确定现金收款权、数字项目产品运营、租赁保理和资产使用权利息已构成实质对价说明；不要求项目收费样例穷举。"
+        }
+      ],
+      "object_verdicts": [
+        {
+          "id": "BS-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            9
+          ],
+          "reason": "第9页公司投资、设计、施工、运营物业、盾构配套、类金融及新兴业务总述有据。"
+        },
+        {
+          "id": "BS-02",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0001",
+            "source-0004",
+            "source-0005"
+          ],
+          "pages": [
+            9,
+            10,
+            11
+          ],
+          "reason": "第9—11页两建设子板块、具名设计/投资主体及各子公司经营分工均有据，未把下属主体等同全资。"
+        },
+        {
+          "id": "N-BS-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0001",
+            "source-0005"
+          ],
+          "pages": [
+            9,
+            11
+          ],
+          "reason": "第9、11页支持七类组合及城市基础设施定位。"
+        },
+        {
+          "id": "PS-01",
+          "verdict": "支持",
+          "metrics_checked": 2,
+          "source_ids": [
+            "source-0002",
+            "source-0003"
+          ],
+          "pages": [
+            9,
+            10
+          ],
+          "reason": "第9—10页施工范围、工艺、32项及约1053公里一致；原文为目前/累计且指标明确未给精确截止日，保有限使用，不据展示期末标签断言确定日期。",
+          "metric_limits": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "verdict": "支持",
+              "reason": "32项/约1053公里数值有据，原文目前/累计。指标明确未给精确截止日，只作原措辞下累计限用，不计错期。"
+            }
+          ]
+        },
+        {
+          "id": "PS-02",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            10
+          ],
+          "reason": "第10页设计咨询范围及新拓领域有据，未把探索领域自造金额或既成利润。"
+        },
+        {
+          "id": "PS-03",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0005"
+          ],
+          "pages": [
+            11
+          ],
+          "reason": "第11页PPP重资产与专业轻资产并列、具名服务主体和维保物业内容有据，无首组主次误归。"
+        },
+        {
+          "id": "PS-04",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0005"
+          ],
+          "pages": [
+            11
+          ],
+          "reason": "第11页数字、盾构、租赁及保理产品服务和具名经营者均有据。"
+        },
+        {
+          "id": "N-PS-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0001",
+            "source-0005"
+          ],
+          "pages": [
+            9,
+            11
+          ],
+          "reason": "第9、11页支持承包设计、装备数字、维保物业及金融的全生命周期组合。"
+        },
+        {
+          "id": "RM-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0014",
+            "source-0015"
+          ],
+          "pages": [
+            109,
+            110
+          ],
+          "reason": "第109—110页承包、养护劳务、设计及盾构/构件销售的履约角色和确认条件完整有据。"
+        },
+        {
+          "id": "RM-02",
+          "verdict": "支持",
+          "metrics_checked": 1,
+          "source_ids": [
+            "source-0005",
+            "source-0015"
+          ],
+          "pages": [
+            11,
+            110
+          ],
+          "reason": "第11、110页支持PPP建造/运营/维护、运营收费权及确定现金收款权的区别；58项按近年来原文和不确定截止日限用。实质收益权已出现，不以具体BT/通行费/补贴未列判缺。",
+          "metric_limits": [
+            {
+              "indices": [
+                0
+              ],
+              "verdict": "支持",
+              "reason": "58项为近年来已建/在建/运营项目，metric已注明精确截止未知；保原限定，不定为单年新增。"
+            }
+          ]
+        },
+        {
+          "id": "RM-03",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0008",
+            "source-0015"
+          ],
+          "pages": [
+            12,
+            110
+          ],
+          "reason": "第12、110页以销定产、数字三模式、租赁三方式、应收账款保理、利息及设备周转材租赁收入均有据。"
+        },
+        {
+          "id": "N-RM-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0005",
+            "source-0008",
+            "source-0014",
+            "source-0015"
+          ],
+          "pages": [
+            11,
+            12,
+            109,
+            110
+          ],
+          "reason": "第11—12、109—110页支持各收入角色；具体单价/费率未被猜填，不以此否认已有PPP收益权。"
+        },
+        {
+          "id": "SM-01",
+          "verdict": "支持",
+          "metrics_checked": 4,
+          "source_ids": [
+            "source-0012"
+          ],
+          "pages": [
+            16
+          ],
+          "reason": "第16页集团收入成本及同比负号、元币种、2025年度均逐列一致。"
+        },
+        {
+          "id": "SM-02",
+          "verdict": "支持",
+          "metrics_checked": 16,
+          "source_ids": [
+            "source-0012"
+          ],
+          "pages": [
+            16
+          ],
+          "reason": "第16页八行业2025收入及原表年度占比逐行一致；按各业务指标使用，不改集团分母。",
+          "use_limit": "所有原位置均逐行核对；分行业收入/成本年度占比各用原表分母，不按事实consolidated_group枚举改成集团总额。"
+        },
+        {
+          "id": "SM-03",
+          "verdict": "支持",
+          "metrics_checked": 16,
+          "source_ids": [
+            "source-0012",
+            "source-0013"
+          ],
+          "pages": [
+            16,
+            17
+          ],
+          "reason": "第16—17页八行业2025成本及占比连同前页表头逐列一致；融资租赁成本0仅为表列口径。",
+          "use_limit": "所有原位置均逐行核对；分行业收入/成本年度占比各用原表分母，不按事实consolidated_group枚举改成集团总额。"
+        },
+        {
+          "id": "N-SM-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0012",
+            "source-0013"
+          ],
+          "pages": [
+            16,
+            17
+          ],
+          "reason": "第16—17页施工主要收入、其他业务构成及成本变化叙述与原文一致。"
+        },
+        {
+          "id": "OI-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0007"
+          ],
+          "pages": [
+            12
+          ],
+          "reason": "第12页三种承包责任分工有据，施工总包采购责任忠实原文，未按常识改写。"
+        },
+        {
+          "id": "OI-03",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0008",
+            "source-0015"
+          ],
+          "pages": [
+            12,
+            110
+          ],
+          "reason": "第12、110页政府PPP合同、项目公司筹资建设经营和多项履约角色均有据。"
+        },
+        {
+          "id": "OI-04",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "pages": [
+            10,
+            11
+          ],
+          "reason": "第10—11页资质和租赁区域/产业选择有据。"
+        },
+        {
+          "id": "N-OI-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0005",
+            "source-0007",
+            "source-0008"
+          ],
+          "pages": [
+            11,
+            12
+          ],
+          "reason": "第11—12页承包、订单装备、数字开发、PPP及金融交付组织有据，未猜投入比例。"
+        },
+        {
+          "id": "CM-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            14
+          ],
+          "reason": "第14页国内五区域和新加坡具名项目均有据，项目分布未当收入地区拆分。"
+        },
+        {
+          "id": "CM-02",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0005",
+            "source-0008"
+          ],
+          "pages": [
+            11,
+            12
+          ],
+          "reason": "第11—12页投标客户、数字需求方产权、保理客户及PPP政府关系有据。"
+        },
+        {
+          "id": "N-CM-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0005",
+            "source-0008",
+            "source-0010"
+          ],
+          "pages": [
+            11,
+            12,
+            14
+          ],
+          "reason": "第11—12、14页支持客户类型及项目地区的归纳，客户集中度未猜填。"
+        },
+        {
+          "id": "OD-01",
+          "verdict": "支持",
+          "metrics_checked": 2,
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            14
+          ],
+          "reason": "第14页1030.41亿元新签订单及0.02%同比一致；订单不当确认营收。"
+        },
+        {
+          "id": "OD-02",
+          "verdict": "支持",
+          "metrics_checked": 1,
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            14
+          ],
+          "reason": "第14页道路/房产/环境订单同比超过40%有据；并列表述、raw/null及greater_than保真，不猜各类精确增长。",
+          "metric_limits": [
+            {
+              "indices": [
+                0
+              ],
+              "verdict": "支持",
+              "reason": "道路/房产/环境并列订单增幅超过40%，raw/null及greater_than保真，不猜各类精确值。"
+            }
+          ]
+        },
+        {
+          "id": "OD-03",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0010",
+            "source-0012"
+          ],
+          "pages": [
+            14,
+            16
+          ],
+          "reason": "第14、16页收入成本费用原因和工程节点一致，实际动作与背景区分。"
+        },
+        {
+          "id": "OD-04",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            14
+          ],
+          "reason": "第14页科创设立、数智盾构应用、实验室/数据挂牌、认购及REITs/海外布局有据，未把受理推进写成发行完成。"
+        },
+        {
+          "id": "N-OD-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0010",
+            "source-0012"
+          ],
+          "pages": [
+            14,
+            16
+          ],
+          "reason": "第14、16页支持订单、工程、施工收入及科创海外驱动的归纳，不猜订单转化。"
+        },
+        {
+          "id": "MC-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0009",
+            "source-0012"
+          ],
+          "pages": [
+            13,
+            16
+          ],
+          "reason": "第13、16页无新增重要非主营及业务类型等重大变化的适用状态有据，不否认其他正常事项。"
+        },
+        {
+          "id": "MC-02",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0010",
+            "source-0012"
+          ],
+          "pages": [
+            14,
+            16
+          ],
+          "reason": "第14、16页收入下降原因、订单和科创/资本/海外动作有据。"
+        },
+        {
+          "id": "N-MC-01",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0010",
+            "source-0012"
+          ],
+          "pages": [
+            14,
+            16
+          ],
+          "reason": "第14、16页所列主要变化有据，未将资本动作推成已实现收入或精确收益。"
+        }
+      ],
+      "repairs": {
+        "required_or_proposed_fact_repairs": 0,
+        "actual_review_wire": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600820.SH/run/wires/003.json",
+          "sha256": "5ff19bf9bb384c5ece72b556e38ca35ce31f95e2e39b03f61c175dd0ca493cf8",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "finish_reason": "stop",
+          "has_content": true
+        },
+        "result": "Grok初核无findings；没有修订请求，不伪造额外终核。"
+      },
+      "result_reference": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600820.SH/run/result.json",
+        "sha256": "7ecb6a066233bacbf67182bc56295f2f6e183d636bdb201b0ecce8bc75176386"
+      },
+      "call_trace": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600820.SH/run/wires/001.json",
+          "sha256": "a80017f2a1c108148ab175050cfc319fff6c20a7944f0d91e0de3b540b3e17c0",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "has_content": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600820.SH/run/wires/002.json",
+          "sha256": "4e2cee2a85737e99feddd90d40b1f1c4ee28a06e9e72a150688150a9e0452ce1",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "has_content": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600820.SH/run/wires/003.json",
+          "sha256": "5ff19bf9bb384c5ece72b556e38ca35ce31f95e2e39b03f61c175dd0ca493cf8",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "finish_reason": "stop",
+          "has_content": true
+        }
+      ],
+      "resources": {
+        "R1_physical": 3,
+        "R1_tokens": 151216,
+        "cumulative_physical": 8,
+        "cumulative_tokens": 345175,
+        "cost": "unknown"
+      },
+      "decision": "有源研究内容按上述范围交付；具体局部限制显示，A亲核。"
+    },
+    "600977.SH": {
+      "state": "completed",
+      "review_status": "completed_with_open_findings",
+      "work_id": "bp-work-4312250faf8a956e0e15fe9b",
+      "generation_guide": "company_profile_section_guide.2026-12-01.earning-first.v6",
+      "input": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/b-execution/600977.SH/run/first-api.json",
+        "sha256": "bcb608c19dd3fb59a48c84cb76010a76b1cbc0d95b0f212ccf75d40beed74228",
+        "objects": 39,
+        "metrics": 67,
+        "mode": "saved_v6_review_only"
+      },
+      "final": {
+        "kind": "authoritative_latest_review_writer_record",
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-output/company_profile_common_core.v1/bp-work-4312250faf8a956e0e15fe9b.json",
+        "sha256": "3efee90748d71815ec87c9d045ae93d8c02e6e897de3a32270e6ffc823c8b44c",
+        "objects": 39,
+        "visible_metrics": 63,
+        "projection": "原reader实际读回39有效事实/63可见指标；原writer保67指标，读取时按BS-F1[1]、OP-F4[0]、CF-F1[1,2]原位置局部隔离。"
+      },
+      "core_conditions": [
+        {
+          "id": "C1",
+          "verdict": "fully",
+          "pages": [
+            14,
+            15,
+            16
+          ],
+          "supports": [
+            "BS-N1"
+          ],
+          "reason": "电影六板块全链条、设备及专业服务有源，R1保留原主干。"
+        },
+        {
+          "id": "C2",
+          "verdict": "fully",
+          "pages": [
+            14,
+            15,
+            16,
+            24
+          ],
+          "supports": [
+            "PS-N1",
+            "PS-N2",
+            "PS-N3",
+            "PS-N4",
+            "PS-N5",
+            "SCP-F2"
+          ],
+          "reason": "内容版权、发行、影院院线、设备技术、制作票务租赁及创新培育均有源；没有强求所有型号和附注。"
+        },
+        {
+          "id": "C3",
+          "verdict": "fully",
+          "pages": [
+            14,
+            15,
+            16,
+            24,
+            26,
+            138,
+            139
+          ],
+          "supports": [
+            "RM-N2",
+            "RM-N3",
+            "PS-N3",
+            "PS-N4",
+            "SCP-F2",
+            "SM-N1"
+          ],
+          "reason": "投资/受托制作、分账代理买断版权、票款广告场地衍生品、设备技术服务及票务租赁变现角色有据。RM-N2局部引用缺口仍单列，不改正文实质或装成已完整绑定。"
+        }
+      ],
+      "object_verdicts": [
+        {
+          "id": "BS-F1",
+          "verdict": "支持",
+          "metrics_checked": 1,
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            15
+          ],
+          "reason": "第15页明确全资控股4家、参股3家及各名称，未将参股并表。",
+          "withheld_metrics": {
+            "original_indices": [
+              1
+            ],
+            "count": 1,
+            "source_verdict": "原文数值有据；仅因持股/安装覆盖或经营主体枚举边界按原模型局部隔离，不计数值错，不恢复为自动采用。"
+          },
+          "use_limit": "现实际读取投影subject_scope=unclear；保具名叙述，不能将参股/国内应用覆盖/未确立产权的经营主体当集团合并口径。"
+        },
+        {
+          "id": "BS-N1",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            14
+          ],
+          "reason": "第14页完整六板块及主营范围模式未重大变化，电影全链条与设备服务同时保留。"
+        },
+        {
+          "id": "BS-N2",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "pages": [
+            15,
+            16
+          ],
+          "reason": "第15—16页具名经营者、影院投资模式及百余家影城均有源。"
+        },
+        {
+          "id": "PS-N1",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0003"
+          ],
+          "pages": [
+            14
+          ],
+          "reason": "第14页创作品类、制作环节、商业合作及版权经营逐项有据。"
+        },
+        {
+          "id": "PS-N2",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            15
+          ],
+          "reason": "第15页国产进口发行、传输密钥结算及二级市场服务有据；影院近万保近似。"
+        },
+        {
+          "id": "PS-N3",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            15
+          ],
+          "reason": "第15页票务放映、餐饮衍生品、广告、场地及院线服务均保留，未仅当影院持有人。"
+        },
+        {
+          "id": "PS-N4",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0004"
+          ],
+          "pages": [
+            15
+          ],
+          "reason": "第15页影视设备研发生产销售及技术服务、品牌和信息系统有据。"
+        },
+        {
+          "id": "PS-N5",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0004",
+            "source-0005",
+            "source-0006"
+          ],
+          "pages": [
+            15,
+            16,
+            17
+          ],
+          "reason": "第15—17页专业制作、票务、租赁及创新培育定位有据，创新未补造独立收入。",
+          "use_limit": "现实际读取投影subject_scope=unclear；保具名叙述，不能将参股/国内应用覆盖/未确立产权的经营主体当集团合并口径。"
+        },
+        {
+          "id": "RM-N1",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0013"
+          ],
+          "pages": [
+            137
+          ],
+          "reason": "第137页收入总原则、代收排除及一年内融资成分简化政策一致。"
+        },
+        {
+          "id": "RM-N2",
+          "verdict": "部分",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0014"
+          ],
+          "pages": [
+            138,
+            139
+          ],
+          "reason": "影视服务、投资及受托制作在第138页有据；前后期加工制作交付句在第139页，末稿仍只绑定source-0014。该句局部引用不完整，未被真实修订。"
+        },
+        {
+          "id": "RM-N3",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0015"
+          ],
+          "pages": [
+            139
+          ],
+          "reason": "第139页实际兑票公映、广告服务、分账/代理/买断/版权四发行方式有据，预售未当收入。"
+        },
+        {
+          "id": "RM-N4",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0015"
+          ],
+          "pages": [
+            139
+          ],
+          "reason": "第139页其他服务和利息政策有据；这是政策列举，未声称艺人/培训是2025新主业。"
+        },
+        {
+          "id": "SM-F1",
+          "verdict": "支持",
+          "metrics_checked": 4,
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页营业收入和扣除非主业/无商业实质后的收入及两同比均一致，不与主营业务47.88亿元混同。"
+        },
+        {
+          "id": "SM-F2",
+          "verdict": "支持",
+          "metrics_checked": 2,
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页归母利润116543214.50元及-17.03%一致。"
+        },
+        {
+          "id": "SM-F3",
+          "verdict": "支持",
+          "metrics_checked": 1,
+          "source_ids": [
+            "source-0011"
+          ],
+          "pages": [
+            26
+          ],
+          "reason": "第26页正文确披露47.88亿元；为披露精度下的主营收入概数，不能扩成精确到元或集团总收入。"
+        },
+        {
+          "id": "SM-F4",
+          "verdict": "支持",
+          "metrics_checked": 10,
+          "source_ids": [
+            "source-0012"
+          ],
+          "pages": [
+            26
+          ],
+          "reason": "第26页五主营板块收入及毛利率逐行一致，创作毛利为负；合并事实枚举不代表各指标为集团总额。"
+        },
+        {
+          "id": "SM-F5",
+          "verdict": "支持",
+          "metrics_checked": 1,
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页2025年末总资产19104278798.02元一致。"
+        },
+        {
+          "id": "SM-N1",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0011",
+            "source-0012"
+          ],
+          "pages": [
+            26
+          ],
+          "reason": "第26页收入排序、创作成本超过收入、其余毛利正值均成立。"
+        },
+        {
+          "id": "OP-F1",
+          "verdict": "支持",
+          "metrics_checked": 3,
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            25
+          ],
+          "reason": "第25页营业成本、同比和研发费用及原因一致。"
+        },
+        {
+          "id": "OP-F2",
+          "verdict": "支持",
+          "metrics_checked": 3,
+          "source_ids": [
+            "source-0001",
+            "source-0010"
+          ],
+          "pages": [
+            7,
+            25
+          ],
+          "reason": "第7、25页经营及投资现金流金额、负号和原因一致。"
+        },
+        {
+          "id": "OP-F3",
+          "verdict": "支持",
+          "metrics_checked": 5,
+          "source_ids": [
+            "source-0008"
+          ],
+          "pages": [
+            23
+          ],
+          "reason": "第23页营业控股影院121家、914银幕及票房/占比/单银幕产出有据；不是所有加盟影院，也不是集团收入。",
+          "use_limit": "按影片/控股影院或控参股院线原统计对象引用，票房不当集团营业收入；CM-F1注2不含服务费，CM-F2注1含服务费。"
+        },
+        {
+          "id": "OP-F4",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0009"
+          ],
+          "pages": [
+            24
+          ],
+          "reason": "第24页中影制片厂393部和198/19/176分项均有源；是服务作品数量，不是公司投资出品量。",
+          "withheld_metrics": {
+            "original_indices": [
+              0
+            ],
+            "count": 1,
+            "source_verdict": "原文数值有据；仅因持股/安装覆盖或经营主体枚举边界按原模型局部隔离，不计数值错，不恢复为自动采用。"
+          },
+          "use_limit": "现实际读取投影subject_scope=unclear；保具名叙述，不能将参股/国内应用覆盖/未确立产权的经营主体当集团合并口径。"
+        },
+        {
+          "id": "OP-N1",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            25
+          ],
+          "reason": "第25页各科目变动原因及收入/成本增速比较有据。"
+        },
+        {
+          "id": "CM-F1",
+          "verdict": "支持",
+          "metrics_checked": 9,
+          "source_ids": [
+            "source-0007"
+          ],
+          "pages": [
+            22
+          ],
+          "reason": "第22页影片616部、票房及国产进口各数量和占比逐项一致；注2不含服务费及二级市场，不能按consolidated_group计算营业收入。",
+          "use_limit": "按影片/控股影院或控参股院线原统计对象引用，票房不当集团营业收入；CM-F1注2不含服务费，CM-F2注1含服务费。"
+        },
+        {
+          "id": "CM-F2",
+          "verdict": "支持",
+          "metrics_checked": 3,
+          "source_ids": [
+            "source-0007"
+          ],
+          "pages": [
+            22
+          ],
+          "reason": "第22页39部、146.04亿元、35.37%及前十占5部一致，注1含服务费；保主导或参与，不当全资出品或集团收入。",
+          "use_limit": "按影片/控股影院或控参股院线原统计对象引用，票房不当集团营业收入；CM-F1注2不含服务费，CM-F2注1含服务费。"
+        },
+        {
+          "id": "CM-F3",
+          "verdict": "支持",
+          "metrics_checked": 2,
+          "source_ids": [
+            "source-0008"
+          ],
+          "pages": [
+            23
+          ],
+          "reason": "第23页控参股院线及控股影院覆盖、31.26%和139.67亿元一致；保unclear及非并表统计范围，不计错误。",
+          "use_limit": "按影片/控股影院或控参股院线原统计对象引用，票房不当集团营业收入；CM-F1注2不含服务费，CM-F2注1含服务费。"
+        },
+        {
+          "id": "CM-F5",
+          "verdict": "支持",
+          "metrics_checked": 2,
+          "source_ids": [
+            "source-0009"
+          ],
+          "pages": [
+            24
+          ],
+          "reason": "第24页中影巴可1636套及新增银幕62%一致；主体归属unclear可限用，不把产品品牌销售等同集团合并额。",
+          "use_limit": "保原主体unclear、raw/null、百分点方向或披露日/2026期后状态，不当错误，也不转换确定值。"
+        },
+        {
+          "id": "CM-N1",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0008"
+          ],
+          "pages": [
+            23
+          ],
+          "reason": "第23页预约放映、直播、学校社区公益平台和红旗课堂均有源。"
+        },
+        {
+          "id": "OD-F1",
+          "verdict": "支持",
+          "metrics_checked": 4,
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            25
+          ],
+          "reason": "第25页其他收益、公允价值收益及同比、负财务费用及原因一致。"
+        },
+        {
+          "id": "OD-F2",
+          "verdict": "支持",
+          "metrics_checked": 2,
+          "source_ids": [
+            "source-0007"
+          ],
+          "pages": [
+            22
+          ],
+          "reason": "第22页披露日80余部/近40及2026春节档5部有据；期后与未来开发状态保留，null未伪造精确数。",
+          "use_limit": "保原主体unclear、raw/null、百分点方向或披露日/2026期后状态，不当错误，也不转换确定值。"
+        },
+        {
+          "id": "OD-N1",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0010"
+          ],
+          "pages": [
+            25
+          ],
+          "reason": "第25页政府补助、公允价值、利息及信用减值原因有据，损失减少未改成收入。"
+        },
+        {
+          "id": "MC-F1",
+          "verdict": "支持",
+          "metrics_checked": 2,
+          "source_ids": [
+            "source-0001"
+          ],
+          "pages": [
+            7
+          ],
+          "reason": "第7页扣非归母亏损-162144707.18元及原表-87.70%一致，比较期亦为负已明示。"
+        },
+        {
+          "id": "MC-F2",
+          "verdict": "支持",
+          "metrics_checked": 5,
+          "source_ids": [
+            "source-0012"
+          ],
+          "pages": [
+            26
+          ],
+          "reason": "第26页五个毛利同比百分点方向与幅度均一致；raw保增加/减少、value null是忠实限制，不算数字错误。",
+          "use_limit": "保原主体unclear、raw/null、百分点方向或披露日/2026期后状态，不当错误，也不转换确定值。"
+        },
+        {
+          "id": "MC-F3",
+          "verdict": "支持",
+          "metrics_checked": 2,
+          "source_ids": [
+            "source-0008"
+          ],
+          "pages": [
+            23
+          ],
+          "reason": "第23页新开业5家和关停8家、转向影院管理有据。"
+        },
+        {
+          "id": "MC-N1",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0003",
+            "source-0005",
+            "source-0010"
+          ],
+          "pages": [
+            14,
+            16,
+            25
+          ],
+          "reason": "原文第14、16、25页支持三句；R1把页眉source-0006改为含勾选状态的source-0005，并经Grok终核接受，实际引用缺陷已修。"
+        },
+        {
+          "id": "SCP-F1",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0003",
+            "source-0004"
+          ],
+          "pages": [
+            14,
+            15
+          ],
+          "reason": "第14—15页电影全链条及科技产业链表述是报告披露，不作为独立市场排名或收益保证。"
+        },
+        {
+          "id": "SCP-F2",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0004",
+            "source-0005"
+          ],
+          "pages": [
+            15,
+            16
+          ],
+          "reason": "第15—16页票务线上购结算、融资租赁客户及放映广告场地角色均有源，不强求逐种租赁合同政策。"
+        },
+        {
+          "id": "CF-N1",
+          "verdict": "支持",
+          "metrics_checked": 0,
+          "source_ids": [
+            "source-0008",
+            "source-0009"
+          ],
+          "pages": [
+            23,
+            24
+          ],
+          "reason": "第23—24页CLED规格认证、CINITY研发测试时点及4K/120fps、项目获奖与AI研发有据，测试未写成当期已量产收入。"
+        },
+        {
+          "id": "CF-F1",
+          "verdict": "支持",
+          "metrics_checked": 2,
+          "source_ids": [
+            "source-0008"
+          ],
+          "pages": [
+            23
+          ],
+          "reason": "第23页540项知识产权、248影厅/其中67 CLED、466部版本均有源；是应用覆盖，不推为全部自有影院。",
+          "withheld_metrics": {
+            "original_indices": [
+              1,
+              2
+            ],
+            "count": 2,
+            "source_verdict": "原文数值有据；仅因持股/安装覆盖或经营主体枚举边界按原模型局部隔离，不计数值错，不恢复为自动采用。"
+          },
+          "use_limit": "现实际读取投影subject_scope=unclear；保具名叙述，不能将参股/国内应用覆盖/未确立产权的经营主体当集团合并口径。"
+        }
+      ],
+      "repairs": {
+        "actual_repaired_ids": [
+          "MC-N1"
+        ],
+        "actual_final_accepted_ids": [
+          "MC-N1"
+        ],
+        "unchanged_narrative_and_raw_metrics": true,
+        "repair_wire": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600977.SH/run/wires/002.json",
+          "sha256": "47b45b5b5c2e0e2da357615942e261c3031842a8c35d82524f58bd715ba8837f",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "has_content": true
+        },
+        "acceptance_wire": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600977.SH/run/wires/003.json",
+          "sha256": "120e38ec2dd509e1d982ee1fe0278f9c9724eed1458461961085244ffe035b97",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "finish_reason": "stop",
+          "has_content": true
+        },
+        "actual_source_reviewer": "grok-4.7",
+        "actual_repair_model": "deepseek-flash / api.deepseek.com",
+        "actual_verify_model": "grok-4.7",
+        "unresolved": "RM-N2未提出或修订；其余subject/metric限制是局部保真消费，不视为错误数值或新主干。",
+        "legacy_execution_root_key": "review:{\"code\": \"deadline_exceeded\", \"kind\": \"gateway_error\", \"requested_profile\": \"workpaper_review\", \"selected_profile\": \"workpaper_review__scorpio_grok\"}",
+        "legacy_key_interpretation": "抓到祖先失败的过时上下文；当前latest review=completed_with_open_findings、初审/修订/自身终核均有真实回执。保原result不改，不扩修复。"
+      },
+      "result_reference": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600977.SH/run/result.json",
+        "sha256": "6f8708907e8310f18beae17ef2d84d4a4529a36acaf1dcc3d563fc2de56f7038"
+      },
+      "call_trace": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600977.SH/run/wires/001.json",
+          "sha256": "037f2f03828081a91b70e33967b48a8f7329a21b92fa88d4038b65a012e9490f",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "finish_reason": "stop",
+          "has_content": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600977.SH/run/wires/002.json",
+          "sha256": "47b45b5b5c2e0e2da357615942e261c3031842a8c35d82524f58bd715ba8837f",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "finish_reason": "stop",
+          "has_content": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600977.SH/run/wires/003.json",
+          "sha256": "120e38ec2dd509e1d982ee1fe0278f9c9724eed1458461961085244ffe035b97",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "finish_reason": "stop",
+          "has_content": true
+        }
+      ],
+      "resources": {
+        "R1_physical": 3,
+        "R1_tokens": 96028,
+        "cumulative_physical": 7,
+        "cumulative_tokens": 425201,
+        "cost": "unknown"
+      },
+      "decision": "有源研究内容按上述范围交付；具体局部限制显示，A亲核。"
+    }
+  },
+  "remaining_findings": [
+    {
+      "id": "M-RM-N2-CITATION",
+      "stock": "600977.SH",
+      "fact_id": "RM-N2",
+      "verdict": "部分",
+      "source_ids": [
+        "source-0014",
+        "source-0015"
+      ],
+      "pages": [
+        138,
+        139
+      ],
+      "section": "财报五／34收入／影视制作",
+      "excerpt": "受托承担前后期各类加工制作的，于加工制作完成并交付时确认收入",
+      "actual_binding": [
+        "source-0014"
+      ],
+      "issue": "该子句原文在139页source-0015，R1只修MC-N1，RM-N2仍未补绑。内容有源，现绑定未覆盖全文。",
+      "source_review_miss": true,
+      "automatic_repair_accepted": false,
+      "protection": "仅该句提示局部续引缺失；其余独立有据内容保留。可由显示层附已核原页引用，必须注明人工保护，不能称自动修订采用；本卡不加调用。"
+    },
+    {
+      "id": "T-PPP-GAP-WORDING",
+      "stock": "600820.SH",
+      "location": "active revenue_model limitation",
+      "verdict": "错误",
+      "pages": [
+        110
+      ],
+      "source_ids": [
+        "source-0015"
+      ],
+      "excerpt": "选文未披露……PPP项目回报机制……",
+      "issue": "选文110页及RM-02已表述运营收费权与确定现金权；未披露具体费率/项目合同不等于整体机制未披露。该否定过宽。",
+      "impact": "只影响缺项说明，不能据此扣掉已成立C3或连坐合法正文/指标。",
+      "protection": "显示时限缩为具体合同对价/费率/项目回报参数未核；不重跑、不改运行原件。",
+      "source_review_miss": true
+    }
+  ],
+  "source_provenance": {
+    "600820.SH": {
+      "pdf": {
+        "path": "/home/python/Quote/data/filings/announcements/blobs/b2/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc.pdf",
+        "sha256": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+        "frozen_hash_matches": true
+      },
+      "cache": {
+        "path": "/home/python/Quote/data/filings/announcements/blobs/b2/derived/business_profile_pdfium_recovery.v4/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc_57e1dd4f16ef40ff.json.gz",
+        "sha256": "a4101f860a7551132235212d906aa9559ba7c73bcf7658cf5be5b14ef2adba77",
+        "frozen_hash_matches": true
+      },
+      "quotes": [
+        {
+          "id": "source-0001",
+          "page": 9,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "sha256": "453bc708aaf79857160ee9fce20d4746c96c31db11ed55abfd41b5d2add8d54c",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0002",
+          "page": 9,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "①工程施工业务"
+          ],
+          "sha256": "99be967cdf349f3ca6980a7c4315f05e4e691eb51eaa3e1fe78bf503287aede6",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0003",
+          "page": 10,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "①工程施工业务"
+          ],
+          "sha256": "697d8564650ac1f349384a65f5e6d357766edc2c365f7a87a2e6ab0b6da08081",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0004",
+          "page": 10,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "②工程设计咨询业务"
+          ],
+          "sha256": "5aea65536e48dbe928fbbee5b8833d26c2d4fb1806e82feac28a388ed4b9a172",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0005",
+          "page": 11,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "②工程设计咨询业务"
+          ],
+          "sha256": "eaa59fee566bd27e52c2de5f95e38cafc4bef268e41e88d35614a56d0bc3bde0",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0007",
+          "page": 12,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "①工程施工及设计业务"
+          ],
+          "sha256": "c81220cb962df3c5047ecec7ab39407a85b32f578b80c64f20ac89c00f0882e3",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0008",
+          "page": 12,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "②基建投资和运营业务"
+          ],
+          "sha256": "d4cbcdb440075bbb074c0b6d809cafa351429243225acf9f52881349b100c06f",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0009",
+          "page": 13,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "②基建投资和运营业务"
+          ],
+          "sha256": "d5f9e183e061600352e5c98a8f70bd3a98e0b19d1eb11f52d4b1693fa1eff87a",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0010",
+          "page": 14,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "三、经营情况讨论与分析"
+          ],
+          "sha256": "498c93ebd75188dd81a17227b728751b6c8fc43bb262c3b1a56f259624a189dc",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0012",
+          "page": 16,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况",
+            "(一) 主营业务分析"
+          ],
+          "sha256": "c446ae0dc5809a0c91e40131edb0eec5c043fc9c985a28966fd353fa0684b6d5",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0013",
+          "page": 17,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况",
+            "(一) 主营业务分析"
+          ],
+          "sha256": "d09a2e18786564db06a00af427e0502510a2260dcb572315b0a7f8e882d08fda",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0014",
+          "page": 109,
+          "section": [
+            "第八节 财务报告",
+            "统借统还业务",
+            "34、 收入",
+            "(1). 按照业务类型披露收入确认和计量所采用的会计政策"
+          ],
+          "sha256": "bf292c2afa743a4f650ea78397463153eb7de4494b992e2ef900a018acf5fda2",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0015",
+          "page": 110,
+          "section": [
+            "第八节 财务报告",
+            "统借统还业务",
+            "34、 收入",
+            "(1). 按照业务类型披露收入确认和计量所采用的会计政策"
+          ],
+          "sha256": "da23ad0f3fae8977d497dc01db1d2e8dd8c1b9e9b5050df2904b2109fd685b5d",
+          "full_quote_in_original_pdf": true
+        }
+      ],
+      "fact_pages": {
+        "BS-01": [
+          9
+        ],
+        "BS-02": [
+          9,
+          10,
+          11
+        ],
+        "N-BS-01": [
+          9,
+          11
+        ],
+        "PS-01": [
+          9,
+          10
+        ],
+        "PS-02": [
+          10
+        ],
+        "PS-03": [
+          11
+        ],
+        "PS-04": [
+          11
+        ],
+        "N-PS-01": [
+          9,
+          11
+        ],
+        "RM-01": [
+          109,
+          110
+        ],
+        "RM-02": [
+          11,
+          110
+        ],
+        "RM-03": [
+          12,
+          110
+        ],
+        "N-RM-01": [
+          11,
+          12,
+          109,
+          110
+        ],
+        "SM-01": [
+          16
+        ],
+        "SM-02": [
+          16
+        ],
+        "SM-03": [
+          16,
+          17
+        ],
+        "N-SM-01": [
+          16,
+          17
+        ],
+        "OI-01": [
+          12
+        ],
+        "OI-03": [
+          12,
+          110
+        ],
+        "OI-04": [
+          10,
+          11
+        ],
+        "N-OI-01": [
+          11,
+          12
+        ],
+        "CM-01": [
+          14
+        ],
+        "CM-02": [
+          11,
+          12
+        ],
+        "N-CM-01": [
+          11,
+          12,
+          14
+        ],
+        "OD-01": [
+          14
+        ],
+        "OD-02": [
+          14
+        ],
+        "OD-03": [
+          14,
+          16
+        ],
+        "OD-04": [
+          14
+        ],
+        "N-OD-01": [
+          14,
+          16
+        ],
+        "MC-01": [
+          13,
+          16
+        ],
+        "MC-02": [
+          14,
+          16
+        ],
+        "N-MC-01": [
+          14,
+          16
+        ]
+      },
+      "generation_guide": "company_profile_section_guide.2026-12-01.earning-consideration.v7",
+      "review_status": "completed",
+      "independent_reference": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600820.SH.json",
+        "sha256": "8f1629d24cfdd8fecaac6dc8d4b40bad2190399a05ddfe002fffc6d45f046153"
+      }
+    },
+    "600977.SH": {
+      "pdf": {
+        "path": "/home/python/Quote/data/filings/announcements/blobs/8f/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22.pdf",
+        "sha256": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+        "frozen_hash_matches": true
+      },
+      "cache": {
+        "path": "/home/python/Quote/data/filings/announcements/blobs/8f/derived/business_profile_pdfium_recovery.v4/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22_57e1dd4f16ef40ff.json.gz",
+        "sha256": "af34ab5bae276a48d8e51c263e36a05d1a563e32757723998d44fa844198500f",
+        "frozen_hash_matches": true
+      },
+      "quotes": [
+        {
+          "id": "source-0001",
+          "page": 7,
+          "section": [
+            "第二节 公司简介和主要财务指标",
+            "七、 近三年主要会计数据和财务指标"
+          ],
+          "sha256": "1071f6c2e56c210344b182879009ea4e0a651f4af36e86256bef551e74453749",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0003",
+          "page": 14,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "sha256": "20b94dce9a1713b58bcb2bb07c7c22ab3de0080c8bf23763612a77dcce05e2f8",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0004",
+          "page": 15,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "sha256": "c0b17e5452ddb61c8ad74dfaf6bde834e6e24de0244b90269e200b5176d77e9f",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0005",
+          "page": 16,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "sha256": "92276a129aeaa0008c96898be0c09dbe555fe3546de7398d94b3b89418ff3263",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0006",
+          "page": 17,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "一、报告期内公司从事的业务情况"
+          ],
+          "sha256": "8fd43423cfe8b28044c3ed9ca1f4f5f11bc5ba03f28f23a9610f369a8be38fc1",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0007",
+          "page": 22,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "sha256": "ca88aaa92727d1e7d31c4d6746599927cc0c69c34a1dea1c0c64816a938f524d",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0008",
+          "page": 23,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "sha256": "ae8d2e140efd9125d3c1f039470f1e86190387abd3678125b90468ece7c9b3dc",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0009",
+          "page": 24,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "sha256": "76a3fa690cba270fbcfb5403a40976f3e8c436fb238dc97fb449c09795244d85",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0010",
+          "page": 25,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "sha256": "322414706724e7bac5a51b43a64e4340eb105823886e8a78f6fb03dc97c0d396",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0011",
+          "page": 26,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "五、报告期内主要经营情况"
+          ],
+          "sha256": "08963d338363fa2e81a511cee4f7ba6166d069a2e3cfe5fe04eaad91274721bc",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0012",
+          "page": 26,
+          "section": [
+            "第三节 管理层讨论与分析",
+            "主营业务分产品情况"
+          ],
+          "sha256": "377de2e2eac7b3b9fa2bfe68c4f2a8afcb8f9ab536ddb46810a5ea3805b8f682",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0013",
+          "page": 137,
+          "section": [
+            "第八节 财务报告",
+            "合同负债账面价值发生重大变动情况",
+            "34、 收入",
+            "(1). 按照业务类型披露收入确认和计量所采用的会计政策"
+          ],
+          "sha256": "13abc3ca7ae7c506e7435b10ba37346d06dc487b8075b216acd5c358d0523f93",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0014",
+          "page": 138,
+          "section": [
+            "第八节 财务报告",
+            "合同负债账面价值发生重大变动情况",
+            "34、 收入",
+            "(1). 按照业务类型披露收入确认和计量所采用的会计政策"
+          ],
+          "sha256": "be2d0de6d2e7e7ac3cc436ed75ffb7a64f2622ba1b1c2dd787ce83a8f2009103",
+          "full_quote_in_original_pdf": true
+        },
+        {
+          "id": "source-0015",
+          "page": 139,
+          "section": [
+            "第八节 财务报告",
+            "合同负债账面价值发生重大变动情况",
+            "34、 收入",
+            "(1). 按照业务类型披露收入确认和计量所采用的会计政策"
+          ],
+          "sha256": "e5a8b9c9f4b299ef536ab1ea4d5c3c83541a7823857d81a88c5c507bd54a7fba",
+          "full_quote_in_original_pdf": true
+        }
+      ],
+      "fact_pages": {
+        "BS-F1": [
+          15
+        ],
+        "BS-N1": [
+          14
+        ],
+        "BS-N2": [
+          15,
+          16
+        ],
+        "PS-N1": [
+          14
+        ],
+        "PS-N2": [
+          15
+        ],
+        "PS-N3": [
+          15
+        ],
+        "PS-N4": [
+          15
+        ],
+        "PS-N5": [
+          15,
+          16,
+          17
+        ],
+        "RM-N1": [
+          137
+        ],
+        "RM-N2": [
+          138
+        ],
+        "RM-N3": [
+          139
+        ],
+        "RM-N4": [
+          139
+        ],
+        "SM-F1": [
+          7
+        ],
+        "SM-F2": [
+          7
+        ],
+        "SM-F3": [
+          26
+        ],
+        "SM-F4": [
+          26
+        ],
+        "SM-F5": [
+          7
+        ],
+        "SM-N1": [
+          26
+        ],
+        "OP-F1": [
+          25
+        ],
+        "OP-F2": [
+          7,
+          25
+        ],
+        "OP-F3": [
+          23
+        ],
+        "OP-F4": [
+          24
+        ],
+        "OP-N1": [
+          25
+        ],
+        "CM-F1": [
+          22
+        ],
+        "CM-F2": [
+          22
+        ],
+        "CM-F3": [
+          23
+        ],
+        "CM-F5": [
+          24
+        ],
+        "CM-N1": [
+          23
+        ],
+        "OD-F1": [
+          25
+        ],
+        "OD-F2": [
+          22
+        ],
+        "OD-N1": [
+          25
+        ],
+        "MC-F1": [
+          7
+        ],
+        "MC-F2": [
+          26
+        ],
+        "MC-F3": [
+          23
+        ],
+        "MC-N1": [
+          14,
+          16,
+          25
+        ],
+        "SCP-F1": [
+          14,
+          15
+        ],
+        "SCP-F2": [
+          15,
+          16
+        ],
+        "CF-N1": [
+          23,
+          24
+        ],
+        "CF-F1": [
+          23
+        ]
+      },
+      "generation_guide": "company_profile_section_guide.2026-12-01.earning-first.v6",
+      "review_status": "completed_with_open_findings",
+      "all_narratives_and_raw_metrics_unchanged_from_saved_v6_seed": true,
+      "corrected_citation_ids": [
+        "MC-N1"
+      ],
+      "independent_reference": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600977.SH.json",
+        "sha256": "54f1ce96cd32938500fcb9825a87f52868b4567e91a40df8a781fda7a3550e36"
+      }
+    }
+  },
+  "resource_scope": {
+    "delta_physical_requests": 6,
+    "delta_conservative_tokens": 247244,
+    "cumulative_T_M_physical_requests": 15,
+    "cumulative_T_M_conservative_tokens": 770376,
+    "cost": "unknown",
+    "scope": "只计T/M；原消耗与R1增量分列，不代替整组账。"
+  },
+  "artifact_policy": "仅新增本文件；id/verdict、指标计数、必要问题index/短摘录、源章页/hash引用；事实及quote全文留原件一套。",
+  "operational_note": {
+    "temporary_files_created": 0,
+    "exception": "一次只读reader导入意外触发日志初始化，向既有QuoteBak/logs共享开发日志追加初始化消息；已告知A，未清理或覆写并行日志，随后均用JSON只读解析避免再次导入。未改运行根/首组原件/主研究库。",
+    "cleanup": "无本人独占临时目录或中间制品需要清理。"
+  },
+  "integrity_check": {
+    "checked_at": "2026-12-01T16:17:19.632847+00:00",
+    "first_audit_unchanged": true,
+    "target_absent": true,
+    "freeze": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-r1-execution-freeze.json",
+      "sha256": "9fa4ebe848079c05d5ed1807ce5d049b20fe2cf9819c0ee6054fc71b2cc791d1"
+    },
+    "source_freeze": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-source-freeze.json",
+      "sha256": "b8d1ee96d65bc832cf0abd1aa5ef18fe429fd3026c8721399c22f5e8eb4957d7"
+    },
+    "stocks": {
+      "600820.SH": {
+        "reference": {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600820.SH.json",
+          "sha256": "8f1629d24cfdd8fecaac6dc8d4b40bad2190399a05ddfe002fffc6d45f046153"
+        },
+        "final_sha256": "7d216ba8382dc490c96e1b84875fabb2f98f4ab941609aec56956cea9a72c978",
+        "result_sha256": "7ecb6a066233bacbf67182bc56295f2f6e183d636bdb201b0ecce8bc75176386"
+      },
+      "600977.SH": {
+        "reference": {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600977.SH.json",
+          "sha256": "54f1ce96cd32938500fcb9825a87f52868b4567e91a40df8a781fda7a3550e36"
+        },
+        "final_sha256": "3efee90748d71815ec87c9d045ae93d8c02e6e897de3a32270e6ffc823c8b44c",
+        "result_sha256": "6f8708907e8310f18beae17ef2d84d4a4529a36acaf1dcc3d563fc2de56f7038"
+      }
+    }
+  }
+}

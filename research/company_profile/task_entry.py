@@ -101,6 +101,19 @@ class _Budget(_PlanModel):
     billing_mode: Literal["development_unpriced"]
 
 
+class _RouteBudget(_Budget):
+    """Explicit v2 allocation within the unchanged company recovery total."""
+    max_per_logical_request: int = Field(ge=0)
+
+
+class _ZeroRecoveryPolicy(LogicalRecoveryPolicy):
+    """Use the gateway's existing zero-recovery admission without changing utils."""
+
+    def __post_init__(self) -> None:
+        if self.max_recoveries < 1 or self.max_per_logical_request != 0:
+            raise ValueError("zero-recovery policy requires a positive company limit and zero per request")
+
+
 class CompanyProfileTaskPlan(_PlanModel):
     """Parameters of one explicitly authorized research invocation, not a grant."""
     schema_version: Literal["company_profile_task_plan.v1", "company_profile_task_plan.v2"]
@@ -115,7 +128,7 @@ class CompanyProfileTaskPlan(_PlanModel):
     checkpoint_root: Path
     extract: _Profile | _RouteSnapshot
     review: _Profile | _RouteSnapshot
-    budget: _Budget
+    budget: _Budget | _RouteBudget
     review_plans: tuple[dict[str, Any], ...] = ()
     enrichment_plan: WorkpaperEnrichmentPlan | None = None
     subject_scope_limits: bool = False
@@ -149,6 +162,11 @@ class CompanyProfileTaskPlan(_PlanModel):
             self.subject_scope_limits = True
         elif not isinstance(self.extract, _Profile) or not isinstance(self.review, _Profile):
             raise ValueError("v1 plans require concrete profile contracts")
+        if isinstance(self.budget, _RouteBudget):
+            if not routed:
+                raise ValueError("max_per_logical_request requires an explicit v2 task plan")
+            if self.budget.max_per_logical_request > self.budget.recoveries:
+                raise ValueError("max_per_logical_request cannot exceed company recoveries")
         if (self.budget.logical_seconds > self.budget.seconds
             or self.budget.recoveries > self.budget.physical_requests
             or (not routed and any(p.attempt_seconds > self.budget.logical_seconds for p in (self.extract, self.review)))):
@@ -380,10 +398,12 @@ async def execute_configured_task(
     run_root.mkdir(parents=True, exist_ok=True)
     with marker.open("x", encoding="utf-8") as stream:
         json.dump({"plan_sha256": fingerprint}, stream)
+    per_logical = plan.budget.max_per_logical_request if isinstance(plan.budget, _RouteBudget) else 1
+    policy_type = _ZeroRecoveryPolicy if per_logical == 0 else LogicalRecoveryPolicy
     budget = LlmRunBudget(deadline=deadline, prices={},
         max_tokens=plan.budget.tokens, max_requests=plan.budget.physical_requests,
         max_cost_cny=plan.budget.priced_cost_cny, ledger_path=run_root/"budget.json",
-        billing_mode=DEVELOPMENT_UNPRICED_BILLING, recovery_policy=LogicalRecoveryPolicy(plan.budget.recoveries, 1),
+        billing_mode=DEVELOPMENT_UNPRICED_BILLING, recovery_policy=policy_type(plan.budget.recoveries, per_logical),
         run_authorization="company_profile_workpaper_development.2026-11-11")
     client = None
     try:

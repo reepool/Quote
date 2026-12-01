@@ -1,0 +1,125 @@
+{
+  "task": "6.GL",
+  "state": "closed_two_B_roots_removed",
+  "closed_at_utc": "2026-12-01T16:28:20.622074+00:00",
+  "readiness_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/b-cleanup-readiness.json",
+  "readiness_sha256": "459fd80b8b004e087798ce31671b03479e244f810b2490889ab16808f9e09670",
+  "removed_roots": [
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l",
+      "files": 705,
+      "logical_file_bytes": 42789429,
+      "allocated_file_bytes": 44277760,
+      "directories": 82,
+      "manifest_sha256": "51c092efd903c9d643391a741427a6958ba67c9aaddd4358ccb468f92b55d5dd"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_",
+      "files": 448,
+      "logical_file_bytes": 29707298,
+      "allocated_file_bytes": 30629888,
+      "directories": 53,
+      "manifest_sha256": "979fd0579496ad8d2d7972189df98310070987ebde0e104cf1d9bf1ca189ffcd"
+    }
+  ],
+  "removed_files": 1153,
+  "removed_logical_file_bytes": 72496727,
+  "removed_allocated_file_bytes": 74907648,
+  "credentials_config_runtime_databases_and_caches_copies_removed": true,
+  "recovery": "Runtime copies reconstruct from base HEAD/minimal diffs/safe config and retained canonical evidence; credentials must be supplied independently",
+  "persistent_seals": [
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/b-original-run-seal.json",
+      "sha256": "b96b6421a8ae43658a21a28f993e07b6f965542e656320ccc78adf259d40fbb4",
+      "original_files": 127,
+      "archived_files": 116,
+      "archived_bytes": 11674638,
+      "identical_hash_aliases": 0,
+      "derived_projection_hashes_not_duplicated": 10,
+      "all_original_archive_and_alias_hashes_verified": true,
+      "original_failure_wire_writer_checkpoints_ledgers_retained": true
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/b-r1-original-run-seal.json",
+      "sha256": "4d3342e50f82c9b84960201683301dbfdf68d66b481e1ca79a670e21116cc010",
+      "original_files": 85,
+      "archived_files": 69,
+      "archived_bytes": 8803449,
+      "identical_hash_aliases": 10,
+      "derived_projection_hashes_not_duplicated": 6,
+      "all_original_archive_and_alias_hashes_verified": true,
+      "original_failure_wire_writer_checkpoints_ledgers_retained": true
+    }
+  ],
+  "source_reproduction": {
+    "base_HEAD": "79b46bef547c82db9f1fcfac8372f54bef317a4f",
+    "product_owner_patches_replayed": 4,
+    "preexisting_dirty_patches_replayed": 2,
+    "other_production_Python_files_equal_HEAD": 298,
+    "exact_frozen_source_hashes_reproduced": true,
+    "shared_dirty_hashes_unchanged": {
+      "research/company_profile/core_evidence_selection.py": {
+        "base_sha256": "efe51b41ff2b425e52c205cdccd129ec3a1dc92b54b3b9a074ac770728da7a86",
+        "frozen_sha256": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+        "diff_sha256": "765c22b341046275d04d9700c817ab4b9f99d80d6645052cafe673cbc3fa51b3",
+        "preexisting_user_change": true,
+        "product_commit_scope": false,
+        "original_worktree_modified": false,
+        "retained_representation": "HEAD plus exact patch only; no duplicate full .py"
+      },
+      "research/company_profile/core_skeleton.py": {
+        "base_sha256": "7361026c9436a72c7feaab4dc6445499c2b622ab6004b75d146588388d30cf6d",
+        "frozen_sha256": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+        "diff_sha256": "694b44664ab8b7de64085837e66616d65c838cc4c5d4cfc10a1b7c23a6853351",
+        "preexisting_user_change": true,
+        "product_commit_scope": false,
+        "original_worktree_modified": false,
+        "retained_representation": "HEAD plus exact patch only; no duplicate full .py"
+      }
+    },
+    "Git_mutations": 0,
+    "temporary_replay_root_removed": true,
+    "duplicate_dirty_copies_removed": [],
+    "remaining_repro_files_sha256": {
+      "b-existing-dirty-core_skeleton.py.patch": "694b44664ab8b7de64085837e66616d65c838cc4c5d4cfc10a1b7c23a6853351",
+      "b-four-owner-increment.patch": "9d194018c08029c46d6933d3c8967f330a710b77c7d0b5bf444ca480f1d8eaf1",
+      "b-manifest.json": "28ebb6cd7d8baa6fc863bf5642cf17fbe38b3b1234c2d521b99f74f1be483e6c",
+      "b-existing-dirty-core_evidence_selection.py.patch": "765c22b341046275d04d9700c817ab4b9f99d80d6645052cafe673cbc3fa51b3",
+      "b-safe-route-config.json": "6b335e0bf60cb7ecdf1945958c6f6529e7c0c61864b50a4606db82de8994af23"
+    },
+    "remaining_repro_bytes": 34012
+  },
+  "first_plus_R1": {
+    "physical_requests": 40,
+    "charged_tokens": 2228618,
+    "recoveries": 4,
+    "known_supplier_total_tokens": 1527010,
+    "unknown_reserved_tokens": 701608,
+    "supplier_usage_known_attempts": 35,
+    "supplier_usage_unknown_attempts": 5,
+    "known_priced_cost_cny": "0",
+    "fee_cny": "unknown",
+    "within_group_count_caps": true
+  },
+  "first_business_seconds": 1554.9392866779817,
+  "R1_business_seconds": 902.9766307990067,
+  "main99_files555_unchanged": true,
+  "preexisting_dirty_dependencies_unchanged": true,
+  "original_failures_and_first_scores_unchanged": true,
+  "no_new20_100_or_production": true,
+  "model_calls": 0,
+  "API_calls": 0,
+  "network_calls": 0,
+  "main_writes": 0,
+  "commit_push": false,
+  "final_human_readable": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/b-profiles.md",
+    "sha256": "ae943e681da52439a6290b42d91bbc05bec3f3da2da1b42bd754544e7b446c2d"
+  },
+  "audit": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-r1-adjudication.md",
+    "sha256": "66bb7c3c1a21cc1e246649289a7a015be6fa2b2c742a0c9bb81db3f3a3cf64e1"
+  },
+  "A_62_tests_and_strict_reused": true,
+  "B_repeated_full_tests": 0
+}

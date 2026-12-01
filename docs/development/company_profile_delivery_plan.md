@@ -1,5 +1,9 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-02 [6.GL整卡评估结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/result.md)，不再续窗：六普通双池首次及一次三类共性修复后继已完，T机制/H成稿/M源审有实效，H其他收益/统计主体、G信用利息/次数耗尽、M续引仍限用。首发与后继质量分列未过正式要求，不自动新20/100；已交六开发稿、原三读/实际六API200及40物理/2228618账资源，主99/555为0写保护。下一围绕研究使用和明确问题补读；任何正式验收先形成有实测根因与退出边界的新合同，不能原样换样或追供应链/尾项。有限Review/strict/清理及本人隔离Git同卡收口。
+
+2026-12-01 当前实施[6.GL双池常规画像实效收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-dual-pool-real-effect-card.md)，用户已批准。A先冻六报告/18参考及资源，B隔离应用/配置并沿原v2普通首读/磁盘计划源核连续落实，0旧答案送模型；A独核内容/数字及主干差距，有用安全增量原owner交API，无增量则保旧稿0写。旧99/555及正式分保持，必要证据一套后清/有限Review/Git同卡收口；20/100按结果再冻具体合同，不自动放行。
+
 2026-12-01 [6.GK实现与离线闭环已完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-alignment-20261201/implementation/result.md)：8原owner局部修复、60新格式/路由用例及A独立挑战证明v4保真、新v2双池原入口/预算和持久三读；旧v1/既有555研究文件与API投影兼容，公共配置/网关不改。开发垃圾先清后做及必要证据一套后收尾，本人增量隔离Git完成。下一只准备稳定隔离版本的有界真实双池观察（尚无新发送窗口），看实际合法留存和源审质量，不重抽99或先启新20/100/生产。
 
 当前接续[6.GK双池与指标局部保真对齐](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-dual-pool-alignment-card.md)：本轮只评估并更新规范，后续把格式局部保真、原TaskService逻辑双池接入和真实payload/时限预算对齐合并实施，先保存响应/原两阶段纵向闭环，再按实际瓶颈处理并发。公共网关变更保持边界不改，旧具体源合同不清改，实际模型/route成员如实记录。真实运行先隔离稳定代码/配置并另冻候选数据/预算，不能继续旧GJ或先跑新批；供应链/小字段不追完美，每轮先清后做、必要证据一套后清，原99/555和既有dirty保护。

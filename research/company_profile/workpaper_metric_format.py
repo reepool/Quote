@@ -87,6 +87,9 @@ def _local_number(text, metric):
             # Observed 1,971万 beside 万人次; no magnitude conversion.
             text = text[:-1].strip()
     text = text.removesuffix("余").strip()
+    # Arabic ordinal spelling is comparison-only; preserved values remain null.
+    if re.fullmatch(r"第[0-9]+", text):
+        text = text[1:]
     if not (_PLAIN_DECIMAL.fullmatch(text) or _GROUPED_DECIMAL.fullmatch(text)):
         return None
     value = Decimal(text.replace(",", ""))

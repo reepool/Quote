@@ -1,0 +1,62 @@
+{
+  "task": "6.GL",
+  "status": "same_hash_independent_reference_frozen_before_new_send",
+  "authorization_reference": "2026-12-01 user annotation f8a635b6-0b4c-4d8a-a14f-6945e2ff65cc: 同意你的建议，授权推进实施",
+  "sample_kind": "six_seen_reports_development_not_formal_unseen_acceptance",
+  "knowledge_cutoff": "2026-11-25",
+  "fixed_reports": 6,
+  "core_conditions": 18,
+  "per_report_condition_ids": ["C1", "C2", "C3"],
+  "questions": ["公司做什么", "主要产品服务与业务板块", "主要赚钱方式及收入角色"],
+  "prior_source_freeze": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-automatic-core-closeout-20261201/a-source-freeze.json",
+  "prior_source_freeze_sha256": "aa5cd294e61d0b1a6349c65ddc4b23308d09a1042db4cd2c9b846f2c7038296c",
+  "reference_basis": "Reuse the exact independently read original-PDF references and GJ main-A adjudication. All six PDF and reference hashes rechecked before this card's new sends; do not derive conditions from new output. OCT optional light-asset detail remains optional.",
+  "reference_sent_to_model": false,
+  "per_stock_human_questions_allowed": false,
+  "old_semantic_answers_allowed": false,
+  "new_model_calls_before_freeze": 0,
+  "sources": [
+    {
+      "instrument_id": "601688.SH",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf",
+      "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-601688.SH.json",
+      "reference_sha256": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf",
+      "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000750.SZ.json",
+      "reference_sha256": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849"
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/db/db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff.pdf",
+      "document_version": "db7f1b8d03743243a1e37b1dbe1dbac75a88261746233ce6f4db9eea2e3b72ff",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000058.SZ.json",
+      "reference_sha256": "fc2dd405ee7938c92013e739650e02f5345072ab543f9dd38a5450011082ca2b"
+    },
+    {
+      "instrument_id": "600820.SH",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/b2/b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc.pdf",
+      "document_version": "b28345cb6a4d73cfcb54ae8d995d3574b9272e0457e684c817b3b735fd3361cc",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600820.SH.json",
+      "reference_sha256": "8f1629d24cfdd8fecaac6dc8d4b40bad2190399a05ddfe002fffc6d45f046153"
+    },
+    {
+      "instrument_id": "600977.SH",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/8f/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22.pdf",
+      "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600977.SH.json",
+      "reference_sha256": "54f1ce96cd32938500fcb9825a87f52868b4567e91a40df8a781fda7a3550e36"
+    },
+    {
+      "instrument_id": "000069.SZ",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/16/16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab.pdf",
+      "document_version": "16df4641cace3d1ac073e4f39b51e4c1827b606780049f9eab8f885f7e02f9ab",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000069.SZ.json",
+      "reference_sha256": "2265cd411409754e431f5369fc976204581517629277c40118ea7b7fb00d21df"
+    }
+  ]
+}

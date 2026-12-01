@@ -28,6 +28,11 @@ The new routed mode MUST plan reservations using each relevant role's permitted 
 #### Scenario: A pool member raises a 2500-token selection request to 32768
 - **WHEN** the permitted concrete profile has min_output_tokens=32768
 - **THEN** preflight and physical admission use that effective output reservation, while the actual accepted response and usage are recorded independently
+
+#### Scenario: A new routed plan allocates its existing recovery allowance
+- **WHEN** an explicitly configured v2 task budget allows more than one recovery for a logical request
+- **THEN** the original gateway can spend that logical allowance on its existing retries and failover, bounded by the same company-wide recovery, physical-request, token and absolute-deadline limits
+- **AND** omitted settings and historical v1 plans retain their original single-logical-recovery behavior and serialized identity, while a successor preserves prior attempts and cumulative charges
 - **AND** insufficient task budget stops before sending instead of implicitly allocating a new window
 
 ### Requirement: Nested report numbering preserves complete selected source methods

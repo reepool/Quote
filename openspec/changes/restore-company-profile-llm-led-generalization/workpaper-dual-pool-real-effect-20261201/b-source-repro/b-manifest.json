@@ -1,0 +1,57 @@
+{
+  "task": "6.GL",
+  "base_HEAD": "79b46bef547c82db9f1fcfac8372f54bef317a4f",
+  "owners": {
+    "research/company_profile/workpaper_llm.py": {
+      "base_sha256": "ef5e1764dc34e50d1c540e8ce2df74aa93eada9d83ed881914bcb397a448e258",
+      "frozen_R1_sha256": "35d2d0366eb12f0b9bb8b980dcc079a1fafb354fe68721ddb2973959fe1ec0ef",
+      "changes": "current task product owner increment only"
+    },
+    "research/company_profile/workpaper_review.py": {
+      "base_sha256": "7c7fb30a26eb6ecd2257d9f6f4bf92b2b562662be8b1c8392a77c89af6b0aa1f",
+      "frozen_R1_sha256": "554b48027b66f3f5d8b3d50209253fb03965062a3ba0e9ab1de5c5a6d65f7f8e",
+      "changes": "current task product owner increment only"
+    },
+    "research/company_profile/task_entry.py": {
+      "base_sha256": "9722a2da5491d95243be785ec9fd7404bbcdcea73313530694771198709a94fe",
+      "frozen_R1_sha256": "2bb065036d78d3d74bad1668c59d09c5ef0ab8a6f5c36d53efa1e77487be6a1e",
+      "changes": "current task product owner increment only"
+    },
+    "research/company_profile/workpaper_metric_format.py": {
+      "base_sha256": "61bcf0ba49a2158f780ff399be16d0d0682a37d455c85109178c4e69b51fd575",
+      "frozen_R1_sha256": "96acb3ae96d8ba8206babbb07e02347e55fb656a41ca391d8290ba1f6050a134",
+      "changes": "current task product owner increment only"
+    }
+  },
+  "preexisting_dirty_dependencies": {
+    "research/company_profile/core_evidence_selection.py": {
+      "base_sha256": "efe51b41ff2b425e52c205cdccd129ec3a1dc92b54b3b9a074ac770728da7a86",
+      "frozen_sha256": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+      "diff_sha256": "765c22b341046275d04d9700c817ab4b9f99d80d6645052cafe673cbc3fa51b3",
+      "preexisting_user_change": true,
+      "product_commit_scope": false,
+      "original_worktree_modified": false,
+      "retained_representation": "HEAD plus exact patch only; no duplicate full .py"
+    },
+    "research/company_profile/core_skeleton.py": {
+      "base_sha256": "7361026c9436a72c7feaab4dc6445499c2b622ab6004b75d146588388d30cf6d",
+      "frozen_sha256": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+      "diff_sha256": "694b44664ab8b7de64085837e66616d65c838cc4c5d4cfc10a1b7c23a6853351",
+      "preexisting_user_change": true,
+      "product_commit_scope": false,
+      "original_worktree_modified": false,
+      "retained_representation": "HEAD plus exact patch only; no duplicate full .py"
+    }
+  },
+  "files_sha256": {
+    "b-existing-dirty-core_skeleton.py.patch": "694b44664ab8b7de64085837e66616d65c838cc4c5d4cfc10a1b7c23a6853351",
+    "b-four-owner-increment.patch": "9d194018c08029c46d6933d3c8967f330a710b77c7d0b5bf444ca480f1d8eaf1",
+    "b-existing-dirty-core_evidence_selection.py.patch": "765c22b341046275d04d9700c817ab4b9f99d80d6645052cafe673cbc3fa51b3",
+    "b-safe-route-config.json": "6b335e0bf60cb7ecdf1945958c6f6529e7c0c61864b50a4606db82de8994af23"
+  },
+  "full_application_archive": false,
+  "credentials_headers_tokens_archived": false,
+  "shared_dirty_must_not_enter_product_Git": true,
+  "new_model_calls": 0,
+  "network_calls": 0
+}

@@ -1,0 +1,31 @@
+{
+  "task": "6.GL.R1",
+  "state": "offline_checked_waiting_A_freeze",
+  "new_model_calls": 0,
+  "network_calls": 0,
+  "first_seal_unchanged": true,
+  "same_routes_members_env": true,
+  "explicit_v7": true,
+  "movie_generation_guides_unchanged": [
+    "company_profile_section_guide.2026-12-01.earning-first.v6",
+    "company_profile_section_guide.2026-12-01.earning-first.v6",
+    "company_profile_section_guide.2026-12-01.earning-first.v6",
+    "company_profile_section_guide.2026-12-01.earning-first.v6"
+  ],
+  "inherited_recovery_check": {
+    "first_recoveries": 1,
+    "allowed_new_synthetic_recoveries": 2,
+    "next_refused": true,
+    "ledger_contains_deltas_only": true,
+    "business_markers_consumed": 0,
+    "temporary_check_removed": true
+  },
+  "plan_sha256": "23e5278f94ac712e5f3e52e637f2a02270ad8bff5f7af58a2577a6ed92532bbf",
+  "integrity_sha256": "69e45ceac5898609a76f5ccc6a4261477c4501db2b396666e51dbc4734728e80",
+  "original_deadlines": {
+    "601688.SH": 1796143422.5545378,
+    "000750.SZ": 1796143422.5545378,
+    "600820.SH": 1796143422.5545378,
+    "600977.SH": 1796143422.5545378
+  }
+}

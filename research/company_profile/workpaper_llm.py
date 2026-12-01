@@ -35,6 +35,7 @@ WORKPAPER_PROMPT_VERSION = "company_profile_workpaper.2026-11-28.subject-relatio
 SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-11-15.company-features.v4"
 STAGE_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-mechanisms.v5"
 EARNING_FIRST_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-first.v6"
+EARNING_CONSIDERATION_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-consideration.v7"
 NESTED_NUMBERING_PREPROCESSING_VERSION = "toc_sections_native_layout.v9.nested-parenthetical-items"
 SECTION_GUIDE = (
     {"questions": "做什么、产品/服务用途、怎么经营", "sources": "公司业务/经营模式；公司经营讨论/经营综述/业务回顾的实质子节，优先于纯行业背景和泛化核心竞争力", "priority": "primary"},
@@ -65,6 +66,26 @@ Read report-local actor definitions when needed; never infer roles or earnings f
 In source review compare these substantive explanations with the supplied source and use
 the existing omission finding for a real material gap; do not invent unread content or
 request another stage. This priority does not relax source, subject, period or own-final checks.
+"""
+EARNING_CONSIDERATION_SECTION_GUIDE = (
+    {"questions": "各实质主要角色付出/交付什么，取得何种对价或收益", "sources": "业务章节若只列服务、经营模式或规模而未解释收入角色，优先补选少量紧凑的本报告收入项目、分部业务定义或具体业务收入附注，区别于一般会计确认时点。销售/服务费用、利息/投资回报、租赁/经营收费是通用指引，不是行业清单；不读整份财报或所有表", "priority": "primary"},
+    *EARNING_FIRST_SECTION_GUIDE[1:],
+)
+EARNING_CONSIDERATION_INSTRUCTIONS = """When business sections only list services, modes or scale without explaining earning roles,
+prefer a few compact report-local income items, segment definitions or specific business-income
+notes. Distinguish consideration from generic accounting recognition timing; do not read the
+whole financial report or all tables. Sales/service fees, interest/investment returns and
+leasing/operating charges are general reading hints, not an industry checklist.
+In extraction, explain each material main role's source-supported contribution/delivery and
+consideration/return. 'Conducts X to earn business income' is circular, not an explanation.
+If the source does not explain the consideration, retain an explicit gap; never guess charges.
+Preserve explicit earning roles before rankings or performance figures; autonomous company
+features and supply-chain detail beyond the basics remain optional.
+In initial review, independently read the source's main earning roles before comparing the
+draft. Use existing possible_omission findings for real material gaps, retaining correct
+original business descriptions. Repair only requested targets; final verification checks
+those candidates against their own source. Keep the existing single repair/own-final process
+and all source, subject, period, numeric and schema constraints.
 """
 WORKPAPER_READING_STRATEGY = "chapter_workpaper_v1"
 AUTO_FORMAT_RECOVERY = "local_shape_before_retry.v3"
@@ -468,7 +489,9 @@ def run_workpaper(
     validation_context = workpaper_validation_context(prompt_version, metric_format_policy)
     guide_version = processing_identity.get("section_guide_version")
     earning_first = guide_version == EARNING_FIRST_SECTION_GUIDE_VERSION
-    new_guide = guide_version in {STAGE_SECTION_GUIDE_VERSION, EARNING_FIRST_SECTION_GUIDE_VERSION}
+    earning_consideration = guide_version == EARNING_CONSIDERATION_SECTION_GUIDE_VERSION
+    new_guide = guide_version in {STAGE_SECTION_GUIDE_VERSION, EARNING_FIRST_SECTION_GUIDE_VERSION,
+                                 EARNING_CONSIDERATION_SECTION_GUIDE_VERSION}
     preprocessing = source_identity.get("preprocessing_version")
     nested_numbering = preprocessing == NESTED_NUMBERING_PREPROCESSING_VERSION
     note_markers = nested_numbering or preprocessing == "toc_sections_native_layout.v8.structured-note-markers"
@@ -546,11 +569,12 @@ def run_workpaper(
                 ],
                 "max_selected_characters": limit,
                 "section_guide_version": guide_version if new_guide else SECTION_GUIDE_VERSION,
-                "reading_questions": EARNING_FIRST_SECTION_GUIDE if earning_first else STAGE_SECTION_GUIDE if new_guide else SECTION_GUIDE,
+                "reading_questions": EARNING_CONSIDERATION_SECTION_GUIDE if earning_consideration else EARNING_FIRST_SECTION_GUIDE if earning_first else STAGE_SECTION_GUIDE if new_guide else SECTION_GUIDE,
                 **reading_targets,
             },
             instructions=(STAGE_SELECTION_INSTRUCTIONS if new_guide else SELECTION_INSTRUCTIONS)
                 + ("\n" + EARNING_FIRST_INSTRUCTIONS + "\nSelect compact earning/segment definitions as primary sources when useful, including report-local actor definitions. An oversized financial-report chapter is not a reason to defer all readable children; do not expand to every note." if earning_first else "")
+                + ("\n" + EARNING_CONSIDERATION_INSTRUCTIONS if earning_consideration else "")
                 + ("\nFor this supplemental reading, select complete report-local subsections answering targeted_reading only; do not repeat a whole-company first read." if enrichment else ""), response_model=SectionSelection,
             max_output_tokens=2500, timeout_seconds=timeout,
         )
@@ -632,6 +656,7 @@ def run_workpaper(
                 + ("\n" + WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS if role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY) else "")
                 + ("\n" + WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else ""))
                 + ("\n" + EARNING_FIRST_INSTRUCTIONS if earning_first else "")
+                + ("\n" + EARNING_CONSIDERATION_INSTRUCTIONS if earning_consideration else "")
                 + ("\nThis is a supplemental reading: answer only targeted_reading questions from these original sections. Do not regenerate unrelated profile content. Keep required element keys; non-target elements have no facts and an explicit not-read-for-this-task limitation. Retain any remaining uncertainty; an answer does not establish exhaustive coverage." if enrichment else ""),
                 response_model=WorkpaperDraftResponse,
                 max_output_tokens=int(processing_identity.get("workpaper_max_output_tokens", 12_000)),

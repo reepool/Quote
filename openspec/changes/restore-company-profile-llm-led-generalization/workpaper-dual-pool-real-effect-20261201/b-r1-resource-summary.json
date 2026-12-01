@@ -1,0 +1,2046 @@
+{
+  "task": "6.GL.R1",
+  "state": "terminal_collected_and_sealed",
+  "a_terminal_confirmation": "A确认session88112 exit0、group-result终态，H结束/最后Grok00:09:20；现在执行R1首次+delta三读封存，0主写，两root保留",
+  "terminal_sha256": "b25577ed514796253944d98d257d6e91a884c7ec81233fdb473b7cc7d58f1341",
+  "seal_sha256": "4d3342e50f82c9b84960201683301dbfdf68d66b481e1ca79a670e21116cc010",
+  "first_summary_sha256": "a6a8ff31e8093d77cae475b0271aa196c5760babc7f1b8258936d83689bf6277",
+  "first_seal_sha256": "b96b6421a8ae43658a21a28f993e07b6f965542e656320ccc78adf259d40fbb4",
+  "fixed_r1_denominator": 4,
+  "original_denominator": 6,
+  "companies": [
+    {
+      "instrument_id": "601688.SH",
+      "mode": "source_and_downstream",
+      "started": true,
+      "unstarted": false,
+      "terminal_state": "completed",
+      "review_status": "completed_with_open_findings",
+      "failure_code": null,
+      "error_type": null,
+      "original_result_execution_root_key": null,
+      "elapsed_seconds": 902.533672258025,
+      "actual_latest_r1_record": {
+        "work_id": "bp-work-1c257a522edee5e6891a8a51",
+        "origin": "llm_generated",
+        "quality_review_status": "completed_with_open_findings",
+        "review_call_count": 1,
+        "calls": [
+          {
+            "purpose": "review_profile_workpaper",
+            "logical_profile": "workpaper_review",
+            "selected_profile": "workpaper_review__scorpio_grok",
+            "model": "grok-4.7",
+            "source_label": "scorpio:grok-4.7",
+            "reasoning_effort": "high",
+            "route_fingerprint": "109f06bca7ae7ff746cc42a4b3f61631bef285c257dbd08fa9e5c48c91b5b9bd",
+            "request_id": "bp-work-1c257a522edee5e6891a8a51:workpaper:review",
+            "request_hash": "dd08a11c892e9252fd92b701e17d8b7cdaa0cda60d201b4acb5f1e7d8b795987",
+            "contract_status": "accepted",
+            "finish_reason": "stop",
+            "usage": {
+              "input_tokens": 26713,
+              "output_tokens": 724,
+              "total_tokens": 60174
+            }
+          }
+        ],
+        "execution_failure": null,
+        "generation": {
+          "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+          "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+          "section_guide_version": "company_profile_section_guide.2026-12-01.earning-consideration.v7",
+          "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+          "calls": [
+            {
+              "purpose": "select_profile_sections",
+              "logical_profile": "semantic_extraction",
+              "selected_profile": "semantic_extraction__scorpio_deepseek",
+              "model": "deepseek-v4-flash",
+              "source_label": "scorpio:deepseek-flash",
+              "reasoning_effort": "high",
+              "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+              "request_id": "bp-work-25da59bde5c599d88451a888:workpaper:sections",
+              "request_hash": "ded9e201156f9aff233649fcf71794b28e8970e7b30714287b65523d1ae92901",
+              "response_hash": "08c60e20971e3cb454f3938487cff689d00438c5419aa3d57e6646579ad9cea3",
+              "contract_status": "accepted",
+              "finish_reason": "stop",
+              "usage": {
+                "input_tokens": 28647,
+                "output_tokens": 13193,
+                "total_tokens": 41840
+              },
+              "section_ids_count": 1010,
+              "physical_pages_count": 0,
+              "heading_count": 1010
+            },
+            {
+              "purpose": "extract_profile_workpaper",
+              "logical_profile": "semantic_extraction",
+              "selected_profile": "semantic_extraction__scorpio_deepseek",
+              "model": "deepseek-v4.1-flash-1017",
+              "source_label": "scorpio:deepseek-flash",
+              "reasoning_effort": "high",
+              "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+              "request_id": "bp-work-25da59bde5c599d88451a888:workpaper:extract",
+              "request_hash": "e727adec9a21a7f9cc49d5261e9e6b78e0a597be216a69d82879b0a95dfeb0f6",
+              "response_hash": "73bbc8516f7852053681d7f17e5fd2d714c11d8d4df5a17afc6e83a209af0496",
+              "contract_status": "accepted",
+              "finish_reason": "stop",
+              "usage": {
+                "input_tokens": 19324,
+                "output_tokens": 52278,
+                "total_tokens": 71602
+              },
+              "section_ids_count": 8,
+              "physical_pages_count": 18,
+              "heading_count": null
+            }
+          ]
+        },
+        "source": "new R1 writer record; first copied movie seeds excluded",
+        "canonical_record": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-output/company_profile_common_core.v1/checkpoints/bp-work-1c257a522edee5e6891a8a51.json",
+          "sha256": "9ff50ff616f9a965d75a43822a682a5df6bc21cbdeed405784617f26550fc2eb"
+        }
+      },
+      "result_diagnostic_vs_latest": "reported_separately",
+      "original_deadline_epoch": 1796143422.5545378,
+      "first": {
+        "instrument_id": "601688.SH",
+        "terminal_state": "failed",
+        "review_status": null,
+        "failure_code": null,
+        "error_type": "RuntimeError",
+        "execution_root_key": null,
+        "elapsed_seconds": 184.1984304789803,
+        "no_readable_draft": true,
+        "core_condition_denominator": 3,
+        "core_conditions_met": 0,
+        "accuracy": "not_assessable_no_readable_draft",
+        "complete_automatic_chain": false,
+        "physical_requests": 2,
+        "charged_tokens": 278091,
+        "recoveries": 1,
+        "known_supplier_total_tokens": 0,
+        "unknown_reserved_tokens": 278091,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "ledger_stopped_reason": null,
+        "ledger_denied_request": {
+          "request_id": "6b36587148f341d7af78b8ebc46e4540",
+          "logical_request_id": "d784d72b43060c8716385a5e3a793a06a949a58827f003b75639d914d582b193",
+          "attempt": 1,
+          "payload_utf8_bytes": 105860,
+          "reason": "logical_recovery_already_used"
+        },
+        "metadata_reference": {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/b-resource-summary.json",
+          "sha256": "a6a8ff31e8093d77cae475b0271aa196c5760babc7f1b8258936d83689bf6277",
+          "instrument_id": "601688.SH",
+          "section": "companies; originals in first seal"
+        }
+      },
+      "r1_first": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/601688.SH/run/first-api.json",
+        "sha256": "8e3f4b2074c8a1ad9539a5faf964be140e156f42e7dccd82445af620779b9613",
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 23,
+        "underlying_metrics": 36,
+        "profile_sha256": "aefa6d1db832a46231848ab263ebf2ec73a4b219230872f19817f8d4f974f373",
+        "latest_reading_work_id": "bp-work-25da59bde5c599d88451a888"
+      },
+      "r1_automatic": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/601688.SH/run/automatic-final-api.json",
+        "sha256": "ac92a1cb52a3a6d24ff791719317a5ff7213ab4bdd18f4f1ca01937234c608ca",
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 23,
+        "underlying_metrics": 36,
+        "profile_sha256": "2f3e32a43fa3767554c81da5ae43992fb134ed2f099df07decb0d738f9c30d7c",
+        "latest_reading_work_id": "bp-work-1c257a522edee5e6891a8a51"
+      },
+      "current": {
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 23,
+        "underlying_metrics": 36,
+        "profile_sha256": "2f3e32a43fa3767554c81da5ae43992fb134ed2f099df07decb0d738f9c30d7c",
+        "latest_reading_work_id": "bp-work-1c257a522edee5e6891a8a51"
+      },
+      "no_readable_draft": false,
+      "core_conditions_met": null,
+      "accuracy": "not_assessed_by_postrun",
+      "result_reports_r1_completed": true,
+      "r1_complete_automatic_chain": true,
+      "delta": {
+        "physical_requests": 3,
+        "charged_tokens": 173616,
+        "recoveries": 0,
+        "known_supplier_total_tokens": 173616,
+        "unknown_reserved_tokens": 0,
+        "supplier_usage_known_attempts": 3,
+        "supplier_usage_unknown_attempts": 0
+      },
+      "cumulative": {
+        "physical_requests": 5,
+        "charged_tokens": 451707,
+        "recoveries": 1
+      },
+      "within_company_count_caps": true,
+      "ledger_stopped_reason": null,
+      "ledger_denied_request": null,
+      "attempt_metadata": [
+        {
+          "sequence": 1,
+          "request_id": "20bfcae4e1494bf48c96a6eb801dca41",
+          "logical_request_id": "b832cb58c641e91cc0128fe212d8890ec6be4fbd41d1046890f50c39c7878210",
+          "source_label": "scorpio:deepseek-flash",
+          "attempt": 1,
+          "profile": "semantic_extraction__scorpio_deepseek",
+          "provider_resource": "scorpio:deepseek",
+          "model": "deepseek-v4-flash",
+          "reserved_input_tokens": 106415,
+          "reserved_output_tokens": 32768,
+          "charged_tokens": 41840,
+          "charged_cost_cny": "unknown",
+          "usage": {
+            "input_tokens": 28647,
+            "output_tokens": 13193,
+            "total_tokens": 41840
+          },
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "finish_reason": "stop",
+          "stream_summary": {
+            "event_count": 13194,
+            "content_fragments": 365,
+            "content_chars": 703,
+            "content_sha256": "08c60e20971e3cb454f3938487cff689d00438c5419aa3d57e6646579ad9cea3",
+            "reasoning_present": true,
+            "reasoning_chars": 45584,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          }
+        },
+        {
+          "sequence": 2,
+          "request_id": "7ad5ab62c9e74bc5831b697717e65a8f",
+          "logical_request_id": "e6aa0c3f3354a250f7d9a0cb455c4332d93e602f51d553117764a68db77d1188",
+          "source_label": "scorpio:deepseek-flash",
+          "attempt": 1,
+          "profile": "semantic_extraction__scorpio_deepseek",
+          "provider_resource": "scorpio:deepseek",
+          "model": "deepseek-v4-flash",
+          "reserved_input_tokens": 202578,
+          "reserved_output_tokens": 32768,
+          "charged_tokens": 71602,
+          "charged_cost_cny": "unknown",
+          "usage": {
+            "input_tokens": 19324,
+            "output_tokens": 52278,
+            "total_tokens": 71602
+          },
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "finish_reason": "stop",
+          "stream_summary": {
+            "event_count": 15384,
+            "content_fragments": 1546,
+            "content_chars": 28305,
+            "content_sha256": "73bbc8516f7852053681d7f17e5fd2d714c11d8d4df5a17afc6e83a209af0496",
+            "reasoning_present": true,
+            "reasoning_chars": 142217,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          }
+        },
+        {
+          "sequence": 3,
+          "request_id": "d0b0bf7c4cec4086abf6db47f02b9ec9",
+          "logical_request_id": "372a669c57530f15acd06366076cbecf4b71606f2df8dc137b6be1422d6ba23e",
+          "source_label": "scorpio:grok-4.7",
+          "attempt": 1,
+          "profile": "workpaper_review__scorpio_grok",
+          "provider_resource": "scorpio:grok",
+          "model": "grok-4.7",
+          "reserved_input_tokens": 216282,
+          "reserved_output_tokens": 16384,
+          "charged_tokens": 60174,
+          "charged_cost_cny": "unknown",
+          "usage": {
+            "input_tokens": 26713,
+            "output_tokens": 724,
+            "total_tokens": 60174
+          },
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "finish_reason": "stop",
+          "stream_summary": {
+            "event_count": 1388,
+            "content_fragments": 724,
+            "content_chars": 1630,
+            "content_sha256": "5af4b9d00cffe0dc51e647571bac29df0aea0a094fa49204b4d803fb0787d029",
+            "reasoning_present": true,
+            "reasoning_chars": 26903,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          }
+        }
+      ],
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/601688.SH/run/wires/001.json",
+          "sha256": "0158bac7ea3328217824f61cbac8b3f2811f73ae49756085de34bdb5e98d4656",
+          "host": "scorpio.reepool.com",
+          "request_model": "deepseek-v4-flash",
+          "response_model": "deepseek-v4-flash",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 82.69618381001055,
+          "physical_timeout_seconds": 420.0,
+          "supplier_usage": {
+            "prompt_tokens": 28647,
+            "completion_tokens": 13193,
+            "total_tokens": 41840,
+            "prompt_tokens_details": {
+              "cached_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 12827
+            },
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 28007
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "stream_summary": {
+            "event_count": 13194,
+            "content_fragments": 365,
+            "content_chars": 703,
+            "content_sha256": "08c60e20971e3cb454f3938487cff689d00438c5419aa3d57e6646579ad9cea3",
+            "reasoning_present": true,
+            "reasoning_chars": 45584,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          },
+          "protocol_observation": null,
+          "requested_output_tokens": 32768,
+          "requested_reasoning_effort": "high",
+          "content_present": true,
+          "reasoning_present": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/601688.SH/run/wires/002.json",
+          "sha256": "076d6efa978a65edbc44e69552351575e30356371a4d802e67bdf64561040376",
+          "host": "scorpio.reepool.com",
+          "request_model": "deepseek-v4-flash",
+          "response_model": "deepseek-v4.1-flash-1017",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 279.0047034699819,
+          "physical_timeout_seconds": 420.0,
+          "supplier_usage": {
+            "completion_tokens": 52278,
+            "completion_tokens_details": {
+              "reasoning_tokens": 43888
+            },
+            "prompt_tokens": 19324,
+            "prompt_tokens_details": {
+              "cached_tokens": 40
+            },
+            "total_tokens": 71602
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "stream_summary": {
+            "event_count": 15384,
+            "content_fragments": 1546,
+            "content_chars": 28305,
+            "content_sha256": "73bbc8516f7852053681d7f17e5fd2d714c11d8d4df5a17afc6e83a209af0496",
+            "reasoning_present": true,
+            "reasoning_chars": 142217,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          },
+          "protocol_observation": null,
+          "requested_output_tokens": 32768,
+          "requested_reasoning_effort": "high",
+          "content_present": true,
+          "reasoning_present": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/601688.SH/run/wires/003.json",
+          "sha256": "5b7cbf0b068214f7e9a76c145cf556d111472206f4012678dec3f4869d87fe58",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 379.2114899010048,
+          "physical_timeout_seconds": 540.0,
+          "supplier_usage": {
+            "prompt_tokens": 26713,
+            "completion_tokens": 724,
+            "total_tokens": 60174,
+            "prompt_tokens_details": {
+              "text_tokens": 26713,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 3456
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32737,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 846627200
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "stream_summary": {
+            "event_count": 1388,
+            "content_fragments": 724,
+            "content_chars": 1630,
+            "content_sha256": "5af4b9d00cffe0dc51e647571bac29df0aea0a094fa49204b4d803fb0787d029",
+            "reasoning_present": true,
+            "reasoning_chars": 26903,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          },
+          "protocol_observation": null,
+          "requested_output_tokens": 16384,
+          "requested_reasoning_effort": "high",
+          "content_present": true,
+          "reasoning_present": true
+        }
+      ]
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "mode": "source_and_downstream",
+      "started": true,
+      "unstarted": false,
+      "terminal_state": "failed",
+      "review_status": "incomplete",
+      "failure_code": "source_review_incomplete",
+      "error_type": null,
+      "original_result_execution_root_key": "review:{\"code\": \"deadline_exceeded\", \"kind\": \"gateway_error\", \"requested_profile\": \"semantic_extraction\", \"selected_profile\": \"semantic_extraction__scorpio_deepseek\"}",
+      "elapsed_seconds": 750.9965042460244,
+      "actual_latest_r1_record": {
+        "work_id": "bp-work-3d778cc72098fcd3b0f2105a",
+        "origin": "llm_generated",
+        "quality_review_status": "incomplete",
+        "review_call_count": 1,
+        "calls": [
+          {
+            "purpose": "review_profile_workpaper",
+            "logical_profile": "workpaper_review",
+            "selected_profile": "workpaper_review__deepseek",
+            "model": "deepseek-flash",
+            "source_label": "deepseek:deepseek-flash",
+            "reasoning_effort": "high",
+            "route_fingerprint": "109f06bca7ae7ff746cc42a4b3f61631bef285c257dbd08fa9e5c48c91b5b9bd",
+            "request_id": "bp-work-3d778cc72098fcd3b0f2105a:workpaper:review",
+            "request_hash": "9362accfc76ae8a8e18b3e0d3312774efdb1376e10726d146994968468db0cb7",
+            "contract_status": "accepted",
+            "finish_reason": "stop",
+            "usage": {
+              "input_tokens": 24734,
+              "output_tokens": 41250,
+              "total_tokens": 65984
+            }
+          }
+        ],
+        "execution_failure": {
+          "purpose": "repair_profile_workpaper",
+          "kind": "gateway_error",
+          "code": "deadline_exceeded",
+          "requested_profile": "semantic_extraction",
+          "selected_profile": "semantic_extraction__scorpio_deepseek",
+          "source_label": null,
+          "model": null
+        },
+        "generation": {
+          "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+          "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+          "section_guide_version": "company_profile_section_guide.2026-12-01.earning-consideration.v7",
+          "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+          "calls": [
+            {
+              "purpose": "select_profile_sections",
+              "logical_profile": "semantic_extraction",
+              "selected_profile": "semantic_extraction__zai",
+              "model": "glm-5.3-flash",
+              "source_label": "zai:glm-5.3-flash",
+              "reasoning_effort": "high",
+              "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+              "request_id": "bp-work-377bd014c84c273b12f696d4:workpaper:sections",
+              "request_hash": "f93574c1220a064074ed9d64909d6de58c744072908baa7b24219edb20390c34",
+              "response_hash": "981ca920f166ce72d4b1e445b669d0e15f96f75b4f18966b7f684bf69335c041",
+              "contract_status": "accepted",
+              "finish_reason": "stop",
+              "usage": {
+                "input_tokens": 35187,
+                "output_tokens": 7130,
+                "total_tokens": 42317
+              },
+              "section_ids_count": 1079,
+              "physical_pages_count": 0,
+              "heading_count": 1079
+            },
+            {
+              "purpose": "extract_profile_workpaper",
+              "logical_profile": "semantic_extraction",
+              "selected_profile": "semantic_extraction__scorpio_deepseek",
+              "model": "deepseek-v4-flash",
+              "source_label": "scorpio:deepseek-flash",
+              "reasoning_effort": "high",
+              "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+              "request_id": "bp-work-377bd014c84c273b12f696d4:workpaper:extract",
+              "request_hash": "511768cfb5bd7aa6be9f45e18a9312d614b729a1d15c8e02e0581d8d2a4c1384",
+              "response_hash": "9062c5a6bec61985fe4a46c14045d5bb2e8bccf5fa4444924a44d16efc12203d",
+              "contract_status": "accepted",
+              "finish_reason": "stop",
+              "usage": {
+                "input_tokens": 20349,
+                "output_tokens": 34452,
+                "total_tokens": 54801
+              },
+              "section_ids_count": 4,
+              "physical_pages_count": 34,
+              "heading_count": null
+            }
+          ]
+        },
+        "source": "new R1 writer record; first copied movie seeds excluded",
+        "canonical_record": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-output/company_profile_common_core.v1/checkpoints/bp-work-3d778cc72098fcd3b0f2105a.json",
+          "sha256": "e1a479c73c3f08b5d0a443e8bbdf24c93c30cd41e017761e4ba18af211cf84f3"
+        }
+      },
+      "result_diagnostic_vs_latest": "reported_separately",
+      "original_deadline_epoch": 1796143422.5545378,
+      "first": {
+        "instrument_id": "000750.SZ",
+        "terminal_state": "completed",
+        "review_status": "completed",
+        "failure_code": null,
+        "error_type": null,
+        "execution_root_key": null,
+        "elapsed_seconds": 870.895991856989,
+        "no_readable_draft": false,
+        "core_condition_denominator": 3,
+        "core_conditions_met": null,
+        "accuracy": "not_assessed_by_postrun",
+        "complete_automatic_chain": true,
+        "physical_requests": 5,
+        "charged_tokens": 198782,
+        "recoveries": 0,
+        "known_supplier_total_tokens": 198782,
+        "unknown_reserved_tokens": 0,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "ledger_stopped_reason": null,
+        "ledger_denied_request": null,
+        "metadata_reference": {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/b-resource-summary.json",
+          "sha256": "a6a8ff31e8093d77cae475b0271aa196c5760babc7f1b8258936d83689bf6277",
+          "instrument_id": "000750.SZ",
+          "section": "companies; originals in first seal"
+        }
+      },
+      "r1_first": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/000750.SZ/run/first-api.json",
+        "sha256": "1b45feb90da5714648b97c6e01fc7a59e073795fbe02c32a701a6b2952c81dcf",
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 23,
+        "underlying_metrics": 43,
+        "profile_sha256": "e93b6ddea930eee8d02c03ae3e2e7dd34d3f5d0791de0ba5329241716aff3819",
+        "latest_reading_work_id": "bp-work-377bd014c84c273b12f696d4"
+      },
+      "r1_automatic": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/000750.SZ/run/automatic-final-api.json",
+        "sha256": "e7fb67ed756e3aa972f2f8055993564cb4c3ecf0c09bc0327f7793d9579f6979",
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 19,
+        "underlying_metrics": 37,
+        "profile_sha256": "45e832872aff4c5d7ddc1817b2080d8964c97f7a5261989582ac62e263422764",
+        "latest_reading_work_id": "bp-work-3d778cc72098fcd3b0f2105a"
+      },
+      "current": {
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 19,
+        "underlying_metrics": 37,
+        "profile_sha256": "45e832872aff4c5d7ddc1817b2080d8964c97f7a5261989582ac62e263422764",
+        "latest_reading_work_id": "bp-work-3d778cc72098fcd3b0f2105a"
+      },
+      "no_readable_draft": false,
+      "core_conditions_met": null,
+      "accuracy": "not_assessed_by_postrun",
+      "result_reports_r1_completed": false,
+      "r1_complete_automatic_chain": false,
+      "delta": {
+        "physical_requests": 5,
+        "charged_tokens": 454749,
+        "recoveries": 2,
+        "known_supplier_total_tokens": 163102,
+        "unknown_reserved_tokens": 291647,
+        "supplier_usage_known_attempts": 3,
+        "supplier_usage_unknown_attempts": 2
+      },
+      "cumulative": {
+        "physical_requests": 10,
+        "charged_tokens": 653531,
+        "recoveries": 2
+      },
+      "within_company_count_caps": true,
+      "ledger_stopped_reason": "physical_request_token_context_or_cost_budget_exhausted",
+      "ledger_denied_request": {
+        "request_id": "8d8c5dcd45544aa2bb029e6ab2e6ed24",
+        "payload_utf8_bytes": 90899,
+        "reserved_input_tokens": 91155,
+        "reserved_output_tokens": 32768,
+        "required_tokens": 123923,
+        "remaining_tokens": 346469,
+        "required_cost_cny": "unknown",
+        "remaining_cost_cny": "unknown",
+        "context_tokens": null,
+        "remaining_requests": 0
+      },
+      "attempt_metadata": [
+        {
+          "sequence": 1,
+          "request_id": "5476b66ff26643fba7cd0982b742e041",
+          "logical_request_id": "b1228c38a1ee97c0cfa5ea3c4cf52af2c79e08c0c5106e30cb01fcfdfa9ee984",
+          "source_label": "scorpio:deepseek-flash",
+          "attempt": 1,
+          "profile": "semantic_extraction__scorpio_deepseek",
+          "provider_resource": "scorpio:deepseek",
+          "model": "deepseek-v4-flash",
+          "reserved_input_tokens": 112899,
+          "reserved_output_tokens": 32768,
+          "charged_tokens": 145667,
+          "charged_cost_cny": "unknown",
+          "usage": null,
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "stream_summary": {
+            "event_count": 4456,
+            "content_fragments": 0,
+            "content_chars": 0,
+            "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "reasoning_present": true,
+            "reasoning_chars": 17346,
+            "finish_reason": null,
+            "done": false,
+            "usage_present": false
+          },
+          "usage_status": "unknown_reserved",
+          "error_code": "response_parse_error"
+        },
+        {
+          "sequence": 2,
+          "request_id": "5476b66ff26643fba7cd0982b742e041",
+          "logical_request_id": "b1228c38a1ee97c0cfa5ea3c4cf52af2c79e08c0c5106e30cb01fcfdfa9ee984",
+          "source_label": "scorpio:deepseek-flash",
+          "attempt": 2,
+          "profile": "semantic_extraction__scorpio_deepseek",
+          "provider_resource": "scorpio:deepseek",
+          "model": "deepseek-v4-flash",
+          "reserved_input_tokens": 113212,
+          "reserved_output_tokens": 32768,
+          "charged_tokens": 145980,
+          "charged_cost_cny": "unknown",
+          "usage": null,
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "stream_summary": {
+            "event_count": 5024,
+            "content_fragments": 0,
+            "content_chars": 0,
+            "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "reasoning_present": true,
+            "reasoning_chars": 16887,
+            "finish_reason": null,
+            "done": false,
+            "usage_present": false
+          },
+          "usage_status": "unknown_reserved",
+          "error_code": "response_parse_error"
+        },
+        {
+          "sequence": 3,
+          "request_id": "e310d78109b54ca79a976ad47346eadd",
+          "logical_request_id": "b1228c38a1ee97c0cfa5ea3c4cf52af2c79e08c0c5106e30cb01fcfdfa9ee984",
+          "source_label": "zai:glm-5.3-flash",
+          "attempt": 1,
+          "profile": "semantic_extraction__zai",
+          "provider_resource": "zai",
+          "model": "glm-5.3-flash",
+          "reserved_input_tokens": 112894,
+          "reserved_output_tokens": 2500,
+          "charged_tokens": 42317,
+          "charged_cost_cny": "unknown",
+          "usage": {
+            "input_tokens": 35187,
+            "output_tokens": 7130,
+            "total_tokens": 42317
+          },
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "finish_reason": "stop",
+          "stream_summary": {
+            "event_count": 7089,
+            "content_fragments": 504,
+            "content_chars": 959,
+            "content_sha256": "981ca920f166ce72d4b1e445b669d0e15f96f75b4f18966b7f684bf69335c041",
+            "reasoning_present": true,
+            "reasoning_chars": 21918,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          }
+        },
+        {
+          "sequence": 4,
+          "request_id": "f46cd68ab24342f996cd16ad890b9c68",
+          "logical_request_id": "51db956f941d629973c1e68798bdcf6a200c239e3aae65e7d16b472eb829a2fd",
+          "source_label": "scorpio:deepseek-flash",
+          "attempt": 1,
+          "profile": "semantic_extraction__scorpio_deepseek",
+          "provider_resource": "scorpio:deepseek",
+          "model": "deepseek-v4-flash",
+          "reserved_input_tokens": 99430,
+          "reserved_output_tokens": 32768,
+          "charged_tokens": 54801,
+          "charged_cost_cny": "unknown",
+          "usage": {
+            "input_tokens": 20349,
+            "output_tokens": 34452,
+            "total_tokens": 54801
+          },
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "finish_reason": "stop",
+          "stream_summary": {
+            "event_count": 34453,
+            "content_fragments": 5690,
+            "content_chars": 15425,
+            "content_sha256": "9062c5a6bec61985fe4a46c14045d5bb2e8bccf5fa4444924a44d16efc12203d",
+            "reasoning_present": true,
+            "reasoning_chars": 97421,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          }
+        },
+        {
+          "sequence": 5,
+          "request_id": "af6be6b8e4d347bf8624157067b8bc72",
+          "logical_request_id": "0abf1eeb0f88e4a654bd3911cb6a814a196cc866f71fe6f6e888ad3767f783a3",
+          "source_label": "deepseek:deepseek-flash",
+          "attempt": 1,
+          "profile": "workpaper_review__deepseek",
+          "provider_resource": "deepseek",
+          "model": "deepseek-flash",
+          "reserved_input_tokens": 114228,
+          "reserved_output_tokens": 16384,
+          "charged_tokens": 65984,
+          "charged_cost_cny": "unknown",
+          "usage": {
+            "input_tokens": 24734,
+            "output_tokens": 41250,
+            "total_tokens": 65984
+          },
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "finish_reason": "stop",
+          "stream_summary": {
+            "event_count": 41251,
+            "content_fragments": 643,
+            "content_chars": 2217,
+            "content_sha256": "e9c4989f16523f0535177392750b9df9c2ea3d25b2e83b6c0a3303d678c1dbc9",
+            "reasoning_present": true,
+            "reasoning_chars": 140763,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          }
+        }
+      ],
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/000750.SZ/run/wires/001.json",
+          "sha256": "43f078e295d69cab412348d5c59004b39263bbf8e26e6fc98a302d9a4b803e74",
+          "host": "scorpio.reepool.com",
+          "request_model": "deepseek-v4-flash",
+          "response_model": "deepseek-v4-flash",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 58.040550600970164,
+          "physical_timeout_seconds": 420.0,
+          "supplier_usage": null,
+          "finish_reasons": [
+            null
+          ],
+          "stream_summary": {
+            "event_count": 4456,
+            "content_fragments": 0,
+            "content_chars": 0,
+            "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "reasoning_present": true,
+            "reasoning_chars": 17346,
+            "finish_reason": null,
+            "done": false,
+            "usage_present": false
+          },
+          "protocol_observation": "provider_reasoning_only_incomplete_or_empty_completion",
+          "requested_output_tokens": 32768,
+          "requested_reasoning_effort": "high",
+          "content_present": false,
+          "reasoning_present": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/000750.SZ/run/wires/002.json",
+          "sha256": "b0b2356b59592e2d447f6084cf7e46dd59f2f538fbe81d6bb1129eb3164779a4",
+          "host": "scorpio.reepool.com",
+          "request_model": "deepseek-v4-flash",
+          "response_model": "deepseek-v4-flash",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 57.01720743498299,
+          "physical_timeout_seconds": 420.0,
+          "supplier_usage": null,
+          "finish_reasons": [
+            null
+          ],
+          "stream_summary": {
+            "event_count": 5024,
+            "content_fragments": 0,
+            "content_chars": 0,
+            "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "reasoning_present": true,
+            "reasoning_chars": 16887,
+            "finish_reason": null,
+            "done": false,
+            "usage_present": false
+          },
+          "protocol_observation": "provider_reasoning_only_incomplete_or_empty_completion",
+          "requested_output_tokens": 32768,
+          "requested_reasoning_effort": "high",
+          "content_present": false,
+          "reasoning_present": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/000750.SZ/run/wires/003.json",
+          "sha256": "d442bc36f154960eba1e8f7e6c37d616c678deaa6ada71bc86df59b9de385661",
+          "host": "open.bigmodel.cn",
+          "request_model": "glm-5.3-flash",
+          "response_model": "glm-5.3-flash",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 74.70626300998265,
+          "physical_timeout_seconds": 685.1662478320068,
+          "supplier_usage": {
+            "prompt_tokens": 35187,
+            "completion_tokens": 7130,
+            "total_tokens": 42317,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 6620
+            }
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "stream_summary": {
+            "event_count": 7089,
+            "content_fragments": 504,
+            "content_chars": 959,
+            "content_sha256": "981ca920f166ce72d4b1e445b669d0e15f96f75b4f18966b7f684bf69335c041",
+            "reasoning_present": true,
+            "reasoning_chars": 21918,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          },
+          "protocol_observation": null,
+          "requested_output_tokens": 2500,
+          "requested_reasoning_effort": "high",
+          "content_present": true,
+          "reasoning_present": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/000750.SZ/run/wires/004.json",
+          "sha256": "3903feddb6f65d131019569cf7cf38f554626d97664481c9756ba2550650dced",
+          "host": "scorpio.reepool.com",
+          "request_model": "deepseek-v4-flash",
+          "response_model": "deepseek-v4-flash",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 186.3222927149618,
+          "physical_timeout_seconds": 420.0,
+          "supplier_usage": {
+            "prompt_tokens": 20349,
+            "completion_tokens": 34452,
+            "total_tokens": 54801,
+            "prompt_tokens_details": {
+              "cached_tokens": 2816
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 28761
+            },
+            "prompt_cache_hit_tokens": 2816,
+            "prompt_cache_miss_tokens": 17533
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "stream_summary": {
+            "event_count": 34453,
+            "content_fragments": 5690,
+            "content_chars": 15425,
+            "content_sha256": "9062c5a6bec61985fe4a46c14045d5bb2e8bccf5fa4444924a44d16efc12203d",
+            "reasoning_present": true,
+            "reasoning_chars": 97421,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          },
+          "protocol_observation": null,
+          "requested_output_tokens": 32768,
+          "requested_reasoning_effort": "high",
+          "content_present": true,
+          "reasoning_present": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/000750.SZ/run/wires/005.json",
+          "sha256": "8559f35ba52acc8aaee8bafe45ee04494b05a5fb0eca6632036af4bb112cab5d",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 226.88111345598008,
+          "physical_timeout_seconds": 420.0,
+          "supplier_usage": {
+            "prompt_tokens": 24734,
+            "completion_tokens": 41250,
+            "total_tokens": 65984,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 40606
+            },
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 23838
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "stream_summary": {
+            "event_count": 41251,
+            "content_fragments": 643,
+            "content_chars": 2217,
+            "content_sha256": "e9c4989f16523f0535177392750b9df9c2ea3d25b2e83b6c0a3303d678c1dbc9",
+            "reasoning_present": true,
+            "reasoning_chars": 140763,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          },
+          "protocol_observation": null,
+          "requested_output_tokens": 16384,
+          "requested_reasoning_effort": "high",
+          "content_present": true,
+          "reasoning_present": true
+        }
+      ]
+    },
+    {
+      "instrument_id": "600820.SH",
+      "mode": "source_and_downstream",
+      "started": true,
+      "unstarted": false,
+      "terminal_state": "completed",
+      "review_status": "completed",
+      "failure_code": null,
+      "error_type": null,
+      "original_result_execution_root_key": null,
+      "elapsed_seconds": 740.8048187879613,
+      "actual_latest_r1_record": {
+        "work_id": "bp-work-7b808ac55afb6d601e69604d",
+        "origin": "llm_generated",
+        "quality_review_status": "completed",
+        "review_call_count": 1,
+        "calls": [
+          {
+            "purpose": "review_profile_workpaper",
+            "logical_profile": "workpaper_review",
+            "selected_profile": "workpaper_review__scorpio_grok",
+            "model": "grok-4.7",
+            "source_label": "scorpio:grok-4.7",
+            "reasoning_effort": "high",
+            "route_fingerprint": "109f06bca7ae7ff746cc42a4b3f61631bef285c257dbd08fa9e5c48c91b5b9bd",
+            "request_id": "bp-work-7b808ac55afb6d601e69604d:workpaper:review",
+            "request_hash": "66cdf9b1f512039ea8f9780cc1875aeb63ba8616f24896403cf2bda49251bd9c",
+            "contract_status": "accepted",
+            "finish_reason": "stop",
+            "usage": {
+              "input_tokens": 22130,
+              "output_tokens": 153,
+              "total_tokens": 50397
+            }
+          }
+        ],
+        "execution_failure": null,
+        "generation": {
+          "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+          "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+          "section_guide_version": "company_profile_section_guide.2026-12-01.earning-consideration.v7",
+          "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+          "calls": [
+            {
+              "purpose": "select_profile_sections",
+              "logical_profile": "semantic_extraction",
+              "selected_profile": "semantic_extraction__deepseek",
+              "model": "deepseek-flash",
+              "source_label": "deepseek:deepseek-flash",
+              "reasoning_effort": "high",
+              "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+              "request_id": "bp-work-a06d9c40e9cfbaf11ce68b11:workpaper:sections",
+              "request_hash": "6a8b157a0750db506bcaf96c146432bb1311c65d9793117754712b8dd7acec8a",
+              "response_hash": "855e06f863bb1b4e3695c0be2b7c4fcce2c52ca41886e6f3a5ed85cbaef220a7",
+              "contract_status": "accepted",
+              "finish_reason": "stop",
+              "usage": {
+                "input_tokens": 36582,
+                "output_tokens": 13739,
+                "total_tokens": 50321
+              },
+              "section_ids_count": 1382,
+              "physical_pages_count": 0,
+              "heading_count": 1382
+            },
+            {
+              "purpose": "extract_profile_workpaper",
+              "logical_profile": "semantic_extraction",
+              "selected_profile": "semantic_extraction__deepseek",
+              "model": "deepseek-flash",
+              "source_label": "deepseek:deepseek-flash",
+              "reasoning_effort": "high",
+              "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+              "request_id": "bp-work-a06d9c40e9cfbaf11ce68b11:workpaper:extract",
+              "request_hash": "9d5ae86f3c3e53eefb1f05abe8e19a9c03cb5b272ae266f53c15b8f2d25ff04a",
+              "response_hash": "51324884517ee9c3da6c48cd04f0eda76f9b0d65df39a20d8b851e09cc066c07",
+              "contract_status": "accepted",
+              "finish_reason": "stop",
+              "usage": {
+                "input_tokens": 12938,
+                "output_tokens": 37560,
+                "total_tokens": 50498
+              },
+              "section_ids_count": 8,
+              "physical_pages_count": 11,
+              "heading_count": null
+            }
+          ]
+        },
+        "source": "new R1 writer record; first copied movie seeds excluded",
+        "canonical_record": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-output/company_profile_common_core.v1/checkpoints/bp-work-7b808ac55afb6d601e69604d.json",
+          "sha256": "4e63b1aab488330e2db4a26e6924adcdd2ec785db31dcff4d8efc4c940c64ca9"
+        }
+      },
+      "result_diagnostic_vs_latest": "reported_separately",
+      "original_deadline_epoch": 1796143422.5545378,
+      "first": {
+        "instrument_id": "600820.SH",
+        "terminal_state": "completed",
+        "review_status": "completed_with_open_findings",
+        "failure_code": null,
+        "error_type": null,
+        "execution_root_key": null,
+        "elapsed_seconds": 940.6857796520344,
+        "no_readable_draft": false,
+        "core_condition_denominator": 3,
+        "core_conditions_met": null,
+        "accuracy": "not_assessed_by_postrun",
+        "complete_automatic_chain": true,
+        "physical_requests": 5,
+        "charged_tokens": 193959,
+        "recoveries": 0,
+        "known_supplier_total_tokens": 193959,
+        "unknown_reserved_tokens": 0,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "ledger_stopped_reason": null,
+        "ledger_denied_request": null,
+        "metadata_reference": {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/b-resource-summary.json",
+          "sha256": "a6a8ff31e8093d77cae475b0271aa196c5760babc7f1b8258936d83689bf6277",
+          "instrument_id": "600820.SH",
+          "section": "companies; originals in first seal"
+        }
+      },
+      "r1_first": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600820.SH/run/first-api.json",
+        "sha256": "d858b6fb13a08e66f486d5fd6960ce69a1dfbf91f84897846294ba6c3c029103",
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 31,
+        "underlying_metrics": 42,
+        "profile_sha256": "b2ecbd13246c0c4ac425c4669a9b75e2604bcdcdc19b2d88d4ce622a237a08d2",
+        "latest_reading_work_id": "bp-work-a06d9c40e9cfbaf11ce68b11"
+      },
+      "r1_automatic": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600820.SH/run/automatic-final-api.json",
+        "sha256": "7d216ba8382dc490c96e1b84875fabb2f98f4ab941609aec56956cea9a72c978",
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 31,
+        "underlying_metrics": 42,
+        "profile_sha256": "bb40afa4a723a9cb46fbfc820777ae7546d07d168c292929cc9cc2ac3b6615fc",
+        "latest_reading_work_id": "bp-work-7b808ac55afb6d601e69604d"
+      },
+      "current": {
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 31,
+        "underlying_metrics": 42,
+        "profile_sha256": "bb40afa4a723a9cb46fbfc820777ae7546d07d168c292929cc9cc2ac3b6615fc",
+        "latest_reading_work_id": "bp-work-7b808ac55afb6d601e69604d"
+      },
+      "no_readable_draft": false,
+      "core_conditions_met": null,
+      "accuracy": "not_assessed_by_postrun",
+      "result_reports_r1_completed": true,
+      "r1_complete_automatic_chain": true,
+      "delta": {
+        "physical_requests": 3,
+        "charged_tokens": 151216,
+        "recoveries": 0,
+        "known_supplier_total_tokens": 151216,
+        "unknown_reserved_tokens": 0,
+        "supplier_usage_known_attempts": 3,
+        "supplier_usage_unknown_attempts": 0
+      },
+      "cumulative": {
+        "physical_requests": 8,
+        "charged_tokens": 345175,
+        "recoveries": 0
+      },
+      "within_company_count_caps": true,
+      "ledger_stopped_reason": null,
+      "ledger_denied_request": null,
+      "attempt_metadata": [
+        {
+          "sequence": 1,
+          "request_id": "0f45bf9302974a65b14b6c4338e28099",
+          "logical_request_id": "141f1f426571e0cbf1362fddf1df3f2f6ed5f96489f0b8e8ab9c2e27f421fc22",
+          "source_label": "deepseek:deepseek-flash",
+          "attempt": 1,
+          "profile": "semantic_extraction__deepseek",
+          "provider_resource": "deepseek",
+          "model": "deepseek-flash",
+          "reserved_input_tokens": 129531,
+          "reserved_output_tokens": 2500,
+          "charged_tokens": 50321,
+          "charged_cost_cny": "unknown",
+          "usage": {
+            "input_tokens": 36582,
+            "output_tokens": 13739,
+            "total_tokens": 50321
+          },
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "finish_reason": "stop",
+          "stream_summary": {
+            "event_count": 13740,
+            "content_fragments": 409,
+            "content_chars": 843,
+            "content_sha256": "855e06f863bb1b4e3695c0be2b7c4fcce2c52ca41886e6f3a5ed85cbaef220a7",
+            "reasoning_present": true,
+            "reasoning_chars": 51130,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          }
+        },
+        {
+          "sequence": 2,
+          "request_id": "f8322ab1188047a3bfbc736dd3049e43",
+          "logical_request_id": "fd2d01bbf7462101a3b532fa6ad606b6482703641d5e4b03a2988372d5253cdc",
+          "source_label": "deepseek:deepseek-flash",
+          "attempt": 1,
+          "profile": "semantic_extraction__deepseek",
+          "provider_resource": "deepseek",
+          "model": "deepseek-flash",
+          "reserved_input_tokens": 65639,
+          "reserved_output_tokens": 12000,
+          "charged_tokens": 50498,
+          "charged_cost_cny": "unknown",
+          "usage": {
+            "input_tokens": 12938,
+            "output_tokens": 37560,
+            "total_tokens": 50498
+          },
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "finish_reason": "stop",
+          "stream_summary": {
+            "event_count": 37551,
+            "content_fragments": 9042,
+            "content_chars": 28702,
+            "content_sha256": "51324884517ee9c3da6c48cd04f0eda76f9b0d65df39a20d8b851e09cc066c07",
+            "reasoning_present": true,
+            "reasoning_chars": 89243,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          }
+        },
+        {
+          "sequence": 3,
+          "request_id": "c333a0d8c6174824b38f80ec074ed8c7",
+          "logical_request_id": "a69719ab1024504d71097590dff4e95a26b9892fcacee141b8e3080856d041f3",
+          "source_label": "scorpio:grok-4.7",
+          "attempt": 1,
+          "profile": "workpaper_review__scorpio_grok",
+          "provider_resource": "scorpio:grok",
+          "model": "grok-4.7",
+          "reserved_input_tokens": 87785,
+          "reserved_output_tokens": 16384,
+          "charged_tokens": 50397,
+          "charged_cost_cny": "unknown",
+          "usage": {
+            "input_tokens": 22130,
+            "output_tokens": 153,
+            "total_tokens": 50397
+          },
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "finish_reason": "stop",
+          "stream_summary": {
+            "event_count": 376,
+            "content_fragments": 153,
+            "content_chars": 301,
+            "content_sha256": "6f65fc3804ae3ccba60c0453dd2cce6f7a40f47bfcba76847ecb5c5f806295cb",
+            "reasoning_present": true,
+            "reasoning_chars": 21520,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          }
+        }
+      ],
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600820.SH/run/wires/001.json",
+          "sha256": "a80017f2a1c108148ab175050cfc319fff6c20a7944f0d91e0de3b540b3e17c0",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 84.49093951401301,
+          "physical_timeout_seconds": 360.0,
+          "supplier_usage": {
+            "prompt_tokens": 36582,
+            "completion_tokens": 13739,
+            "total_tokens": 50321,
+            "prompt_tokens_details": {
+              "cached_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13329
+            },
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 35942
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "stream_summary": {
+            "event_count": 13740,
+            "content_fragments": 409,
+            "content_chars": 843,
+            "content_sha256": "855e06f863bb1b4e3695c0be2b7c4fcce2c52ca41886e6f3a5ed85cbaef220a7",
+            "reasoning_present": true,
+            "reasoning_chars": 51130,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          },
+          "protocol_observation": null,
+          "requested_output_tokens": 2500,
+          "requested_reasoning_effort": "high",
+          "content_present": true,
+          "reasoning_present": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600820.SH/run/wires/002.json",
+          "sha256": "4e2cee2a85737e99feddd90d40b1f1c4ee28a06e9e72a150688150a9e0452ce1",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 184.63175794994459,
+          "physical_timeout_seconds": 360.0,
+          "supplier_usage": {
+            "prompt_tokens": 12938,
+            "completion_tokens": 37560,
+            "total_tokens": 50498,
+            "prompt_tokens_details": {
+              "cached_tokens": 2816
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 28516
+            },
+            "prompt_cache_hit_tokens": 2816,
+            "prompt_cache_miss_tokens": 10122
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "stream_summary": {
+            "event_count": 37551,
+            "content_fragments": 9042,
+            "content_chars": 28702,
+            "content_sha256": "51324884517ee9c3da6c48cd04f0eda76f9b0d65df39a20d8b851e09cc066c07",
+            "reasoning_present": true,
+            "reasoning_chars": 89243,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          },
+          "protocol_observation": null,
+          "requested_output_tokens": 12000,
+          "requested_reasoning_effort": "high",
+          "content_present": true,
+          "reasoning_present": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600820.SH/run/wires/003.json",
+          "sha256": "5ff19bf9bb384c5ece72b556e38ca35ce31f95e2e39b03f61c175dd0ca493cf8",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 337.6758409650065,
+          "physical_timeout_seconds": 540.0,
+          "supplier_usage": {
+            "prompt_tokens": 22130,
+            "completion_tokens": 153,
+            "total_tokens": 50397,
+            "prompt_tokens_details": {
+              "text_tokens": 22130,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 28114,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 721255600
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "stream_summary": {
+            "event_count": 376,
+            "content_fragments": 153,
+            "content_chars": 301,
+            "content_sha256": "6f65fc3804ae3ccba60c0453dd2cce6f7a40f47bfcba76847ecb5c5f806295cb",
+            "reasoning_present": true,
+            "reasoning_chars": 21520,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          },
+          "protocol_observation": null,
+          "requested_output_tokens": 16384,
+          "requested_reasoning_effort": "high",
+          "content_present": true,
+          "reasoning_present": true
+        }
+      ]
+    },
+    {
+      "instrument_id": "600977.SH",
+      "mode": "saved_review_only",
+      "started": true,
+      "unstarted": false,
+      "terminal_state": "completed",
+      "review_status": "completed_with_open_findings",
+      "failure_code": null,
+      "error_type": null,
+      "original_result_execution_root_key": "review:{\"code\": \"deadline_exceeded\", \"kind\": \"gateway_error\", \"requested_profile\": \"workpaper_review\", \"selected_profile\": \"workpaper_review__scorpio_grok\"}",
+      "elapsed_seconds": 633.8153145150281,
+      "actual_latest_r1_record": {
+        "work_id": "bp-work-4312250faf8a956e0e15fe9b",
+        "origin": "llm_generated",
+        "quality_review_status": "completed_with_open_findings",
+        "review_call_count": 3,
+        "calls": [
+          {
+            "purpose": "review_profile_workpaper",
+            "logical_profile": "workpaper_review",
+            "selected_profile": "workpaper_review__scorpio_grok",
+            "model": "grok-4.7",
+            "source_label": "scorpio:grok-4.7",
+            "reasoning_effort": "high",
+            "route_fingerprint": "109f06bca7ae7ff746cc42a4b3f61631bef285c257dbd08fa9e5c48c91b5b9bd",
+            "request_id": "bp-work-4312250faf8a956e0e15fe9b:workpaper:review",
+            "request_hash": "8d0f3d23f5737509912df4582fc964731b7df0d86c3af751346c4fccc4c8256e",
+            "contract_status": "accepted",
+            "finish_reason": "stop",
+            "usage": {
+              "input_tokens": 25918,
+              "output_tokens": 2032,
+              "total_tokens": 70072
+            }
+          },
+          {
+            "purpose": "repair_profile_workpaper",
+            "logical_profile": "semantic_extraction",
+            "selected_profile": "semantic_extraction__deepseek",
+            "model": "deepseek-flash",
+            "source_label": "deepseek:deepseek-flash",
+            "reasoning_effort": "high",
+            "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+            "request_id": "bp-work-4312250faf8a956e0e15fe9b:workpaper:repair",
+            "request_hash": "a57797349ef43a95474288aa1827ac8ea3796c580a2c6b28823db61a6cd06c31",
+            "contract_status": "accepted",
+            "finish_reason": "stop",
+            "usage": {
+              "input_tokens": 10408,
+              "output_tokens": 530,
+              "total_tokens": 10938
+            }
+          },
+          {
+            "purpose": "verify_profile_workpaper_repair",
+            "logical_profile": "workpaper_review",
+            "selected_profile": "workpaper_review__scorpio_grok",
+            "model": "grok-4.7",
+            "source_label": "scorpio:grok-4.7",
+            "reasoning_effort": "high",
+            "route_fingerprint": "109f06bca7ae7ff746cc42a4b3f61631bef285c257dbd08fa9e5c48c91b5b9bd",
+            "request_id": "bp-work-4312250faf8a956e0e15fe9b:workpaper:repair-verify",
+            "request_hash": "830d0f36a62215a8daf99c60062cfdf42b33e33a7b99ceaf1d777a34857a2ddb",
+            "contract_status": "accepted",
+            "finish_reason": "stop",
+            "usage": {
+              "input_tokens": 12500,
+              "output_tokens": 156,
+              "total_tokens": 15018
+            }
+          }
+        ],
+        "execution_failure": null,
+        "generation": {
+          "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+          "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+          "section_guide_version": "company_profile_section_guide.2026-12-01.earning-first.v6",
+          "local_metric_format_policy": "source_metric_unparsed_value_null.v4.local-preservation",
+          "calls": [
+            {
+              "purpose": "select_profile_sections",
+              "logical_profile": "semantic_extraction",
+              "selected_profile": "semantic_extraction__scorpio_deepseek",
+              "model": "deepseek-v4.1-flash-1017",
+              "source_label": "scorpio:deepseek-flash",
+              "reasoning_effort": "high",
+              "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+              "request_id": "bp-work-6ac0a1bd1393c165281ceaff:workpaper:sections",
+              "request_hash": "dbea2c694d681ec0f09f9cb93ae7aa977b94aed76e286c8c3270d0ddcc10c024",
+              "response_hash": "dee8160979871fb0a9cf2eb1e1c5c2a0502d0e2c28f26d53de4d245ae8d95648",
+              "contract_status": "accepted",
+              "finish_reason": "stop",
+              "usage": {
+                "input_tokens": 31871,
+                "output_tokens": 13202,
+                "total_tokens": 45073
+              },
+              "section_ids_count": 1212,
+              "physical_pages_count": 0,
+              "heading_count": 1212
+            },
+            {
+              "purpose": "extract_profile_workpaper",
+              "logical_profile": "semantic_extraction",
+              "selected_profile": "semantic_extraction__zai",
+              "model": "glm-5.3-flash",
+              "source_label": "zai:glm-5.3-flash",
+              "reasoning_effort": "high",
+              "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+              "request_id": "bp-work-6ac0a1bd1393c165281ceaff:workpaper:extract",
+              "request_hash": "4ea1c81257f6dbbdb78afb0527efa742d000ecbe823a484041b554ea9e86c94f",
+              "response_hash": "7f1c35849a1321404d14d471f143b665d6b12b35ad00b6b769c976dba3099141",
+              "contract_status": "accepted",
+              "finish_reason": "stop",
+              "usage": {
+                "input_tokens": 12904,
+                "output_tokens": 51322,
+                "total_tokens": 64226
+              },
+              "section_ids_count": 5,
+              "physical_pages_count": 14,
+              "heading_count": null
+            }
+          ]
+        },
+        "source": "new R1 writer record; first copied movie seeds excluded",
+        "canonical_record": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-output/company_profile_common_core.v1/checkpoints/bp-work-4312250faf8a956e0e15fe9b.json",
+          "sha256": "8cba0132834aa456a451ea3e3422433f5305eb1fcba5a6f90abe043f708524c8"
+        }
+      },
+      "result_diagnostic_vs_latest": "prior_failure_diagnostic_does_not_override_new_completed_review",
+      "original_deadline_epoch": 1796143422.5545378,
+      "first": {
+        "instrument_id": "600977.SH",
+        "terminal_state": "failed",
+        "review_status": "failed",
+        "failure_code": "source_review_failed",
+        "error_type": null,
+        "execution_root_key": "review:{\"code\": \"deadline_exceeded\", \"kind\": \"gateway_error\", \"requested_profile\": \"workpaper_review\", \"selected_profile\": \"workpaper_review__scorpio_grok\"}",
+        "elapsed_seconds": 1261.6648229550337,
+        "no_readable_draft": false,
+        "core_condition_denominator": 3,
+        "core_conditions_met": null,
+        "accuracy": "not_assessed_by_postrun",
+        "complete_automatic_chain": false,
+        "physical_requests": 4,
+        "charged_tokens": 329173,
+        "recoveries": 1,
+        "known_supplier_total_tokens": 197303,
+        "unknown_reserved_tokens": 131870,
+        "charged_cost_cny": "unknown",
+        "cost_status": "unknown",
+        "ledger_stopped_reason": null,
+        "ledger_denied_request": {
+          "request_id": "9df94d90dd5a493c9ec65bf7f6ed5f5a",
+          "logical_request_id": "9b39de56ff2ff169f11f05b0b11207ba5d138e9d5d1f85f28dd430f228f69d47",
+          "attempt": 1,
+          "payload_utf8_bytes": 98837,
+          "reason": "logical_recovery_already_used"
+        },
+        "metadata_reference": {
+          "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/b-resource-summary.json",
+          "sha256": "a6a8ff31e8093d77cae475b0271aa196c5760babc7f1b8258936d83689bf6277",
+          "instrument_id": "600977.SH",
+          "section": "companies; originals in first seal"
+        }
+      },
+      "r1_first": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600977.SH/run/first-api.json",
+        "available": false,
+        "nonempty": false,
+        "visible_facts": 0,
+        "sha256": null
+      },
+      "r1_automatic": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600977.SH/run/automatic-final-api.json",
+        "available": false,
+        "nonempty": false,
+        "visible_facts": 0,
+        "sha256": null
+      },
+      "current": {
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 39,
+        "underlying_metrics": 63,
+        "profile_sha256": "d57baffc35148824162e2d739af94f707cbfe0d9fdb78b762a331e969e80a8b7",
+        "latest_reading_work_id": "bp-work-4312250faf8a956e0e15fe9b"
+      },
+      "no_readable_draft": false,
+      "core_conditions_met": null,
+      "accuracy": "not_assessed_by_postrun",
+      "result_reports_r1_completed": true,
+      "r1_complete_automatic_chain": true,
+      "delta": {
+        "physical_requests": 3,
+        "charged_tokens": 96028,
+        "recoveries": 0,
+        "known_supplier_total_tokens": 96028,
+        "unknown_reserved_tokens": 0,
+        "supplier_usage_known_attempts": 3,
+        "supplier_usage_unknown_attempts": 0
+      },
+      "cumulative": {
+        "physical_requests": 7,
+        "charged_tokens": 425201,
+        "recoveries": 1
+      },
+      "within_company_count_caps": true,
+      "ledger_stopped_reason": null,
+      "ledger_denied_request": null,
+      "attempt_metadata": [
+        {
+          "sequence": 1,
+          "request_id": "3a91127ac3b24c86af0e54665d089050",
+          "logical_request_id": "c0cee4fca7486de11083d2c98650dbbb03b48630939350998a054a49a074c45e",
+          "source_label": "scorpio:grok-4.7",
+          "attempt": 1,
+          "profile": "workpaper_review__scorpio_grok",
+          "provider_resource": "scorpio:grok",
+          "model": "grok-4.7",
+          "reserved_input_tokens": 99541,
+          "reserved_output_tokens": 16384,
+          "charged_tokens": 70072,
+          "charged_cost_cny": "unknown",
+          "usage": {
+            "input_tokens": 25918,
+            "output_tokens": 2032,
+            "total_tokens": 70072
+          },
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "finish_reason": "stop",
+          "stream_summary": {
+            "event_count": 3150,
+            "content_fragments": 2032,
+            "content_chars": 4677,
+            "content_sha256": "bcc5c36941bc0e3b6cab177e5956fb54fe94babd7a2747f9dafa7b14401618ac",
+            "reasoning_present": true,
+            "reasoning_chars": 37790,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          }
+        },
+        {
+          "sequence": 2,
+          "request_id": "3dac9d8ddf2045fe8f935dad6c727dba",
+          "logical_request_id": "fd8bf2944a0307f48cf128dcfe94fd7dfcacf2de6aa563daf7ea8cc6a1e3dc08",
+          "source_label": "deepseek:deepseek-flash",
+          "attempt": 1,
+          "profile": "semantic_extraction__deepseek",
+          "provider_resource": "deepseek",
+          "model": "deepseek-flash",
+          "reserved_input_tokens": 52061,
+          "reserved_output_tokens": 16384,
+          "charged_tokens": 10938,
+          "charged_cost_cny": "unknown",
+          "usage": {
+            "input_tokens": 10408,
+            "output_tokens": 530,
+            "total_tokens": 10938
+          },
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "finish_reason": "stop",
+          "stream_summary": {
+            "event_count": 531,
+            "content_fragments": 101,
+            "content_chars": 271,
+            "content_sha256": "7b6ca79e04d6833c7a23497596ca0ed4b5fd9a26ad5491db8738883890a37678",
+            "reasoning_present": true,
+            "reasoning_chars": 1568,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          }
+        },
+        {
+          "sequence": 3,
+          "request_id": "6403260b316f451da4f602d4348340ab",
+          "logical_request_id": "382f56217c9c893c473814ba9c53e99e3d0a46f629a6a914f5025534681e0fcf",
+          "source_label": "scorpio:grok-4.7",
+          "attempt": 1,
+          "profile": "workpaper_review__scorpio_grok",
+          "provider_resource": "scorpio:grok",
+          "model": "grok-4.7",
+          "reserved_input_tokens": 48945,
+          "reserved_output_tokens": 16384,
+          "charged_tokens": 15018,
+          "charged_cost_cny": "unknown",
+          "usage": {
+            "input_tokens": 12500,
+            "output_tokens": 156,
+            "total_tokens": 15018
+          },
+          "status": "success",
+          "billing_basis": "unpriced_development_observation",
+          "cost_status": "unknown",
+          "finish_reason": "stop",
+          "stream_summary": {
+            "event_count": 179,
+            "content_fragments": 156,
+            "content_chars": 617,
+            "content_sha256": "eff788191180a91b3e69017438130d03d91a0cb18d23fee46ef6d14beb9e1077",
+            "reasoning_present": true,
+            "reasoning_chars": 658,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          }
+        }
+      ],
+      "wire_receipts": [
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600977.SH/run/wires/001.json",
+          "sha256": "037f2f03828081a91b70e33967b48a8f7329a21b92fa88d4038b65a012e9490f",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 517.2788346890011,
+          "physical_timeout_seconds": 540.0,
+          "supplier_usage": {
+            "prompt_tokens": 25918,
+            "completion_tokens": 2032,
+            "total_tokens": 70072,
+            "prompt_tokens_details": {
+              "text_tokens": 25918,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 42122,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 1071108800
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "stream_summary": {
+            "event_count": 3150,
+            "content_fragments": 2032,
+            "content_chars": 4677,
+            "content_sha256": "bcc5c36941bc0e3b6cab177e5956fb54fe94babd7a2747f9dafa7b14401618ac",
+            "reasoning_present": true,
+            "reasoning_chars": 37790,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          },
+          "protocol_observation": null,
+          "requested_output_tokens": 16384,
+          "requested_reasoning_effort": "high",
+          "content_present": true,
+          "reasoning_present": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600977.SH/run/wires/002.json",
+          "sha256": "47b45b5b5c2e0e2da357615942e261c3031842a8c35d82524f58bd715ba8837f",
+          "host": "api.deepseek.com",
+          "request_model": "deepseek-flash",
+          "response_model": "deepseek-flash",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 3.0301907469984144,
+          "physical_timeout_seconds": 360.0,
+          "supplier_usage": {
+            "prompt_tokens": 10408,
+            "completion_tokens": 530,
+            "total_tokens": 10938,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 428
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 9256
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "stream_summary": {
+            "event_count": 531,
+            "content_fragments": 101,
+            "content_chars": 271,
+            "content_sha256": "7b6ca79e04d6833c7a23497596ca0ed4b5fd9a26ad5491db8738883890a37678",
+            "reasoning_present": true,
+            "reasoning_chars": 1568,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          },
+          "protocol_observation": null,
+          "requested_output_tokens": 16384,
+          "requested_reasoning_effort": "high",
+          "content_present": true,
+          "reasoning_present": true
+        },
+        {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/600977.SH/run/wires/003.json",
+          "sha256": "120e38ec2dd509e1d982ee1fe0278f9c9724eed1458461961085244ffe035b97",
+          "host": "scorpio.reepool.com",
+          "request_model": "grok-4.7",
+          "response_model": "grok-4.7",
+          "status_code": 200,
+          "error_type": null,
+          "elapsed_seconds": 23.216635081975255,
+          "physical_timeout_seconds": 540.0,
+          "supplier_usage": {
+            "prompt_tokens": 12500,
+            "completion_tokens": 156,
+            "total_tokens": 15018,
+            "prompt_tokens_details": {
+              "text_tokens": 12500,
+              "audio_tokens": 0,
+              "image_tokens": 0,
+              "cached_tokens": 1152
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2362,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "num_sources_used": 0,
+            "cost_in_usd_ticks": 130492000
+          },
+          "finish_reasons": [
+            "stop"
+          ],
+          "stream_summary": {
+            "event_count": 179,
+            "content_fragments": 156,
+            "content_chars": 617,
+            "content_sha256": "eff788191180a91b3e69017438130d03d91a0cb18d23fee46ef6d14beb9e1077",
+            "reasoning_present": true,
+            "reasoning_chars": 658,
+            "finish_reason": "stop",
+            "done": true,
+            "usage_present": true
+          },
+          "protocol_observation": null,
+          "requested_output_tokens": 16384,
+          "requested_reasoning_effort": "high",
+          "content_present": true,
+          "reasoning_present": true
+        }
+      ]
+    }
+  ],
+  "consistency": {
+    "state": "verified_nonempty_subset",
+    "query_export_fresh_equal": true,
+    "annual_export_detail_batch_fresh_equal": true,
+    "found_instrument_ids": [
+      "000750.SZ",
+      "600820.SH",
+      "600977.SH",
+      "601688.SH"
+    ],
+    "nonempty_instrument_ids": [
+      "000750.SZ",
+      "600820.SH",
+      "600977.SH",
+      "601688.SH"
+    ],
+    "missing_instrument_ids": [],
+    "current_profiles": {
+      "601688.SH": {
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 23,
+        "underlying_metrics": 36,
+        "profile_sha256": "2f3e32a43fa3767554c81da5ae43992fb134ed2f099df07decb0d738f9c30d7c",
+        "latest_reading_work_id": "bp-work-1c257a522edee5e6891a8a51"
+      },
+      "000750.SZ": {
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 19,
+        "underlying_metrics": 37,
+        "profile_sha256": "45e832872aff4c5d7ddc1817b2080d8964c97f7a5261989582ac62e263422764",
+        "latest_reading_work_id": "bp-work-3d778cc72098fcd3b0f2105a"
+      },
+      "600820.SH": {
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 31,
+        "underlying_metrics": 42,
+        "profile_sha256": "bb40afa4a723a9cb46fbfc820777ae7546d07d168c292929cc9cc2ac3b6615fc",
+        "latest_reading_work_id": "bp-work-7b808ac55afb6d601e69604d"
+      },
+      "600977.SH": {
+        "available": true,
+        "nonempty": true,
+        "visible_facts": 39,
+        "underlying_metrics": 63,
+        "profile_sha256": "d57baffc35148824162e2d739af94f707cbfe0d9fdb78b762a331e969e80a8b7",
+        "latest_reading_work_id": "bp-work-4312250faf8a956e0e15fe9b"
+      }
+    },
+    "exported_files_sha256": {
+      "export/601688.SH_2025-12-31.json": "39197bc125bc13faf02f37b3f94dd19a02707c82b4801891231044d8a7c3b307",
+      "export/601688.SH_2025-12-31.md": "360232104c8ffa356b666bda03dcc280fd3ffe2b5637ca4e8dbcab8c512d7ec3",
+      "export/000750.SZ_2025-12-31.json": "c224dc817382b7221817e291a264f2ea8b9983630d3b14b33f52abe9ffacd831",
+      "export/000750.SZ_2025-12-31.md": "1f4dd72686809ca9dd8e34198e8b88a54ae4c4cb5f8d846c4ced67ca2fea1bf9",
+      "export/600820.SH_2025-12-31.json": "2737f3b41b197d2f05d767597374d51cf2bbb1eadfcf4aa56da23eb0156f709a",
+      "export/600820.SH_2025-12-31.md": "2f4ff139f970aee3a1d0feebfc28abad66ec3796bdeb88e9be69f4be2693f7b7",
+      "export/600977.SH_2025-12-31.json": "6c60c3583f4a9d3caed04fba9df00de9cfdb4c0c80e7e529ce49846ffbaa726d",
+      "export/600977.SH_2025-12-31.md": "f3437d52d0b6bf31f315da4ac29875f55bed3d916ad94c731ed57b16c453f969",
+      "export/research_profiles.json": "2d2a2c6c2810cc1b8684690890a45489ccf05aa265a12fb7a968333142968b67",
+      "export/annual_profiles.json": "cddfa4a618c848fbce32c79ad660a5cdbffb4e3a95fabd54d2c111734fe21996",
+      "export/annual_profiles.md": "19f49d7304f87a6d1fa5cb9ea378ac712621c72279c1107680b593034d80ee70",
+      "export/profiles.csv": "f59dcecbe4f73baa18b11a0106ae8f70860a1f5a80c25546817c675308a0599f",
+      "export/profiles.md": "89556ff5e0518b460db9823f0146143a4bf929c82a83528dae06fe6f1339e193",
+      "export/export_manifest.json": "8b6a22cbb2fa26f92484895595b944eb5033a95e149de569ab966eb932f78b98"
+    },
+    "temporary_export_bytes": 4717812,
+    "duplicate_full_exports_retained": false,
+    "temporary_export_and_logs_removed": true,
+    "all_r1_nonempty": true
+  },
+  "first_totals": {
+    "physical_requests": 26,
+    "charged_tokens": 1353009,
+    "recoveries": 2,
+    "known_supplier_total_tokens": 943048,
+    "unknown_reserved_tokens": 409961,
+    "supplier_usage_known_attempts": 23,
+    "supplier_usage_unknown_attempts": 3,
+    "known_priced_cost_cny": "0",
+    "fee_cny": "unknown",
+    "business_seconds": 1554.9392866779817,
+    "wall_seconds": 1554.9392828669515,
+    "provider_stream_observations": {
+      "provider_reasoning_only_incomplete_or_empty_completion": 2,
+      "provider_reasoning_only_output_limit": 1
+    },
+    "within_group_physical_and_token_caps": true
+  },
+  "delta_totals": {
+    "physical_requests": 14,
+    "charged_tokens": 875609,
+    "recoveries": 2,
+    "known_supplier_total_tokens": 583962,
+    "unknown_reserved_tokens": 291647,
+    "supplier_usage_known_attempts": 12,
+    "supplier_usage_unknown_attempts": 2
+  },
+  "cumulative_totals": {
+    "physical_requests": 40,
+    "charged_tokens": 2228618,
+    "recoveries": 4,
+    "known_supplier_total_tokens": 1527010,
+    "unknown_reserved_tokens": 701608,
+    "supplier_usage_known_attempts": 35,
+    "supplier_usage_unknown_attempts": 5,
+    "known_priced_cost_cny": "0",
+    "fee_cny": "unknown",
+    "within_group_count_caps": true
+  },
+  "recovery_basis": "recovery_count(prior+delta)-recovery_count(prior); inherited attempts are never added to token/physical delta",
+  "first_group_business_seconds": 1554.9392866779817,
+  "r1_business_seconds": 902.9766307990067,
+  "original_group_started_epoch": 1796137422.5545378,
+  "group_absolute_deadline_epoch": 1796150022.5545378,
+  "stop_reason": null,
+  "unstarted": [],
+  "protection": {
+    "first_seal_and_originals_unchanged": true,
+    "frozen_r1_inputs_unchanged": true,
+    "main99_files555_unchanged": true
+  },
+  "main_writes": 0,
+  "network_calls": 0,
+  "new_model_calls": 0,
+  "runtime_roots_deleted": false,
+  "actual_API": "Old main-root availability only; prior LAN timeout and direct no-proxy local/LAN Sege200 do not publish GL or R1",
+  "semantic_quality": "Not judged by this collector; first and successor results remain separate for A source audit",
+  "metadata_compacted": {
+    "prior_summary_sha256": "db85c6f2f283ac68530b6412b8046aa7717f0bdcec870db2bb5ec29f99ac23bf",
+    "prior_bytes": 404694,
+    "canonical_generation_scope_readings_calls": "Exact writer/checkpoint/wire bytes retained once under the two immutable seals",
+    "first_summary_preserved_because": "R1 frozen plan binds its original SHA256",
+    "prior_full_summary_copy_retained": false
+  },
+  "known_usage_limits": [
+    {
+      "instrument_id": "601688.SH",
+      "version": "R1/v7",
+      "work_id": "bp-work-1c257a522edee5e6891a8a51",
+      "item": "F11.metrics[0]; N06; F09/C3",
+      "limit": "3906 advisers belongs to issuer per p6/p39; model group scope is wrong: do not use as group headcount or group comparison. N06 customer tiers need p38/39, not only bound p31/32/33/49. Other8.75% does not explain headquarters interest/equity-fund earnings: C3 partial, retain four main lines."
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "version": "R1/v7",
+      "work_id": "bp-work-3d778cc72098fcd3b0f2105a",
+      "item": "bs-n01; ps-n01; rm-n01; ccm-n01/oi-n01/od-02/mc-01",
+      "limit": "bs-n01 bound p28 does not close p29-31 list; ps-n01 supports C1/C2. Public-fund commission retained but credit-interest consideration missing: C3 partial and chain incomplete. Four flagged objects remain model-isolated; do not revive or transfer first cm-003 ID to R1."
+    },
+    {
+      "instrument_id": "600820.SH",
+      "version": "R1/v7",
+      "item": "RM-02; active PPP gap",
+      "limit": "p110 supports PPP consideration/operating fees and cash rights: C3 sufficient. Active gap claiming no return mechanism is too broad; limit it to unverified contract rates/parameters. Exact cutoff for recent58 remains uncertain."
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "item": "active cost gap",
+      "limit": "Gap wording too broad: selected p20 already supplies five industry costs; original gap unchanged"
+    },
+    {
+      "instrument_id": "000069.SZ",
+      "item": "O-N01",
+      "limit": "Bound p11/p20 do not close construction/rental subclauses; local citation limitation"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "item": "cm-003.metrics[2]",
+      "version": "first only; not an R1 object ID",
+      "limit": "80% supported; comparison_basis 2024 not independently explicit, exclude definite YoY calculation"
+    },
+    {
+      "instrument_id": "600977.SH",
+      "item": "RM-N2",
+      "version": "first and R1; generation remains v6",
+      "limit": "Completion/delivery clause still lacks continued p139 citation in R1; MC-N1 citation was truly repaired. New review completion does not establish all objects fully supported."
+    }
+  ]
+}

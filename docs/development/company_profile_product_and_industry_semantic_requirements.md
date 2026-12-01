@@ -7,6 +7,10 @@
 
 ## 0. 文档权威关系
 
+2026-12-02 [6.GL真实双池及唯一后继已结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/result.md)：首组六次4完整、电影待核/华泰无稿；一次v7对价指南、v2原总恢复分配与序数保真修复后，隧道PPP机制实补、华泰恢复稿、电影完成源审，国海总次数到限仍不完整。首次114/116、核心10/18及后继三完成链87/90、四股8/12分列，未达正式标准、不启新20/100。六开发稿带局部主体/引用/gap限制交付，原99/555保持0写，现六API直连200，0服务变更；评估完成不等于质量达标。
+
+2026-12-01 用户批准[6.GL双池实效收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-dual-pool-real-effect-card.md)：独占代码/配置快照，原六份已见公开报告普通v2两阶段入口，不载旧答案或定向问题；三问18参考先冻，首读/自动/研究保护分列。供应链及一般补充仍可缺，旧99/555与旧分保护，实际成员/资源如实记，仅本卡六家，不自动20/100或生产。
+
 2026-12-01 [6.GK代码及离线交付完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-alignment-20261201/implementation/result.md)：v4只对有据纯格式metric保原位null/raw/限定及说明，不连坐合法正文/指标；新task_plan.v2沿原TaskService按职责保两池/许可快照与真实预算/成员归属，继承v24/v18/v6/v9，旧v1及旧消费形状不变。60新受控用例、必要兼容及A挑战成立，现有555研究文件和原GI投影保持。真实多源模型质量未测、0主写/配置/生产变更，不把格式保留或池名当准确率/高阶模型证明。
 
 2026-12-01 [6.GK双池对齐评估](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-alignment-20261201/assessment.md)已核代码与保存回执并同步目标规范，尚未实施：新模式选章/抽取/修订用semantic_extraction，初审/终核用workpaper_review；实际模型/思考强度按成员记录，池名不等于必经Grok。纯格式问题应版本化单指标null保原文而不连坐合法事实，实质数值/量级/引用错误不借null放行；effective输出及任务时限/预算须对齐，旧固定合同/成绩保持。主营三问先行、不新增业务必填或新平台，本轮0真实调用/主写/配置或生产启用。

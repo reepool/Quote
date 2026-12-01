@@ -1038,7 +1038,8 @@ def review_workpaper(
 ):
     """Bounded local correction; any failure leaves a queryable limited projection."""
     from .workpaper_llm import (_model_call, METRIC_FORMAT_INSTRUCTIONS,
-        EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_FIRST_INSTRUCTIONS)
+        EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_FIRST_INSTRUCTIONS,
+        EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_INSTRUCTIONS)
 
     facts = _fact_map(paper)
     sources = {item.evidence_id: item for item in paper.evidence}
@@ -1163,6 +1164,8 @@ def review_workpaper(
         if (purpose == "review_profile_workpaper"
             and identity.get("section_guide_version") == EARNING_FIRST_SECTION_GUIDE_VERSION):
             instructions += "\n" + EARNING_FIRST_INSTRUCTIONS
+        if identity.get("section_guide_version") == EARNING_CONSIDERATION_SECTION_GUIDE_VERSION:
+            instructions += "\n" + EARNING_CONSIDERATION_INSTRUCTIONS
         profile = identity.get("repair_profile" if purpose == "repair_profile_workpaper" else "quality_review_profile")
         options = {"profile_override": profile} if profile else {}
         enrichment = identity.get("workpaper_enrichment")

@@ -1,0 +1,53 @@
+{
+  "task": "6.GL",
+  "authorized": true,
+  "approval_reference": "2026-12-01 user annotation f8a635b6-0b4c-4d8a-a14f-6945e2ff65cc: 同意你的建议，授权推进实施; A frozen six public reports, current configured dual-pool members, bounded card only",
+  "plan_sha256": "674bd95fdc7e7fdd59b49f791a2ad62845d9f28d736f91141021df0d16ef6c1e",
+  "integrity_sha256": "a3ddf62bc54b13c384ad2f1bb07e584883528a4bd32f11b183251ef44a1c7463",
+  "limits": {
+    "company_seconds": 6000,
+    "company_tokens": 1000000,
+    "company_physical": 10,
+    "company_recoveries": 3,
+    "per_logical_recovery": 1,
+    "company_priced_cny": "10",
+    "group_seconds": 12600,
+    "group_tokens": 6000000,
+    "group_physical": 60,
+    "group_priced_cny": "60",
+    "concurrency": 4
+  },
+  "runtime_stop_file": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l/a-stop.json",
+  "source_freeze_sha256": "b8d1ee96d65bc832cf0abd1aa5ef18fe429fd3026c8721399c22f5e8eb4957d7",
+  "method": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/company-profile-dual-pool-real-effect-card.md",
+    "sha256": "94163c08ad1c17c4a30e99026a62e1a24f9ba415f15d044b1bc9042d239bc941"
+  },
+  "full_group_source_references_frozen": true,
+  "references": {
+    "601688.SH": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-601688.SH.json",
+      "sha256": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79"
+    },
+    "000750.SZ": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000750.SZ.json",
+      "sha256": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849"
+    },
+    "000058.SZ": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000058.SZ.json",
+      "sha256": "fc2dd405ee7938c92013e739650e02f5345072ab543f9dd38a5450011082ca2b"
+    },
+    "600820.SH": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600820.SH.json",
+      "sha256": "8f1629d24cfdd8fecaac6dc8d4b40bad2190399a05ddfe002fffc6d45f046153"
+    },
+    "600977.SH": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600977.SH.json",
+      "sha256": "54f1ce96cd32938500fcb9825a87f52868b4567e91a40df8a781fda7a3550e36"
+    },
+    "000069.SZ": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000069.SZ.json",
+      "sha256": "2265cd411409754e431f5369fc976204581517629277c40118ea7b7fb00d21df"
+    }
+  }
+}

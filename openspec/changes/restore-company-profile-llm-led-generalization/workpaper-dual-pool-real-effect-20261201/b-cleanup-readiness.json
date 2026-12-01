@@ -1,0 +1,125 @@
+{
+  "task": "6.GL",
+  "state": "ready_to_remove_exact_two_B_roots",
+  "checked_at_utc": "2026-12-01T16:27:55.083036+00:00",
+  "explicit_user_cleanup_authorization": true,
+  "seals": [
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/b-original-run-seal.json",
+      "sha256": "b96b6421a8ae43658a21a28f993e07b6f965542e656320ccc78adf259d40fbb4",
+      "original_files": 127,
+      "archived_files": 116,
+      "archived_bytes": 11674638,
+      "identical_hash_aliases": 0,
+      "derived_projection_hashes_not_duplicated": 10,
+      "all_original_archive_and_alias_hashes_verified": true,
+      "original_failure_wire_writer_checkpoints_ledgers_retained": true
+    },
+    {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/b-r1-original-run-seal.json",
+      "sha256": "4d3342e50f82c9b84960201683301dbfdf68d66b481e1ca79a670e21116cc010",
+      "original_files": 85,
+      "archived_files": 69,
+      "archived_bytes": 8803449,
+      "identical_hash_aliases": 10,
+      "derived_projection_hashes_not_duplicated": 6,
+      "all_original_archive_and_alias_hashes_verified": true,
+      "original_failure_wire_writer_checkpoints_ledgers_retained": true
+    }
+  ],
+  "source_reproduction": {
+    "base_HEAD": "79b46bef547c82db9f1fcfac8372f54bef317a4f",
+    "product_owner_patches_replayed": 4,
+    "preexisting_dirty_patches_replayed": 2,
+    "other_production_Python_files_equal_HEAD": 298,
+    "exact_frozen_source_hashes_reproduced": true,
+    "shared_dirty_hashes_unchanged": {
+      "research/company_profile/core_evidence_selection.py": {
+        "base_sha256": "efe51b41ff2b425e52c205cdccd129ec3a1dc92b54b3b9a074ac770728da7a86",
+        "frozen_sha256": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+        "diff_sha256": "765c22b341046275d04d9700c817ab4b9f99d80d6645052cafe673cbc3fa51b3",
+        "preexisting_user_change": true,
+        "product_commit_scope": false,
+        "original_worktree_modified": false,
+        "retained_representation": "HEAD plus exact patch only; no duplicate full .py"
+      },
+      "research/company_profile/core_skeleton.py": {
+        "base_sha256": "7361026c9436a72c7feaab4dc6445499c2b622ab6004b75d146588388d30cf6d",
+        "frozen_sha256": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+        "diff_sha256": "694b44664ab8b7de64085837e66616d65c838cc4c5d4cfc10a1b7c23a6853351",
+        "preexisting_user_change": true,
+        "product_commit_scope": false,
+        "original_worktree_modified": false,
+        "retained_representation": "HEAD plus exact patch only; no duplicate full .py"
+      }
+    },
+    "Git_mutations": 0,
+    "temporary_replay_root_removed": true,
+    "duplicate_dirty_copies_removed": [],
+    "remaining_repro_files_sha256": {
+      "b-existing-dirty-core_skeleton.py.patch": "694b44664ab8b7de64085837e66616d65c838cc4c5d4cfc10a1b7c23a6853351",
+      "b-four-owner-increment.patch": "9d194018c08029c46d6933d3c8967f330a710b77c7d0b5bf444ca480f1d8eaf1",
+      "b-manifest.json": "28ebb6cd7d8baa6fc863bf5642cf17fbe38b3b1234c2d521b99f74f1be483e6c",
+      "b-existing-dirty-core_evidence_selection.py.patch": "765c22b341046275d04d9700c817ab4b9f99d80d6645052cafe673cbc3fa51b3",
+      "b-safe-route-config.json": "6b335e0bf60cb7ecdf1945958c6f6529e7c0c61864b50a4606db82de8994af23"
+    },
+    "remaining_repro_bytes": 34012
+  },
+  "inactive_roots": [
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l",
+      "terminal": true,
+      "exclusive_lock_available": true,
+      "lsof_exit": 1,
+      "open_handles": 0,
+      "diagnostics": "",
+      "A_independent_reviewers_no_longer_need_root": true
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_",
+      "terminal": true,
+      "exclusive_lock_available": true,
+      "lsof_exit": 1,
+      "open_handles": 0,
+      "diagnostics": "",
+      "A_independent_reviewers_no_longer_need_root": true
+    }
+  ],
+  "inventories": [
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l",
+      "files": 705,
+      "logical_file_bytes": 42789429,
+      "allocated_file_bytes": 44277760,
+      "directories": 82,
+      "manifest_sha256": "51c092efd903c9d643391a741427a6958ba67c9aaddd4358ccb468f92b55d5dd"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_",
+      "files": 448,
+      "logical_file_bytes": 29707298,
+      "allocated_file_bytes": 30629888,
+      "directories": 53,
+      "manifest_sha256": "979fd0579496ad8d2d7972189df98310070987ebde0e104cf1d9bf1ca189ffcd"
+    }
+  ],
+  "main99_files555_hashes_and_path_set_unchanged": true,
+  "model_API_network_Git_writes": 0,
+  "quality_reference": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-r1-adjudication.md",
+    "sha256": "66bb7c3c1a21cc1e246649289a7a015be6fa2b2c742a0c9bb81db3f3a3cf64e1"
+  },
+  "latest_profiles": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/b-profiles.md",
+    "sha256": "ae943e681da52439a6290b42d91bbc05bec3f3da2da1b42bd754544e7b446c2d"
+  },
+  "resource_summary": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/b-r1-resource-summary.json",
+    "sha256": "921ed7ab0a94f67b197706e12753dadeaa255ea14779cd0d2682ab1e7a7a775d"
+  },
+  "cleanup_targets": [
+    "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_"
+  ],
+  "protected_main_source_PDF_cache_and_A_roots_not_targets": true
+}

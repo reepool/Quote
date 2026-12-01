@@ -1,0 +1,8 @@
+{
+  "task": "6.GL.R1",
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_",
+  "task_entry_sha256": "2bb065036d78d3d74bad1668c59d09c5ef0ab8a6f5c36d53efa1e77487be6a1e",
+  "state": "B3_bound_waiting_B4_final_freeze",
+  "max_per_logical_request": 3,
+  "model_calls": 0
+}

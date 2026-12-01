@@ -1,0 +1,2194 @@
+{
+  "schema_version": "a_r1_independent_financial_source_audit.v1",
+  "task": "6.GL.R1",
+  "status": "audit_completed_pending_main_A_adjudication",
+  "role": "A独立原文审核助手；非B自评",
+  "run_root": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_",
+  "scope": [
+    "601688.SH",
+    "000750.SZ"
+  ],
+  "original_first_group_unchanged": {
+    "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-independent-financial.json",
+    "sha256": "71b953c56e316fc64dc87f46a647e5082ca6287c5660b90603f515269dd0dd70"
+  },
+  "conditions_basis": "同份PDF/cache、原18条件中的本助手6条件；非新首发、不改原首组分数；不以人工保护拼完整自动。",
+  "important_findings": [
+    {
+      "id": "H-C3-OTHER",
+      "stock": "601688.SH",
+      "kind": "core_mechanism_gap",
+      "verdict": "partial",
+      "fact_ids": [
+        "F02",
+        "F05",
+        "F06",
+        "F07",
+        "N03",
+        "F09"
+      ],
+      "pages": [
+        32,
+        33,
+        47,
+        52,
+        338
+      ],
+      "reason": "四主线收费/佣金、利息、投行顾问、托管、投资交易及管理/国际收入角色已实质清楚；非控股基金权益也有据。但F09的其他8.75%仅金额及构成未知，未交付总部资金利息、参股基金损益归入其他分部的经济角色。原冻结参考已要求此主要角色，非新增费率/产品子类门槛；参与方式不等于收益归属。",
+      "local_action": "研究内容保留并明示该核心缺口；C3仍partial，不再续呼。",
+      "source_review_missed": true
+    },
+    {
+      "id": "G-C3-INTEREST",
+      "stock": "000750.SZ",
+      "kind": "core_mechanism_gap",
+      "verdict": "partial",
+      "fact_ids": [
+        "rm-n01",
+        "ps-n01"
+      ],
+      "pages": [
+        29,
+        47,
+        61,
+        209,
+        250,
+        251
+      ],
+      "evidence_ids": [
+        "source-0005",
+        "source-0019",
+        "source-0033"
+      ],
+      "reason": "研究公募佣金已真正进入rm-n01正文，较首次有改善；信用融资仍仅列产品/模式和规模，未解释利息对价。实际供源19—21、28—31、37—63，未选209/250/251的收费/利息具体来源。明确gap不能替代实质答案。",
+      "local_action": "C3仍partial；失败后继只交限用内容，不与首次拼完整自动，不追加窗口。",
+      "source_review_missed": true
+    },
+    {
+      "id": "H-F11-SCOPE",
+      "stock": "601688.SH",
+      "kind": "wrong_metric_subject",
+      "verdict": "部分",
+      "fact_ids": [
+        "F11"
+      ],
+      "metric_indices": [
+        0
+      ],
+      "pages": [
+        6,
+        39
+      ],
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "short_excerpt": "公司……投资顾问……3,906人",
+      "actual": "fact及metrics[0].subject_scope=consolidated_group",
+      "reason": "p6明定公司/本公司/母公司为发行人、本集团含控股子公司；p39该登记人数明确为公司。3906及2025年末有据，集团口径错误；真实主体问题，不是未知量纲。",
+      "local_action": "仅限制该人数按集团口径使用及其依赖比较；保原文人数/时点，未自动改值或元数据。",
+      "first_and_final_persist": true,
+      "source_review_missed": true
+    },
+    {
+      "id": "H-N06-QUOTE",
+      "stock": "601688.SH",
+      "kind": "incomplete_bound_citation",
+      "verdict": "部分",
+      "fact_ids": [
+        "N06"
+      ],
+      "pages": [
+        31,
+        32,
+        33,
+        38,
+        39,
+        49
+      ],
+      "evidence_ids": [
+        "source-0001",
+        "source-0002",
+        "source-0003",
+        "source-0012"
+      ],
+      "missing_evidence_ids": [
+        "source-0005",
+        "source-0006"
+      ],
+      "reason": "大众/财富/高净值/企业家客群分层的原句跨p38—39；N06只绑定p31/32/33/49，不能完整支持这项分层。相关原文已在实际供源，非编造客群；其余一般客户/渠道/跨境市场有据。",
+      "local_action": "仅限用分层客群子句的引用；不隔离其他客户/渠道说明。",
+      "first_and_final_persist": true,
+      "source_review_missed": true
+    },
+    {
+      "id": "G-BSN01-QUOTE",
+      "stock": "000750.SZ",
+      "kind": "incomplete_bound_citation",
+      "verdict": "部分",
+      "fact_ids": [
+        "bs-n01"
+      ],
+      "pages": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "missing_evidence_ids": [
+        "source-0005",
+        "source-0006",
+        "source-0007"
+      ],
+      "reason": "单独所引p28支持全国综合金融服务与多元业务体系，尚未覆盖企业金融、销售交易投资、投资管理及研究五项完整展开；后续p29—31有据，也已由ps-n01正确绑定。内容非伪造，但该对象自身引文不全。",
+      "local_action": "仅该对象引文限用；整体C1/C2可由ps-n01及bs-01有源实质回答，不连坐公司。",
+      "first_and_final_persist": true,
+      "source_review_missed": true
+    },
+    {
+      "id": "G-CCMN01-SUBJECT",
+      "stock": "000750.SZ",
+      "kind": "industry_context_promoted_to_company",
+      "verdict": "部分",
+      "fact_ids": [
+        "ccm-n01"
+      ],
+      "pages": [
+        60,
+        61,
+        62,
+        63
+      ],
+      "evidence_ids": [
+        "source-0032",
+        "source-0033",
+        "source-0034"
+      ],
+      "reason": "p60保险资管/私募/QFII是研究业务市场环境的行业增长点，不能全升为公司已有研究客群；p61可支持公司保险机构突破，但不能补成私募/QFII客户。子公司/结构化主体地区表行在p63，也未被该对象的p62引用覆盖。",
+      "local_action": "限制私募/QFII公司研究客群断言及局部地区表引用；原final已整条隔离，不人工复活。",
+      "actual_final_visible": false,
+      "source_review_detected": true
+    },
+    {
+      "id": "G-OIN01-AI",
+      "stock": "000750.SZ",
+      "kind": "plan_or_industry_as_current_operation",
+      "verdict": "部分",
+      "fact_ids": [
+        "oi-n01"
+      ],
+      "pages": [
+        28,
+        29,
+        30,
+        31,
+        39,
+        41,
+        42
+      ],
+      "evidence_ids": [
+        "source-0004",
+        "source-0005",
+        "source-0006",
+        "source-0007",
+        "source-0010"
+      ],
+      "reason": "自有资金、网点/研究及费用有据；所引材料未证明公司2025已有AI应用。p41是行业环境，p42的AI+财富管理为2026展望，不能当当前公司投入。",
+      "local_action": "仅AI当前实现断言不可靠；原final已整条隔离，不人工复活。",
+      "actual_final_visible": false,
+      "source_review_detected": true
+    },
+    {
+      "id": "G-OD02-COMP",
+      "stock": "000750.SZ",
+      "kind": "unsupported_comparison_precision",
+      "verdict": "部分",
+      "fact_ids": [
+        "od-02"
+      ],
+      "metric_indices": [
+        3
+      ],
+      "pages": [
+        44
+      ],
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "short_excerpt": "IB业务开户量借助线上服务平台显著提升80%",
+      "reason": "80%及2025经营语境有据，原句没有明示同比。初稿正文和metrics[3]名称新增同比，不能独立核定精确比较基期；另外三个同比有据。不是已证80%数值错误。",
+      "local_action": "仅限制IB的同比/基期与依赖计算；实际末稿已整条隔离，不人工升为修订成功。",
+      "actual_final_visible": false,
+      "source_review_detected": true
+    },
+    {
+      "id": "G-MC01-DATE",
+      "stock": "000750.SZ",
+      "kind": "reviewer_conservative_date_wording",
+      "verdict": "支持",
+      "fact_ids": [
+        "mc-01"
+      ],
+      "metric_indices": [
+        0,
+        1
+      ],
+      "pages": [
+        20,
+        215
+      ],
+      "evidence_ids": [
+        "source-0002"
+      ],
+      "reason": "原文确为财政部2025-07-08发布、公司自2025-01-01起执行并追溯；两项2024调整前后收入均正确。初稿在公司报告语境表达自1月1日起执行，不独立判成伪造日期或错金额；明确写公司执行会更清楚，不能据当前句子推财政部于1月1日发布。",
+      "local_action": "保留模型已隔离状态，不因独审有据复活为自动终核接受。",
+      "actual_final_visible": false,
+      "source_review_detected": true,
+      "independent_disagreement_with_error_interpretation": true
+    }
+  ],
+  "core_conditions": {
+    "601688.SH": [
+      {
+        "id": "C1",
+        "first_read": "fully",
+        "final_visible_content": "fully",
+        "fact_ids": [
+          "F01",
+          "F02"
+        ],
+        "pages": [
+          31,
+          33
+        ],
+        "reason": "证券集团及四主线实质明确；非仅泛称金融。"
+      },
+      {
+        "id": "C2",
+        "first_read": "fully",
+        "final_visible_content": "fully",
+        "fact_ids": [
+          "F03",
+          "F04",
+          "F05",
+          "F14"
+        ],
+        "pages": [
+          32,
+          33,
+          49
+        ],
+        "reason": "财富/机构/资管/国际的主要服务、投资交易与受托/非控股权益参与已展开；不要求全部产品子类。"
+      },
+      {
+        "id": "C3",
+        "first_read": "partial",
+        "final_visible_content": "partial",
+        "fact_ids": [
+          "F06",
+          "F07",
+          "N03",
+          "F09",
+          "F02",
+          "F05"
+        ],
+        "pages": [
+          32,
+          33,
+          47,
+          52,
+          338
+        ],
+        "reason": "四主线对价角色充分；但原冻结参考中的其他8.75%仅金额/未知构成，未解释总部资金利息和参股基金损益归入其他。主业已有答案保留，仍partial，不追加调用。"
+      }
+    ],
+    "000750.SZ": [
+      {
+        "id": "C1",
+        "first_read": "fully",
+        "final_visible_content": "fully",
+        "fact_ids": [
+          "bs-01",
+          "bs-n01",
+          "ps-n01"
+        ],
+        "pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "reason": "综合证券金融定位、五业务主线能由bs-01/ps-n01充分支持；bs-n01自身缺完整引文不连坐核心。"
+      },
+      {
+        "id": "C2",
+        "first_read": "fully",
+        "final_visible_content": "fully",
+        "fact_ids": [
+          "ps-n01",
+          "bs-01"
+        ],
+        "pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "reason": "信用融资、经纪投顾、投行、自有投资及做市、受托资管/基金/研究已展开。"
+      },
+      {
+        "id": "C3",
+        "first_read": "partial",
+        "final_visible_content": "partial",
+        "fact_ids": [
+          "rm-n01",
+          "ps-n01",
+          "od-03"
+        ],
+        "pages": [
+          29,
+          47,
+          61,
+          250,
+          251
+        ],
+        "reason": "rm-n01已纳入研究公募佣金；信用业务仍只列产品/融资方案及规模，缺利息对价。泛化收入映射和显式gap不能补此实质差距。"
+      }
+    ]
+  },
+  "summary": {
+    "first_read": {
+      "objects": 46,
+      "metrics": 79,
+      "supported": 40,
+      "partial": 6,
+      "incorrect": 0,
+      "unreviewed": 0,
+      "core_fully": 4,
+      "core_partial": 2,
+      "core_missing": 0,
+      "metrics_supported": 77,
+      "metric_wrong_subject": 1,
+      "metric_comparison_unverified": 1
+    },
+    "final_visible": {
+      "objects": 42,
+      "metrics": 73,
+      "supported": 39,
+      "partial": 3,
+      "incorrect": 0,
+      "unreviewed": 0,
+      "core_content_fully": 4,
+      "core_content_partial": 2,
+      "metrics_supported": 72,
+      "metric_wrong_subject": 1,
+      "metric_comparison_unverified": 0,
+      "note": "42对象/73指标是两实际末可见稿；不是两条自动完成链。国海已隔离4对象/6指标，不与首次重复相加。"
+    },
+    "complete_automatic": {
+      "H": {
+        "process_state": "completed",
+        "review_status": "completed_with_open_findings",
+        "core_fully": 2,
+        "core_partial": 1,
+        "core_complete": false
+      },
+      "G": {
+        "process_state": "failed",
+        "review_status": "incomplete",
+        "core_promoted": 0,
+        "note": "末可见内容C1/C2充分、C3部分；自动链未闭合，不借首读或独审升级。"
+      },
+      "fully_satisfied_conditions_in_completed_chains": 2,
+      "partial_conditions_in_completed_chains": 1,
+      "conditions_in_incomplete_chain": 3,
+      "total_fixed_conditions_for_two_stocks": 6
+    },
+    "research_protection": {
+      "applied": false,
+      "main_store_writes": 0,
+      "H": "可靠业务/指标可保留；F11集团标签退出确定口径，N06分层客群引用限用，其他8.75角色缺口明示。",
+      "G": "只保末可见可靠部分；bs-n01引用限用、C3利息缺口和incomplete保留；四被隔离对象不人工复活。"
+    },
+    "actual_repair_candidates": 0,
+    "actual_repair_final_acceptances": 0,
+    "H_local_scope_limits": [
+      "F12",
+      "F13"
+    ],
+    "stop": "唯一R1已结束；失败/限用裁决，不建议续窗、重抽、增公司或为可选细项增加调用。"
+  },
+  "deduplication": {
+    "method": "先核全部有效id和每个指标；初/末不相加，null/superseded不计；再排除以下同义摘要，真实问题不以重复名义删除。",
+    "duplicates": {
+      "601688.SH": [
+        {
+          "id": "N02",
+          "same_information_as": [
+            "F03",
+            "F04",
+            "F05",
+            "F14"
+          ]
+        },
+        {
+          "id": "N03",
+          "same_information_as": [
+            "F06",
+            "F07"
+          ]
+        },
+        {
+          "id": "N04",
+          "same_information_as": [
+            "F09",
+            "N08"
+          ]
+        }
+      ],
+      "000750.SZ": [
+        {
+          "id": "sm-n01",
+          "same_information_as": [
+            "rm-n01"
+          ],
+          "reason": "四行分业务表不含单列研究/不等于全部收入的同一说明。"
+        }
+      ]
+    },
+    "first_read_unique": {
+      "objects": 42,
+      "metrics": 79,
+      "supported": 36,
+      "partial": 6,
+      "incorrect": 0,
+      "unreviewed": 0,
+      "audited_accuracy": "36/42=85.71%；部分支持不作完全正确。"
+    },
+    "final_visible_unique": {
+      "objects": 38,
+      "metrics": 73,
+      "supported": 35,
+      "partial": 3,
+      "incorrect": 0,
+      "unreviewed": 0,
+      "audited_accuracy": "35/38=92.11%；仅已审末可见语义对象，不是国海完整自动准确率。"
+    },
+    "raw_id_crosscheck": "初稿40/46完全支持，6部分；末可见39/42完全支持，3部分。保真null/混合主体unclear不当错，F11真实错主体仍明确计缺陷。",
+    "formal_claim": "两份已见后继诊断，不是全报告召回、新20/100或全市场质量证明。"
+  },
+  "companies": {
+    "601688.SH": {
+      "first": {
+        "api": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/601688.SH/run/first-api.json",
+          "sha256": "8e3f4b2074c8a1ad9539a5faf964be140e156f42e7dccd82445af620779b9613"
+        },
+        "workpaper": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-output/company_profile_common_core.v1/bp-work-25da59bde5c599d88451a888.json",
+          "sha256": "45450fca27d5e2e7b9bdb47ea8cf44c49296439deb9b9cf4153718f17515f7b6"
+        },
+        "work_id": "bp-work-25da59bde5c599d88451a888",
+        "objects": 23,
+        "metrics": 36,
+        "supported": 21,
+        "partial": 2,
+        "incorrect": 0,
+        "unreviewed": 0,
+        "same_text_and_metrics_for_all_final_visible_objects": true,
+        "first_object_verdicts": "末可见对象见objects；被隔离对象见first_only_objects；未列变化的判定与末可见相同。",
+        "fact_metadata_changes": [
+          {
+            "id": "F12",
+            "first_fact_sha256": "3d0212cdb2faf3d219a6fa8b6cd9e21fd7cda8fac6f0d33f1038272528610790",
+            "final_fact_sha256": "96854c85da8da99d68fae0c7ee8c2c1858b534e00a6c9b75d43631e668f17823",
+            "change": "只将混合主体fact scope限为unclear并显示不能合并加总；原正文/全部metric原样。"
+          },
+          {
+            "id": "F13",
+            "first_fact_sha256": "3af12c8630ca5e27e28341c6c763f843018f614bf0779d416abb75caa1617fd0",
+            "final_fact_sha256": "616d848df4b17251b55cb61e618072b4bfdf192e1fceb7e85f18a8680d77c2c5",
+            "change": "只将混合主体fact scope限为unclear并显示不能合并加总；原正文/全部metric原样。"
+          }
+        ]
+      },
+      "final_visible": {
+        "api": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/601688.SH/run/automatic-final-api.json",
+          "sha256": "ac92a1cb52a3a6d24ff791719317a5ff7213ab4bdd18f4f1ca01937234c608ca"
+        },
+        "workpaper": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-output/company_profile_common_core.v1/bp-work-1c257a522edee5e6891a8a51.json",
+          "sha256": "2576cc0efced0518249932a883e0238b0b74f692ca5a21033bbf75b51b21454a"
+        },
+        "work_id": "bp-work-1c257a522edee5e6891a8a51",
+        "objects": [
+          {
+            "id": "F01",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "146ea0e424492ac1a00287105404a15fd9fdcbd1639238f5c5a8d3d784f7e6e3",
+            "evidence_ids": [
+              "source-0001"
+            ],
+            "pages": [
+              31
+            ]
+          },
+          {
+            "id": "F02",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "7e142766315a6e6ba478ab4d42a86f921f4e61b953c57c0bc9c7bdd777fd48b2",
+            "evidence_ids": [
+              "source-0003",
+              "source-0012"
+            ],
+            "pages": [
+              33,
+              49
+            ]
+          },
+          {
+            "id": "N01",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "d10c43069b3bb15fd68286415109242adb73eec7c258d0222a4ce39de8d98ad2",
+            "evidence_ids": [
+              "source-0001",
+              "source-0004"
+            ],
+            "pages": [
+              31,
+              37
+            ]
+          },
+          {
+            "id": "F03",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "8ced1a2790f8d08ceb588e9d66363e861b799d53dd4c23e5fb0df9f0e716cab5",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "pages": [
+              32
+            ]
+          },
+          {
+            "id": "F04",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "42ac5f959e8b2e169f465460a58eee81dbeb9f248e23283b29f52867b8b1e872",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "pages": [
+              32
+            ]
+          },
+          {
+            "id": "F05",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "98726146823022625e94a6c29ca638aa521e5995062b592fe6f6ead71fa8b8f2",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "pages": [
+              33
+            ]
+          },
+          {
+            "id": "N02",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "60cf2981f7907b444247ef39fb016e2d9b94df4e42d4e532537f01ffab16dcfa",
+            "evidence_ids": [
+              "source-0002",
+              "source-0003"
+            ],
+            "pages": [
+              32,
+              33
+            ]
+          },
+          {
+            "id": "F06",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "1f107367e316abdb00487ea0cf0c6fc13d1a478037a790b6a490e928b9713607",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "pages": [
+              32
+            ]
+          },
+          {
+            "id": "F07",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "aef75db8a2cc281fc75131b13e1eb6d101d0bf109b87079e1d91a415fdeca8e7",
+            "evidence_ids": [
+              "source-0003"
+            ],
+            "pages": [
+              33
+            ]
+          },
+          {
+            "id": "N03",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "a5f8ec1681ec78a0d4f147bc227d0603a6eb86387d3efd9b9a89fd1594c3b2e6",
+            "evidence_ids": [
+              "source-0002",
+              "source-0003"
+            ],
+            "pages": [
+              32,
+              33
+            ]
+          },
+          {
+            "id": "F08",
+            "verdict": "支持",
+            "metrics_checked": 7,
+            "fact_sha256": "764a21380c343babbf5c536436aed607c2c4882fb8631359ef2ffdb69c366cda",
+            "evidence_ids": [
+              "source-0014",
+              "source-0018"
+            ],
+            "pages": [
+              51,
+              55
+            ]
+          },
+          {
+            "id": "F09",
+            "verdict": "支持",
+            "metrics_checked": 10,
+            "fact_sha256": "8ba966f0349e76e9c2bd42ef59f5738010085747a84f7887700663b604fa8fca",
+            "evidence_ids": [
+              "source-0015"
+            ],
+            "pages": [
+              52
+            ]
+          },
+          {
+            "id": "N04",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "b46aca89b0045ac357a7011379b9278ed6635563ec166a04f331072cc7d05411",
+            "evidence_ids": [
+              "source-0015"
+            ],
+            "pages": [
+              52
+            ]
+          },
+          {
+            "id": "F11",
+            "verdict": "部分",
+            "metrics_checked": 1,
+            "fact_sha256": "485ccdcd64551ede1ef9482d9a887ed8daf56342df5521d21ec24a27aeded7de",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "pages": [
+              39
+            ],
+            "issue_ids": [
+              "H-F11-SCOPE"
+            ]
+          },
+          {
+            "id": "N05",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "9a7ff773b5c3e9d0debe29cc6893d13a6eb83669186e186aa722c8f4e454549a",
+            "evidence_ids": [
+              "source-0002",
+              "source-0006",
+              "source-0008"
+            ],
+            "pages": [
+              32,
+              39,
+              42
+            ]
+          },
+          {
+            "id": "F12",
+            "verdict": "支持",
+            "metrics_checked": 8,
+            "fact_sha256": "96854c85da8da99d68fae0c7ee8c2c1858b534e00a6c9b75d43631e668f17823",
+            "evidence_ids": [
+              "source-0008",
+              "source-0010"
+            ],
+            "pages": [
+              42,
+              46
+            ],
+            "restriction": "actual subject_scope=unclear；原正文/指标/期间有据，混合集团及子公司/母公司关系不能合并加总。"
+          },
+          {
+            "id": "F13",
+            "verdict": "支持",
+            "metrics_checked": 4,
+            "fact_sha256": "616d848df4b17251b55cb61e618072b4bfdf192e1fceb7e85f18a8680d77c2c5",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "pages": [
+              39
+            ],
+            "restriction": "actual subject_scope=unclear；原正文/指标/期间有据，混合集团及子公司/母公司关系不能合并加总。"
+          },
+          {
+            "id": "F14",
+            "verdict": "支持",
+            "metrics_checked": 1,
+            "fact_sha256": "998814606b38a429eedb86c945632f48eb3b3f59ced5e56f9942c67fdd5ed90e",
+            "evidence_ids": [
+              "source-0003",
+              "source-0012"
+            ],
+            "pages": [
+              33,
+              49
+            ]
+          },
+          {
+            "id": "N06",
+            "verdict": "部分",
+            "metrics_checked": 0,
+            "fact_sha256": "f8c2e9cc78e3eb617ab97c30eea1977bb69758ce8a26f9e383c36a041fff4d46",
+            "evidence_ids": [
+              "source-0001",
+              "source-0002",
+              "source-0003",
+              "source-0012"
+            ],
+            "pages": [
+              31,
+              32,
+              33,
+              49
+            ],
+            "issue_ids": [
+              "H-N06-QUOTE"
+            ]
+          },
+          {
+            "id": "F15",
+            "verdict": "支持",
+            "metrics_checked": 2,
+            "fact_sha256": "3d7217127af16541f6affded27a74d38f819fbbcbda5268fbbcbdd7c8a991b1a",
+            "evidence_ids": [
+              "source-0006"
+            ],
+            "pages": [
+              39
+            ]
+          },
+          {
+            "id": "N07",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "ba74ca9f47887959e60d695c2afcac877372694774899fb6e67e111a105e198f",
+            "evidence_ids": [
+              "source-0002",
+              "source-0006",
+              "source-0015"
+            ],
+            "pages": [
+              32,
+              39,
+              52
+            ]
+          },
+          {
+            "id": "F16",
+            "verdict": "支持",
+            "metrics_checked": 3,
+            "fact_sha256": "4565cc3316560c9dc495a66e909ba7a0ff052b0f3585b9081287296eaabe1b8e",
+            "evidence_ids": [
+              "source-0017"
+            ],
+            "pages": [
+              54
+            ]
+          },
+          {
+            "id": "N08",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "ef4a4665993db21eb6ef5bb200e75336a849ef53c18b3efd433ff0918380bd2d",
+            "evidence_ids": [
+              "source-0015",
+              "source-0017"
+            ],
+            "pages": [
+              52,
+              54
+            ]
+          }
+        ],
+        "metrics": 36,
+        "supported": 21,
+        "partial": 2,
+        "incorrect": 0,
+        "unreviewed": 0,
+        "excluded_null_wrappers": 23
+      },
+      "result": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/601688.SH/run/result.json",
+        "sha256": "cb15281e7d4cb422e934bd8bce1ef7e2b902a9c985d6035746fde26f84f6d591",
+        "state": "completed",
+        "review_status": "completed_with_open_findings",
+        "elapsed_seconds": 902.533672258025
+      },
+      "review": {
+        "status": "completed_with_open_findings",
+        "error": null,
+        "findings": [
+          {
+            "id": "LSS-F12",
+            "fact_id": "F12",
+            "resolution": "subject_scope_limited"
+          },
+          {
+            "id": "LSS-F13",
+            "fact_id": "F13",
+            "resolution": "subject_scope_limited"
+          }
+        ],
+        "actual_repair_response_count": 0,
+        "accepted_repair_verify_count": 0,
+        "note": "没有生成实际修订响应或候选自己终核；华泰两主体限用是初审明确动作，国海四条为隔离，不叫修订接受。"
+      },
+      "actual_receipts": [
+        {
+          "purpose": "select_profile_sections",
+          "request_hash": "ded9e201156f9aff233649fcf71794b28e8970e7b30714287b65523d1ae92901",
+          "response_hash": "08c60e20971e3cb454f3938487cff689d00438c5419aa3d57e6646579ad9cea3",
+          "source_label": "scorpio:deepseek-flash",
+          "model": "deepseek-v4-flash",
+          "contract_status": "accepted"
+        },
+        {
+          "purpose": "extract_profile_workpaper",
+          "request_hash": "e727adec9a21a7f9cc49d5261e9e6b78e0a597be216a69d82879b0a95dfeb0f6",
+          "response_hash": "73bbc8516f7852053681d7f17e5fd2d714c11d8d4df5a17afc6e83a209af0496",
+          "source_label": "scorpio:deepseek-flash",
+          "model": "deepseek-v4.1-flash-1017",
+          "contract_status": "accepted"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_hash": "dd08a11c892e9252fd92b701e17d8b7cdaa0cda60d201b4acb5f1e7d8b795987",
+          "response_hash": "5af4b9d00cffe0dc51e647571bac29df0aea0a094fa49204b4d803fb0787d029",
+          "source_label": "scorpio:grok-4.7",
+          "model": "grok-4.7",
+          "contract_status": "accepted"
+        }
+      ],
+      "resources": {
+        "first_group_physical": 2,
+        "r1_physical_delta": 3,
+        "cumulative_physical": 5
+      },
+      "generation": {
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "section_guide_version": "company_profile_section_guide.2026-12-01.earning-consideration.v7"
+      },
+      "evidence": {
+        "first_and_final_used_quotes_identical": true,
+        "first_complete_quotes_checked": 12,
+        "final_used_quotes": 12,
+        "quote_authority": "workpaper.evidence[source evidence id].source_spans[index].quote；仅引用权威原件，不复制全文。",
+        "items": [
+          {
+            "id": "source-0001",
+            "pages": [
+              31
+            ],
+            "section": [
+              "二、报告期内公司从事的业务情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 31,
+                "quote_sha256": "7e62dbbe32de62fdae7f033b8252c70bb7250672e64035095a29b716db9126a9",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0002",
+            "pages": [
+              32
+            ],
+            "section": [
+              "二、报告期内公司从事的业务情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 32,
+                "quote_sha256": "133847e620851bbcf32429fc163f1579e463444c230a59380e35925ac7923b50",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0003",
+            "pages": [
+              33
+            ],
+            "section": [
+              "二、报告期内公司从事的业务情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 33,
+                "quote_sha256": "5ee1ec03b0585f920ba3608c5fdcc7922a9de454d5efec731462442468eb931c",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0004",
+            "pages": [
+              37
+            ],
+            "section": [
+              "一、经营情况的讨论与分析",
+              "（一）总体经营情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 37,
+                "quote_sha256": "5cf03c75bd55ebe9905f0bc3959cb8b7ad3e33f2157ecaca74f1692cda2a084a",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0006",
+            "pages": [
+              39
+            ],
+            "section": [
+              "419.86 万亿元，同比增加 63.36%"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 39,
+                "quote_sha256": "c027ee7018f304a2f4962bf8dc6abacad9f52531b4f2bd065250c936b227b24e",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0008",
+            "pages": [
+              42
+            ],
+            "section": [
+              "④ 场外业务"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 42,
+                "quote_sha256": "2fadb978f48e8be0a6fb2879c3d1b49bba653da5ff88307faddb31222f42d894",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0010",
+            "pages": [
+              46
+            ],
+            "section": [
+              "公募基金规模变动情况 证券公司及其子公司私募资产管理产品规模变动情况",
+              "2、经营举措及业绩"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 46,
+                "quote_sha256": "e5400169ad8a958ade8a46d0914de7ed3163898375e3f6d2ea00ee9b5fe8cd1b",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0012",
+            "pages": [
+              49
+            ],
+            "section": [
+              "私募股权投资基金实施投资项目家数及金额变动情况",
+              "（五）国际业务",
+              "2、经营举措及业绩"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 49,
+                "quote_sha256": "7f843cd7b583467e6a06a598049689e64186f0fa5f4f4e57c56c207fd62df6a7",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0014",
+            "pages": [
+              51
+            ],
+            "section": [
+              "二、报告期内主要经营情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 51,
+                "quote_sha256": "29005f94d2045e29a5d6f0b117881aeb38870d9a75af257fff9ebd9fcf16dec8",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0015",
+            "pages": [
+              52
+            ],
+            "section": [
+              "二、报告期内主要经营情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 52,
+                "quote_sha256": "007839888a0f8410ded3fc89818c73fa91f45fd11ee9fb55da50df0018fa4695",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0017",
+            "pages": [
+              54
+            ],
+            "section": [
+              "财富管理业务",
+              "6、本集团业务类型、利润构成或利润来源发生重大变动的详细说明"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 54,
+                "quote_sha256": "943980eff380e556acc261a3560d8e908093cb28a009de09643294ca07f77b88",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0018",
+            "pages": [
+              55
+            ],
+            "section": [
+              "财富管理业务",
+              "6、本集团业务类型、利润构成或利润来源发生重大变动的详细说明"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 55,
+                "quote_sha256": "df2d08091b00818463014bd4f25272993b39273d06b964fd39c917cd3255696f",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "000750.SZ": {
+      "first": {
+        "api": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/000750.SZ/run/first-api.json",
+          "sha256": "1b45feb90da5714648b97c6e01fc7a59e073795fbe02c32a701a6b2952c81dcf"
+        },
+        "workpaper": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-output/company_profile_common_core.v1/bp-work-377bd014c84c273b12f696d4.json",
+          "sha256": "56b487bd373edeb247169df2608abd8a994006a83eb9b82d7820a6fe2f27c3ba"
+        },
+        "work_id": "bp-work-377bd014c84c273b12f696d4",
+        "objects": 23,
+        "metrics": 43,
+        "supported": 19,
+        "partial": 4,
+        "incorrect": 0,
+        "unreviewed": 0,
+        "same_text_and_metrics_for_all_final_visible_objects": true,
+        "first_object_verdicts": "末可见对象见objects；被隔离对象见first_only_objects；未列变化的判定与末可见相同。",
+        "first_only_objects": [
+          {
+            "id": "oi-n01",
+            "verdict": "部分",
+            "metrics_checked": 0,
+            "fact_sha256": "2c484695b6681230c6015abea8b6aba7abc701952ae500cc076a2378cc8fa507",
+            "evidence_ids": [
+              "source-0004",
+              "source-0005",
+              "source-0006",
+              "source-0007",
+              "source-0010"
+            ],
+            "pages": [
+              28,
+              29,
+              30,
+              31,
+              39
+            ],
+            "issue_ids": [
+              "G-OIN01-AI"
+            ]
+          },
+          {
+            "id": "ccm-n01",
+            "verdict": "部分",
+            "metrics_checked": 0,
+            "fact_sha256": "dd01d58337d95c2c4c2f312065c05482fbab3a78d9fefde1124e80342f8e5d6e",
+            "evidence_ids": [
+              "source-0004",
+              "source-0005",
+              "source-0007",
+              "source-0032",
+              "source-0034"
+            ],
+            "pages": [
+              28,
+              29,
+              31,
+              60,
+              62
+            ],
+            "issue_ids": [
+              "G-CCMN01-SUBJECT"
+            ]
+          },
+          {
+            "id": "od-02",
+            "verdict": "部分",
+            "metrics_checked": 4,
+            "fact_sha256": "b2732ed3dd5c13c55896fe9e39722e57e7d951502e1e1afccda3b93998993d35",
+            "evidence_ids": [
+              "source-0016"
+            ],
+            "pages": [
+              44
+            ],
+            "issue_ids": [
+              "G-OD02-COMP"
+            ]
+          },
+          {
+            "id": "mc-01",
+            "verdict": "支持",
+            "metrics_checked": 2,
+            "fact_sha256": "f5e8e0aa49ec1df10075c05b715885c638316caf6714681a87e4a6ca90d3916f",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "pages": [
+              20
+            ],
+            "issue_ids": [
+              "G-MC01-DATE"
+            ]
+          }
+        ]
+      },
+      "final_visible": {
+        "api": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/000750.SZ/run/automatic-final-api.json",
+          "sha256": "e7fb67ed756e3aa972f2f8055993564cb4c3ecf0c09bc0327f7793d9579f6979"
+        },
+        "workpaper": {
+          "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-output/company_profile_common_core.v1/bp-work-3d778cc72098fcd3b0f2105a.json",
+          "sha256": "3facbe4d8235bdc67d2bf8a3681e16a75676bb688da8ff05acffddfd18272d44"
+        },
+        "work_id": "bp-work-3d778cc72098fcd3b0f2105a",
+        "objects": [
+          {
+            "id": "bs-01",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "dc7b0388266723bcf2c5cda02af1fda94586f2fd9956a1f736f19721f4256c5c",
+            "evidence_ids": [
+              "source-0005",
+              "source-0006",
+              "source-0007"
+            ],
+            "pages": [
+              29,
+              30,
+              31
+            ]
+          },
+          {
+            "id": "bs-n01",
+            "verdict": "部分",
+            "metrics_checked": 0,
+            "fact_sha256": "9ae8cc61b48ad43d9bae1ac04da24aa2bfa48d887116f0279dff9f7e1e2b3d5d",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "pages": [
+              28
+            ],
+            "issue_ids": [
+              "G-BSN01-QUOTE"
+            ]
+          },
+          {
+            "id": "ps-01",
+            "verdict": "支持",
+            "metrics_checked": 3,
+            "fact_sha256": "2a9b0521c66f29dce779317a094dcb1e0a1593dcae3a49e389637dfbec5b3a62",
+            "evidence_ids": [
+              "source-0007",
+              "source-0033"
+            ],
+            "pages": [
+              31,
+              61
+            ]
+          },
+          {
+            "id": "ps-n01",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "95505098e9440fa0ad79d11b1733a4ad655433b2fd2ce4cb6abba73597d30d18",
+            "evidence_ids": [
+              "source-0004",
+              "source-0005",
+              "source-0006",
+              "source-0007"
+            ],
+            "pages": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          {
+            "id": "rm-n01",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "98f915eef4e61197392a275e5583a2d97ab78041d49fb3e5b216270d46a89369",
+            "evidence_ids": [
+              "source-0009",
+              "source-0013",
+              "source-0014",
+              "source-0019",
+              "source-0020",
+              "source-0022",
+              "source-0026",
+              "source-0027",
+              "source-0030",
+              "source-0031",
+              "source-0033"
+            ],
+            "pages": [
+              38,
+              41,
+              42,
+              47,
+              48,
+              50,
+              54,
+              55,
+              58,
+              59,
+              61
+            ]
+          },
+          {
+            "id": "sm-01",
+            "verdict": "支持",
+            "metrics_checked": 6,
+            "fact_sha256": "adbc75007ac2ff1620d065d6e134ca2e43c54199174c36e507aff2caf88897d1",
+            "evidence_ids": [
+              "source-0002"
+            ],
+            "pages": [
+              20
+            ]
+          },
+          {
+            "id": "sm-02",
+            "verdict": "支持",
+            "metrics_checked": 3,
+            "fact_sha256": "9c6ab9ca0da444e48827741e0bc48547f9ed1a081f5b18d58079f2a80a8b9b23",
+            "evidence_ids": [
+              "source-0009",
+              "source-0012"
+            ],
+            "pages": [
+              38,
+              40
+            ]
+          },
+          {
+            "id": "sm-03",
+            "verdict": "支持",
+            "metrics_checked": 3,
+            "fact_sha256": "07b496f9b58007f03c3d779158edfe18cf445dc8165f417dc673d257841ef50a",
+            "evidence_ids": [
+              "source-0009",
+              "source-0012"
+            ],
+            "pages": [
+              38,
+              40
+            ]
+          },
+          {
+            "id": "sm-04",
+            "verdict": "支持",
+            "metrics_checked": 3,
+            "fact_sha256": "70651d1fc87dfa78ec059227d543bc8ed911b62bb46695886c2afb8e7f3b2c99",
+            "evidence_ids": [
+              "source-0009",
+              "source-0012"
+            ],
+            "pages": [
+              38,
+              40
+            ]
+          },
+          {
+            "id": "sm-05",
+            "verdict": "支持",
+            "metrics_checked": 3,
+            "fact_sha256": "54d94f2c9ed5dda033be456ae1709e2877cf3062ad8acd1307fc6862956693e5",
+            "evidence_ids": [
+              "source-0009",
+              "source-0012"
+            ],
+            "pages": [
+              38,
+              40
+            ]
+          },
+          {
+            "id": "sm-n01",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "9ad55f6b67cf902511ca40c63f8374075b0af9c3ee05ab51467e91a264dd1e50",
+            "evidence_ids": [
+              "source-0009"
+            ],
+            "pages": [
+              38
+            ]
+          },
+          {
+            "id": "oi-01",
+            "verdict": "支持",
+            "metrics_checked": 2,
+            "fact_sha256": "73c0a0ea0b44d4126ecef9ea204a46a673348327ff89644f4169b1e5a9249f0a",
+            "evidence_ids": [
+              "source-0010"
+            ],
+            "pages": [
+              39
+            ]
+          },
+          {
+            "id": "ccm-01",
+            "verdict": "支持",
+            "metrics_checked": 3,
+            "fact_sha256": "caaa5a73a354ea5d1eb21b711973a5884f6a987cd0a65ec9ba253343da0e0375",
+            "evidence_ids": [
+              "source-0004"
+            ],
+            "pages": [
+              28
+            ]
+          },
+          {
+            "id": "od-03",
+            "verdict": "支持",
+            "metrics_checked": 2,
+            "fact_sha256": "b7a1351c937975b91c309c857b370967b3fd982303acc7644ced2c566931369b",
+            "evidence_ids": [
+              "source-0019"
+            ],
+            "pages": [
+              47
+            ]
+          },
+          {
+            "id": "od-04",
+            "verdict": "支持",
+            "metrics_checked": 2,
+            "fact_sha256": "736407088df2516a2b6afeaa73b27beeb37cb92f96c370017622a752a2f83bb2",
+            "evidence_ids": [
+              "source-0022"
+            ],
+            "pages": [
+              50
+            ]
+          },
+          {
+            "id": "od-05",
+            "verdict": "支持",
+            "metrics_checked": 4,
+            "fact_sha256": "fdc01d9fc122a778e082d7af0d018015f5abe558e8d76722348e038ff6e0c580",
+            "evidence_ids": [
+              "source-0027",
+              "source-0028",
+              "source-0030",
+              "source-0031"
+            ],
+            "pages": [
+              55,
+              56,
+              58,
+              59
+            ]
+          },
+          {
+            "id": "od-n01",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "c0e5df4f7bbf6943850ede826262f176dee239f4afe8cc6845515f716bfb2843",
+            "evidence_ids": [
+              "source-0008",
+              "source-0014",
+              "source-0016",
+              "source-0019",
+              "source-0022",
+              "source-0027",
+              "source-0030",
+              "source-0031",
+              "source-0033"
+            ],
+            "pages": [
+              37,
+              42,
+              44,
+              47,
+              50,
+              55,
+              58,
+              59,
+              61
+            ]
+          },
+          {
+            "id": "mc-02",
+            "verdict": "支持",
+            "metrics_checked": 3,
+            "fact_sha256": "ec917142d11ecdfc0bf25c3a9e2adfd8e79de327968b3248e9e4ad0039f9d768",
+            "evidence_ids": [
+              "source-0002",
+              "source-0010",
+              "source-0011"
+            ],
+            "pages": [
+              20,
+              39,
+              40
+            ]
+          },
+          {
+            "id": "mc-n01",
+            "verdict": "支持",
+            "metrics_checked": 0,
+            "fact_sha256": "bad6cd3e3c71f65cb64dfface25d14b7b4f45bb9660d4fc19f23d45402f1aee0",
+            "evidence_ids": [
+              "source-0002",
+              "source-0009",
+              "source-0010",
+              "source-0011"
+            ],
+            "pages": [
+              20,
+              38,
+              39,
+              40
+            ]
+          }
+        ],
+        "metrics": 37,
+        "supported": 18,
+        "partial": 1,
+        "incorrect": 0,
+        "unreviewed": 0,
+        "excluded_null_wrappers": 23
+      },
+      "result": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-execution/000750.SZ/run/result.json",
+        "sha256": "010a575ded35873d170cbb682dff8bf7ca7e8a7f6daf966779b16b5b7cd63035",
+        "state": "failed",
+        "review_status": "incomplete",
+        "elapsed_seconds": 750.9965042460244
+      },
+      "review": {
+        "status": "incomplete",
+        "error": "SemanticProviderError: physical_request_token_context_or_cost_budget_exhausted",
+        "findings": [
+          {
+            "id": "rev-od-02-ib-cmp",
+            "fact_id": "od-02",
+            "resolution": "quarantined"
+          },
+          {
+            "id": "rev-ccm-n01-client-scope",
+            "fact_id": "ccm-n01",
+            "resolution": "quarantined"
+          },
+          {
+            "id": "rev-oi-n01-ai-plan",
+            "fact_id": "oi-n01",
+            "resolution": "quarantined"
+          },
+          {
+            "id": "rev-mc-01-effective-date",
+            "fact_id": "mc-01",
+            "resolution": "quarantined"
+          }
+        ],
+        "actual_repair_response_count": 0,
+        "accepted_repair_verify_count": 0,
+        "note": "没有生成实际修订响应或候选自己终核；华泰两主体限用是初审明确动作，国海四条为隔离，不叫修订接受。"
+      },
+      "actual_receipts": [
+        {
+          "purpose": "select_profile_sections",
+          "request_hash": "f93574c1220a064074ed9d64909d6de58c744072908baa7b24219edb20390c34",
+          "response_hash": "981ca920f166ce72d4b1e445b669d0e15f96f75b4f18966b7f684bf69335c041",
+          "source_label": "zai:glm-5.3-flash",
+          "model": "glm-5.3-flash",
+          "contract_status": "accepted"
+        },
+        {
+          "purpose": "extract_profile_workpaper",
+          "request_hash": "511768cfb5bd7aa6be9f45e18a9312d614b729a1d15c8e02e0581d8d2a4c1384",
+          "response_hash": "9062c5a6bec61985fe4a46c14045d5bb2e8bccf5fa4444924a44d16efc12203d",
+          "source_label": "scorpio:deepseek-flash",
+          "model": "deepseek-v4-flash",
+          "contract_status": "accepted"
+        },
+        {
+          "purpose": "review_profile_workpaper",
+          "request_hash": "9362accfc76ae8a8e18b3e0d3312774efdb1376e10726d146994968468db0cb7",
+          "response_hash": "e9c4989f16523f0535177392750b9df9c2ea3d25b2e83b6c0a3303d678c1dbc9",
+          "source_label": "deepseek:deepseek-flash",
+          "model": "deepseek-flash",
+          "contract_status": "accepted"
+        }
+      ],
+      "resources": {
+        "first_group_physical": 5,
+        "r1_physical_delta": 5,
+        "cumulative_physical": 10,
+        "repair_blocked_remaining_physical": 0,
+        "remaining_tokens_at_denial": 346469,
+        "denial": "remaining_requests=0；错误字符串兼列token/context/cost，实际拒绝记录显示物理次数已尽。"
+      },
+      "generation": {
+        "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+        "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+        "section_guide_version": "company_profile_section_guide.2026-12-01.earning-consideration.v7"
+      },
+      "evidence": {
+        "first_and_final_used_quotes_identical": true,
+        "first_complete_quotes_checked": 24,
+        "final_used_quotes": 22,
+        "quote_authority": "workpaper.evidence[source evidence id].source_spans[index].quote；仅引用权威原件，不复制全文。",
+        "items": [
+          {
+            "id": "source-0002",
+            "pages": [
+              20
+            ],
+            "section": [
+              "第二章 公司简介和主要财务指标",
+              "股股东的变更情况",
+              "（一）主要会计数据",
+              "1.合并财务报表主要会计数据"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 20,
+                "quote_sha256": "b8a226f8d418290f6b2c474a3646fdceca0bcabad953a54c7436794709e1950e",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0004",
+            "pages": [
+              28
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 28,
+                "quote_sha256": "1fc74eb0d1d4142cd415e65ac9154cdb99242b585fddfeca39e9a8ceb887650c",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0005",
+            "pages": [
+              29
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 29,
+                "quote_sha256": "19015fdbb681262a91daf43fae7b52031e5131faec398df1f2e5e09385589cfd",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0006",
+            "pages": [
+              30
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 30,
+                "quote_sha256": "70961b1f856b14442caaa950dfe85ba8d817e7a28de038731f0511138abd8038",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0007",
+            "pages": [
+              31
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "一、报告期内公司从事的主要业务"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 31,
+                "quote_sha256": "369ed770fe58e6085d6cdd005022582bea57699f0e01c2c6ccaa1dbf933f2f2b",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0008",
+            "pages": [
+              37
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 37,
+                "quote_sha256": "7bd67ca4e68c48eb7ea52521309064321382ad329aac5bf51e684d0bd256dc2d",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0009",
+            "pages": [
+              38
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 38,
+                "quote_sha256": "fd5aa4fbdf47ec5ba9b98301acc02e274d28380919c332c6221bff813cfd554b",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0010",
+            "pages": [
+              39
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 39,
+                "quote_sha256": "ccdc57c5cb992e0f8f2cbd7af798880504c3dd847a40157db6727dc1d4362b4f",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0011",
+            "pages": [
+              40
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "四、主营业务分析"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 40,
+                "quote_sha256": "73c3e9e8136e3bd90b61fe8f38f58ec2fe97b31059830873e277a488112a353c",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0012",
+            "pages": [
+              40
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 40,
+                "quote_sha256": "abb8fdbd1d2fb9fbf4966d5c768f9ec523087a03953153746688d43f95ca6b13",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0013",
+            "pages": [
+              41
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 41,
+                "quote_sha256": "0bf6264fb4d7c920d5aa5c732de740dd6c95ba4b7abf39ad1c7caa24fc9b652e",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0014",
+            "pages": [
+              42
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 42,
+                "quote_sha256": "96c61c09dc06964085487e94d15c0a4410d14c9edb508f87410ef6fb097bbc61",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0016",
+            "pages": [
+              44
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 44,
+                "quote_sha256": "34ec75143ef01d0f48c1bf46cd1a1937eb5e46790ba0a19a4c0e296e5747abea",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0019",
+            "pages": [
+              47
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 47,
+                "quote_sha256": "89fb32efe9e3581791540e2b1e7a14b9ecb0b85c2a42a2b62c88c32d47e545e8",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0020",
+            "pages": [
+              48
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 48,
+                "quote_sha256": "2d3112747f7dd89ee3515f2329ed39d3da67dbecc4d1b9156a3f5393df828f8b",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0022",
+            "pages": [
+              50
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 50,
+                "quote_sha256": "1aa2c57ffcf1a70d87875d176bb28ef2ed6e780621567db0eac653844749f03e",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0026",
+            "pages": [
+              54
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 54,
+                "quote_sha256": "4992a5dfea43687fcc41a1be923218fa65326adcbad6559d00f0e272f4cd4833",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0027",
+            "pages": [
+              55
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 55,
+                "quote_sha256": "ba90020a16a7c2ede906c2d3a65f6a96708f0e5c0c49b4128bd75afd19d578f7",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0028",
+            "pages": [
+              56
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 56,
+                "quote_sha256": "6d7c3b7a4eeb2529c1cfe0c9a02c7bd0524cce8c13f9fd8e2e8339af8a690780",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0030",
+            "pages": [
+              58
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 58,
+                "quote_sha256": "6f424ea67e61f1ee3146cdabb1fd9672698524f89164c87996cc642881791787",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0031",
+            "pages": [
+              59
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 59,
+                "quote_sha256": "ed76967c7aa19dc13fb524165561466f47a83389215919a5b09296146449814f",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0032",
+            "pages": [
+              60
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 60,
+                "quote_sha256": "0c469157b4230c7ddc0682db59264fa88d867fc2bbcdd423a24b291f4c036c6a",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0033",
+            "pages": [
+              61
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 61,
+                "quote_sha256": "cb3b13efbfa384db59372c05255e81770f4a54e9ced1e2389b75af848c88502c",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          },
+          {
+            "id": "source-0034",
+            "pages": [
+              62
+            ],
+            "section": [
+              "第三章 管理层讨论与分析",
+              "五、主营业务构成情况"
+            ],
+            "spans": [
+              {
+                "index": 0,
+                "page": 62,
+                "quote_sha256": "3bbee4dcb25589758cc5bba5f390d429d9cd89196b424730a8992d9c3ebbf72d",
+                "pdf_complete_quote_verified": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "nonvisible_extraction_candidates": [
+    {
+      "stock": "601688.SH",
+      "id": "F10",
+      "metrics": 6,
+      "evidence_ids": [
+        "source-0015"
+      ],
+      "pages": [
+        52
+      ],
+      "raw_fact_sha256": "3ea2b16ab3c04c8bf8be41a0a9e006c6954104e94ecf9baf1e15e4983c2295e4",
+      "independent_verdict": "原同比及调整限定有据；实际源检因下降46.75%表达拒绝，未交付，不算自动采用。",
+      "not_in_object_or_metric_denominator": true
+    },
+    {
+      "stock": "000750.SZ",
+      "id": "od-01",
+      "metrics": 4,
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "pages": [
+        42
+      ],
+      "raw_fact_sha256": "a57eda9b747d68e9a24845bd22303ae937d97e4e0ce491a60b009d53b5d0e747",
+      "independent_verdict": "4项数值/超过1.2万场限定有据；因metrics[2]格式拒整条，未进入API。此次不是旧p61排名对象，不能称序数修复已由该实例验证。",
+      "not_in_object_or_metric_denominator": true
+    },
+    {
+      "stock": "000750.SZ",
+      "id": "ccm-02",
+      "metrics": 4,
+      "evidence_ids": [
+        "source-0034"
+      ],
+      "pages": [
+        62,
+        63
+      ],
+      "raw_fact_sha256": "84a537670504087f06c0e82d9cd3f546d1b8eafc32c7ecf2f54950903cf5fe1f",
+      "independent_verdict": "p62支持总部/广西及35.28%，合计在p63续页；只引p62不完整，实际源检隔离，未交付。",
+      "not_in_object_or_metric_denominator": true
+    }
+  ],
+  "source_review_misses": [
+    "H-C3-OTHER",
+    "H-F11-SCOPE",
+    "H-N06-QUOTE",
+    "G-C3-INTEREST",
+    "G-BSN01-QUOTE"
+  ],
+  "independent_review_disagreement": {
+    "issue_id": "G-MC01-DATE",
+    "note": "模型隔离的公司追溯执行日期措辞不独立判错数/伪造发布时间；模型隔离保持，独审不形成终核接受。"
+  },
+  "source_authority": {
+    "files": {
+      "source_freeze": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-source-freeze.json",
+        "sha256": "b8d1ee96d65bc832cf0abd1aa5ef18fe429fd3026c8721399c22f5e8eb4957d7"
+      },
+      "r1_freeze": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-r1-execution-freeze.json",
+        "sha256": "9fa4ebe848079c05d5ed1807ce5d049b20fe2cf9819c0ee6054fc71b2cc791d1"
+      },
+      "r1_cause": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-r1-cause.md",
+        "sha256": "ebd3fe5ea334bbd29e55d7ce0c17e257aec259657ab0c52e19a0865bf0767419"
+      },
+      "manifest": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_/b-manifest.json",
+        "sha256": "1fbc244a05db449556f9f3ee16072d4689b12e015c304278a8e4f60bb6dc62d5"
+      },
+      "first_audit": {
+        "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-independent-financial.json",
+        "sha256": "71b953c56e316fc64dc87f46a647e5082ca6287c5660b90603f515269dd0dd70"
+      }
+    },
+    "sources": [
+      {
+        "stock": "601688.SH",
+        "pdf": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf",
+        "pdf_sha256": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+        "cache_path": "/home/python/Quote/data/filings/announcements/blobs/21/derived/business_profile_pdfium_recovery.v4/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34_57e1dd4f16ef40ff.json.gz",
+        "cache_sha256": "d83a8fc580a6025847bba432d9e3217dda1c14c388446c920a7fb1e7b6d5af88",
+        "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-601688.SH.json",
+        "reference_sha256": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79",
+        "hashes_independently_matched": true
+      },
+      {
+        "stock": "000750.SZ",
+        "pdf": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf",
+        "pdf_sha256": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+        "cache_path": "/home/python/Quote/data/filings/announcements/blobs/35/derived/business_profile_pdfium_recovery.v4/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a_57e1dd4f16ef40ff.json.gz",
+        "cache_sha256": "6b35530e38e81d5cb2873f3ffcccb9c84b95aae8fee258f229c2c075cf207efe",
+        "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000750.SZ.json",
+        "reference_sha256": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849",
+        "hashes_independently_matched": true
+      }
+    ],
+    "fact_hash_method": "sha256(json.dumps(actual_fact,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())",
+    "quotes": "先按原页读源做语义/表头/期间核对，再把实际完整quote与同hash PDF layout仅去空白核验；不以数值/字段匹配或LLM finding代替独立判断。",
+    "first_used_complete_quote_spans_checked": 36,
+    "final_used_complete_quote_spans_checked": 34,
+    "all_original_pdf_quotes_verified": true,
+    "coverage": "本任务初稿46有效对象全部叙述及79结构指标已核；两末可见42对象/73指标逐项复核变更与保留，不宣称全文逐页全查。",
+    "reused_original_source_reading": "复用此前独立同hash阅读并复核本轮实际相关页；华泰6/31—33/37—40/42—43/46—47/49/51—56/287—288/338—339，国海4/19—21/28—31/37—63/209/215/250—251等直接页。未为填全报告清单扩范围。",
+    "unread_not_undisclosed": true
+  },
+  "execution_boundaries": {
+    "model_calls": 0,
+    "network_calls": 0,
+    "main_store_writes": 0,
+    "business_runs_or_agents_spawned": 0,
+    "runtime_source_card_modifications": 0,
+    "git_operations": 0,
+    "first_json_modified": false,
+    "other_stocks_audited": false,
+    "temp_files_created": 0,
+    "temp_cleanup": "stdin只读核查，无本人临时文件；未动运行根/缓存/原件。",
+    "only_written_file": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/a-r1-independent-financial.json"
+  },
+  "compression": "不复制原事实、指标模板、完整quote或模型响应；保id/verdict/计数、问题index及短理由，原章页/evidence/hash引用权威原件。"
+}

@@ -1,5 +1,9 @@
 # 公司画像分阶段验收计划
 
+2026-12-02 6.GL按授权到数收口，[最终结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/result.md)：首组6启动4完整，完成链已审114/116=98.28%、核心10/18；一次三类有据共性修复及四股后继，H/T/M完成、G总10物理到限不完整，三完成链87/90=96.67%、固定四股8/12。原source/hash与首次分不改，不拼版本制造通过；累计40物理/2228618保守账（1527010已知usage＋701608未知预留）/4恢复/两次2457.916业务秒，unknown费用，原绝对限内。双池真实接线及局部实效成立，正式质量仍未通过，不开启20/100/全市场；旧99/555和六API保持，六稿与具体限用/原因已交，必要证据一套后清/Git同卡完成。
+
+2026-12-01 用户批准[6.GL六份双池开发实效](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-dual-pool-real-effect-card.md)：复用GJ同hash六报告/18条件，全新普通v2处理及独占代码/配置快照，旧13/18与GF85%/99.48%不回算。每家6000秒/100万账本/10物理含3恢复（每逻辑1），组12600秒/600万/60物理并发4；有价每家10元/组60，无价unknown。一次必要保存阶段后继仍扣原限，不追加公司/窗口/20/100/生产；真实运行/独审/API安全交付和清理同卡完成，不替代正式95%/99%及18/19。
+
 2026-12-01 6.GK3—5实现/离线验收已收口，见[结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-alignment-20261201/implementation/result.md)：35格式+25路由/集成新用例通过（0真实公司数），原电影3候选/4合法同伴挽回、3null及错误引用仍拒；新v2两池/各成员payload/floor/时限和原两阶段/三读成立。旧owner4版本断言基线复现归C、宽CLI未完成不计通过；旧99/555及原GI三投影保持。本卡0新模型/主写/生产，真实多源实效尚未评，不改变旧质量分或95%/99%，不恢复GJ预算；下一真实观察须先冻结隔离配置/许可成员/公开范围和有限总额。
 
 2026-12-01 6.GK仅完成[双池/局部格式保真评估及规范](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-alignment-20261201/assessment.md)，非新质量测试或旧失败回算。受控反例确认v3能修同值千分组、但百分号装饰/部分限定写法仍会拖整条fact；真实GJ电影回执有相同问题。新逻辑route计划须冻结所有许可候选成员/实际输出floor、角色/思考/预算/截止；逐成功模型归属，Flash源审不虚标高阶。新格式挽回须typed/原文/独立源审及自身final，不能把保留率当准确率。代码实施及真实多源验证未做，未来按新卡另定样本/授权/资源，旧99/555及95%/99%、旧分/窗口和生产边界不变。
