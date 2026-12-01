@@ -28,7 +28,7 @@ from data_sources.cninfo_corporate_action_documents import (
 
 
 CNINFO_PIPELINE_SUPPORTED_EXCHANGES = frozenset({"SSE", "SZSE"})
-CNINFO_PIPELINE_MAX_LLM_CONCURRENCY = 50
+CNINFO_PIPELINE_MAX_LLM_CONCURRENCY = 60
 CNINFO_PIPELINE_DEFAULT_LLM_CONCURRENCY = 15
 CNINFO_PIPELINE_MAX_PARSE_CONCURRENCY = 8
 
@@ -144,7 +144,8 @@ class CninfoCorporateActionPipelineConfig:
             )
         if self.llm_concurrency > CNINFO_PIPELINE_MAX_LLM_CONCURRENCY:
             raise ValueError(
-                "CNInfo company-action llm_concurrency must not exceed 50"
+                "CNInfo company-action llm_concurrency must not exceed "
+                f"{CNINFO_PIPELINE_MAX_LLM_CONCURRENCY}"
             )
         if self.llm_requests_per_minute < 0:
             raise ValueError(

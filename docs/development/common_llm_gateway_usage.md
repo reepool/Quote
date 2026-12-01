@@ -15,10 +15,10 @@
    - 成员与权重：
      - `scorpio:deepseek-flash`（`deepseek-v4-flash`，权重 `6`，约 60%）：3 上游聚合主力，`hard_max_concurrency=60`、`requests_per_minute=30`、`attempt_timeout_seconds=420`、`max_retries=2`、`min_output_tokens=32768`（自动兜底防止严上限上游思考截断）
      - `deepseek:deepseek-flash`（`deepseek-flash`，权重 `3`，约 30%）：官方高质量锚点与高可靠故障转移目标，`hard_max_concurrency=20`、`requests_per_minute=20`、`attempt_timeout_seconds=360`
-     - `zai:glm-5.3-flash`（`glm-5.3-flash`，权重 `1`，约 10%）：按任务复杂度区分思考强度——长文本抽取（`semantic_extraction__zai`）采用 `reasoning_effort="high"` + `attempt_timeout_seconds=900` / `timeout_seconds=2700`（质量优先）；短标题分类（`corporate_action_title_classification__zai`）采用 `reasoning_effort="medium"`；`hard_max_concurrency=20`、`requests_per_minute=15`
+     - `zai:glm-5.3-flash`（`glm-5.3-flash`，权重 `1`，约 10%）：长文本抽取（`semantic_extraction__zai`）采用 `reasoning_effort="high"` + `attempt_timeout_seconds=900` / `timeout_seconds=2700`；标题分类（`corporate_action_title_classification__zai`）在通过真实标题 holdout 前同样保持 `reasoning_effort="high"` + `attempt_timeout_seconds=540` / `timeout_seconds=1800`；`hard_max_concurrency=20`、`requests_per_minute=15`。标题分类三源并发上限均与提供方对齐（`60 / 20 / 20`）。
 2. **`workpaper_review` 池（独立源审查 / 深推理核验）**
-   - 逻辑 profile：`workpaper_review`
-   - 池容量：`total_concurrency=20`、`queue_size=300`、`borrow_idle_capacity=true`、`failover.max_hops=2`
+   - 逻辑 profile：`workpaper_review`（公司画像独立源审查）、`corporate_action_semantic_verification`（CNInfo 公司行动 Stage 2 独立语义复核）
+   - 池容量：`total_concurrency=20`、`queue_size=300`、`borrow_idle_capacity=true`、`failover.max_hops=2`（保持 `workpaper_review` 池容量与 `route_fingerprint("workpaper_review")` 稳定不变）
    - 成员与权重：
      - `scorpio:grok-4.7`（`grok-4.7`，权重 `8`，约 80%）：独立源审查主力，`reasoning_effort="high"`、`attempt_timeout_seconds=540`、`timeout_seconds=1800`
      - `deepseek:deepseek-flash`（权重 `1`，约 10% + 闲置借用/故障转移）：`reasoning_effort="high"`、`attempt_timeout_seconds=420`
@@ -39,12 +39,12 @@
 
 ## 路由、权重、超时与单模型配置
 
-业务只使用 `routes` 中的逻辑 profile（`semantic_extraction`、`corporate_action_title_classification`、`workpaper_review`）；`routes` 指向 pool，pool 的 `members` 再映射到实际 profile。负载均衡权重配置在 `llm.pools.<pool>.members[*].weight`，运行时比例始终以该配置中的当前值为准。权重必须是正整数，不能用 `0` 禁用成员。
+业务只使用 `routes` 中的逻辑 profile（`semantic_extraction`、`corporate_action_title_classification`、`workpaper_review`、`corporate_action_semantic_verification`）；`routes` 指向 pool，pool 的 `members` 再映射到实际 profile。负载均衡权重配置在 `llm.pools.<pool>.members[*].weight`，运行时比例始终以该配置中的当前值为准。权重必须是正整数，不能用 `0` 禁用成员。
 
 `borrow_idle_capacity=true` 表示首选成员繁忙、熔断或不可用时，健康成员可以借用空闲容量，因此短时间实际比例可能偏离配置权重。若更重视严格比例而不是吞吐，可关闭借用，但故障成员可能导致容量闲置。
 
 超时与连接约束协同规则：
-- 路由首跳分摊窗口为 `timeout_seconds / eligible_attempts`（3 成员 + `max_hops=2` 时分母为 `3`）。当前抽取类 profile 配置 `timeout_seconds=1500`（`semantic_extraction__zai` 为 `2700`，首跳 `900s >= 900s`；其余首跳 `500s >= 420s`）、分类类 `1320`（首跳 `440s >= 420s`）、审查类 `1800`（首跳 `600s >= 540s`），排队超时 `queue_timeout_seconds=900~1200`，避免高并发或长思考请求在排队或首跳即被误杀。
+- 路由首跳分摊窗口为 `timeout_seconds / eligible_attempts`（3 成员 + `max_hops=2` 时分母为 `3`）。当前抽取类 profile 配置 `timeout_seconds=1500`（`semantic_extraction__zai` 为 `2700`，首跳 `900s >= 900s`；其余首跳 `500s >= 420s`）、分类类 `1320`（`corporate_action_title_classification__zai` 为 `1800`，首跳 `600s >= 540s`；其余首跳 `440s >= 420s`）、审查与独立复核类 `1800`（首跳 `600s >= 540s`），排队超时 `queue_timeout_seconds=900~1200`，避免高并发或长思考请求在排队或首跳即被误杀。
 - 实际 profile 可声明 `min_output_tokens`（如 `scorpio:deepseek` 为 `32768`）与 `disable_thinking`（布尔值）；当 `min_output_tokens > 0` 时，网关自动按 `max(request.max_output_tokens, profile.min_output_tokens)` 发送并计入预算预留。
 - 共享 `HttpxOpenAICompatibleTransport` 连接数按各独立 `provider_resource` 的 `http_max_connections` 求和（受安全上限约束），防止多源高并发时触发 `httpx.PoolTimeout`。
 
@@ -82,7 +82,7 @@ response = await client.complete(
 )
 ```
 
-并发和 RPM 是两套独立阈值。当前各 provider resource 独立配置 RPM（如 `scorpio:deepseek` 为 `30 RPM`、`deepseek` 为 `20 RPM`、`zai` 为 `15 RPM`、`scorpio:grok` 为 `10 RPM`）；profile 可配置更低的局部 RPM，业务请求还可通过 `LlmRequest.requests_per_minute` 继续收紧。业务的多个阶段应传入相同 `rate_limit_scope`，例如正文提取和语义复核共同使用一个桶。业务 override 不能高于 profile/provider 父级，否则在网络请求前返回 `configuration_error`。
+并发和 RPM 是两套独立阈值。当前各 provider resource 独立配置 RPM（如 `scorpio:deepseek` 为 `30 RPM`、`deepseek` 为 `20 RPM`、`zai` 为 `15 RPM`、`scorpio:grok` 为 `10 RPM`），并在 `workload_weights` 显式注册含 `cninfo_announcement_only_xdxr_triage` 在内的各业务 workload；profile 可配置更低的局部 RPM，业务请求还可通过 `LlmRequest.requests_per_minute` 继续收紧。跨双池执行的多阶段业务（如 CNInfo 抽取走 `shared_semantic`、独立复核走 `workpaper_review`）应为不同池阶段使用独立的 `rate_limit_scope`（`cninfo_corporate_action_resolution` 与 `cninfo_corporate_action_semantic_verification`），并按复核池成员最小提供方 RPM 钳制正值业务 override；单池多阶段仍可共享同一 `rate_limit_scope`。业务 override 不能高于 profile/provider 父级，否则在网络请求前返回 `configuration_error`。日更小批量业务（如 `cninfo_announcement_only_xdxr_triage`）保持非 bulk 请求以优先使用提供方 `reserved_concurrency`。
 
 同一 `rate_limit_scope` 的所有请求必须使用相同的正 RPM；配置冲突会 fail closed，防止一个业务被拆成多个限流桶。RPM 只接受整数或整数字符串，小数和布尔值均视为配置错误。任务报告中的 `effective` RPM 表示继承和业务 override 共同作用后的实际限制。
 

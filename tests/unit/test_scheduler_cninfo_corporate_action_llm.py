@@ -18,17 +18,20 @@ def test_cninfo_corporate_action_llm_job_is_manual_governed_resolution():
     job = config["scheduler_config"]["jobs"]["a_share_cninfo_corporate_action_llm_resolution"]
     assert job["manual_only"] is True
     assert job["parameters"]["dry_run"] is True
+    assert job["parameters"]["verifier_profile"] == (
+        "corporate_action_semantic_verification"
+    )
     assert job["parameters"]["run_ocr"] is False
     assert job["parameters"]["refresh_documents"] is False
     assert job["parameters"]["auto_promote_validated"] is True
     assert job["parameters"]["exclude_reviewed_events"] is False
     assert job["parameters"]["pipeline"] == {
-        "mode": "serial",
-        "stage_queue_size": 200,
+        "mode": "async",
+        "stage_queue_size": 400,
         "title_max_titles_per_request": 80,
         "download_concurrency": 8,
         "document_parse_concurrency": 8,
-        "llm_concurrency": 15,
+        "llm_concurrency": 30,
         "llm_requests_per_minute": 0,
         "writer_batch_size": 10,
         "writer_concurrency": 1,
@@ -40,6 +43,12 @@ def test_cninfo_corporate_action_llm_job_is_manual_governed_resolution():
     ]
     assert governance["manual_only"] is True
     assert governance["parameters"]["dry_run"] is True
+    assert governance["parameters"]["verifier_profile"] == (
+        "corporate_action_semantic_verification"
+    )
+    assert governance["parameters"]["pipeline"]["mode"] == "async"
+    assert governance["parameters"]["pipeline"]["llm_concurrency"] == 30
+    assert governance["parameters"]["pipeline"]["stage_queue_size"] == 400
     assert governance["parameters"]["scopes"] == [
         "inventory", "discovery", "resolution"
     ]
@@ -63,11 +72,25 @@ def test_cninfo_corporate_action_llm_job_is_manual_governed_resolution():
         "a_share_cninfo_corporate_action_llm_incremental"
     ]
     assert incremental["enabled"] is False
+    assert incremental["manual_only"] is False
     assert incremental["parameters"]["dry_run"] is True
+    assert incremental["parameters"]["verifier_profile"] == (
+        "corporate_action_semantic_verification"
+    )
+    assert incremental["parameters"]["pipeline"]["mode"] == "async"
+    assert incremental["parameters"]["pipeline"]["llm_concurrency"] == 30
+    assert incremental["parameters"]["pipeline"]["stage_queue_size"] == 400
     assert incremental["parameters"]["refresh_documents"] is False
     assert incremental["parameters"]["auto_promote_validated"] is True
     assert incremental["parameters"]["exclude_reviewed_events"] is True
     assert incremental["parameters"]["classify_titles_with_llm"] is True
+    daily = config["scheduler_config"]["jobs"][
+        "a_share_cninfo_corporate_action_daily_sync"
+    ]
+    assert daily["parameters"]["anomaly_llm_verifier_profile"] == (
+        "corporate_action_semantic_verification"
+    )
+    assert daily["parameters"]["announcement_xdxr_llm_requests_per_minute"] == 0
     llm_config = json.loads(Path("config/13_llm.json").read_text(encoding="utf-8"))
     title_profile = llm_config["llm"]["profiles"][
         "corporate_action_title_classification__scorpio_grok"

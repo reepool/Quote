@@ -21,7 +21,7 @@ TITLE_CLASSIFICATION_SCHEMA_VERSION = "cninfo_announcement_title_classification.
 TITLE_CLASSIFICATION_PROMPT_VERSION = "cninfo_announcement_title_prompt.v1"
 DEFAULT_MAX_TITLES_PER_REQUEST = 80
 DEFAULT_MAX_CONCURRENCY = 50
-MAX_CONCURRENCY = 50
+MAX_CONCURRENCY = 60
 DEFAULT_PROFILE = "corporate_action_title_classification"
 MAX_TITLE_CLASSIFICATION_OUTPUT_TOKENS = 16384
 
@@ -287,6 +287,8 @@ def _chunk_events(
 
 class CninfoAnnouncementTitleClassifier:
     """Classify exact announcement identities without resolving financial facts."""
+
+    MAX_CONCURRENCY = MAX_CONCURRENCY
 
     def __init__(
         self,

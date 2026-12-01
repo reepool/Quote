@@ -876,6 +876,7 @@ async def test_daily_anomaly_semantic_range_includes_historical_event_anchors():
     call = manager.analyze_cninfo_corporate_action_candidates.await_args.kwargs
     assert call["start_date"] == date(2012, 7, 30)
     assert call["end_date"] == date(2026, 7, 29)
+    assert call["verifier_profile"] == "corporate_action_semantic_verification"
 
 
 @pytest.mark.asyncio

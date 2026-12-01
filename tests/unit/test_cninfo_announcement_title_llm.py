@@ -444,9 +444,13 @@ async def test_title_classifier_strict_failure_waits_for_in_flight_requests():
 def test_title_classifier_bounds_business_concurrency():
     client = SimpleNamespace(complete=AsyncMock())
 
+    assert CninfoAnnouncementTitleClassifier.MAX_CONCURRENCY == 60
     assert CninfoAnnouncementTitleClassifier(
         client, max_concurrency=99
-    ).max_concurrency == 50
+    ).max_concurrency == 60
+    assert CninfoAnnouncementTitleClassifier(
+        client, max_concurrency=60
+    ).max_concurrency == 60
     assert CninfoAnnouncementTitleClassifier(
         client, max_concurrency=0
     ).max_concurrency == 1

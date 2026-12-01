@@ -7054,6 +7054,7 @@ class ScheduledTasks:
         max_events: int = 100,
         target_offset: int = 0,
         profile: str = "semantic_extraction",
+        verifier_profile: str = "corporate_action_semantic_verification",
         resume: bool = True,
         dry_run: bool = True,
         download_documents: bool = True,
@@ -7130,6 +7131,7 @@ class ScheduledTasks:
                 max_events=int(max_events),
                 target_offset=int(target_offset),
                 profile=profile,
+                verifier_profile=verifier_profile,
                 resume=bool(resume),
                 dry_run=bool(dry_run),
                 download_documents=bool(download_documents),
@@ -7217,6 +7219,7 @@ class ScheduledTasks:
         exchanges: Optional[List[str]] = None,
         max_events: int = 100,
         profile: str = "semantic_extraction",
+        verifier_profile: str = "corporate_action_semantic_verification",
         resume: bool = True,
         dry_run: bool = True,
         download_documents: bool = True,
@@ -7251,6 +7254,7 @@ class ScheduledTasks:
             max_events=max_events,
             target_offset=0,
             profile=profile,
+            verifier_profile=verifier_profile,
             resume=resume,
             dry_run=dry_run,
             download_documents=download_documents,
@@ -7286,6 +7290,7 @@ class ScheduledTasks:
         max_events: int = 100,
         target_offset: int = 0,
         profile: str = "semantic_extraction",
+        verifier_profile: str = "corporate_action_semantic_verification",
         resume: bool = True,
         dry_run: bool = True,
         download_documents: bool = True,
@@ -7347,6 +7352,7 @@ class ScheduledTasks:
                 max_events=int(max_events),
                 target_offset=int(target_offset),
                 profile=profile,
+                verifier_profile=verifier_profile,
                 resume=bool(resume),
                 dry_run=bool(dry_run),
                 download_documents=bool(download_documents),
@@ -7841,6 +7847,9 @@ class ScheduledTasks:
         anomaly_llm_enabled: bool = True,
         anomaly_llm_max_events: int = 50,
         anomaly_llm_profile: str = "semantic_extraction",
+        anomaly_llm_verifier_profile: str = (
+            "corporate_action_semantic_verification"
+        ),
         anomaly_llm_download_documents: bool = True,
         anomaly_llm_run_ocr: bool = False,
         anomaly_llm_auto_promote_validated: bool = True,
@@ -7852,6 +7861,7 @@ class ScheduledTasks:
         anomaly_llm_pipeline_progress_interval_seconds: float = 30.0,
         announcement_xdxr_llm_mode: str = "active",
         announcement_xdxr_llm_profile: str = "semantic_extraction",
+        announcement_xdxr_llm_requests_per_minute: int = 0,
         announcement_xdxr_low_likelihood: float = 0.15,
         announcement_xdxr_high_likelihood: float = 0.80,
         announcement_xdxr_confidence_floor: float = 0.70,
@@ -7888,6 +7898,7 @@ class ScheduledTasks:
                 anomaly_llm_enabled=bool(anomaly_llm_enabled),
                 anomaly_llm_max_events=int(anomaly_llm_max_events),
                 anomaly_llm_profile=anomaly_llm_profile,
+                anomaly_llm_verifier_profile=anomaly_llm_verifier_profile,
                 anomaly_llm_download_documents=bool(
                     anomaly_llm_download_documents
                 ),
@@ -7913,6 +7924,9 @@ class ScheduledTasks:
                 ),
                 announcement_xdxr_llm_mode=announcement_xdxr_llm_mode,
                 announcement_xdxr_llm_profile=announcement_xdxr_llm_profile,
+                announcement_xdxr_llm_requests_per_minute=int(
+                    announcement_xdxr_llm_requests_per_minute
+                ),
                 announcement_xdxr_low_likelihood=float(
                     announcement_xdxr_low_likelihood
                 ),

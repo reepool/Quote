@@ -402,6 +402,7 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     config = manager.get_llm_config()
     assert config.enabled is True
     assert set(config.routes) == {
+        "corporate_action_semantic_verification",
         "corporate_action_title_classification",
         "semantic_extraction",
         "workpaper_review",
@@ -430,12 +431,17 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert review_pool.failover.max_hops == 2
     assert "response_truncated" in review_pool.failover.on
     assert config.is_logical_profile_enabled("workpaper_review") is True
+    assert config.is_logical_profile_enabled(
+        "corporate_action_semantic_verification"
+    ) is True
     assert [member.source_label for member in review_pool.members] == [
         "scorpio:grok-4.7",
         "deepseek:deepseek-flash",
         "scorpio:deepseek-flash",
     ]
     assert [member.weight for member in review_pool.members] == [8, 1, 1]
+    for resource in config.provider_resources.values():
+        assert resource.workload_weights["cninfo_announcement_only_xdxr_triage"] == 1
 
     profiles = config.profiles
     assert profiles["semantic_extraction__scorpio_grok"].enabled is True
@@ -511,7 +517,10 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert profiles["semantic_extraction__zai"].timeout_seconds == 2700
     assert profiles["semantic_extraction__zai"].queue_timeout_seconds == 1200
     assert profiles["corporate_action_title_classification__zai"].enabled is True
-    assert profiles["corporate_action_title_classification__zai"].reasoning_effort == "medium"
+    assert profiles["corporate_action_title_classification__zai"].reasoning_effort == "high"
+    assert profiles["corporate_action_title_classification__zai"].attempt_timeout_seconds == 540
+    assert profiles["corporate_action_title_classification__zai"].timeout_seconds == 1800
+    assert profiles["corporate_action_title_classification__zai"].max_concurrency == 20
     assert profiles["semantic_extraction__zai"].api_key_env == (
         "QUOTE_LLM_ZAI_API_KEY"
     )
@@ -620,6 +629,49 @@ def test_repository_llm_config_routes_dual_pools_with_coherent_timeouts_and_tran
         eligible_hops = min(len(pool.members), pool.failover.max_hops + 1)
         for profile in config.concrete_profiles_for(route_name):
             assert profile.timeout_seconds / eligible_hops >= profile.attempt_timeout_seconds
+
+    # Verify corporate_action_semantic_verification shares workpaper_review without zai.
+    verify_profiles = config.concrete_profiles_for(
+        "corporate_action_semantic_verification"
+    )
+    assert [profile.name for profile in verify_profiles] == [
+        "corporate_action_semantic_verification__scorpio_grok",
+        "corporate_action_semantic_verification__deepseek",
+        "corporate_action_semantic_verification__scorpio_deepseek",
+    ]
+    assert [profile.max_concurrency for profile in verify_profiles] == [10, 20, 60]
+    assert all(
+        profile.default_workload == "corporate_action_semantic_verification"
+        and profile.reasoning_effort == "high"
+        for profile in verify_profiles
+    )
+    assert config.describe_logical_profile(
+        "corporate_action_semantic_verification"
+    ).effective_max_concurrency == 20
+
+    # Verify title classification aligns concurrency (60/20/20) and stays quality-first ("high").
+    title_desc = config.describe_logical_profile(
+        "corporate_action_title_classification"
+    )
+    assert title_desc.effective_max_concurrency == 60
+    title_profiles = config.concrete_profiles_for(
+        "corporate_action_title_classification"
+    )
+    assert [profile.max_concurrency for profile in title_profiles] == [60, 20, 20]
+    assert all(profile.reasoning_effort == "high" for profile in title_profiles)
+    zai_title = config.profiles["corporate_action_title_classification__zai"]
+    assert zai_title.attempt_timeout_seconds == 540
+    assert zai_title.timeout_seconds == 1800
+
+    # Adding a second route mapping on workpaper_review members must not alter workpaper_review's fingerprint.
+    without_cninfo_verify = copy.deepcopy(raw)
+    without_cninfo_verify["routes"].pop("corporate_action_semantic_verification")
+    for member in without_cninfo_verify["pools"]["workpaper_review"]["members"]:
+        member["profiles"].pop("corporate_action_semantic_verification")
+    baseline_cfg = LlmConfig.from_mapping(without_cninfo_verify)
+    assert config.route_fingerprint("workpaper_review") == baseline_cfg.route_fingerprint(
+        "workpaper_review"
+    )
 
 
 def test_profile_min_output_tokens_and_disable_thinking_from_mapping_and_fingerprint():

@@ -1128,6 +1128,39 @@ class DataManager:
         ]
         return min(limits) if limits else 0
 
+    @staticmethod
+    def _min_member_llm_requests_per_minute(
+        llm_config: Any,
+        *,
+        profile_name: str,
+    ) -> Optional[int]:
+        """Return the minimum positive per-member RPM bound for a logical route.
+
+        LlmClient._resolve_business_rpm validates business overrides against
+        each selected member's min(provider_rpm, profile_rpm), not the pool sum.
+        """
+        limits: List[int] = []
+        try:
+            description = llm_config.describe_logical_profile(profile_name)
+        except (AttributeError, ValueError):
+            description = None
+        if description is not None:
+            for resource_limits in (
+                getattr(description, "provider_resource_limits", None) or {}
+            ).values():
+                rpm = int((resource_limits or {}).get("requests_per_minute") or 0)
+                if rpm > 0:
+                    limits.append(rpm)
+        try:
+            concrete_profiles = llm_config.concrete_profiles_for(profile_name)
+        except (AttributeError, ValueError):
+            concrete_profiles = ()
+        for concrete in concrete_profiles or ():
+            rpm = int(getattr(concrete, "requests_per_minute", 0) or 0)
+            if rpm > 0:
+                limits.append(rpm)
+        return min(limits) if limits else None
+
     def _build_official_announcement_acquisition_service(
         self,
         *,
@@ -26123,6 +26156,7 @@ class DataManager:
         enabled: bool,
         max_events: int,
         profile: str,
+        verifier_profile: str = "corporate_action_semantic_verification",
         download_documents: bool,
         run_ocr: bool,
         auto_promote_validated: bool,
@@ -26135,6 +26169,7 @@ class DataManager:
         tdx_result: Optional[Mapping[str, Any]] = None,
         announcement_xdxr_llm_mode: str = "disabled",
         announcement_xdxr_llm_profile: str = "semantic_extraction",
+        announcement_xdxr_llm_requests_per_minute: int = 0,
         announcement_xdxr_low_likelihood: float = 0.15,
         announcement_xdxr_high_likelihood: float = 0.80,
         announcement_xdxr_confidence_floor: float = 0.70,
@@ -26160,6 +26195,7 @@ class DataManager:
         config = AnnouncementXdxrTriageConfig(
             mode=normalized_mode,
             profile=announcement_xdxr_llm_profile,
+            requests_per_minute=int(announcement_xdxr_llm_requests_per_minute),
             low_likelihood=announcement_xdxr_low_likelihood,
             high_likelihood=announcement_xdxr_high_likelihood,
             confidence_floor=announcement_xdxr_confidence_floor,
@@ -26205,6 +26241,7 @@ class DataManager:
             enabled=enabled,
             max_events=max_events,
             profile=profile,
+            verifier_profile=verifier_profile,
             download_documents=download_documents,
             run_ocr=run_ocr,
             auto_promote_validated=auto_promote_validated,
@@ -26225,6 +26262,7 @@ class DataManager:
             classifier = CninfoAnnouncementXdxrClassifier(
                 self._get_or_create_llm_client(),
                 profile=config.profile,
+                requests_per_minute=config.requests_per_minute,
             )
             document_loader = CninfoAnnouncementDocumentLoader(
                 db_ops=self.db_ops,
@@ -26258,6 +26296,7 @@ class DataManager:
         enabled: bool,
         max_events: int,
         profile: str,
+        verifier_profile: str = "corporate_action_semantic_verification",
         download_documents: bool,
         run_ocr: bool,
         auto_promote_validated: bool,
@@ -26772,6 +26811,7 @@ class DataManager:
                 max_events=len(selection["source_event_keys"]),
                 target_offset=0,
                 profile=profile,
+                verifier_profile=verifier_profile,
                 resume=True,
                 dry_run=False,
                 download_documents=download_documents,
@@ -27304,6 +27344,9 @@ class DataManager:
         anomaly_llm_enabled: bool = True,
         anomaly_llm_max_events: int = 50,
         anomaly_llm_profile: str = "semantic_extraction",
+        anomaly_llm_verifier_profile: str = (
+            "corporate_action_semantic_verification"
+        ),
         anomaly_llm_download_documents: bool = True,
         anomaly_llm_run_ocr: bool = False,
         anomaly_llm_auto_promote_validated: bool = True,
@@ -27315,6 +27358,7 @@ class DataManager:
         anomaly_llm_pipeline_progress_interval_seconds: float = 30.0,
         announcement_xdxr_llm_mode: str = "disabled",
         announcement_xdxr_llm_profile: str = "semantic_extraction",
+        announcement_xdxr_llm_requests_per_minute: int = 0,
         announcement_xdxr_low_likelihood: float = 0.15,
         announcement_xdxr_high_likelihood: float = 0.80,
         announcement_xdxr_confidence_floor: float = 0.70,
@@ -27953,6 +27997,7 @@ class DataManager:
             enabled=bool(anomaly_llm_enabled),
             max_events=int(anomaly_llm_max_events),
             profile=anomaly_llm_profile,
+            verifier_profile=anomaly_llm_verifier_profile,
             download_documents=bool(anomaly_llm_download_documents),
             run_ocr=bool(anomaly_llm_run_ocr),
             auto_promote_validated=bool(
@@ -27976,6 +28021,9 @@ class DataManager:
             ),
             announcement_xdxr_llm_mode=announcement_xdxr_llm_mode,
             announcement_xdxr_llm_profile=announcement_xdxr_llm_profile,
+            announcement_xdxr_llm_requests_per_minute=int(
+                announcement_xdxr_llm_requests_per_minute
+            ),
             announcement_xdxr_low_likelihood=float(
                 announcement_xdxr_low_likelihood
             ),
@@ -28865,6 +28913,7 @@ class DataManager:
                 "anomaly_llm_enabled": bool(anomaly_llm_enabled),
                 "anomaly_llm_max_events": int(anomaly_llm_max_events),
                 "anomaly_llm_profile": anomaly_llm_profile,
+                "anomaly_llm_verifier_profile": anomaly_llm_verifier_profile,
                 "anomaly_llm_title_max_concurrency": int(
                     anomaly_llm_title_max_concurrency
                 ),
@@ -28877,6 +28926,9 @@ class DataManager:
                 ),
                 "announcement_xdxr_llm_profile": str(
                     announcement_xdxr_llm_profile
+                ),
+                "announcement_xdxr_llm_requests_per_minute": int(
+                    announcement_xdxr_llm_requests_per_minute
                 ),
                 "announcement_xdxr_low_likelihood": float(
                     announcement_xdxr_low_likelihood
@@ -30707,6 +30759,7 @@ class DataManager:
         max_events: int = 100,
         target_offset: int = 0,
         profile: str = "semantic_extraction",
+        verifier_profile: str = "corporate_action_semantic_verification",
         resume: bool = True,
         dry_run: bool = True,
         download_documents: bool = True,
@@ -30734,6 +30787,9 @@ class DataManager:
         from utils.a_share_historical_backfill import (
             coerce_date,
             normalize_string_list,
+        )
+        from data_sources.cninfo_announcement_title_llm import (
+            CninfoAnnouncementTitleClassifier,
         )
         from data_sources.cninfo_corporate_action_pipeline import (
             CninfoCorporateActionPipelineConfig,
@@ -30766,7 +30822,11 @@ class DataManager:
         limit = max(1, min(int(max_events), 400))
         offset = max(0, int(target_offset))
         effective_title_max_concurrency = max(
-            1, min(int(title_max_concurrency), 50)
+            1,
+            min(
+                int(title_max_concurrency),
+                CninfoAnnouncementTitleClassifier.MAX_CONCURRENCY,
+            ),
         )
         pipeline_config = CninfoCorporateActionPipelineConfig.from_mapping(
             pipeline
@@ -30978,6 +31038,7 @@ class DataManager:
                                 max_events=len(event_keys),
                                 target_offset=0,
                                 profile=profile,
+                                verifier_profile=verifier_profile,
                                 resume=bool(resume),
                                 dry_run=False,
                                 download_documents=bool(download_documents),
@@ -31157,6 +31218,7 @@ class DataManager:
                     max_events=len(current_keys),
                     target_offset=0,
                     profile=profile,
+                    verifier_profile=verifier_profile,
                     resume=False if repair_context else bool(resume),
                     dry_run=bool(dry_run),
                     download_documents=bool(download_documents),
@@ -31405,6 +31467,7 @@ class DataManager:
                     title_max_titles_per_request
                 ),
                 "title_max_concurrency": effective_title_max_concurrency,
+                "verifier_profile": verifier_profile,
                 "pipeline": pipeline_report,
             },
             "inventory": {
@@ -31542,7 +31605,11 @@ class DataManager:
         requested_ids = sorted(set(normalize_string_list(instrument_ids)))
         requested_event_keys = sorted(set(normalize_string_list(source_event_keys)))
         effective_title_max_concurrency = max(
-            1, min(int(title_max_concurrency), 50)
+            1,
+            min(
+                int(title_max_concurrency),
+                CninfoAnnouncementTitleClassifier.MAX_CONCURRENCY,
+            ),
         )
         suffixes = {
             "SSE": ".SH",
@@ -33710,6 +33777,7 @@ class DataManager:
         max_events: int = 100,
         target_offset: int = 0,
         profile: str = "semantic_extraction",
+        verifier_profile: str = "corporate_action_semantic_verification",
         resume: bool = True,
         dry_run: bool = True,
         download_documents: bool = True,
@@ -33727,6 +33795,9 @@ class DataManager:
     ) -> Dict[str, Any]:
         """Analyze CNInfo candidates and promote only fully governed results."""
         from tempfile import TemporaryDirectory
+        from data_sources.cninfo_announcement_title_llm import (
+            CninfoAnnouncementTitleClassifier,
+        )
         from data_sources.cninfo_corporate_action_documents import (
             CninfoCorporateActionDocumentService,
             CorporateActionPageText,
@@ -33875,7 +33946,11 @@ class DataManager:
                     "corporate_action_title_classification"
                 ),
                 title_max_concurrency=max(
-                    1, min(int(title_max_concurrency), 50)
+                    1,
+                    min(
+                        int(title_max_concurrency),
+                        CninfoAnnouncementTitleClassifier.MAX_CONCURRENCY,
+                    ),
                 ),
                 title_llm_client=llm_client,
             )
@@ -34103,7 +34178,11 @@ class DataManager:
                 "auto_promote_validated": bool(auto_promote_validated),
                 "exclude_reviewed_events": bool(exclude_reviewed_events),
                 "title_max_concurrency": max(
-                    1, min(int(title_max_concurrency), 50)
+                    1,
+                    min(
+                        int(title_max_concurrency),
+                        CninfoAnnouncementTitleClassifier.MAX_CONCURRENCY,
+                    ),
                 ),
                 "excluded_exchanges": excluded_exchanges,
                 "pipeline": pipeline_config.to_dict(),
@@ -34217,20 +34296,52 @@ class DataManager:
             counts = result["review_workload"]["reason_codes"]
             for code in dict.fromkeys(codes):
                 counts[code] = int(counts.get(code, 0)) + 1
+        resolved_verifier_profile = (
+            str(verifier_profile or "").strip() or profile
+        )
         llm_config = self.config.get_llm_config()
         logical_profile_enabled = llm_config.is_logical_profile_enabled(profile)
+        verifier_profile_enabled = llm_config.is_logical_profile_enabled(
+            resolved_verifier_profile
+        )
         try:
             route_fingerprint = llm_config.route_fingerprint(profile)
         except (AttributeError, ValueError):
             route_fingerprint = None
+        try:
+            verifier_route_fingerprint = llm_config.route_fingerprint(
+                resolved_verifier_profile
+            )
+        except (AttributeError, ValueError):
+            verifier_route_fingerprint = None
+        result["parameters"]["verifier_profile"] = resolved_verifier_profile
+        result["parameters"]["verifier_profile_enabled"] = bool(
+            verifier_profile_enabled
+        )
         if llm_client is None:
-            if not llm_config.enabled or not logical_profile_enabled:
+            if (
+                not llm_config.enabled
+                or not logical_profile_enabled
+                or not verifier_profile_enabled
+            ):
+                disabled_reason = (
+                    "verifier_profile_disabled"
+                    if llm_config.enabled
+                    and logical_profile_enabled
+                    and not verifier_profile_enabled
+                    else "llm_disabled"
+                )
+                result["parameters"]["disabled_reason"] = disabled_reason
                 dm_logger.warning(
                     "[DataManager] CNInfo LLM resolution stopped before analysis: "
-                    "profile=%s gateway_enabled=%s profile_enabled=%s",
+                    "profile=%s verifier_profile=%s gateway_enabled=%s "
+                    "profile_enabled=%s verifier_profile_enabled=%s reason=%s",
                     profile,
+                    resolved_verifier_profile,
                     llm_config.enabled,
                     logical_profile_enabled,
+                    verifier_profile_enabled,
+                    disabled_reason,
                 )
                 result["counts"]["llm_disabled"] = len(batch)
                 result["status"] = "partial" if batch else result["status"]
@@ -34245,19 +34356,45 @@ class DataManager:
             result["parameters"]["pipeline"][
                 "effective_llm_requests_per_minute"
             ] = effective_rpm
+        verifier_business_rpm = pipeline_config.llm_requests_per_minute
+        if verifier_business_rpm > 0 and resolved_verifier_profile != profile:
+            verifier_min_rpm = self._min_member_llm_requests_per_minute(
+                llm_config,
+                profile_name=resolved_verifier_profile,
+            )
+            if verifier_min_rpm is not None:
+                verifier_business_rpm = min(
+                    verifier_business_rpm, verifier_min_rpm
+                )
+        effective_verifier_rpm = self._effective_llm_requests_per_minute(
+            llm_config,
+            profile_name=resolved_verifier_profile,
+            business_override=verifier_business_rpm,
+        )
+        if effective_verifier_rpm is not None:
+            result["parameters"]["pipeline"][
+                "effective_verifier_llm_requests_per_minute"
+            ] = effective_verifier_rpm
         dm_logger.info(
             "[DataManager] CNInfo LLM logical profile ready: run_id=%s profile=%s "
-            "route_fingerprint=%s effective_rpm=%s",
+            "route_fingerprint=%s effective_rpm=%s verifier_profile=%s "
+            "verifier_route_fingerprint=%s effective_verifier_rpm=%s",
             run_id,
             profile,
             route_fingerprint,
             effective_rpm,
+            resolved_verifier_profile,
+            verifier_route_fingerprint,
+            effective_verifier_rpm,
         )
         resolver = CninfoCorporateActionLlmResolver(
             llm_client,
             profile=profile,
             model_identity=route_fingerprint,
             requests_per_minute=pipeline_config.llm_requests_per_minute,
+            verifier_profile=resolved_verifier_profile,
+            verifier_model_identity=verifier_route_fingerprint,
+            verifier_requests_per_minute=verifier_business_rpm,
         )
 
         if pipeline_config.mode == "async":

@@ -3194,11 +3194,34 @@ class CninfoCorporateActionLlmResolver:
         profile: str = "semantic_extraction",
         model_identity: Optional[str] = None,
         requests_per_minute: int = 0,
+        verifier_profile: Optional[str] = None,
+        verifier_model_identity: Optional[str] = None,
+        verifier_requests_per_minute: Optional[int] = None,
     ) -> None:
         self.client = client
         self.profile = profile
         self.model_identity = model_identity
         self.requests_per_minute = max(0, int(requests_per_minute))
+        normalized_verifier = str(verifier_profile or "").strip()
+        self.verifier_profile = normalized_verifier or self.profile
+        self._distinct_verifier = self.verifier_profile != self.profile
+        if verifier_model_identity is not None:
+            self.verifier_model_identity: Optional[str] = verifier_model_identity
+        elif self._distinct_verifier:
+            self.verifier_model_identity = None
+        else:
+            self.verifier_model_identity = self.model_identity
+        if verifier_requests_per_minute is None:
+            self.verifier_requests_per_minute = self.requests_per_minute
+        else:
+            self.verifier_requests_per_minute = max(
+                0, int(verifier_requests_per_minute)
+            )
+        self.verifier_rate_limit_scope = (
+            "cninfo_corporate_action_semantic_verification"
+            if self._distinct_verifier
+            else "cninfo_corporate_action_resolution"
+        )
 
     def build_payload(
         self,
@@ -3285,16 +3308,14 @@ class CninfoCorporateActionLlmResolver:
             parser_version=PARSER_VERSION,
         )
 
-    def input_hash_for_parser(
+    def _build_input_hash(
         self,
-        event: Mapping[str, Any],
-        pages: Sequence[CorporateActionPageText],
+        payload: Mapping[str, Any],
         *,
         parser_version: str,
     ) -> str:
-        """Return the request identity for a specific deterministic validator."""
-        return stable_hash({
-            "payload": self.build_payload(event, pages),
+        hash_payload: dict[str, Any] = {
+            "payload": payload,
             "profile": self.profile,
             "model": self.model_identity,
             "schema_version": SCHEMA_VERSION,
@@ -3303,7 +3324,24 @@ class CninfoCorporateActionLlmResolver:
                 SEMANTIC_VERIFICATION_PROMPT_VERSION
             ),
             "parser_version": parser_version,
-        })
+        }
+        if self._distinct_verifier:
+            hash_payload["verifier_profile"] = self.verifier_profile
+            hash_payload["verifier_model"] = self.verifier_model_identity
+        return stable_hash(hash_payload)
+
+    def input_hash_for_parser(
+        self,
+        event: Mapping[str, Any],
+        pages: Sequence[CorporateActionPageText],
+        *,
+        parser_version: str,
+    ) -> str:
+        """Return the request identity for a specific deterministic validator."""
+        return self._build_input_hash(
+            self.build_payload(event, pages),
+            parser_version=parser_version,
+        )
 
     async def analyze(
         self,
@@ -3316,17 +3354,10 @@ class CninfoCorporateActionLlmResolver:
         instrument_id = str(event.get("instrument_id") or "").strip()
         source_event_key = str(event.get("source_event_key") or "").strip()
         payload, bounded_pages, context = self._build_bounded_payload(event, pages)
-        input_hash = stable_hash({
-            "payload": payload,
-            "profile": self.profile,
-            "model": self.model_identity,
-            "schema_version": SCHEMA_VERSION,
-            "prompt_version": PROMPT_VERSION,
-            "semantic_verification_prompt_version": (
-                SEMANTIC_VERIFICATION_PROMPT_VERSION
-            ),
-            "parser_version": PARSER_VERSION,
-        })
+        input_hash = self._build_input_hash(
+            payload,
+            parser_version=PARSER_VERSION,
+        )
         response = await self.client.complete(LlmRequest(
             profile=self.profile,
             messages=(
@@ -3379,8 +3410,8 @@ class CninfoCorporateActionLlmResolver:
         verification_payload = _semantic_verification_payload(raw_result)
         verification_input_hash = stable_hash({
             "payload": verification_payload,
-            "profile": self.profile,
-            "model": self.model_identity,
+            "profile": self.verifier_profile,
+            "model": self.verifier_model_identity,
             "schema_version": SEMANTIC_VERIFICATION_SCHEMA_VERSION,
             "prompt_version": SEMANTIC_VERIFICATION_PROMPT_VERSION,
         })
@@ -3388,14 +3419,15 @@ class CninfoCorporateActionLlmResolver:
         verification_error: Optional[LlmError] = None
         dm_logger.info(
             "[CNInfoLlm] Semantic verification started: instrument=%s "
-            "source_event_key=%s assertions=%s",
+            "source_event_key=%s verifier_profile=%s assertions=%s",
             instrument_id,
             source_event_key,
+            self.verifier_profile,
             len(verification_payload["assertions"]),
         )
         try:
             verification_response = await self.client.complete(LlmRequest(
-                profile=self.profile,
+                profile=self.verifier_profile,
                 messages=(
                     LlmMessage(
                         role="system",
@@ -3427,8 +3459,8 @@ class CninfoCorporateActionLlmResolver:
                 schema_name="cninfo_corporate_action_semantic_verification",
                 schema_version=SEMANTIC_VERIFICATION_SCHEMA_VERSION,
                 max_output_tokens=MAX_SEMANTIC_VERIFICATION_OUTPUT_TOKENS,
-                requests_per_minute=self.requests_per_minute,
-                rate_limit_scope="cninfo_corporate_action_resolution",
+                requests_per_minute=self.verifier_requests_per_minute,
+                rate_limit_scope=self.verifier_rate_limit_scope,
                 idempotency_key=verification_input_hash,
                 metadata={
                     "workload": "corporate_action_semantic_verification",

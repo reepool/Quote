@@ -579,3 +579,46 @@ async def test_document_loader_reuses_full_persisted_official_text():
     assert result["text"] == "第一页实施条款\n第二页完成情况"
     assert result["reused"] is True
     db_ops.save_corporate_action_document_bundle.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_classifier_declares_explicit_rate_limit_scope_rpm_and_non_bulk():
+    case = build_announcement_xdxr_cases({
+        "600000.SH": [_announcement("notice", "重整实施公告", "2026-01-01")]
+    })[0]
+    response = SimpleNamespace(
+        data=_decision(case),
+        model="fixture-model",
+        request_id="request-id",
+        request_hash="request-hash",
+        response_hash="response-hash",
+    )
+    client = SimpleNamespace(complete=AsyncMock(return_value=response))
+    config = AnnouncementXdxrTriageConfig(
+        mode="active",
+        profile="semantic_extraction",
+        requests_per_minute=5,
+    )
+
+    await CninfoAnnouncementXdxrClassifier(
+        client,
+        profile=config.profile,
+        requests_per_minute=config.requests_per_minute,
+    ).classify(
+        case,
+        [{**case["announcements"][0], "text": "公告正文"}],
+    )
+
+    request = client.complete.await_args.args[0]
+    assert request.profile == "semantic_extraction"
+    assert request.rate_limit_scope == "cninfo_announcement_only_xdxr_triage"
+    assert request.requests_per_minute == 5
+    assert request.metadata["workload"] == "cninfo_announcement_only_xdxr_triage"
+    assert request.metadata.get("bulk") is not True
+
+    with pytest.raises(ValueError, match="requests_per_minute"):
+        AnnouncementXdxrTriageConfig(requests_per_minute=-1)
+    with pytest.raises(ValueError, match="requests_per_minute"):
+        AnnouncementXdxrTriageConfig(requests_per_minute=True)
+    with pytest.raises(ValueError, match="requests_per_minute"):
+        AnnouncementXdxrTriageConfig(requests_per_minute=0.5)

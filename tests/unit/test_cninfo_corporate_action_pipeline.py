@@ -54,9 +54,14 @@ def test_pipeline_config_bounds_resources_and_keeps_serial_rollback():
         CninfoCorporateActionPipelineConfig.from_mapping({
             "document_parse_concurrency": 9,
         })
+    assert CninfoCorporateActionPipelineConfig.from_mapping({
+        "llm_concurrency": 60,
+        "document_parse_concurrency": 8,
+        "writer_concurrency": 1,
+    }).llm_concurrency == 60
     with pytest.raises(ValueError, match="llm_concurrency"):
         CninfoCorporateActionPipelineConfig.from_mapping({
-            "llm_concurrency": 51,
+            "llm_concurrency": 61,
         })
     with pytest.raises(ValueError, match="llm_requests_per_minute"):
         CninfoCorporateActionPipelineConfig.from_mapping({

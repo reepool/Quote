@@ -2226,11 +2226,14 @@ async def test_governance_routes_exact_event_keys_across_write_stages():
     ] == ["event-discovery"]
     assert manager.discover_cninfo_special_action_effective_dates.await_args.kwargs[
         "title_max_concurrency"
-    ] == 50
-    assert result["parameters"]["title_max_concurrency"] == 50
+    ] == 60
+    assert result["parameters"]["title_max_concurrency"] == 60
     assert manager.analyze_cninfo_corporate_action_candidates.await_args.kwargs[
         "source_event_keys"
     ] == ["event-discovery", "event-candidate"]
+    assert manager.analyze_cninfo_corporate_action_candidates.await_args.kwargs[
+        "verifier_profile"
+    ] == "corporate_action_semantic_verification"
     manager.db_ops.upsert_corporate_action_resolution_states.assert_awaited_once()
 
 

@@ -106,6 +106,7 @@ ANNOUNCEMENT_XDXR_TRIAGE_SCHEMA: dict[str, Any] = {
 class AnnouncementXdxrTriageConfig:
     mode: str = "shadow"
     profile: str = DEFAULT_PROFILE
+    requests_per_minute: int = 0
     low_likelihood: float = 0.15
     high_likelihood: float = 0.80
     confidence_floor: float = 0.70
@@ -119,6 +120,17 @@ class AnnouncementXdxrTriageConfig:
         if mode not in ANNOUNCEMENT_XDXR_MODES:
             raise ValueError(
                 "announcement_xdxr_llm_mode must be disabled, shadow, or active"
+            )
+        if isinstance(self.requests_per_minute, bool) or not isinstance(
+            self.requests_per_minute, int
+        ):
+            raise ValueError(
+                "announcement XDXR requests_per_minute must be an integer"
+            )
+        requests_per_minute = self.requests_per_minute
+        if requests_per_minute < 0:
+            raise ValueError(
+                "announcement XDXR requests_per_minute must not be negative"
             )
         low = float(self.low_likelihood)
         high = float(self.high_likelihood)
@@ -137,6 +149,7 @@ class AnnouncementXdxrTriageConfig:
             raise ValueError("announcement XDXR LLM profile is required")
         object.__setattr__(self, "mode", mode)
         object.__setattr__(self, "profile", profile or DEFAULT_PROFILE)
+        object.__setattr__(self, "requests_per_minute", requests_per_minute)
         object.__setattr__(self, "low_likelihood", low)
         object.__setattr__(self, "high_likelihood", high)
         object.__setattr__(self, "confidence_floor", confidence)
@@ -534,9 +547,22 @@ class CninfoAnnouncementXdxrClassifier:
         client: LlmClientProtocol,
         *,
         profile: str = DEFAULT_PROFILE,
+        requests_per_minute: int = 0,
     ) -> None:
         self.client = client
         self.profile = str(profile or DEFAULT_PROFILE).strip()
+        if isinstance(requests_per_minute, bool) or not isinstance(
+            requests_per_minute, int
+        ):
+            raise ValueError(
+                "announcement XDXR requests_per_minute must be an integer"
+            )
+        rpm = requests_per_minute
+        if rpm < 0:
+            raise ValueError(
+                "announcement XDXR requests_per_minute must not be negative"
+            )
+        self.requests_per_minute = rpm
 
     async def classify(
         self,
@@ -616,6 +642,8 @@ class CninfoAnnouncementXdxrClassifier:
             schema_name="cninfo_announcement_only_xdxr_triage",
             schema_version=ANNOUNCEMENT_XDXR_TRIAGE_SCHEMA_VERSION,
             max_output_tokens=4096,
+            requests_per_minute=self.requests_per_minute,
+            rate_limit_scope="cninfo_announcement_only_xdxr_triage",
             idempotency_key=input_hash,
             metadata={
                 "workload": "cninfo_announcement_only_xdxr_triage",

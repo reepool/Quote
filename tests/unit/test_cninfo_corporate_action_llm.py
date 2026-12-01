@@ -3583,3 +3583,165 @@ async def test_incremental_candidate_query_can_exclude_reviewed_events():
     assert "corporate_action_resolution_reviews" in query
     assert "s.is_terminal = 1" in query
     assert result["parameters"]["exclude_reviewed_events"] is True
+
+
+@pytest.mark.asyncio
+async def test_resolver_separates_verifier_route_unifies_input_hash_and_keeps_legacy_fallback():
+    page = _page()
+    event = _candidate_observation_row()
+    extraction = _v3_result(page, include_verification=False)
+    extract_resp = _gateway_response(extraction, suffix="extract")
+    extract_resp.source_label = "scorpio:deepseek-flash"
+    extract_resp.selected_profile = "semantic_extraction__scorpio_deepseek"
+    extract_resp.route_fingerprint = "fp-extract"
+    verify_resp = _gateway_response(
+        _semantic_verification(extraction), suffix="verify", latency_ms=5
+    )
+    verify_resp.source_label = "scorpio:grok-4.7"
+    verify_resp.selected_profile = (
+        "corporate_action_semantic_verification__scorpio_grok"
+    )
+    verify_resp.route_fingerprint = "fp-verify"
+    client = SimpleNamespace(complete=AsyncMock(side_effect=[extract_resp, verify_resp]))
+
+    resolver = CninfoCorporateActionLlmResolver(
+        client,
+        profile="semantic_extraction",
+        model_identity="fp-extract",
+        requests_per_minute=15,
+        verifier_profile="corporate_action_semantic_verification",
+        verifier_model_identity="fp-verify",
+        verifier_requests_per_minute=10,
+    )
+    expected_hash = resolver.input_hash(event, [page])
+    analysis = await resolver.analyze(event=event, pages=[page])
+
+    assert analysis.input_hash == expected_hash
+    assert analysis.source_label == "scorpio:deepseek-flash"
+    assert analysis.selected_profile == "semantic_extraction__scorpio_deepseek"
+    assert analysis.route_fingerprint == "fp-extract"
+    assert analysis.verifier_source_label == "scorpio:grok-4.7"
+    assert analysis.verifier_selected_profile == (
+        "corporate_action_semantic_verification__scorpio_grok"
+    )
+    assert analysis.verifier_route_fingerprint == "fp-verify"
+
+    req1 = client.complete.await_args_list[0].args[0]
+    req2 = client.complete.await_args_list[1].args[0]
+    assert req1.profile == "semantic_extraction"
+    assert req1.requests_per_minute == 15
+    assert req1.rate_limit_scope == "cninfo_corporate_action_resolution"
+    assert req2.profile == "corporate_action_semantic_verification"
+    assert req2.requests_per_minute == 10
+    assert req2.rate_limit_scope == "cninfo_corporate_action_semantic_verification"
+
+    # Legacy direct resolver call without verifier_profile preserves single-profile fallback.
+    legacy_client = SimpleNamespace(complete=AsyncMock(side_effect=[
+        _gateway_response(extraction, suffix="extract-legacy"),
+        _gateway_response(
+            _semantic_verification(extraction), suffix="verify-legacy", latency_ms=5
+        ),
+    ]))
+    legacy = CninfoCorporateActionLlmResolver(
+        legacy_client,
+        profile="semantic_extraction",
+        model_identity="fp-extract",
+        requests_per_minute=12,
+    )
+    legacy_analysis = await legacy.analyze(event=event, pages=[page])
+    assert legacy_analysis.input_hash == legacy.input_hash(event, [page])
+    assert legacy_analysis.input_hash != analysis.input_hash
+    legacy_req2 = legacy_client.complete.await_args_list[1].args[0]
+    assert legacy_req2.profile == "semantic_extraction"
+    assert legacy_req2.requests_per_minute == 12
+    assert legacy_req2.rate_limit_scope == "cninfo_corporate_action_resolution"
+
+
+@pytest.mark.asyncio
+async def test_analyze_candidates_clamps_stage2_rpm_to_verifier_min_provider_limit():
+    page = _page()
+    manager = DataManager()
+    manager.db_ops = Mock()
+    manager.db_ops.execute_read_query = AsyncMock(
+        return_value=[_candidate_observation_row()]
+    )
+    manager.db_ops.get_corporate_action_document_bundle = AsyncMock(
+        return_value=_stored_document_bundle(page)
+    )
+    manager.db_ops.save_corporate_action_llm_analysis = AsyncMock(
+        return_value={"analysis_id": 11, "status": "inserted"}
+    )
+    manager.db_ops.get_corporate_action_resolution_reviews = AsyncMock(
+        return_value={"items": []}
+    )
+    extraction = _v3_result(page, include_verification=False)
+    client = SimpleNamespace(complete=AsyncMock(side_effect=[
+        _gateway_response(extraction, suffix="extract"),
+        _gateway_response(
+            _semantic_verification(extraction), suffix="verify", latency_ms=5
+        ),
+    ]))
+
+    result = await manager.analyze_cninfo_corporate_action_candidates(
+        start_date="2026-01-01",
+        end_date="2026-12-31",
+        exchanges=["SZSE"],
+        instrument_ids=["000001.SZ"],
+        max_events=1,
+        resume=False,
+        dry_run=True,
+        pipeline={"mode": "serial", "llm_requests_per_minute": 15},
+        llm_client=client,
+    )
+
+    req1 = client.complete.await_args_list[0].args[0]
+    req2 = client.complete.await_args_list[1].args[0]
+    assert req1.profile == "semantic_extraction"
+    assert req1.requests_per_minute == 15
+    assert req1.rate_limit_scope == "cninfo_corporate_action_resolution"
+    assert req2.profile == "corporate_action_semantic_verification"
+    assert req2.requests_per_minute == 10
+    assert req2.rate_limit_scope == "cninfo_corporate_action_semantic_verification"
+    assert result["parameters"]["verifier_profile"] == (
+        "corporate_action_semantic_verification"
+    )
+    assert result["parameters"]["pipeline"]["effective_llm_requests_per_minute"] == 15
+    assert (
+        result["parameters"]["pipeline"][
+            "effective_verifier_llm_requests_per_minute"
+        ]
+        == 10
+    )
+
+
+@pytest.mark.asyncio
+async def test_analyze_candidates_fails_closed_when_verifier_profile_disabled():
+    manager = DataManager()
+    manager.db_ops = Mock()
+    manager.db_ops.execute_read_query = AsyncMock(
+        return_value=[_candidate_observation_row()]
+    )
+    manager._get_or_create_llm_client = Mock(
+        side_effect=AssertionError("must fail closed before creating LLM client")
+    )
+
+    result = await manager.analyze_cninfo_corporate_action_candidates(
+        start_date="2026-01-01",
+        end_date="2026-12-31",
+        exchanges=["SZSE"],
+        instrument_ids=["000001.SZ"],
+        max_events=1,
+        verifier_profile="unknown_disabled_verifier_route",
+        dry_run=True,
+        llm_client=None,
+    )
+
+    assert result["status"] == "partial"
+    assert result["counts"]["llm_disabled"] == 1
+    assert result["errors"] == []
+    assert result["parameters"]["verifier_profile"] == (
+        "unknown_disabled_verifier_route"
+    )
+    assert result["parameters"]["verifier_profile_enabled"] is False
+    assert result["parameters"]["disabled_reason"] == "verifier_profile_disabled"
+    manager._get_or_create_llm_client.assert_not_called()
