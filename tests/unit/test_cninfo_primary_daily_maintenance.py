@@ -880,6 +880,53 @@ async def test_daily_anomaly_semantic_range_includes_historical_event_anchors():
 
 
 @pytest.mark.asyncio
+async def test_daily_anomalies_propagates_xdxr_rpm_and_rejects_non_int():
+    manager = DataManager()
+    manager._govern_cninfo_daily_structured_anomalies = AsyncMock(
+        return_value={"status": "success", "candidates": []}
+    )
+    fake_client = SimpleNamespace(complete=AsyncMock())
+    manager._get_or_create_llm_client = Mock(return_value=fake_client)
+    captured = {}
+
+    from data_sources import cninfo_announcement_xdxr_triage as triage_mod
+
+    orig_service_init = triage_mod.CninfoAnnouncementXdxrTriageService.__init__
+
+    def _capture_init(self, *, config, classifier=None, document_loader=None):
+        captured["config_rpm"] = config.requests_per_minute
+        captured["classifier_rpm"] = (
+            classifier.requests_per_minute if classifier is not None else None
+        )
+        orig_service_init(
+            self,
+            config=config,
+            classifier=classifier,
+            document_loader=document_loader,
+        )
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(
+            triage_mod.CninfoAnnouncementXdxrTriageService,
+            "__init__",
+            _capture_init,
+        )
+        await manager._govern_cninfo_daily_anomalies(**_anomaly_kwargs(
+            announcement_xdxr_llm_mode="active",
+            announcement_xdxr_llm_requests_per_minute=5,
+        ))
+
+    assert captured == {"config_rpm": 5, "classifier_rpm": 5}
+
+    for invalid_rpm in (True, 0.5, -1):
+        with pytest.raises(ValueError, match="requests_per_minute"):
+            await manager._govern_cninfo_daily_anomalies(**_anomaly_kwargs(
+                announcement_xdxr_llm_mode="active",
+                announcement_xdxr_llm_requests_per_minute=invalid_rpm,
+            ))
+
+
+@pytest.mark.asyncio
 async def test_daily_maintenance_rebuilds_after_anomaly_promotion():
     manager = DataManager()
     manager.db_ops = Mock()

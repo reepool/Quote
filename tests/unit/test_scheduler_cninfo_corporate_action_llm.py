@@ -265,6 +265,9 @@ async def test_scheduler_delegates_bounded_llm_resolution(monkeypatch):
     assert result["status"] == "dry_run"
     assert operation.await_args.kwargs["max_events"] == 1
     assert operation.await_args.kwargs["source_event_keys"] == ["event-1"]
+    assert operation.await_args.kwargs["verifier_profile"] == (
+        "corporate_action_semantic_verification"
+    )
     assert operation.await_args.kwargs["refresh_documents"] is False
     assert operation.await_args.kwargs["auto_promote_validated"] is True
     assert operation.await_args.kwargs["pipeline"] == {
@@ -296,6 +299,9 @@ async def test_incremental_resolution_excludes_reviewed_events(monkeypatch):
     assert delegated.await_args.kwargs["exclude_reviewed_events"] is True
     assert delegated.await_args.kwargs["classify_titles_with_llm"] is True
     assert delegated.await_args.kwargs["title_max_concurrency"] == 50
+    assert delegated.await_args.kwargs["verifier_profile"] == (
+        "corporate_action_semantic_verification"
+    )
 
 
 @pytest.mark.asyncio
@@ -332,6 +338,9 @@ async def test_scheduler_delegates_full_market_resolution_governance(monkeypatch
     assert operation.await_args.kwargs["scopes"] == ["inventory", "discovery"]
     assert operation.await_args.kwargs["classify_titles_with_llm"] is True
     assert operation.await_args.kwargs["title_max_concurrency"] == 50
+    assert operation.await_args.kwargs["verifier_profile"] == (
+        "corporate_action_semantic_verification"
+    )
     assert operation.await_args.kwargs["max_anchor_gap_days"] == 60
     assert operation.await_args.kwargs["pipeline"] == {
         "stage_queue_size": 25,
@@ -400,3 +409,35 @@ async def test_task_report_sends_problem_details_as_separate_messages():
     assert sent is True
     task.bot.send_report_notification.assert_awaited_once()
     assert task.bot.send_data_notification.await_count == 2
+
+
+@pytest.mark.asyncio
+async def test_scheduler_daily_sync_forwards_verifier_profile_and_exact_xdxr_rpm(
+    monkeypatch,
+):
+    task = ScheduledTasks()
+    task.telegram_enabled = False
+    operation = AsyncMock(return_value={"status": "success"})
+    monkeypatch.setattr(
+        data_manager, "maintain_a_share_cninfo_primary_factors", operation
+    )
+    monkeypatch.setattr(
+        "scheduler.tasks._run_backtest_stage",
+        AsyncMock(return_value={"status": "skipped"}),
+    )
+
+    await task.a_share_cninfo_corporate_action_daily_sync(
+        anomaly_llm_verifier_profile="custom_verifier",
+        announcement_xdxr_llm_requests_per_minute=5,
+    )
+    kwargs = operation.await_args.kwargs
+    assert kwargs["anomaly_llm_verifier_profile"] == "custom_verifier"
+    assert kwargs["announcement_xdxr_llm_requests_per_minute"] == 5
+
+    # Must not coerce bool/float via int() before DataManager/Config validation.
+    await task.a_share_cninfo_corporate_action_daily_sync(
+        announcement_xdxr_llm_requests_per_minute=0.5,  # type: ignore[arg-type]
+    )
+    assert operation.await_args.kwargs[
+        "announcement_xdxr_llm_requests_per_minute"
+    ] == 0.5

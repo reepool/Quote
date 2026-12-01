@@ -7080,11 +7080,11 @@ class ScheduledTasks:
             scheduler_logger.info(
                 "[Scheduler] Starting CNInfo corporate-action LLM resolution: "
                 "range=%s..%s exchanges=%s instruments=%s events=%s max_events=%s "
-                "offset=%s profile=%s resume=%s dry_run=%s download_documents=%s "
-                "run_ocr=%s refresh_documents=%s discover_candidates=%s "
-                "auto_promote_validated=%s exclude_reviewed_events=%s "
-                "pipeline_mode=%s pipeline_llm_concurrency=%s "
-                "pipeline_llm_requests_per_minute=%s",
+                "offset=%s profile=%s verifier_profile=%s resume=%s dry_run=%s "
+                "download_documents=%s run_ocr=%s refresh_documents=%s "
+                "discover_candidates=%s auto_promote_validated=%s "
+                "exclude_reviewed_events=%s pipeline_mode=%s "
+                "pipeline_llm_concurrency=%s pipeline_llm_requests_per_minute=%s",
                 start_date,
                 end_date,
                 exchanges,
@@ -7093,6 +7093,7 @@ class ScheduledTasks:
                 max_events,
                 target_offset,
                 profile,
+                verifier_profile,
                 resume,
                 dry_run,
                 download_documents,
@@ -7924,7 +7925,7 @@ class ScheduledTasks:
                 ),
                 announcement_xdxr_llm_mode=announcement_xdxr_llm_mode,
                 announcement_xdxr_llm_profile=announcement_xdxr_llm_profile,
-                announcement_xdxr_llm_requests_per_minute=int(
+                announcement_xdxr_llm_requests_per_minute=(
                     announcement_xdxr_llm_requests_per_minute
                 ),
                 announcement_xdxr_low_likelihood=float(

@@ -26195,7 +26195,7 @@ class DataManager:
         config = AnnouncementXdxrTriageConfig(
             mode=normalized_mode,
             profile=announcement_xdxr_llm_profile,
-            requests_per_minute=int(announcement_xdxr_llm_requests_per_minute),
+            requests_per_minute=announcement_xdxr_llm_requests_per_minute,
             low_likelihood=announcement_xdxr_low_likelihood,
             high_likelihood=announcement_xdxr_high_likelihood,
             confidence_floor=announcement_xdxr_confidence_floor,
@@ -28021,7 +28021,7 @@ class DataManager:
             ),
             announcement_xdxr_llm_mode=announcement_xdxr_llm_mode,
             announcement_xdxr_llm_profile=announcement_xdxr_llm_profile,
-            announcement_xdxr_llm_requests_per_minute=int(
+            announcement_xdxr_llm_requests_per_minute=(
                 announcement_xdxr_llm_requests_per_minute
             ),
             announcement_xdxr_low_likelihood=float(
@@ -28927,7 +28927,7 @@ class DataManager:
                 "announcement_xdxr_llm_profile": str(
                     announcement_xdxr_llm_profile
                 ),
-                "announcement_xdxr_llm_requests_per_minute": int(
+                "announcement_xdxr_llm_requests_per_minute": (
                     announcement_xdxr_llm_requests_per_minute
                 ),
                 "announcement_xdxr_low_likelihood": float(
@@ -30831,14 +30831,37 @@ class DataManager:
         pipeline_config = CninfoCorporateActionPipelineConfig.from_mapping(
             pipeline
         )
+        resolved_verifier_profile = (
+            str(verifier_profile or "").strip() or profile
+        )
+        llm_config = self.config.get_llm_config()
         pipeline_report = pipeline_config.to_dict()
         effective_rpm = self._effective_llm_requests_per_minute(
-            self.config.get_llm_config(),
+            llm_config,
             profile_name=profile,
             business_override=pipeline_config.llm_requests_per_minute,
         )
         if effective_rpm is not None:
             pipeline_report["effective_llm_requests_per_minute"] = effective_rpm
+        verifier_business_rpm = pipeline_config.llm_requests_per_minute
+        if verifier_business_rpm > 0 and resolved_verifier_profile != profile:
+            verifier_min_rpm = self._min_member_llm_requests_per_minute(
+                llm_config,
+                profile_name=resolved_verifier_profile,
+            )
+            if verifier_min_rpm is not None:
+                verifier_business_rpm = min(
+                    verifier_business_rpm, verifier_min_rpm
+                )
+        effective_verifier_rpm = self._effective_llm_requests_per_minute(
+            llm_config,
+            profile_name=resolved_verifier_profile,
+            business_override=verifier_business_rpm,
+        )
+        if effective_verifier_rpm is not None:
+            pipeline_report["effective_verifier_llm_requests_per_minute"] = (
+                effective_verifier_rpm
+            )
         run_id = "a_share_cninfo_resolution_governance_" + hashlib.sha256(
             json.dumps({
                 "start": normalized_start.isoformat(),
@@ -30849,6 +30872,8 @@ class DataManager:
                 "scopes": normalized_scopes,
                 "max_events": limit,
                 "offset": offset,
+                "profile": profile,
+                "verifier_profile": resolved_verifier_profile,
                 "retry_evidence_unavailable": bool(
                     retry_evidence_unavailable
                 ),
@@ -31038,7 +31063,7 @@ class DataManager:
                                 max_events=len(event_keys),
                                 target_offset=0,
                                 profile=profile,
-                                verifier_profile=verifier_profile,
+                                verifier_profile=resolved_verifier_profile,
                                 resume=bool(resume),
                                 dry_run=False,
                                 download_documents=bool(download_documents),
@@ -31218,7 +31243,7 @@ class DataManager:
                     max_events=len(current_keys),
                     target_offset=0,
                     profile=profile,
-                    verifier_profile=verifier_profile,
+                    verifier_profile=resolved_verifier_profile,
                     resume=False if repair_context else bool(resume),
                     dry_run=bool(dry_run),
                     download_documents=bool(download_documents),
@@ -31467,7 +31492,7 @@ class DataManager:
                     title_max_titles_per_request
                 ),
                 "title_max_concurrency": effective_title_max_concurrency,
-                "verifier_profile": verifier_profile,
+                "verifier_profile": resolved_verifier_profile,
                 "pipeline": pipeline_report,
             },
             "inventory": {

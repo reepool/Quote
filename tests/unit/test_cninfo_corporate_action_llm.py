@@ -3745,3 +3745,125 @@ async def test_analyze_candidates_fails_closed_when_verifier_profile_disabled():
     assert result["parameters"]["verifier_profile_enabled"] is False
     assert result["parameters"]["disabled_reason"] == "verifier_profile_disabled"
     manager._get_or_create_llm_client.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_async_pipeline_real_llm_client_routes_dual_pools_with_clamped_stage2_rpm():
+    from utils.llm.client import LlmClient
+    from utils.llm.orchestration import (
+        LlmPoolCoordinatorRegistry,
+        ProviderCoordinatorRegistry,
+    )
+    from utils.llm.rate_limit import ProfileLimiterRegistry
+    from utils.llm.transport import TransportResponse
+
+    page = _page()
+    extraction = _v3_result(page, include_verification=False)
+    verification = _semantic_verification(extraction)
+
+    class _StubDualPoolTransport:
+        def __init__(self) -> None:
+            self.calls: list[dict[str, Any]] = []
+
+        async def send(self, url, headers, payload, timeout_seconds):
+            self.calls.append({"url": url, "model": payload["model"]})
+            body = extraction if len(self.calls) == 1 else verification
+            return TransportResponse(
+                status_code=200,
+                data={
+                    "id": f"resp-{len(self.calls)}",
+                    "model": payload["model"],
+                    "choices": [
+                        {
+                            "message": {
+                                "role": "assistant",
+                                "content": json.dumps(body, ensure_ascii=False),
+                            },
+                            "finish_reason": "stop",
+                        }
+                    ],
+                    "usage": {
+                        "prompt_tokens": 120,
+                        "completion_tokens": 80,
+                        "total_tokens": 200,
+                    },
+                },
+                provider_request_id=f"req-{len(self.calls)}",
+            )
+
+        async def close(self) -> None:
+            return None
+
+    manager = DataManager()
+    manager.db_ops = Mock()
+    manager.db_ops.execute_read_query = AsyncMock(
+        return_value=[_candidate_observation_row()]
+    )
+    manager.db_ops.get_corporate_action_document_bundle = AsyncMock(
+        return_value=_stored_document_bundle(page)
+    )
+    manager.db_ops.save_corporate_action_llm_analysis = AsyncMock(
+        return_value={"analysis_id": 21, "status": "inserted"}
+    )
+    manager.db_ops.get_corporate_action_resolution_reviews = AsyncMock(
+        return_value={"items": []}
+    )
+    manager._assert_current_cninfo_corporate_action_identity = AsyncMock()
+    manager._maybe_auto_promote_cninfo_analysis = AsyncMock(
+        return_value={"eligible": False, "status": "skipped", "reason": "test"}
+    )
+
+    llm_config = manager.config.get_llm_config()
+    transport = _StubDualPoolTransport()
+    real_client = LlmClient(
+        llm_config,
+        transport=transport,
+        environment={
+            "QUOTE_LLM_SCORPIO_DEEPSEEK_API_KEY": "test-key",
+            "QUOTE_LLM_DEEPSEEK_API_KEY": "test-key",
+            "QUOTE_LLM_ZAI_API_KEY": "test-key",
+            "QUOTE_LLM_SCORPIO_GROK_API_KEY": "test-key",
+        },
+        limiter_registry=ProfileLimiterRegistry(),
+        provider_coordinator_registry=ProviderCoordinatorRegistry(),
+        pool_coordinator_registry=LlmPoolCoordinatorRegistry(),
+    )
+
+    result = await manager.analyze_cninfo_corporate_action_candidates(
+        start_date="2026-01-01",
+        end_date="2026-12-31",
+        exchanges=["SZSE"],
+        instrument_ids=["000001.SZ"],
+        max_events=1,
+        resume=False,
+        dry_run=False,
+        pipeline={"mode": "async", "llm_concurrency": 4, "llm_requests_per_minute": 15},
+        llm_client=real_client,
+    )
+
+    assert result["counts"]["analyzed"] == 1
+    assert result["counts"]["persisted_analyses"] == 1
+    assert result["counts"]["errors"] == 0
+    assert result["counts"]["document_failures"] == 0
+    assert len(transport.calls) == 2
+    assert result["parameters"]["pipeline"]["effective_llm_requests_per_minute"] == 15
+    assert (
+        result["parameters"]["pipeline"][
+            "effective_verifier_llm_requests_per_minute"
+        ]
+        == 10
+    )
+
+    saved_row = manager.db_ops.save_corporate_action_llm_analysis.await_args.args[0]
+    lineage = saved_row["lineage"]
+    assert lineage["selected_profile"].startswith("semantic_extraction__")
+    assert lineage["verifier_selected_profile"].startswith(
+        "corporate_action_semantic_verification__"
+    )
+    assert lineage["route_fingerprint"] == llm_config.route_fingerprint(
+        "semantic_extraction"
+    )
+    assert lineage["verifier_route_fingerprint"] == llm_config.route_fingerprint(
+        "corporate_action_semantic_verification"
+    )
+    assert lineage["verifier_source_label"] != "zai:glm-5.3-flash"

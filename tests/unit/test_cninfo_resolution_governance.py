@@ -2234,6 +2234,15 @@ async def test_governance_routes_exact_event_keys_across_write_stages():
     assert manager.analyze_cninfo_corporate_action_candidates.await_args.kwargs[
         "verifier_profile"
     ] == "corporate_action_semantic_verification"
+    assert result["parameters"]["verifier_profile"] == (
+        "corporate_action_semantic_verification"
+    )
+    assert (
+        result["parameters"]["pipeline"][
+            "effective_verifier_llm_requests_per_minute"
+        ]
+        > 0
+    )
     manager.db_ops.upsert_corporate_action_resolution_states.assert_awaited_once()
 
 
