@@ -1,7 +1,7 @@
 {
   "task": "6.GH",
   "date": "2026-12-01",
-  "state": "local_delivery_and_code_complete_HTTP_reload_pending",
+  "state": "implementation_evaluation_and_research_delivery_complete",
   "original_research_files_unchanged": 544,
   "original_GF_artifacts_unchanged": 404,
   "current_run_originals_unchanged": 98,
@@ -31,11 +31,25 @@
     "git_diff_check": "passed"
   },
   "service_loading": {
-    "state": "blocked_by_OS_account_privileges",
-    "sudo": "password required",
-    "systemd": "Access denied",
-    "actual_restart": false,
-    "user_operator_action_requested": true
+    "state": "user_restarted_actual_HTTP_verified",
+    "actual_restart": true,
+    "restart_by": "user",
+    "restart_by_agent": false,
+    "active_state": "active",
+    "sub_state": "running",
+    "main_pid": 2423500,
+    "active_enter_time": "2026-12-01T10:09:07+08:00",
+    "previous_failed_agent_attempts": {
+      "sudo": "password required",
+      "systemd": "Access denied"
+    },
+    "http_receipt": "a-http-result.json",
+    "http_receipt_sha256": "24790b9e60c267872bdb78167cd5163e493e38d6512acc656a5346cf199de21a",
+    "batch_and_four_details_200": true,
+    "full_projection_equal": true,
+    "catalog_companies": 99,
+    "new_model_calls": 0,
+    "tasks_submitted": 0
   },
   "cleanup": {
     "runtime": {
@@ -58,9 +72,15 @@
       "files": 14,
       "logical_bytes": 3200961,
       "removed_after_necessary_proof_and_isolated_staging": true
+    },
+    "HTTP_closeout_scratch": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gh-http-bQc9xADX",
+      "files": 5,
+      "logical_bytes": 2908210,
+      "removed_after_exact_documentation_staging": true
     }
   },
   "business_result": "three earning-role targets not improved; original responsibility boundary correct in new first draft; no original E2 model detection; no formal-score recalculation",
   "active_subagents": 0,
-  "pending_only": "quote-system reload by privileged operator then existing read-only verify_api.py http"
+  "pending_only": null
 }

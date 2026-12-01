@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-12-01 6.GH部署尾项已关闭：用户重启后actual四详情/批量200且完整等于安全JSON、目录99、缺项可读，见[a-http-result](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/a-http-result.json)。0新模型/任务提交，不改变三赚钱目标未改善、GF14/20/85%/99.48%及v24/v18真实实效未测；交付核验完成与语义达标分开，后续不得借本次重启追加真实窗口。
+
 2026-12-01 [6.GH四家实效已结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-compact-real-effect-20261130/result.md)：四唯一入口、3完整核修/国海1越界修订未终核，19物理/703978账本/0恢复/1071.154业务秒unknown。三赚钱角色目标均未改善；隧道新首读责任边界正确，但原错未重现不算复核检出，国海原两监管比率仍错且因另一格式先隔离。首读91/103、全部末段97/99（含不完整链）与完成三链81/81分列，末段三问8/12，均为已见校准不改GF/S2。封原98实物后只做对应离线P1/P2：深层标题供选、阶段职责/修订单组、保真写法消费及显式缺项API。新v24/v18语义实效未测，不追加模型或正式组，不因提示更短宣称质量达标。
 
 2026-11-30 [6.GG离线改进与约束减负完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-constraint-simplification-20261130/result.md)，不是新验收：18组通用要求分6硬/8语义/4指导，字段/if不混为必填条件。新v23/v17正文四阶段指令减49.1%、Schema保持，两保存响应局部消费/未知坏hash等负例及原TaskService接续成立，原99股544文件保持。工程回放不证明模型召回/准确率提升，不回算GF14/20、85%或99.48%。0新真实运行，后续只检验实际策略变化，不重复原样正式组或增加信息齐全门槛。

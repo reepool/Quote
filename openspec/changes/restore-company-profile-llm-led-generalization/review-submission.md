@@ -1,5 +1,11 @@
 # 公司画像开发路线纠偏：文档交付与审核
 
+## 412. 6.GH用户重启后actualAPI核验通过，最后部署尾项关闭
+
+用户“已重启quote，继续”。按原restore-company-profile-llm-led-generalization同卡收尾，先记录f9ccaaf7及既有dirty/空暂存，核前卡临时根已清。只读确认quote-system新进程2423500、active/running、2026-12-01 10:09:07 +08:00启动；从获准联网环境执行原verify_api.py http，四家601688/000750/000058/600820详情及批量全部200、完整投影与原a-safe-api4.json相等，目录99，批量hash309b73b0d41f4afee4d4b69158c3143cb62b2ae72615b4cfb0b50c38e4f0b58e。原安全102内容155指标、缺项/建议获取及模型/独立审核限用完整可读，0模型/新任务/业务写入/服务操作/共享配置改动。
+
+actual证据a-http-result.json，先前sudo/systemd权限失败与before-reload回执保持。GH3勾完成，整卡5项结束；三赚钱角色未改善、国海原修订incomplete、GF分及新v24/v18语义实效未测不因部署通过改判。有限Review无新业务代码/阻塞，复用原23/116及A2证明，只有原HTTP检查及strict/diff必要核验，不重复LLM或pytest。必要回执一套后清本人本轮文档基线/工具临时目录，旧原件/制品/数据及既有dirty保护；本人可隔离增量普通提交推送，不归档仍有后续任务的整个change。
+
 ## 411. 6.GH四家真实闭环已执行、独审与离线优化及安全研究交付完成，actualAPI新投影待服务加载
 
 用户批准上一回复四家公司一次完整实效方案并授权实施，A按business-first/apply与A/B v3发合并卡，冻结ec7b8719实际依赖/预算/三赚钱角色与两源审风险/12基础问；B原TaskService薄适配13项通过、GG同hash复用，A四份原PDF关键章节独读、原GF候选无关参考仅path/hash复用不送模型。获准联网DNS/TLS及实际接线通过后四并发各一次，0旧导航/答案/受控响应/组内热修。四入口结束3完整核修、国海incomplete；19物理703978供应商total/账本0恢复1071.154业务秒unknown费用，原98实物封存。国海不是重复ID，实际两修订目标外创作6未授权narrative ID，原拒绝和无final保持。

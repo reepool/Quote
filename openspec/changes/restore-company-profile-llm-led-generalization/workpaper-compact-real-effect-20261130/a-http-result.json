@@ -1,0 +1,32 @@
+{
+  "task": "6.GH",
+  "state": "actual_http_passed",
+  "catalog_companies": 99,
+  "batch_status": 200,
+  "batch_sha256": "309b73b0d41f4afee4d4b69158c3143cb62b2ae72615b4cfb0b50c38e4f0b58e",
+  "full_projection_equal": true,
+  "details": [
+    {
+      "instrument_id": "601688.SH",
+      "status": 200,
+      "sha256": "2f24b02b4481d798867963f52ee8cc2fce4bcb4202c0daaed0dbe1d8cf6f3da0"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "status": 200,
+      "sha256": "33b94329a57d9f2ee526909565dcdf59c524fd3e375058cd13d9d56d54384aaa"
+    },
+    {
+      "instrument_id": "000058.SZ",
+      "status": 200,
+      "sha256": "9ffddfb3972217204772269fce89cb787ff429ad80e3c547ebeb5a26f5c8225d"
+    },
+    {
+      "instrument_id": "600820.SH",
+      "status": 200,
+      "sha256": "02571cc3379f1f706602b62a389a9cf3a4be14daabd27ea36ff22620863c7a4e"
+    }
+  ],
+  "model_calls": 0,
+  "tasks_submitted": 0
+}
