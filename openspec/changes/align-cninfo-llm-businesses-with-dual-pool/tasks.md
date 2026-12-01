@@ -1,0 +1,26 @@
+## 1. Gateway Dual-Pool Route & Workload Configuration (`config/13_llm.json`)
+
+- [ ] 1.1 Add concrete profiles `corporate_action_semantic_verification__scorpio_grok`, `corporate_action_semantic_verification__deepseek`, and `corporate_action_semantic_verification__scorpio_deepseek` in `config/13_llm.json` with `default_workload: "corporate_action_semantic_verification"`, `reasoning_effort: "high"`, lengthened timeouts (`timeout_seconds: 1800`, `queue_timeout_seconds: 1200`, `attempt_timeout_seconds: 540` for Grok / `420` for DeepSeek), and `min_output_tokens: 32768` + `max_retries: 2` for `scorpio_deepseek`.
+- [ ] 1.2 Add `"corporate_action_semantic_verification"` mappings to all three members of `pools.workpaper_review` and register route `routes.corporate_action_semantic_verification` pointing to `pool: "workpaper_review"` with `required_structured_output_modes: ["json_object"]`.
+- [ ] 1.3 Raise `corporate_action_title_classification__*` `max_concurrency` in `config/13_llm.json` to match provider ceilings (`60` for `scorpio_deepseek`, `20` for `deepseek`, `20` for `zai`), keeping DeepSeek `reasoning_effort: "high"` and `zai` `reasoning_effort: "medium"` pending holdout verification.
+- [ ] 1.4 Register `"cninfo_announcement_only_xdxr_triage": 1` in `provider_resources[*].workload_weights` for all provider resources in `config/13_llm.json`.
+
+## 2. CNInfo Corporate-Action Extraction vs. Verification Route Separation
+
+- [ ] 2.1 Update `CninfoCorporateActionLlmResolver` (`data_sources/cninfo_corporate_action_llm.py`) to accept optional `verifier_profile: Optional[str] = None` and `verifier_model_identity: Optional[str] = None` (defaulting to `profile` / `model_identity` when omitted), route Stage 2 verification requests through `self.verifier_profile`, include verifier identity in `verification_input_hash`, and incorporate distinct verifier identity into `input_hash_for_parser`.
+- [ ] 2.2 Update `DataManager.analyze_cninfo_corporate_action_candidates` (`data_manager.py`) to accept `verifier_profile: str = "corporate_action_semantic_verification"`, validate enablement and resolve `verifier_route_fingerprint` via `LlmConfig` public facade (failing closed with clear diagnostics if disabled), pass both extraction and verification route identities to `CninfoCorporateActionLlmResolver`, and preserve distinct extraction/verifier lineage in result summaries and persistence.
+- [ ] 2.3 Wire optional `verifier_profile` parameter (default `"corporate_action_semantic_verification"`) through `scheduler/tasks.py` (`a_share_cninfo_corporate_action_llm_resolution`, `a_share_cninfo_corporate_action_llm_incremental`, and `a_share_cninfo_daily_incremental` anomaly path) and declare it in `config/05_scheduler.json`.
+
+## 3. Title Classification, Async Pipeline, and XDXR Triage Alignment
+
+- [ ] 3.1 Update `data_sources/cninfo_announcement_title_llm.py`: raise `MAX_CONCURRENCY` from `50` to `60` (keeping `DEFAULT_MAX_CONCURRENCY = 50` backward-compatible).
+- [ ] 3.2 Update `data_sources/cninfo_corporate_action_pipeline.py`: raise `CNINFO_PIPELINE_MAX_LLM_CONCURRENCY` from `50` to `60` while keeping `CNINFO_PIPELINE_MAX_PARSE_CONCURRENCY = 8` and `writer_concurrency == 1` enforced.
+- [ ] 3.3 Update `config/05_scheduler.json`: set default `pipeline` settings for `a_share_cninfo_corporate_action_llm_resolution` and `a_share_cninfo_corporate_action_llm_incremental` to `mode: "async"`, `llm_concurrency: 30`, `stage_queue_size: 400` while preserving `dry_run: true` and `manual_only: true`.
+- [ ] 3.4 Update `data_sources/cninfo_announcement_xdxr_triage.py`: add optional `requests_per_minute: int = 0` to `AnnouncementXdxrTriageConfig` and `AnnouncementXdxrTriageClassifier`, and pass `rate_limit_scope="cninfo_announcement_only_xdxr_triage"` + `requests_per_minute` on `LlmRequest` while keeping non-bulk reserved-slot admission.
+
+## 4. Tests, Documentation, and Quality Holdout Verification
+
+- [ ] 4.1 Update and add offline unit tests in `tests/unit/test_utils/test_llm_routing_config.py`, `tests/unit/test_scheduler_cninfo_corporate_action_llm.py`, and CNInfo LLM/pipeline/triage unit test suites covering dual-pool extraction+verification lineage, legacy fallback without `verifier_profile`, disabled verifier fail-closed, 60-concurrency validation, async scheduler defaults, and XDXR triage `rate_limit_scope` / non-bulk admission.
+- [ ] 4.2 Update `docs/development/common_llm_gateway_usage.md` to document `corporate_action_semantic_verification` on `workpaper_review`, aligned title-classification concurrency, and `cninfo_announcement_only_xdxr_triage` workload registration.
+- [ ] 4.3 Run full offline pytest regression suites across `tests/unit/test_utils/test_llm_*.py`, `tests/unit/test_scheduler_cninfo_corporate_action_llm.py`, `tests/unit/test_api/test_cninfo_corporate_action_llm_routes.py`, and CNInfo corporate-action / triage tests.
+- [ ] 4.4 (Optional quality-gated holdout) Run a bounded holdout comparison on real CNInfo announcement titles before considering any `reasoning_effort` reduction on `corporate_action_title_classification__*`; apply only if recall on `relevant`/`possibly_relevant` and `event_applicability` accuracy show zero regression.
