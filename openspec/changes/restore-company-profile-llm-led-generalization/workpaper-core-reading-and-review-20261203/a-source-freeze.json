@@ -1,0 +1,77 @@
+{
+  "task": "6.GO",
+  "frozen_at_utc": "2026-12-02T16:09:05.652160+00:00",
+  "sources": [
+    {
+      "instrument_id": "601688.SH",
+      "reference": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-601688.SH.json",
+      "reference_sha256": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79",
+      "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf",
+      "core_conditions": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "purpose": "new_ordinary_v9_two_phase"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "reference": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000750.SZ.json",
+      "reference_sha256": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849",
+      "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf",
+      "core_conditions": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "purpose": "new_ordinary_v9_two_phase"
+    },
+    {
+      "instrument_id": "600977.SH",
+      "reference": "openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600977.SH.json",
+      "reference_sha256": "54f1ce96cd32938500fcb9825a87f52868b4567e91a40df8a781fda7a3550e36",
+      "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "pdf": "/home/python/Quote/data/filings/announcements/blobs/8f/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22.pdf",
+      "core_conditions": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "purpose": "saved_v8_review_only"
+    }
+  ],
+  "reference_sent_to_model": false,
+  "main_root": "/home/python/Quote/data/research/company_profile_research_v1_20261123",
+  "main_file_count": 555,
+  "main_path_content_sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542",
+  "hash_definition": "sha256(json.dumps(sorted((relative_path, sha256(file_bytes)) pairs),ensure_ascii=False,separators=(comma,colon)))",
+  "dirty_dependencies": {
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+  },
+  "knowledge_cutoff": "2026-11-25",
+  "scope": "two new ordinary chains and one saved-review continuation; seen samples, not formal cohort",
+  "a_source_recheck": {
+    "H": "p338 other-segment roles are interest/equity-interest/shared operating costs, not a forced new numeric fact",
+    "G": "p250 financing and pledged-repo interest; p251 fee gross/net, body text references retained",
+    "M": "p138 investment/entrusted production and p139 follow-up production/distribution methods rechecked; ordinary seed remains unchanged"
+  },
+  "limits": {
+    "stages": 5,
+    "per_stage_seconds": 6000,
+    "per_stage_ledger": 1000000,
+    "per_stage_physical": 6,
+    "per_stage_recoveries": 3,
+    "max_per_logical_request": 3,
+    "logical_seconds": 2700,
+    "group_wall_seconds": 18000,
+    "group_ledger": 5000000,
+    "group_physical": 30,
+    "concurrency": 3,
+    "priced_group_cny": "25",
+    "unpriced_cost": "unknown"
+  },
+  "new_business_submissions": 0
+}

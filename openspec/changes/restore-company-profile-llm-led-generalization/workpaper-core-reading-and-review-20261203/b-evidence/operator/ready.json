@@ -1,0 +1,102 @@
+{
+  "state": "offline_ready_for_A_freeze",
+  "root": "/home/python/Quote/data/QuoteBak/b3-6go-offline-tw2tWetW",
+  "pending": [],
+  "new_business_submissions": 0,
+  "supplier_sends": 0,
+  "network_probes": 0,
+  "started_markers": 0,
+  "cache_hits": 3,
+  "main": {
+    "files": 555,
+    "path_content_sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542",
+    "writes": 0
+  },
+  "movie_raw_sha256": "b9c5200bd6ea9209b8fb2699749d224b18944cbd0926af4cdaf57458e706ba55",
+  "movie_objects": 35,
+  "movie_metrics": 100,
+  "movie_status": "original_failed_pending_review",
+  "per_stage_budget": {
+    "seconds": 6000.0,
+    "tokens": 1000000,
+    "physical_requests": 6,
+    "recoveries": 3,
+    "max_per_logical_request": 3,
+    "logical_seconds": 2700.0,
+    "priced_cost_cny": "5",
+    "billing_mode": "development_unpriced"
+  },
+  "group": {
+    "stages": 5,
+    "tokens": 5000000,
+    "physical": 30,
+    "recoveries": 15,
+    "wall_seconds": 18000,
+    "concurrency": 3
+  },
+  "route_members": [
+    {
+      "role": "semantic_extraction",
+      "name": "semantic_extraction__scorpio_deepseek",
+      "resource": "scorpio:deepseek",
+      "model": "deepseek-v4-flash",
+      "host": "scorpio.reepool.com",
+      "logical_seconds": 1500.0,
+      "physical_seconds": 420.0,
+      "credential_present": true
+    },
+    {
+      "role": "semantic_extraction",
+      "name": "semantic_extraction__deepseek",
+      "resource": "deepseek",
+      "model": "deepseek-flash",
+      "host": "api.deepseek.com",
+      "logical_seconds": 1500.0,
+      "physical_seconds": 360.0,
+      "credential_present": true
+    },
+    {
+      "role": "semantic_extraction",
+      "name": "semantic_extraction__zai",
+      "resource": "zai",
+      "model": "glm-5.3-flash",
+      "host": "open.bigmodel.cn",
+      "logical_seconds": 2700.0,
+      "physical_seconds": 900.0,
+      "credential_present": true
+    },
+    {
+      "role": "workpaper_review",
+      "name": "workpaper_review__scorpio_grok",
+      "resource": "scorpio:grok",
+      "model": "grok-4.7",
+      "host": "scorpio.reepool.com",
+      "logical_seconds": 2700.0,
+      "physical_seconds": 900.0,
+      "credential_present": true
+    },
+    {
+      "role": "workpaper_review",
+      "name": "workpaper_review__deepseek",
+      "resource": "deepseek",
+      "model": "deepseek-flash",
+      "host": "api.deepseek.com",
+      "logical_seconds": 2700.0,
+      "physical_seconds": 600.0,
+      "credential_present": true
+    },
+    {
+      "role": "workpaper_review",
+      "name": "workpaper_review__scorpio_deepseek",
+      "resource": "scorpio:deepseek",
+      "model": "deepseek-v4-flash",
+      "host": "scorpio.reepool.com",
+      "logical_seconds": 2700.0,
+      "physical_seconds": 600.0,
+      "credential_present": true
+    }
+  ],
+  "owner": "/home/python/Quote/data/QuoteBak/b3-6go-offline-tw2tWetW/snapshot/research/company_profile/task_entry.py",
+  "business_execution_overrides": [],
+  "raw_answers_copied_for_H_G": 0
+}

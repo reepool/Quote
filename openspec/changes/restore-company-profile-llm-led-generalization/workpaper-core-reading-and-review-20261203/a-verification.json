@@ -1,0 +1,83 @@
+{
+  "task": "6.GO",
+  "same_snapshot_test_results": {
+    "core_source": {
+      "passed": 28,
+      "seconds": 113.64,
+      "test": "tests/unit/test_research/test_company_profile_6go_core_source_pairing.py"
+    },
+    "member_timeouts": {
+      "passed": 35,
+      "seconds": 40.17,
+      "test": "tests/unit/test_research/test_company_profile_6go_member_timeout.py"
+    },
+    "necessary_compatibility": {
+      "b1_passed": 38,
+      "b1_seconds": 41.02,
+      "b2_passed": 10,
+      "b2_seconds": 18.16
+    }
+  },
+  "targeted_ruff": "passed E9,F63,F7,F82",
+  "changed_diff_check": "passed for implementation/tests/handwritten docs; original PDF-layout excerpts and unified-patch context spaces preserved",
+  "a_code_review": "no scope-related blocking finding",
+  "offline_ready": "offline_ready_for_A_freeze",
+  "offline_pending": [],
+  "main_protection_at_ready": {
+    "files": 555,
+    "path_content_sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542",
+    "writes": 0
+  },
+  "physical_window_proof": {
+    "review_request": 2700,
+    "grok_first_physical": 900,
+    "official_backup_physical": 600,
+    "zai_envelope_physical": 900,
+    "zai_legacy_snapshot_physical": 500
+  },
+  "preparation_fixes": [
+    "include movie original first-read parent alongside failed successor",
+    "bind a distinct original reader dependency per private API scope",
+    "ASGI closure has no copied lock default; keep event-loop wake timer through shutdown",
+    "remove only previously generated private export output before repeated zero-call check"
+  ],
+  "test_scope": "offline engineering; no new accuracy score",
+  "b_cleanup": {
+    "b1_files": 57,
+    "b1_bytes": 4358498,
+    "b2_files": 224,
+    "b2_bytes": 342533
+  },
+  "note": "B2 OpenSpec telemetry DNS failure was incidental, not a business or model request; A runs disable telemetry.",
+  "inline_run_before_scoped_source": {
+    "passed": 4,
+    "seconds": 45.39
+  },
+  "scoped_inline_run_final": {
+    "passed": 6,
+    "seconds": 46.9,
+    "test": "tests/unit/test_research/test_company_profile_6go_inline_run.py",
+    "source_port": "local official-report port, no universe repository",
+    "checks": [
+      "nonempty four facts, all source-reviewed",
+      "five original-owner sends under one budget",
+      "query/export/fresh equal",
+      "unflagged run keeps registry",
+      "active first-expansion blocks scoped run",
+      "legacy hash/v1/HTTP contracts retained"
+    ]
+  },
+  "a_scoped_source_review": "only the new v2 run flag skips unrelated whole-market registry; original enqueue/drain, exact report and budget checks retained",
+  "additional_b_cleanup": {
+    "first_inline_files": 64,
+    "first_inline_bytes": 4117607,
+    "scoped_inline_files": 37,
+    "scoped_inline_bytes": 1472385
+  },
+  "transport_lifecycle": {
+    "passed": 4,
+    "seconds": 3.78,
+    "test": "tests/unit/test_research/test_company_profile_6go_transport_lifecycle.py",
+    "scope": "old cross-loop RPC/close reproduced; release hook forwarded; sealed runs not changed"
+  }
+}

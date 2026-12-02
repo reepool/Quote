@@ -1,0 +1,21 @@
+{
+  "task": "6.GO",
+  "pid": 3902424,
+  "stopped_at_unix": 1796230596.428343,
+  "signal": "SIGTERM",
+  "reason": "cross-event-loop coordinator deadlock; all physical model transports finished; no H send",
+  "completed_transport_files": [
+    "work/G000750/checkpoint/executions/6go-20261203-once-G000750-first_read/receipts/001.json",
+    "work/M600977/checkpoint/executions/6go-20261203-once-M600977-review_batch/receipts/001.json"
+  ],
+  "original_stages": {
+    "G_first_read": "incomplete_before_extraction",
+    "M_review": "initial_reply_received_repair_blocked",
+    "H_first_read": "interrupted_before_first_transport"
+  },
+  "quote_system_affected": false,
+  "rebind_only_unused_slots": [
+    "H601688-review_batch",
+    "G000750-review_batch"
+  ]
+}

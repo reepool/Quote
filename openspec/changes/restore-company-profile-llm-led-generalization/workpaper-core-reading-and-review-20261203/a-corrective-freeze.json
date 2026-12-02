@@ -1,0 +1,77 @@
+{
+  "task": "6.GO",
+  "approval_reference": "A rebinds the two unused H/G review slots to one isolated-process v2 CLI run per stock after the proven cross-loop failure; current user authorizes this continuous development window, no additional stage or resource ceiling.",
+  "allowed_labels": [
+    "H601688",
+    "G000750"
+  ],
+  "script_sha256": "3e49b8686ed686c35106704b40cca1766425b74864690484d89f08e1e0921db7",
+  "seal_sha256": "7a66013ae34b1e65f86b619be364c08b664628f3c13eb7d918711357e3d184f5",
+  "corrective_task_entry_sha256": "78cd90438d263e5ebb05275c734cb84a71aa2f61a0334b3381de4c3c43454372",
+  "original_group_start": {
+    "task": "6.GO",
+    "first_submission_unix": 1796229151.7536876,
+    "deadline_unix": 1796247151.7536879,
+    "run_tag": "6go-20261203-once",
+    "freeze_sha256": "74370b911e846c4089fa0b9b8eedf457e3344a8de14f7dcdbee3875e2f95f22a"
+  },
+  "replaces": [
+    "H601688-review_batch",
+    "G000750-review_batch"
+  ],
+  "new_action": "run",
+  "business_source_code_changes": {
+    "task_entry": "v2 explicit run flag; v1 run still rejected",
+    "operations": "explicit bounded chapter run uses original explicit-stock _run path and drains only its enqueue; legacy registry and active first-expansion retained"
+  },
+  "semantic_gateway_and_config_changes": false,
+  "tests": {
+    "scoped_inline_passed": 6,
+    "seconds": 46.9,
+    "physical_offline_chain": "5 of 6; local report port with no universe repository"
+  },
+  "fix": "independent process per task; no cross-process asyncio objects",
+  "per_stage_limits": {
+    "seconds": 6000,
+    "ledger": 1000000,
+    "physical": 6,
+    "recoveries": 3,
+    "max_per_logical_request": 3,
+    "logical_seconds": 2700
+  },
+  "same_group_limits": {
+    "stages": 5,
+    "ledger": 5000000,
+    "physical": 30,
+    "wall_seconds": 18000
+  },
+  "first_failures_preserved": true,
+  "prestart_rejection_record": "a-corrective-freeze-rejected-before-start.json",
+  "changed_source_hashes": {
+    "snapshot/research/company_profile/task_entry.py": "484b5a33904c39c1d6e249d258bef27569f56acf71d4d69800c90f7c7e1dbed7",
+    "snapshot/research/company_profile/operations.py": "76695edac1aa26f780ee951bb0b117ff1bbd21a3009f361f2c454ef949db2302"
+  },
+  "technical_attempt_reporting": "three original attempts, two zero-send run dependency failures, two zero-send idle attempts, two final source-ready processes; pre-marker plan rejection separate; all old artifacts retained",
+  "zero_send_corrections_allowed_once_per_stock": true,
+  "zero_send_evidence": {
+    "H601688": {
+      "budget_path": "data/QuoteBak/b3-6go-offline-tw2tWetW/work/H601688-corrective/checkpoint/executions/6go-20261203-H-corrective-once/budget.json",
+      "budget_sha256": "9a43d7ebe29167dbd5a380eca33200e3388a46c3ede8cee578a1ac387450c07e",
+      "physical": 0,
+      "charged_ledger": 0,
+      "previous_elapsed_seconds": 1.4596423760522157,
+      "idle_budget_path": "data/QuoteBak/b3-6go-offline-tw2tWetW/work/H601688-explicit/checkpoint/executions/6go-20261203-H-explicit-once/budget.json",
+      "idle_elapsed_seconds": 32.564381184987724
+    },
+    "G000750": {
+      "budget_path": "data/QuoteBak/b3-6go-offline-tw2tWetW/work/G000750-corrective/checkpoint/executions/6go-20261203-G-corrective-once/budget.json",
+      "budget_sha256": "9a43d7ebe29167dbd5a380eca33200e3388a46c3ede8cee578a1ac387450c07e",
+      "physical": 0,
+      "charged_ledger": 0,
+      "previous_elapsed_seconds": 1.6688131709815934,
+      "idle_budget_path": "data/QuoteBak/b3-6go-offline-tw2tWetW/work/G000750-explicit/checkpoint/executions/6go-20261203-G-explicit-once/budget.json",
+      "idle_elapsed_seconds": 32.12458341906313
+    }
+  },
+  "source_registration_preflight": "reuse original private per-stock storage and formal asset registration; original configured preview must show eligible stock before model marker"
+}

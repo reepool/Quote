@@ -1,0 +1,63 @@
+{
+  "task": "6.GO",
+  "reviewer": "A independent original-source review",
+  "scope": "seen-sample development; main questions, important amounts and actual returned findings; not a whole-output 99% score",
+  "source_basis": "same-hash independently frozen original references; fresh H33/52/55, G20/21/37/38/183/250/251 and M138/139 source checks",
+  "reference_sent_to_model": false,
+  "profiles": {
+    "601688.SH": {
+      "automatic_work_id": "bp-work-aa032a0d072a1d979bdb24cd",
+      "automatic_raw_sha256": "7f2a00fcec6c3d2d5c1b516d8dc7c2446bca9d5948464296336aab14059cce92",
+      "automatic_review_status": "completed_with_open_findings",
+      "retained_objects": 65,
+      "retained_metric_slots": 73,
+      "core": {
+        "C1": "fully",
+        "C2": "fully",
+        "C3": "partial"
+      },
+      "remaining": "Other8.75% is an acquired amount/category; its earning role was not acquired in this ordinary packet.",
+      "safe_layer": "same original writer; independent limitations only, no new economic fact or change to automatic score"
+    },
+    "000750.SZ": {
+      "automatic_work_id": "bp-work-a0f532bcd76e1fb0526c8557",
+      "automatic_raw_sha256": "261e274ae7040e17d1d2271eadff9b81322941fe132bda99fac5943becc8b076",
+      "automatic_review_status": "incomplete",
+      "retained_objects": 52,
+      "retained_metric_slots": 63,
+      "core": {
+        "C1": "fully",
+        "C2": "fully",
+        "C3": "partial"
+      },
+      "remaining": "Credit financing is described, but its interest consideration and main fee/investment income explanations remain incomplete in the acquired packet.",
+      "safe_layer": "same original writer; independent limitations only, no new economic fact or change to automatic score"
+    }
+  },
+  "new_H_G_visible_core": {
+    "fully": 4,
+    "partial": 2,
+    "conditions": 6
+  },
+  "new_H_G_complete_automatic_core": {
+    "fully": 2,
+    "conditions": 6,
+    "incomplete_G_counts_zero": true
+  },
+  "formal_quality_pass": false,
+  "new20_or100_authorized_by_result": false,
+  "movie": {
+    "reviewed_existing_facts": 35,
+    "returned_findings": 23,
+    "initial_seconds": 771.5644918180769,
+    "new_adopted_repairs": 0,
+    "status": "initial_reply_received_but_repair_blocked_by_original_cross_loop_failure",
+    "remaining": "production/distribution earning detail and CINITY observation-time/coverage limits remain; original GM reading stays pending",
+    "original_reading_index": "../workpaper-unified-research-entry-20261202/a-current-reading-index.json"
+  },
+  "finding_assessment": {
+    "H": "Two geographic-coverage metric objects were too narrow; model limitation is supported. Narrative remains usable.",
+    "G": "Industry-client promotion is a real company/source error; bound-continuation omissions are real citation gaps. Report-period term and listed-options wording are conservative minor isolations, not evidence of different dates or all business being false. Do not make optional yoy/channel figures new core requirements.",
+    "not_a_full_quality_score": "Quoted support and core checks do not establish a whole-population semantic accuracy rate."
+  }
+}

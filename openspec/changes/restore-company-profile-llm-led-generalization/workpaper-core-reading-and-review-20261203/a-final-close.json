@@ -1,0 +1,17 @@
+{
+  "task": "6.GO",
+  "canonical_automatic_and_wires_verified": true,
+  "archived_physical_requests": 11,
+  "b3_root": "/home/python/Quote/data/QuoteBak/b3-6go-offline-tw2tWetW",
+  "b3_files": 999,
+  "b3_logical_bytes": 68352581,
+  "b3_removed": true,
+  "A_root_removed": true,
+  "processes_checked_idle": true,
+  "private_env_config_DB_copies_archived": false,
+  "readable_after_private_runtime_removal": true,
+  "A_root": "/home/python/Quote/data/QuoteBak/company-profile-6go-a-VUr4f0Jl",
+  "A_files": 18,
+  "A_logical_bytes": 1788777,
+  "cleanup_state": "completed"
+}

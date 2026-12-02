@@ -978,7 +978,8 @@ def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=Non
             raise ValueError("review seed PDF hash differs from report")
         numbers = sorted({span.page for item in paper.evidence for span in item.source_spans})
         layout_options = {}
-        from .workpaper_llm import NESTED_NUMBERING_PREPROCESSING_VERSION, EVIDENCE_REVIEW_SECTION_GUIDE_VERSION
+        from .workpaper_llm import (NESTED_NUMBERING_PREPROCESSING_VERSION, EVIDENCE_REVIEW_SECTION_GUIDE_VERSION,
+            CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION)
         nested_numbering = bool(paper.generation and paper.generation.preprocessing_version == NESTED_NUMBERING_PREPROCESSING_VERSION)
         note_markers = bool(paper.generation and (nested_numbering or paper.generation.preprocessing_version == "toc_sections_native_layout.v8.structured-note-markers"))
         fallback = paper.reading_scope.transcription_version in {
@@ -991,7 +992,8 @@ def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=Non
                 raise ValueError("ordered-remap review requires the original native pages")
             by_id = {section.section_id: section for section in index_sections(native_pages,
                 nested_parenthetical_items=nested_numbering,
-                include_report_definitions=paper.generation.section_guide_version == EVIDENCE_REVIEW_SECTION_GUIDE_VERSION)}
+                include_report_definitions=paper.generation.section_guide_version in {
+                    EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION})}
             if any(section.section_id not in by_id for section in paper.reading_scope.sections):
                 raise ValueError("review source section IDs differ from the native index")
             layout_options["section_bounds"] = tuple(by_id[section.section_id] for section in paper.reading_scope.sections)
@@ -1082,7 +1084,7 @@ def review_workpaper(
     from .workpaper_llm import (_model_call, METRIC_FORMAT_INSTRUCTIONS,
         EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_FIRST_INSTRUCTIONS,
         EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_INSTRUCTIONS,
-        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION)
+        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION)
 
     facts = _fact_map(paper)
     sources = {item.evidence_id: item for item in paper.evidence}
@@ -1090,7 +1092,8 @@ def review_workpaper(
     findings, replacements, calls = [], {}, []
     target_notes = []
     scope_note_ids = set()
-    evidence_review = identity.get("section_guide_version") == EVIDENCE_REVIEW_SECTION_GUIDE_VERSION
+    evidence_review = identity.get("section_guide_version") in {
+        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION}
     scope_limitations = {} if evidence_review else None
     recovery = identity.get("workpaper_review_recovery") or {}
     author_notes = (evidence_review and paper.quality_review is None and paper.use_review is None

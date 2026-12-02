@@ -1,0 +1,33 @@
+{
+  "task": "6.GO",
+  "approval_reference": "A explicit rebind of the unused G review slot under 6.GO card, after original event-loop failure; current user continuous implementation authorization. No additional stage, company or total resources.",
+  "script_sha256": "12d43ca50d354259a1bf4464d8f8d5e3113990ad240d7164e54a46dfefc5580a",
+  "seal_sha256": "7a66013ae34b1e65f86b619be364c08b664628f3c13eb7d918711357e3d184f5",
+  "original_group_start": {
+    "task": "6.GO",
+    "first_submission_unix": 1796229151.7536876,
+    "deadline_unix": 1796247151.7536879,
+    "run_tag": "6go-20261203-once",
+    "freeze_sha256": "74370b911e846c4089fa0b9b8eedf457e3344a8de14f7dcdbee3875e2f95f22a"
+  },
+  "replaces": "G000750-review_batch only; never submit that former slot",
+  "new_action": "run",
+  "business_source_code_changes": false,
+  "fix": "one task-owner process for this company; no cross-process asyncio locks",
+  "per_stage_limits": {
+    "seconds": 6000,
+    "ledger": 1000000,
+    "physical": 6,
+    "recoveries": 3,
+    "max_per_logical_request": 3,
+    "logical_seconds": 2700
+  },
+  "same_group_limits": {
+    "stages": 5,
+    "ledger": 5000000,
+    "physical": 30,
+    "wall_seconds": 18000
+  },
+  "known_failure": "G first_read drain.semantic.errors: asyncio.Lock bound to a different event loop",
+  "first_failure_preserved": true
+}

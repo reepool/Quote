@@ -1,0 +1,48 @@
+{
+  "physical_requests": 1,
+  "charged_tokens": 99457,
+  "charged_cost_cny": "unknown",
+  "cost_status": "unknown",
+  "billing_mode": "development_unpriced",
+  "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+  "stopped_reason": null,
+  "denied_request": null,
+  "attempts": [
+    {
+      "sequence": 1,
+      "request_id": "9e6a36438421435c8332bf9a1633d375",
+      "logical_request_id": "a591f5f8b603a1973479979ca55a0793054f89f2bca1304809883829f06968eb",
+      "source_label": "scorpio:grok-4.7",
+      "attempt": 1,
+      "profile": "workpaper_review__scorpio_grok",
+      "provider_resource": "scorpio:grok",
+      "model": "grok-4.7",
+      "reserved_input_tokens": 139279,
+      "reserved_output_tokens": 16384,
+      "charged_tokens": 99457,
+      "charged_cost_cny": "unknown",
+      "usage": {
+        "input_tokens": 35591,
+        "output_tokens": 5691,
+        "total_tokens": 99457
+      },
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "finish_reason": "stop",
+      "stream_summary": {
+        "event_count": 7524,
+        "content_fragments": 5691,
+        "content_chars": 18368,
+        "content_sha256": "be795a614b7045fdfa23050ae0890fcdee18dbd5d361aec3f0696f773da3885e",
+        "reasoning_present": true,
+        "reasoning_chars": 58490,
+        "finish_reason": "stop",
+        "done": true,
+        "usage_present": true,
+        "stream_opened_ms": 4036,
+        "first_event_ms": 4061
+      }
+    }
+  ]
+}

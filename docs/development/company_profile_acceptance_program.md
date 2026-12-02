@@ -1,5 +1,9 @@
 # 公司画像分阶段验收计划
 
+2026-12-03 6.GO评估已结束、正式质量未过：[结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/result.md)。两新H/G可见三问4/6充分、2部分；完整自动H成立/G修订不完整，按原规则仅2/6充分，M仅旧稿源审接续单列。三个Grok初核396/563/772秒均获正文，不作为整链或99%证明。G修订3次不完整流后6物理小档耗尽，后备源0实际发送；原同进程锁与0发送接线失败保留，程序start9/marker前拒1同逻辑阶段分列。总11物理/899961账＝492444报告＋407517未知预留/unknown费用，主99/5550写；H65内容71指标、G52/62以独立限用研究包交付，缺项可读。旧分/95%/99%及新20/100/生产权限不改，不继续凑审计或借余额。
+
+2026-12-03 [6.GO](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-core-reading-and-review-card.md)接续用户对新版审核模型和核心质量收口的实施授权：只H/G各一次v9首读+源审、M原待核稿一次源审，最多5阶段/500万账/30物理/15恢复/18000组墙钟，阶段6000秒/100万/6物理/3恢复、逻辑2700，有价组25元/无价unknown。先保存材料有据修正和直接验证、再冻结真实运行，0旧额度迁移、不回算旧分或自动正式20/100/生产，原95%/99%及供应链可选保持。
+
 2026-12-02 6.GN已全部收口：用户重启后新窗口GET/原任务status-result/目录/详情/批量/缺项计划均200；目录99、完整读取投影及555文件/配置/策略/账本与前置一致，旧v1窗口余0、0在途。见[结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/result.md)及[实际回执](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/after.json)。沿用16同版用例，本次0模型/新任务/费用；部署完成不改变正式质量未通过结论，不把支持v8当新额度或新准确率。
 
 2026-12-02 [6.GN](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-live-research-status-card.md)仅收口普通研究服务的窗口可见性和代码加载，真实处理/模型/付费/新任务预算0；已安装旧策略及99/555保护，新GET与实际读取核验不算95%/99%或规模验收。GM已结束，不借其额度接续。

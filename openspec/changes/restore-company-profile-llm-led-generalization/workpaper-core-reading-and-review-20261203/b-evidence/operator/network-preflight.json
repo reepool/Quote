@@ -1,0 +1,29 @@
+{
+  "context": {
+    "host": "ComputeR",
+    "network_namespace": "net:[4026531840]"
+  },
+  "checks": [
+    {
+      "host": "api.deepseek.com",
+      "port": 443,
+      "dns_addresses": 2,
+      "tls": "TLSv1.3"
+    },
+    {
+      "host": "open.bigmodel.cn",
+      "port": 443,
+      "dns_addresses": 2,
+      "tls": "TLSv1.3"
+    },
+    {
+      "host": "scorpio.reepool.com",
+      "port": 443,
+      "dns_addresses": 1,
+      "tls": "TLSv1.3"
+    }
+  ],
+  "seal_sha256": "7a66013ae34b1e65f86b619be364c08b664628f3c13eb7d918711357e3d184f5",
+  "checked_at_unix": 1796229150.5670128,
+  "model_requests": 0
+}

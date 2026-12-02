@@ -1,0 +1,21 @@
+{
+  "task": "6.GO",
+  "original_writer": true,
+  "query_export_fresh_API_equal": true,
+  "profiles": 2,
+  "main_writes": 0,
+  "new_model_calls": 0,
+  "independent_limits_visible_in_information_gaps": true,
+  "automatic_objects": {
+    "601688.SH": 65,
+    "000750.SZ": 52
+  },
+  "source_audit_sha256": "eac019319cde1a500b5dfbc801c87b66f35bf05836e197e3935919f929475435",
+  "original_full_export_verified_before_curation": true,
+  "retained_exports": [
+    "reading-export/annual_profiles.json",
+    "reading-export/annual_profiles.md"
+  ],
+  "removed_rebuildable_export_duplicates": 7,
+  "byte_identical_runtime_duplicates_removed": []
+}

@@ -383,3 +383,19 @@ test_company_profile_6gm_processing_policy.py da44fd3e74ad8ff6094b31dd00e5c9a216
 用毕的代码备份合计清理 18502090 逻辑字节；仅保留
 `data/QuoteBak/company-profile-6gm-b1-4E90K9CT/http_tasks.before.md`（17669 字节），
 用于 A 对本段追加范围核对，A 审核完即可清理；不按日期删除共享或未知归属临时目录。
+
+### 6.GO：显式成员时间包络与 v9 指南（2026-12-03）
+
+新 v2 计划可显式选择 `company_profile_section_guide.2026-12-03.core-source-pairing.v9`，
+保存稿复核省略选择时继承其 v9；旧 v1、默认 v2 及原指南顺序/hash 保持。
+冻结新双池计划时分别调用 `logical_route_snapshot(config, name, member_timeout_envelope=True)`
+并按本卡授权设置 `budget.logical_seconds=2700`；省略该 keyword 仍生成原 min 快照。
+验证只接受当前配置的精确默认或 max 包络快照，角色请求仍取快照、计划与实际余时的最小值；
+实际物理超时/重试继续由原网关按成员配置限制（Grok 900/2700、0 同源重试，官源 600/2700、1 重试）。
+此能力不更新已安装 HTTP 窗口、共享配置或旧计划；离线传输验证不代表真实模型语义质量。
+
+v2 **CLI执行计划**还可显式选择`action="run"`，沿原TaskService在一个累计预算内完成选章、抽取、源审及必要修订/终核。它仍要求明确股票、报告版本、冻结路由和有限预算；通过内部身份标记走指定股票的原enqueue/drain路径，不依赖无关全市场census，也不处理别的已排队工作。正式资产必须先由原登记入口就绪；preview可核实际eligible。全市场默认run仍使用原registry，active first-expansion不得旁路，v1继续拒绝run。HTTP请求动作仍只有first_read/review_batch/enrich，不接受run。
+
+同步provider与公共网关的共享异步协调器须具有一致的事件循环归属。本卡真实并发采用独立工作进程；不能把同进程多个同步TaskService/asyncio.run并发当作已支持路径。回执包装器现透传每次RPC的release_client钩子，避免跨loop保留/关闭HTTP客户端；这不等于公共协调器任意跨loop并发已修复。下一真实批次须先冻结支持的执行模式和整公司累计资源，5个正常模型请求加3次恢复不能按只够6次物理的小档保证完成。
+
+本轮交付为[两份有源研究稿及机器数据](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/profiles.md)：缺项随标准information_gaps和suggested_acquisitions呈现。原线上99股与耗尽窗口未变；本包没有覆盖既有更丰富的补读稿，也不代表正式质量通过或新策略已安装到8000主服务。

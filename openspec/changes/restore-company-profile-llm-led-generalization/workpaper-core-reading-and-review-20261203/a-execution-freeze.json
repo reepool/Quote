@@ -1,0 +1,47 @@
+{
+  "task": "6.GO",
+  "authorized": true,
+  "approval_reference": "2026-12-03 user authorizes core reading/review closeout with optimized existing dual pools; company-profile-core-reading-and-review-card.md",
+  "run_tag": "6go-20261203-once",
+  "root": "/home/python/Quote/data/QuoteBak/b3-6go-offline-tw2tWetW",
+  "seal_sha256": "7a66013ae34b1e65f86b619be364c08b664628f3c13eb7d918711357e3d184f5",
+  "source_freeze_sha256": "0e5683c6ec6eea8a1d322255c649a3b25e643b485ad62c567e7cf6a1d856eed0",
+  "network_preflight_sha256": "",
+  "limits": {
+    "stages": 5,
+    "per_stage_seconds": 6000,
+    "per_stage_ledger": 1000000,
+    "per_stage_physical": 6,
+    "per_stage_recoveries": 3,
+    "max_per_logical_request": 3,
+    "logical_seconds": 2700,
+    "group_wall_seconds": 18000,
+    "group_ledger": 5000000,
+    "group_physical": 30,
+    "concurrency": 3,
+    "priced_group_cny": "25",
+    "unpriced_cost": "unknown"
+  },
+  "source_code": {
+    "research/company_profile/task_entry.py": "f584478697bcdbcfee0bd2c9a82d3f58eb324de31ed1f2fb317a9c1372d28c5a",
+    "research/company_profile/workpaper_llm.py": "b8b5bb871ed601b7ad1ed1808a5e16ada8df76fc5a2e3356c35cb38f757bd5fd",
+    "research/company_profile/workpaper_review.py": "8ccc7e856cab79286e8a0ca6f471b2afb4273e58e7c82c49b21a5e3d17d84011"
+  },
+  "shared_config_sha256": "453c93d194a13e989093c8d25e5fbdeb1a20556315284599abee609b1098217d",
+  "tests": {
+    "new_core_source": {
+      "passed": 28,
+      "seconds": 113.64
+    },
+    "new_member_timeouts": {
+      "passed": 35,
+      "seconds": 40.17
+    },
+    "necessary_compatibility": {
+      "b1_passed": 38,
+      "b2_passed": 10
+    }
+  },
+  "main_writes_at_freeze": 0,
+  "new_business_submissions_at_freeze": 0
+}

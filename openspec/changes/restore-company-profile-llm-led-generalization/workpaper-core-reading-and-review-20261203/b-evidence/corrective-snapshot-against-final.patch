@@ -1,0 +1,14 @@
+--- a/research/company_profile/task_entry.py
++++ b/research/company_profile/task_entry.py
+@@ -358,11 +358,6 @@
+         finally:
+             receipt["elapsed_seconds"] = time.monotonic() - started
+             _save_result(path, receipt)
+-
+-    async def release_client(self):
+-        release = getattr(self.delegate, "release_client", None)
+-        if release is not None:
+-            await release()
+ 
+     async def close(self):
+         await self.delegate.close()

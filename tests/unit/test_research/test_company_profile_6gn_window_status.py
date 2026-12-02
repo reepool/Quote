@@ -13,6 +13,7 @@ from research.company_profile import http_tasks, task_entry
 from research.company_profile.http_tasks import CompanyProfileHttpTaskPolicy, CompanyProfileHttpTasks
 from research.company_profile.reads import CompanyProfileReadService
 from research.company_profile.workpaper_llm import (
+    CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION as V9,
     EARNING_CONSIDERATION_SECTION_GUIDE_VERSION as V7,
     EARNING_FIRST_SECTION_GUIDE_VERSION as V6,
     EVIDENCE_REVIEW_SECTION_GUIDE_VERSION as V8,
@@ -190,7 +191,7 @@ async def test_installed_policy_and_code_guides_are_distinct_and_safe(
     assert result["plan_schema_version"] == "company_profile_task_plan." + version
     assert result["section_guide"] == {"configured_version": guide, "effective_version": effective,
                                        "selection": selection}
-    assert result["supported_section_guides"] == list(task_entry.supported_task_section_guides()) == [V6, V7, V8]
+    assert result["supported_section_guides"] == list(task_entry.supported_task_section_guides()) == [V6, V7, V8, V9]
     assert result["research_only"] is True and result["production_authorization"] == "not_authorized"
     for secret in (str(tmp_path), "private-", "6gn-offline-token", "approval_reference", "document_versions"):
         assert secret not in response.text

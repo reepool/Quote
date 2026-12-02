@@ -1,0 +1,26 @@
+{
+  "task": "6.GO",
+  "checked_at_utc": "2026-12-02T16:12:43.671852+00:00",
+  "environment": "approved_network_execution",
+  "checks": [
+    {
+      "host": "scorpio.reepool.com",
+      "dns": true,
+      "tls": "TLSv1.3",
+      "state": "ready"
+    },
+    {
+      "host": "api.deepseek.com",
+      "dns": true,
+      "tls": "TLSv1.3",
+      "state": "ready"
+    },
+    {
+      "host": "open.bigmodel.cn",
+      "dns": true,
+      "tls": "TLSv1.3",
+      "state": "ready"
+    }
+  ],
+  "model_calls": 0
+}

@@ -1,0 +1,97 @@
+{
+  "task": "6.GO",
+  "totals": {
+    "physical_requests": 11,
+    "charged_ledger": 899961,
+    "reported_tokens": 492444,
+    "unknown_reserved_tokens": 407517,
+    "wire_sends": 11,
+    "wire_success": 8,
+    "wire_errors": 3,
+    "same_source_retries": 2
+  },
+  "owner_starts": 9,
+  "stages": [
+    {
+      "scope": "G000750",
+      "run_id": "6go-20261203-once-G000750-first_read",
+      "budget_present": true,
+      "physical": 1,
+      "charged_ledger": 47115
+    },
+    {
+      "scope": "G000750-corrective",
+      "run_id": "6go-20261203-G-corrective-once",
+      "budget_present": true,
+      "physical": 0,
+      "charged_ledger": 0
+    },
+    {
+      "scope": "G000750-explicit",
+      "run_id": "6go-20261203-G-explicit-once",
+      "budget_present": true,
+      "physical": 0,
+      "charged_ledger": 0
+    },
+    {
+      "scope": "G000750-ready",
+      "run_id": "6go-20261203-G-ready-once",
+      "budget_present": true,
+      "physical": 6,
+      "charged_ledger": 586636
+    },
+    {
+      "scope": "H601688",
+      "run_id": "6go-20261203-once-H601688-first_read",
+      "budget_present": false,
+      "physical": 0,
+      "charged_ledger": 0,
+      "interpretation": "H interrupted before any transport; no owner ledger was written"
+    },
+    {
+      "scope": "H601688-corrective",
+      "run_id": "6go-20261203-H-corrective-once",
+      "budget_present": true,
+      "physical": 0,
+      "charged_ledger": 0
+    },
+    {
+      "scope": "H601688-explicit",
+      "run_id": "6go-20261203-H-explicit-once",
+      "budget_present": true,
+      "physical": 0,
+      "charged_ledger": 0
+    },
+    {
+      "scope": "H601688-ready",
+      "run_id": "6go-20261203-H-ready-once",
+      "budget_present": true,
+      "physical": 3,
+      "charged_ledger": 166753
+    },
+    {
+      "scope": "M600977",
+      "run_id": "6go-20261203-once-M600977-review_batch",
+      "budget_present": true,
+      "physical": 1,
+      "charged_ledger": 99457
+    }
+  ],
+  "pre_marker_literal_rejection": 1,
+  "logical_business_stage_ceiling": 5,
+  "program_starts_are_not_logical_stages": true,
+  "supplier_money": "unknown",
+  "group_seconds_to_final_close_including_engineering_gaps": 3857.854341030121,
+  "final_isolated_seconds": {
+    "H": 627.425148151,
+    "G": 935.3287869869964
+  },
+  "G_failure": "three incomplete reasoning streams in repair; remaining physical requests=0 blocks outgoing fallback, not a 2700-second timeout",
+  "final_G_result_distinction": "owner result saved completed with incomplete quality review; caller then received RuntimeError during cleanup; no old result is rewritten",
+  "model_review_windows_observed_seconds": {
+    "M": 771.5644918180769,
+    "H": 396.04117008205503,
+    "G": 562.9341073229443
+  },
+  "additional_model_attempts_allowed": false
+}

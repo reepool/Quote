@@ -1,0 +1,48 @@
+{
+  "physical_requests": 1,
+  "charged_tokens": 47115,
+  "charged_cost_cny": "unknown",
+  "cost_status": "unknown",
+  "billing_mode": "development_unpriced",
+  "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+  "stopped_reason": null,
+  "denied_request": null,
+  "attempts": [
+    {
+      "sequence": 1,
+      "request_id": "0d0be71f401744619fb2343bc1203077",
+      "logical_request_id": "3bbe32711adb742e9ff54f3fe69dd978a10635762127efd94073959c974773e5",
+      "source_label": "scorpio:deepseek-flash",
+      "attempt": 1,
+      "profile": "semantic_extraction__scorpio_deepseek",
+      "provider_resource": "scorpio:deepseek",
+      "model": "deepseek-v4-flash",
+      "reserved_input_tokens": 110131,
+      "reserved_output_tokens": 32768,
+      "charged_tokens": 47115,
+      "charged_cost_cny": "unknown",
+      "usage": {
+        "input_tokens": 31724,
+        "output_tokens": 15391,
+        "total_tokens": 47115
+      },
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "finish_reason": "stop",
+      "stream_summary": {
+        "event_count": 5231,
+        "content_fragments": 107,
+        "content_chars": 778,
+        "content_sha256": "6834094797c4981c266bb8fa8388e22549ac05a403caec3a05c7c8e5d3334ddd",
+        "reasoning_present": true,
+        "reasoning_chars": 56944,
+        "finish_reason": "stop",
+        "done": true,
+        "usage_present": true,
+        "stream_opened_ms": 6493,
+        "first_event_ms": 6564
+      }
+    }
+  ]
+}

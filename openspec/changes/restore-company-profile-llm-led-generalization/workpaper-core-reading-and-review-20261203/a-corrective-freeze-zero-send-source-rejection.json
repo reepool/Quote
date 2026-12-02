@@ -1,0 +1,49 @@
+{
+  "task": "6.GO",
+  "approval_reference": "A rebinds the two unused H/G review slots to one isolated-process v2 CLI run per stock after the proven cross-loop failure; current user authorizes this continuous development window, no additional stage or resource ceiling.",
+  "allowed_labels": [
+    "H601688",
+    "G000750"
+  ],
+  "script_sha256": "10b9c4e35a89a21a1142a8d9c0d6e33523b7862243a0db3e8c620de472d68075",
+  "seal_sha256": "7a66013ae34b1e65f86b619be364c08b664628f3c13eb7d918711357e3d184f5",
+  "corrective_task_entry_sha256": "78cd90438d263e5ebb05275c734cb84a71aa2f61a0334b3381de4c3c43454372",
+  "original_group_start": {
+    "task": "6.GO",
+    "first_submission_unix": 1796229151.7536876,
+    "deadline_unix": 1796247151.7536879,
+    "run_tag": "6go-20261203-once",
+    "freeze_sha256": "74370b911e846c4089fa0b9b8eedf457e3344a8de14f7dcdbee3875e2f95f22a"
+  },
+  "replaces": [
+    "H601688-review_batch",
+    "G000750-review_batch"
+  ],
+  "new_action": "run",
+  "business_source_code_changes": {
+    "task_entry": "only admit v2 run through original TaskService; v1 rejects run"
+  },
+  "semantic_gateway_and_config_changes": false,
+  "tests": {
+    "inline_original_chain_passed": 4,
+    "seconds": 45.39,
+    "physical_offline_chain": "5 of 6; one cumulative budget"
+  },
+  "fix": "independent process per task; no cross-process asyncio objects",
+  "per_stage_limits": {
+    "seconds": 6000,
+    "ledger": 1000000,
+    "physical": 6,
+    "recoveries": 3,
+    "max_per_logical_request": 3,
+    "logical_seconds": 2700
+  },
+  "same_group_limits": {
+    "stages": 5,
+    "ledger": 5000000,
+    "physical": 30,
+    "wall_seconds": 18000
+  },
+  "first_failures_preserved": true,
+  "prestart_rejection_record": "a-corrective-freeze-rejected-before-start.json"
+}

@@ -1,5 +1,9 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-03 [6.GO源码/实测/研究交付收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/result.md)：新版审核三次初核均得正文，华泰完成源审65内容/71可见指标、国海初核后限用52/62，电影仅新初核意见未完成修订。主99/555与旧分保持。原并发跨loop及零发送接线失败保留；原owner已加v9/成员时限包络/指定股票v2完整run与HTTP释放hook，不改共享配置。11物理/899961保守账、费用unknown，供源未稳定补足两项主要收益角色，正式未过。下一须让源审缺项接回已有enrich，并按整公司累计资源规划，不再只改提示重抽这两家、追供应链或扩接口；新20/100不自动发送。原writer/query/export/fresh/API及标准缺项一致，有限Review/strict、必要证据一套后清本人根及隔离Git同卡。
+
+2026-12-03 用户已授权[6.GO核心阅读供源与新版审核池实效收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-core-reading-and-review-card.md)：先核Grok900/2700及官源600/2700新配置，原owner修未读条件式选章与混合成员时间包络，旧身份/窗口保持。A冻结并独审，B同窗窄实现/验证，随后仅H/G新首读及源审、M保存稿一次源审共5阶段实测，不逐字段请批，不追加公司/窗或新20/100；真实主干、审核作用、缺项和资源/研究交付同卡裁决，原99/555及正式失败保护。
+
 2026-12-02 [6.GN开发及部署核验已全部收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/result.md)：用户重启后新GET实际200，旧status/result及画像目录/详情/批量/计划均200；99/555、完整画像投影、原配置/策略/账本保护成立，旧v1窗口余0。16同版直接回执复用，0新模型/任务/策略，临时核验工具用后清、本人隔离Git。接口主线结束，下一应聚焦主要赚钱方式的章节供源和源审稳定性，有因果优化后才规划正式前瞻；普通缺项/供应链不追满，不原样再跑GM三家或自动新20/100。
 
 2026-12-02 当前接续[6.GN普通研究服务状态与主入口交付](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-live-research-status-card.md)：原任务owner新增有鉴权只读窗口查询，区分代码支持的v8和已安装旧策略/耗尽额度；核无在途后尝试既有授权服务加载并做实际API核验。0新任务/模型/策略或生产启用，原99/555、旧窗口和正式质量失败保持；B窄实现/验证，A有限审核/加载/清理/隔离Git同卡闭环。

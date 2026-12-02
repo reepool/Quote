@@ -1,0 +1,76 @@
+--- a/research/company_profile/task_entry.py
++++ b/research/company_profile/task_entry.py
+@@ -139,7 +139,7 @@
+     run_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$")
+     authorization_status: Literal["planned", "authorized"] = "planned"
+     approval_reference: str = ""
+-    action: Literal["first_read", "review_batch", "enrich", "run"]
++    action: Literal["first_read", "review_batch", "enrich"]
+     instrument_ids: tuple[str, ...] = Field(min_length=1, max_length=100)
+     document_versions: dict[str, str]
+     knowledge_cutoff: date
+@@ -174,8 +174,6 @@
+         if self.authorization_status == "authorized" and not self.approval_reference.strip():
+             raise ValueError("authorized task plan requires its approval reference")
+         routed = self.schema_version == "company_profile_task_plan.v2"
+-        if self.action == "run" and not routed:
+-            raise ValueError("inline run requires an explicit v2 task plan")
+         if self.section_guide_version is not None:
+             if not routed:
+                 raise ValueError("section_guide_version requires an explicit v2 task plan")
+@@ -358,11 +356,6 @@
+         finally:
+             receipt["elapsed_seconds"] = time.monotonic() - started
+             _save_result(path, receipt)
+-
+-    async def release_client(self):
+-        release = getattr(self.delegate, "release_client", None)
+-        if release is not None:
+-            await release()
+ 
+     async def close(self):
+         await self.delegate.close()
+@@ -515,8 +508,6 @@
+             identity.update(section_guide_version=guide_version,
+                 preprocessing_version=NESTED_NUMBERING_PREPROCESSING_VERSION)
+             identity["task_route_snapshots"] = [spec.model_dump(mode="json") for spec in provider.route_specs]
+-            if normalized == "run":
+-                identity["workpaper_explicit_run"] = True
+         result = await execute_published_task(action=normalized, provider=provider,
+             processing_identity=identity, execution_budget=budget, token_budget=plan.budget.tokens,
+             max_items=len(plan.instrument_ids), max_elapsed_seconds=budget.remaining_time(),
+--- a/research/company_profile/operations.py
++++ b/research/company_profile/operations.py
+@@ -1083,8 +1083,7 @@
+                 max_items=int(max_items),
+                 max_elapsed_seconds=float(max_elapsed_seconds),
+                 enqueue=True,
+-                limit_drain_to_enqueued=(self.processing_identity.get("local_format_only") is True
+-                    or self.processing_identity.get("workpaper_explicit_run") is True),
++                limit_drain_to_enqueued=self.processing_identity.get("local_format_only") is True,
+             )
+         return await self._run(
+             knowledge_cutoff=cutoff,
+@@ -2118,21 +2117,13 @@
+     access = shared_asset_access or _resolve_shared_asset_access(storage)
+     registry = candidate_registry
+     local_saved = (processing_identity or {}).get("local_format_only") is True
+-    explicit_workpaper = (
+-        (processing_identity or {}).get("workpaper_explicit_run") is True
+-        and (processing_identity or {}).get("reading_strategy") == "chapter_workpaper_v1"
+-        and bool((processing_identity or {}).get("task_route_snapshots"))
+-        and bool(instrument_ids) and provider is not None and execution_budget is not None
+-    )
+-    if explicit_workpaper and first_expansion_should_constrain_run(checkpoint_root):
+-        raise ValueError("explicit workpaper run cannot bypass an active first-expansion plan")
+     if local_saved and (normalized != "run" or provider is not None or execution_budget is not None
+         or page_source is None or token_budget != 0
+         or not processing_identity.get("workpaper_extraction_resume_hash")
+         or processing_identity.get("workpaper_review_policy")
+         or first_expansion_should_constrain_run(checkpoint_root)):
+         raise ValueError("local saved-content execution cannot construct paid or expansion work")
+-    if str(action or "").strip().lower() == "run" and registry is None and not local_saved and not explicit_workpaper:
++    if str(action or "").strip().lower() == "run" and registry is None and not local_saved:
+         logger.info("Company-profile entry: loading full-market registry")
+         registry = load_official_task_candidate_registry(
+             as_of=_knowledge_cutoff(knowledge_cutoff),

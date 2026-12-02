@@ -1,5 +1,11 @@
 ## Context
 
+### 6.GO concentrated core reading and optimized review windows
+
+Explicit v9 pairs business and compact income/role source candidates during the first heading choice, preserving old guide payloads and model autonomy. Explicit new route snapshots may retain the longest configured member window while old min snapshots remain unchanged. A bounded v2 CLI run forwards to the original complete TaskService chain, scopes enqueue/drain to approved stocks without unrelated full-market census, retains expansion controls, and forwards the transport's per-loop release hook. HTTP actions, shared configuration and old plans remain unchanged.
+
+The seen-sample observation is closed, not formally passed: H has a source-reviewed 65-object research draft, G retains 52 objects after source findings but repair streams failed, and M obtained a valid initial source response without completed repair. Initial cross-loop failures and zero-send preparation failures remain separate from independently isolated process results. Core earning-role acquisition did not stably improve; original writer/read/API projections expose the remaining gaps. Future work should connect a model-identified source gap to the existing bounded enrich action and plan whole-company resources, without reopening this card or claiming new20/100 authority. See workpaper-core-reading-and-review-20261203/result.md.
+
 ### 6.GM explicit policy in the ordinary research entry
 
 Delivered: a version selector in the original plan owner, saved-review binding, readable failed task status/result and actual version/model metadata. Five original owners implement explicit v8 report-local definitions, bound-clause support and exact author-note suspension without extra stages. Thirty-seven direct cases and six real ordinary HTTP tasks prove the path; five completed and the movie source-review channel failed within recovery limits. Three profiles remain queryable, two reviewed and one pending; scoped source findings and earning-role omissions persist. Existing99/555 and installed main-service policy are unchanged; no formal cohort or production claim follows. The isolated service is closed and temporary copies are cleaned after canonical evidence verification.

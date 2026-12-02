@@ -1,0 +1,84 @@
+{
+  "schema_version": "company_profile_task_plan.v2",
+  "run_id": "6go-20261203-H-ready-once",
+  "authorization_status": "authorized",
+  "approval_reference": "A rebinds the two unused H/G review slots to one isolated-process v2 CLI run per stock after the proven cross-loop failure; current user authorizes this continuous development window, no additional stage or resource ceiling.",
+  "action": "run",
+  "instrument_ids": [
+    "601688.SH"
+  ],
+  "document_versions": {
+    "601688.SH": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34"
+  },
+  "knowledge_cutoff": "2026-11-25",
+  "output_root": "/home/python/Quote/data/QuoteBak/b3-6go-offline-tw2tWetW/work/H601688-ready/output",
+  "checkpoint_root": "/home/python/Quote/data/QuoteBak/b3-6go-offline-tw2tWetW/work/H601688-ready/checkpoint",
+  "extract": {
+    "name": "semantic_extraction",
+    "pool": "shared_semantic",
+    "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+    "config_fingerprint": "ffee218ace46efc7d32387e0e2f1b80793b75ef7d873abc2cea5741111d77e80",
+    "logical_seconds": 2700.0,
+    "members": [
+      {
+        "name": "semantic_extraction__scorpio_deepseek",
+        "resource": "scorpio:deepseek",
+        "model": "deepseek-v4-flash",
+        "host": "scorpio.reepool.com"
+      },
+      {
+        "name": "semantic_extraction__deepseek",
+        "resource": "deepseek",
+        "model": "deepseek-flash",
+        "host": "api.deepseek.com"
+      },
+      {
+        "name": "semantic_extraction__zai",
+        "resource": "zai",
+        "model": "glm-5.3-flash",
+        "host": "open.bigmodel.cn"
+      }
+    ]
+  },
+  "review": {
+    "name": "workpaper_review",
+    "pool": "workpaper_review",
+    "route_fingerprint": "791cbedc2e6b30e4ab4e02f64189b102b9deda9b18843b2f46693ef04e29b81b",
+    "config_fingerprint": "9b6d04045d625325aec0fb3018c9fe548f63f2016e9e247c251de3403c6d09be",
+    "logical_seconds": 2700.0,
+    "members": [
+      {
+        "name": "workpaper_review__scorpio_grok",
+        "resource": "scorpio:grok",
+        "model": "grok-4.7",
+        "host": "scorpio.reepool.com"
+      },
+      {
+        "name": "workpaper_review__deepseek",
+        "resource": "deepseek",
+        "model": "deepseek-flash",
+        "host": "api.deepseek.com"
+      },
+      {
+        "name": "workpaper_review__scorpio_deepseek",
+        "resource": "scorpio:deepseek",
+        "model": "deepseek-v4-flash",
+        "host": "scorpio.reepool.com"
+      }
+    ]
+  },
+  "budget": {
+    "seconds": 5965.97597643896,
+    "tokens": 1000000,
+    "physical_requests": 6,
+    "recoveries": 3,
+    "logical_seconds": 2700.0,
+    "priced_cost_cny": "5",
+    "billing_mode": "development_unpriced",
+    "max_per_logical_request": 3
+  },
+  "review_plans": [],
+  "enrichment_plan": null,
+  "subject_scope_limits": true,
+  "section_guide_version": "company_profile_section_guide.2026-12-03.core-source-pairing.v9"
+}

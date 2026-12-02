@@ -1,0 +1,120 @@
+{
+  "physical_requests": 3,
+  "charged_tokens": 166753,
+  "charged_cost_cny": "unknown",
+  "cost_status": "unknown",
+  "billing_mode": "development_unpriced",
+  "token_reservation_method": "utf8_payload_bytes_plus_256_framing",
+  "stopped_reason": null,
+  "denied_request": null,
+  "attempts": [
+    {
+      "sequence": 1,
+      "request_id": "cc5bbe64da5b4ceca6e6fb58277423f2",
+      "logical_request_id": "c7e838c566e791d0d56bdedf523e03bf630a6fa180f6ef32abc2c31619fc35fa",
+      "source_label": "scorpio:deepseek-flash",
+      "attempt": 1,
+      "profile": "semantic_extraction__scorpio_deepseek",
+      "provider_resource": "scorpio:deepseek",
+      "model": "deepseek-v4-flash",
+      "reserved_input_tokens": 103801,
+      "reserved_output_tokens": 32768,
+      "charged_tokens": 38282,
+      "charged_cost_cny": "unknown",
+      "usage": {
+        "input_tokens": 28206,
+        "output_tokens": 10076,
+        "total_tokens": 38282
+      },
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "finish_reason": "stop",
+      "stream_summary": {
+        "event_count": 10077,
+        "content_fragments": 405,
+        "content_chars": 820,
+        "content_sha256": "0fd3fa224fdfbbf42b79f2864ba960747eeb7916712242977ffbc5d35d5fdedc",
+        "reasoning_present": true,
+        "reasoning_chars": 35689,
+        "finish_reason": "stop",
+        "done": true,
+        "usage_present": true,
+        "stream_opened_ms": 4185,
+        "first_event_ms": 4227
+      }
+    },
+    {
+      "sequence": 2,
+      "request_id": "a448e484a7d34bf4bdfb13fdb87fed11",
+      "logical_request_id": "34440c34a6d0448e6a11fb9a6a205860903f67ddcdb83c9b4192676bcb47ca2d",
+      "source_label": "deepseek:deepseek-flash",
+      "attempt": 1,
+      "profile": "semantic_extraction__deepseek",
+      "provider_resource": "deepseek",
+      "model": "deepseek-flash",
+      "reserved_input_tokens": 171746,
+      "reserved_output_tokens": 12000,
+      "charged_tokens": 51294,
+      "charged_cost_cny": "unknown",
+      "usage": {
+        "input_tokens": 19507,
+        "output_tokens": 31787,
+        "total_tokens": 51294
+      },
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "finish_reason": "stop",
+      "stream_summary": {
+        "event_count": 31788,
+        "content_fragments": 10631,
+        "content_chars": 29640,
+        "content_sha256": "f64673fbca41d0d8d2908d07a57979c5bc75e49413f9f4c4ddbcacaa15bd5507",
+        "reasoning_present": true,
+        "reasoning_chars": 73994,
+        "finish_reason": "stop",
+        "done": true,
+        "usage_present": true,
+        "stream_opened_ms": 146,
+        "first_event_ms": 186
+      }
+    },
+    {
+      "sequence": 3,
+      "request_id": "be6b6e1ebe4d44abada72c3564b83309",
+      "logical_request_id": "9b4ae56bf1f5764425c2c9f7b3ae05f780bd5303b1ec46ac29e229f8f9fc0f77",
+      "source_label": "scorpio:grok-4.7",
+      "attempt": 1,
+      "profile": "workpaper_review__scorpio_grok",
+      "provider_resource": "scorpio:grok",
+      "model": "grok-4.7",
+      "reserved_input_tokens": 225066,
+      "reserved_output_tokens": 16384,
+      "charged_tokens": 77177,
+      "charged_cost_cny": "unknown",
+      "usage": {
+        "input_tokens": 38654,
+        "output_tokens": 564,
+        "total_tokens": 77177
+      },
+      "status": "success",
+      "billing_basis": "unpriced_development_observation",
+      "cost_status": "unknown",
+      "finish_reason": "stop",
+      "stream_summary": {
+        "event_count": 1442,
+        "content_fragments": 564,
+        "content_chars": 1245,
+        "content_sha256": "d6d4ce129ca44809c14f0738c23a08cf4e460de1e58240a92c84ee4281e4aef7",
+        "reasoning_present": true,
+        "reasoning_chars": 31134,
+        "finish_reason": "stop",
+        "done": true,
+        "usage_present": true,
+        "stream_opened_ms": 2985,
+        "first_event_ms": 3018
+      }
+    }
+  ]
+}

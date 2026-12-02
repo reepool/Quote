@@ -2,6 +2,22 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: First-pass source choice is possible from the supplied heading tree
+An explicitly selected core-source-pairing guide MUST ask the model to consider a concentrated combination of substantive business sections and compact income/role explanations during the first heading-based selection. It MUST NOT condition all income-source selection on content that the selector has not yet read. The model retains report-local judgment, legitimate omissions and optional features; no fixed pages, company rules, additional semantic stages or required business fields are introduced. Existing guides and defaults remain unchanged.
+
+#### Scenario: Operating headings alone do not establish the earning role
+- **WHEN** a new-guide selection sees operating and compact income/segment headings in one report-local tree
+- **THEN** it can select the useful combination in one pass without receiving a human answer or claiming it already read the operating text
+- **AND** actual source support, own-evidence verification and explicit gaps remain required
+
+### Requirement: Explicit new route snapshots preserve heterogeneous member time windows
+A newly requested member-time envelope MAY bind the maximum configured logical window of the permitted route members. The default historical snapshot/hash MUST remain unchanged. Validation MUST accept only exact supported snapshots of the current configuration, and dispatch MUST remain bounded by the selected role snapshot, the approved task limit and actual remaining time. New review calls MUST preserve the configured independent pool's timeout and fallback arrangement; no old budget or installed window is expanded.
+
+#### Scenario: One permitted extraction member has a longer configured window
+- **WHEN** a new authorized task freezes the explicit member-time envelope
+- **THEN** the shorter member's configured timeout does not become an unconditional route-wide ceiling for that longer member
+- **AND** role dispatch and the common gateway still enforce actual configured and task resource limits
+
 ### Requirement: Ordinary research clients can inspect the installed finite task window
 The existing authenticated task adapter MUST provide a read-only current-window query without requiring a prior task ID. It MUST expose the installed policy identity, allowed actions/stocks, plan version and selected reading policy, finite submission allowance and queued/running counts. Supported code capabilities MUST be distinguished from the installed strategy. Exhausted, closing or inactive windows MUST NOT be advertised as accepting new work. The query MUST NOT create a gateway, execute or recover work, refresh a policy pin or budget, scan all profile content, or reveal credentials, server paths or full configuration. Existing task-specific historical status/result contracts and unconfigured/unauthorized behavior remain unchanged.
 
@@ -17,6 +33,12 @@ New explicitly configured research tasks MUST be able to select a supported proc
 - **WHEN** an authorized finite HTTP policy template explicitly selects a supported reading policy
 - **THEN** ordinary task submission and saved source-review continuation use that selected policy through the original configured-task service, with nonempty results and query/export/fresh agreement
 - **AND** old templates without the selector retain their old hashes and prompts
+
+#### Scenario: A bounded v2 CLI plan runs the existing complete automatic chain
+- **WHEN** an explicitly authorized v2 execution plan selects action run
+- **THEN** the configured entry forwards to the existing TaskService run action for first reading, source review and any existing bounded repair/final verification under one cumulative task budget
+- **AND** v1 plans continue to reject run, HTTP submission actions remain unchanged, and no installed window or historical plan is upgraded
+- **AND** a bounded routed chapter-workpaper run with a concrete stock list uses the existing scoped enqueue/drain path without unrelated full-market census metadata; default whole-market runs keep their registry and active first-expansion controls cannot be bypassed
 
 ### Requirement: Source review distinguishes bound support and acquisition limitations
 An explicitly versioned source-reading policy MUST ask the model to use necessary report-local actor definitions, check every material authored clause against its bound evidence, and distinguish evidence present elsewhere in the supplied packet from evidence actually supporting that assertion. Scope and acquisition limitations MUST not assert absence of information already supported in the supplied source. Corrections MUST use the existing bounded review/repair owners, preserve independently valid content and require a changed fact's own final verification. The program MUST NOT infer subjects, append evidence by keyword, manufacture facts in limitations, or use missing optional detail as a whole-company rejection.

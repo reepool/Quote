@@ -1,0 +1,106 @@
+{
+  "task": "6.GO",
+  "configuration_sha256": "453c93d194a13e989093c8d25e5fbdeb1a20556315284599abee609b1098217d",
+  "roles": {
+    "semantic_extraction": {
+      "pool": "shared_semantic",
+      "total_concurrency": 60,
+      "queue_size": 500,
+      "max_hops": 2,
+      "profiles": [
+        {
+          "name": "semantic_extraction__scorpio_deepseek",
+          "model": "deepseek-v4-flash",
+          "host": "scorpio.reepool.com",
+          "weight": 6,
+          "logical_seconds": 1500.0,
+          "attempt_seconds": 420.0,
+          "max_retries": 2,
+          "minimum_output_tokens": 32768,
+          "reasoning_effort": "high",
+          "resource": "scorpio:deepseek",
+          "requests_per_minute": 30,
+          "hard_max_concurrency": 60
+        },
+        {
+          "name": "semantic_extraction__deepseek",
+          "model": "deepseek-flash",
+          "host": "api.deepseek.com",
+          "weight": 3,
+          "logical_seconds": 1500.0,
+          "attempt_seconds": 360.0,
+          "max_retries": 1,
+          "minimum_output_tokens": 0,
+          "reasoning_effort": "high",
+          "resource": "deepseek",
+          "requests_per_minute": 20,
+          "hard_max_concurrency": 20
+        },
+        {
+          "name": "semantic_extraction__zai",
+          "model": "glm-5.3-flash",
+          "host": "open.bigmodel.cn",
+          "weight": 1,
+          "logical_seconds": 2700.0,
+          "attempt_seconds": 900.0,
+          "max_retries": 1,
+          "minimum_output_tokens": 0,
+          "reasoning_effort": "high",
+          "resource": "zai",
+          "requests_per_minute": 15,
+          "hard_max_concurrency": 20
+        }
+      ]
+    },
+    "workpaper_review": {
+      "pool": "workpaper_review",
+      "total_concurrency": 20,
+      "queue_size": 300,
+      "max_hops": 2,
+      "profiles": [
+        {
+          "name": "workpaper_review__scorpio_grok",
+          "model": "grok-4.7",
+          "host": "scorpio.reepool.com",
+          "weight": 8,
+          "logical_seconds": 2700.0,
+          "attempt_seconds": 900.0,
+          "max_retries": 0,
+          "minimum_output_tokens": 0,
+          "reasoning_effort": "high",
+          "resource": "scorpio:grok",
+          "requests_per_minute": 10,
+          "hard_max_concurrency": 10
+        },
+        {
+          "name": "workpaper_review__deepseek",
+          "model": "deepseek-flash",
+          "host": "api.deepseek.com",
+          "weight": 2,
+          "logical_seconds": 2700.0,
+          "attempt_seconds": 600.0,
+          "max_retries": 1,
+          "minimum_output_tokens": 0,
+          "reasoning_effort": "high",
+          "resource": "deepseek",
+          "requests_per_minute": 20,
+          "hard_max_concurrency": 20
+        },
+        {
+          "name": "workpaper_review__scorpio_deepseek",
+          "model": "deepseek-v4-flash",
+          "host": "scorpio.reepool.com",
+          "weight": 1,
+          "logical_seconds": 2700.0,
+          "attempt_seconds": 600.0,
+          "max_retries": 1,
+          "minimum_output_tokens": 32768,
+          "reasoning_effort": "high",
+          "resource": "scorpio:deepseek",
+          "requests_per_minute": 30,
+          "hard_max_concurrency": 60
+        }
+      ]
+    }
+  }
+}

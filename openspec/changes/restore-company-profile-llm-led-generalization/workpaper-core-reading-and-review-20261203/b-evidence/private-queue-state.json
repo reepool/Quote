@@ -1,0 +1,48 @@
+{
+  "H601688": [
+    {
+      "work_id": "bp-work-fd3b540717bee5509e31e8d6",
+      "instrument_id": "601688.SH",
+      "stage": "semantic",
+      "status": "superseded",
+      "last_error": null,
+      "processing_identity_hash": "e355a7140968445b21b60a3aa471bb7c219c11556e315f1de163204af4ccba4f"
+    },
+    {
+      "work_id": "bp-work-aa032a0d072a1d979bdb24cd",
+      "instrument_id": "601688.SH",
+      "stage": "publish",
+      "status": "completed",
+      "last_error": null,
+      "processing_identity_hash": "7d8ecab47ea249eaafe460556415d46e8059f683dbb81c692fb6fe3c0f6835da"
+    }
+  ],
+  "G000750": [
+    {
+      "work_id": "bp-work-415632d086c4c2c841721107",
+      "instrument_id": "000750.SZ",
+      "stage": "semantic",
+      "status": "superseded",
+      "last_error": "RuntimeError: <asyncio.locks.Lock object at 0x7fcf1c16b810 [unlocked, waiters:1]> is bound to a different event loop",
+      "processing_identity_hash": "e355a7140968445b21b60a3aa471bb7c219c11556e315f1de163204af4ccba4f"
+    },
+    {
+      "work_id": "bp-work-a0f532bcd76e1fb0526c8557",
+      "instrument_id": "000750.SZ",
+      "stage": "publish",
+      "status": "completed",
+      "last_error": null,
+      "processing_identity_hash": "7d8ecab47ea249eaafe460556415d46e8059f683dbb81c692fb6fe3c0f6835da"
+    }
+  ],
+  "M600977": [
+    {
+      "work_id": "bp-work-e45b8b4293bf996876809d2b",
+      "instrument_id": "600977.SH",
+      "stage": "semantic",
+      "status": "retry_due",
+      "last_error": "RuntimeError: <asyncio.locks.Lock object at 0x7fcf1c16b810 [unlocked, waiters:1]> is bound to a different event loop",
+      "processing_identity_hash": "e5fc7c6f7d4961a89a107355ec49bccff6c82e38e34e71d77a98d1e2792d0bbc"
+    }
+  ]
+}

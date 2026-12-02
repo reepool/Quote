@@ -1,0 +1,12 @@
+[
+  {
+    "source": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-unified-research-entry-20261202/b-run-evidence/output/company_profile_common_core.v1/bp-work-0f38029c4d05dd2d72cda441.json",
+    "copy": "/home/python/Quote/data/QuoteBak/b3-6go-offline-tw2tWetW/work/M600977/output/company_profile_common_core.v1/bp-work-0f38029c4d05dd2d72cda441.json",
+    "sha256": "b9c5200bd6ea9209b8fb2699749d224b18944cbd0926af4cdaf57458e706ba55"
+  },
+  {
+    "source": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-unified-research-entry-20261202/b-run-evidence/output/company_profile_common_core.v1/bp-work-b2c6348bb609075f1fdae8a1.json",
+    "copy": "/home/python/Quote/data/QuoteBak/b3-6go-offline-tw2tWetW/work/M600977/output/company_profile_common_core.v1/bp-work-b2c6348bb609075f1fdae8a1.json",
+    "sha256": "44f7e7d87a08c556dc91c276909d7f50af26fe176b96bd7cf14b5e0453a1fcea"
+  }
+]

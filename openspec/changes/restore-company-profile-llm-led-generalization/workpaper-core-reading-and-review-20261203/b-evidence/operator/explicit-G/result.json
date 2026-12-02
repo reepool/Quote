@@ -1,0 +1,215 @@
+{
+  "action": "run",
+  "state": "idle",
+  "task": {
+    "task_name": "company_profile_common_core",
+    "actions": [
+      "preview",
+      "run",
+      "status",
+      "pause",
+      "resume",
+      "query",
+      "export",
+      "enrich",
+      "first_read",
+      "review_batch"
+    ],
+    "parameters": {
+      "action": [
+        "preview",
+        "run",
+        "status",
+        "pause",
+        "resume",
+        "query",
+        "export",
+        "enrich",
+        "first_read",
+        "review_batch"
+      ],
+      "knowledge_cutoff": null,
+      "instrument_ids": [],
+      "max_items": 2,
+      "token_budget": 50000,
+      "max_elapsed_seconds": 300.0,
+      "reason": "operator_request",
+      "output_directory": null,
+      "enrichment_plan": null,
+      "review_plans": null
+    },
+    "storage_namespace": "company_profile_common_core.v1",
+    "writer": "company_profile_research_writer.v1",
+    "production_authorization": "not_authorized",
+    "legacy_task_names_not_connected": [
+      "business_profile_daily_incremental",
+      "business_profile_backfill",
+      "business_profile_backfill_control",
+      "business_profile_semantic_repair",
+      "company_profile_shadow_sync"
+    ],
+    "stage5_connected": true
+  },
+  "control": {
+    "schema_version": "company_profile_task_control.v1",
+    "state": "idle",
+    "run_id": "company_profile_common_core-f37f9fd3be9a",
+    "action": "run",
+    "started_at": "2026-12-03T01:14:43.915309+08:00",
+    "updated_at": "2026-12-03T01:14:45.814231+08:00",
+    "finished_at": "2026-12-03T01:14:45.814231+08:00",
+    "stop_requested": false,
+    "reason": null,
+    "parameters": {
+      "knowledge_cutoff": "2026-11-25",
+      "instrument_ids": [
+        "000750.SZ"
+      ],
+      "max_items": 1,
+      "token_budget": 1000000,
+      "max_elapsed_seconds": 5969.413762373035
+    },
+    "latest_result": {
+      "action": "run",
+      "state": "idle",
+      "task": {
+        "task_name": "company_profile_common_core",
+        "actions": [
+          "preview",
+          "run",
+          "status",
+          "pause",
+          "resume",
+          "query",
+          "export",
+          "enrich",
+          "first_read",
+          "review_batch"
+        ],
+        "parameters": {
+          "action": [
+            "preview",
+            "run",
+            "status",
+            "pause",
+            "resume",
+            "query",
+            "export",
+            "enrich",
+            "first_read",
+            "review_batch"
+          ],
+          "knowledge_cutoff": null,
+          "instrument_ids": [],
+          "max_items": 2,
+          "token_budget": 50000,
+          "max_elapsed_seconds": 300.0,
+          "reason": "operator_request",
+          "output_directory": null,
+          "enrichment_plan": null,
+          "review_plans": null
+        },
+        "storage_namespace": "company_profile_common_core.v1",
+        "writer": "company_profile_research_writer.v1",
+        "production_authorization": "not_authorized",
+        "legacy_task_names_not_connected": [
+          "business_profile_daily_incremental",
+          "business_profile_backfill",
+          "business_profile_backfill_control",
+          "business_profile_semantic_repair",
+          "company_profile_shadow_sync"
+        ],
+        "stage5_connected": true
+      },
+      "control": {
+        "schema_version": "company_profile_task_control.v1",
+        "state": "running",
+        "run_id": "company_profile_common_core-f37f9fd3be9a",
+        "action": "run",
+        "started_at": "2026-12-03T01:14:43.915309+08:00",
+        "updated_at": "2026-12-03T01:14:43.915309+08:00",
+        "finished_at": null,
+        "stop_requested": false,
+        "reason": null,
+        "parameters": {
+          "knowledge_cutoff": "2026-11-25",
+          "instrument_ids": [
+            "000750.SZ"
+          ],
+          "max_items": 1,
+          "token_budget": 1000000,
+          "max_elapsed_seconds": 5969.413762373035
+        },
+        "latest_result": null
+      },
+      "queue": {
+        "as_of": "2026-12-03T01:14:44.981607+08:00",
+        "total": 0,
+        "running": 0,
+        "claimable": 0,
+        "terminal": 0,
+        "completed": 0,
+        "machine_rework": 0,
+        "finalized": 0,
+        "groups": []
+      },
+      "production_authorization": "not_authorized",
+      "storage_namespace": "company_profile_common_core.v1",
+      "writer": "company_profile_research_writer.v1",
+      "knowledge_cutoff": "2026-11-25",
+      "enqueue": {
+        "eligible": 0,
+        "inserted": 0,
+        "reused": 0,
+        "reset": 0,
+        "checkpoint_rotated": 0,
+        "checkpoint_deleted": 0,
+        "checkpoint_delete_failures": [],
+        "superseded": 0,
+        "identity_superseded": 0,
+        "work_ids": []
+      },
+      "drain": {}
+    }
+  },
+  "queue": {
+    "as_of": "2026-12-03T01:14:44.981607+08:00",
+    "total": 0,
+    "running": 0,
+    "claimable": 0,
+    "terminal": 0,
+    "completed": 0,
+    "machine_rework": 0,
+    "finalized": 0,
+    "groups": []
+  },
+  "production_authorization": "not_authorized",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "knowledge_cutoff": "2026-11-25",
+  "enqueue": {
+    "eligible": 0,
+    "inserted": 0,
+    "reused": 0,
+    "reset": 0,
+    "checkpoint_rotated": 0,
+    "checkpoint_deleted": 0,
+    "checkpoint_delete_failures": [],
+    "superseded": 0,
+    "identity_superseded": 0,
+    "work_ids": []
+  },
+  "drain": {},
+  "execution_plan": {
+    "run_id": "6go-20261203-G-explicit-once",
+    "plan_sha256": "8e8ba87736a54fbd88337740e9f7e6db07eb17b674bc0152baa89f5de590c67e",
+    "budget_path": "/home/python/Quote/data/QuoteBak/b3-6go-offline-tw2tWetW/work/G000750-explicit/checkpoint/executions/6go-20261203-G-explicit-once/budget.json",
+    "production_authorization": "not_authorized",
+    "processing_policy": {
+      "section_guide_version": "company_profile_section_guide.2026-12-03.core-source-pairing.v9",
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "workpaper_review_policy": "company_profile_workpaper_review.v18.stage-bound"
+    }
+  }
+}

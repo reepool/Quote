@@ -1,0 +1,85 @@
+{
+  "action": "preview",
+  "state": "idle",
+  "task": {
+    "task_name": "company_profile_common_core",
+    "actions": [
+      "preview",
+      "run",
+      "status",
+      "pause",
+      "resume",
+      "query",
+      "export",
+      "enrich",
+      "first_read",
+      "review_batch"
+    ],
+    "parameters": {
+      "action": [
+        "preview",
+        "run",
+        "status",
+        "pause",
+        "resume",
+        "query",
+        "export",
+        "enrich",
+        "first_read",
+        "review_batch"
+      ],
+      "knowledge_cutoff": null,
+      "instrument_ids": [],
+      "max_items": 2,
+      "token_budget": 50000,
+      "max_elapsed_seconds": 300.0,
+      "reason": "operator_request",
+      "output_directory": null,
+      "enrichment_plan": null,
+      "review_plans": null
+    },
+    "storage_namespace": "company_profile_common_core.v1",
+    "writer": "company_profile_research_writer.v1",
+    "production_authorization": "not_authorized",
+    "legacy_task_names_not_connected": [
+      "business_profile_daily_incremental",
+      "business_profile_backfill",
+      "business_profile_backfill_control",
+      "business_profile_semantic_repair",
+      "company_profile_shadow_sync"
+    ],
+    "stage5_connected": true
+  },
+  "control": {
+    "schema_version": "company_profile_task_control.v1",
+    "state": "idle",
+    "run_id": null,
+    "action": null,
+    "stop_requested": false,
+    "reason": null,
+    "latest_result": null
+  },
+  "queue": {
+    "as_of": "2026-12-03T01:21:16.242936+08:00",
+    "total": 0,
+    "running": 0,
+    "claimable": 0,
+    "terminal": 0,
+    "completed": 0,
+    "machine_rework": 0,
+    "finalized": 0,
+    "groups": []
+  },
+  "production_authorization": "not_authorized",
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "eligible": 1,
+  "instrument_ids": [
+    "000750.SZ"
+  ],
+  "frontier_ids": [
+    "bp-frontier-6547a30b722aee355c856aeb"
+  ],
+  "knowledge_cutoff": "2026-11-25",
+  "inserted": 0
+}

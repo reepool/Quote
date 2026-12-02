@@ -35,13 +35,14 @@ from .workpaper_llm import workpaper_processing_identity
 def supported_task_section_guides() -> tuple[str, ...]:
     """Only guides implemented by the workpaper owner may be selected."""
     from .workpaper_llm import (
+        CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION,
         EARNING_CONSIDERATION_SECTION_GUIDE_VERSION,
         EARNING_FIRST_SECTION_GUIDE_VERSION,
         EVIDENCE_REVIEW_SECTION_GUIDE_VERSION,
     )
 
     return (EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_SECTION_GUIDE_VERSION,
-        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION)
+        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION)
 
 
 class _PlanModel(BaseModel):
@@ -74,11 +75,15 @@ class _RouteSnapshot(_PlanModel):
     members: tuple[_RouteMember, ...] = Field(min_length=1)
 
 
-def logical_route_snapshot(config: Any, name: str) -> dict[str, Any]:
+def logical_route_snapshot(
+    config: Any, name: str, *, member_timeout_envelope: bool = False,
+) -> dict[str, Any]:
     """Capture a route's permission set before authorizing a v2 task plan.
 
     The gateway route fingerprint intentionally omits transport/resource timing.
     Bind that configuration too, without persisting credentials or dispatching.
+    Explicit member envelopes retain the longest configured logical window;
+    the default keeps historical snapshots and plan hashes unchanged.
     """
     route = config.route_for_profile(name)
     description = config.describe_logical_profile(name)
@@ -93,13 +98,15 @@ def logical_route_snapshot(config: Any, name: str) -> dict[str, Any]:
     return {"name": name, "pool": route.pool,
         "route_fingerprint": config.route_fingerprint(name),
         "config_fingerprint": hashlib.sha256(json.dumps(contract, sort_keys=True).encode()).hexdigest(),
-        "logical_seconds": min(p.timeout_seconds for p in profiles),
+        "logical_seconds": (max if member_timeout_envelope else min)(p.timeout_seconds for p in profiles),
         "members": [{"name": p.name, "resource": config.resource_for_profile(p).name,
             "model": p.model, "host": urlsplit(p.base_url).hostname} for p in profiles]}
 
 
 def _validate_route_snapshot(config: Any, spec: _RouteSnapshot) -> None:
-    if logical_route_snapshot(config, spec.name) != spec.model_dump(mode="json"):
+    frozen = spec.model_dump(mode="json")
+    if (logical_route_snapshot(config, spec.name) != frozen
+        and logical_route_snapshot(config, spec.name, member_timeout_envelope=True) != frozen):
         raise ValueError("task route configuration or permitted members changed since plan freeze")
 
 
@@ -132,7 +139,7 @@ class CompanyProfileTaskPlan(_PlanModel):
     run_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$")
     authorization_status: Literal["planned", "authorized"] = "planned"
     approval_reference: str = ""
-    action: Literal["first_read", "review_batch", "enrich"]
+    action: Literal["first_read", "review_batch", "enrich", "run"]
     instrument_ids: tuple[str, ...] = Field(min_length=1, max_length=100)
     document_versions: dict[str, str]
     knowledge_cutoff: date
@@ -167,6 +174,8 @@ class CompanyProfileTaskPlan(_PlanModel):
         if self.authorization_status == "authorized" and not self.approval_reference.strip():
             raise ValueError("authorized task plan requires its approval reference")
         routed = self.schema_version == "company_profile_task_plan.v2"
+        if self.action == "run" and not routed:
+            raise ValueError("inline run requires an explicit v2 task plan")
         if self.section_guide_version is not None:
             if not routed:
                 raise ValueError("section_guide_version requires an explicit v2 task plan")
@@ -229,7 +238,7 @@ def task_section_guide_version(plan: CompanyProfileTaskPlan, output_root: Path) 
             guide = _record_processing_identity(record).get("section_guide_version") if record is not None else None
             if selected is None and guide not in supported_task_section_guides()[1:]:
                 # Historical authors (v4/v5/absent) retain the old v2 review
-                # behavior. New v7/v8 sources must keep their saved contract.
+                # behavior. New v7/v8/v9 sources must keep their saved contract.
                 versions.add(EARNING_FIRST_SECTION_GUIDE_VERSION)
                 continue
             if (record is None or record.report.model_dump(mode="json") != saved_plan["report"]
@@ -349,6 +358,11 @@ class _TaskReceiptTransport:
         finally:
             receipt["elapsed_seconds"] = time.monotonic() - started
             _save_result(path, receipt)
+
+    async def release_client(self):
+        release = getattr(self.delegate, "release_client", None)
+        if release is not None:
+            await release()
 
     async def close(self):
         await self.delegate.close()
@@ -501,6 +515,8 @@ async def execute_configured_task(
             identity.update(section_guide_version=guide_version,
                 preprocessing_version=NESTED_NUMBERING_PREPROCESSING_VERSION)
             identity["task_route_snapshots"] = [spec.model_dump(mode="json") for spec in provider.route_specs]
+            if normalized == "run":
+                identity["workpaper_explicit_run"] = True
         result = await execute_published_task(action=normalized, provider=provider,
             processing_identity=identity, execution_budget=budget, token_budget=plan.budget.tokens,
             max_items=len(plan.instrument_ids), max_elapsed_seconds=budget.remaining_time(),

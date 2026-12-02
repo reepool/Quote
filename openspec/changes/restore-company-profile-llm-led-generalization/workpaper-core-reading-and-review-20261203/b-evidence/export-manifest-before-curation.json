@@ -1,0 +1,36 @@
+{
+  "schema_version": "company_profile_common_core_export.v1",
+  "production_authorization": "not_authorized",
+  "scale_quality_claim_allowed": false,
+  "storage_namespace": "company_profile_common_core.v1",
+  "writer": "company_profile_research_writer.v1",
+  "profile_state": "found",
+  "delivered": 2,
+  "restricted_delivered": 0,
+  "profiles": [
+    {
+      "instrument_id": "601688.SH",
+      "report_period": "2025-12-31",
+      "file": "601688.SH_2025-12-31.json"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "report_period": "2025-12-31",
+      "file": "000750.SZ_2025-12-31.json"
+    }
+  ],
+  "restricted_views": [],
+  "files": [
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/reading-export/601688.SH_2025-12-31.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/reading-export/601688.SH_2025-12-31.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/reading-export/000750.SZ_2025-12-31.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/reading-export/000750.SZ_2025-12-31.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/reading-export/research_profiles.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/reading-export/annual_profiles.json",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/reading-export/annual_profiles.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/reading-export/profiles.csv",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/reading-export/profiles.md",
+    "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/reading-export/export_manifest.json"
+  ],
+  "legacy_export_used": false
+}
