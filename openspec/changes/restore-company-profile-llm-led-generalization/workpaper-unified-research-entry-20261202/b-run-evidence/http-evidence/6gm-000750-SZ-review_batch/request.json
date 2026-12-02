@@ -1,0 +1,7 @@
+{
+  "request_id": "6gm-000750-SZ-review_batch",
+  "action": "review_batch",
+  "instrument_ids": [
+    "000750.SZ"
+  ]
+}

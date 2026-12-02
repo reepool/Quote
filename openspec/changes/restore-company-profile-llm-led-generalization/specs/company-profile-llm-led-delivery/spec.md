@@ -2,6 +2,22 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Ordinary research plans carry an explicit processing policy
+New explicitly configured research tasks MUST be able to select a supported processing policy through the same task-plan owner for CLI and HTTP. The effective policy MUST survive selection, extraction, saved-plan source review, repair/final verification, persistence and fresh reads, and be visible with actual model attribution. Unsupported selections MUST fail before model sends. Omitted and historical concrete/routed plans MUST retain their original serialized identity and behavior; adding a selector MUST NOT replace installed windows, reset budgets or activate production.
+
+#### Scenario: An HTTP task uses a selected current reading policy
+- **WHEN** an authorized finite HTTP policy template explicitly selects a supported reading policy
+- **THEN** ordinary task submission and saved source-review continuation use that selected policy through the original configured-task service, with nonempty results and query/export/fresh agreement
+- **AND** old templates without the selector retain their old hashes and prompts
+
+### Requirement: Source review distinguishes bound support and acquisition limitations
+An explicitly versioned source-reading policy MUST ask the model to use necessary report-local actor definitions, check every material authored clause against its bound evidence, and distinguish evidence present elsewhere in the supplied packet from evidence actually supporting that assertion. Scope and acquisition limitations MUST not assert absence of information already supported in the supplied source. Corrections MUST use the existing bounded review/repair owners, preserve independently valid content and require a changed fact's own final verification. The program MUST NOT infer subjects, append evidence by keyword, manufacture facts in limitations, or use missing optional detail as a whole-company rejection.
+
+#### Scenario: The packet contains the continuation but the fact does not cite it
+- **WHEN** a fact's material clause is supported only on a supplied continuation page omitted from its evidence IDs
+- **THEN** the new policy requests an explicit source-bound repair or limits that clause instead of treating packet-wide presence as complete bound support
+- **AND** original and corrected references, actual model decisions and any remaining gap stay distinguishable
+
 ### Requirement: Logical routes preserve the shared extraction and source-review pools
 A new explicitly versioned company-profile task mode MUST submit section selection, extraction and repair generation through logical route semantic_extraction, and original-source review and repair final verification through logical route workpaper_review. It MUST preserve the common gateway pools, membership, physical resource controls and bounded retry/failover behavior instead of rebuilding provider dispatch or clearing routing. Historical concrete-profile task plans MUST retain their frozen behavior. New route plans MUST bind permitted concrete members/resources and configuration fingerprints while recording the actual successful member, model, source and requested reasoning settings; a review-pool name or weight MUST NOT certify that Grok or a different model performed the review.
 

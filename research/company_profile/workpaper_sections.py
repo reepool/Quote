@@ -140,6 +140,7 @@ def index_sections(
     pages: Sequence[Mapping], *, legacy_numbered_only: bool = False,
     exclude_footer_labels: bool = True,
     nested_parenthetical_items: bool = False,
+    include_report_definitions: bool = False,
 ) -> tuple[IndexedSection, ...]:
     """Index real headings; directory entries locate structure, not answers."""
     by_page = _source_pages(pages)
@@ -167,6 +168,8 @@ def index_sections(
                 stripped = inline.group(1).strip()
             match = _HEADING.match(stripped)
             plain = not legacy_numbered_only and bool(_PLAIN_HEADING.fullmatch(stripped))
+            if include_report_definitions and re.fullmatch(r"释\s*义", stripped):
+                plain = True  # Navigation only; the model interprets the original definitions.
             if plain and line_number >= len(lines) - 2 and footer_counts.get(stripped, 0) >= 3:
                 plain = False  # Repeated report/page footer, not a new boundary.
             if plain and exclude_footer_labels and not any(t.strip() for t in lines[line_number + 1:]):

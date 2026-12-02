@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "host": "api.deepseek.com",
+      "port": 443,
+      "dns_addresses": 1,
+      "tls": "TLSv1.3"
+    },
+    {
+      "host": "open.bigmodel.cn",
+      "port": 443,
+      "dns_addresses": 2,
+      "tls": "TLSv1.3"
+    },
+    {
+      "host": "scorpio.reepool.com",
+      "port": 443,
+      "dns_addresses": 1,
+      "tls": "TLSv1.3"
+    }
+  ],
+  "supplier_sends": 0,
+  "integrity_sha256": "0caa9ebd35fdd1382fc5c6ba4f4c9f84e0dcc389d3fa89773aae655884262740",
+  "checked_at": 1796198562.4930508
+}

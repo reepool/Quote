@@ -1,0 +1,21 @@
+{
+  "task": "6.GM",
+  "type": "offline_application_verification_not_model_quality_score",
+  "command": "source scripts/quote_dev_env.sh; /home/python/miniconda3/envs/Quote/bin/python -m pytest tests/unit/test_research/test_company_profile_6gm_processing_policy.py tests/unit/test_research/test_company_profile_6gm_source_review.py -q --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6gm-a-lUOCB04u/resume-tests -o cache_dir=/home/python/Quote/data/QuoteBak/company-profile-6gm-a-lUOCB04u/cache",
+  "passed": 37,
+  "warnings": 7,
+  "seconds": 314.83,
+  "proven_paths": [
+    "Original CLI and HTTP explicit v7/v8 plans, nonempty source/repair/own-final and query/export/fresh delivery",
+    "Omitted v1/v2 serialized identity and old-author review compatibility",
+    "Unknown selection and stale saved source reject before model sends; failed HTTP status/result remain readable",
+    "Real saved GL payloads confirm missing actor definitions, unbound continuation and omitted author limitations",
+    "New report-local definition navigation and review-seed index remain consistent",
+    "Exact author-note suspension adds no fact and does not copy prior independent/model review answers",
+    "Own final must cover candidate evidence; known additional context allowed and one deficient candidate does not reject independent valid siblings"
+  ],
+  "preparation_checks": "Packager __main__/__mp_main__ path initially mistaken for shared application import; corrected only exact trusted packager entry. All application modules still strictly checked against private snapshot. Both failures occurred before server or business submissions.",
+  "live_business_calls_in_these_tests": 0,
+  "old_6GL_results_changed": false,
+  "new_20_100_or_production_claim": false
+}

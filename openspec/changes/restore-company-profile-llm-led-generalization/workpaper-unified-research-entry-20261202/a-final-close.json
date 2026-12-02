@@ -1,0 +1,45 @@
+{
+  "task": "6.GM",
+  "state": "business_closed_canonical_evidence_verified_and_B_roots_removed",
+  "canonical_files": 93,
+  "supplemental_file_hashes": {
+    "b-policy.json": "4a63dc0d6ffdcc0e1ea2555cbb5489d78d082df3c64f802b3cd6bac77d76552f",
+    "b-integrity.json": "0caa9ebd35fdd1382fc5c6ba4f4c9f84e0dcc389d3fa89773aae655884262740",
+    "b-sources.json": "ab0b008aa07e5fe5ed00e95de9296aa7c9999072ce0dfcf50028006c10f87614",
+    "b-assets.json": "bd98a7430e7a0b4e9e6ff6edfda3c82bc3f5c5ab2baec934af3de33c66678790",
+    "b-provenance.json": "157147401b6a385eb575f56e60852a581027ebd6e7f7aaff45d48e60896b5192",
+    "b-input-check.json": "2d69e56d915063b5e437930560a80008a1adcd3a936764f7904e0fdeb3ba4492",
+    "b-network-preflight.json": "a768457d095dcc52d4ad58db399aa644dd525e924c14a040f8c41adcfcb8bdb1",
+    "b-owner-freeze.json": "4eaee578dfd99e5bfdf9c5d940e29adadd074bc767d123fa19a5dd5c12a7cb72"
+  },
+  "removed_roots": [
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gm-b3-yudp_tfy",
+      "files": 459,
+      "logical_bytes": 31793463
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gm-b1-4E90K9CT",
+      "files": 1,
+      "logical_bytes": 17669
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/b2-6gm-source-review-ixTvL5",
+      "files": 15,
+      "logical_bytes": 116043
+    }
+  ],
+  "removed_logical_bytes": 31927175,
+  "server_workers_joined": true,
+  "no_active_handles_found": true,
+  "credentials_and_temporary_DB_copies_removed": true,
+  "main_protection_reference": "a-protection-result.json",
+  "A_baseline_root_retained_until_isolated_staging": false,
+  "deleted_data_recovery": "Disposable copies reconstructible from original PDFs/cache, Git base plus owned increments and retained canonical evidence; original failures/ledgers preserved.",
+  "A_own_root_removed": {
+    "path": "/home/python/Quote/data/QuoteBak/company-profile-6gm-a-lUOCB04u",
+    "files": 252,
+    "logical_bytes": 17156249,
+    "basis": "No active handles; staged own document deltas isolated and verified before cleanup."
+  }
+}

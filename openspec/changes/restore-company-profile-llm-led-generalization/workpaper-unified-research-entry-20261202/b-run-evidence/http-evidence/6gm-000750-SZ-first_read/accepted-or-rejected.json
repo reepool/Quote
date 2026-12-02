@@ -1,0 +1,14 @@
+{
+  "http_status": 202,
+  "body": {
+    "schema_version": "company_profile_http_task.v1",
+    "task_id": "profile-http-9ec602e005480264e7667c0570ff0bbe",
+    "request_id": "6gm-000750-SZ-first_read",
+    "action": "first_read",
+    "state": "queued",
+    "status_url": "/api/v1/research/company/annual-profile-tasks/profile-http-9ec602e005480264e7667c0570ff0bbe",
+    "result_url": "/api/v1/research/company/annual-profile-tasks/profile-http-9ec602e005480264e7667c0570ff0bbe/result",
+    "research_only": true,
+    "production_authorization": "not_authorized"
+  }
+}

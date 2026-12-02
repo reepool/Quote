@@ -1,5 +1,11 @@
 ## Context
 
+### 6.GM explicit policy in the ordinary research entry
+
+Delivered: a version selector in the original plan owner, saved-review binding, readable failed task status/result and actual version/model metadata. Five original owners implement explicit v8 report-local definitions, bound-clause support and exact author-note suspension without extra stages. Thirty-seven direct cases and six real ordinary HTTP tasks prove the path; five completed and the movie source-review channel failed within recovery limits. Three profiles remain queryable, two reviewed and one pending; scoped source findings and earning-role omissions persist. Existing99/555 and installed main-service policy are unchanged; no formal cohort or production claim follows. The isolated service is closed and temporary copies are cleaned after canonical evidence verification.
+
+Carry an explicitly supported processing policy through the same configured-task owner used by CLI and HTTP, including saved review continuation and persisted actual generation/review identity. Keep omitted and historical plans byte-compatible. Inspect GL's actual payloads before changing necessary report-local actor context, bound-clause support and scope/gap review; the model retains semantic judgment and every repair needs its own final check. Validate one bounded three-report observation through normal loopback HTTP routes in a private snapshot, without overriding phases or writing the current99/555 root. Six phase tasks have separate bounded ledgers with aggregate limits and no extra successor; policy/quality/runtime evidence and cleanup remain in one card.
+
 ### 6.GL isolated dual-pool real effect
 
 Outcome: six first attempts and the single bounded successor terminated. The source-guidance v7, explicit v2 logical-recovery allocation and narrow ordinal-spelling preservation stay in the original owners; legacy defaults and hard source checks remain unchanged. Real routing/failover and partial business improvements were observed, while income-role omissions, scope/citation misses and one request-exhausted chain remain. Keep first/automatic/guarded layers and the two snapshots separate; no formal cohort or production follows this failed quality assessment. Existing99/555 remain unwritten. See the same-card result and original seals.

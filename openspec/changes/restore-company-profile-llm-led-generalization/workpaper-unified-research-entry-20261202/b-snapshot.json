@@ -1,0 +1,26 @@
+{
+  "task": "6.GM",
+  "state": "initial_snapshot_waiting_for_owner_hashes",
+  "authorized": false,
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6gm-b3-yudp_tfy",
+  "snapshot": "/home/python/Quote/data/QuoteBak/company-profile-6gm-b3-yudp_tfy/snapshot",
+  "base_HEAD_supplied": "9d14cd38",
+  "git_operations": 0,
+  "copied_files": 329,
+  "snapshot_bytes": 12366082,
+  "prior_GL_B_roots_absent": [
+    "/home/python/Quote/data/QuoteBak/company-profile-6gl-b-sz_3hz4l",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gl-r1-b-w2uk4pf_"
+  ],
+  "prior_GL_A_roots_present": [],
+  "A_confirmed_old_A_root_deleted": true,
+  "deleted_bytes_this_task": 0,
+  "source_manifest_sha256": "e1e1b74a7bc5abc79fba6df064df6bd6fc77d785e3dc9be08758ea4d469d9e84",
+  "source_freeze_sha256": "dd48e77ef43f797d60bb56a5a814dd0d9e76517cabc0c1af232b578916e6e60c",
+  "supplier_sends": 0,
+  "network_probes": 0,
+  "services_started": 0,
+  "source_PDF_cache_old_answers_or_DB_copied": false,
+  "initialdirty_and_parallelfutures": "preserved; snapshot bytes only, no Git or source edits",
+  "secrets": "local snapshot/.env only; root0700/env0400; never archive raw environment/config"
+}

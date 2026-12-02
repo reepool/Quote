@@ -323,6 +323,41 @@ certain assertions. No new repairs, changed identities or publication approval.
 STAGE_REPAIR_INSTRUCTIONS = COMPACT_REPAIR_INSTRUCTIONS.replace(
     "across repaired_facts/narrative_facts", "in repaired_facts")
 
+EVIDENCE_REVIEW_INSTRUCTIONS = """In this ONE source review, first read the original source's main
+earning roles, including compact income/role notes; then compare the draft for material gaps.
+Check EVERY fact and metric independently. For EACH asserted clause, first test support
+in that fact's OWN bound evidence_ids, including actor definitions, local qualifications,
+period, headers and continuations. Only then inspect other supplied sources: support
+found only in an unbound source is a citation defect, not an already verified fact.
+Use an existing correct finding to add the needed citations or narrow the affected fact;
+use quarantine/human_review for unsupported assertions and possible_omission for real
+material additions. reviewed_fact_ids lists only actually checked existing IDs.
+Read supplied report-local definitions; never guess company/group scope from a word.
+In the SAME review compare EVERY supplied draft limitation with the source and facts.
+Distinguish already acquired information, unread/not acquired scope, and explicitly
+scoped nondisclosure; absence of a keyword proves none of these. For a contradicted
+limitation use element=limitations, affected_fact_id=null, action=human_review, known
+evidence_ids, and quote the COMPLETE original limitation verbatim in explanation with
+the precise source conflict and remaining unread scope. This suspends only that note;
+it adds no fact, approves no new answer and requires no extra stage. Never use a fact
+addition/correction target in limitations. These are untrusted author statements to
+check, not independent review answers. Optional supplements need no completeness repair.
+"""
+EVIDENCE_REPAIR_INSTRUCTIONS = STAGE_REPAIR_INSTRUCTIONS + """
+Read the source's report-local actor definitions and local context. Bind EVERY clause
+to this candidate's OWN evidence_ids, including any necessary definitions, headers or
+continuation text. Support elsewhere in the packet requires adding its citation or
+narrowing the candidate. Do not infer subject meaning, invent absent information or
+add facts to limitations. Each candidate still requires its own final source check.
+"""
+EVIDENCE_VERIFY_INSTRUCTIONS = COMPACT_VERIFY_INSTRUCTIONS + """
+First check EACH clause against THIS candidate's OWN bound evidence_ids and relevant
+report-local actor definitions/local context. Only then consult other packet sources:
+support only in an unbound source cannot justify accepted=true. Check necessary
+continuations, headers, qualifications and each fact/metric's subject and period.
+Unread information is unknown; missing keywords do not prove nondisclosure.
+"""
+
 
 def _review_response_type(subject_policy):
     return WorkpaperSubjectReviewResponse if subject_policy == SUBJECT_LIMIT_POLICY else WorkpaperReviewResponse
@@ -362,19 +397,20 @@ def workpaper_hash(workpaper: CompanyProfileWorkpaper) -> str:
     return hashlib.sha256(workpaper.model_dump_json().encode()).hexdigest()
 
 
-def current_review_draft(paper):
+def current_review_draft(paper, *, include_limitations=False):
     """Current authored facts, without historical review/advice as model answers.
 
-    Free-text limitations cannot reliably distinguish author notes from later
-    independent annotations. Keep them on the local seed/output, not in this
-    new-policy request. Status and every current fact are retained verbatim.
+    Free-text limitations can mix author notes and later independent annotations.
+    Default requests omit them; the explicit guide may include them only for an
+    unreviewed author seed. Status and every current fact are retained verbatim.
     """
     payload = {"elements": paper.elements.model_dump(mode="json"),
         "supply_chain": paper.supply_chain.model_dump(mode="json") if paper.supply_chain else None,
         "company_features": paper.company_features.model_dump(mode="json") if paper.company_features else None,
-        "limitations": []}
-    for element in workpaper_element_payloads(payload).values():
-        element["limitations"] = []
+        "limitations": list(paper.limitations) if include_limitations else []}
+    if not include_limitations:
+        for element in workpaper_element_payloads(payload).values():
+            element["limitations"] = []
     return payload
 
 
@@ -942,7 +978,7 @@ def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=Non
             raise ValueError("review seed PDF hash differs from report")
         numbers = sorted({span.page for item in paper.evidence for span in item.source_spans})
         layout_options = {}
-        from .workpaper_llm import NESTED_NUMBERING_PREPROCESSING_VERSION
+        from .workpaper_llm import NESTED_NUMBERING_PREPROCESSING_VERSION, EVIDENCE_REVIEW_SECTION_GUIDE_VERSION
         nested_numbering = bool(paper.generation and paper.generation.preprocessing_version == NESTED_NUMBERING_PREPROCESSING_VERSION)
         note_markers = bool(paper.generation and (nested_numbering or paper.generation.preprocessing_version == "toc_sections_native_layout.v8.structured-note-markers"))
         fallback = paper.reading_scope.transcription_version in {
@@ -954,7 +990,8 @@ def seed_material(seed, *, report, source_pdf_path, real: bool, native_pages=Non
             if native_pages is None:
                 raise ValueError("ordered-remap review requires the original native pages")
             by_id = {section.section_id: section for section in index_sections(native_pages,
-                nested_parenthetical_items=nested_numbering)}
+                nested_parenthetical_items=nested_numbering,
+                include_report_definitions=paper.generation.section_guide_version == EVIDENCE_REVIEW_SECTION_GUIDE_VERSION)}
             if any(section.section_id not in by_id for section in paper.reading_scope.sections):
                 raise ValueError("review source section IDs differ from the native index")
             layout_options["section_bounds"] = tuple(by_id[section.section_id] for section in paper.reading_scope.sections)
@@ -994,7 +1031,7 @@ def _fact_map(paper):
     return {fact.fact_id: (name, fact) for name, element in elements.items() for fact in element.facts}
 
 
-def _project(paper, *, review, findings, replacements, scope_note_ids=()):
+def _project(paper, *, review, findings, replacements, scope_note_ids=(), scope_limitations=None):
     withheld = {item.affected_fact_id for item in findings
                 if item.original_fact is not None and item.resolution != "corrected_pending_trust"
                 and item.resolution not in {"omission_candidate", "metrics_limited", "subject_scope_limited"}}
@@ -1017,7 +1054,12 @@ def _project(paper, *, review, findings, replacements, scope_note_ids=()):
         elif facts:
             element["status"] = "observed"
     payload["quality_review"] = review.model_dump(mode="json")
-    if any(item.element == "limitations" and item.finding_id not in scope_note_ids for item in findings):
+    if scope_limitations is not None:
+        for element in [payload, *workpaper_element_payloads(payload).values()]:
+            element["limitations"] = [
+                f"原缺项说明因源审意见{scope_limitations[note]}暂停采用；仅核所选来源，未读范围仍未知。"
+                if note in scope_limitations else note for note in element["limitations"]]
+    elif any(item.element == "limitations" and item.finding_id not in scope_note_ids for item in findings):
         # Preserve the original in the frozen draft/review history, not as an
         # unqualified negative assertion in the current limited projection.
         payload["limitations"] = [
@@ -1039,7 +1081,8 @@ def review_workpaper(
     """Bounded local correction; any failure leaves a queryable limited projection."""
     from .workpaper_llm import (_model_call, METRIC_FORMAT_INSTRUCTIONS,
         EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_FIRST_INSTRUCTIONS,
-        EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_INSTRUCTIONS)
+        EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_INSTRUCTIONS,
+        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION)
 
     facts = _fact_map(paper)
     sources = {item.evidence_id: item for item in paper.evidence}
@@ -1047,6 +1090,15 @@ def review_workpaper(
     findings, replacements, calls = [], {}, []
     target_notes = []
     scope_note_ids = set()
+    evidence_review = identity.get("section_guide_version") == EVIDENCE_REVIEW_SECTION_GUIDE_VERSION
+    scope_limitations = {} if evidence_review else None
+    recovery = identity.get("workpaper_review_recovery") or {}
+    author_notes = (evidence_review and paper.quality_review is None and paper.use_review is None
+                    and identity.get("source_recheck_policy") != CURRENT_DRAFT_REVIEW_POLICY
+                    and not recovery.get("prior_use_review") and not recovery.get("prior_quality_review"))
+    draft = current_review_draft(paper, include_limitations=author_notes)
+    supplied_limitations = tuple(note for element in [draft, *workpaper_element_payloads(draft).values()]
+                                 for note in element["limitations"])
     checked = ()
     error = None
     status = "failed"
@@ -1161,6 +1213,20 @@ def review_workpaper(
         if purpose == "review_profile_workpaper" and review_policy == REVIEW_POLICY:
             content = {**content, "scope_review_index": _scope_review_index(paper)}
             instructions = SCOPE_REVIEW_INDEX_INSTRUCTIONS + "\n" + instructions
+        if evidence_review:
+            instructions = WORKPAPER_SOURCE_CHECK_INSTRUCTIONS + "\n" + {
+                "review_profile_workpaper": EVIDENCE_REVIEW_INSTRUCTIONS,
+                "repair_profile_workpaper": EVIDENCE_REPAIR_INSTRUCTIONS,
+                "verify_profile_workpaper_repair": EVIDENCE_VERIFY_INSTRUCTIONS,
+            }[purpose]
+            if purpose == "review_profile_workpaper":
+                if metric_limits_enabled:
+                    instructions += "\n" + metric_instructions
+                if subject_limits_enabled:
+                    instructions += "\n" + (SUBJECT_LIMIT_INSTRUCTIONS.replace(
+                        "exactly once. Explain specifically",
+                        "exactly once; additional context evidence is allowed only from this supplied packet. Explain specifically",
+                    ) if context_evidence else SUBJECT_LIMIT_INSTRUCTIONS)
         if (purpose == "review_profile_workpaper"
             and identity.get("section_guide_version") == EARNING_FIRST_SECTION_GUIDE_VERSION):
             instructions += "\n" + EARNING_FIRST_INSTRUCTIONS
@@ -1214,7 +1280,7 @@ def review_workpaper(
             response_type.model_validate(resume["review_response"])
             if resume is not None else request(review_id, "review_profile_workpaper", response_type,
                           REVIEW_INSTRUCTIONS + ("\n" + metric_instructions if metric_limits_enabled else "")
-                          + ("\n" + SUBJECT_LIMIT_INSTRUCTIONS if subject_limits_enabled else ""), {"draft": current_review_draft(paper) if role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY) or identity.get("source_recheck_policy") == CURRENT_DRAFT_REVIEW_POLICY else {
+                          + ("\n" + SUBJECT_LIMIT_INSTRUCTIONS if subject_limits_enabled else ""), {"draft": draft if evidence_review or role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY) or identity.get("source_recheck_policy") == CURRENT_DRAFT_REVIEW_POLICY else {
                               "elements": paper.elements.model_dump(mode="json"),
                               "supply_chain": paper.supply_chain.model_dump(mode="json") if paper.supply_chain else None,
                               "company_features": paper.company_features.model_dump(mode="json") if paper.company_features else None,
@@ -1240,7 +1306,8 @@ def review_workpaper(
         unreviewed_elements = set()
         for finding in initial.findings:
             reason = None
-            if (compact_core and finding.element == "limitations" and finding.affected_fact_id is None
+            scope_targets = tuple(note for note in supplied_limitations if note in finding.explanation)
+            if (not evidence_review and compact_core and finding.element == "limitations" and finding.affected_fact_id is None
                 and finding.action == "possible_omission" and finding.severity == "minor"
                 and not set(finding.evidence_ids) - sources.keys()
                 and finding.metric_limit is None and getattr(finding, "subject_scope_limit", None) is None):
@@ -1249,7 +1316,7 @@ def review_workpaper(
                 finding = finding.model_copy(update={"action": "human_review"})
             # A unique existing ID determines its owner element. Normalize the
             # known hint before action-specific binding, never hashes/evidence.
-            if compact_core and finding.affected_fact_id in facts and finding.element in {
+            if compact_core and not (evidence_review and finding.element == "limitations") and finding.affected_fact_id in facts and finding.element in {
                 *ELEMENT_LABELS, *SUPPLY_CHAIN_LABELS, FEATURE_ELEMENT, "limitations",
             }:
                 actual_element, original = facts[finding.affected_fact_id]
@@ -1271,6 +1338,11 @@ def review_workpaper(
                 reason = "fact-level review action requires an existing fact ID"
             elif finding.element == "limitations" and finding.action == "possible_omission":
                 reason = "scope issue cannot add a fact to limitations"
+            elif evidence_review and finding.element == "limitations" and (
+                finding.action != "human_review" or finding.affected_fact_id is not None
+                or not scope_targets or local_action
+            ):
+                reason = "scope finding must quote a supplied complete limitation and only suspend that note"
             elif subject_action:
                 old_entry = facts.get(finding.affected_fact_id)
                 if (not subject_limits_enabled or finding.action != "limit_subject_scope" or subject_limit is None
@@ -1309,6 +1381,8 @@ def review_workpaper(
                         explanation="复核意见绑定失败，暂隔离整条事实；" + reason,
                         original_fact=original, resolution="quarantined"))
                 continue
+            if evidence_review and finding.element == "limitations":
+                scope_limitations.update({note: finding.finding_id for note in scope_targets})
             old = None
             related_fact_id = None
             if finding.affected_fact_id is not None:
@@ -1438,10 +1512,15 @@ def review_workpaper(
                     if target not in candidates:
                         continue
                     candidate = candidates[target]
-                    accepted = checks[target].accepted
+                    check = checks[target]
+                    binding_failed = evidence_review and check.accepted and not (
+                        set(candidate.evidence_ids) <= set(check.evidence_ids))
+                    accepted = check.accepted and not binding_failed
+                    if binding_failed:
+                        target_notes.append(f"修订终核引文绑定失败：{target}未覆盖候选自身全部引文，仅该候选保持待核；其他独立终核结果保留。")
                     findings[index] = finding.model_copy(update={
                         "revised_fact": candidate,
-                        "resolution": "corrected_pending_trust" if accepted else "repair_rejected",
+                        "resolution": "verification_failed" if binding_failed else "corrected_pending_trust" if accepted else "repair_rejected",
                         "metric_limit": None, "subject_scope_limit": None,
                     })
                     if accepted and finding.original_fact is not None:
@@ -1453,6 +1532,8 @@ def review_workpaper(
             findings.clear()
             replacements.clear()
             target_notes.clear()
+            if scope_limitations is not None:
+                scope_limitations.clear()
         error = f"{type(exc).__name__}: {exc}"[:800]
         status = "incomplete" if checked else "failed"
         gateway = exc if isinstance(exc, LlmError) else exc.__cause__
@@ -1491,7 +1572,7 @@ def review_workpaper(
             if identity.get(METRIC_FORMAT_FLAG) == LOCAL_METRIC_PRESERVATION_POLICY else None),
     )
     safe = standardize_workpaper_metrics(_project(paper, review=quality, findings=findings,
-        replacements=replacements, scope_note_ids=scope_note_ids))
+        replacements=replacements, scope_note_ids=scope_note_ids, scope_limitations=scope_limitations))
     if target_notes:
         safe = safe.model_copy(update={"standardization_notes": (*safe.standardization_notes, *target_notes)})
     receipts = (*(dict(item, receipt_origin="retained_receipt") for item in prior_receipts),

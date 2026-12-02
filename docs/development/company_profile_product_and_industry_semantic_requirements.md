@@ -7,6 +7,10 @@
 
 ## 0. 文档权威关系
 
+2026-12-02 [6.GM普通研究入口已交付](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-unified-research-entry-20261202/result.md)：新v2计划/HTTP模板显式选v6/v7/v8，旧默认保持；v8定义上下文、逐句绑定和作者缺项说明已在普通HTTP真实运行。三首读/两复核完成，电影通道失败留待核稿；跨页/行业客群等有实际核修，收益主干缺口及计算/引用限制保留。三稿151对象/230指标、原查询/导出/fresh/HTTP一致，19物理/1589434保守账/unknown费用，主99/5550写。功能/研究交付完成，未通过正式质量或切主服务策略，不启新20/100。
+
+2026-12-02 用户批准[6.GM统一研究入口与源审质量收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-unified-research-entry-card.md)：新普通CLI/HTTP任务显式选择策略，旧默认/原计划保持；主体必要上下文、逐句所绑引文和缺项矛盾先核真实请求再最小修复。固定H/G/M三份已有公开报告经隔离普通HTTP首读/复核最多6任务一次观察，0旧答案送模型，不改主99/555或启新20/100/生产。供应链/一般补充继续可缺，语义由LLM判断，程序不猜标签或自动拼引用。
+
 2026-12-02 [6.GL真实双池及唯一后继已结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/result.md)：首组六次4完整、电影待核/华泰无稿；一次v7对价指南、v2原总恢复分配与序数保真修复后，隧道PPP机制实补、华泰恢复稿、电影完成源审，国海总次数到限仍不完整。首次114/116、核心10/18及后继三完成链87/90、四股8/12分列，未达正式标准、不启新20/100。六开发稿带局部主体/引用/gap限制交付，原99/555保持0写，现六API直连200，0服务变更；评估完成不等于质量达标。
 
 2026-12-01 用户批准[6.GL双池实效收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-dual-pool-real-effect-card.md)：独占代码/配置快照，原六份已见公开报告普通v2两阶段入口，不载旧答案或定向问题；三问18参考先冻，首读/自动/研究保护分列。供应链及一般补充仍可缺，旧99/555与旧分保护，实际成员/资源如实记，仅本卡六家，不自动20/100或生产。

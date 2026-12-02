@@ -1,0 +1,40 @@
+{
+  "task": "6.GM",
+  "reviewer": "main A; interrupted audit subagents supplied no business verdicts",
+  "status": "bounded_source_audit_and_stage_decision_complete",
+  "basis": "Original same-hash PDF, its actual pypdf layout/native text, current canonical facts/metrics, source-bound model findings and successful final receipts. The model's accepted flags alone are not truth.",
+  "coverage": {
+    "latest_visible_fact_ids": 151,
+    "latest_visible_structured_metric_positions": 230,
+    "completed_model_review_chains": 2,
+    "pending_or_failed_review_chains": 1,
+    "full_evidence_quotes_checked_against_same_hash_PDF": 81,
+    "matched_evidence_quotes": 81,
+    "per_report_quotes": {"601688.SH":26,"000750.SZ":32,"600977.SH":23},
+    "scope": "Read current assertions and their numeric/source/subject/period bases; primary conditions and material risk findings below. Repeated first/final assertions, superseded shells and narrative numbers already represented in metrics are not new scored objects.",
+    "quantitative_unique_object_accuracy": "not claimed; no current whole-batch99% result. Quote matching is not a semantic accuracy score. Core failure already establishes not_passed, and partial citation/statistical-use limits remain explicit."
+  },
+  "core_conditions": {
+    "601688.SH": {"C1":"fully","C2":"fully","C3":"partial","reason":"Four main lines and fee/interest/investment/management roles are substantive; other8.75% still only an amount/category. Do not require optional product tails or rates. Ordinary research content can be used with this gap."},
+    "000750.SZ": {"C1":"fully","C2":"fully","C3":"partial","reason":"Five activity lines and research commissions retained; credit financing remains a product/service description without the interest consideration. Selected source still omits compact fee/interest notes250/251; do not replace this with an assumption or turn it into full-report nondisclosure."},
+    "600977.SH": {"C1":"fully","C2":"fully","C3":"partial","reason":"Six business areas and equipment/screening/service activities identified. Specific production/distribution consideration remains incompletely explained; the new draft did not include the old139-page delivery clause, so that old defect was not a real detection success. Model source review failed; its content cannot be promoted to complete automatic delivery."}
+  },
+  "core_totals": {"visible_content_fully":6,"visible_content_partial":3,"fixed_conditions":9,"complete_automatic_fully":4,"complete_automatic_partial":2,"failed_chain_conditions_counted_zero":3,"formal_stage_passed":false},
+  "observed_changes": [
+    {"stock":"601688.SH","ids":["BS-N01","BS-N02","OI-F03"],"verdict":"source_and_first_read_improved","pages":[6,39],"reason":"Report glossary now actually supplied.3906 registered investment advisers are issuer in both fact and metric, with original number unchanged. The old wrong value was not re-emitted; do not label this as initial-review detection."},
+    {"stock":"601688.SH","ids":["PS-N07","CC-N03","SM-N01"],"verdict":"real_bound_support_review_and_own_final_repairs","pages":[7,8,11,38,39],"reason":"Initial review identified clauses needing previous-page/product or actor support; actual revisions added source IDs or narrowed wording and their own final accepted them. These were not merely known packet-wide sources treated as already bound."},
+    {"stock":"601688.SH","ids":["OI-N01","CC-N05"],"verdict":"source_faithful_narrowing","reason":"Wealth-management channel scope and the prospective will-benefit wording were retained more precisely. Not every stylistic narrowing establishes a previously false business claim."},
+    {"stock":"601688.SH","finding_ids":["SR-009","SR-010"],"verdict":"author_scope_notes_reached_review_and_were_suspended_precisely","reason":"The actual review input included author notes. Only exact notes were suspended; other unread scope remained, no economic fact was added. The product/client versus region interpretation inSR-009 is conservative and not proof that every original missing-item clause was false."},
+    {"stock":"000750.SZ","ids":["CC-N5","OD-N10","MC-N3","BS-N2"],"verdict":"real_source_review_and_own_final_changes","pages":[28,29,58,59,60,61],"reason":"Industry client categories were not promoted as actual company clients; H1 ranking, historical growth from establishment and all-or-part investment exits were restored to original wording. No unsupported asset-management growth was inferred from a stock balance."},
+    {"stock":"000750.SZ","ids":["SM-F8"],"verdict":"conservative_model_scope_limit_not_a_proven_wrong_number","metric_indices":[2,3],"pages":[57,58],"reason":"924.27/889.07 and product counts are quoted. In the local fund-management subsection, company can refer to the subsidiary; the reviewer instead treated the global definition/author-wide scope note as uncertain. Preserve raw narrative and its existing local limits, do not announce these source-correct numbers as corrected errors or reassign them to the parent/group."}
+  ],
+  "independent_use_limits": [
+    {"stock":"601688.SH","work_id":"bp-work-02416f059037265c0f88d11d","fact_id":"MC-N02","use":"source_reference_only_for_the_pointer","pages":[53],"reason":"The bound source is a heading and a pointer to consolidation notes. Do not use this alone as independent proof of a specific ownership-change event or its amount; actual details were not read."},
+    {"stock":"000750.SZ","work_id":"bp-work-aea525f6cbdba8c146a84ff1","fact_ids":["SM-F5","CC-F1"],"use":"do_not_use_as_an_unqualified_cross_legal_entity_total","reason":"109 securities branches/21 regions/48 Guangxi sites are source-backed. Company definitions and business slices should be retained when interpreting the group tag; no additional subsidiary branch counts are inferred or added."},
+    {"stock":"600977.SH","work_id":"bp-work-0f38029c4d05dd2d72cda441","fact_ids":["SM-03","SM-04","SM-05"],"use":"reported_production_distribution_and_network_coverage_only","reason":"Film box office and controlled/participated network coverage are source-native operating statistics, not listed-company revenue or wholly owned consolidated assets. The complete text preserves these distinctions; do not compute financial sensitivity from the group enum alone."},
+    {"stock":"600977.SH","fact_id":"CC-05","use":"quote_original_observation_and_keep_time_qualification","pages":[20,23,24],"reason":"Installation/opening statements coexist with a2026-January opening. Do not force an unverified precise2025-end snapshot or equate planned, under-construction and opened sites merely because counts add up."},
+    {"stock":"600977.SH","use":"all_contents_pending_model_source_review","reason":"Grok timeouts followed by reasoning-only backup responses exhausted three logical recoveries. Official DeepSeek was selected next but denied before a physical send. No valid initial review/final was produced; independent reading does not turn this into an automatic success."}
+  ],
+  "numbers_and_uncertainty": "Main financial tables, revenue/cost/margin rows, periods and source-native operating statistics were checked in their bound original context. Raw/null and approximate values remain quotable, not zero or ready-to-calculate values. No normalization was fabricated and no all-market accuracy claim follows.",
+  "release": "Three isolated development research profiles with these limits; existing99/555 root remains unwritten. Formal quality not_passed, no new20/100 and no further calls in this card."
+}

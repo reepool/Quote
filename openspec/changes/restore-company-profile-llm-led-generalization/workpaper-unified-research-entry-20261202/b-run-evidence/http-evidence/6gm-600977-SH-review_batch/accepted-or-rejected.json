@@ -1,0 +1,14 @@
+{
+  "http_status": 202,
+  "body": {
+    "schema_version": "company_profile_http_task.v1",
+    "task_id": "profile-http-4830c40e933d04f5c8388010638e2b7d",
+    "request_id": "6gm-600977-SH-review_batch",
+    "action": "review_batch",
+    "state": "queued",
+    "status_url": "/api/v1/research/company/annual-profile-tasks/profile-http-4830c40e933d04f5c8388010638e2b7d",
+    "result_url": "/api/v1/research/company/annual-profile-tasks/profile-http-4830c40e933d04f5c8388010638e2b7d/result",
+    "research_only": true,
+    "production_authorization": "not_authorized"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "task": "6.GM",
+  "base_commit": "9d14cd38",
+  "owners": {
+    "research/company_profile/task_entry.py": "79146f7720b1235134f42c82856911a22cb46fb5a98d394f7cc4f970bdd18db0",
+    "research/company_profile/http_tasks.py": "6275869fe14ec65c4d033e42728783a300c9e6d72dccec2afc3c69207afaa408",
+    "research/company_profile/workpaper_llm.py": "ab20d4385c96924937b81d13dc7ada3864c0f6ccff61614955fbaf2faabf4525",
+    "research/company_profile/workpaper_review.py": "c9d03e99fba41e30f538b453eaef6ceff9c159b2bf9bb8e801b0f3501e664c9b",
+    "research/company_profile/workpaper_sections.py": "8a121bcd98bf04b7efd1f17e321d9e05e33aa1b1071ce8b69aeab9af354a03fe"
+  },
+  "plan_fields": {
+    "section_guide_version": "company_profile_section_guide.2026-12-02.evidence-review.v8"
+  },
+  "approval_basis": "Current user authorizes combined ordinary research entry and source-review delivery; this freezes reviewed application changes, not a new business window.",
+  "live_requests_before_freeze": 0,
+  "preserve_legacy_defaults": true,
+  "shared_gateway_or_configuration_modified": false
+}

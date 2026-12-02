@@ -1,0 +1,165 @@
+{
+  "601688.SH": {
+    "asset_id": "asset_4683ae38e9481bcf96f77a42dafab593",
+    "instrument_id": "601688.SH",
+    "fiscal_year": 2025,
+    "report_period": "2025-12-31",
+    "source": "cninfo",
+    "source_announcement_id": "1225050753",
+    "filing_id": "1225050753",
+    "attachment_id": "att_4d8831d4515acfc939a642a4bcbb7d4f",
+    "observation_version": "ver_34109280fafd08eab16c65b81f05565f",
+    "version_available_at": "2026-08-19T00:28:31.338214+08:00",
+    "published_at": "2026-03-30T16:00:00+00:00",
+    "document_family": "annual_report",
+    "variant": "original",
+    "is_full_report": true,
+    "is_correction": false,
+    "classification_vocabulary_version": "official_document_classification.v1",
+    "content_hash": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+    "content_length": 7530691,
+    "content_url": null,
+    "integrity": "valid",
+    "asset_availability": "local_valid",
+    "availability": "local_valid",
+    "acquisition_status": "success",
+    "effective_state": "current",
+    "effective_decision_state": "current",
+    "exact_content_state": "local_valid",
+    "predecessor_asset_id": null,
+    "pending_candidate_id": null,
+    "activated_at": "2026-08-19T00:28:31.338214+08:00",
+    "last_checked_at": "2026-11-25T23:59:59.999999+08:00",
+    "decision_reasons": [
+      "winner_selected"
+    ],
+    "canonical_source_filing": {
+      "source": "cninfo",
+      "source_announcement_id": "1225050753",
+      "attachment_id": "att_4d8831d4515acfc939a642a4bcbb7d4f"
+    },
+    "equivalent_source_filings": [
+      {
+        "source": "cninfo",
+        "source_announcement_id": "1225050753",
+        "attachment_id": "att_37b42c03a7ac21e4f57316520c0c961b",
+        "version_id": "ver_885e3e2d4c2a16235d9a4efc9b23a05f",
+        "content_hash": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34"
+      },
+      {
+        "source": "cninfo",
+        "source_announcement_id": "1225050753",
+        "attachment_id": "att_4d8831d4515acfc939a642a4bcbb7d4f",
+        "version_id": "ver_34109280fafd08eab16c65b81f05565f",
+        "content_hash": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34"
+      }
+    ],
+    "canonical_projection_policy_version": "canonical_source_filing.v1",
+    "evidence_set_hash": "25df497883a67fec67991187c0db1329b7ff8413ad25bdab92060350aa2734cf",
+    "archive_path": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf"
+  },
+  "000750.SZ": {
+    "asset_id": "asset_0b80e676aff448e49e47cc497e986e46",
+    "instrument_id": "000750.SZ",
+    "fiscal_year": 2025,
+    "report_period": "2025-12-31",
+    "source": "cninfo",
+    "source_announcement_id": "1225045328",
+    "filing_id": "1225045328",
+    "attachment_id": "att_a258c7842942a85edb9d128285c9dcd2",
+    "observation_version": "ver_d8ef29ec6f3e25d770800bee52119fe8",
+    "version_available_at": "2026-08-13T02:37:54.617652+00:00",
+    "published_at": "2026-03-27T16:00:00+00:00",
+    "document_family": "annual_report",
+    "variant": "original",
+    "is_full_report": true,
+    "is_correction": false,
+    "classification_vocabulary_version": "official_document_classification.v1",
+    "content_hash": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+    "content_length": 2155128,
+    "content_url": null,
+    "integrity": "valid",
+    "asset_availability": "local_valid",
+    "availability": "local_valid",
+    "acquisition_status": "success",
+    "effective_state": "current",
+    "effective_decision_state": "current",
+    "exact_content_state": "local_valid",
+    "predecessor_asset_id": null,
+    "pending_candidate_id": null,
+    "activated_at": "2026-08-13T02:37:54.617652+00:00",
+    "last_checked_at": "2026-11-25T23:59:59.999999+08:00",
+    "decision_reasons": [
+      "winner_selected"
+    ],
+    "canonical_source_filing": {
+      "source": "cninfo",
+      "source_announcement_id": "1225045328",
+      "attachment_id": "att_a258c7842942a85edb9d128285c9dcd2"
+    },
+    "equivalent_source_filings": [
+      {
+        "source": "cninfo",
+        "source_announcement_id": "1225045328",
+        "attachment_id": "att_a258c7842942a85edb9d128285c9dcd2",
+        "version_id": "ver_d8ef29ec6f3e25d770800bee52119fe8",
+        "content_hash": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a"
+      }
+    ],
+    "canonical_projection_policy_version": "canonical_source_filing.v1",
+    "evidence_set_hash": "a701c881f462c403e49d864b58f4df00b917dce27e130372acfcaeb7e3eb4d21",
+    "archive_path": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf"
+  },
+  "600977.SH": {
+    "asset_id": "asset_6b027eb5d57d32519ab559854003aa08",
+    "instrument_id": "600977.SH",
+    "fiscal_year": 2025,
+    "report_period": "2025-12-31",
+    "source": "cninfo",
+    "source_announcement_id": "1225121079",
+    "filing_id": "1225121079",
+    "attachment_id": "att_0f495d185d8c1d72b9c3a80e13673a55",
+    "observation_version": "ver_a0dbe35da5768210bd49d519027c3dbd",
+    "version_available_at": "2026-08-14T21:56:21.821415+08:00",
+    "published_at": "2026-04-17T16:00:00+00:00",
+    "document_family": "annual_report",
+    "variant": "original",
+    "is_full_report": true,
+    "is_correction": false,
+    "classification_vocabulary_version": "official_document_classification.v1",
+    "content_hash": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+    "content_length": 1829968,
+    "content_url": null,
+    "integrity": "valid",
+    "asset_availability": "local_valid",
+    "availability": "local_valid",
+    "acquisition_status": "success",
+    "effective_state": "current",
+    "effective_decision_state": "current",
+    "exact_content_state": "local_valid",
+    "predecessor_asset_id": null,
+    "pending_candidate_id": null,
+    "activated_at": "2026-08-14T21:56:21.821415+08:00",
+    "last_checked_at": "2026-11-25T23:59:59.999999+08:00",
+    "decision_reasons": [
+      "winner_selected"
+    ],
+    "canonical_source_filing": {
+      "source": "cninfo",
+      "source_announcement_id": "1225121079",
+      "attachment_id": "att_0f495d185d8c1d72b9c3a80e13673a55"
+    },
+    "equivalent_source_filings": [
+      {
+        "source": "cninfo",
+        "source_announcement_id": "1225121079",
+        "attachment_id": "att_0f495d185d8c1d72b9c3a80e13673a55",
+        "version_id": "ver_a0dbe35da5768210bd49d519027c3dbd",
+        "content_hash": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22"
+      }
+    ],
+    "canonical_projection_policy_version": "canonical_source_filing.v1",
+    "evidence_set_hash": "699342872d7a4e8a520b816305b4e89040aaa4c1d9dee24551c58771d411472b",
+    "archive_path": "/home/python/Quote/data/filings/announcements/blobs/8f/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22.pdf"
+  }
+}

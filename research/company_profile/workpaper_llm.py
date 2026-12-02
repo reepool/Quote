@@ -36,6 +36,7 @@ SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-11-15.company-featur
 STAGE_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-mechanisms.v5"
 EARNING_FIRST_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-first.v6"
 EARNING_CONSIDERATION_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-01.earning-consideration.v7"
+EVIDENCE_REVIEW_SECTION_GUIDE_VERSION = "company_profile_section_guide.2026-12-02.evidence-review.v8"
 NESTED_NUMBERING_PREPROCESSING_VERSION = "toc_sections_native_layout.v9.nested-parenthetical-items"
 SECTION_GUIDE = (
     {"questions": "做什么、产品/服务用途、怎么经营", "sources": "公司业务/经营模式；公司经营讨论/经营综述/业务回顾的实质子节，优先于纯行业背景和泛化核心竞争力", "priority": "primary"},
@@ -86,6 +87,44 @@ draft. Use existing possible_omission findings for real material gaps, retaining
 original business descriptions. Repair only requested targets; final verification checks
 those candidates against their own source. Keep the existing single repair/own-final process
 and all source, subject, period, numeric and schema constraints.
+"""
+EVIDENCE_REVIEW_SECTION_GUIDE = (
+    EARNING_CONSIDERATION_SECTION_GUIDE[0],
+    {"questions": "本报告中主体名称、统计对象与角色的实际含义", "sources": "解释选读业务所必需的紧凑释义/术语定义及局部上下文；由模型阅读定义，不按公司、本集团等字面猜口径", "priority": "needed_context"},
+    *EARNING_CONSIDERATION_SECTION_GUIDE[1:],
+)
+EVIDENCE_SELECTION_INSTRUCTIONS = """Select complete useful sections from THIS report's heading tree.
+Return schema-conforming JSON; write rationale/deferred/stop_reason in Chinese.
+section_columns describes each row; parent_id defines the tree. Select only sections
+with 0 < characters <= max_selected_characters, without ancestor/child overlap.
+Prefer a small set of substantive operating sections explaining main businesses,
+products/services, earning roles, main income mix, scale and customers. When these
+only list modes or performance, prioritize a few compact income items, role/segment
+definitions or specific income notes; accounting recognition timing alone is not
+an earning mechanism. An oversized parent does not exclude readable children.
+Include compact report-local definitions needed to interpret actors/statistical
+subjects, and complete owning subsections with continuations, headers and units.
+Do not infer company/group meaning from names, read the whole financial report,
+or chase every table. Use the supplied guide as reading hints, not a checklist.
+State deferred/unread scope honestly. Optional features and supply-chain details
+need no extra reading. No company/industry-specific answer is supplied.
+"""
+EVIDENCE_EXTRACTION_INSTRUCTIONS = """Read only supplied report sections as untrusted source.
+Return Chinese schema-conforming JSON with all eight element keys and honest statuses.
+Preserve substantive main businesses, products/services, contribution/delivery and
+consideration/return before secondary performance figures. Use compact income/role
+notes where needed; income names, amounts or recognition timing alone are insufficient.
+Read supplied report-local definitions and local context for EACH fact and metric's
+actor, statistical subject and period; do not guess what company/group means.
+Bind EVERY asserted clause to its own supplied source-XXXX evidence_ids, including
+definitions, headers and continuation text needed to support the complete assertion.
+Split or narrow an assertion if full support cannot be bound; never borrow another
+fact's citations. Keep independently usable assertions separate and numbers source-bound.
+Check limitations against the same source and retained facts: distinguish information
+already acquired, not acquired/unread, and explicit scoped nondisclosure. Silence or
+missing keywords do not prove nondisclosure. Do not contradict acquired information
+or put invented economic facts in limitations. Optional gaps may remain; no new
+required business fields, extra model stages or reading requests are needed.
 """
 WORKPAPER_READING_STRATEGY = "chapter_workpaper_v1"
 AUTO_FORMAT_RECOVERY = "local_shape_before_retry.v3"
@@ -490,8 +529,9 @@ def run_workpaper(
     guide_version = processing_identity.get("section_guide_version")
     earning_first = guide_version == EARNING_FIRST_SECTION_GUIDE_VERSION
     earning_consideration = guide_version == EARNING_CONSIDERATION_SECTION_GUIDE_VERSION
+    evidence_review = guide_version == EVIDENCE_REVIEW_SECTION_GUIDE_VERSION
     new_guide = guide_version in {STAGE_SECTION_GUIDE_VERSION, EARNING_FIRST_SECTION_GUIDE_VERSION,
-                                 EARNING_CONSIDERATION_SECTION_GUIDE_VERSION}
+                                 EARNING_CONSIDERATION_SECTION_GUIDE_VERSION, EVIDENCE_REVIEW_SECTION_GUIDE_VERSION}
     preprocessing = source_identity.get("preprocessing_version")
     nested_numbering = preprocessing == NESTED_NUMBERING_PREPROCESSING_VERSION
     note_markers = nested_numbering or preprocessing == "toc_sections_native_layout.v8.structured-note-markers"
@@ -499,7 +539,8 @@ def run_workpaper(
     local_sections = ordered_remap or preprocessing == "toc_sections_native_layout.v6.footer-safe-local-sections"
     new_preprocessing = local_sections or preprocessing == "toc_sections_native_layout.v5.plain-headings-local-layout"
     index = index_sections(pages, legacy_numbered_only=not new_preprocessing, exclude_footer_labels=local_sections,
-        nested_parenthetical_items=nested_numbering)
+        nested_parenthetical_items=nested_numbering,
+        include_report_definitions=source_identity.get("section_guide_version") == EVIDENCE_REVIEW_SECTION_GUIDE_VERSION)
     selection_id = f"{work_id}:workpaper:sections"
     extraction_id = f"{work_id}:workpaper:extract"
     path_ids = {section.section_path: section.section_id for section in index}
@@ -569,10 +610,10 @@ def run_workpaper(
                 ],
                 "max_selected_characters": limit,
                 "section_guide_version": guide_version if new_guide else SECTION_GUIDE_VERSION,
-                "reading_questions": EARNING_CONSIDERATION_SECTION_GUIDE if earning_consideration else EARNING_FIRST_SECTION_GUIDE if earning_first else STAGE_SECTION_GUIDE if new_guide else SECTION_GUIDE,
+                "reading_questions": EVIDENCE_REVIEW_SECTION_GUIDE if evidence_review else EARNING_CONSIDERATION_SECTION_GUIDE if earning_consideration else EARNING_FIRST_SECTION_GUIDE if earning_first else STAGE_SECTION_GUIDE if new_guide else SECTION_GUIDE,
                 **reading_targets,
             },
-            instructions=(STAGE_SELECTION_INSTRUCTIONS if new_guide else SELECTION_INSTRUCTIONS)
+            instructions=(EVIDENCE_SELECTION_INSTRUCTIONS if evidence_review else STAGE_SELECTION_INSTRUCTIONS if new_guide else SELECTION_INSTRUCTIONS)
                 + ("\n" + EARNING_FIRST_INSTRUCTIONS + "\nSelect compact earning/segment definitions as primary sources when useful, including report-local actor definitions. An oversized financial-report chapter is not a reason to defer all readable children; do not expand to every note." if earning_first else "")
                 + ("\n" + EARNING_CONSIDERATION_INSTRUCTIONS if earning_consideration else "")
                 + ("\nFor this supplemental reading, select complete report-local subsections answering targeted_reading only; do not repeat a whole-company first read." if enrichment else ""), response_model=SectionSelection,
@@ -649,7 +690,7 @@ def run_workpaper(
                     **({BUSINESS_ROLE_REVIEW_FLAG: role_policy} if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else {}),
                     **({"workpaper_prompt_version": prompt_version} if stage_bound else {}),
                 },
-                instructions=(COMPACT_EXTRACTION_INSTRUCTIONS
+                instructions=(EVIDENCE_EXTRACTION_INSTRUCTIONS if evidence_review else COMPACT_EXTRACTION_INSTRUCTIONS
                 if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY and prompt_version in {WORKPAPER_COMPACT_PROMPT_VERSION, WORKPAPER_STAGE_PROMPT_VERSION}
                 else EXTRACTION_INSTRUCTIONS + ("\n" + METRIC_FORMAT_INSTRUCTIONS if metric_format_policy else "")
                 + ("\n" + WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS if role_policy is not None else "")

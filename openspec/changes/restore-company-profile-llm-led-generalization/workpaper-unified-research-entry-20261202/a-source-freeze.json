@@ -1,0 +1,47 @@
+{
+  "task": "6.GM",
+  "status": "source_reference_frozen_before_new_real_send",
+  "authorization_reference": "2026-12-02 user: 同意你的建议，授权推进实施; unified ordinary research entry and bounded source-review validation",
+  "sample_kind": "three_seen_public_reports_development_not_formal_unseen_acceptance",
+  "knowledge_cutoff": "2026-11-25",
+  "fixed_reports": 3,
+  "core_conditions": 9,
+  "condition_ids_per_report": ["C1", "C2", "C3"],
+  "questions": ["公司做什么", "主要产品服务及业务板块", "主要赚钱方式与收益角色"],
+  "reference_basis": "Reuse exact independent GF/GJ/GL same-hash source references. No new output defines the denominator. Optional product tails, fee rates, company features and supply-chain details do not become required.",
+  "model_input_allowed": false,
+  "old_semantic_answers_allowed": false,
+  "per_stock_human_questions_allowed": false,
+  "sources": [
+    {
+      "instrument_id": "601688.SH",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/21/21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34.pdf",
+      "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-601688.SH.json",
+      "reference_sha256": "e08d476244eceaf483619010ea276e9ebdcb4ee42403cfd992f06638c8391b79",
+      "actual_risks": ["Report-local issuer/group definitions and any issued adviser-count subject", "Other earnings cannot be equated only with an unexplained amount", "Every material clause must have bound source support"],
+      "independent_source_pages_for_risk_audit": [6, 31, 32, 33, 38, 39, 47, 52, 338, 339]
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/35/357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a.pdf",
+      "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-000750.SZ.json",
+      "reference_sha256": "7eaf9b186227cf657944a4260470beb7a7acf5fac189127b5af04edb79790849",
+      "actual_risks": ["Credit-financing earnings versus product names and balances", "Research commissions and group versus industry client claims", "Plans and explicit comparison bases remain scoped"],
+      "independent_source_pages_for_risk_audit": [28, 29, 30, 31, 44, 47, 60, 61, 250, 251, 312]
+    },
+    {
+      "instrument_id": "600977.SH",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/8f/8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22.pdf",
+      "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "reference_path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-independent-core-prospective20-plan-20261130/a-reference-600977.SH.json",
+      "reference_sha256": "54f1ce96cd32938500fcb9825a87f52868b4567e91a40df8a781fda7a3550e36",
+      "actual_risks": ["Production/delivery clause needs its own bound continuation source", "Film box office is not listed-company revenue", "Supported narrow scope may remain limited without discarding siblings"],
+      "independent_source_pages_for_risk_audit": [14, 15, 16, 24, 25, 26, 137, 138, 139]
+    }
+  ],
+  "offline_only_controls": "Reuse GL Sege/tunnel overbroad cost/PPP gap examples and correct controls; no extra real report or calls.",
+  "audit_policy": ["All actual final facts and metrics are independently checked; unassessed is not correct.", "Keep first-read, complete automatic and independent research protection separate.", "An old risk not emitted is not a successful source-review detection.", "Faithful null/approximation or unknown unit is a use limitation, not automatically an error.", "No old score rewrite, formal20/100 or production follows this card."],
+  "new_model_calls_before_freeze": 0
+}

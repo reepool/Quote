@@ -1,0 +1,29 @@
+{
+  "action": "review_batch",
+  "state": "completed",
+  "items": [
+    {
+      "instrument_id": "000750.SZ",
+      "request_id": "profile-http-4cca8335d289d1feeb025b952f71bdd3-0",
+      "state": "completed",
+      "work_id": "bp-work-aea525f6cbdba8c146a84ff1",
+      "review_status": "completed_with_open_findings"
+    }
+  ],
+  "stop_reason": null,
+  "remaining_request_ids": [],
+  "research_only": true,
+  "production_authorization": "not_authorized",
+  "execution_plan": {
+    "run_id": "profile-http-4cca8335d289d1feeb025b952f71bdd3",
+    "plan_sha256": "879228851ad4424ee203533edf73ac0440b6a6e13f31c68d257b10c4ed227b88",
+    "budget_path": "/home/python/Quote/data/QuoteBak/company-profile-6gm-b3-yudp_tfy/checkpoint/executions/profile-http-4cca8335d289d1feeb025b952f71bdd3/budget.json",
+    "production_authorization": "not_authorized",
+    "processing_policy": {
+      "section_guide_version": "company_profile_section_guide.2026-12-02.evidence-review.v8",
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "workpaper_review_policy": "company_profile_workpaper_review.v18.stage-bound"
+    }
+  }
+}

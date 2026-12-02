@@ -1,0 +1,66 @@
+{
+  "state": "fixed_group_finished",
+  "history": [
+    {
+      "instrument_id": "601688.SH",
+      "phase": "first_read",
+      "request_id": "6gm-601688-SH-first_read",
+      "http_status": 202,
+      "task_id": "profile-http-45577b10da0bcfd003af5429fdad2714",
+      "state": "completed",
+      "failure_code": null,
+      "polls": 161
+    },
+    {
+      "instrument_id": "601688.SH",
+      "phase": "review_batch",
+      "request_id": "6gm-601688-SH-review_batch",
+      "http_status": 202,
+      "task_id": "profile-http-b139b6833e333e41a5d7a21a4f97c492",
+      "state": "completed",
+      "failure_code": null,
+      "polls": 388
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "phase": "first_read",
+      "request_id": "6gm-000750-SZ-first_read",
+      "http_status": 202,
+      "task_id": "profile-http-9ec602e005480264e7667c0570ff0bbe",
+      "state": "completed",
+      "failure_code": null,
+      "polls": 389
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "phase": "review_batch",
+      "request_id": "6gm-000750-SZ-review_batch",
+      "http_status": 202,
+      "task_id": "profile-http-4cca8335d289d1feeb025b952f71bdd3",
+      "state": "completed",
+      "failure_code": null,
+      "polls": 228
+    },
+    {
+      "instrument_id": "600977.SH",
+      "phase": "first_read",
+      "request_id": "6gm-600977-SH-first_read",
+      "http_status": 202,
+      "task_id": "profile-http-ea4b02e33aa341df704e21a60712d48c",
+      "state": "completed",
+      "failure_code": null,
+      "polls": 102
+    },
+    {
+      "instrument_id": "600977.SH",
+      "phase": "review_batch",
+      "request_id": "6gm-600977-SH-review_batch",
+      "http_status": 202,
+      "task_id": "profile-http-4830c40e933d04f5c8388010638e2b7d",
+      "state": "failed",
+      "failure_code": "task_execution_failed",
+      "polls": 333
+    }
+  ],
+  "elapsed_wall_seconds": 3443.912323474884
+}

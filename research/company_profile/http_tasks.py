@@ -24,7 +24,11 @@ from utils.llm.models import project_root
 
 from .models import PRODUCTION_AUTHORIZATION
 from .reads import CompanyProfileReadService
-from .task_entry import CompanyProfileTaskPlan, execute_configured_task
+from .task_entry import (
+    CompanyProfileTaskPlan,
+    execute_configured_task,
+    task_section_guide_version,
+)
 from .workpaper_enrichment import EnrichmentTarget
 
 logger = logging.getLogger(__name__)
@@ -406,7 +410,9 @@ class CompanyProfileHttpTasks:
             elif request.action == "enrich":
                 data["enrichment_plan"] = self.reader.plan_enrichment(request.instrument_ids[0],
                     request_id=task_id, targets=request.targets)["enrichment_plan"]
-            return CompanyProfileTaskPlan.model_validate_json(json.dumps(data))
+            plan = CompanyProfileTaskPlan.model_validate_json(json.dumps(data))
+            task_section_guide_version(plan, policy.output_root)
+            return plan
         except (ValueError, FileNotFoundError) as exc:
             raise HttpTaskError(409, "company_profile_task_plan_unavailable_or_stale") from exc
 
@@ -438,6 +444,9 @@ class CompanyProfileHttpTasks:
             if db.execute("SELECT COUNT(*) FROM tasks").fetchone()[0] >= self.policy.max_submissions:
                 raise HttpTaskError(429, "company_profile_task_submission_limit")
             plan = self._plan(request, task_id)
+            summary = ({"processing_policy": {"section_guide_version":
+                task_section_guide_version(plan, self.policy.output_root)}}
+                if plan.schema_version == "company_profile_task_plan.v2" else {})
             # This lease is held before the queued row is visible. Other API
             # workers can distinguish a live queued task from a crashed owner.
             owner = ExitStack()
@@ -446,9 +455,9 @@ class CompanyProfileHttpTasks:
                 path = self._task_root(task_id) / "plan.json"
                 path.write_text(plan.model_dump_json(indent=2), encoding="utf-8")
                 now = _now()
-                db.execute("INSERT INTO tasks(task_id,request_id,fingerprint,request_json,plan_json,state,created_at,updated_at) "
-                           "VALUES(?,?,?,?,?,'queued',?,?)", (task_id, request.request_id, fingerprint,
-                           json.dumps(request_json), plan.model_dump_json(), now, now))
+                db.execute("INSERT INTO tasks(task_id,request_id,fingerprint,request_json,plan_json,state,created_at,updated_at,summary_json) "
+                           "VALUES(?,?,?,?,?,'queued',?,?,?)", (task_id, request.request_id, fingerprint,
+                           json.dumps(request_json), plan.model_dump_json(), now, now, json.dumps(summary)))
             except BaseException:
                 owner.close()
                 raise
@@ -532,7 +541,8 @@ class CompanyProfileHttpTasks:
                         except BlockingIOError:
                             continue
                 self._assert_active()
-                plan = CompanyProfileTaskPlan.model_validate_json(self._row(task_id)["plan_json"])
+                accepted = self._row(task_id)
+                plan = CompanyProfileTaskPlan.model_validate_json(accepted["plan_json"])
                 self._validate_saved_binding(plan)
                 profiles = self.reader.research_profiles(plan.instrument_ids)["profiles"]
                 before = {code: [] for code in plan.instrument_ids}
@@ -542,7 +552,7 @@ class CompanyProfileHttpTasks:
                     self._running.add(task_id)
                 result = asyncio.run(execute_configured_task(action=plan.action,
                     execution_plan_file=self._task_root(task_id) / "plan.json", **self._dependencies()))
-                summary = self._summary(result)
+                summary = {**json.loads(accepted["summary_json"]), **self._summary(result)}
                 interrupted = self._closing.is_set()
                 self._update(task_id, state="interrupted" if interrupted else (
                     "completed" if summary["execution_state"] == "completed" else "failed"),
@@ -570,12 +580,15 @@ class CompanyProfileHttpTasks:
         for item in items:
             work_ids += list((item.get("enqueue") or {}).get("work_ids") or [])
         return {"execution_state": str(result.get("state") or "unknown"),
-                "work_ids": list(dict.fromkeys(work_ids))}
+                "work_ids": list(dict.fromkeys(work_ids)),
+                **({"processing_policy": result["execution_plan"]["processing_policy"]}
+                   if (result.get("execution_plan") or {}).get("processing_policy") else {})}
 
     def status(self, task_id: str) -> dict:
         self._recover_interrupted(task_id)
         row = self._row(task_id)
         request = json.loads(row["request_json"])
+        plan = json.loads(row["plan_json"])
         available = self.reader.research_profiles(request["instrument_ids"])["profiles"]
         before, summary = json.loads(row["before_json"]), json.loads(row["summary_json"])
         for policy, _, database in _windows(self.policy, self._pin):
@@ -595,7 +608,9 @@ class CompanyProfileHttpTasks:
         for profile in available:
             for reading in profile["readings"]:
                 current = {"instrument_id": profile["instrument_id"], "work_id": reading["work_id"],
-                           "review_status": reading["review_status"]}
+                           "review_status": reading["review_status"],
+                           "generation": reading.get("generation"),
+                           "review_calls": reading.get("review_calls", [])}
                 saved.append(current)
                 new_reading = (profile["instrument_id"] in before and
                                reading["work_id"] not in before[profile["instrument_id"]])
@@ -612,6 +627,10 @@ class CompanyProfileHttpTasks:
                 "allowance": allowance,
                 "completed_items": completed, "available_profiles": len(available),
                 "saved_readings": saved, "produced_readings": produced,
+                **({"processing_policy": summary.get("processing_policy") or {
+                    "section_guide_version": plan.get("section_guide_version"),
+                    "resolution_state": "saved_plan_selection" if plan.get("section_guide_version") else "unknown"}}
+                   if plan.get("schema_version") == "company_profile_task_plan.v2" else {}),
                 "execution_state": summary.get("execution_state"), "failure_code": row["failure_code"]}
 
     def result(self, task_id: str) -> dict:

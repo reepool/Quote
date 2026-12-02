@@ -32,6 +32,18 @@ from .workpaper_enrichment import WorkpaperEnrichmentPlan
 from .workpaper_llm import workpaper_processing_identity
 
 
+def supported_task_section_guides() -> tuple[str, ...]:
+    """Only guides implemented by the workpaper owner may be selected."""
+    from .workpaper_llm import (
+        EARNING_CONSIDERATION_SECTION_GUIDE_VERSION,
+        EARNING_FIRST_SECTION_GUIDE_VERSION,
+        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION,
+    )
+
+    return (EARNING_FIRST_SECTION_GUIDE_VERSION, EARNING_CONSIDERATION_SECTION_GUIDE_VERSION,
+        EVIDENCE_REVIEW_SECTION_GUIDE_VERSION)
+
+
 class _PlanModel(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False, hide_input_in_errors=True)
 
@@ -132,12 +144,15 @@ class CompanyProfileTaskPlan(_PlanModel):
     review_plans: tuple[dict[str, Any], ...] = ()
     enrichment_plan: WorkpaperEnrichmentPlan | None = None
     subject_scope_limits: bool = False
+    section_guide_version: str | None = None
 
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
         payload = handler(self)
         if not self.subject_scope_limits:
             payload.pop("subject_scope_limits", None)
+        if self.section_guide_version is None:
+            payload.pop("section_guide_version", None)
         return payload
 
     @model_validator(mode="after")
@@ -152,6 +167,11 @@ class CompanyProfileTaskPlan(_PlanModel):
         if self.authorization_status == "authorized" and not self.approval_reference.strip():
             raise ValueError("authorized task plan requires its approval reference")
         routed = self.schema_version == "company_profile_task_plan.v2"
+        if self.section_guide_version is not None:
+            if not routed:
+                raise ValueError("section_guide_version requires an explicit v2 task plan")
+            if self.section_guide_version not in supported_task_section_guides():
+                raise ValueError("unsupported task section_guide_version")
         if routed:
             if (not isinstance(self.extract, _RouteSnapshot) or not isinstance(self.review, _RouteSnapshot)
                 or (self.extract.name, self.extract.pool) != ("semantic_extraction", "shared_semantic")
@@ -188,6 +208,45 @@ class CompanyProfileTaskPlan(_PlanModel):
                        for p in self.review_plans)):
                 raise ValueError("review plan scope/report version differs from the task plan")
         return self
+
+
+def task_section_guide_version(plan: CompanyProfileTaskPlan, output_root: Path) -> str | None:
+    """Resolve v2 selection, binding saved reviews before any gateway is created."""
+    if plan.schema_version != "company_profile_task_plan.v2":
+        return None
+    from .workpaper_llm import EARNING_FIRST_SECTION_GUIDE_VERSION
+
+    selected = plan.section_guide_version
+    if plan.action == "review_batch":
+        from .reads import CompanyProfileReadService, _record_processing_identity
+        from .workpaper_review import workpaper_hash
+
+        reader = CompanyProfileReadService(output_root)
+        versions = set()
+        for saved_plan in plan.review_plans:
+            record = reader._latest_by_instrument(work_id=saved_plan.get("reading_work_id"),
+                include_enrichments=True).get(saved_plan["instrument_id"])
+            guide = _record_processing_identity(record).get("section_guide_version") if record is not None else None
+            if selected is None and guide not in supported_task_section_guides()[1:]:
+                # Historical authors (v4/v5/absent) retain the old v2 review
+                # behavior. New v7/v8 sources must keep their saved contract.
+                versions.add(EARNING_FIRST_SECTION_GUIDE_VERSION)
+                continue
+            if (record is None or record.report.model_dump(mode="json") != saved_plan["report"]
+                or workpaper_hash(record.workpaper) != saved_plan.get("workpaper_sha256")):
+                raise ValueError("saved review processing policy requires its unchanged reading/report/hash")
+            if guide not in supported_task_section_guides():
+                raise ValueError("unsupported saved review section_guide_version")
+            if record.workpaper.generation is None or record.workpaper.generation.section_guide_version != guide:
+                raise ValueError("saved review section guide differs from its generation")
+            versions.add(guide)
+        if len(versions) != 1:
+            raise ValueError("review_batch requires one saved section guide version")
+        saved_version = versions.pop()
+        if selected is not None and selected != saved_version:
+            raise ValueError("task section_guide_version differs from saved review policy")
+        return saved_version
+    return selected or EARNING_FIRST_SECTION_GUIDE_VERSION
 
 
 class _SavedFile(_PlanModel):
@@ -341,6 +400,7 @@ async def execute_configured_task(
         if result_path.exists():
             return json.loads(result_path.read_text())
         raise ValueError("task plan already started; inspect saved state instead of reopening its budget")
+    guide_version = None if local else task_section_guide_version(plan, output_root)
     if not publication_allows_new_writes(load_publication_control(checkpoint_root)):
         raise ValueError("research publication is stopped; task plan was not started")
     if local:
@@ -430,7 +490,6 @@ async def execute_configured_task(
             review_max_output_tokens=16384, repair_profile=plan.extract.name)
         if routed:
             from .workpaper_llm import (
-                EARNING_FIRST_SECTION_GUIDE_VERSION,
                 NESTED_NUMBERING_PREPROCESSING_VERSION,
             )
             from .workpaper_metric_format import (
@@ -439,7 +498,7 @@ async def execute_configured_task(
             )
 
             identity[METRIC_FORMAT_FLAG] = LOCAL_METRIC_PRESERVATION_POLICY
-            identity.update(section_guide_version=EARNING_FIRST_SECTION_GUIDE_VERSION,
+            identity.update(section_guide_version=guide_version,
                 preprocessing_version=NESTED_NUMBERING_PREPROCESSING_VERSION)
             identity["task_route_snapshots"] = [spec.model_dump(mode="json") for spec in provider.route_specs]
         result = await execute_published_task(action=normalized, provider=provider,
@@ -450,6 +509,10 @@ async def execute_configured_task(
             **arguments)
         result["execution_plan"] = {"run_id": plan.run_id, "plan_sha256": fingerprint,
             "budget_path": str(run_root/"budget.json"), "production_authorization": PRODUCTION_AUTHORIZATION}
+        if routed:
+            result["execution_plan"]["processing_policy"] = {
+                key: identity[key] for key in ("section_guide_version", "prompt_version",
+                    "preprocessing_version", "workpaper_review_policy")}
         _save_result(result_path, result)
         return result
     except Exception as exc:

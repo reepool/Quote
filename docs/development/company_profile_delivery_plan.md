@@ -1,5 +1,9 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-02 [6.GM开发及普通HTTP实跑收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-unified-research-entry-20261202/result.md)：显式策略经原CLI/HTTP同owner，主体定义/绑定引文/gap输入最小修复及37直接验证成立；三首读两源审完整、M审核失败留首稿，3稿及版本/模型/缺项/使用限制已交。主99/555保护、临时服务已关闭，API/查询/导出/fresh一致；当前主服务策略未切，代码能力不冒称生产。到数不给三股再续窗，研究使用/具体问题补读优先，正式新20/100仍按原标准及新明确合同，不靠同版改名重复试跑。收尾清本人根及隔离Git。
+
+2026-12-02 当前实施[6.GM统一研究入口与源审质量收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-unified-research-entry-card.md)，用户已授权。A冻结当前样本/判据及资源、独审；B1版本选择经原HTTP/CLI同owner、B2原阅读/审核最小修复、B3隔离普通HTTP薄接线并行，先离线非空与旧兼容再一次三股六任务真实观察。旧99/555保护，主服务配置不改；交普通使用方式/真实模型与策略/缺项和质量结论，必要证据一套后清/Git同卡收口，失败不再给本卡续窗或自动放行新20/100。
+
 2026-12-02 [6.GL整卡评估结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-dual-pool-real-effect-20261201/result.md)，不再续窗：六普通双池首次及一次三类共性修复后继已完，T机制/H成稿/M源审有实效，H其他收益/统计主体、G信用利息/次数耗尽、M续引仍限用。首发与后继质量分列未过正式要求，不自动新20/100；已交六开发稿、原三读/实际六API200及40物理/2228618账资源，主99/555为0写保护。下一围绕研究使用和明确问题补读；任何正式验收先形成有实测根因与退出边界的新合同，不能原样换样或追供应链/尾项。有限Review/strict/清理及本人隔离Git同卡收口。
 
 2026-12-01 当前实施[6.GL双池常规画像实效收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-dual-pool-real-effect-card.md)，用户已批准。A先冻六报告/18参考及资源，B隔离应用/配置并沿原v2普通首读/磁盘计划源核连续落实，0旧答案送模型；A独核内容/数字及主干差距，有用安全增量原owner交API，无增量则保旧稿0写。旧99/555及正式分保持，必要证据一套后清/有限Review/Git同卡收口；20/100按结果再冻具体合同，不自动放行。

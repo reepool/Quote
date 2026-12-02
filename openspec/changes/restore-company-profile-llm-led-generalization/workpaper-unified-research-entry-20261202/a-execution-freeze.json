@@ -1,0 +1,15 @@
+{
+  "task": "6.GM",
+  "authorized": true,
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6gm-b3-yudp_tfy",
+  "policy_file_sha256": "4a63dc0d6ffdcc0e1ea2555cbb5489d78d082df3c64f802b3cd6bac77d76552f",
+  "policy_sha256": "4ba8360c9b779706c968dc88833ada9a1bdc4619cd45126d42f2dfa1c74a5ce8",
+  "integrity_sha256": "0caa9ebd35fdd1382fc5c6ba4f4c9f84e0dcc389d3fa89773aae655884262740",
+  "source_freeze_sha256": "dd48e77ef43f797d60bb56a5a814dd0d9e76517cabc0c1af232b578916e6e60c",
+  "approval_reference": "2026-12-02 user agreed and authorized combined ordinary research entry and source-review implementation; three fixed public reports 601688/000750/600977, one first_read plus review_batch each, six ordinary HTTP tasks maximum; A confirmed offline validation and source/owner bindings; no old window, new company, main-store write or production activation",
+  "network_preflight_sha256": "a768457d095dcc52d4ad58db399aa644dd525e924c14a040f8c41adcfcb8bdb1",
+  "group_absolute_seconds": 18000,
+  "per_task_limits": {"seconds":3000,"tokens":1000000,"physical_requests":6,"recoveries":3,"max_per_logical_request":3,"priced_cny":"5"},
+  "group_limits": {"tasks":6,"tokens":6000000,"physical_requests":36,"priced_cny":"30","fee_if_unpriced":"unknown","business_concurrency":1},
+  "interruption_audit": "Subagent 429/503 interrupted preparation only. No group marker, accepted tasks, server endpoint or model receipts existed before this freeze. Continue once; never resubmit the same business after a lost response."
+}

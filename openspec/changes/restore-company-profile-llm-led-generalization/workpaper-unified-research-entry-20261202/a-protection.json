@@ -1,0 +1,14 @@
+{
+  "task": "6.GM",
+  "main_root": "/home/python/Quote/data/research/company_profile_research_v1_20261123",
+  "main_file_count": 555,
+  "main_path_content_hash": "c3eb580a672262bf2a08ed4ca299e9a84a3f359fbabedc0e7d347d1f4095c849",
+  "hash_definition": "sha256(json.dumps(sorted(relative_path, sha256(file_bytes)) rows, ensure_ascii=False, separators=(',',':')).encode())",
+  "dirty_dependencies": {
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+  },
+  "business_submissions_at_freeze": 0,
+  "main_writes_authorized": false,
+  "note": "Existing and concurrent futures/requirements changes belong to their authors and are excluded from this card's Git scope."
+}

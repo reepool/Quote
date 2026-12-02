@@ -1,0 +1,12 @@
+{
+  "task": "6.GM",
+  "authorized": false,
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6gm-b3-yudp_tfy",
+  "policy_file_sha256": "4a63dc0d6ffdcc0e1ea2555cbb5489d78d082df3c64f802b3cd6bac77d76552f",
+  "policy_sha256": "4ba8360c9b779706c968dc88833ada9a1bdc4619cd45126d42f2dfa1c74a5ce8",
+  "integrity_sha256": "0caa9ebd35fdd1382fc5c6ba4f4c9f84e0dcc389d3fa89773aae655884262740",
+  "source_freeze_sha256": "dd48e77ef43f797d60bb56a5a814dd0d9e76517cabc0c1af232b578916e6e60c",
+  "approval_reference": "",
+  "network_preflight_sha256": "",
+  "group_absolute_seconds": 18000
+}

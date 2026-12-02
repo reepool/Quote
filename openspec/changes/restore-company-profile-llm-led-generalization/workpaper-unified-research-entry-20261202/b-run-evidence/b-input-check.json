@@ -1,0 +1,29 @@
+{
+  "frontier": [
+    {
+      "instrument_id": "601688.SH",
+      "document_version": "21cc964443b83a0ceff0333600e53abe8d948e987ec2604de992443258cd3d34",
+      "status": "pending"
+    },
+    {
+      "instrument_id": "000750.SZ",
+      "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+      "status": "pending"
+    },
+    {
+      "instrument_id": "600977.SH",
+      "document_version": "8f36d5cf4d19ed699b614701cba74d56e23057be9c37b6f44a5f341cccbf0e22",
+      "status": "pending"
+    }
+  ],
+  "cache_hits": 3,
+  "source_copies": 0,
+  "supplier_sends": 0,
+  "storage_paths": {
+    "db_path": "/home/python/Quote/data/QuoteBak/company-profile-6gm-b3-yudp_tfy/storage/db_path.sqlite3",
+    "quotes_db_path": "/home/python/Quote/data/QuoteBak/company-profile-6gm-b3-yudp_tfy/storage/quotes_db_path.sqlite3",
+    "financials_db_path": "/home/python/Quote/data/QuoteBak/company-profile-6gm-b3-yudp_tfy/storage/financials_db_path.sqlite3",
+    "valuation_db_path": "/home/python/Quote/data/QuoteBak/company-profile-6gm-b3-yudp_tfy/storage/valuation_db_path.sqlite3",
+    "interests_db_path": "/home/python/Quote/data/QuoteBak/company-profile-6gm-b3-yudp_tfy/storage/interests_db_path.sqlite3"
+  }
+}

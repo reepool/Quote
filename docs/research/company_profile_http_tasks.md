@@ -4,7 +4,21 @@
 普通画像 GET、批量查询和计划接口始终只读，不会因为缺项或未核状态自动调用模型。
 配置策略不会自动执行任务，也不代表取得付费、外传或生产授权。6.FL工程验证及后续真实任务各保原范围。
 
-## 当前39股研究读取（2026-11-27，6.FR）
+## 当前入口与策略选择（2026-12-02，6.GM）
+
+现有研究目录为99家公司，仍通过下文的目录、单股和批量API读取；GET和批量查询不会因缺项自动调用模型。
+新授权任务可在同一v2执行计划或HTTP policy.template中显式设置
+`section_guide_version="company_profile_section_guide.2026-12-02.evidence-review.v8"`，
+CLI和HTTP复用原执行owner，实际版本/模型可由任务status/result及画像readings取得。
+具体参数、保存稿续核和旧计划兼容见本文件末尾6.GM说明。
+
+本轮在隔离的普通HTTP服务真实完成三份首读、两份复核；电影复核通道失败，首读仍可查询。
+未替换8000主服务的已安装策略、未给旧窗口续额、未覆盖现有99家研究稿。
+本轮临时服务和调用窗口已经结束；不能把修改request_id当作新的执行授权。
+已保存画像继续可读，有未核/限用内容不表示正式质量通过。
+本轮结果、使用限制和实际资源见[6.GM交付](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-unified-research-entry-20261202/result.md)。
+
+## 历史39股研究读取快照（2026-11-27，6.FR）
 
 2026-11-28当前增量：四类已核后继已进入同一读取root，现39股1102条内容、1699个可见指标；[四家最新人读版](../../data/research/company_profile_research_v1_20261123/four-reviewed-current-6fx-20261128.md)及[JSON](../../data/research/company_profile_research_v1_20261123/four-reviewed-current-6fx-20261128.json)。新计划可显式设置`subject_scope_limits: true`，经原task_entry启用v16模型主体局部限用；未设置或false保旧计划指纹/行为，不改变现有耗尽live窗口。模型判断显示在subject_scope_gap的review_basis/model_finding_ids中，人工限制另保。四类自动gate因仍漏一项指标范围未过，新20未启动，当前内容不代表新的正式准确率或生产许可；下方6.FR数量与窗口为原轮历史。
 
@@ -243,3 +257,107 @@ API关闭先阻止新任务，排队任务标中断；执行中通过原stop con
 6.FL以ScriptedTransport及显式controlled_fixture身份沿原task_entry、网关、queue、writer、reader
 验证首读→单独复核→成功补读，另验证凭据、幂等/冲突、额度、跨实例串行和中断不重发。
 这是零真实模型、零供应商联网、零付费的工程验证，不改变历史质量分、正式规模验收或生产权限。
+
+## 6.GM：普通计划显式选择处理指南
+
+CLI 的执行计划与 HTTP policy 的 `template` 共用 `CompanyProfileTaskPlan`，新增唯一可选字段
+`section_guide_version`。只允许 v2 显式选择以下完整版本串，不接收任意 processing identity：
+
+| 选择 | 完整版本 |
+| --- | --- |
+| v6 | `company_profile_section_guide.2026-12-01.earning-first.v6` |
+| v7 | `company_profile_section_guide.2026-12-01.earning-consideration.v7` |
+| v8 | `company_profile_section_guide.2026-12-02.evidence-review.v8` |
+
+例如在已经冻结两池许可快照的 v2 计划（或 policy.template）中加入：
+
+```json
+{"section_guide_version":"company_profile_section_guide.2026-12-02.evidence-review.v8"}
+```
+
+省略或 null 不序列化该字段；旧 v1 与省略选择的 v2 计划序列化/hash 保持，v2 首读仍用 v6。
+v1 显式填版本、未知版本及空字符串在创建网关/发送之前拒绝。新字段不更新已安装的 policy、
+不恢复旧任务次数，不改变任何生产默认值。HTTP 请求体继续仅提交原有
+`first_read`、`review_batch`、`enrich`；指南由已批准的服务端 template 冻结，客户端不能覆盖。
+
+普通调用链为 router → CompanyProfileHttpTasks → execute_configured_task → 原 TaskService；
+CLI 的 `company_profile_common_core --execution-plan-file` 同样转发到 execute_configured_task。
+指南选择只在该入口构造的 processing_identity 中生效，不为 HTTP 另造 identity 或业务循环。
+
+首读仍先保存待核稿。HTTP 再显式提交 `review_batch` 时，原 reader 产生保存稿复核计划；
+CLI 从原 `POST /api/v1/research/company/{instrument_id}/annual-profile/review-plan` 取得计划后，
+放入新授权执行计划的 `review_plans`，以同一 selector 执行 `review_batch`。
+新 v7/v8 稿在后续计划省略 selector 时继承保存版本；显式 selector 与保存稿版本冲突、
+新策略稿的 report/workpaper/hash 或 generation 身份不一致，在网关创建之前拒绝。
+同一 review_batch 须有一致的生效指南，跨版本稿分开授权执行，不静默回退当前 defaults。
+省略 selector 的旧 v4/v5/无指南作者稿继续原 v2 的 v6 复核行为，不新增作者版本拒绝条件。
+局部修订必须沿原 owner 完成自身终核，终核拒绝的候选不交作已接受事实。
+
+v2 CLI 结果的 `execution_plan.processing_policy` 与 HTTP status/result 的 `processing_policy`
+公开生效指南；完成后同时列 prompt、preprocessing、review policy。HTTP 的
+`saved_readings`/`produced_readings` 增加原 reader 的 `generation` 与 `review_calls`，
+画像详情/批量/导出继续使用原投影。实际 model、selected_profile、logical_profile、source_label、
+reasoning_effort 按原成功回执展示；逻辑池名不能代替真实模型，也不保证每次由 Grok 审核。
+接收任务时把核定指南冻结到已有 `summary_json`，queued/failed 状态只读保存元数据，
+不在 GET 时重新校验可变原稿 hash。旧任务缺少该摘要时，仅呈现保存的显式选择；
+省略选择且无法还原的历史记录标 `resolution_state=unknown`。submit/执行前的硬校验保持。
+
+本卡真实观察由 A/B3 另行冻结并启动隔离 HTTP app：最多三家首读加三家保存稿复核，共六任务，
+沿原锁串行。每任务独立 3000 秒、100 万保守账本、6 物理请求含 3 恢复（每逻辑最多 3），
+有价最多 5 元；每股两阶段合计 6000 业务秒/200 万/12 物理/10 元，
+组上限 18000 业务秒/600 万/36 物理/30 元，未知单价仍为 unknown。
+整组绝对墙钟由 A 从首次提交起限 18000 秒；排队/准备与阶段业务时间分列。
+本段是本卡资源说明，不是新服务启动命令或生产授权；原生产 HTTP 窗口仍耗尽且不修改。
+
+B1 离线验证入口为 `tests/unit/test_research/test_company_profile_6gm_processing_policy.py`：
+仅替换外部传输，原 execute_configured_task/provider/TaskService/writer 处理非空主营、
+产品服务及赚钱方式，再从磁盘计划源核/修订/终核并检查 HTTP status/result、详情/批量、
+query/export/fresh。受控响应不证明新策略的真实模型准确率或未见泛化，真实三家质量由 A 独审。
+
+### B1 离线交接与冻结（2026-12-02）
+
+12 个不同直接用例已分批通过：HTTP v7/v8 两条非空完整链；CLI v8/默认 v6 两条完整链；
+保存 v7 被省略选择的新计划继承且自身终核拒绝不外放；真实 v1/v4 作者通过省略选择的 v2
+保存稿复核；3 个非法/不适用选择零网关创建；2 个旧序列化 fingerprint；
+另 1 个接受后原稿变更的失败任务，其 queued/failed status 与 result 均 200，旧非空稿可读，
+复核新增发送 0。前两条 HTTP 正例复用初批回执，HTTP 元数据失败路径另作直接复验；
+不声称一次最终完整 suite 全绿，也未宽跑或修改 GK/GL 的正确旧断言。
+
+执行环境统一先 `source scripts/quote_dev_env.sh`，Python 固定
+`/home/python/miniconda3/envs/Quote/bin/python`。本轮精确命令中的公共前缀为：
+
+```bash
+/home/python/miniconda3/envs/Quote/bin/python -m pytest -q -x \
+  -o cache_dir=/home/python/Quote/data/QuoteBak/company-profile-6gm-b1-4E90K9CT/cache \
+  --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6gm-b1-4E90K9CT/<批次> \
+  tests/unit/test_research/test_company_profile_6gm_processing_policy.py
+```
+
+批次 `verified` 不加筛选：2 HTTP 通过，随后共享测试库复用旧 completed work 导致 CLI 非空断言
+失败，保留失败结论；只将夹具改为真实初始化空库的独立副本及原 readiness 回执，未改业务断言。
+批次 `remaining` 加 `-k 'not http'`：当时 9 passed / 2 deselected，152.95 秒。
+之后新增的 P1 单例在批次 `status-regression` 加 `-k 'accepted_review_source_changes'`：
+1 passed / 11 deselected，41.61 秒。最初禁用 cacheprovider 与 strict-config 不兼容而 exit 4，
+以及中止的初始化/ASGI 排障均不计通过。沙箱线程到事件循环唤醒不足仅以测试定时器处理，
+未替换 router/provider/phase/identity；本卡共 32 次脚本传输，真实模型/网络/付费调用均 0。
+
+编辑前备份加载得到的旧 canonical plan SHA256 固定为：
+v1 `031d2e125a0b906ec45709365cf45fafc7c320b0738d3fbf495b2a04db4df480`；
+省略选择的 v2 `3971959e338bd18ee8afa3532a1278c047f262e5652b14d73526cac929863512`。
+新测试验证一致。新增测试 Ruff 全通过；两个 owner 排除编辑前已有的
+SIM102/C408/BLE001 三项后全通过，原三项不属本卡修改范围。
+
+两个 owner 最终冻结 SHA256：
+
+```text
+task_entry.py 79146f7720b1235134f42c82856911a22cb46fb5a98d394f7cc4f970bdd18db0
+http_tasks.py 6275869fe14ec65c4d033e42728783a300c9e6d72dccec2afc3c69207afaa408
+test_company_profile_6gm_processing_policy.py da44fd3e74ad8ff6094b31dd00e5c9a2165eb3585404450f1f48f5705ee61f5a
+```
+
+本节是 B1 唯一交接入口，后续真实隔离服务/六任务及语义质量由 A/B3 接续；B1 未启动服务、
+探针或真实 LLM，也未调用 Git/提交/推送，A/B2/并行 futures 与初始 dirty 未处理。
+文档原 17669 字节前缀与开始备份逐字一致。已结束调试根、最终测试库/制品、缓存/日志和
+用毕的代码备份合计清理 18502090 逻辑字节；仅保留
+`data/QuoteBak/company-profile-6gm-b1-4E90K9CT/http_tasks.before.md`（17669 字节），
+用于 A 对本段追加范围核对，A 审核完即可清理；不按日期删除共享或未知归属临时目录。
