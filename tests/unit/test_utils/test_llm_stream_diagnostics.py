@@ -10,9 +10,10 @@ from utils.llm.errors import (
     LlmResponseParseError,
     LlmResponseTruncatedError,
     LlmSchemaValidationError,
+    LlmTransientTransportError,
 )
 from utils.llm.testing import ScriptedTransport
-from utils.llm.transport import _collect_openai_stream
+from utils.llm.transport import HttpxOpenAICompatibleTransport, _collect_openai_stream
 
 
 def _sse(*payloads: str) -> list[str]:
@@ -155,3 +156,107 @@ def test_bad_json_and_schema_failure_keep_finish_without_clearing_the_ledger():
     assert error.finish_reason == "stop"
     assert ledger["attempts"][0]["charged_tokens"] == 3
     assert ledger["attempts"][0]["error_code"] == "schema_validation_error"
+
+
+def test_incomplete_reasoning_stream_without_done_is_transient_not_schema_repair():
+    with pytest.raises(LlmTransientTransportError) as caught:
+        asyncio.run(_collect(_sse(
+            '{"id":"s7","model":"deepseek-v4-flash","choices":[{"delta":{"reasoning_content":"step 1"},"finish_reason":null}]}',
+            '{"id":"s7","model":"deepseek-v4-flash","choices":[{"delta":{"reasoning_content":" step 2"},"finish_reason":null}]}',
+        )))
+    err = caught.value
+    assert err.code == "transient_transport_error"
+    assert err.transport_error_type == "incomplete_stream"
+    assert err.transport_phase == "stream"
+    assert err.stream_summary is not None
+    assert err.stream_summary["event_count"] == 2
+    assert err.stream_summary["reasoning_present"] is True
+    assert err.stream_summary["reasoning_chars"] == len("step 1 step 2")
+    assert err.stream_summary["content_chars"] == 0
+    assert err.stream_summary["done"] is False
+    assert err.stream_summary["finish_reason"] is None
+
+    class _IncompleteStreamTransport:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        async def send(self, url, headers, payload, timeout_seconds):
+            self.calls += 1
+            raise LlmTransientTransportError(
+                "LLM provider closed stream before completion without answer content",
+                transport_error_type="incomplete_stream",
+                transport_phase="stream",
+                stream_summary=err.stream_summary,
+            )
+
+        async def close(self) -> None:
+            return None
+
+    budget = _budget()
+    transport = _IncompleteStreamTransport()
+    client = _client(
+        transport,
+        budget,
+        _config(max_retries=0, max_schema_repair_attempts=1),
+    )
+    with pytest.raises(LlmTransientTransportError) as client_err:
+        asyncio.run(client.complete(_request(max_output_tokens=1000)))
+    # Must NOT invoke schema_repair on incomplete_stream.
+    assert transport.calls == 1
+    assert client_err.value.transport_error_type == "incomplete_stream"
+    ledger = budget.snapshot()
+    assert ledger["attempts"][0]["status"] == "failed_or_cancelled"
+    assert ledger["attempts"][0]["stream_summary"]["reasoning_chars"] == len("step 1 step 2")
+
+
+def test_stream_abort_records_progress_summary_on_timeout():
+    class _StallingStreamResponse:
+        status_code = 200
+        headers = {"x-request-id": "req-stall-1"}
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb):
+            return False
+
+        async def aiter_lines(self):
+            yield 'data: {"id":"s8","choices":[{"delta":{"reasoning_content":"thinking hard"},"finish_reason":null}]}'
+            yield ""
+            yield 'data: {"id":"s8","choices":[{"delta":{"reasoning_content":" still going"},"finish_reason":null}]}'
+            yield ""
+            await asyncio.sleep(5)
+
+    class _FakeHttpxClient:
+        def stream(self, method, url, headers=None, json=None, timeout=None):
+            return _StallingStreamResponse()
+
+        async def aclose(self):
+            return None
+
+    budget = _budget()
+    transport = HttpxOpenAICompatibleTransport(client=_FakeHttpxClient())
+    cfg = _config(
+        timeout_seconds=1.0,
+        attempt_timeout_seconds=0.05,
+        max_retries=0,
+        max_schema_repair_attempts=0,
+    )
+    object.__setattr__(next(iter(cfg.profiles.values())), "stream", True)
+    client = _client(transport, budget, cfg)
+
+    with pytest.raises(LlmTransientTransportError) as caught:
+        asyncio.run(client.complete(_request(max_output_tokens=1000)))
+
+    summary = caught.value.stream_summary
+    assert summary is not None
+    assert summary["aborted"] is True
+    assert summary["event_count"] == 2
+    assert summary["reasoning_chars"] == len("thinking hard still going")
+    assert summary["content_chars"] == 0
+    assert summary["stream_opened_ms"] is not None
+    assert summary["first_event_ms"] is not None
+    assert summary["last_event_idle_ms"] is not None
+    ledger_summary = budget.snapshot()["attempts"][0]["stream_summary"]
+    assert ledger_summary["aborted"] is True
+    assert ledger_summary["event_count"] == 2

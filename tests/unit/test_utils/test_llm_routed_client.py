@@ -677,6 +677,40 @@ async def test_routed_client_preserves_client_timeout_diagnostics():
 
 
 @pytest.mark.asyncio
+async def test_routed_timeout_skips_short_residual_retry_and_fails_over_immediately():
+    """When attempt 1 exhausts attempt_timeout_seconds and the remaining routed
+    hop window is shorter than attempt_timeout_seconds, do not launch a doomed
+    same-source retry; fail over to the next healthy source immediately."""
+
+    class _SlowFirstSourceTransport(ScriptedTransport):
+        async def send(self, url, headers, payload, timeout_seconds):
+            if payload["model"] == "grok-4.5":
+                self.calls.append({
+                    "url": url,
+                    "model": payload["model"],
+                    "timeout_seconds": timeout_seconds,
+                })
+                await asyncio.sleep(1.0)
+            return await super().send(url, headers, payload, timeout_seconds)
+
+    config = _config(
+        timeout_seconds=0.30,
+        attempt_timeout_seconds=0.12,
+        max_retries=1,
+        max_hops=1,
+    )
+    transport = _SlowFirstSourceTransport([_success("ok", "gpt-5.6-luna")])
+    response = await _client(config, transport).complete(_request())
+
+    assert response.source_label == "pipio:gpt-5.6-luna"
+    assert response.failover_count == 1
+    # First source timed out at 0.12s inside a 0.15s hop window (0.03s left < 0.12s),
+    # so it must NOT launch a doomed 2nd same-source attempt.
+    assert len(transport.calls) == 2
+    assert response.attempts[0]["attempt_count"] == 1
+
+
+@pytest.mark.asyncio
 async def test_configuration_and_exhausted_deadline_do_not_fail_over():
     invalid = ScriptedTransport([_success("unused", "grok-4.5")])
     with pytest.raises(Exception) as captured:

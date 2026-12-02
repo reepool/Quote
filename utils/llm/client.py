@@ -937,6 +937,7 @@ class LlmClient:
                                 execution_deadline,
                                 routed_attempt_deadline or execution_deadline,
                             )
+                            attempt_stream_summaries: list[dict[str, Any]] = []
                             response = await self._send_attempt(
                                 url=url,
                                 headers=headers,
@@ -949,6 +950,7 @@ class LlmClient:
                                 max_attempts=max_attempts,
                                 logical_request_id=logical_id,
                                 source_label=source_label or profile.source_label,
+                                stream_summary_sink=attempt_stream_summaries,
                             )
                             if provider_coordinator is not None:
                                 if (
@@ -1155,11 +1157,17 @@ class LlmClient:
                             or time.monotonic() >= execution_deadline
                         )
                     )
+                    aborted_summary = (
+                        attempt_stream_summaries[-1]
+                        if locals().get("attempt_stream_summaries")
+                        else None
+                    )
                     last_error = (
                         LlmDeadlineExceededError(
                             transport_error_type="client_execution_deadline",
                             transport_phase="request",
                             transport_exception_type=type(exc).__name__,
+                            stream_summary=aborted_summary,
                         )
                         if execution_timeout
                         else LlmTransientTransportError(
@@ -1167,13 +1175,14 @@ class LlmClient:
                             transport_error_type="client_attempt_timeout",
                             transport_phase="request",
                             transport_exception_type=type(exc).__name__,
+                            stream_summary=aborted_summary,
                         )
                     )
                     llm_logger.warning(
                         "event=llm.attempt.timeout profile=%s request_id=%s attempt=%s/%s "
                         "code=%s elapsed_ms=%s remaining_seconds=%.1f "
                         "transport_error_type=%s transport_phase=%s "
-                        "transport_exception_type=%s",
+                        "transport_exception_type=%s stream_summary=%s",
                         profile.name,
                         request_id,
                         attempt_count,
@@ -1184,6 +1193,7 @@ class LlmClient:
                         last_error.transport_error_type,
                         last_error.transport_phase,
                         last_error.transport_exception_type,
+                        aborted_summary,
                     )
                     self._record_attempt_failure(
                         attempt_failures,
@@ -1191,11 +1201,6 @@ class LlmClient:
                         error=last_error,
                     )
                     if isinstance(last_error, LlmDeadlineExceededError):
-                        raise last_error from exc
-                    if (
-                        routed_attempt_deadline is not None
-                        and time.monotonic() >= routed_attempt_deadline
-                    ):
                         raise last_error from exc
                     if (
                         provider_coordinator is not None
@@ -1206,6 +1211,30 @@ class LlmClient:
                             status_code=last_error.status_code,
                         )
                         provider_failure_reported = True
+                    retry_deadline = (
+                        routed_attempt_deadline
+                        if routed_attempt_deadline is not None
+                        else execution_deadline
+                    )
+                    remaining_for_retry = (
+                        retry_deadline - time.monotonic()
+                        if retry_deadline is not None
+                        else 0.0
+                    )
+                    if remaining_for_retry < profile.attempt_timeout_seconds - 1e-6:
+                        if attempt_count < max_attempts:
+                            llm_logger.info(
+                                "event=llm.retry.skipped_insufficient_window "
+                                "profile=%s request_id=%s attempt=%s/%s "
+                                "remaining_seconds=%.1f attempt_timeout_seconds=%.1f",
+                                profile.name,
+                                request_id,
+                                attempt_count,
+                                max_attempts,
+                                max(0.0, remaining_for_retry),
+                                profile.attempt_timeout_seconds,
+                            )
+                        raise last_error from exc
                 except (
                     LlmResponseParseError,
                     LlmResponseTruncatedError,
@@ -1451,6 +1480,7 @@ class LlmClient:
         max_attempts: int,
         logical_request_id: str | None = None,
         source_label: str | None = None,
+        stream_summary_sink: list[dict[str, Any]] | None = None,
     ) -> TransportResponse:
         remaining = deadline - time.monotonic()
         if self.physical_budget is not None:
@@ -1487,9 +1517,19 @@ class LlmClient:
                     payload, attempt_timeout,
                 ), timeout=attempt_timeout,
             )
-        except BaseException:
+        except BaseException as exc:
+            pop_summary = getattr(self.transport, "pop_stream_summary", None)
+            aborted_summary = pop_summary(payload) if callable(pop_summary) else None
+            effective_summary = getattr(exc, "stream_summary", None) or aborted_summary
+            if effective_summary and stream_summary_sink is not None:
+                stream_summary_sink.append(dict(effective_summary))
             if ticket is not None:
-                self.physical_budget.settle(ticket, None, status="failed_or_cancelled")
+                self.physical_budget.settle(
+                    ticket,
+                    None,
+                    status="failed_or_cancelled",
+                    stream_summary=effective_summary,
+                )
             raise
         if ticket is not None:
             finish_reason, stream_summary = _diagnostics_from_payload(response.data)

@@ -157,6 +157,11 @@ class HttpxOpenAICompatibleTransport:
         self._max_connections = int(max_connections)
         self._max_keepalive_connections = int(max_keepalive_connections)
         self._closed = False
+        self._aborted_stream_summaries: dict[int, dict[str, Any]] = {}
+
+    def pop_stream_summary(self, payload: Mapping[str, Any]) -> dict[str, Any] | None:
+        """Consume any partial stream progress recorded before abort/timeout."""
+        return self._aborted_stream_summaries.pop(id(payload), None)
 
     async def _get_client(self) -> Any:
         if self._closed:
@@ -237,6 +242,41 @@ class HttpxOpenAICompatibleTransport:
         import httpx
 
         started = time.monotonic()
+        provider_request_id: str | None = None
+        progress: dict[str, Any] = {
+            "stream_opened_ms": None,
+            "first_event_ms": None,
+            "last_event_at": None,
+            "event_count": 0,
+            "content_parts": [],
+            "reasoning_chars": 0,
+            "finish_reason": None,
+            "done": False,
+            "usage_present": False,
+        }
+
+        def _build_abort_summary(*, aborted: bool) -> dict[str, Any]:
+            now = time.monotonic()
+            last_event_at = progress.get("last_event_at")
+            last_event_idle_ms = (
+                max(0, round((now - float(last_event_at)) * 1000))
+                if last_event_at is not None
+                else None
+            )
+            return _stream_summary(
+                event_count=int(progress["event_count"]),
+                content_parts=list(progress["content_parts"]),
+                reasoning_chars=int(progress["reasoning_chars"]),
+                finish_reason=progress["finish_reason"],
+                done=bool(progress["done"]),
+                usage_present=bool(progress["usage_present"]),
+                stream_opened_ms=progress["stream_opened_ms"],
+                first_event_ms=progress["first_event_ms"],
+                last_event_idle_ms=last_event_idle_ms,
+                elapsed_ms=max(0, round((now - started) * 1000)),
+                aborted=aborted,
+            )
+
         try:
             async with (await self._get_client()).stream(
                 "POST",
@@ -266,17 +306,20 @@ class HttpxOpenAICompatibleTransport:
                         provider_request_id=provider_request_id,
                     )
 
+                stream_opened_ms = max(0, round((time.monotonic() - started) * 1000))
+                progress["stream_opened_ms"] = stream_opened_ms
                 llm_logger.info(
                     "event=llm.stream.opened status_code=%s provider_request_id=%s "
                     "elapsed_ms=%s",
                     response.status_code,
                     provider_request_id,
-                    max(0, round((time.monotonic() - started) * 1000)),
+                    stream_opened_ms,
                 )
                 data = await _collect_openai_stream(
                     response.aiter_lines(),
                     provider_request_id=provider_request_id,
                     started=started,
+                    progress=progress,
                 )
                 return TransportResponse(
                     status_code=response.status_code,
@@ -284,20 +327,47 @@ class HttpxOpenAICompatibleTransport:
                     headers=response_headers,
                     provider_request_id=provider_request_id,
                 )
+        except asyncio.CancelledError:
+            abort_summary = _build_abort_summary(aborted=True)
+            if len(self._aborted_stream_summaries) >= 64:
+                self._aborted_stream_summaries.pop(
+                    next(iter(self._aborted_stream_summaries))
+                )
+            self._aborted_stream_summaries[id(payload)] = abort_summary
+            llm_logger.warning(
+                "event=llm.stream.aborted provider_request_id=%s elapsed_ms=%s "
+                "stream_opened_ms=%s first_event_ms=%s last_event_idle_ms=%s "
+                "event_count=%s reasoning_chars=%s content_chars=%s",
+                provider_request_id,
+                abort_summary.get("elapsed_ms"),
+                abort_summary.get("stream_opened_ms"),
+                abort_summary.get("first_event_ms"),
+                abort_summary.get("last_event_idle_ms"),
+                abort_summary.get("event_count"),
+                abort_summary.get("reasoning_chars"),
+                abort_summary.get("content_chars"),
+            )
+            raise
         except httpx.TimeoutException as exc:
-            raise _transport_failure(
+            failure = _transport_failure(
                 exc, url=url, started=started, stream=True
-            ) from exc
+            )
+            failure.stream_summary = _build_abort_summary(aborted=True)
+            raise failure from exc
         except httpx.TransportError as exc:
-            raise _transport_failure(
+            failure = _transport_failure(
                 exc, url=url, started=started, stream=True
-            ) from exc
+            )
+            failure.stream_summary = _build_abort_summary(aborted=True)
+            raise failure from exc
         except LlmError:
             raise
         except Exception as exc:
-            raise _transport_failure(
+            failure = _transport_failure(
                 exc, url=url, started=started, stream=True
-            ) from exc
+            )
+            failure.stream_summary = _build_abort_summary(aborted=True)
+            raise failure from exc
 
     async def release_client(self) -> None:
         """Close the live HTTP client on the loop that owns it.
@@ -329,10 +399,15 @@ def _stream_summary(
     finish_reason: str | None,
     done: bool,
     usage_present: bool,
+    stream_opened_ms: int | None = None,
+    first_event_ms: int | None = None,
+    last_event_idle_ms: int | None = None,
+    elapsed_ms: int | None = None,
+    aborted: bool = False,
 ) -> dict[str, Any]:
     """Counts and hashes only. The raw stream is not retained."""
     content = "".join(content_parts)
-    return {
+    result: dict[str, Any] = {
         "event_count": event_count,
         "content_fragments": len(content_parts),
         "content_chars": len(content),
@@ -343,6 +418,17 @@ def _stream_summary(
         "done": done,
         "usage_present": usage_present,
     }
+    if stream_opened_ms is not None:
+        result["stream_opened_ms"] = stream_opened_ms
+    if first_event_ms is not None:
+        result["first_event_ms"] = first_event_ms
+    if last_event_idle_ms is not None:
+        result["last_event_idle_ms"] = last_event_idle_ms
+    if elapsed_ms is not None:
+        result["elapsed_ms"] = elapsed_ms
+    if aborted:
+        result["aborted"] = True
+    return result
 
 
 async def _collect_openai_stream(
@@ -350,8 +436,11 @@ async def _collect_openai_stream(
     *,
     provider_request_id: str | None,
     started: float,
+    progress: dict[str, Any] | None = None,
 ) -> Mapping[str, Any]:
-    content_parts: list[str] = []
+    content_parts: list[str] = (
+        progress["content_parts"] if progress is not None else []
+    )
     finish_reason: str | None = None
     response_id: str | None = None
     model: str | None = None
@@ -368,11 +457,20 @@ async def _collect_openai_stream(
             finish_reason=finish_reason,
             done=done,
             usage_present=usage is not None,
+            stream_opened_ms=(
+                progress.get("stream_opened_ms") if progress is not None else None
+            ),
+            first_event_ms=(
+                progress.get("first_event_ms") if progress is not None else None
+            ),
         )
 
     async for event_data in _iter_sse_data(lines):
         if event_data == "[DONE]":
             done = True
+            if progress is not None:
+                progress["done"] = True
+                progress["last_event_at"] = time.monotonic()
             break
         try:
             chunk = json.loads(event_data)
@@ -386,12 +484,19 @@ async def _collect_openai_stream(
                 "LLM provider streaming chunk is not an object",
                 stream_summary=summary(),
             )
+        now = time.monotonic()
         event_count += 1
+        if progress is not None:
+            progress["event_count"] = event_count
+            progress["last_event_at"] = now
         if event_count == 1:
+            first_event_ms = max(0, round((now - started) * 1000))
+            if progress is not None:
+                progress["first_event_ms"] = first_event_ms
             llm_logger.info(
                 "event=llm.stream.first_event provider_request_id=%s elapsed_ms=%s",
                 provider_request_id,
-                max(0, round((time.monotonic() - started) * 1000)),
+                first_event_ms,
             )
         if chunk.get("id"):
             response_id = str(chunk["id"])
@@ -399,6 +504,8 @@ async def _collect_openai_stream(
             model = str(chunk["model"])
         if isinstance(chunk.get("usage"), Mapping):
             usage = chunk["usage"]
+            if progress is not None:
+                progress["usage_present"] = True
 
         choices = chunk.get("choices")
         if not isinstance(choices, list):
@@ -414,6 +521,8 @@ async def _collect_openai_stream(
                 continue
             if choice.get("finish_reason") is not None:
                 finish_reason = str(choice["finish_reason"])
+                if progress is not None:
+                    progress["finish_reason"] = finish_reason
             message = choice.get("delta")
             if not isinstance(message, Mapping):
                 message = choice.get("message")
@@ -425,10 +534,19 @@ async def _collect_openai_stream(
                     reasoning = _stream_content_text(message.get(key))
                     if reasoning:
                         reasoning_chars += len(reasoning)
+                        if progress is not None:
+                            progress["reasoning_chars"] = reasoning_chars
 
-    if event_count == 0 and not done:
-        raise LlmResponseParseError(
-            "LLM provider returned an empty streaming response",
+    if not done and finish_reason is None and not content_parts:
+        if event_count == 0:
+            raise LlmResponseParseError(
+                "LLM provider returned an empty streaming response",
+                stream_summary=summary(),
+            )
+        raise LlmTransientTransportError(
+            "LLM provider closed stream before completion without answer content",
+            transport_error_type="incomplete_stream",
+            transport_phase="stream",
             stream_summary=summary(),
         )
     return {

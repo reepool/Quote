@@ -20,9 +20,9 @@
    - 逻辑 profile：`workpaper_review`（公司画像独立源审查）、`corporate_action_semantic_verification`（CNInfo 公司行动 Stage 2 独立语义复核）
    - 池容量：`total_concurrency=20`、`queue_size=300`、`borrow_idle_capacity=true`、`failover.max_hops=2`（保持 `workpaper_review` 池容量与 `route_fingerprint("workpaper_review")` 稳定不变）
    - 成员与权重：
-     - `scorpio:grok-4.7`（`grok-4.7`，权重 `8`，约 80%）：独立源审查主力，`reasoning_effort="high"`、`attempt_timeout_seconds=540`、`timeout_seconds=1800`
-     - `deepseek:deepseek-flash`（权重 `1`，约 10% + 闲置借用/故障转移）：`reasoning_effort="high"`、`attempt_timeout_seconds=420`
-     - `scorpio:deepseek-flash`（权重 `1`，约 10% + 闲置借用/故障转移）：`reasoning_effort="high"`、`attempt_timeout_seconds=420`、`max_retries=2`、`min_output_tokens=32768`
+     - `scorpio:grok-4.7`（`grok-4.7`，权重 `8`）：独立源审查主力，`reasoning_effort="high"`、`attempt_timeout_seconds=900`、`timeout_seconds=2700`、`max_retries=0`（单次给足 15 分钟深度审查窗口，超时立即故障转移，不在慢源上触发无效短重试）
+     - `deepseek:deepseek-flash`（权重 `2`，首选高可靠官源故障转移目标）：`reasoning_effort="high"`、`attempt_timeout_seconds=600`、`timeout_seconds=2700`、`max_retries=1`
+     - `scorpio:deepseek-flash`（权重 `1`，次选闲置借用/故障转移）：`reasoning_effort="high"`、`attempt_timeout_seconds=600`、`timeout_seconds=2700`、`max_retries=1`、`min_output_tokens=32768`
    - 不包含 `zai:glm-5.3-flash`（避免严格审查漏检与严重度降级）。
 
 - 暂不参与负载均衡：`scorpio:gpt-terra-luna`（`gpt-6.1-terra`）与 `scorpio:gemini-3.8-flash-high`（`gemini-3.8-flash-high`）的实际 profile 保留但 `enabled=false`；`semantic_extraction__scorpio_grok` 与 `corporate_action_title_classification__scorpio_grok` 保留启用以兼容直接单源调用，但已从 `shared_semantic` 池移除。
@@ -44,7 +44,7 @@
 `borrow_idle_capacity=true` 表示首选成员繁忙、熔断或不可用时，健康成员可以借用空闲容量，因此短时间实际比例可能偏离配置权重。若更重视严格比例而不是吞吐，可关闭借用，但故障成员可能导致容量闲置。
 
 超时与连接约束协同规则：
-- 路由首跳分摊窗口为 `timeout_seconds / eligible_attempts`（3 成员 + `max_hops=2` 时分母为 `3`）。当前抽取类 profile 配置 `timeout_seconds=1500`（`semantic_extraction__zai` 为 `2700`，首跳 `900s >= 900s`；其余首跳 `500s >= 420s`）、分类类 `1320`（`corporate_action_title_classification__zai` 为 `1800`，首跳 `600s >= 540s`；其余首跳 `440s >= 420s`）、审查与独立复核类 `1800`（首跳 `600s >= 540s`），排队超时 `queue_timeout_seconds=900~1200`，避免高并发或长思考请求在排队或首跳即被误杀。
+- 路由首跳分摊窗口为 `timeout_seconds / eligible_attempts`（3 成员 + `max_hops=2` 时分母为 `3`）。当前抽取类 profile 配置 `timeout_seconds=1500`（`semantic_extraction__zai` 为 `2700`，首跳 `900s >= 900s`；其余首跳 `500s >= 420s`）、分类类 `1320`（`corporate_action_title_classification__zai` 为 `1800`，首跳 `600s >= 540s`；其余首跳 `440s >= 420s`）、审查与独立复核类 `2700`（首跳 `900s >= 900s`；Grok 单次 `900s` + `max_retries=0`，DeepSeek 备源 `600s`），排队超时 `queue_timeout_seconds=900~1200`。当同源单次超时后剩余源窗口不足一个完整 `attempt_timeout_seconds` 时，网关自动跳过无效短重试并立即切源；未收到 `[DONE]` 且无 `finish_reason`/正文的半截断流按 `transient_transport_error`（`incomplete_stream`）处理，不再触发 `schema_repair`，且超时取消会保留流进度快照供排障。
 - 实际 profile 可声明 `min_output_tokens`（如 `scorpio:deepseek` 为 `32768`）与 `disable_thinking`（布尔值）；当 `min_output_tokens > 0` 时，网关自动按 `max(request.max_output_tokens, profile.min_output_tokens)` 发送并计入预算预留。
 - 共享 `HttpxOpenAICompatibleTransport` 连接数按各独立 `provider_resource` 的 `http_max_connections` 求和（受安全上限约束），防止多源高并发时触发 `httpx.PoolTimeout`。
 

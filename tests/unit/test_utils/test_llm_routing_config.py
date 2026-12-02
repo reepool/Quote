@@ -439,7 +439,7 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
         "deepseek:deepseek-flash",
         "scorpio:deepseek-flash",
     ]
-    assert [member.weight for member in review_pool.members] == [8, 1, 1]
+    assert [member.weight for member in review_pool.members] == [8, 2, 1]
     for resource in config.provider_resources.values():
         assert resource.workload_weights["cninfo_announcement_only_xdxr_triage"] == 1
 
@@ -559,10 +559,16 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert config.provider_resources["deepseek"].requests_per_minute == 20
     assert profiles["workpaper_review__scorpio_grok"].enabled is True
     assert profiles["workpaper_review__scorpio_grok"].reasoning_effort == "high"
-    assert profiles["workpaper_review__scorpio_grok"].attempt_timeout_seconds == 540
-    assert profiles["workpaper_review__scorpio_grok"].timeout_seconds == 1800
+    assert profiles["workpaper_review__scorpio_grok"].attempt_timeout_seconds == 900
+    assert profiles["workpaper_review__scorpio_grok"].timeout_seconds == 2700
+    assert profiles["workpaper_review__scorpio_grok"].max_retries == 0
     assert profiles["workpaper_review__deepseek"].enabled is True
+    assert profiles["workpaper_review__deepseek"].attempt_timeout_seconds == 600
+    assert profiles["workpaper_review__deepseek"].timeout_seconds == 2700
     assert profiles["workpaper_review__scorpio_deepseek"].enabled is True
+    assert profiles["workpaper_review__scorpio_deepseek"].attempt_timeout_seconds == 600
+    assert profiles["workpaper_review__scorpio_deepseek"].timeout_seconds == 2700
+    assert profiles["workpaper_review__scorpio_deepseek"].max_retries == 1
     assert profiles["workpaper_review__scorpio_deepseek"].min_output_tokens == 32768
     assert profiles["semantic_extraction__scorpio_gemini"].api_key_env == (
         "QUOTE_LLM_SCORPIO_GEMINI_API_KEY"
@@ -610,7 +616,7 @@ def test_repository_llm_config_routes_dual_pools_with_coherent_timeouts_and_tran
     ]
     assert [member.weight for member in config.pools["workpaper_review"].members] == [
         8,
-        1,
+        2,
         1,
     ]
 
