@@ -24,7 +24,7 @@ v1 两者为 null、selection 为 legacy_v1，不推断历史指南；v2 省略�
 GET 只读当前账本/安装标记，不安装策略、恢复任务、创建 worker/gateway 或全量读取画像；
 未配置/不可用为503，凭据错误为401。已有 task_id 的 status/result 契约保持。
 “99家公司可读”和“可提交新处理”相互独立；本接口不能续额或证明正式质量通过。
-主服务是否已加载该接口，以 A 的实际服务核验为准。
+2026-12-02 用户重启后，8000主服务该GET已实际返回200：原v1王府井窗口为exhausted、剩余0、无在途；supported_section_guides含v8仅表示代码支持，未安装新处理窗口。[实际核验](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/after.json)同时确认99家公司原读取内容及555文件不变。
 
 ## 当前入口与策略选择（2026-12-02，6.GM）
 

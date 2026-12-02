@@ -1,6 +1,6 @@
 # 公司画像分阶段验收计划
 
-2026-12-02 6.GN只读窗口查询16直接用例通过、实际主99及原任务读取成立；新GET仍待服务加载，sudo密码权限使一次重启未执行，部署后核验未评。见[结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/result.md)。本轮0新模型/任务/费用，无新版准确率或正式规模结论，不把旧策略余0当新处理额度。
+2026-12-02 6.GN已全部收口：用户重启后新窗口GET/原任务status-result/目录/详情/批量/缺项计划均200；目录99、完整读取投影及555文件/配置/策略/账本与前置一致，旧v1窗口余0、0在途。见[结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/result.md)及[实际回执](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/after.json)。沿用16同版用例，本次0模型/新任务/费用；部署完成不改变正式质量未通过结论，不把支持v8当新额度或新准确率。
 
 2026-12-02 [6.GN](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-live-research-status-card.md)仅收口普通研究服务的窗口可见性和代码加载，真实处理/模型/付费/新任务预算0；已安装旧策略及99/555保护，新GET与实际读取核验不算95%/99%或规模验收。GM已结束，不借其额度接续。
 

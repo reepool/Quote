@@ -1,6 +1,6 @@
 # 公司画像交付路径与开发任务卡
 
-2026-12-02 [6.GN开发与直接验证已完成、加载待办](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/result.md)：原鉴权GET窗口状态与只读Postman集合已交，16窄用例通过，旧status/result保持；实际99目录/详情/批量/计划/旧任务200，旧窗口余0，新GET旧进程405。一次既有授权重启被sudo密码要求阻塞，待操作者重启后核验，不把代码完成称部署完成。0新模型/任务/策略，原正式质量与规模边界保持。
+2026-12-02 [6.GN开发及部署核验已全部收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/result.md)：用户重启后新GET实际200，旧status/result及画像目录/详情/批量/计划均200；99/555、完整画像投影、原配置/策略/账本保护成立，旧v1窗口余0。16同版直接回执复用，0新模型/任务/策略，临时核验工具用后清、本人隔离Git。接口主线结束，下一应聚焦主要赚钱方式的章节供源和源审稳定性，有因果优化后才规划正式前瞻；普通缺项/供应链不追满，不原样再跑GM三家或自动新20/100。
 
 2026-12-02 当前接续[6.GN普通研究服务状态与主入口交付](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-live-research-status-card.md)：原任务owner新增有鉴权只读窗口查询，区分代码支持的v8和已安装旧策略/耗尽额度；核无在途后尝试既有授权服务加载并做实际API核验。0新任务/模型/策略或生产启用，原99/555、旧窗口和正式质量失败保持；B窄实现/验证，A有限审核/加载/清理/隔离Git同卡闭环。
 
