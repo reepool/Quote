@@ -33,7 +33,13 @@ from .models import LlmConfig, LlmMessage, LlmProfile, LlmRequest, LlmResponse, 
 from .orchestration import LlmPoolCoordinatorRegistry, ProviderCoordinatorRegistry
 from .rate_limit import ProfileLimiterRegistry
 from .schema import compact_schema_instruction, normalize_schema, validate_data
-from .transport import AsyncTransport, HttpxOpenAICompatibleTransport, TransportResponse
+from .transport import (
+    AsyncTransport,
+    HttpxOpenAICompatibleTransport,
+    TransportResponse,
+    bind_stream_summary_sink,
+    reset_stream_summary_sink,
+)
 
 llm_logger = logging.getLogger("LLM")
 _GLOBAL_LIMITERS = ProfileLimiterRegistry()
@@ -1211,28 +1217,33 @@ class LlmClient:
                             status_code=last_error.status_code,
                         )
                         provider_failure_reported = True
-                    retry_deadline = (
-                        routed_attempt_deadline
+                    effective_attempt_budget = min(
+                        profile.attempt_timeout_seconds,
+                        routed_attempt_timeout_seconds
+                        if routed_attempt_timeout_seconds is not None
+                        else timeout_seconds,
+                    )
+                    remaining_for_retry = self._remaining_retry_window(
+                        execution_deadline=execution_deadline,
+                        routed_attempt_deadline=routed_attempt_deadline,
+                    )
+                    min_retry_window = (
+                        effective_attempt_budget
                         if routed_attempt_deadline is not None
-                        else execution_deadline
+                        else effective_attempt_budget * 0.5
                     )
-                    remaining_for_retry = (
-                        retry_deadline - time.monotonic()
-                        if retry_deadline is not None
-                        else 0.0
-                    )
-                    if remaining_for_retry < profile.attempt_timeout_seconds - 1e-6:
+                    if remaining_for_retry < min_retry_window - 1e-6:
                         if attempt_count < max_attempts:
                             llm_logger.info(
                                 "event=llm.retry.skipped_insufficient_window "
                                 "profile=%s request_id=%s attempt=%s/%s "
-                                "remaining_seconds=%.1f attempt_timeout_seconds=%.1f",
+                                "remaining_seconds=%.1f min_retry_window=%.1f",
                                 profile.name,
                                 request_id,
                                 attempt_count,
                                 max_attempts,
                                 max(0.0, remaining_for_retry),
-                                profile.attempt_timeout_seconds,
+                                min_retry_window,
                             )
                         raise last_error from exc
                 except (
@@ -1353,6 +1364,32 @@ class LlmClient:
                     if last_error is not None:
                         raise last_error
                     raise LlmError("provider_error", "LLM request failed")
+                if not repair_pending:
+                    effective_attempt_budget = min(
+                        profile.attempt_timeout_seconds,
+                        routed_attempt_timeout_seconds
+                        if routed_attempt_timeout_seconds is not None
+                        else timeout_seconds,
+                    )
+                    remaining_for_retry = self._remaining_retry_window(
+                        execution_deadline=execution_deadline,
+                        routed_attempt_deadline=routed_attempt_deadline,
+                    )
+                    if remaining_for_retry < effective_attempt_budget * 0.5 - 1e-6:
+                        llm_logger.info(
+                            "event=llm.retry.skipped_insufficient_window "
+                            "profile=%s request_id=%s attempt=%s/%s "
+                            "remaining_seconds=%.1f min_retry_window=%.1f",
+                            profile.name,
+                            request_id,
+                            attempt_count,
+                            max_attempts,
+                            max(0.0, remaining_for_retry),
+                            effective_attempt_budget * 0.5,
+                        )
+                        if last_error is not None:
+                            raise last_error
+                        raise LlmError("provider_error", "LLM request failed")
                 llm_logger.debug(
                     "event=llm.retry.pending profile=%s request_id=%s "
                     "next_attempt=%s/%s "
@@ -1466,6 +1503,29 @@ class LlmClient:
             return
         target.append(failure)
 
+    def _remaining_retry_window(
+        self,
+        *,
+        execution_deadline: Optional[float],
+        routed_attempt_deadline: Optional[float],
+    ) -> float:
+        retry_deadline = (
+            routed_attempt_deadline
+            if routed_attempt_deadline is not None
+            else execution_deadline
+        )
+        remaining = (
+            retry_deadline - time.monotonic()
+            if retry_deadline is not None
+            else 0.0
+        )
+        if self.physical_budget is not None:
+            try:
+                remaining = min(remaining, self.physical_budget.remaining())
+            except LlmDeadlineExceededError:
+                return 0.0
+        return remaining
+
     async def _send_attempt(
         self,
         *,
@@ -1509,6 +1569,8 @@ class LlmClient:
                 logical_request_id=logical_request_id,
                 source_label=source_label,
             )
+        local_stream_sink: list[dict[str, Any]] = []
+        sink_token = bind_stream_summary_sink(local_stream_sink)
         try:
             response = await asyncio.wait_for(
                 self.transport.send(
@@ -1518,8 +1580,7 @@ class LlmClient:
                 ), timeout=attempt_timeout,
             )
         except BaseException as exc:
-            pop_summary = getattr(self.transport, "pop_stream_summary", None)
-            aborted_summary = pop_summary(payload) if callable(pop_summary) else None
+            aborted_summary = local_stream_sink[-1] if local_stream_sink else None
             effective_summary = getattr(exc, "stream_summary", None) or aborted_summary
             if effective_summary and stream_summary_sink is not None:
                 stream_summary_sink.append(dict(effective_summary))
@@ -1531,6 +1592,8 @@ class LlmClient:
                     stream_summary=effective_summary,
                 )
             raise
+        finally:
+            reset_stream_summary_sink(sink_token)
         if ticket is not None:
             finish_reason, stream_summary = _diagnostics_from_payload(response.data)
             self.physical_budget.settle(

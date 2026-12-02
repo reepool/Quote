@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import hashlib
 import inspect
 import json
@@ -18,6 +19,22 @@ from .errors import LlmError, LlmResponseParseError, LlmTransientTransportError
 
 
 llm_logger = logging.getLogger("LLM")
+_ACTIVE_STREAM_SUMMARY_SINK: contextvars.ContextVar[
+    list[dict[str, Any]] | None
+] = contextvars.ContextVar("llm_active_stream_summary_sink", default=None)
+
+
+def bind_stream_summary_sink(
+    sink: list[dict[str, Any]],
+) -> contextvars.Token[list[dict[str, Any]] | None]:
+    """Bind a per-attempt list that captures aborted stream progress across wrappers."""
+    return _ACTIVE_STREAM_SUMMARY_SINK.set(sink)
+
+
+def reset_stream_summary_sink(
+    token: contextvars.Token[list[dict[str, Any]] | None],
+) -> None:
+    _ACTIVE_STREAM_SUMMARY_SINK.reset(token)
 
 
 def _root_exception(exc: BaseException) -> BaseException:
@@ -157,11 +174,6 @@ class HttpxOpenAICompatibleTransport:
         self._max_connections = int(max_connections)
         self._max_keepalive_connections = int(max_keepalive_connections)
         self._closed = False
-        self._aborted_stream_summaries: dict[int, dict[str, Any]] = {}
-
-    def pop_stream_summary(self, payload: Mapping[str, Any]) -> dict[str, Any] | None:
-        """Consume any partial stream progress recorded before abort/timeout."""
-        return self._aborted_stream_summaries.pop(id(payload), None)
 
     async def _get_client(self) -> Any:
         if self._closed:
@@ -329,11 +341,9 @@ class HttpxOpenAICompatibleTransport:
                 )
         except asyncio.CancelledError:
             abort_summary = _build_abort_summary(aborted=True)
-            if len(self._aborted_stream_summaries) >= 64:
-                self._aborted_stream_summaries.pop(
-                    next(iter(self._aborted_stream_summaries))
-                )
-            self._aborted_stream_summaries[id(payload)] = abort_summary
+            sink = _ACTIVE_STREAM_SUMMARY_SINK.get()
+            if sink is not None:
+                sink.append(abort_summary)
             llm_logger.warning(
                 "event=llm.stream.aborted provider_request_id=%s elapsed_ms=%s "
                 "stream_opened_ms=%s first_event_ms=%s last_event_idle_ms=%s "
@@ -537,14 +547,14 @@ async def _collect_openai_stream(
                         if progress is not None:
                             progress["reasoning_chars"] = reasoning_chars
 
-    if not done and finish_reason is None and not content_parts:
+    if not done and finish_reason is None:
         if event_count == 0:
             raise LlmResponseParseError(
                 "LLM provider returned an empty streaming response",
                 stream_summary=summary(),
             )
         raise LlmTransientTransportError(
-            "LLM provider closed stream before completion without answer content",
+            "LLM provider closed stream before completion",
             transport_error_type="incomplete_stream",
             transport_phase="stream",
             stream_summary=summary(),

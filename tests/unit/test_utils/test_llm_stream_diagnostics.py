@@ -260,3 +260,76 @@ def test_stream_abort_records_progress_summary_on_timeout():
     ledger_summary = budget.snapshot()["attempts"][0]["stream_summary"]
     assert ledger_summary["aborted"] is True
     assert ledger_summary["event_count"] == 2
+
+
+def test_stream_abort_propagates_through_receipt_transport_wrapper():
+    """Verify ContextVar stream summary crosses opaque transport wrappers
+    (such as company_profile._TaskReceiptTransport) without wrapper hooks."""
+
+    class _StallingStreamResponse:
+        status_code = 200
+        headers = {"x-request-id": "req-wrap-1"}
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb):
+            return False
+
+        async def aiter_lines(self):
+            yield 'data: {"id":"s9","choices":[{"delta":{"reasoning_content":"deep review"},"finish_reason":null}]}'
+            yield ""
+            await asyncio.sleep(5)
+
+    class _FakeHttpxClient:
+        def stream(self, method, url, headers=None, json=None, timeout=None):
+            return _StallingStreamResponse()
+
+        async def aclose(self):
+            return None
+
+    class _OpaqueReceiptWrapper:
+        def __init__(self, delegate) -> None:
+            self.delegate = delegate
+
+        async def send(self, url, headers, payload, timeout_seconds):
+            return await self.delegate.send(url, headers, payload, timeout_seconds)
+
+        async def close(self) -> None:
+            await self.delegate.close()
+
+    budget = _budget()
+    inner = HttpxOpenAICompatibleTransport(client=_FakeHttpxClient())
+    wrapped = _OpaqueReceiptWrapper(inner)
+    cfg = _config(
+        timeout_seconds=1.0,
+        attempt_timeout_seconds=0.05,
+        max_retries=0,
+        max_schema_repair_attempts=0,
+    )
+    object.__setattr__(next(iter(cfg.profiles.values())), "stream", True)
+    client = _client(wrapped, budget, cfg)
+
+    with pytest.raises(LlmTransientTransportError) as caught:
+        asyncio.run(client.complete(_request(max_output_tokens=1000)))
+
+    summary = caught.value.stream_summary
+    assert summary is not None
+    assert summary["aborted"] is True
+    assert summary["event_count"] == 1
+    assert summary["reasoning_chars"] == len("deep review")
+    assert budget.snapshot()["attempts"][0]["stream_summary"]["aborted"] is True
+
+
+def test_incomplete_mid_content_stream_without_done_is_transient_not_schema_repair():
+    with pytest.raises(LlmTransientTransportError) as caught:
+        asyncio.run(_collect(_sse(
+            '{"id":"s10","model":"deepseek-v4-flash","choices":[{"delta":{"content":"{\\"label\\":\\"par"},"finish_reason":null}]}',
+        )))
+    err = caught.value
+    assert err.code == "transient_transport_error"
+    assert err.transport_error_type == "incomplete_stream"
+    assert err.stream_summary is not None
+    assert err.stream_summary["content_chars"] == len('{"label":"par')
+    assert err.stream_summary["done"] is False
+    assert err.stream_summary["finish_reason"] is None

@@ -711,6 +711,39 @@ async def test_routed_timeout_skips_short_residual_retry_and_fails_over_immediat
 
 
 @pytest.mark.asyncio
+async def test_routed_slow_non_timeout_failure_skips_short_residual_retry():
+    """A slow non-timeout failure (e.g. incomplete_stream late in the hop) with
+    < 50% of the effective attempt budget left must skip same-source retry and
+    fail over immediately to the next healthy source."""
+
+    class _LateIncompleteStreamTransport(ScriptedTransport):
+        async def send(self, url, headers, payload, timeout_seconds):
+            if payload["model"] == "grok-4.5":
+                self.calls.append({"model": payload["model"]})
+                await asyncio.sleep(0.11)
+                raise LlmTransientTransportError(
+                    "LLM provider closed stream before completion",
+                    transport_error_type="incomplete_stream",
+                    transport_phase="stream",
+                )
+            return await super().send(url, headers, payload, timeout_seconds)
+
+    config = _config(
+        timeout_seconds=0.30,
+        attempt_timeout_seconds=0.14,
+        max_retries=1,
+        max_hops=1,
+    )
+    transport = _LateIncompleteStreamTransport([_success("ok", "gpt-5.6-luna")])
+    response = await _client(config, transport).complete(_request())
+
+    assert response.source_label == "pipio:gpt-5.6-luna"
+    assert response.failover_count == 1
+    assert len(transport.calls) == 2
+    assert response.attempts[0]["attempt_count"] == 1
+
+
+@pytest.mark.asyncio
 async def test_configuration_and_exhausted_deadline_do_not_fail_over():
     invalid = ScriptedTransport([_success("unused", "grok-4.5")])
     with pytest.raises(Exception) as captured:
