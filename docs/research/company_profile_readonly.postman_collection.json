@@ -1,0 +1,58 @@
+{
+  "info": {
+    "name": "Quote 公司画像：读取、缺项与任务窗口",
+    "description": "研究版只读使用入口。全部请求只读取已有结果或生成补读计划，不提交年报处理任务、不调用LLM。普通读取不需要任务凭据；任务窗口及历史任务状态使用服务器既有专用Bearer。research_task_token仅在本地Postman填写，不保存进共享导出。窗口remaining_submissions=0时不能提交新处理；支持v8不等于已安装策略使用v8。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "base_url", "value": "http://192.168.188.66:8000"},
+    {"key": "instrument_id", "value": "600350.SH"},
+    {"key": "research_task_token", "value": ""},
+    {"key": "historical_task_id", "value": "profile-http-f2f27d6402ad6806e257b3e1c99719e2"}
+  ],
+  "item": [
+    {
+      "name": "1 已有画像目录（不处理新公司）",
+      "request": {"method": "GET", "url": "{{base_url}}/api/v1/research/company/annual-profiles"}
+    },
+    {
+      "name": "2 单股画像及information_gaps",
+      "request": {"method": "GET", "url": "{{base_url}}/api/v1/research/company/{{instrument_id}}/annual-profile"}
+    },
+    {
+      "name": "3 明确股票列表批量读取",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"instrument_ids\": [\"600350.SH\", \"601688.SH\", \"000750.SZ\", \"600977.SH\"]\n}", "options": {"raw": {"language": "json"}}},
+        "url": "{{base_url}}/api/v1/research/company/annual-profiles/query"
+      }
+    },
+    {
+      "name": "4 仅生成单股补读计划（不执行）",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"request_id\": \"postman-research-plan-1\",\n  \"targets\": [{\"element\": \"scale_and_mix\", \"question\": \"核对2025年报其他业务租赁收入的主体与表列口径，区分合计与租赁收入。\"}]\n}", "options": {"raw": {"language": "json"}}},
+        "url": "{{base_url}}/api/v1/research/company/{{instrument_id}}/annual-profile/enrichment-plan",
+        "description": "问题示例针对默认山东高速，切换股票时请同步修改问题。返回计划不代表已开始执行或解除已有使用限制。"
+      }
+    },
+    {
+      "name": "5 当前有限任务窗口（需要Bearer）",
+      "request": {
+        "method": "GET",
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{research_task_token}}", "type": "string"}]},
+        "url": "{{base_url}}/api/v1/research/company/annual-profile-tasks"
+      }
+    },
+    {
+      "name": "6 历史任务状态及原窗口额度（需要Bearer）",
+      "request": {
+        "method": "GET",
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{research_task_token}}", "type": "string"}]},
+        "url": "{{base_url}}/api/v1/research/company/annual-profile-tasks/{{historical_task_id}}"
+      }
+    }
+  ]
+}

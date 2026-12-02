@@ -75,18 +75,38 @@ async def close_annual_profile_tasks(app) -> None:
         await service.close()
 
 
-def annual_profile_tasks(request: Request, authorization: str | None = Header(default=None)) -> CompanyProfileHttpTasks:
+def _require_task_credential(authorization: str | None) -> None:
     expected = os.environ.get("QUOTE_COMPANY_PROFILE_TASK_TOKEN", "").strip()
     if not expected:
         raise HTTPException(status_code=503, detail="company_profile_task_credential_not_configured")
     if not authorization or not hmac.compare_digest(authorization.encode(), ("Bearer " + expected).encode()):
         raise HTTPException(status_code=401, detail="company_profile_task_credential_required",
                             headers={"WWW-Authenticate": "Bearer"})
+
+
+def annual_profile_tasks(request: Request, authorization: str | None = Header(default=None)) -> CompanyProfileHttpTasks:
+    _require_task_credential(authorization)
     initialize_annual_profile_tasks(request.app)
     service = request.app.state.company_profile_http_tasks
     if service is None:
         raise HTTPException(status_code=503, detail=request.app.state.company_profile_http_task_error)
     return service
+
+
+@router.get("/research/company/annual-profile-tasks")
+async def get_annual_company_profile_task_window(
+    request: Request, authorization: str | None = Header(default=None),
+):
+    """Inspect the installed finite window without initializing the command service."""
+    _require_task_credential(authorization)
+    service = getattr(request.app.state, "company_profile_http_tasks", None)
+    try:
+        policy = service.policy if service is not None else load_http_task_policy()
+        return await asyncio.to_thread(CompanyProfileHttpTasks.window_status, policy,
+            closing=service._closing.is_set() if service is not None else False,
+            installed_pin=service._pin if service is not None else None)
+    except (HttpTaskError, OSError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail="company_profile_tasks_unavailable") from exc
 
 
 @router.post("/research/company/annual-profile-tasks", status_code=202)

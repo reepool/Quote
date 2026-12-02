@@ -1,0 +1,18 @@
+{
+  "task": "6.GN",
+  "phase": "after_offline_implementation_restart_not_executed",
+  "protected_unchanged": true,
+  "file_count": 555,
+  "new_company_profile_tasks": 0,
+  "new_company_profile_model_calls": 0,
+  "checks": {
+    "main_file_count": true,
+    "main_path_content_hash": true,
+    "dotenv_sha256": true,
+    "policy_file_sha256": true,
+    "task_database_sha256": true,
+    "output_pin_sha256": true,
+    "checkpoint_pin_sha256": true,
+    "dirty_dependencies": true
+  }
+}

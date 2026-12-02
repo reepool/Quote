@@ -1,0 +1,115 @@
+{
+  "task": "6.GN",
+  "phase": "before",
+  "time_utc": "2026-12-02T12:35:29.872557+00:00",
+  "new_business_submissions": 0,
+  "model_calls": 0,
+  "installed_policy_id": "6fp-live-wangfujing-enrich-20261126",
+  "installed_plan_schema": "company_profile_task_plan.v1",
+  "ledger_states": {
+    "completed": 1
+  },
+  "accepted_submissions": 1,
+  "max_submissions": 1,
+  "checks": [
+    {
+      "path": "/api/v1/research/company/annual-profiles",
+      "http_status": 200,
+      "content_sha256": "c1ef06198bea97e1035f6bd31d06682e19576dd47dc1a586f0d57ee1ce39def4",
+      "total": 99,
+      "state": "found"
+    },
+    {
+      "path": "/api/v1/research/company/600350.SH/annual-profile",
+      "http_status": 200,
+      "content_sha256": "480549027f6f4a0f63eb2d5819d216ff6109afc49793a5b68ef52b9ae7c1f3ab",
+      "instrument_id": "600350.SH",
+      "information_gap_count": 80
+    },
+    {
+      "path": "/api/v1/research/company/annual-profile-tasks",
+      "http_status": 405,
+      "content_sha256": "25c16d8facbfd76eb2572148037a2b102a190b8ae71b544f5a59c24764e1d901"
+    },
+    {
+      "path": "/api/v1/research/company/annual-profile-tasks/profile-http-f2f27d6402ad6806e257b3e1c99719e2",
+      "http_status": 200,
+      "content_sha256": "d3be2bfda59fc0f795be69bf7cb259be9e1cd758c3aa46fe924a8778e8d30557",
+      "state": "completed",
+      "allowance": {
+        "max_submissions": 1,
+        "accepted_submissions": 1,
+        "remaining_submissions": 0,
+        "per_task": {
+          "seconds": 6000.0,
+          "tokens": 1000000,
+          "physical_requests": 10
+        },
+        "aggregate_ceiling": {
+          "seconds": 6000.0,
+          "tokens": 1000000,
+          "physical_requests": 10
+        }
+      },
+      "policy_id": "6fp-live-wangfujing-enrich-20261126",
+      "policy_sha256": "50095f498ecf14a5d63644f82440e8e34c357cbc5ce7444e9262e1cf5a0d3588"
+    },
+    {
+      "path": "/api/v1/research/company/annual-profile-tasks/profile-http-f2f27d6402ad6806e257b3e1c99719e2/result",
+      "http_status": 200,
+      "content_sha256": "389497d1a9e51b77a1e76220b8f2964c8217ea533d92765747580f355472abe0",
+      "state": "completed",
+      "allowance": {
+        "max_submissions": 1,
+        "accepted_submissions": 1,
+        "remaining_submissions": 0,
+        "per_task": {
+          "seconds": 6000.0,
+          "tokens": 1000000,
+          "physical_requests": 10
+        },
+        "aggregate_ceiling": {
+          "seconds": 6000.0,
+          "tokens": 1000000,
+          "physical_requests": 10
+        }
+      },
+      "policy_id": "6fp-live-wangfujing-enrich-20261126",
+      "policy_sha256": "50095f498ecf14a5d63644f82440e8e34c357cbc5ce7444e9262e1cf5a0d3588"
+    },
+    {
+      "path": "/api/v1/research/company/annual-profiles/query",
+      "http_status": 200,
+      "profile_count": 4,
+      "content_sha256": "c0799ac90378f4cf30d67af97e04e061f82f58d1ac09d353c407bd31ce22d3d6"
+    },
+    {
+      "path": "/api/v1/research/company/600350.SH/annual-profile/enrichment-plan",
+      "http_status": 200,
+      "execution_started": false,
+      "state": "planned",
+      "has_plan": false,
+      "response_keys": [
+        "state",
+        "execution_started",
+        "action",
+        "enrichment_plan",
+        "requires",
+        "production_authorization"
+      ]
+    }
+  ],
+  "protected": {
+    "main_file_count": 555,
+    "main_path_content_hash": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542",
+    "dotenv_sha256": "cdaff5c614ae2269e98f35527d70bc6c141b5f78418f21f020623135c00d907a",
+    "policy_file_sha256": "6f0ff18a1b4446164730d1fcd24ccc5a7252fe729c81b0980b1a048f650af8e0",
+    "task_database_sha256": "c7f56d2a8c7aee1649e4016bcc2cb12c1e63210ffeff4466de850b55636bdd02",
+    "output_pin_sha256": "448226fd7a9dedc2646ad7f4732c01189ae465a11b891cc644d19669393b8678",
+    "checkpoint_pin_sha256": "448226fd7a9dedc2646ad7f4732c01189ae465a11b891cc644d19669393b8678",
+    "dirty_dependencies": {
+      "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+      "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+    }
+  }
+}

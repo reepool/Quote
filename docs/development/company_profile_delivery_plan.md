@@ -1,5 +1,9 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-02 [6.GN开发与直接验证已完成、加载待办](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/result.md)：原鉴权GET窗口状态与只读Postman集合已交，16窄用例通过，旧status/result保持；实际99目录/详情/批量/计划/旧任务200，旧窗口余0，新GET旧进程405。一次既有授权重启被sudo密码要求阻塞，待操作者重启后核验，不把代码完成称部署完成。0新模型/任务/策略，原正式质量与规模边界保持。
+
+2026-12-02 当前接续[6.GN普通研究服务状态与主入口交付](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-live-research-status-card.md)：原任务owner新增有鉴权只读窗口查询，区分代码支持的v8和已安装旧策略/耗尽额度；核无在途后尝试既有授权服务加载并做实际API核验。0新任务/模型/策略或生产启用，原99/555、旧窗口和正式质量失败保持；B窄实现/验证，A有限审核/加载/清理/隔离Git同卡闭环。
+
 2026-12-02 [6.GM开发及普通HTTP实跑收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-unified-research-entry-20261202/result.md)：显式策略经原CLI/HTTP同owner，主体定义/绑定引文/gap输入最小修复及37直接验证成立；三首读两源审完整、M审核失败留首稿，3稿及版本/模型/缺项/使用限制已交。主99/555保护、临时服务已关闭，API/查询/导出/fresh一致；当前主服务策略未切，代码能力不冒称生产。到数不给三股再续窗，研究使用/具体问题补读优先，正式新20/100仍按原标准及新明确合同，不靠同版改名重复试跑。收尾清本人根及隔离Git。
 
 2026-12-02 当前实施[6.GM统一研究入口与源审质量收口](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-unified-research-entry-card.md)，用户已授权。A冻结当前样本/判据及资源、独审；B1版本选择经原HTTP/CLI同owner、B2原阅读/审核最小修复、B3隔离普通HTTP薄接线并行，先离线非空与旧兼容再一次三股六任务真实观察。旧99/555保护，主服务配置不改；交普通使用方式/真实模型与策略/缺项和质量结论，必要证据一套后清/Git同卡收口，失败不再给本卡续窗或自动放行新20/100。

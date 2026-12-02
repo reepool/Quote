@@ -1,5 +1,9 @@
 # 公司画像分阶段验收计划
 
+2026-12-02 6.GN只读窗口查询16直接用例通过、实际主99及原任务读取成立；新GET仍待服务加载，sudo密码权限使一次重启未执行，部署后核验未评。见[结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-live-research-status-20261202/result.md)。本轮0新模型/任务/费用，无新版准确率或正式规模结论，不把旧策略余0当新处理额度。
+
+2026-12-02 [6.GN](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-live-research-status-card.md)仅收口普通研究服务的窗口可见性和代码加载，真实处理/模型/付费/新任务预算0；已安装旧策略及99/555保护，新GET与实际读取核验不算95%/99%或规模验收。GM已结束，不借其额度接续。
+
 2026-12-02 6.GM普通入口有限观察到数结束：[结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-unified-research-entry-20261202/result.md)。6HTTP任务5完成/电影复核失败，3稿可读、2条模型源审链；原9条件可见6充分/3部分，失败链不晋升后自动4/9，正式未过已明确，不用引文81/81匹配冒称语义99%。37直接用例通过、旧身份/来源底线保持；19物理/1589434保守账＝562176已知＋1027258未知预留/6恢复/3443.912串行墙钟，原限内unknown费用。读取/导出/新实例与实际HTTP全等，原555哈希保持、0主写/重启；必要证据一套后清/Git同卡收口，不重跑本卡或自动新20/100/全市场。
 
 2026-12-02 6.GM已获用户整卡授权：普通入口策略接线及GL主体/引用/gap漏核原因对应修复，先保存材料/正确对照、后3报告9三问独立参考下的一次HTTP观察。最多3首读＋3复核，每HTTP任务3000秒/100万保守账本/6物理含3恢复（每逻辑3）；股两阶段6000业务秒/200万/12物理，组6任务/18000业务秒/600万/36物理、串行，有价每阶段5元/股10元/组30、无价unknown。阶段独立账及整组墙钟如实列，0追加窗/后继/第四家/生产，旧GL失败及正式95%/99%/18/19不改；[任务卡](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-unified-research-entry-card.md)规定语义/工程验收和清理，未用旧窗口。

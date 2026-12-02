@@ -2,6 +2,14 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Ordinary research clients can inspect the installed finite task window
+The existing authenticated task adapter MUST provide a read-only current-window query without requiring a prior task ID. It MUST expose the installed policy identity, allowed actions/stocks, plan version and selected reading policy, finite submission allowance and queued/running counts. Supported code capabilities MUST be distinguished from the installed strategy. Exhausted, closing or inactive windows MUST NOT be advertised as accepting new work. The query MUST NOT create a gateway, execute or recover work, refresh a policy pin or budget, scan all profile content, or reveal credentials, server paths or full configuration. Existing task-specific historical status/result contracts and unconfigured/unauthorized behavior remain unchanged.
+
+#### Scenario: Current code supports a new guide but the installed window is exhausted
+- **WHEN** an authenticated client queries the ordinary task collection with GET
+- **THEN** the response distinguishes supported guides from the installed historical plan and reports zero remaining submissions and no new-work availability
+- **AND** repeated reads preserve the original ledger, pins, saved profiles and model-call count
+
 ### Requirement: Ordinary research plans carry an explicit processing policy
 New explicitly configured research tasks MUST be able to select a supported processing policy through the same task-plan owner for CLI and HTTP. The effective policy MUST survive selection, extraction, saved-plan source review, repair/final verification, persistence and fresh reads, and be visible with actual model attribution. Unsupported selections MUST fail before model sends. Omitted and historical concrete/routed plans MUST retain their original serialized identity and behavior; adding a selector MUST NOT replace installed windows, reset budgets or activate production.
 

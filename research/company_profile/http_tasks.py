@@ -27,6 +27,7 @@ from .reads import CompanyProfileReadService
 from .task_entry import (
     CompanyProfileTaskPlan,
     execute_configured_task,
+    supported_task_section_guides,
     task_section_guide_version,
 )
 from .workpaper_enrichment import EnrichmentTarget
@@ -118,6 +119,15 @@ def _hash(value: Any) -> str:
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def _allowance(policy: CompanyProfileHttpTaskPolicy, accepted: int) -> dict:
+    budget = policy.template.budget
+    per_task = {"seconds": budget.seconds, "tokens": budget.tokens,
+                "physical_requests": budget.physical_requests}
+    return {"max_submissions": policy.max_submissions, "accepted_submissions": accepted,
+            "remaining_submissions": policy.max_submissions - accepted, "per_task": per_task,
+            "aggregate_ceiling": {key: value * policy.max_submissions for key, value in per_task.items()}}
 
 
 def _pin(policy: CompanyProfileHttpTaskPolicy) -> dict:
@@ -370,6 +380,42 @@ class CompanyProfileHttpTasks:
         except (OSError, ValueError) as exc:
             raise HttpTaskError(409, "company_profile_task_window_inactive") from exc
 
+    @staticmethod
+    def window_status(policy: CompanyProfileHttpTaskPolicy, *, closing: bool = False,
+                      installed_pin: dict | None = None) -> dict:
+        """Read one installed ledger without installing, recovering or executing work."""
+        try:
+            pin = json.loads((policy.checkpoint_root / ".http-profile-policy.json").read_text())
+            if (not isinstance(pin, dict) or any(pin.get(k) != v for k, v in _pin(policy).items())
+                or (installed_pin is not None and pin != installed_pin)):
+                raise ValueError("invalid installed window")
+            with _read_db(policy.checkpoint_root / "http_tasks" / "tasks.sqlite3") as db:
+                counts = db.execute("SELECT COUNT(*), COUNT(CASE WHEN state='queued' THEN 1 END), "
+                                    "COUNT(CASE WHEN state='running' THEN 1 END) FROM tasks").fetchone()
+        except (OSError, ValueError, sqlite3.Error) as exc:
+            raise HttpTaskError(503, "company_profile_tasks_unavailable") from exc
+        try:
+            active = (json.loads((policy.output_root / ".http-profile-policy.json").read_text()) == pin
+                      and not _transition_path(policy).exists())
+        except (OSError, ValueError):
+            active = False
+        allowance = _allowance(policy, counts[0])
+        state = ("inactive" if not active else "closing" if closing else
+                 "exhausted" if allowance["remaining_submissions"] <= 0 else "ready")
+        template = policy.template
+        routed = template.schema_version == "company_profile_task_plan.v2"
+        return {"schema_version": "company_profile_http_window_status.v1", "window_state": state,
+                "accepting_submissions": state == "ready", "policy_id": policy.policy_id,
+                "policy_sha256": policy.sha256, "allowed_actions": list(policy.allowed_actions),
+                "instrument_ids": list(template.instrument_ids), "plan_schema_version": template.schema_version,
+                "section_guide": {"configured_version": template.section_guide_version,
+                    "effective_version": task_section_guide_version(template, policy.output_root),
+                    "selection": ("explicit" if template.section_guide_version else
+                                  "default_v6" if routed else "legacy_v1")},
+                "supported_section_guides": list(supported_task_section_guides()),
+                "allowance": allowance, "queued_tasks": counts[1], "running_tasks": counts[2],
+                "research_only": True, "production_authorization": PRODUCTION_AUTHORIZATION}
+
     def _recover_interrupted(self, task_id: str | None = None) -> None:
         with _file_lock(self.policy.output_root / ".http-profile-install.lock", blocking=True):
             try:
@@ -596,13 +642,7 @@ class CompanyProfileHttpTasks:
                 if db.execute("SELECT 1 FROM tasks WHERE task_id=?", (task_id,)).fetchone():
                     accepted = db.execute("SELECT COUNT(*) FROM tasks").fetchone()[0]
                     break
-        budget = policy.template.budget
-        per_task = {"seconds": budget.seconds, "tokens": budget.tokens,
-                    "physical_requests": budget.physical_requests}
-        allowance = {"max_submissions": policy.max_submissions, "accepted_submissions": accepted,
-                     "remaining_submissions": policy.max_submissions - accepted,
-                     "per_task": per_task,
-                     "aggregate_ceiling": {key: value * policy.max_submissions for key, value in per_task.items()}}
+        allowance = _allowance(policy, accepted)
         produced, saved = [], []
         completed = 0
         for profile in available:

@@ -4,6 +4,28 @@
 普通画像 GET、批量查询和计划接口始终只读，不会因为缺项或未核状态自动调用模型。
 配置策略不会自动执行任务，也不代表取得付费、外传或生产授权。6.FL工程验证及后续真实任务各保原范围。
 
+## 当前任务窗口只读查询（6.GN）
+
+Postman 使用 `GET {{base_url}}/api/v1/research/company/annual-profile-tasks`，
+Authorization 选择 Bearer Token，填原专用研究凭据；无需 task_id 或请求体。
+可直接导入[只读研究 Postman collection](company_profile_readonly.postman_collection.json)，
+使用已有 Bearer 读取窗口；其中仅含读取和计划请求。
+响应 `company_profile_http_window_status.v1` 给出 `window_state`、`accepting_submissions`、
+`policy_id/policy_sha256`、`allowed_actions/instrument_ids`、`plan_schema_version`、`section_guide`、
+`supported_section_guides`、与原任务 status 同形的 `allowance` 及 `queued_tasks/running_tasks`。
+
+`section_guide.configured_version` 是模板显式选择，`effective_version` 是其首读指南；
+v1 两者为 null、selection 为 legacy_v1，不推断历史指南；v2 省略选择为 default_v6，
+显式选择为 explicit。`supported_section_guides` 仅表示代码支持，不代表当前安装或启用。
+保存稿 review_batch 仍按原 owner 绑定其实际指南，不能用首读模板代替。
+
+`ready` 表示当前窗口可提交；`exhausted` 表示次数已耗尽；`closing` 表示正在关闭；
+`inactive` 表示已失活或接续中。失活/关闭优先于额度，只有 ready 的 accepting_submissions 为 true。
+GET 只读当前账本/安装标记，不安装策略、恢复任务、创建 worker/gateway 或全量读取画像；
+未配置/不可用为503，凭据错误为401。已有 task_id 的 status/result 契约保持。
+“99家公司可读”和“可提交新处理”相互独立；本接口不能续额或证明正式质量通过。
+主服务是否已加载该接口，以 A 的实际服务核验为准。
+
 ## 当前入口与策略选择（2026-12-02，6.GM）
 
 现有研究目录为99家公司，仍通过下文的目录、单股和批量API读取；GET和批量查询不会因缺项自动调用模型。
