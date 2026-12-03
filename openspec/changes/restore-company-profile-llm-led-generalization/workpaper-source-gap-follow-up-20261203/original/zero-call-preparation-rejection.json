@@ -1,0 +1,6 @@
+{
+  "reason": "Operator used strict Python validation instead of JSON plan validation",
+  "model_calls": 0,
+  "previous_seal_sha256": "9353f9626c904c55bef1e38e68f36f54752c8b991a1fd42097264de463bf34fb",
+  "previous_script_sha256": "b55c453486f8a25a079babc33b3aab73a35a36fa4f65b2330bc8e051938db06c"
+}

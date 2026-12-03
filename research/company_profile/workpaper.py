@@ -59,6 +59,10 @@ WORKPAPER_SUBJECT_INSTRUCTIONS = SUBJECT_SCOPE_DESCRIPTION + (
     "known wrong narrative, period or citations. Metrics keep their own source scope."
 )
 BUSINESS_ROLE_REVIEW_FLAG = "workpaper_business_role_review_policy"
+SOURCE_ACQUISITION_POLICY = "source_acquisition.v1"
+SOURCE_ACQUISITION_FLAG = "workpaper_source_acquisition_policy"
+SOURCE_REQUEST_CONTEXT_FLAG = "workpaper_source_request_context"
+SOURCE_FOLLOW_UP_FLAG = "workpaper_source_follow_up"
 BUSINESS_ROLE_REVIEW_POLICY = "source_business_roles.v1"
 BUSINESS_ROLE_QUALITATIVE_CORE_POLICY = "source_business_roles.v2.qualitative-core"
 BUSINESS_ROLE_INDEPENDENT_CORE_POLICY = "source_business_roles.v3.independent-narratives"
@@ -1148,6 +1152,54 @@ class WorkpaperReviewExecutionFailure(_Model):
     model: str | None = None
 
 
+class WorkpaperSourceRequest(_Model):
+    """A concrete missing-source question, not an assertion about unread text."""
+
+    request_id: str = Field(min_length=1)
+    element: str
+    question: str = Field(min_length=1, max_length=1200)
+    reason: str = Field(min_length=1)
+    priority: Literal["core", "supplementary"]
+
+    @model_validator(mode="after")
+    def concrete_question(self):
+        if self.element not in {*ELEMENT_LABELS, *SUPPLY_CHAIN_LABELS, FEATURE_ELEMENT}:
+            raise ValueError("unknown source-request element")
+        if any(not value.strip() for value in (self.request_id, self.question, self.reason)):
+            raise ValueError("source request requires a concrete question and reason")
+        return self
+
+
+class WorkpaperSourceOutcome(_Model):
+    """Model judgment bound by the program to exact current reviewed facts."""
+
+    request_id: str = Field(min_length=1)
+    status: Literal["resolved", "partial", "unresolved"]
+    supporting_fact_ids: tuple[str, ...] = ()
+    supporting_fact_hashes: dict[str, str] = Field(default_factory=dict)
+    judgment_request_id: str | None = None
+    reason: str = Field(min_length=1)
+    remaining_question: str | None = Field(default=None, min_length=1, max_length=1200)
+
+    @model_validator(mode="after")
+    def current_support(self):
+        ids = self.supporting_fact_ids
+        if (not self.request_id.strip() or not self.reason.strip()
+            or any(not fid.strip() for fid in ids) or len(set(ids)) != len(ids)
+            or set(ids) != self.supporting_fact_hashes.keys()
+            or any(not re.fullmatch(r"[0-9a-f]{64}", h) for h in self.supporting_fact_hashes.values())):
+            raise ValueError("source outcome requires unique IDs and exact fact hashes")
+        if self.status in {"resolved", "partial"} and not ids:
+            raise ValueError("source progress requires reviewed supporting facts")
+        if self.status == "resolved" and not (self.judgment_request_id or "").strip():
+            raise ValueError("resolved source outcome requires its actual judgment call")
+        if self.status == "partial" and not (self.remaining_question or "").strip():
+            raise ValueError("partial source progress requires a remaining question")
+        if self.status == "resolved" and self.remaining_question is not None:
+            raise ValueError("resolved source outcome cannot retain a remaining question")
+        return self
+
+
 class WorkpaperQualityReview(_Model):
     status: Literal["completed", "completed_with_open_findings", "incomplete", "failed"]
     policy_version: str = "company_profile_workpaper_review.v1"
@@ -1164,6 +1216,10 @@ class WorkpaperQualityReview(_Model):
     subject_scope_limit_policy: Literal["source_review_exact_subject_limits.v1"] | None = None
     # A new repair may use v4 even when its immutable author generation is old.
     local_metric_format_policy: Literal["source_metric_unparsed_value_null.v4.local-preservation"] | None = None
+    source_acquisition_policy: Literal["source_acquisition.v1"] | None = None
+    source_requests: tuple[WorkpaperSourceRequest, ...] = ()
+    source_request_outcomes: tuple[WorkpaperSourceOutcome, ...] = ()
+    source_request_notes: tuple[str, ...] = ()
 
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
@@ -1178,6 +1234,9 @@ class WorkpaperQualityReview(_Model):
             payload.pop("subject_scope_limit_policy", None)
         if self.local_metric_format_policy is None:
             payload.pop("local_metric_format_policy", None)
+        for key in ("source_acquisition_policy", "source_requests", "source_request_outcomes", "source_request_notes"):
+            if self.source_acquisition_policy is None or not getattr(self, key):
+                payload.pop(key, None)
         return payload
 
 
@@ -1476,13 +1535,13 @@ def _flatten_independent_narratives(data):
     cleaned = dict(elements)
     for name in ELEMENT_LABELS:
         element = cleaned.get(name)
-        if not isinstance(element, Mapping) or not isinstance(element.get("facts"), (list, tuple)):
+        if not isinstance(element, Mapping) or not isinstance(element.get("facts", ()), (list, tuple)):
             continue
         narratives = element.get("narrative_facts")
         notes, kept = [], []
         if not isinstance(narratives, (list, tuple)) or not narratives:
             notes.append("独立业务叙述缺项：narrative_facts未提供、为空或格式错误；不代表核心完整。")
-        for key, values in (("facts", element["facts"]), ("narrative_facts", narratives if isinstance(narratives, (list, tuple)) else ())):
+        for key, values in (("facts", element.get("facts", ())), ("narrative_facts", narratives if isinstance(narratives, (list, tuple)) else ())):
             for fact in values:
                 if key == "facts":
                     # Existing explicit metric formatting must run BEFORE ordinary

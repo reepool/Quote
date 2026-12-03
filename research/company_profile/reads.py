@@ -320,9 +320,10 @@ class CompanyProfileReadService:
             historical = ({"active": not bool(successor), **({"superseded_by_review_work_id": successor} if successor else {})}
                           if superseded else {})
             gaps.extend({"reading_work_id": record.work_id, **historical, **gap} for gap in delivery["information_gaps"]
-                        if gap["element"] in targeted)
+                        if gap["element"] in targeted or gap.get("source_request_id"))
             suggestions.extend({"reading_work_id": record.work_id, **historical, **item}
-                               for item in delivery["suggested_acquisitions"] if item["element"] in targeted)
+                               for item in delivery["suggested_acquisitions"]
+                               if item["element"] in targeted or item.get("source_request_id"))
             cited = {eid for entry in entries for eid in entry["evidence_ids"]}
             recovery = _record_processing_identity(record).get("workpaper_review_recovery")
             follow_up = plan_review_follow_up(paper, record.workpaper_receipts)
@@ -340,6 +341,7 @@ class CompanyProfileReadService:
                 "review_status": paper.quality_review.status if paper.quality_review else "not_reviewed",
                 "review_follow_up": follow_up,
                 "review_calls": [c.model_dump(mode="json") for c in paper.quality_review.calls] if paper.quality_review else [],
+                **({"source_acquisition": delivery["source_acquisition"]} if delivery.get("source_acquisition") else {}),
                 **({"review_execution_failure": paper.quality_review.execution_failure.model_dump(mode="json")}
                    if paper.quality_review and paper.quality_review.execution_failure else {}),
                 "evidence": [e.model_dump(mode="json") for e in paper.evidence if e.evidence_id in cited]})
@@ -353,9 +355,10 @@ class CompanyProfileReadService:
                 and fact["fact"] is not None))
             gap["follow_up_state"] = ("supplemented_not_fully_reassessed"
                                       if gap["supplemental_reading_work_ids"] else "no_supplement_yet")
-        from .workpaper_enrichment import apply_enrichment_gap_decisions
+        from .workpaper_enrichment import apply_enrichment_gap_decisions, apply_source_request_outcomes
 
-        gap_errors = apply_enrichment_gap_decisions(records, facts, gaps, suggestions, superseded)
+        gap_errors = apply_source_request_outcomes(records, facts, gaps, suggestions, superseded)
+        gap_errors.extend(apply_enrichment_gap_decisions(records, facts, gaps, suggestions, superseded))
         return {"schema_version": "company_profile_research_api.v1", "instrument_id": root.report.instrument_id,
             "report": root.report.model_dump(mode="json"), "base_work_id": root.work_id,
             "latest_reading_work_id": readings[-1]["work_id"], "readings": readings, "facts": facts,

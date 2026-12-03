@@ -111,7 +111,7 @@ def _validate_route_snapshot(config: Any, spec: _RouteSnapshot) -> None:
 
 
 class _Budget(_PlanModel):
-    seconds: float = Field(gt=0, le=12600)
+    seconds: float = Field(gt=0, le=18000)
     tokens: int = Field(gt=0, le=3_000_000)
     physical_requests: int = Field(gt=0, le=96)
     recoveries: int = Field(ge=1)
@@ -152,6 +152,7 @@ class CompanyProfileTaskPlan(_PlanModel):
     enrichment_plan: WorkpaperEnrichmentPlan | None = None
     subject_scope_limits: bool = False
     section_guide_version: str | None = None
+    source_gap_follow_up: bool = False
 
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
@@ -160,6 +161,8 @@ class CompanyProfileTaskPlan(_PlanModel):
             payload.pop("subject_scope_limits", None)
         if self.section_guide_version is None:
             payload.pop("section_guide_version", None)
+        if not self.source_gap_follow_up:
+            payload.pop("source_gap_follow_up", None)
         return payload
 
     @model_validator(mode="after")
@@ -174,6 +177,13 @@ class CompanyProfileTaskPlan(_PlanModel):
         if self.authorization_status == "authorized" and not self.approval_reference.strip():
             raise ValueError("authorized task plan requires its approval reference")
         routed = self.schema_version == "company_profile_task_plan.v2"
+        if self.source_gap_follow_up and (
+            not routed or len(self.instrument_ids) != 1
+            or self.action not in {"run", "first_read", "review_batch"}
+        ):
+            raise ValueError("source_gap_follow_up requires a v2 single-stock run/first_read/review_batch")
+        if self.budget.seconds > 12600 and not self.source_gap_follow_up:
+            raise ValueError("extended company time requires source_gap_follow_up")
         if self.action == "run" and not routed:
             raise ValueError("inline run requires an explicit v2 task plan")
         if self.section_guide_version is not None:
@@ -517,6 +527,12 @@ async def execute_configured_task(
             identity["task_route_snapshots"] = [spec.model_dump(mode="json") for spec in provider.route_specs]
             if normalized == "run":
                 identity["workpaper_explicit_run"] = True
+        if plan.source_gap_follow_up:
+            from .workpaper import SOURCE_ACQUISITION_FLAG, SOURCE_ACQUISITION_POLICY, SOURCE_FOLLOW_UP_FLAG
+
+            identity[SOURCE_ACQUISITION_FLAG] = SOURCE_ACQUISITION_POLICY
+            if normalized in {"run", "review_batch"}:
+                identity[SOURCE_FOLLOW_UP_FLAG] = True
         result = await execute_published_task(action=normalized, provider=provider,
             processing_identity=identity, execution_budget=budget, token_budget=plan.budget.tokens,
             max_items=len(plan.instrument_ids), max_elapsed_seconds=budget.remaining_time(),

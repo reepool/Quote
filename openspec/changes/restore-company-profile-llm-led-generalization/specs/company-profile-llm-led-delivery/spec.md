@@ -2,6 +2,27 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Model-identified source gaps can follow the original bounded enrichment path
+An explicitly enabled single-stock v2 mode MUST save an ordinary pending first reading before source review. The reviewer MAY return structured acquisition questions when the current packet cannot substantively explain a main role, or when useful optional report information warrants reading. Questions are acquisition metadata, not invented economic facts or proof of nondisclosure. The original TaskService MUST be able to consume valid saved questions through at most one combined original enrichment plan under the same cumulative company budget and unchanged report/version. Optional or malformed acquisition metadata MUST NOT discard independently valid review findings or the existing profile. Historical default plans and request/schema hashes remain unchanged.
+
+#### Scenario: An ordinary draft lists financing services without acquired consideration evidence
+- **WHEN** the opt-in source reviewer identifies a specific missing earning explanation
+- **THEN** it can propose a concrete report-local acquisition question, and the enabled original owner can select and read concentrated chapters through enrich without receiving a human answer
+- **AND** the pending original remains available, one supplemental pass is the maximum, and unsupported or still missing information remains explicit rather than rejecting the whole profile
+
+#### Scenario: An independently authored element omits its legal empty facts default
+- **WHEN** an element supplies valid narrative_facts while omitting the optional facts array
+- **THEN** the existing normalizer preserves those authored narratives using the declared empty default, without guessing values or rewriting content
+- **AND** explicit invalid facts containers and invalid narrative objects retain their original rejection/isolation behavior; a saved response consumed after a code fix does not retrospectively pass its failed frozen execution
+
+### Requirement: Source-request completion is semantic, content-bound and visible
+An enabled supplemental source review or its own repair-final call MAY judge each original source request resolved, partial or unresolved and identify supporting assertions. The program MUST bind the judgment to that report, parent reading/hash, enrichment relationship and exact currently supported fact content. It MUST NOT close a gap merely because another fact or same element exists. Changed, absent, quarantined or unreviewed support, malformed outcomes and missing judgments MUST leave the request unconfirmed or open. The original read/export owners MUST expose these requests and outcomes through information_gaps and suggested_acquisitions while preserving independent restrictions and unrelated gaps. No separate semantic-verdict call or new facts store is introduced.
+
+#### Scenario: A supporting fact changes after the adequacy judgment
+- **WHEN** a subsequent repair changes the fact content on which a source-request outcome depended
+- **THEN** the old resolved judgment cannot transfer by ID alone; a valid current final judgment is needed, otherwise the gap remains explicit
+- **AND** useful independently supported content is retained, without a claim of full-report completeness
+
 ### Requirement: First-pass source choice is possible from the supplied heading tree
 An explicitly selected core-source-pairing guide MUST ask the model to consider a concentrated combination of substantive business sections and compact income/role explanations during the first heading-based selection. It MUST NOT condition all income-source selection on content that the selector has not yet read. The model retains report-local judgment, legitimate omissions and optional features; no fixed pages, company rules, additional semantic stages or required business fields are introduced. Existing guides and defaults remain unchanged.
 

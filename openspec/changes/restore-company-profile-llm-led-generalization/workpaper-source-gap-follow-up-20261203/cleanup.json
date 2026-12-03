@@ -1,0 +1,18 @@
+{
+  "task": "6.GP",
+  "removed_private_root": "/home/python/Quote/data/QuoteBak/company-profile-6gp-a-PSkNBcyH",
+  "removed_files": 880,
+  "removed_logical_bytes": 43802511,
+  "removed": [
+    "private application/config/.env snapshot",
+    "private initialized DB",
+    "test products",
+    "working logs",
+    "baseline backups and temporary patch",
+    "duplicate operator inputs/outputs"
+  ],
+  "preserved": "One canonical public evidence pack; original PDF/cache; existing main99/555 and all preexisting worktree changes.",
+  "recoverability": "Development products can be rebuilt from committed code, existing public source and canonical receipts.",
+  "active_owned_sessions": "All known model/test/inspection sessions completed or explicitly interrupted before cleanup.",
+  "main_source_data_deleted": false
+}

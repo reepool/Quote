@@ -1,5 +1,13 @@
 ## Context
 
+### 6.GP model-identified source gaps through the existing enrichment owner
+
+An explicitly opted-in v2 single-stock run saves the ordinary first draft before source review. The reviewer may propose concrete acquisition questions; the existing enrichment owner executes at most one combined pass using the same provider and whole-company budget. The enrichment review and its own necessary final verification judge the original questions against current supported facts. Distinct further suggestions remain visible without recursive execution. Request origin, immediate base, report, actual judging call and fact hashes are checked at their existing owners; missing or stale judgments retain the gap. Manual source restrictions keep priority. Omitted policy fields preserve legacy serialization and fingerprints.
+
+One frozen, isolated ordinary run on the existing public 000750.SZ report observes the information flow; it does not reuse prior answers, manually supplied targets or the independent reference as model input. First draft, reviewed draft, enrichment, current gaps, actual models and cumulative resources are reported separately. Existing99/555 and historical scores remain unchanged; no new20/100 or production follows this development observation.
+
+Observed outcome: complete selection/extraction responses were received, but an independently authored element omitting its legal default empty `facts` exposed a local flattening defect and prevented the first draft from being saved. The same-card two-line correction preserves explicit invalid containers and legacy policies. Exact saved-response/source reconsumption recovered a pending draft without another supplier call; it does not retrospectively pass the frozen attempt or prove live source-review/enrichment effects. See workpaper-source-gap-follow-up-20261203/result.md.
+
 ### 6.GO concentrated core reading and optimized review windows
 
 Explicit v9 pairs business and compact income/role source candidates during the first heading choice, preserving old guide payloads and model autonomy. Explicit new route snapshots may retain the longest configured member window while old min snapshots remain unchanged. A bounded v2 CLI run forwards to the original complete TaskService chain, scopes enqueue/drain to approved stocks without unrelated full-market census, retains expansion controls, and forwards the transport's per-loop release hook. HTTP actions, shared configuration and old plans remain unchanged.

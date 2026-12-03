@@ -102,3 +102,73 @@ def apply_enrichment_gap_decisions(records, facts, gaps, suggestions, superseded
                     and suggestion.get("reason") in gap.get("reasons", ())):
                     suggestion.update(active=decision.status != "resolved", gap_resolution=resolution)
     return errors
+
+
+def apply_source_request_outcomes(records, facts, gaps, suggestions, superseded) -> list[dict]:
+    """Close only a model request with exact parent, call and supported-content links."""
+    from .workpaper_source_requests import validated_source_request_outcomes
+    from .workpaper_review import workpaper_hash
+
+    errors = []
+    for record in records.values():
+        paper = record.workpaper
+        review = paper.quality_review
+        outcomes = getattr(review, "source_request_outcomes", ()) if review else ()
+        if (not outcomes or getattr(review, "source_acquisition_policy", None) != "source_acquisition.v1"
+            or record.work_id in superseded):
+            continue
+        identity = record.execution.input_identity.processing_identity
+        context = identity.get("workpaper_source_request_context")
+        try:
+            plan = WorkpaperEnrichmentPlan.model_validate(identity.get("workpaper_enrichment"))
+        except (ValueError, TypeError):
+            plan = None
+        base = records.get(plan.base_work_id) if plan else None
+        parent = records.get(context.get("parent_work_id")) if isinstance(context, dict) else None
+        valid_parent = (plan is not None and base is not None and parent is not None
+            and plan.report == parent.report == base.report == record.report
+            and plan.base_workpaper_sha256 == workpaper_hash(base.workpaper)
+            and context.get("parent_workpaper_sha256") == workpaper_hash(parent.workpaper)
+            and context.get("report") == record.report.model_dump(mode="json")
+            and parent.work_id not in superseded)
+        parent_review = parent.workpaper.quality_review if valid_parent else None
+        requests = {q.request_id: q for q in getattr(parent_review, "source_requests", ())}
+        requested = {q.get("request_id"): q for q in context.get("requests", ())
+                     if isinstance(q, dict)} if valid_parent else {}
+        supported = {entry["fact_id"] for entry in facts if entry["reading_work_id"] == record.work_id
+            and entry["fact"] is not None and entry["state"] in {"reviewed", "limited"}
+            and entry["review_basis"] in {"model_source_check", "independent_source_check"}}
+        current_judgments = {item.request_id for item in validated_source_request_outcomes(paper)}
+        for outcome in outcomes:
+            question = requests.get(outcome.request_id)
+            matching = [gap for gap in gaps if valid_parent and gap["reading_work_id"] == parent.work_id
+                        and gap.get("source_request_id") == outcome.request_id]
+            valid = (valid_parent and question is not None and len(matching) == 1
+                and outcome.request_id in current_judgments
+                and requested.get(outcome.request_id) == question.model_dump(mode="json")
+                and any(t.element == question.element and t.question == question.question for t in plan.targets))
+            ids = set(outcome.supporting_fact_ids)
+            if outcome.status in {"resolved", "partial"}:
+                valid = valid and bool(ids) and ids <= supported
+            if not valid:
+                errors.append({"reading_work_id": record.work_id, "source_request_id": outcome.request_id,
+                    "reason": "补源判定未匹配父报告、原问题、有效判定调用或当前已核内容，保留原缺项。"})
+                continue
+            gap = matching[0]
+            if (gap.get("gap_resolution", {}).get("status") == "resolved"
+                and outcome.status != "resolved"):
+                continue  # A later limited packet does not erase earlier acquired support.
+            resolution = {**outcome.model_dump(mode="json"), "reading_work_id": record.work_id,
+                "review_basis": "model_source_acquisition", "parent_work_id": parent.work_id,
+                "parent_workpaper_sha256": workpaper_hash(parent.workpaper),
+                "remaining_questions": [outcome.remaining_question] if outcome.remaining_question else []}
+            state = {"resolved": "resolved_by_model_source_acquisition",
+                     "partial": "partially_resolved_by_model_source_acquisition",
+                     "unresolved": "unresolved_after_model_source_acquisition"}[outcome.status]
+            gap.update(active=outcome.status != "resolved", gap_resolution=resolution, follow_up_state=state)
+            for suggestion in suggestions:
+                if (suggestion["reading_work_id"] == parent.work_id
+                    and suggestion.get("source_request_id") == outcome.request_id):
+                    suggestion.update(active=outcome.status != "resolved", gap_resolution=resolution,
+                                      follow_up_state=state)
+    return errors

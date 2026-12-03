@@ -304,7 +304,24 @@ def project_workpaper_delivery(paper: CompanyProfileWorkpaper) -> dict:
         suggested_acquisitions.append({"element": entry["element"], "fact_id": entry["fact_id"],
             "reason": decision.limitation,
             "review_basis": "independent_source_check", "evidence_ids": list(decision.evidence_ids)})
+    acquisition = {}
+    if review and getattr(review, "source_acquisition_policy", None) == "source_acquisition.v1":
+        requests = getattr(review, "source_requests", ())
+        for request in requests:
+            information_gaps.append({"element": request.element, "status": "not_acquired",
+                "source_request_id": request.request_id, "question": request.question,
+                "priority": request.priority, "reasons": [request.reason],
+                "review_basis": "model_source_acquisition"})
+            suggested_acquisitions.append({"element": request.element,
+                "source_request_id": request.request_id, "question": request.question,
+                "priority": request.priority, "reason": request.reason,
+                "review_basis": "model_source_acquisition"})
+        acquisition = {"source_acquisition": {"policy": review.source_acquisition_policy,
+            "requests": [item.model_dump(mode="json") for item in requests],
+            "outcomes": [item.model_dump(mode="json") for item in getattr(review, "source_request_outcomes", ())],
+            "notes": list(getattr(review, "source_request_notes", ()))}}
     return {"policy_version": "company_profile_research_delivery.v1", "research_only": True,
             "formal_acceptance": "not_assessed", "production_authorization": "not_authorized",
             "information_gaps": information_gaps, "suggested_acquisitions": suggested_acquisitions,
-            "counts": counts, "labels": dict(DELIVERY_LABELS), "pending_review_count": pending_review_count, "facts": facts}
+            "counts": counts, "labels": dict(DELIVERY_LABELS), "pending_review_count": pending_review_count, "facts": facts,
+            **acquisition}

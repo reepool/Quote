@@ -1,0 +1,12 @@
+{
+  "query_state": "not_found",
+  "profiles": [],
+  "export_state": "not_found",
+  "fresh_equal": true,
+  "http_status": 404,
+  "detail": "annual-report company profile not found",
+  "live_main_service_changed": false,
+  "new_supplier_requests": 0,
+  "meaning": "Failed frozen run published no profile; recovered draft remains a separate artifact.",
+  "preparations": "First zero-call inspection interrupted during restricted-loop wait; second assumed an export file for empty result and was rejected. Current original query/export state and GET are checked explicitly."
+}

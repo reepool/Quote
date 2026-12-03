@@ -1,0 +1,10 @@
+{
+  "task": "6.GP",
+  "seal_sha256": "015560bce38813375aef15ec16d39a5543ccba04653087881402d672ce2f96fa",
+  "plan_sha256": "343f6760963edf3ffec52991b1d1e87bf1978c71f247d382b3cb136757d312f1",
+  "main": {
+    "files": 555,
+    "path_content_sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542"
+  },
+  "calls": 0
+}

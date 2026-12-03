@@ -399,3 +399,9 @@ v2 **CLI执行计划**还可显式选择`action="run"`，沿原TaskService在一
 同步provider与公共网关的共享异步协调器须具有一致的事件循环归属。本卡真实并发采用独立工作进程；不能把同进程多个同步TaskService/asyncio.run并发当作已支持路径。回执包装器现透传每次RPC的release_client钩子，避免跨loop保留/关闭HTTP客户端；这不等于公共协调器任意跨loop并发已修复。下一真实批次须先冻结支持的执行模式和整公司累计资源，5个正常模型请求加3次恢复不能按只够6次物理的小档保证完成。
 
 本轮交付为[两份有源研究稿及机器数据](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/profiles.md)：缺项随标准information_gaps和suggested_acquisitions呈现。原线上99股与耗尽窗口未变；本包没有覆盖既有更丰富的补读稿，也不代表正式质量通过或新策略已安装到8000主服务。
+
+6.GP：v2单股`run`／`first_read`／`review_batch`计划可显式设置`source_gap_follow_up: true`，省略/false保旧序列化/hash。first_read仅存待核首稿及schema政策；run沿磁盘复核计划接续，显式review_batch也可将保存的最多6个有效问题（核心优先、允许特色/补充）合并为一次原enrich。同provider/公司预算，剩余不足3次物理、停止或失败保稿；原父work/hash请求及子记录/队列owner幂等，不递归或另付费判定。手动enrich保持原方式，仅原element/question完全匹配才绑定context；已有子稿可从已验证同报告链继承请求起源及其hash。FOLLOW不从保存身份继承；GET/查询/导出不发模型，HTTP动作边界保持，真实观察由A独立快照执行。
+
+B2 2026-12-03最终回执：A已修导出兼容及模型判定标签，B1已允许context起源≠直接base。`test_company_profile_6gp_follow_up.py -k saved_first`先3通过/1失败（进程导入旧B1校验，跨子稿review请求未带context）；修正后新进程单跑resolved分支1通过，四个完整分支收口，query/export/fresh一致。原登记/preview、本地PDF及首稿→初核→enrich→修订/自身final共8次离线传输，同provider/预算，run及saved review/enrich幂等通过；另显式手动enrich3次证明子稿base可继承祖先原请求、后续unresolved不抹已有有效resolved。复用此前14项直接边界及5项必要GO兼容；原导出/旧context失败概要保留在本段，不计正式语义成绩。Review无剩余阻塞，窄静态检查通过，2处既有F401保留；本次业务代码/测试hash未变，仅更新本回执。前轮本人根已清226文件/16031014逻辑字节，本轮`QuoteBak/company-profile-6gp-b2-recheck-7aOFOSLa`已清175文件/9269339逻辑字节，均可由测试重建；必要记录仅本段/测试。0业务联网/真实模型、主写、Git写操作、重启；A/B1及既有dirty未触碰。
+
+6.GP整合及真实结论见[同卡结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-source-gap-follow-up-20261203/result.md)。84整合通过后，唯一真实G在完整抽取后的合法默认字段消费处停止，未执行源审/补源；2行修复及41必要复验通过，待核51/67仅保存包，不是线上/API已更新。CLI计划支持新flag，现有HTTP action/已安装窗口及余量不自动改变；不需为此重启主服务或重抽旧99家。

@@ -1,0 +1,28 @@
+{
+  "state": "saved_response_locally_consumed_pending_source_review",
+  "original_execution_state": "incomplete",
+  "new_supplier_requests": 0,
+  "api_publication": false,
+  "actual_extraction_contract_status": "rejected",
+  "source_packet_equal_to_original_wire": true,
+  "response_sha256": "86555631d709b012ad5eac7858a4939d4c99935b76124a4ecac021be08068459",
+  "raw_characters": 38974,
+  "facts": 51,
+  "metrics": 67,
+  "normalizer_source_sha256": "a79fda6b148458e696a8302233c13bd67746bd42471e92d2d4cb0baa03b02409",
+  "source_review": "not_started",
+  "source_requests": [],
+  "source_outcomes": [],
+  "models": [
+    {
+      "requested": "deepseek-v4-flash",
+      "reported": "deepseek-v4.1-flash-1017"
+    },
+    {
+      "requested": "deepseek-flash",
+      "reported": "deepseek-flash"
+    }
+  ],
+  "formal_accuracy": "not_assessed",
+  "remaining_core_question": "各主要业务具体取得何种手续费、佣金、融资利息或投资收益；当前仅按业务分部描述收入来源。"
+}

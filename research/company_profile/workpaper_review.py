@@ -34,11 +34,18 @@ from .workpaper import (
     WORKPAPER_SOURCE_CHECK_INSTRUCTIONS, workpaper_validation_context, _source_spelling_enabled,
     WorkpaperIndependentRepairResponse,
     WorkpaperUseReview, _Model,
+    SOURCE_ACQUISITION_POLICY, SOURCE_ACQUISITION_FLAG, SOURCE_REQUEST_CONTEXT_FLAG,
+    SOURCE_FOLLOW_UP_FLAG,
 )
 from .models import ReportIdentity
 from .workpaper_sections import SectionPacket, extract_selected_layout, index_sections
 from .workpaper_metric_format import (
     METRIC_FORMAT_FLAG, LOCAL_METRIC_PRESERVATION_POLICY, normalize_directional_metric_format,
+)
+from .workpaper_source_requests import (
+    SOURCE_ACQUISITION_INSTRUCTIONS, source_response_type, normalize_source_requests,
+    source_request_context, bind_source_request_outcomes, source_checked_fact_hashes,
+    validated_source_request_outcomes,
 )
 
 REVIEW_POLICY = "company_profile_workpaper_review.v15"
@@ -524,6 +531,8 @@ def plan_review_follow_up(paper: CompanyProfileWorkpaper, receipts=(), *, source
                     if review.policy_version in {SUBJECT_REVIEW_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY} else None)
                     if retained == initial else WorkpaperIndependentRepairResponse
                     if "narrative_facts" in payload else WorkpaperRepairResponse)
+                if retained == initial and review.source_acquisition_policy == SOURCE_ACQUISITION_POLICY:
+                    response_type = source_response_type(response_type)
                 response_type.model_validate(payload)
             except (ValueError, TypeError):
                 return {**result, "reason": "retained_stage_payload_invalid"}
@@ -541,7 +550,9 @@ def plan_review_follow_up(paper: CompanyProfileWorkpaper, receipts=(), *, source
         if recovered:
             try:
                 final_receipt = _retained_review_reply(review, receipts, final, WorkpaperRepairVerificationResponse)
-                old_final = WorkpaperRepairVerificationResponse.model_validate(final_receipt["response_payload"])
+                final_type = (source_response_type(WorkpaperRepairVerificationResponse)
+                    if review.source_acquisition_policy == SOURCE_ACQUISITION_POLICY else WorkpaperRepairVerificationResponse)
+                old_final = final_type.model_validate(final_receipt["response_payload"])
             except ValueError:
                 return {**result, "reason": "original_final_receipt_invalid"}
             if set(result["candidate_ids"]) & (set(old_final.checked_fact_ids) | {check.fact_id for check in old_final.checks}):
@@ -577,6 +588,9 @@ def _retained_review_reply(review, receipts, purpose, response_type):
         payload = json.loads(raw)
         if payload != row.get("response_payload"):
             raise ValueError("historical response payload differs from raw bytes")
+        if (review.source_acquisition_policy == SOURCE_ACQUISITION_POLICY
+            and purpose in {"review_profile_workpaper", "verify_profile_workpaper_repair"}):
+            response_type = source_response_type(response_type)
         response_type.model_validate(payload)
     except (ValueError, TypeError) as exc:
         raise ValueError("historical review response is invalid") from exc
@@ -1131,6 +1145,18 @@ def review_workpaper(
         raise ValueError("subject scope limits require the explicit v16 review policy")
     context_evidence = review_policy in {WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY}
     response_type = _review_response_type(subject_policy)
+    source_policy = identity.get(SOURCE_ACQUISITION_FLAG)
+    if source_policy not in (None, SOURCE_ACQUISITION_POLICY):
+        raise ValueError("unknown source acquisition policy")
+    source_enabled = source_policy == SOURCE_ACQUISITION_POLICY
+    source_requests, source_notes, source_phases = (), [], []
+    context_requests, context_notes = source_request_context(identity, report=paper.report) if source_enabled else ((), ())
+    source_notes.extend(context_notes)
+    source_follow_up = SOURCE_REQUEST_CONTEXT_FLAG in identity or bool(identity.get(SOURCE_FOLLOW_UP_FLAG))
+    verify_response_type = WorkpaperRepairVerificationResponse
+    if source_enabled:
+        response_type = source_response_type(response_type)
+        verify_response_type = source_response_type(verify_response_type)
     metric_instructions = SUBJECT_METRIC_LIMIT_INSTRUCTIONS if subject_limits_enabled else METRIC_LIMIT_INSTRUCTIONS
 
     prior_receipts = tuple((resume or {}).get("receipts") or ())
@@ -1259,6 +1285,23 @@ def review_workpaper(
             content = {**content, BUSINESS_ROLE_REVIEW_FLAG: role_policy}
             if not compact_core:
                 instructions += "\n" + WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS
+        if source_enabled and purpose != "repair_profile_workpaper":
+            instructions += "\n" + SOURCE_ACQUISITION_INSTRUCTIONS
+            content = {**content, SOURCE_ACQUISITION_FLAG: SOURCE_ACQUISITION_POLICY}
+            if SOURCE_REQUEST_CONTEXT_FLAG in identity:
+                # Only validated original questions and binding metadata enter the
+                # model payload; malformed source metadata never breaks findings.
+                if context_requests:
+                    raw_context = identity[SOURCE_REQUEST_CONTEXT_FLAG]
+                    content["source_request_context"] = {
+                        key: raw_context[key] for key in ("parent_work_id", "parent_workpaper_sha256", "report")}
+                    content["source_request_context"]["requests"] = [r.model_dump(mode="json") for r in context_requests]
+                else:
+                    instructions += ("\nOriginal source context is invalid; do not judge its outcomes. "
+                        "New source suggestions may remain readable without another acquisition.")
+            elif source_follow_up:
+                instructions += ("\nThis is a follow-up: new source suggestions may remain readable; "
+                    "they do not trigger a second acquisition or another model call.")
         result = provider.workpaper_request(
             request_id=request_id, purpose=purpose, report=paper.report,
             payload={"report": paper.report.model_dump(mode="json"),
@@ -1291,6 +1334,12 @@ def review_workpaper(
                           }, **({"fact_hashes": {fid: workpaper_fact_hash(fact) for fid, (_, fact) in facts.items()},
                                  "metric_index_base": 0} if metric_limits_enabled or subject_limits_enabled else {})})
         )
+        if source_enabled:
+            source_owner = (prior_by_purpose["review_profile_workpaper"]["request_id"].removesuffix(":workpaper:review")
+                            if resume is not None else work_id)
+            source_requests, notes = normalize_source_requests(initial.source_requests,
+                report=paper.report, work_id=source_owner, exclude_requests=context_requests)
+            source_notes.extend(notes)
         counts = Counter(initial.reviewed_fact_ids)
         checked = tuple(fid for fid in initial.reviewed_fact_ids if fid in facts and counts[fid] == 1)
         contract_errors = []
@@ -1438,6 +1487,10 @@ def review_workpaper(
             checked = ()  # Unknown target cannot silently approve all known numeric facts.
         elif unreviewed_elements:
             checked = tuple(fid for fid in checked if facts[fid][0] not in unreviewed_elements)
+        if source_enabled:
+            source_phases.append((initial.source_request_outcomes,
+                {fid: workpaper_fact_hash(facts[fid][1]) for fid in checked if fid not in whole_targets},
+                prior_by_purpose["review_profile_workpaper"]["request_id"] if resume is not None else review_id))
         initial_contract_valid = True
         target_notes.extend(contract_errors)
         error = "; ".join(contract_errors)[:800] or None
@@ -1497,28 +1550,50 @@ def review_workpaper(
                             "metric_limit": None, "subject_scope_limit": None,
                         })
                 verification = request(
-                    verify_id, "verify_profile_workpaper_repair", WorkpaperRepairVerificationResponse,
+                    verify_id, "verify_profile_workpaper_repair", verify_response_type,
                     VERIFY_INSTRUCTIONS, {"initial_findings": [item.model_dump(mode="json") for item in initial.findings
                                                               if (item.affected_fact_id or f"review-add:{item.finding_id}") in candidates],
-                                          "candidates": [item.model_dump(mode="json") for item in candidates.values()]},
+                                          "candidates": [item.model_dump(mode="json") for item in candidates.values()],
+                                          **({"source_outcome_facts": [fact.model_dump(mode="json")
+                                              for fid, (_, fact) in facts.items() if fid in checked and fid not in whole_targets]}
+                                             if source_enabled and context_requests else {})},
                 )
-                if set(verification.checked_fact_ids) != set(candidates) or len(verification.checked_fact_ids) != len(candidates):
-                    raise ValueError("repair verification omitted candidate targets")
-                checks = {item.fact_id: item for item in verification.checks}
-                if set(checks) != set(candidates) or len(checks) != len(verification.checks):
-                    raise ValueError("repair verification checks are incomplete or duplicated")
-                for check in checks.values():
-                    if set(check.evidence_ids) - sources.keys():
-                        raise ValueError("repair verification cites unknown evidence")
+                if source_enabled:
+                    suggestions, notes = normalize_source_requests(verification.source_requests,
+                        report=paper.report, work_id=source_owner,
+                        exclude_requests=(*context_requests, *source_requests))
+                    source_requests = (*source_requests, *suggestions)
+                    source_notes.extend(notes)
+                    source_phases.append((verification.source_request_outcomes, {
+                        **{fid: workpaper_fact_hash(facts[fid][1]) for fid in checked if fid not in whole_targets},
+                        **{fid: workpaper_fact_hash(fact) for fid, fact in candidates.items()},
+                    }, verify_id))
+                if source_enabled:
+                    verified_counts = Counter(verification.checked_fact_ids)
+                    check_counts = Counter(c.fact_id for c in verification.checks)
+                    checks = {c.fact_id: c for c in verification.checks if c.fact_id in candidates
+                              and verified_counts[c.fact_id] == check_counts[c.fact_id] == 1
+                              and not set(c.evidence_ids) - sources.keys()}
+                    if set(checks) != set(candidates) or set(verified_counts) - candidates.keys() or set(check_counts) - candidates.keys():
+                        target_notes.append("修订终核局部隔离：缺失、重复或引用未知来源的候选保未核，独立有效候选保留。")
+                else:
+                    if set(verification.checked_fact_ids) != set(candidates) or len(verification.checked_fact_ids) != len(candidates):
+                        raise ValueError("repair verification omitted candidate targets")
+                    checks = {item.fact_id: item for item in verification.checks}
+                    if set(checks) != set(candidates) or len(checks) != len(verification.checks):
+                        raise ValueError("repair verification checks are incomplete or duplicated")
+                    for check in checks.values():
+                        if set(check.evidence_ids) - sources.keys():
+                            raise ValueError("repair verification cites unknown evidence")
                 for index, finding in enumerate(findings):
                     target = finding.affected_fact_id or f"review-add:{finding.finding_id}"
                     if target not in candidates:
                         continue
                     candidate = candidates[target]
-                    check = checks[target]
-                    binding_failed = evidence_review and check.accepted and not (
+                    check = checks.get(target)
+                    binding_failed = check is None or (evidence_review or source_enabled) and check.accepted and not (
                         set(candidate.evidence_ids) <= set(check.evidence_ids))
-                    accepted = check.accepted and not binding_failed
+                    accepted = check is not None and check.accepted and not binding_failed
                     if binding_failed:
                         target_notes.append(f"修订终核引文绑定失败：{target}未覆盖候选自身全部引文，仅该候选保持待核；其他独立终核结果保留。")
                     findings[index] = finding.model_copy(update={
@@ -1576,6 +1651,35 @@ def review_workpaper(
     )
     safe = standardize_workpaper_metrics(_project(paper, review=quality, findings=findings,
         replacements=replacements, scope_note_ids=scope_note_ids, scope_limitations=scope_limitations))
+    if source_enabled:
+        current_hashes = source_checked_fact_hashes(safe)
+        outcomes = {}
+        for raw, supplied_hashes, judgment_request_id in source_phases:
+            # A later explicit but invalid judgment must not revive an earlier one.
+            if isinstance(raw, (list, tuple)):
+                for item in raw:
+                    if isinstance(item, Mapping) and isinstance(item.get("request_id"), str):
+                        outcomes.pop(item["request_id"], None)
+            bound, notes = bind_source_request_outcomes(raw, requests=context_requests,
+                judgment_request_id=judgment_request_id,
+                checked_fact_hashes={fid: digest for fid, digest in supplied_hashes.items()
+                                     if current_hashes.get(fid) == digest})
+            source_notes.extend(notes)
+            outcomes.update({o.request_id: o for o in bound})
+        quality = safe.quality_review.model_copy(update={
+            "source_acquisition_policy": SOURCE_ACQUISITION_POLICY,
+            "source_requests": source_requests,
+            "source_request_outcomes": tuple(outcomes.values()),
+            "source_request_notes": tuple(source_notes),
+        })
+        safe = safe.model_copy(update={"quality_review": quality})
+        valid_outcomes = validated_source_request_outcomes(safe)
+        if len(valid_outcomes) != len(quality.source_request_outcomes):
+            safe = safe.model_copy(update={"quality_review": quality.model_copy(update={
+                "source_request_outcomes": valid_outcomes,
+                "source_request_notes": (*quality.source_request_notes,
+                    "source_request_outcomes隔离：未匹配实际成功判定call或当前已核内容，问题保未确认。"),
+            })})
     if target_notes:
         safe = safe.model_copy(update={"standardization_notes": (*safe.standardization_notes, *target_notes)})
     receipts = (*(dict(item, receipt_origin="retained_receipt") for item in prior_receipts),

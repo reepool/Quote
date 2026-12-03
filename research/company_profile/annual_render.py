@@ -89,7 +89,8 @@ def _profile_lines(profile: Mapping[str, Any], number: int) -> list[str]:
             detail = "；".join(item.get("reasons", ())) if field == "information_gaps" else item["reason"]
             out.append(f"- {status}／{_text(labels.get(item['element'], item['element']))}：{_text(detail or item.get('status'))}；阅读 {_text(item['reading_work_id'])}。")
             if resolution:
-                out.append("  独立源审判定：" + _text(resolution["reason"]) + "；补读 " + _text(resolution["reading_work_id"]) + "。")
+                reviewer = "模型源审判定：" if resolution.get("review_basis") == "model_source_acquisition" else "独立源审判定："
+                out.append("  " + reviewer + _text(resolution["reason"]) + "；补读 " + _text(resolution["reading_work_id"]) + "。")
                 for question in resolution["remaining_questions"]:
                     out.append("  仍建议获取：" + _text(question) + "。")
             elif item.get("supplemental_reading_work_ids"):

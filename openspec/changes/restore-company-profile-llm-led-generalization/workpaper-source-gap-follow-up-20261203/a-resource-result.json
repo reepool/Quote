@@ -1,0 +1,70 @@
+{
+  "task": "6.GP",
+  "real_execution": "incomplete_before_first_draft",
+  "stop_reason": "first_draft_not_readable",
+  "physical_requests": 2,
+  "charged_tokens": 94645,
+  "reported_usage_tokens": 94645,
+  "recoveries": 0,
+  "elapsed_seconds": 319.89324335497804,
+  "cost_cny": "unknown",
+  "source_review_calls": 0,
+  "source_acquisition_passes": 0,
+  "new_requests_after_closed": 0,
+  "recovered_pending": {
+    "state": "saved_response_locally_consumed_pending_source_review",
+    "original_execution_state": "incomplete",
+    "new_supplier_requests": 0,
+    "api_publication": false,
+    "actual_extraction_contract_status": "rejected",
+    "source_packet_equal_to_original_wire": true,
+    "response_sha256": "86555631d709b012ad5eac7858a4939d4c99935b76124a4ecac021be08068459",
+    "raw_characters": 38974,
+    "facts": 51,
+    "metrics": 67,
+    "normalizer_source_sha256": "a79fda6b148458e696a8302233c13bd67746bd42471e92d2d4cb0baa03b02409",
+    "source_review": "not_started",
+    "source_requests": [],
+    "source_outcomes": [],
+    "models": [
+      {
+        "requested": "deepseek-v4-flash",
+        "reported": "deepseek-v4.1-flash-1017"
+      },
+      {
+        "requested": "deepseek-flash",
+        "reported": "deepseek-flash"
+      }
+    ],
+    "formal_accuracy": "not_assessed",
+    "remaining_core_question": "各主要业务具体取得何种手续费、佣金、融资利息或投资收益；当前仅按业务分部描述收入来源。"
+  },
+  "tests": [
+    {
+      "suite": "6gp_source_requests/follow_up/gap_projection",
+      "passed": 84,
+      "seconds": 824.17
+    },
+    {
+      "suite": "6gp_narrative_defaults/independent_core_policy",
+      "passed": 41,
+      "seconds": 50.26
+    }
+  ],
+  "main": {
+    "companies": 99,
+    "files": 555,
+    "path_content_sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542",
+    "writes": 0
+  },
+  "protected_dirty_files": {
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+  },
+  "review": {
+    "blocking_fixed": "Legal omitted empty facts prevented authored narrative flattening; two-line default fix tested against actual saved response.",
+    "nonblocking_not_adopted": "Keep later explicit same-review final unresolved; program must not force earlier resolved.",
+    "legacy_style_unchanged": "Two preexisting F401 and style suggestions."
+  },
+  "live_quality_or_scale_passed": false
+}
