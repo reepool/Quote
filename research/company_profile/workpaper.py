@@ -874,6 +874,7 @@ class WorkpaperModelCall(_Model):
     response_hash: str | None = None
     source_label: str | None = None
     model: str | None = None
+    reported_model: str | None = None
     selected_profile: str | None = None
     logical_profile: str | None = None
     route_fingerprint: str | None = None
@@ -885,6 +886,13 @@ class WorkpaperModelCall(_Model):
     heading_count: int | None = Field(default=None, ge=0)
     section_ids: tuple[str, ...] = ()
     physical_pages: tuple[int, ...] = ()
+
+    @model_serializer(mode="wrap")
+    def preserve_legacy_shape(self, handler):
+        payload = handler(self)
+        if self.reported_model is None:
+            payload.pop("reported_model", None)
+        return payload
 
 
 class WorkpaperFormatNormalization(_Model):
@@ -902,6 +910,14 @@ class WorkpaperUnreadNormalization(_Model):
     normalized_elements: tuple[str, ...] = Field(min_length=1)
 
 
+class WorkpaperCompleteConsumption(_Model):
+    """Local consumption of original complete JSON, never a new supplier success."""
+
+    policy: Literal["complete_saved_response.v1"] = "complete_saved_response.v1"
+    original_content_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    normalized_object_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
 class WorkpaperGenerationMetadata(_Model):
     prompt_version: str = Field(min_length=1)
     preprocessing_version: str = Field(min_length=1)
@@ -910,6 +926,7 @@ class WorkpaperGenerationMetadata(_Model):
     extraction: WorkpaperModelCall
     local_format_normalization: WorkpaperFormatNormalization | None = None
     local_schema_normalization: WorkpaperUnreadNormalization | None = None
+    local_complete_consumption: WorkpaperCompleteConsumption | None = None
     local_metric_format_policy: Literal["source_metric_unparsed_value_null.v4.local-preservation"] | None = None
 
     @model_serializer(mode="wrap")
@@ -919,6 +936,8 @@ class WorkpaperGenerationMetadata(_Model):
             payload.pop("local_format_normalization", None)
         if self.local_schema_normalization is None:
             payload.pop("local_schema_normalization", None)
+        if self.local_complete_consumption is None:
+            payload.pop("local_complete_consumption", None)
         if self.local_metric_format_policy is None:
             payload.pop("local_metric_format_policy", None)
         return payload
@@ -940,6 +959,12 @@ class WorkpaperGenerationMetadata(_Model):
             or self.extraction.response_hash != self.local_schema_normalization.original_content_sha256
         ):
             raise ValueError("local schema normalization must retain its rejected original hash")
+        if self.local_complete_consumption is not None and (
+            self.local_format_normalization is not None or self.local_schema_normalization is not None
+            or self.extraction.contract_status != "rejected"
+            or self.extraction.response_hash != self.local_complete_consumption.original_content_sha256
+        ):
+            raise ValueError("local complete consumption must retain its rejected original hash")
         return self
 
 
@@ -1927,6 +1952,10 @@ def render_workpaper(workpaper: CompanyProfileWorkpaper, *, delivery: Mapping | 
                 out.append(f"- {entry['fact_id']} / {entry['label']}：{'；'.join(entry['reasons'])}")
     if workpaper.generation is not None:
         out.extend(["", "## 模型处理记录", ""])
+        if workpaper.generation.local_complete_consumption is not None:
+            consumption = workpaper.generation.local_complete_consumption
+            out.append("完整保存响应本地消费：未新增供应商调用或费用，原抽取合同仍为rejected；本地待核候选与后续源审分列。")
+            out.append(f"- 本地消费策略：`{consumption.policy}`；原始正文hash：`{consumption.original_content_sha256}`；消费对象hash：`{consumption.normalized_object_sha256}`。")
         if workpaper.generation.local_format_normalization is not None:
             normalization = workpaper.generation.local_format_normalization
             out.append(
@@ -1951,6 +1980,8 @@ def render_workpaper(workpaper: CompanyProfileWorkpaper, *, delivery: Mapping | 
                 if usage.total_tokens is not None else "usage未知"
             )
             effort = f"；requested_reasoning={call.reasoning_effort}" if call.reasoning_effort else ""
+            if call.reported_model is not None:
+                effort += f"；reported_model={call.reported_model}"
             out.append(f"- {label}：{model}（{source}，{profile}），{scope}；{usage_text}；finish={call.finish_reason or '未知'}{effort}。")
         out.append(f"- 提示版本：`{workpaper.generation.prompt_version}`；预处理：`{workpaper.generation.preprocessing_version}`。")
     if workpaper.quality_review is not None:

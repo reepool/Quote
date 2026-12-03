@@ -1,0 +1,17 @@
+[
+  {
+    "host": "api.deepseek.com",
+    "dns_addresses": 2,
+    "tls": "TLSv1.3"
+  },
+  {
+    "host": "open.bigmodel.cn",
+    "dns_addresses": 2,
+    "tls": "TLSv1.3"
+  },
+  {
+    "host": "scorpio.reepool.com",
+    "dns_addresses": 1,
+    "tls": "TLSv1.3"
+  }
+]

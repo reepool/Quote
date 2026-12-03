@@ -1,0 +1,62 @@
+{
+  "action": "review_batch",
+  "state": "completed",
+  "items": [
+    {
+      "instrument_id": "000750.SZ",
+      "request_id": "6gq-review-G-ELI34Xs9-ready",
+      "state": "completed",
+      "work_id": "bp-work-8e2ca8a8e1357b2d32136404",
+      "review_status": "completed_with_open_findings",
+      "source_gap_follow_up": {
+        "state": "completed",
+        "enrichment_plan": {
+          "schema_version": "company_profile_enrichment.v1",
+          "request_id": "source-gap-43eaf3aacadd397baa2313ea9ea44767c2394ba8f257b2173ef591f40add201e",
+          "base_work_id": "bp-work-8e2ca8a8e1357b2d32136404",
+          "base_workpaper_sha256": "50ad98de6a26355ebae761f7a264e304ad8872f05157ee4615d5caa019d54e69",
+          "report": {
+            "instrument_id": "000750.SZ",
+            "report_id": "asset_0b80e676aff448e49e47cc497e986e46",
+            "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+            "report_period": "2025-12-31",
+            "published_at": "2026-03-27T16:00:00+00:00",
+            "document_type": "annual_report"
+          },
+          "targets": [
+            {
+              "element": "revenue_model",
+              "question": "利润表及收入附注中，手续费及佣金净收入、利息净收入、投资收益和其他收益分别是多少、采用什么口径，以及它们主要对应哪些业务活动和对价方式（例如经纪佣金、顾问或承销收费、融资利息、管理费、自有资金投资损益）？"
+            },
+            {
+              "element": "scale_and_mix",
+              "question": "财务报表附注的分部信息或收入附注是否说明管理层讨论与分析中的业务分部营业收入、营业支出属于合并口径还是母公司口径，以及分部合计与利润表营业收入差异由什么构成？"
+            },
+            {
+              "element": "business_structure",
+              "question": "第五章关于合并报表范围变化的说明中，报告期内合并范围新增、减少或发生其他变动的主体有哪些，这些变动是否改变证券、期货、基金、私募股权或另类投资等业务的集团边界？"
+            }
+          ]
+        },
+        "work_id": "bp-work-52c859b397a0a6b9d68c84fa",
+        "review_status": "completed_with_open_findings"
+      }
+    }
+  ],
+  "stop_reason": null,
+  "remaining_request_ids": [],
+  "research_only": true,
+  "production_authorization": "not_authorized",
+  "execution_plan": {
+    "run_id": "6gq-review-G-ELI34Xs9-ready",
+    "plan_sha256": "648f57872d249f49afd39edb137404d9b28d2ec2c0ae526803672ec98dde5ec2",
+    "budget_path": "/home/python/Quote/data/QuoteBak/company-profile-6gq-b2-ELI34Xs9/checkpoint/executions/6gq-review-G-ELI34Xs9-ready/budget.json",
+    "production_authorization": "not_authorized",
+    "processing_policy": {
+      "section_guide_version": "company_profile_section_guide.2026-12-03.core-source-pairing.v9",
+      "prompt_version": "company_profile_workpaper.2026-12-01.stage-bound.v24",
+      "preprocessing_version": "toc_sections_native_layout.v9.nested-parenthetical-items",
+      "workpaper_review_policy": "company_profile_workpaper_review.v18.stage-bound"
+    }
+  }
+}

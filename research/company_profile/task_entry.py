@@ -282,6 +282,15 @@ class _SavedDraft(_PlanModel):
     failed_sequence: int = Field(ge=1)
 
 
+class _SavedCompleteDraft(_PlanModel):
+    source_descriptor: _SavedFile
+    selection_receipt: _SavedFile
+    failed_receipt: _SavedFile
+    ledger: _SavedFile
+    selection_sequence: int = Field(ge=1)
+    failed_sequence: int = Field(ge=1)
+
+
 class CompanyProfileLocalTaskPlan(_PlanModel):
     """One saved-content invocation; deliberately has no model or supplier budget."""
     schema_version: Literal["company_profile_local_task_plan.v1"]
@@ -295,8 +304,8 @@ class CompanyProfileLocalTaskPlan(_PlanModel):
     output_root: Path
     checkpoint_root: Path
     max_elapsed_seconds: float = Field(gt=0, le=1800)
-    saved_draft: _SavedDraft
-    consumption_mode: Literal["local_format_only", "local_enrichment_schema_only"] = "local_format_only"
+    saved_draft: _SavedDraft | _SavedCompleteDraft
+    consumption_mode: Literal["local_format_only", "local_enrichment_schema_only", "local_complete_response"] = "local_format_only"
 
     @model_validator(mode="after")
     def scope(self):
@@ -307,6 +316,8 @@ class CompanyProfileLocalTaskPlan(_PlanModel):
             or any(not re.fullmatch(r"[0-9a-f]{64}", value) for value in self.document_versions.values())
             or self.authorization_status == "authorized" and not self.approval_reference.strip()):
             raise ValueError("local saved-content plan requires its explicit single report and authority")
+        if (self.consumption_mode == "local_complete_response") != isinstance(self.saved_draft, _SavedCompleteDraft):
+            raise ValueError("complete saved response requires its explicit new source descriptor")
         return self
 
 

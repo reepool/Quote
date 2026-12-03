@@ -1,0 +1,48 @@
+{
+  "task": "6.GQ",
+  "basis": "A independently read same-hash original PDF/cache; model verdicts and counters are not independent truth",
+  "development_verdict": "bounded_source_review_and_model_requested_enrichment_observed",
+  "formal_cohort_verdict": "not_run_no_score_rewrite",
+  "core": [
+    {"id": "C1", "status": "sufficient", "source_pages": [28, 29, 30, 31, 144, 145, 263, 264], "reason": "Actual securities, futures, fund, private-fund and alternative-investment roles are described; historical business development no longer claimed as a 2025 transition."},
+    {"id": "C2", "status": "sufficient", "source_pages": [28, 29, 30, 31], "reason": "Wealth/credit financing, corporate financing, trading/investment, asset/fund management and research services are present, without requiring every product subtype."},
+    {"id": "C3", "status": "sufficient_after_model_enrichment", "source_pages": [183, 250, 251, 252, 254, 312], "reason": "New sourced explanations connect brokerage/agency/advisory fees, financing interest, management fees and investment holding/disposal gains to the material business roles; net and gross fee columns are distinguished after actual repair/final."}
+  ],
+  "source_requests": [
+    {"element": "revenue_model", "model_status": "resolved", "a_assessment": "substantively_answered", "source_pages": [183, 250, 251, 252, 254, 312]},
+    {"element": "scale_and_mix", "model_status": "partial", "a_assessment": "appropriately_left_open", "source_pages": [40, 312], "remaining": "Exact business-table scope and reconciliation to consolidated revenue; full segment number table was not acquired. Optional follow-up, not a reason to reject the basic profile."},
+    {"element": "business_structure", "model_status": "resolved", "a_assessment": "answered_within_reported_change_scope", "source_pages": [144, 145, 263, 264], "limitation": "Conclusion refers to the reported changes and read group boundary, not an unrestricted assertion about all possible corporate events."}
+  ],
+  "new_fact_source_checks": [
+    {"facts": ["bs-1", "bs-2", "bs-n1"], "pages": [144, 145, 263], "result": "8 added/29 removed structured entities and no newly consolidated subsidiary are supported; products/funds are not confused with new operating subsidiaries."},
+    {"facts": ["bs-4"], "pages": [264], "result": "Listed subsidiary business descriptions, control/holding percentages and subsidiary-of-subsidiary notes match the table."},
+    {"facts": ["rm-1"], "pages": [183], "result": "The complete original profit-statement header identifies group versus parent columns; amounts match the 2025 group column. The model's cropped packet/header limitation is preserved."},
+    {"facts": ["rm-2"], "pages": [250], "result": "Interest income/expense/net and main financing items match; financing interest is not confused with net total."},
+    {"facts": ["rm-3"], "pages": [251], "result": "Repaired underwriting/advisory components are under gross investment-banking revenue, then expense/net are separately identified; other fee lines match."},
+    {"facts": ["rm-3b"], "pages": [252], "result": "Financial-product sales amount is distinct from agency net fees; it is not company operating revenue."},
+    {"facts": ["rm-4", "rm-5"], "pages": [183, 254], "result": "Investment holding/disposal and equity-method gains, government-related/other gains match the original accounts; fair-value change remains a separate line."},
+    {"facts": ["rm-n1", "sm-n1"], "pages": [40, 312], "result": "Five report segments and their business roles are source-supported. Fee/interest/investment mapping is a grounded model explanation; exact MD&A scope/reconciliation remains unresolved."},
+    {"facts": ["sm-1"], "pages": [40], "result": "Narrative and seven retained metrics match. Metric index 7 mislabeled investment-management expense with revenue value and is excluded by the actual model limit."}
+  ],
+  "repair_source_checks": {
+    "accepted_parent_fact_ids": ["BS-002", "SC-005", "CC-004", "CC-001", "CC-002", "CC-003", "PS-003", "OP-003", "CC-006"],
+    "pages": [28, 29, 30, 31, 38, 40, 60],
+    "result": "Historical period, rising revenue versus declining share, industry/company attribution, business scopes, exchange qualification and uncertain current-time wording are supported by original source.",
+    "unaccepted_candidate": "CC-008 remains absent from visible current facts; no further repair to chase this optional item."
+  },
+  "scope_and_limits": {
+    "independently_checked_new_visible_facts": 13,
+    "independently_checked_accepted_parent_repairs": 9,
+    "all_visible_facts": 63,
+    "all_visible_raw_metrics": 125,
+    "standardized_non_null_values": 0,
+    "full_63_fact_125_metric_accuracy_rate": "not_claimed",
+    "limitations": [
+      "The unchanged remainder of the original draft was model-reviewed but was not re-counted as independently fully audited by A this card.",
+      "All 125 visible metrics retain original raw values with null standardized values; this observation does not pass computational numeric coverage or create a 99% accuracy result.",
+      "The issuer-definition scope label in BS-001 remains broad; the literal definition is source-supported and is not a financial group-scope conclusion.",
+      "Optional segment reconciliation, supply-chain detail and exhaustive report coverage are not required to close this development observation.",
+      "Existing main99/555, old failures and formal acceptance/production boundaries are unchanged."
+    ]
+  }
+}

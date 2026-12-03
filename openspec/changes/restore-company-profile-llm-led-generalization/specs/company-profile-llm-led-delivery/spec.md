@@ -2,6 +2,14 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Saved complete model responses can become pending readings without repeating extraction
+An explicit local-only mode MAY materialize an already complete source-bound response through the original normalizer/runtime/writer after a local consumption defect is fixed. It MUST bind the original public report, source packet, wire bytes, model author and ledger; preserve the old rejection, usage and failure; and issue no supplier requests. The saved pending reading MUST support the existing source-review plan and bounded model-question enrichment. Historical local input modes and fingerprints MUST remain unchanged, and local recovery MUST NOT be claimed as a new successful supplier extraction or formal quality result.
+
+#### Scenario: A complete extraction was rejected because its legal default field was omitted
+- **WHEN** the original default-consumption defect is fixed and the exact saved response and source are available
+- **THEN** the original local owner can persist a pending reading without rerunning selection/extraction, keeping the historical failed contract separately visible
+- **AND** subsequent source review judges its current actual content against the original report, without receiving human answers or prior judgments
+
 ### Requirement: Model-identified source gaps can follow the original bounded enrichment path
 An explicitly enabled single-stock v2 mode MUST save an ordinary pending first reading before source review. The reviewer MAY return structured acquisition questions when the current packet cannot substantively explain a main role, or when useful optional report information warrants reading. Questions are acquisition metadata, not invented economic facts or proof of nondisclosure. The original TaskService MUST be able to consume valid saved questions through at most one combined original enrichment plan under the same cumulative company budget and unchanged report/version. Optional or malformed acquisition metadata MUST NOT discard independently valid review findings or the existing profile. Historical default plans and request/schema hashes remain unchanged.
 

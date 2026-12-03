@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -81,6 +82,8 @@ class SavedDraftInput:
 
 def load_saved_draft_input(plan: Any, root: Path) -> SavedDraftInput:
     """Project old wire/ledger attribution, not a new model result or JSON repair."""
+    if getattr(plan, "consumption_mode", None) == "local_complete_response":
+        return _load_complete_saved_input(plan, root)
     saved = plan.saved_draft
     checkpoint = _read(saved.checkpoint, root)
     selection_wire = _read(saved.selection_receipt, root)
@@ -150,3 +153,137 @@ def load_saved_draft_input(plan: Any, root: Path) -> SavedDraftInput:
     identity.update(local_format_only=True, workpaper_extraction_resume_hash=_sha(
         json.dumps(resume, ensure_ascii=False, sort_keys=True).encode()))
     return SavedDraftInput(report, tuple(checkpoint["pages"]), str(source_path), identity, resume)
+
+
+def _load_complete_saved_input(plan: Any, root: Path) -> SavedDraftInput:
+    """Read a new derived descriptor; never pretend it is the deleted checkpoint."""
+    from types import SimpleNamespace
+    from .workpaper import (
+        BUSINESS_ROLE_REVIEW_FLAG, SOURCE_ACQUISITION_FLAG, SOURCE_ACQUISITION_POLICY,
+        SOURCE_FOLLOW_UP_FLAG, WorkpaperGenerationMetadata,
+    )
+    from .workpaper_llm import workpaper_processing_identity, _strict_workpaper_json
+    from .workpaper_metric_format import METRIC_FORMAT_FLAG
+
+    saved = plan.saved_draft
+    descriptor = _read(saved.source_descriptor, root)
+    if (set(descriptor) != {"schema_version", "report", "source_pdf_path", "native_cache", "author_workpaper", "frozen_plan"}
+        or descriptor["schema_version"] != "company_profile_saved_complete_source.v1"):
+        raise ValueError("explicit complete saved-response source descriptor required")
+
+    def reference(name):
+        value = descriptor[name]
+        if not isinstance(value, dict) or set(value) != {"path", "sha256"}:
+            raise ValueError("derived descriptor requires exact file/hash references")
+        return SimpleNamespace(**value)
+
+    report = ReportIdentity.model_validate(descriptor["report"])
+    if (plan.instrument_ids != (report.instrument_id,)
+        or plan.document_versions != {report.instrument_id: report.document_version}):
+        raise ValueError("local complete scope differs from source report")
+    source_path = root / descriptor["source_pdf_path"]
+    if _sha(source_path.read_bytes()) != report.document_version:
+        raise ValueError("source PDF hash differs from the bound report")
+    cache_ref = reference("native_cache")
+    cache_bytes = (root / cache_ref.path).read_bytes()
+    if _sha(cache_bytes) != cache_ref.sha256:
+        raise ValueError("saved native cache hash differs")
+    cache = json.loads(gzip.decompress(cache_bytes) if cache_bytes.startswith(b"\x1f\x8b") else cache_bytes)
+    if (cache.get("source_content_hash") != report.document_version
+        or not isinstance(cache.get("pages"), list) or not cache["pages"]
+        or any(not isinstance(p, dict) for p in cache["pages"])):
+        raise ValueError("saved native cache belongs to another report or has no pages")
+    author = _read(reference("author_workpaper"), root)
+    generation = WorkpaperGenerationMetadata.model_validate(author["generation"])
+    if ReportIdentity.model_validate(author["report"]) != report:
+        raise ValueError("saved author belongs to another report")
+    frozen = _read(reference("frozen_plan"), root)
+    if (frozen.get("document_versions") != plan.document_versions
+        or frozen.get("instrument_ids") != list(plan.instrument_ids)
+        or frozen.get("knowledge_cutoff") != plan.knowledge_cutoff.isoformat()
+        or frozen.get("authorization_status") != "authorized"):
+        raise ValueError("saved author plan/report binding differs")
+    ledger = _read(saved.ledger, root)
+    wire_rows = []
+    for ref, sequence, call in (
+        (saved.selection_receipt, saved.selection_sequence, generation.selection),
+        (saved.failed_receipt, saved.failed_sequence, generation.extraction),
+    ):
+        wire = _read(ref, root)
+        attempts = [a for a in ledger.get("attempts", ()) if a.get("sequence") == sequence]
+        if len(attempts) != 1:
+            raise ValueError("saved complete response has no unique physical attempt")
+        attempt = attempts[0]
+        choices = wire.get("response", {}).get("choices", ())
+        if len(choices) != 1 or wire.get("status_code") != 200:
+            raise ValueError("saved complete response requires one successful physical response")
+        choice = choices[0]
+        raw = choice.get("message", {}).get("content")
+        if (attempt.get("status") != "success" or attempt.get("error_code")
+            or attempt.get("finish_reason") != "stop" or choice.get("finish_reason") != "stop"
+            or not isinstance(raw, str) or not raw
+            or _sha(raw.encode()) != (attempt.get("stream_summary") or {}).get("content_sha256")
+            or call.response_hash != _sha(raw.encode()) or call.request_id != attempt.get("logical_request_id")
+            or call.model != attempt.get("model") or wire.get("request", {}).get("model") != call.model
+            or call.source_label != attempt.get("source_label") or not call.source_label
+            or call.selected_profile != attempt.get("profile") or not call.selected_profile
+            or call.usage.model_dump(exclude_none=True) != attempt.get("usage")):
+            raise ValueError("saved complete content/author differs from original ledger")
+        usage = wire["response"].get("usage") or {}
+        for field, supplier_field in (("total_tokens", "total_tokens"), ("input_tokens", "prompt_tokens"), ("output_tokens", "completion_tokens")):
+            expected = (attempt.get("usage") or {}).get(field)
+            if expected is not None and usage.get(field, usage.get(supplier_field)) != expected:
+                raise ValueError("saved complete supplier usage differs from ledger")
+        members = frozen["extract"].get("members") or [frozen["extract"]]
+        if not any(m["name"] == call.selected_profile and m["model"] == call.model and m["host"] == wire.get("host") for m in members):
+            raise ValueError("saved complete author is outside the frozen extraction plan")
+        payloads = [_strict_workpaper_json(m["content"]) for m in wire["request"].get("messages", ()) if m.get("role") == "user"]
+        if len(payloads) != 1 or payloads[0].get("report") != report.model_dump(mode="json"):
+            raise ValueError("saved complete request report differs")
+        wire_rows.append((payloads[0], raw, call.model_copy(update={"reported_model": wire["response"].get("model")}), attempt))
+    selection_request, selection_raw, selection_call, selection_attempt = wire_rows[0]
+    request, raw, failed_call, failed_attempt = wire_rows[1]
+    if (selection_call.contract_status != "accepted" or failed_call.contract_status != "rejected"
+        or selection_request.get("section_guide_version") != generation.section_guide_version
+        or request.get("workpaper_prompt_version") != generation.prompt_version
+        or generation.section_guide_version != frozen.get("section_guide_version")):
+        raise ValueError("saved complete original rejection or author policy differs")
+    from .workpaper import BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+    if request.get(BUSINESS_ROLE_REVIEW_FLAG) != BUSINESS_ROLE_INDEPENDENT_CORE_POLICY:
+        raise ValueError("complete saved input requires its explicit independent narrative author policy")
+    original = workpaper_processing_identity(real=True, review=True, review_profile=frozen["review"]["name"],
+        subject_scope_limits=frozen.get("subject_scope_limits", False),
+        business_role_review_policy=request[BUSINESS_ROLE_REVIEW_FLAG])
+    original.update(prompt_version=generation.prompt_version, preprocessing_version=generation.preprocessing_version,
+        section_guide_version=generation.section_guide_version, logical_request_timeout_seconds=frozen["budget"]["logical_seconds"])
+    if generation.local_metric_format_policy:
+        original[METRIC_FORMAT_FLAG] = generation.local_metric_format_policy
+    if frozen.get("source_gap_follow_up"):
+        original[SOURCE_ACQUISITION_FLAG] = SOURCE_ACQUISITION_POLICY
+        original[SOURCE_FOLLOW_UP_FLAG] = True
+    selected = _strict_workpaper_json(selection_raw)
+    SectionSelection.model_validate(selected)
+    scope = WorkpaperReadingScope.model_validate(request["reading_scope"])
+    if (not {s.section_id for s in scope.sections} <= set(selected["selected_section_ids"])
+        or tuple(s.section_id for s in scope.sections) != failed_call.section_ids
+        or not isinstance(request.get("source_text"), str)):
+        raise ValueError("saved complete extraction scope differs from original selection")
+    selection = {**selection_call.model_dump(mode="json", exclude_none=True), "raw_content": selection_raw,
+        "response_payload": selected, "original_physical_attempt": selection_attempt}
+    resume = {"mode": "local_complete_response", "document_version": report.document_version,
+        "selection_receipt": selection, "selection_response": selected,
+        "failed_response": {"content": raw, "content_sha256": _sha(raw.encode()), "finish_reason": "stop"},
+        "failed_call": failed_call.model_dump(mode="json", exclude_none=True),
+        "original_failed_physical_attempt": failed_attempt,
+        "original_processing_identity": original,
+        "expected_source_packet_sha256": _sha(json.dumps({"reading_scope": request["reading_scope"],
+            "source_text": request["source_text"]}, ensure_ascii=False, sort_keys=True).encode()),
+        "source_descriptor_sha256": saved.source_descriptor.sha256}
+    identity = {k: v for k, v in original.items() if k not in {
+        "workpaper_review_policy", "workpaper_review_execution", "quality_review_profile", "repair_profile",
+        "review_max_output_tokens", "workpaper_review_recovery", "review_existing_draft_hash", "review_resume_hash",
+        SOURCE_FOLLOW_UP_FLAG, "workpaper_explicit_run",
+    }}
+    identity.update(local_format_only=True, workpaper_extraction_resume_hash=_sha(
+        json.dumps(resume, ensure_ascii=False, sort_keys=True).encode()))
+    return SavedDraftInput(report, tuple(cache["pages"]), str(source_path), identity, resume)

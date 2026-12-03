@@ -803,8 +803,14 @@ class CompanyProfileTaskService:
             identity.pop(SUBJECT_LIMIT_FLAG, None)
             if saved_identity.get(SUBJECT_LIMIT_FLAG) is not None:
                 identity[SUBJECT_LIMIT_FLAG] = saved_identity[SUBJECT_LIMIT_FLAG]
+            saved_review_policy = saved_identity.get("workpaper_review_policy")
+            if (saved_review_policy is None and base.workpaper.generation is not None
+                and base.workpaper.generation.local_complete_consumption is not None):
+                # Local consumption has no executing review policy. This new
+                # explicitly requested review supplies its own compatible one.
+                saved_review_policy = old_identity.get("workpaper_review_policy")
             identity["workpaper_review_policy"] = (resume["review_policy_version"] if resume is not None
-                else saved_identity.get("workpaper_review_policy") or REVIEW_POLICY)
+                else saved_review_policy or REVIEW_POLICY)
             saved_policy = saved_identity.get(METRIC_FORMAT_FLAG)
             identity.pop(METRIC_FORMAT_FLAG, None)
             if saved_policy is not None:

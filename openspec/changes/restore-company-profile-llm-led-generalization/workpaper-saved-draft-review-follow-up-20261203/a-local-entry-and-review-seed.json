@@ -1,0 +1,17 @@
+{
+  "task": "6.GQ",
+  "local_record": "bp-work-02163868c019a646c38a6a00",
+  "local_pending": true,
+  "seed_same_hash": true,
+  "original_receipts": 2,
+  "extraction_contract_status": "rejected",
+  "new_supplier_calls": 0,
+  "source_review_seed_ready": true,
+  "before_new_send_correction": {
+    "old_seal_sha256": "8122bb866777bc28c34b7fecd0dc2aed4af55efb8750d34ba26b6d6c94c6a7eb",
+    "old_review_sha256": "54874ce581a741bbbd5990c34f284798a983e170879896ede7402ab5a8663a64",
+    "new_review_sha256": "3a625c3b298587da95938fb862e72082f5d310d39381ad298bb6ecf04c145a6d",
+    "reason": "Zero-call source-review seed compatibility: preserve rejected complete-response receipt and verify its normalization metadata.",
+    "supplier_calls": 0
+  }
+}

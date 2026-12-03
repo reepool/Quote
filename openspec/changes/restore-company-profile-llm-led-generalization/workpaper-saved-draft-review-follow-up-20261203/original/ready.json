@@ -1,0 +1,11 @@
+{
+  "state": "ready_for_A_network_preflight_and_unique_run",
+  "new_model_calls": 0,
+  "snapshot_captured": true,
+  "seal_sha256": "eebf7bc2dfe33a4a1100690c3450ca8e7cfd3df56ddb1ad11d38ea4740f4514f",
+  "preview_eligible": 1,
+  "preview_instrument_ids": [
+    "000750.SZ"
+  ],
+  "local_result": "completed"
+}

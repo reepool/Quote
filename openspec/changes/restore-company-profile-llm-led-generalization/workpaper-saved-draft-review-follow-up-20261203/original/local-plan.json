@@ -1,0 +1,38 @@
+{
+  "schema_version": "company_profile_local_task_plan.v1",
+  "run_id": "6gq-G-local-ELI34Xs9",
+  "action": "run",
+  "authorization_status": "authorized",
+  "approval_reference": "User 6.GQ: consume the saved G response locally, zero supplier calls",
+  "instrument_ids": [
+    "000750.SZ"
+  ],
+  "document_versions": {
+    "000750.SZ": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a"
+  },
+  "knowledge_cutoff": "2026-11-25",
+  "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6gq-b2-ELI34Xs9/output",
+  "checkpoint_root": "/home/python/Quote/data/QuoteBak/company-profile-6gq-b2-ELI34Xs9/checkpoint",
+  "max_elapsed_seconds": 1800,
+  "consumption_mode": "local_complete_response",
+  "saved_draft": {
+    "source_descriptor": {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gq-b2-ELI34Xs9/derived-source.json",
+      "sha256": "469bc8116dc96558d9cd9500665bb89cdb6df346139d518a35726873a4b134f5"
+    },
+    "selection_receipt": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-source-gap-follow-up-20261203/original/receipts/001.json",
+      "sha256": "0648268f1bb271c9698ea23f877d49631d96655e3007fd54de97f4fe21714d05"
+    },
+    "failed_receipt": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-source-gap-follow-up-20261203/original/receipts/002.json",
+      "sha256": "942dac79906c61015432a7253eceb13069c510511556d737c7d41cf43eb399f0"
+    },
+    "ledger": {
+      "path": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-source-gap-follow-up-20261203/original/budget.json",
+      "sha256": "b206123bab72c53d6d79bfea4f6c9e25752759f99053338a6ba31776db4f9f6f"
+    },
+    "selection_sequence": 1,
+    "failed_sequence": 2
+  }
+}

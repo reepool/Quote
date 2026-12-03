@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-12-03 [6.GQ本例闭环已跑通](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-saved-draft-review-follow-up-20261203/result.md)：原owner0调用入待核51/67，源审提出3问题后一次原enrich完成2resolved/1partial；当前63可见内容/125原文指标、三问均有实质解释，原查询/导出/fresh/隔离API200一致。0发送策略错配先修、原失败保留并扣首次绝对截止；实际8逻辑/11物理/3恢复、804740账＝394310已知＋410430未知预留、后段1846.320秒、费用unknown，原GPusage不重充。A核13新增/9首批修订，不推全63/125准确率；value全null，不能宣称可计算覆盖/99%或新正式组通过。主99/555/旧分保持，无追加本卡窗口、新20/100/生产。
+
 2026-12-03 [6.GP评估结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-source-gap-follow-up-20261203/result.md)：84整合验证证明显式新模式首稿/一次补读/共同预算及内容绑定缺项表达；G唯一真实入口319.893秒、2物理、94645已报告tokens、0恢复、unknown费用，完整响应因合法省略默认facts被消费端拒绝，0源审/补读，不计真实新闭环或正式通过。同卡最小修复和41回归成立，原响应本地恢复待核51/67、C1/C2充分/C3部分，仅诊断而不算自动核心或99%。原失败、主99/555及95%/99%不改；本卡不追加，后续只复用保存响应接源审，不自动新20/100/生产。
 
 2026-12-03 6.GO评估已结束、正式质量未过：[结果](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/result.md)。两新H/G可见三问4/6充分、2部分；完整自动H成立/G修订不完整，按原规则仅2/6充分，M仅旧稿源审接续单列。三个Grok初核396/563/772秒均获正文，不作为整链或99%证明。G修订3次不完整流后6物理小档耗尽，后备源0实际发送；原同进程锁与0发送接线失败保留，程序start9/marker前拒1同逻辑阶段分列。总11物理/899961账＝492444报告＋407517未知预留/unknown费用，主99/5550写；H65内容71指标、G52/62以独立限用研究包交付，缺项可读。旧分/95%/99%及新20/100/生产权限不改，不继续凑审计或借余额。

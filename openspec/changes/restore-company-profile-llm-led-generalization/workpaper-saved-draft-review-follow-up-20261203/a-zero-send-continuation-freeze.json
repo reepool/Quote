@@ -1,0 +1,15 @@
+{
+  "task": "6.GQ",
+  "old_program_entry_retained": true,
+  "old_entry_physical_requests": 0,
+  "old_entry_tokens": 0,
+  "reason": "Local completed-response identity has no executing review policy; recovery now uses the explicitly requested compatible policy.",
+  "corrective_mode": "same company, unused source-review slot, unchanged original deadline and cumulative caps",
+  "deadline_unix": 1796294042.7064545,
+  "new_code_hash": "5a48faf187b0aa333926ba54b31375d53cf698571bca092c2c7abe167c96e84d",
+  "zero_send_freeze_sha256": "ed034755bdaf98fffa97088b5d44923c3a31ac74567454ea68c49010e4deff45",
+  "offline_gateway_business_state": "completed",
+  "offline_gateway_review_policy": "company_profile_workpaper_review.v18.stage-bound",
+  "offline_gateway_calls": 1,
+  "offline_test_assertion_correction": "Original test selected the old pending seed; corrected to returned work_id, final single case being rerun."
+}

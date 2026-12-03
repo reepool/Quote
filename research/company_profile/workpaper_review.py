@@ -643,7 +643,8 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
         raise ValueError("review recovery needs original extraction attribution")
     for call in (generation.selection, generation.extraction):
         locally_normalized = call is generation.extraction and (
-            generation.local_format_normalization is not None or generation.local_schema_normalization is not None)
+            generation.local_format_normalization is not None or generation.local_schema_normalization is not None
+            or generation.local_complete_consumption is not None)
         expected_status = "rejected" if locally_normalized else "accepted"
         items = [item for item in record.workpaper_receipts if item.get("request_id") == call.request_id
                  and item.get("purpose") == call.purpose]
@@ -656,7 +657,15 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
             or hashlib.sha256(raw.encode()).hexdigest() != call.response_hash
             or item.get("response_hash") != call.response_hash):
             raise ValueError("original extraction receipt is not complete and hash-bound")
-        if locally_normalized and generation.local_schema_normalization is not None:
+        if locally_normalized and generation.local_complete_consumption is not None:
+            from .workpaper_llm import normalize_retained_complete_workpaper
+
+            extraction_payload, consumption = normalize_retained_complete_workpaper(raw,
+                business_role_policy=saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG),
+                metric_format_policy=metric_format_policy, prompt_version=saved_identity.get("prompt_version"))
+            if consumption != generation.local_complete_consumption:
+                raise ValueError("saved complete consumption differs from rejected original bytes")
+        elif locally_normalized and generation.local_schema_normalization is not None:
             from .workpaper_llm import normalize_retained_enrichment_unread
 
             extraction_payload, normalization = normalize_retained_enrichment_unread(
@@ -674,7 +683,7 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
         else:
             extraction_payload = json.loads(raw)
         if any(getattr(call, key) is not None and item.get(key) != getattr(call, key) for key in (
-            "request_hash", "source_label", "model", "selected_profile", "logical_profile", "route_fingerprint",
+            "request_hash", "source_label", "model", "selected_profile", "logical_profile", "route_fingerprint", "reported_model",
         )):
             raise ValueError("original extraction model identity changed")
         generation_receipts.append(dict(item, receipt_origin="retained_receipt"))
@@ -706,7 +715,8 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
             report=paper.report, reading_scope=paper.reading_scope, evidence=paper.evidence,
             origin=paper.origin, generation=generation,
         )
-        if source_recheck_policy is None and (generation.local_format_normalization is not None or generation.local_schema_normalization is not None):
+        if source_recheck_policy is None and (generation.local_format_normalization is not None
+            or generation.local_schema_normalization is not None or generation.local_complete_consumption is not None):
             # Local releases can add display limits after extraction. Retain
             # them only when they reconstruct the exact hashed review input.
             seed = seed.model_copy(update={

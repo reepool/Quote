@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-03 [6.GQ通用闭环本例通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-saved-draft-review-follow-up-20261203/result.md)：原保存响应0调用按原writer入待核，再真实源审自主提3问题/一次原enrich/终核后2解决1部分，主要赚钱方式实补；63可见内容/125原文指标与原三读/隔离API200一致。10修订采纳、1候选撤回、2局部限用；0发送策略接线错误保留并在原绝对截止内修正，11实际物理/804740账/后段1846秒/unknown费用，3不完整流按池换源成功。A13新增/9首批修订独核和剩余可计算/标签限制分列，主99/555与旧分保持。本卡不再补国海尾项；后续转普通批量接线及按既定标准的固定验收规划，不自动发送新20/100/生产。必要证据一套后清及隔离Git同卡收尾。
+
 2026-12-03 [6.GP开发及唯一观察已结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-source-gap-follow-up-20261203/result.md)：模型问题→一次原enrich→内容绑定结果、首稿先交/整公司预算及标准缺项已由84整合用例验证。G真实2物理/94645账/319.893秒、费用unknown，完整抽取被省略默认facts的标准化缺陷误拒，0源审/补源；同卡2行修复及41针对性复验通过，保存响应0新调用恢复待核51内容/67指标，原失败及rejected不改。主99/555/API不写，赚钱机制仍部分，真实新闭环实效尚未测到。下一只复用保存响应接源审/必要补源，不再重选章重抽同股；无追加本卡窗口或自动新20/100/生产，必要证据一套后清及隔离Git同卡收口。
 
 2026-12-03 [6.GO源码/实测/研究交付收口](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-core-reading-and-review-20261203/result.md)：新版审核三次初核均得正文，华泰完成源审65内容/71可见指标、国海初核后限用52/62，电影仅新初核意见未完成修订。主99/555与旧分保持。原并发跨loop及零发送接线失败保留；原owner已加v9/成员时限包络/指定股票v2完整run与HTTP释放hook，不改共享配置。11物理/899961保守账、费用unknown，供源未稳定补足两项主要收益角色，正式未过。下一须让源审缺项接回已有enrich，并按整公司累计资源规划，不再只改提示重抽这两家、追供应链或扩接口；新20/100不自动发送。原writer/query/export/fresh/API及标准缺项一致，有限Review/strict、必要证据一套后清本人根及隔离Git同卡。

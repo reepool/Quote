@@ -1,0 +1,27 @@
+{
+  "task": "6.GQ",
+  "roots": [
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gq-a-53vu7OKB",
+      "files": 28,
+      "logical_bytes": 4367251
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gq-b2-ELI34Xs9",
+      "files": 865,
+      "logical_bytes": 47423609
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gq-b1-review-entry-mv4E2y1Q",
+      "files": 21,
+      "logical_bytes": 2902242
+    }
+  ],
+  "removed_files": 914,
+  "removed_logical_bytes": 54693102,
+  "preserved": "One canonical evidence/output pack, original public PDF/cache, existing main99/555 and all preexisting worktree changes.",
+  "removed": "Owned private code/config/.env snapshots, DBs, test products/logs, working duplicates and baseline backups.",
+  "recoverability": "Development copies can be rebuilt from committed owners, canonical runtime records/wires and original public assets.",
+  "active_owned_processes": "All known model/test/inspection sessions ended; both subagents closed.",
+  "main_data_deleted": false
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": "company_profile_task_plan.v2",
+  "run_id": "6gq-review-G-ELI34Xs9",
+  "authorization_status": "authorized",
+  "approval_reference": "User 6.GQ card: one saved-draft source review and at most one merged enrichment",
+  "action": "review_batch",
+  "instrument_ids": [
+    "000750.SZ"
+  ],
+  "document_versions": {
+    "000750.SZ": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a"
+  },
+  "knowledge_cutoff": "2026-11-25",
+  "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6gq-b2-ELI34Xs9/output",
+  "checkpoint_root": "/home/python/Quote/data/QuoteBak/company-profile-6gq-b2-ELI34Xs9/checkpoint",
+  "extract": {
+    "name": "semantic_extraction",
+    "pool": "shared_semantic",
+    "route_fingerprint": "b8f6fd1d9f1c92e97bb01df9a0e18e09d190aff7ca006cc626b0bcdc681cc7c6",
+    "config_fingerprint": "ffee218ace46efc7d32387e0e2f1b80793b75ef7d873abc2cea5741111d77e80",
+    "logical_seconds": 2700.0,
+    "members": [
+      {
+        "name": "semantic_extraction__scorpio_deepseek",
+        "resource": "scorpio:deepseek",
+        "model": "deepseek-v4-flash",
+        "host": "scorpio.reepool.com"
+      },
+      {
+        "name": "semantic_extraction__deepseek",
+        "resource": "deepseek",
+        "model": "deepseek-flash",
+        "host": "api.deepseek.com"
+      },
+      {
+        "name": "semantic_extraction__zai",
+        "resource": "zai",
+        "model": "glm-5.3-flash",
+        "host": "open.bigmodel.cn"
+      }
+    ]
+  },
+  "review": {
+    "name": "workpaper_review",
+    "pool": "workpaper_review",
+    "route_fingerprint": "791cbedc2e6b30e4ab4e02f64189b102b9deda9b18843b2f46693ef04e29b81b",
+    "config_fingerprint": "9b6d04045d625325aec0fb3018c9fe548f63f2016e9e247c251de3403c6d09be",
+    "logical_seconds": 2700.0,
+    "members": [
+      {
+        "name": "workpaper_review__scorpio_grok",
+        "resource": "scorpio:grok",
+        "model": "grok-4.7",
+        "host": "scorpio.reepool.com"
+      },
+      {
+        "name": "workpaper_review__deepseek",
+        "resource": "deepseek",
+        "model": "deepseek-flash",
+        "host": "api.deepseek.com"
+      },
+      {
+        "name": "workpaper_review__scorpio_deepseek",
+        "resource": "scorpio:deepseek",
+        "model": "deepseek-v4-flash",
+        "host": "scorpio.reepool.com"
+      }
+    ]
+  },
+  "budget": {
+    "seconds": 18000.0,
+    "tokens": 2000000,
+    "physical_requests": 16,
+    "recoveries": 6,
+    "logical_seconds": 2700.0,
+    "priced_cost_cny": "20",
+    "billing_mode": "development_unpriced",
+    "max_per_logical_request": 3
+  },
+  "review_plans": [
+    {
+      "schema_version": "company_profile_review_recovery_plan.v1",
+      "request_id": "6gq-review-G-ELI34Xs9",
+      "state": "planned",
+      "execution_started": false,
+      "instrument_id": "000750.SZ",
+      "report": {
+        "instrument_id": "000750.SZ",
+        "report_id": "asset_0b80e676aff448e49e47cc497e986e46",
+        "document_version": "357db48e50e72615ab204cb4f0c8b1d22bb263fd17667ba60d222c036e343f6a",
+        "report_period": "2025-12-31",
+        "published_at": "2026-03-27T16:00:00+00:00",
+        "document_type": "annual_report"
+      },
+      "reading_work_id": "bp-work-02163868c019a646c38a6a00",
+      "workpaper_sha256": "65a0e134b1117eb18ddff83ba0b63110f33a4cae3de66c74d5dcac00de624971",
+      "review_follow_up": {
+        "state": "planned",
+        "execution_started": false,
+        "next_purpose": "review_profile_workpaper",
+        "resume_mode": "review_saved_draft",
+        "retained_stages": [],
+        "candidate_ids": [],
+        "max_new_logical_requests": 3,
+        "original_draft_sha256": "65a0e134b1117eb18ddff83ba0b63110f33a4cae3de66c74d5dcac00de624971",
+        "binding_status": "required_before_execution",
+        "requires": [
+          "original_draft_and_source_binding",
+          "preserve_current_use_restrictions",
+          "explicit_model_and_finite_budget",
+          "publication_write_permission"
+        ],
+        "reason": "review_not_started"
+      },
+      "research_only": true,
+      "production_authorization": "not_authorized"
+    }
+  ],
+  "enrichment_plan": null,
+  "subject_scope_limits": true,
+  "section_guide_version": "company_profile_section_guide.2026-12-03.core-source-pairing.v9",
+  "source_gap_follow_up": true
+}
