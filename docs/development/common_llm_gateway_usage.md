@@ -20,14 +20,15 @@
    - 逻辑 profile：`workpaper_review`（公司画像独立源审查）、`corporate_action_semantic_verification`（CNInfo 公司行动 Stage 2 独立语义复核）
    - 池容量：`total_concurrency=20`、`queue_size=300`、`borrow_idle_capacity=true`、`failover.max_hops=2`
    - 成员与权重：
-     - `scorpio:grok-4.7`（`grok-4.7`，权重 `8`，唯一常规主力）：独立源审查主力，`reasoning_effort="high"`、`attempt_timeout_seconds=900`、`timeout_seconds=2700`、`max_retries=0`（单次给足 15 分钟深度审查窗口，超时立即故障转移，不在慢源上触发无效短重试）
-     - `scorpio:deepseek-flash`（`fallback_only=true`，第一兜底源）：仅在 `scorpio:grok-4.7` 失败或熔断时按顺序优先接管，`reasoning_effort="high"`、`attempt_timeout_seconds=600`、`timeout_seconds=2700`、`max_retries=1`、`min_output_tokens=32768`
-     - `deepseek:deepseek-flash`（`fallback_only=true`，最终官方兜底源）：仅在 `scorpio:grok-4.7` 与 `scorpio:deepseek-flash` 均失败或熔断时接管，`reasoning_effort="high"`、`attempt_timeout_seconds=600`、`timeout_seconds=2700`、`max_retries=1`
+     - `scorpio:grok-4.7`（`grok-4.7`，权重 `5`，常规主力）：独立源审查主力，`reasoning_effort="high"`、`attempt_timeout_seconds=900`、`timeout_seconds=2700`、`max_retries=0`（单次给足 15 分钟深度审查窗口，超时立即故障转移，不在慢源上触发无效短重试）
+     - `scorpio:chatgpt-sol`（`gpt-6.2-sol`，权重 `5`，常规主力）：ChatGPT 深度源审主力，`reasoning_effort="xhigh"`、`attempt_timeout_seconds=900`、`timeout_seconds=2700`、`max_retries=0`、`hard_max_concurrency=20`、`requests_per_minute=10`
+     - `scorpio:deepseek-flash`（`fallback_only=true`，第一兜底源）：仅在常规主力源均失败或熔断时按顺序优先接管，`reasoning_effort="high"`、`attempt_timeout_seconds=600`、`timeout_seconds=2700`、`max_retries=1`、`min_output_tokens=32768`
+     - `deepseek:deepseek-flash`（`fallback_only=true`，最终官方兜底源）：仅在常规主力与 `scorpio:deepseek-flash` 均失败或熔断时接管，`reasoning_effort="high"`、`attempt_timeout_seconds=600`、`timeout_seconds=2700`、`max_retries=1`
    - 不包含 `zai:glm-5.3-flash`（避免严格审查漏检与严重度降级）。
 
-- 暂不参与负载均衡：`scorpio:gpt-terra-luna`（`gpt-6.1-terra`）与 `scorpio:gemini-3.8-flash-high`（`gemini-3.8-flash-high`）的实际 profile 保留但 `enabled=false`；`semantic_extraction__scorpio_grok` 与 `corporate_action_title_classification__scorpio_grok` 保留启用以兼容直接单源调用，但已从 `shared_semantic` 池移除。
+- 暂不参与负载均衡：`corporate_action_title_classification__scorpio_chatgpt_sol`（`gpt-6.2-sol`）与 `scorpio:gemini-3.8-flash-high`（`gemini-3.8-flash-high`）的实际 profile 保留但 `enabled=false`；`semantic_extraction__scorpio_grok`、`corporate_action_title_classification__scorpio_grok` 与 `semantic_extraction__scorpio_chatgpt_sol` 保留启用以兼容直接单源调用，但不在 `shared_semantic` 池中。
 - provider：`openai_compatible`；Scorpio base URL：`https://scorpio.reepool.com`；Z.ai 与官方 DeepSeek 使用各自 base URL。
-- key 环境变量：`QUOTE_LLM_SCORPIO_GROK_API_KEY`、`QUOTE_LLM_SCORPIO_LUNA_API_KEY`、`QUOTE_LLM_SCORPIO_DEEPSEEK_API_KEY`、`QUOTE_LLM_SCORPIO_GEMINI_API_KEY`、`QUOTE_LLM_ZAI_API_KEY`、`QUOTE_LLM_DEEPSEEK_API_KEY`。
+- key 环境变量：`QUOTE_LLM_SCORPIO_GROK_API_KEY`、`QUOTE_LLM_SCORPIO_GPT_API_KEY`、`QUOTE_LLM_SCORPIO_DEEPSEEK_API_KEY`、`QUOTE_LLM_SCORPIO_GEMINI_API_KEY`、`QUOTE_LLM_ZAI_API_KEY`、`QUOTE_LLM_DEEPSEEK_API_KEY`。
 - 故障转移错误码：双池均启用 `response_truncated` 跨源故障转移与成员健康熔断，并在同源截断重试时使用干净基础 payload 避免 `schema_repair` 提示词膨胀。
 - 各业务仍必须使用自己的独立 enable/write gate，公共路由开启不代表画像等业务自动开启。
 
@@ -86,7 +87,7 @@ response = await client.complete(
 
 同一 `rate_limit_scope` 的所有请求必须使用相同的正 RPM；配置冲突会 fail closed，防止一个业务被拆成多个限流桶。RPM 只接受整数或整数字符串，小数和布尔值均视为配置错误。任务报告中的 `effective` RPM 表示继承和业务 override 共同作用后的实际限制。
 
-provider resource 应按真实 quota bucket 建模，而不是机械地按 API key 建模。当前 Scorpio Grok、Luna、DeepSeek 和 Gemini Key 的 quota 相互独立，因此分别配置 `scorpio:grok`、`scorpio:luna`、`scorpio:deepseek` 和 `scorpio:gemini` 四个 resource。当前限流器为单进程共享，多 worker/多主机部署需要额外的分布式协调。
+provider resource 应按真实 quota bucket 建模，而不是机械地按 API key 建模。当前 Scorpio Grok、ChatGPT、DeepSeek 和 Gemini Key 的 quota 相互独立，因此分别配置 `scorpio:grok`、`scorpio:chatgpt`、`scorpio:deepseek` 和 `scorpio:gemini` 四个 resource。当前限流器为单进程共享，多 worker/多主机部署需要额外的分布式协调。
 
 `response.data` 只表示通过 JSON Schema 的候选结构，不能绕过业务证据、可得日、字段目录或 candidate gate。`raw_content` 只用于受控审计，公共日志默认只记录 request/response hash、request ID、usage、耗时和错误分类。
 

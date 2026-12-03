@@ -260,7 +260,7 @@ class LlmProfile:
         reasoning_effort = str(
             _configured(value, "reasoning_effort", "")
         ).strip().lower()
-        if reasoning_effort not in {"", "low", "medium", "high"}:
+        if reasoning_effort not in {"", "low", "medium", "high", "xhigh"}:
             raise ValueError(
                 f"unsupported reasoning_effort for {name}: {reasoning_effort}"
             )

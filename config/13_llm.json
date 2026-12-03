@@ -36,9 +36,9 @@
           "direct": 1
         }
       },
-      "scorpio:luna": {
+      "scorpio:chatgpt": {
         "provider": "openai_compatible",
-        "quota_bucket": "scorpio:luna-key",
+        "quota_bucket": "scorpio:chatgpt-key",
         "hard_max_concurrency": 20,
         "default_bulk_concurrency": 18,
         "reserved_concurrency": 2,
@@ -278,10 +278,18 @@
         "members": [
           {
             "source_label": "scorpio:grok-4.7",
-            "weight": 8,
+            "weight": 5,
             "profiles": {
               "workpaper_review": "workpaper_review__scorpio_grok",
               "corporate_action_semantic_verification": "corporate_action_semantic_verification__scorpio_grok"
+            }
+          },
+          {
+            "source_label": "scorpio:chatgpt-sol",
+            "weight": 5,
+            "profiles": {
+              "workpaper_review": "workpaper_review__scorpio_chatgpt_sol",
+              "corporate_action_semantic_verification": "corporate_action_semantic_verification__scorpio_chatgpt_sol"
             }
           },
           {
@@ -375,16 +383,16 @@
         "retry_jitter_ratio": 0.2,
         "idempotency_header": "Idempotency-Key"
       },
-      "semantic_extraction__scorpio_luna": {
+      "semantic_extraction__scorpio_chatgpt_sol": {
         "provider": "openai_compatible",
-        "provider_resource": "scorpio:luna",
-        "source_label": "scorpio:gpt-terra-luna",
+        "provider_resource": "scorpio:chatgpt",
+        "source_label": "scorpio:chatgpt-sol",
         "default_workload": "corporate_action_semantic_extraction",
-        "enabled": false,
+        "enabled": true,
         "base_url": "https://scorpio.reepool.com",
         "endpoint": "/v1/chat/completions",
-        "api_key_env": "QUOTE_LLM_SCORPIO_LUNA_API_KEY",
-        "model": "gpt-6.1-terra",
+        "api_key_env": "QUOTE_LLM_SCORPIO_GPT_API_KEY",
+        "model": "gpt-6.2-sol",
         "structured_output_mode": "auto",
         "supported_structured_output_modes": ["json_object"],
         "allow_prompt_only": false,
@@ -399,7 +407,7 @@
         "max_output_tokens_field": "max_completion_tokens",
         "stream": true,
         "stream_include_usage": true,
-        "reasoning_effort": "high",
+        "reasoning_effort": "xhigh",
         "max_retry_after_seconds": 30,
         "retry_backoff_seconds": 0.5,
         "retry_jitter_ratio": 0.2,
@@ -526,16 +534,16 @@
         "retry_jitter_ratio": 0.5,
         "idempotency_header": "Idempotency-Key"
       },
-      "corporate_action_title_classification__scorpio_luna": {
+      "corporate_action_title_classification__scorpio_chatgpt_sol": {
         "provider": "openai_compatible",
-        "provider_resource": "scorpio:luna",
-        "source_label": "scorpio:gpt-terra-luna",
+        "provider_resource": "scorpio:chatgpt",
+        "source_label": "scorpio:chatgpt-sol",
         "default_workload": "corporate_action_title_classification",
         "enabled": false,
         "base_url": "https://scorpio.reepool.com",
         "endpoint": "/v1/chat/completions",
-        "api_key_env": "QUOTE_LLM_SCORPIO_LUNA_API_KEY",
-        "model": "gpt-6.1-terra",
+        "api_key_env": "QUOTE_LLM_SCORPIO_GPT_API_KEY",
+        "model": "gpt-6.2-sol",
         "structured_output_mode": "auto",
         "supported_structured_output_modes": ["json_object"],
         "allow_prompt_only": false,
@@ -550,7 +558,7 @@
         "max_output_tokens_field": "max_completion_tokens",
         "stream": true,
         "stream_include_usage": true,
-        "reasoning_effort": "high",
+        "reasoning_effort": "xhigh",
         "max_retry_after_seconds": 30,
         "retry_backoff_seconds": 2.0,
         "retry_jitter_ratio": 0.5,
@@ -737,6 +745,36 @@
         "retry_jitter_ratio": 0.2,
         "idempotency_header": "Idempotency-Key"
       },
+      "workpaper_review__scorpio_chatgpt_sol": {
+        "provider": "openai_compatible",
+        "provider_resource": "scorpio:chatgpt",
+        "source_label": "scorpio:chatgpt-sol",
+        "default_workload": "business_profile_semantic_verification",
+        "enabled": true,
+        "base_url": "https://scorpio.reepool.com",
+        "endpoint": "/v1/chat/completions",
+        "api_key_env": "QUOTE_LLM_SCORPIO_GPT_API_KEY",
+        "model": "gpt-6.2-sol",
+        "structured_output_mode": "auto",
+        "supported_structured_output_modes": ["json_object"],
+        "allow_prompt_only": false,
+        "timeout_seconds": 2700,
+        "queue_timeout_seconds": 1200,
+        "attempt_timeout_seconds": 900,
+        "max_retries": 0,
+        "max_schema_repair_attempts": 1,
+        "max_concurrency": 20,
+        "requests_per_minute": 0,
+        "temperature": 0.0,
+        "max_output_tokens_field": "max_completion_tokens",
+        "stream": true,
+        "stream_include_usage": true,
+        "reasoning_effort": "xhigh",
+        "max_retry_after_seconds": 30,
+        "retry_backoff_seconds": 0.5,
+        "retry_jitter_ratio": 0.2,
+        "idempotency_header": "Idempotency-Key"
+      },
       "workpaper_review__deepseek": {
         "provider": "openai_compatible",
         "provider_resource": "deepseek",
@@ -823,6 +861,36 @@
         "stream": true,
         "stream_include_usage": true,
         "reasoning_effort": "high",
+        "max_retry_after_seconds": 30,
+        "retry_backoff_seconds": 0.5,
+        "retry_jitter_ratio": 0.2,
+        "idempotency_header": "Idempotency-Key"
+      },
+      "corporate_action_semantic_verification__scorpio_chatgpt_sol": {
+        "provider": "openai_compatible",
+        "provider_resource": "scorpio:chatgpt",
+        "source_label": "scorpio:chatgpt-sol",
+        "default_workload": "corporate_action_semantic_verification",
+        "enabled": true,
+        "base_url": "https://scorpio.reepool.com",
+        "endpoint": "/v1/chat/completions",
+        "api_key_env": "QUOTE_LLM_SCORPIO_GPT_API_KEY",
+        "model": "gpt-6.2-sol",
+        "structured_output_mode": "auto",
+        "supported_structured_output_modes": ["json_object"],
+        "allow_prompt_only": false,
+        "timeout_seconds": 2700,
+        "queue_timeout_seconds": 1200,
+        "attempt_timeout_seconds": 900,
+        "max_retries": 0,
+        "max_schema_repair_attempts": 1,
+        "max_concurrency": 20,
+        "requests_per_minute": 0,
+        "temperature": 0.0,
+        "max_output_tokens_field": "max_completion_tokens",
+        "stream": true,
+        "stream_include_usage": true,
+        "reasoning_effort": "xhigh",
         "max_retry_after_seconds": 30,
         "retry_backoff_seconds": 0.5,
         "retry_jitter_ratio": 0.2,

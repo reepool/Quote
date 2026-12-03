@@ -437,11 +437,13 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     ) is True
     assert [member.source_label for member in review_pool.members] == [
         "scorpio:grok-4.7",
+        "scorpio:chatgpt-sol",
         "scorpio:deepseek-flash",
         "deepseek:deepseek-flash",
     ]
-    assert [member.weight for member in review_pool.members] == [8, 2, 1]
+    assert [member.weight for member in review_pool.members] == [5, 5, 2, 1]
     assert [member.fallback_only for member in review_pool.members] == [
+        False,
         False,
         True,
         True,
@@ -457,21 +459,29 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
         profiles["corporate_action_title_classification__scorpio_grok"].enabled
         is True
     )
-    assert profiles["semantic_extraction__scorpio_luna"].enabled is False
+    assert profiles["semantic_extraction__scorpio_chatgpt_sol"].enabled is True
     assert (
-        profiles["corporate_action_title_classification__scorpio_luna"].enabled
+        profiles["corporate_action_title_classification__scorpio_chatgpt_sol"].enabled
         is False
     )
-    assert profiles["semantic_extraction__scorpio_luna"].source_label == (
-        "scorpio:gpt-terra-luna"
+    assert profiles["semantic_extraction__scorpio_chatgpt_sol"].source_label == (
+        "scorpio:chatgpt-sol"
     )
-    assert profiles["semantic_extraction__scorpio_luna"].model == "gpt-6.1-terra"
+    assert profiles["semantic_extraction__scorpio_chatgpt_sol"].model == "gpt-6.2-sol"
+    assert (
+        profiles["semantic_extraction__scorpio_chatgpt_sol"].reasoning_effort == "xhigh"
+    )
     assert profiles[
-        "corporate_action_title_classification__scorpio_luna"
-    ].source_label == "scorpio:gpt-terra-luna"
+        "corporate_action_title_classification__scorpio_chatgpt_sol"
+    ].source_label == "scorpio:chatgpt-sol"
     assert profiles[
-        "corporate_action_title_classification__scorpio_luna"
-    ].model == "gpt-6.1-terra"
+        "corporate_action_title_classification__scorpio_chatgpt_sol"
+    ].model == "gpt-6.2-sol"
+    assert profiles[
+        "corporate_action_title_classification__scorpio_chatgpt_sol"
+    ].reasoning_effort == "xhigh"
+    assert "scorpio:chatgpt" in config.provider_resources
+    assert "scorpio:luna" not in config.provider_resources
     assert profiles["semantic_extraction__scorpio_deepseek"].enabled is True
     assert profiles["semantic_extraction__scorpio_deepseek"].max_concurrency == 60
     assert profiles["semantic_extraction__scorpio_deepseek"].attempt_timeout_seconds == 420
@@ -502,8 +512,8 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert profiles["semantic_extraction__scorpio_grok"].api_key_env == (
         "QUOTE_LLM_SCORPIO_GROK_API_KEY"
     )
-    assert profiles["semantic_extraction__scorpio_luna"].api_key_env == (
-        "QUOTE_LLM_SCORPIO_LUNA_API_KEY"
+    assert profiles["semantic_extraction__scorpio_chatgpt_sol"].api_key_env == (
+        "QUOTE_LLM_SCORPIO_GPT_API_KEY"
     )
     assert profiles["semantic_extraction__scorpio_deepseek"].api_key_env == (
         "QUOTE_LLM_SCORPIO_DEEPSEEK_API_KEY"
@@ -568,6 +578,18 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert profiles["workpaper_review__scorpio_grok"].attempt_timeout_seconds == 900
     assert profiles["workpaper_review__scorpio_grok"].timeout_seconds == 2700
     assert profiles["workpaper_review__scorpio_grok"].max_retries == 0
+    assert profiles["workpaper_review__scorpio_chatgpt_sol"].enabled is True
+    assert profiles["workpaper_review__scorpio_chatgpt_sol"].model == "gpt-6.2-sol"
+    assert profiles["workpaper_review__scorpio_chatgpt_sol"].source_label == (
+        "scorpio:chatgpt-sol"
+    )
+    assert profiles["workpaper_review__scorpio_chatgpt_sol"].api_key_env == (
+        "QUOTE_LLM_SCORPIO_GPT_API_KEY"
+    )
+    assert profiles["workpaper_review__scorpio_chatgpt_sol"].reasoning_effort == "xhigh"
+    assert profiles["workpaper_review__scorpio_chatgpt_sol"].attempt_timeout_seconds == 900
+    assert profiles["workpaper_review__scorpio_chatgpt_sol"].timeout_seconds == 2700
+    assert profiles["workpaper_review__scorpio_chatgpt_sol"].max_retries == 0
     assert profiles["workpaper_review__deepseek"].enabled is True
     assert profiles["workpaper_review__deepseek"].attempt_timeout_seconds == 600
     assert profiles["workpaper_review__deepseek"].timeout_seconds == 2700
@@ -620,25 +642,27 @@ def test_repository_llm_config_routes_dual_pools_with_coherent_timeouts_and_tran
         profile.name for profile in config.concrete_profiles_for("workpaper_review")
     ] == [
         "workpaper_review__scorpio_grok",
+        "workpaper_review__scorpio_chatgpt_sol",
         "workpaper_review__scorpio_deepseek",
         "workpaper_review__deepseek",
     ]
     assert [member.weight for member in config.pools["workpaper_review"].members] == [
-        8,
+        5,
+        5,
         2,
         1,
     ]
     assert [
         member.fallback_only for member in config.pools["workpaper_review"].members
-    ] == [False, True, True]
+    ] == [False, False, True, True]
 
     # Verify aggregated transport connections across distinct resources (sum, not max).
     sem_desc = config.describe_logical_profile("semantic_extraction")
     assert sem_desc.transport_max_connections == 70 + 24 + 24
     assert sem_desc.transport_max_keepalive_connections == 60 + 20 + 20
     rev_desc = config.describe_logical_profile("workpaper_review")
-    assert rev_desc.transport_max_connections == 12 + 24 + 70
-    assert rev_desc.transport_max_keepalive_connections == 10 + 20 + 60
+    assert rev_desc.transport_max_connections == 12 + 22 + 70 + 24
+    assert rev_desc.transport_max_keepalive_connections == 10 + 20 + 60 + 20
 
     # Verify hop-1 timeout division never starves any routed profile's attempt_timeout_seconds.
     for route_name in config.routes:
@@ -654,13 +678,14 @@ def test_repository_llm_config_routes_dual_pools_with_coherent_timeouts_and_tran
     )
     assert [profile.name for profile in verify_profiles] == [
         "corporate_action_semantic_verification__scorpio_grok",
+        "corporate_action_semantic_verification__scorpio_chatgpt_sol",
         "corporate_action_semantic_verification__scorpio_deepseek",
         "corporate_action_semantic_verification__deepseek",
     ]
-    assert [profile.max_concurrency for profile in verify_profiles] == [10, 60, 20]
+    assert [profile.max_concurrency for profile in verify_profiles] == [10, 20, 60, 20]
     assert all(
         profile.default_workload == "corporate_action_semantic_verification"
-        and profile.reasoning_effort == "high"
+        and profile.reasoning_effort in {"high", "xhigh"}
         for profile in verify_profiles
     )
     assert config.describe_logical_profile(
@@ -750,3 +775,15 @@ def test_pool_member_fallback_only_validation_and_fingerprint():
         member["fallback_only"] = True
     with pytest.raises(ValueError, match="non-fallback member"):
         LlmConfig.from_mapping(all_fallback)
+
+
+def test_profile_reasoning_effort_supports_xhigh_and_updates_fingerprint():
+    raw = _routed_config()
+    base_fp = LlmConfig.from_mapping(raw).route_fingerprint("semantic")
+
+    with_xhigh = copy.deepcopy(raw)
+    with_xhigh["profiles"]["semantic__grok"]["reasoning_effort"] = "xhigh"
+    cfg = LlmConfig.from_mapping(with_xhigh)
+    assert cfg.profiles["semantic__grok"].reasoning_effort == "xhigh"
+    assert cfg.profiles["semantic__grok"].safe_dict()["reasoning_effort"] == "xhigh"
+    assert cfg.route_fingerprint("semantic") != base_fp
