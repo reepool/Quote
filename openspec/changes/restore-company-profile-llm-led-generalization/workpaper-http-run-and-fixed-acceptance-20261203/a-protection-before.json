@@ -1,0 +1,10 @@
+{
+  "main_files": 555,
+  "main_path_content_sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542",
+  "protected_dirty": {
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+  },
+  "live_model_calls": 0,
+  "installed_policy_changed": false
+}

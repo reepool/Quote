@@ -1,0 +1,360 @@
+{
+  "schema_version": "company_profile_source_follow_up_fixed20_plan.v1",
+  "status": "candidate_set_fixed_not_live_acceptance_ready",
+  "card": "company-profile-http-run-and-fixed-acceptance-card.md",
+  "cohort_id": "source-follow-up-fixed20-20261203",
+  "knowledge_cutoff": "2026-11-25",
+  "business_model_calls_this_card": 0,
+  "authorization_status": "planned",
+  "ordered_instrument_ids": [
+    "300014.SZ",
+    "002555.SZ",
+    "601169.SH",
+    "600755.SH",
+    "300207.SZ",
+    "601633.SH",
+    "603899.SH",
+    "920009.BJ",
+    "920015.BJ",
+    "000582.SZ",
+    "600131.SH",
+    "600125.SH",
+    "603882.SH",
+    "300413.SZ",
+    "002936.SZ",
+    "600109.SH",
+    "601555.SH",
+    "600548.SH",
+    "001979.SZ",
+    "000626.SZ"
+  ],
+  "candidate_manifest_path": "b-candidate-manifest.json",
+  "candidate_manifest_sha256": "97e4029d6a94fbe2a34143acbbfd3411ddb10cab0ced06f5d7f406f88a547c55",
+  "group_counts": {
+    "manufacturing": 6,
+    "services": 6,
+    "financial": 4,
+    "multiple_businesses": 4
+  },
+  "exchanges": {
+    "SZSE": 8,
+    "SSE": 10,
+    "BSE": 2
+  },
+  "financial_scope": {
+    "bank": 2,
+    "securities": 2,
+    "insurance": 0,
+    "insurance_decision": "outside_this_cohort_not_claimed; current insurers have prior actual-use witnesses, do not replace after results"
+  },
+  "a_complex_business_confirmation": {
+    "600755.SH": {
+      "pages": [
+        13,
+        14
+      ],
+      "chapter": "第三节管理层讨论与分析/一、报告期内公司从事的业务情况；三、经营情况讨论与分析",
+      "basis": "供应链管理覆盖冶金、能化、纺织、有色、浆纸、农产、橡胶、新能源多产业链，采购/分销/价格管理/物流/金融等不同角色，另有健康业务；复杂角色与毛净口径构成测试点，不将其误称制造商。"
+    },
+    "600548.SH": {
+      "pages": [
+        24,
+        25
+      ],
+      "chapter": "第五节管理层讨论与分析/一、报告期内公司从事的业务情况",
+      "basis": "收费公路与大环保（清洁能源发电、固废资源化）并行，另有委托管理/基础设施与综合开发；需区分运营、投建与参股项目。"
+    },
+    "000626.SZ": {
+      "pages": [
+        11,
+        12
+      ],
+      "chapter": "第三节管理层讨论与分析/一、报告期内公司从事的主要业务",
+      "basis": "作物科学、贸易、特种油脂三领域，研发生产与贸易经营模式并存；2026年新设种业事项不能倒写为2025已完成。"
+    },
+    "001979.SZ": {
+      "pages": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "chapter": "第三节管理层讨论与分析/主要业务及经营情况概述",
+      "basis": "开发/代建、持有资产运营、物业服务并行；合同销售、合并收入、持有物业全口径收入与子公司收入需区分。"
+    }
+  },
+  "source_refs_status": {
+    "independent_core_references_complete": 0,
+    "independent_core_references_pending": 20,
+    "source_navigation_read_locally": 20,
+    "navigation_is_not_core_reference": true
+  },
+  "remaining_before_supplier_send": [
+    "Complete and freeze independent source core/important-number references for all20 before any business-model call.",
+    "Prepare native parsing through original asset owner or count it in first-run preparation; no existing cache was located.",
+    "Recheck qualification/version/code/two-pool settings at execution freeze, retaining manifest scope.",
+    "Obtain explicit finite live cohort/window authorization; current card performs engineering and preparation only."
+  ],
+  "companies": [
+    {
+      "instrument_id": "300014.SZ",
+      "name": "亿纬锂能",
+      "group": "manufacturing",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/3b/3bee0ca9a6232c60c53f195d078446a45fd4941bd997258b474cebe835eea3b8.pdf",
+      "document_version": "3bee0ca9a6232c60c53f195d078446a45fd4941bd997258b474cebe835eea3b8",
+      "source_announcement_id": "1225045391",
+      "published_at": "2026-03-27T16:00:00+00:00",
+      "version_available_at": "2026-08-14T12:35:43.974065+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "300207.SZ",
+      "name": "欣旺达",
+      "group": "manufacturing",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/1b/1bf90eb16fc3b0ba81928df909c06ae13d97d27da23216f37f4a7fc1198bec04.pdf",
+      "document_version": "1bf90eb16fc3b0ba81928df909c06ae13d97d27da23216f37f4a7fc1198bec04",
+      "source_announcement_id": "1225160491",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "version_available_at": "2026-08-14T18:42:06.756899+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "601633.SH",
+      "name": "长城汽车",
+      "group": "manufacturing",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/5f/5f1ef188878af8d585bd6fb8151146a720fe1a943f04d2090a29905c15457cdb.pdf",
+      "document_version": "5f1ef188878af8d585bd6fb8151146a720fe1a943f04d2090a29905c15457cdb",
+      "source_announcement_id": "1225047452",
+      "published_at": "2026-03-27T16:00:00+00:00",
+      "version_available_at": "2026-08-14T22:00:47.447108+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "603899.SH",
+      "name": "晨光股份",
+      "group": "manufacturing",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/2a/2ac6b67f156167c5d791d8b2ea5890ad0bbdad6382954c0644b63360b9c7010a.pdf",
+      "document_version": "2ac6b67f156167c5d791d8b2ea5890ad0bbdad6382954c0644b63360b9c7010a",
+      "source_announcement_id": "1225069140",
+      "published_at": "2026-03-31T16:00:00+00:00",
+      "version_available_at": "2026-08-17T09:20:13.539337+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "920009.BJ",
+      "name": "丹娜生物",
+      "group": "manufacturing",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/6b/6b18df9c40d961c9839bf9bc259b1209a2cad98a88a0f15a4346504898539e3a.pdf",
+      "document_version": "6b18df9c40d961c9839bf9bc259b1209a2cad98a88a0f15a4346504898539e3a",
+      "source_announcement_id": "1225086334",
+      "published_at": "2026-04-07T16:00:00+00:00",
+      "version_available_at": "2026-08-17T12:39:49.028790+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "920015.BJ",
+      "name": "锦华新材",
+      "group": "manufacturing",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/4d/4d2c1612f6f62a9024b8947d7a01b70c40f8f347c2975fa1a05b908d0770695a.pdf",
+      "document_version": "4d2c1612f6f62a9024b8947d7a01b70c40f8f347c2975fa1a05b908d0770695a",
+      "source_announcement_id": "1225167636",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "version_available_at": "2026-08-17T12:39:55.389169+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "002555.SZ",
+      "name": "三七互娱",
+      "group": "services",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/4a/4a9903f261df820edca25d92793fd936465c15db3be494031903586b7b251626.pdf",
+      "document_version": "4a9903f261df820edca25d92793fd936465c15db3be494031903586b7b251626",
+      "source_announcement_id": "1225109788",
+      "published_at": "2026-04-16T16:00:00+00:00",
+      "version_available_at": "2026-08-14T17:48:50.032581+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "000582.SZ",
+      "name": "北部湾港",
+      "group": "services",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/18/1866919a47ea00f29cada8a7039e82ba4817051f15964c2396a5f4f3faf695ce.pdf",
+      "document_version": "1866919a47ea00f29cada8a7039e82ba4817051f15964c2396a5f4f3faf695ce",
+      "source_announcement_id": "1225061154",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "version_available_at": "2026-08-14T11:36:35.281286+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "600131.SH",
+      "name": "国网信通",
+      "group": "services",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/9a/9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091.pdf",
+      "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+      "source_announcement_id": "1225188888",
+      "published_at": "2026-04-24T16:00:00+00:00",
+      "version_available_at": "2026-08-14T19:48:48.411390+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "600125.SH",
+      "name": "铁龙物流",
+      "group": "services",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/27/272b4c819250aa6ffecfe0049ef01d955fef064c18b83d2eb6e62dd0fd0f13b0.pdf",
+      "document_version": "272b4c819250aa6ffecfe0049ef01d955fef064c18b83d2eb6e62dd0fd0f13b0",
+      "source_announcement_id": "1225086391",
+      "published_at": "2026-04-08T16:00:00+00:00",
+      "version_available_at": "2026-08-14T19:48:39.573606+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "603882.SH",
+      "name": "金域医学",
+      "group": "services",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/80/80b6e6d4b83b317fee6589c68457e7aedf0db2bdce0c192216e2640d1376350d.pdf",
+      "document_version": "80b6e6d4b83b317fee6589c68457e7aedf0db2bdce0c192216e2640d1376350d",
+      "source_announcement_id": "1225196146",
+      "published_at": "2026-04-24T16:00:00+00:00",
+      "version_available_at": "2026-08-17T09:19:47.780422+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "name": "芒果超媒",
+      "group": "services",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/cd/cd0b370a2e8bd3396df09cdac1545f2e8fa3d842e5090f9e89afb5c1fd1ffdcc.pdf",
+      "document_version": "cd0b370a2e8bd3396df09cdac1545f2e8fa3d842e5090f9e89afb5c1fd1ffdcc",
+      "source_announcement_id": "1225178669",
+      "published_at": "2026-04-24T16:00:00+00:00",
+      "version_available_at": "2026-08-14T18:45:26.071151+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "601169.SH",
+      "name": "北京银行",
+      "group": "financial",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/e6/e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae.pdf",
+      "document_version": "e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae",
+      "source_announcement_id": "1225217669",
+      "published_at": "2026-04-27T16:00:00+00:00",
+      "version_available_at": "2026-08-14T21:58:36.644964+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "002936.SZ",
+      "name": "郑州银行",
+      "group": "financial",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/97/97f6ae4dea8afd9dd6b1f76ee6e6dd01b613542fec26db09befac89167bf7833.pdf",
+      "document_version": "97f6ae4dea8afd9dd6b1f76ee6e6dd01b613542fec26db09befac89167bf7833",
+      "source_announcement_id": "1225059563",
+      "published_at": "2026-03-30T16:00:00+00:00",
+      "version_available_at": "2026-08-14T12:34:25.074456+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "600109.SH",
+      "name": "国金证券",
+      "group": "financial",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/14/140b5907032dfef9bde799b3d7668d329708d06806ef2eb8423954a5ef29c70d.pdf",
+      "document_version": "140b5907032dfef9bde799b3d7668d329708d06806ef2eb8423954a5ef29c70d",
+      "source_announcement_id": "1225171783",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "version_available_at": "2026-08-13T02:37:54.617652+00:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "601555.SH",
+      "name": "东吴证券",
+      "group": "financial",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/1a/1acbe54e5c65fee0dfe5f8c7e5befb78dcca87eca714f2a7b91769f1e915eb1b.pdf",
+      "document_version": "1acbe54e5c65fee0dfe5f8c7e5befb78dcca87eca714f2a7b91769f1e915eb1b",
+      "source_announcement_id": "1225227241",
+      "published_at": "2026-04-28T16:00:00+00:00",
+      "version_available_at": "2026-08-18T11:36:27.832121+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "600755.SH",
+      "name": "厦门国贸",
+      "group": "multiple_businesses",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/a9/a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc.pdf",
+      "document_version": "a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc",
+      "source_announcement_id": "1225150576",
+      "published_at": "2026-04-22T16:00:00+00:00",
+      "version_available_at": "2026-08-14T21:26:40.377352+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "600548.SH",
+      "name": "深高速",
+      "group": "multiple_businesses",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/ec/ec3c4a8c8754e9983e7fd0fbe177c9041488c42e1b8a9b4022bf8593b94e3b57.pdf",
+      "document_version": "ec3c4a8c8754e9983e7fd0fbe177c9041488c42e1b8a9b4022bf8593b94e3b57",
+      "source_announcement_id": "1225032115",
+      "published_at": "2026-03-25T16:00:00+00:00",
+      "version_available_at": "2026-08-14T21:22:00.795320+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "001979.SZ",
+      "name": "招商蛇口",
+      "group": "multiple_businesses",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/1e/1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085.pdf",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "source_announcement_id": "1225012651",
+      "published_at": "2026-03-16T16:00:00+00:00",
+      "version_available_at": "2026-08-14T11:40:53.855356+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    },
+    {
+      "instrument_id": "000626.SZ",
+      "name": "远大控股",
+      "group": "multiple_businesses",
+      "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/87/87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676.pdf",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "source_announcement_id": "1225163896",
+      "published_at": "2026-04-23T16:00:00+00:00",
+      "version_available_at": "2026-08-14T17:33:42.591595+08:00",
+      "qualification_status": "eligible_under_checked_persistent_history",
+      "runtime_parse_cache": "not_located",
+      "independent_reference": "pending"
+    }
+  ]
+}

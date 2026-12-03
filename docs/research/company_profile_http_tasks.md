@@ -1,5 +1,11 @@
 # 公司画像显式研究任务 API
 
+6.GR新增的完整任务使用方式：服务器新v2有限策略须在`allowed_actions`中明确列出`run`；请求仍走同一POST入口，`action="run"`、`instrument_ids`只能一股。服务器为该股开启原source-gap完整链，首稿先可读，后续源审/必要修订和至多一次模型问题补读共用同一公司预算。多股批量按稳定批次ID+股票代码逐项提交到现有队列；原串行锁保持，每股有独立task_id，重复request_id不会重新调用，一股失败不撤销其他已有稿。
+
+可导入[有限run Postman集合](company_profile_run.postman_collection.json)，先GET窗口再填写批准批次和股票；POST会消费额度，GET/status/result只读。集合中的固定request_id可由`instrument_id`数据行生成，测试验收按其停止要求逐股等待，不改批次ID绕过幂等。旧[只读集合](company_profile_readonly.postman_collection.json)、v1策略及已安装窗口保持原样；新增代码不会自动给当前主服务安装run窗口或增加额度。
+
+任务失败时仍可能保有本次首稿和已完成的读取；`produced_readings`按本任务真实work_id归属，`completed_items`沿用已有产物计数语义，不等于正式可用公司数。执行结束与画像质量分开：查看每份reading的`review_status`、事实限用及`information_gaps`；`completed`也不代表所有重要补充已获取。
+
 这是已有 TaskService 的研究入口，供有限授权范围内的首读、后台复核和按股补读使用。
 普通画像 GET、批量查询和计划接口始终只读，不会因为缺项或未核状态自动调用模型。
 配置策略不会自动执行任务，也不代表取得付费、外传或生产授权。6.FL工程验证及后续真实任务各保原范围。

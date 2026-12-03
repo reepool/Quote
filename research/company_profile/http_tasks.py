@@ -45,7 +45,7 @@ class CompanyProfileHttpTaskRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
     schema_version: Literal["company_profile_http_task_request.v1"] = "company_profile_http_task_request.v1"
     request_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
-    action: Literal["first_read", "review_batch", "enrich"]
+    action: Literal["first_read", "review_batch", "enrich", "run"]
     instrument_ids: list[str] = Field(min_length=1, max_length=100)
     targets: list[EnrichmentTarget] = Field(default_factory=list, max_length=12)
 
@@ -62,6 +62,8 @@ class CompanyProfileHttpTaskRequest(BaseModel):
                 raise ValueError("enrich requires one stock and concrete targets")
         elif self.targets:
             raise ValueError("targets are only valid for enrich")
+        if self.action == "run" and len(self.instrument_ids) != 1:
+            raise ValueError("run requires one stock")
         return self
 
 
@@ -70,7 +72,7 @@ class CompanyProfileHttpTaskPolicy(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
     schema_version: Literal["company_profile_http_task_policy.v1"]
     policy_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$")
-    allowed_actions: tuple[Literal["first_read", "review_batch", "enrich"], ...] = Field(min_length=1)
+    allowed_actions: tuple[Literal["first_read", "review_batch", "enrich", "run"], ...] = Field(min_length=1)
     max_submissions: int = Field(ge=1, le=100)
     template: CompanyProfileTaskPlan
 
@@ -79,6 +81,8 @@ class CompanyProfileHttpTaskPolicy(BaseModel):
         if (self.template.authorization_status != "authorized" or self.template.action != "first_read"
             or len(set(self.allowed_actions)) != len(self.allowed_actions)):
             raise ValueError("policy requires an authorized first_read template and distinct actions")
+        if "run" in self.allowed_actions and self.template.schema_version != "company_profile_task_plan.v2":
+            raise ValueError("run requires a v2 template")
         return self
 
     @property
@@ -448,7 +452,9 @@ class CompanyProfileHttpTasks:
                     document_versions={code: data["document_versions"][code] for code in request.instrument_ids},
                     output_root=str(policy.output_root), checkpoint_root=str(policy.checkpoint_root))
         try:
-            if request.action == "review_batch":
+            if request.action == "run":
+                data["source_gap_follow_up"] = True
+            elif request.action == "review_batch":
                 data["review_plans"] = [self.reader.plan_review_recovery(code,
                     request_id=f"{task_id}-{index}") for index, code in enumerate(request.instrument_ids)]
                 if any(p["state"] != "planned" for p in data["review_plans"]):
@@ -554,7 +560,7 @@ class CompanyProfileHttpTasks:
         # Review/enrichment must bind the same current reading selected at
         # acceptance; a queued predecessor may have changed it in the meantime.
         for code in plan.instrument_ids:
-            if plan.action == "first_read":
+            if plan.action in {"first_read", "run"}:
                 continue
             profile = self.reader.research_profile(code)
             if plan.action == "enrich":
@@ -620,11 +626,21 @@ class CompanyProfileHttpTasks:
 
     @staticmethod
     def _summary(result: dict) -> dict:
-        items = result.get("items") or []
-        work_ids = list((result.get("enqueue") or {}).get("work_ids") or [])
-        work_ids += [i["work_id"] for i in items if i.get("work_id")]
-        for item in items:
-            work_ids += list((item.get("enqueue") or {}).get("work_ids") or [])
+        work_ids = []
+
+        def collect(node: dict) -> None:
+            work_ids.extend((node.get("enqueue") or {}).get("work_ids") or [])
+            if node.get("work_id"):
+                work_ids.append(node["work_id"])
+            for key in ("first_read", "review_batch", "source_gap_follow_up"):
+                if isinstance(node.get(key), dict):
+                    collect(node[key])
+            items = node.get("items") or []
+            work_ids.extend(item["work_id"] for item in items if item.get("work_id"))
+            for item in items:
+                collect(item)
+
+        collect(result)
         return {"execution_state": str(result.get("state") or "unknown"),
                 "work_ids": list(dict.fromkeys(work_ids)),
                 **({"processing_policy": result["execution_plan"]["processing_policy"]}

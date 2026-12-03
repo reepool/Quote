@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-03 [6.GR普通批量接线已交](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-http-run-and-fixed-acceptance-20261203/result.md)：原HTTP显式授权v2单股run使用同一完整链与公司预算，原队列逐股提交，状态不丢源审/补读归属；真实owner只替换传输的新4/旧3验证通过。Postman集合和runbook已备，旧policy/hash/串行锁及已安装窗口不变。20正式PDF/hash及所查资格已核，4复杂分组A源确认，金融仅银行/证券；固定前瞻合同保95%/99%/18/19和raw审核。尚有20核心参考、解析/最终冻结及新批运行授权前置，0真实新模型，不把本轮当正式验收或主服务已启run。下一次应连续补齐这些前置并按固定合同整组执行，不再拆国海细项。主555/GQ/dirty保护、清理/隔离Git同卡收口。
+
 2026-12-03 [6.GQ通用闭环本例通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-saved-draft-review-follow-up-20261203/result.md)：原保存响应0调用按原writer入待核，再真实源审自主提3问题/一次原enrich/终核后2解决1部分，主要赚钱方式实补；63可见内容/125原文指标与原三读/隔离API200一致。10修订采纳、1候选撤回、2局部限用；0发送策略接线错误保留并在原绝对截止内修正，11实际物理/804740账/后段1846秒/unknown费用，3不完整流按池换源成功。A13新增/9首批修订独核和剩余可计算/标签限制分列，主99/555与旧分保持。本卡不再补国海尾项；后续转普通批量接线及按既定标准的固定验收规划，不自动发送新20/100/生产。必要证据一套后清及隔离Git同卡收尾。
 
 2026-12-03 [6.GP开发及唯一观察已结束](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-source-gap-follow-up-20261203/result.md)：模型问题→一次原enrich→内容绑定结果、首稿先交/整公司预算及标准缺项已由84整合用例验证。G真实2物理/94645账/319.893秒、费用unknown，完整抽取被省略默认facts的标准化缺陷误拒，0源审/补源；同卡2行修复及41针对性复验通过，保存响应0新调用恢复待核51内容/67指标，原失败及rejected不改。主99/555/API不写，赚钱机制仍部分，真实新闭环实效尚未测到。下一只复用保存响应接源审/必要补源，不再重选章重抽同股；无追加本卡窗口或自动新20/100/生产，必要证据一套后清及隔离Git同卡收口。

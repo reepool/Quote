@@ -1,0 +1,32 @@
+{
+  "task": "6.GR",
+  "business_model_calls": 0,
+  "main_files": 555,
+  "main_path_content_sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542",
+  "GQ_evidence_unchanged": true,
+  "protected_dirty": {
+    "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+  },
+  "live_service_changed": false,
+  "validation": {
+    "new_real_HTTP_original_owner_scripted_transport": 4,
+    "targeted_legacy_cases": 3,
+    "postman_request_VM": "passed",
+    "openspec_strict": "passed",
+    "narrow_static_and_diff": "passed"
+  },
+  "changed_files_sha256": {
+    "research/company_profile/http_tasks.py": "567cc3a30d9911a43ebc31df750d588569913d1fbd5528cd097a404594c16e43",
+    "tests/unit/test_research/test_company_profile_6gr_http_run.py": "7a6ef3b7972081ed5c40fa8a4337f069affd31c0e63b321ba5ff71e1639ae544",
+    "docs/research/company_profile_run.postman_collection.json": "1195fff1550c5e67166a6cd902efa4f324b6f6f48e2901218a6bb60698a8e5c9"
+  },
+  "live_acceptance": {
+    "qualified_candidates": 20,
+    "independent_core_references_complete": 0,
+    "pending_core_references": 20,
+    "started": 0,
+    "formal_quality_passed": false
+  },
+  "review": "No remaining blocking implementation issue; raw/null calculation and live model quality are outside this offline result."
+}

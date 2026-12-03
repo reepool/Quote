@@ -1,0 +1,23 @@
+{
+  "task": "6.GR",
+  "roots": [
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gr-a-KYGbaw4E",
+      "files": 29,
+      "logical_bytes": 2767691
+    },
+    {
+      "root": "/home/python/Quote/data/QuoteBak/company-profile-6gr-b2-candidates-20261203-rcPYZdWx",
+      "files": 2,
+      "logical_bytes": 136834
+    }
+  ],
+  "removed_files": 31,
+  "removed_logical_bytes": 2904525,
+  "B_development_root_already_removed": "company-profile-6gr-b-qtj6PiIo; approximately20MB, per B verified handoff",
+  "removed": "Owned navigation/index/script duplicates and baseline backups; B candidate work copy; B test DB/log products.",
+  "preserved": "Canonical candidate/plan/proof, source PDF/cache, main99/555, GQ evidence, all preexisting worktree changes; shared appended initialization log retained.",
+  "recoverability": "Owned development products can be rebuilt from committed code and original public assets.",
+  "business_model_calls": 0,
+  "active_owned_agents": "Both closed; all known tests/inspection commands ended."
+}

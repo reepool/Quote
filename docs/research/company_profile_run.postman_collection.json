@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Quote 公司画像：有限完整任务 run",
+    "description": "用于已经授权并安装的v2有限run窗口。执行POST会调用LLM并消费该窗口额度；导入集合和GET只读。先读取窗口allowed_actions、股票白名单和allowance，再填写batch_id、instrument_id及本地Bearer。每股一个任务，原服务队列串行执行，稳定请求ID用于幂等；不要以更换batch_id反复消耗同股额度。原只读集合保持独立。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "base_url", "value": "http://192.168.188.66:8000"},
+    {"key": "batch_id", "value": "SET_APPROVED_BATCH_ID"},
+    {"key": "instrument_id", "value": ""},
+    {"key": "research_task_token", "value": ""},
+    {"key": "task_id", "value": ""}
+  ],
+  "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{research_task_token}}", "type": "string"}]},
+  "item": [
+    {
+      "name": "1 查看当前有限窗口",
+      "request": {"method": "GET", "url": "{{base_url}}/api/v1/research/company/annual-profile-tasks"}
+    },
+    {
+      "name": "2 提交一股完整run（会调用LLM）",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {"type": "text/javascript", "exec": [
+            "const code = pm.iterationData.get('instrument_id') || pm.variables.get('instrument_id');",
+            "const batch = pm.variables.get('batch_id');",
+            "if (!/^\\d{6}\\.(SH|SZ|BJ)$/.test(code || '') || !batch || batch === 'SET_APPROVED_BATCH_ID') { throw new Error('请填写已批准批次ID和该窗口内的canonical股票代码'); }",
+            "pm.variables.set('current_instrument', code);",
+            "pm.variables.set('current_request_id', batch + '-' + code.replace('.', '-'));"
+          ]}
+        },
+        {
+          "listen": "test",
+          "script": {"type": "text/javascript", "exec": [
+            "if (pm.response.code === 202) { pm.collectionVariables.set('task_id', pm.response.json().task_id); }"
+          ]}
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/v1/research/company/annual-profile-tasks",
+        "body": {"mode": "raw", "raw": "{\n  \"schema_version\": \"company_profile_http_task_request.v1\",\n  \"request_id\": \"{{current_request_id}}\",\n  \"action\": \"run\",\n  \"instrument_ids\": [\"{{current_instrument}}\"]\n}", "options": {"raw": {"language": "json"}}},
+        "description": "原服务器策略必须明确允许run。一个公司任务包括先交首稿、源审及必要核修/一次模型问题补读，所有阶段共用服务器设定的公司预算。批量使用固定数据表逐股重复此请求；有停止要求的验收应等待本股结束并检查后再提交下一股。"
+      }
+    },
+    {
+      "name": "3 查看本股任务状态（只读）",
+      "request": {"method": "GET", "url": "{{base_url}}/api/v1/research/company/annual-profile-tasks/{{task_id}}"}
+    },
+    {
+      "name": "4 查看本股当前结果和缺项（只读）",
+      "request": {"method": "GET", "url": "{{base_url}}/api/v1/research/company/annual-profile-tasks/{{task_id}}/result"}
+    }
+  ]
+}

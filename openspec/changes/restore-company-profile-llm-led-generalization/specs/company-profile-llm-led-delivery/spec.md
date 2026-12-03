@@ -2,6 +2,14 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: Ordinary HTTP tasks can explicitly run one complete company reading
+An explicitly permitted v2 HTTP run MUST delegate one stock to the original complete task owner, enabling its bounded source-gap follow-up under the same company budget. It MUST NOT require an existing profile or enter saved-review/enrichment validation. Fixed batches MAY submit one independent existing queue command per stock; failure and idempotency remain per command. Existing actions, default policy hashes, writer serialization and read-only status behavior MUST remain unchanged. Task results MUST attribute the first reading and nested review/enrichment IDs actually produced by that command.
+
+#### Scenario: Two stocks are submitted through the ordinary task queue
+- **WHEN** a finite v2 server policy authorizes run for both stocks and the caller submits stable per-stock request IDs
+- **THEN** each command uses its own company budget and the original first-read/review/optional-one-enrichment path, with the pending first reading visible before review completes
+- **AND** duplicates do not send again, one failed company does not remove the other's profile, and status/result retain the correct generated readings without treating optional missing information as a task failure
+
 ### Requirement: Saved complete model responses can become pending readings without repeating extraction
 An explicit local-only mode MAY materialize an already complete source-bound response through the original normalizer/runtime/writer after a local consumption defect is fixed. It MUST bind the original public report, source packet, wire bytes, model author and ledger; preserve the old rejection, usage and failure; and issue no supplier requests. The saved pending reading MUST support the existing source-review plan and bounded model-question enrichment. Historical local input modes and fingerprints MUST remain unchanged, and local recovery MUST NOT be claimed as a new successful supplier extraction or formal quality result.
 
