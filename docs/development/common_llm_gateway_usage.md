@@ -13,16 +13,16 @@
    - 逻辑 profile：`semantic_extraction`、`corporate_action_title_classification`
    - 池容量：`total_concurrency=60`、`queue_size=500`、`borrow_idle_capacity=true`、`failover.max_hops=2`
    - 成员与权重：
-     - `scorpio:deepseek-flash`（`deepseek-v4-flash`，权重 `6`，约 60%）：3 上游聚合主力，`hard_max_concurrency=60`、`requests_per_minute=30`、`attempt_timeout_seconds=420`、`max_retries=2`、`min_output_tokens=32768`（自动兜底防止严上限上游思考截断）
-     - `deepseek:deepseek-flash`（`deepseek-flash`，权重 `3`，约 30%）：官方高质量锚点与高可靠故障转移目标，`hard_max_concurrency=20`、`requests_per_minute=20`、`attempt_timeout_seconds=360`
-     - `zai:glm-5.3-flash`（`glm-5.3-flash`，权重 `1`，约 10%）：长文本抽取（`semantic_extraction__zai`）采用 `reasoning_effort="high"` + `attempt_timeout_seconds=900` / `timeout_seconds=2700`；标题分类（`corporate_action_title_classification__zai`）在通过真实标题 holdout 前同样保持 `reasoning_effort="high"` + `attempt_timeout_seconds=540` / `timeout_seconds=1800`；`hard_max_concurrency=20`、`requests_per_minute=15`。标题分类三源并发上限均与提供方对齐（`60 / 20 / 20`）。
+     - `scorpio:deepseek-flash`（`deepseek-v4-flash`，权重 `6`，常规主力 6:1）：Scorpio 多上游聚合主力，`hard_max_concurrency=60`、`requests_per_minute=30`、`attempt_timeout_seconds=420`、`max_retries=2`、`min_output_tokens=32768`（自动兜底防止严上限上游思考截断）
+     - `zai:glm-5.3-flash`（`glm-5.3-flash`，权重 `1`，常规主力 6:1）：长文本抽取（`semantic_extraction__zai`）采用 `reasoning_effort="high"` + `attempt_timeout_seconds=900` / `timeout_seconds=2700`；标题分类（`corporate_action_title_classification__zai`）在通过真实标题 holdout 前同样保持 `reasoning_effort="high"` + `attempt_timeout_seconds=540` / `timeout_seconds=1800`；`hard_max_concurrency=20`、`requests_per_minute=15`。标题分类三源并发上限均与提供方对齐（`60 / 20 / 20`）。
+     - `deepseek:deepseek-flash`（`deepseek-flash`，`fallback_only=true`）：官方兜底源，日常不参与负载均衡或空闲借用，仅当 `scorpio:deepseek-flash` 与 `zai:glm-5.3-flash` 均失败或熔断时启用，`hard_max_concurrency=20`、`requests_per_minute=20`、`attempt_timeout_seconds=360`
 2. **`workpaper_review` 池（独立源审查 / 深推理核验）**
    - 逻辑 profile：`workpaper_review`（公司画像独立源审查）、`corporate_action_semantic_verification`（CNInfo 公司行动 Stage 2 独立语义复核）
-   - 池容量：`total_concurrency=20`、`queue_size=300`、`borrow_idle_capacity=true`、`failover.max_hops=2`（保持 `workpaper_review` 池容量与 `route_fingerprint("workpaper_review")` 稳定不变）
+   - 池容量：`total_concurrency=20`、`queue_size=300`、`borrow_idle_capacity=true`、`failover.max_hops=2`
    - 成员与权重：
-     - `scorpio:grok-4.7`（`grok-4.7`，权重 `8`）：独立源审查主力，`reasoning_effort="high"`、`attempt_timeout_seconds=900`、`timeout_seconds=2700`、`max_retries=0`（单次给足 15 分钟深度审查窗口，超时立即故障转移，不在慢源上触发无效短重试）
-     - `deepseek:deepseek-flash`（权重 `2`，首选高可靠官源故障转移目标）：`reasoning_effort="high"`、`attempt_timeout_seconds=600`、`timeout_seconds=2700`、`max_retries=1`
-     - `scorpio:deepseek-flash`（权重 `1`，次选闲置借用/故障转移）：`reasoning_effort="high"`、`attempt_timeout_seconds=600`、`timeout_seconds=2700`、`max_retries=1`、`min_output_tokens=32768`
+     - `scorpio:grok-4.7`（`grok-4.7`，权重 `8`，唯一常规主力）：独立源审查主力，`reasoning_effort="high"`、`attempt_timeout_seconds=900`、`timeout_seconds=2700`、`max_retries=0`（单次给足 15 分钟深度审查窗口，超时立即故障转移，不在慢源上触发无效短重试）
+     - `scorpio:deepseek-flash`（`fallback_only=true`，第一兜底源）：仅在 `scorpio:grok-4.7` 失败或熔断时按顺序优先接管，`reasoning_effort="high"`、`attempt_timeout_seconds=600`、`timeout_seconds=2700`、`max_retries=1`、`min_output_tokens=32768`
+     - `deepseek:deepseek-flash`（`fallback_only=true`，最终官方兜底源）：仅在 `scorpio:grok-4.7` 与 `scorpio:deepseek-flash` 均失败或熔断时接管，`reasoning_effort="high"`、`attempt_timeout_seconds=600`、`timeout_seconds=2700`、`max_retries=1`
    - 不包含 `zai:glm-5.3-flash`（避免严格审查漏检与严重度降级）。
 
 - 暂不参与负载均衡：`scorpio:gpt-terra-luna`（`gpt-6.1-terra`）与 `scorpio:gemini-3.8-flash-high`（`gemini-3.8-flash-high`）的实际 profile 保留但 `enabled=false`；`semantic_extraction__scorpio_grok` 与 `corporate_action_title_classification__scorpio_grok` 保留启用以兼容直接单源调用，但已从 `shared_semantic` 池移除。
@@ -41,7 +41,7 @@
 
 业务只使用 `routes` 中的逻辑 profile（`semantic_extraction`、`corporate_action_title_classification`、`workpaper_review`、`corporate_action_semantic_verification`）；`routes` 指向 pool，pool 的 `members` 再映射到实际 profile。负载均衡权重配置在 `llm.pools.<pool>.members[*].weight`，运行时比例始终以该配置中的当前值为准。权重必须是正整数，不能用 `0` 禁用成员。
 
-`borrow_idle_capacity=true` 表示首选成员繁忙、熔断或不可用时，健康成员可以借用空闲容量，因此短时间实际比例可能偏离配置权重。若更重视严格比例而不是吞吐，可关闭借用，但故障成员可能导致容量闲置。
+`borrow_idle_capacity=true` 表示首选成员繁忙、熔断或不可用时，同层健康成员可以借用空闲容量，因此短时间实际比例可能偏离配置权重。成员可声明 `fallback_only=true` 作为纯兜底源：只要常规主力成员中仍有健康且未在当前请求中失败排除的源，兜底成员不会参与日常轮询或空闲借用（主力满载时优先等待主力释放槽位）；只有所有常规主力源均失败或熔断时，才按配置顺序依次启用 `fallback_only` 成员。每个池必须至少保留一个非 `fallback_only` 常规成员。若更重视严格比例而不是吞吐，可关闭借用，但故障成员可能导致容量闲置。
 
 超时与连接约束协同规则：
 - 路由首跳分摊窗口为 `timeout_seconds / eligible_attempts`（3 成员 + `max_hops=2` 时分母为 `3`）。当前抽取类 profile 配置 `timeout_seconds=1500`（`semantic_extraction__zai` 为 `2700`，首跳 `900s >= 900s`；其余首跳 `500s >= 420s`）、分类类 `1320`（`corporate_action_title_classification__zai` 为 `1800`，首跳 `600s >= 540s`；其余首跳 `440s >= 420s`）、审查与独立复核类 `2700`（首跳 `900s >= 900s`；Grok 单次 `900s` + `max_retries=0`，DeepSeek 备源 `600s`），排队超时 `queue_timeout_seconds=900~1200`。当同源单次超时后剩余源窗口不足一个完整 `attempt_timeout_seconds` 时，网关自动跳过无效短重试并立即切源；未收到 `[DONE]` 且无 `finish_reason`/正文的半截断流按 `transient_transport_error`（`incomplete_stream`）处理，不再触发 `schema_repair`，且超时取消会保留流进度快照供排障。

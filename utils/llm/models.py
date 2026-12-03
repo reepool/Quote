@@ -724,6 +724,7 @@ class LlmPoolMember:
     weight: int
     profiles: Mapping[str, str]
     max_concurrency: int = 0
+    fallback_only: bool = False
 
     @classmethod
     def from_mapping(cls, value: Mapping[str, Any]) -> "LlmPoolMember":
@@ -759,20 +760,30 @@ class LlmPoolMember:
             minimum=0,
             maximum=MAX_PROVIDER_CONCURRENCY,
         )
+        fallback_only = _strict_bool(
+            value,
+            "fallback_only",
+            field_name=f"LLM pool member {source_label} fallback_only",
+            default=False,
+        )
         return cls(
             source_label=source_label,
             weight=weight,
             profiles=profiles,
             max_concurrency=max_concurrency,
+            fallback_only=fallback_only,
         )
 
     def safe_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "source_label": self.source_label,
             "weight": self.weight,
             "profiles": dict(sorted(self.profiles.items())),
             "max_concurrency": self.max_concurrency,
         }
+        if self.fallback_only:
+            payload["fallback_only"] = True
+        return payload
 
 
 @dataclass(frozen=True)
@@ -818,6 +829,10 @@ class LlmPoolConfig:
         labels = [member.source_label for member in members]
         if len(set(labels)) != len(labels):
             raise ValueError(f"LLM pool {pool_name} source labels must be unique")
+        if all(member.fallback_only for member in members):
+            raise ValueError(
+                f"LLM pool {pool_name} must have at least one non-fallback member"
+            )
         return cls(
             name=pool_name,
             enabled=_strict_bool(
@@ -1259,13 +1274,16 @@ class LlmConfig:
         members = []
         for member in pool.members:
             concrete = self.profiles[member.profiles[logical_name]]
-            members.append({
+            member_entry: dict[str, Any] = {
                 "source_label": member.source_label,
                 "weight": member.weight,
                 "max_concurrency": member.max_concurrency,
                 "concrete_profile": concrete.name,
                 "contract": self._profile_contract(concrete),
-            })
+            }
+            if member.fallback_only:
+                member_entry["fallback_only"] = True
+            members.append(member_entry)
         return _stable_config_hash({
             "logical_profile": logical_name,
             "route": route.safe_dict(),
@@ -1467,7 +1485,7 @@ class LlmConfig:
             pool,
             enabled=True,
             total_concurrency=1,
-            members=(member,),
+            members=(replace(member, fallback_only=False),),
         )
         return replace(self, enabled=True, profiles=profiles, pools=pools)
 

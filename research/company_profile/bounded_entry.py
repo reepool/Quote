@@ -1447,7 +1447,7 @@ def prepare_gateway(binding: dict, raw_config: dict, *, real: bool):
                     weight = 10_000 if index == 0 else 1
                 else:
                     weight = 1 if index == len(labels) - 1 else 5
-                chosen.append(replace(member, weight=weight))
+                chosen.append(replace(member, weight=weight, fallback_only=False))
             pools = dict(config.pools)
             pools[pool.name] = replace(pool, members=tuple(chosen))
             config = replace(config, pools=pools)

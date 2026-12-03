@@ -422,3 +422,244 @@ async def test_failover_metrics_snapshots_and_registry_lifecycle_are_non_secret(
     await registry.close_all()
     assert coordinator.snapshot().closed is True
     assert registry.snapshots() == {}
+
+
+def _three_member_fallback_config(
+    *,
+    members_spec,
+    total=4,
+    borrow=True,
+    failure_threshold=1,
+    open_seconds=5,
+):
+    resources = {}
+    profiles = {}
+    members = []
+    for label, weight, fallback_only, limit in members_spec:
+        resource = f"{label.replace(':', '-')}-res"
+        prof = f"semantic__{label.replace(':', '_')}"
+        resources[resource] = {
+            "hard_max_concurrency": max(limit, 4),
+            "default_bulk_concurrency": max(limit, 4),
+            "reserved_concurrency": 0,
+            "http_max_connections": max(limit, 4),
+            "http_max_keepalive_connections": max(limit, 4),
+            "requests_per_minute": 0,
+        }
+        profiles[prof] = _profile(label, resource, max_concurrency=max(limit, 4))
+        members.append({
+            "source_label": label,
+            "weight": weight,
+            "fallback_only": fallback_only,
+            "max_concurrency": limit,
+            "profiles": {"semantic": prof},
+        })
+    return LlmConfig.from_mapping({
+        "enabled": True,
+        "provider_resources": resources,
+        "profiles": profiles,
+        "pools": {
+            "shared": {
+                "enabled": True,
+                "total_concurrency": total,
+                "queue_size": 8,
+                "strategy": "weighted_fair",
+                "borrow_idle_capacity": borrow,
+                "members": members,
+                "failover": {
+                    "enabled": True,
+                    "max_hops": 2,
+                    "failure_threshold": failure_threshold,
+                    "open_seconds": open_seconds,
+                    "half_open_max_probes": 1,
+                    "min_attempt_seconds": 0.1,
+                },
+            }
+        },
+        "routes": {
+            "semantic": {
+                "pool": "shared",
+                "required_structured_output_modes": ["json_object"],
+            }
+        },
+    })
+
+
+@pytest.mark.asyncio
+async def test_fallback_only_member_is_never_selected_or_borrowed_while_primaries_are_healthy():
+    config = _three_member_fallback_config(
+        members_spec=[
+            ("scorpio:deepseek-flash", 6, False, 1),
+            ("zai:glm-5.3-flash", 1, False, 1),
+            ("deepseek:deepseek-flash", 1, True, 4),
+        ],
+        total=4,
+        borrow=True,
+    )
+    coordinator = LlmPoolCoordinatorRegistry().get(config, "shared")
+
+    counts = {"scorpio:deepseek-flash": 0, "zai:glm-5.3-flash": 0, "deepseek:deepseek-flash": 0}
+    for _ in range(14):
+        lease = await coordinator.acquire(deadline=time.monotonic() + 1)
+        sel = await lease.select_member(
+            logical_profile="semantic", deadline=time.monotonic() + 1
+        )
+        counts[sel.source_label] += 1
+        assert sel.fallback_only is False
+        await lease.finish_member(success=True)
+        await lease.close()
+    assert counts == {
+        "scorpio:deepseek-flash": 12,
+        "zai:glm-5.3-flash": 2,
+        "deepseek:deepseek-flash": 0,
+    }
+
+    # Saturate both primary members (limit=1 each); a third request must wait
+    # rather than borrowing the fallback_only member.
+    lease1 = await coordinator.acquire(deadline=time.monotonic() + 1)
+    sel1 = await lease1.select_member(
+        logical_profile="semantic", deadline=time.monotonic() + 1
+    )
+    lease2 = await coordinator.acquire(deadline=time.monotonic() + 1)
+    sel2 = await lease2.select_member(
+        logical_profile="semantic", deadline=time.monotonic() + 1
+    )
+    assert {sel1.source_label, sel2.source_label} == {
+        "scorpio:deepseek-flash",
+        "zai:glm-5.3-flash",
+    }
+
+    lease3 = await coordinator.acquire(deadline=time.monotonic() + 1)
+    with pytest.raises(LlmDeadlineExceededError):
+        await lease3.select_member(
+            logical_profile="semantic", deadline=time.monotonic() + 0.05
+        )
+    await lease3.close()
+    await lease2.finish_member(success=True)
+    await lease2.close()
+    await lease1.finish_member(success=True)
+    await lease1.close()
+
+
+@pytest.mark.asyncio
+async def test_fallback_only_activates_only_after_all_primaries_fail_or_open_circuit():
+    clock = _FakeClock()
+    config = _three_member_fallback_config(
+        members_spec=[
+            ("scorpio:deepseek-flash", 6, False, 4),
+            ("zai:glm-5.3-flash", 1, False, 4),
+            ("deepseek:deepseek-flash", 1, True, 4),
+        ],
+        total=4,
+        failure_threshold=1,
+        open_seconds=5,
+    )
+    coordinator = LlmPoolCoordinatorRegistry(clock=clock).get(config, "shared")
+
+    # Failover on a single request: excluding scorpio still prefers primary zai,
+    # and only activates fallback_only deepseek when both primaries are excluded.
+    lease = await coordinator.acquire(deadline=clock() + 1)
+    hop1 = await lease.select_member(
+        logical_profile="semantic",
+        deadline=clock() + 1,
+        excluded_sources=("scorpio:deepseek-flash",),
+        failover=True,
+    )
+    assert hop1.source_label == "zai:glm-5.3-flash"
+    assert hop1.fallback_only is False
+    await lease.finish_member(success=False, error_code="transient_transport_error")
+
+    hop2 = await lease.select_member(
+        logical_profile="semantic",
+        deadline=clock() + 1,
+        excluded_sources=("scorpio:deepseek-flash", "zai:glm-5.3-flash"),
+        failover=True,
+    )
+    assert hop2.source_label == "deepseek:deepseek-flash"
+    assert hop2.fallback_only is True
+    await lease.finish_member(success=True)
+    await lease.close()
+
+    # Open circuit on scorpio as well (zai is already open from hop1 above).
+    trip = await coordinator.acquire(deadline=clock() + 1)
+    trip_sel = await trip.select_member(logical_profile="semantic", deadline=clock() + 1)
+    assert trip_sel.source_label == "scorpio:deepseek-flash"
+    await trip.finish_member(success=False, error_code="provider_error", status_code=503)
+    await trip.close()
+
+    # Both primaries open -> normal request uses fallback_only official deepseek.
+    during_outage = await coordinator.acquire(deadline=clock() + 1)
+    outage_sel = await during_outage.select_member(
+        logical_profile="semantic", deadline=clock() + 1
+    )
+    assert outage_sel.source_label == "deepseek:deepseek-flash"
+    assert outage_sel.fallback_only is True
+    await during_outage.finish_member(success=True)
+    await during_outage.close()
+
+    # After cooldown, primary recovers via half_open probe and resumes traffic.
+    clock.advance(5)
+    recover = await coordinator.acquire(deadline=clock() + 1)
+    rec_sel = await recover.select_member(logical_profile="semantic", deadline=clock() + 1)
+    assert rec_sel.source_label == "scorpio:deepseek-flash"
+    assert rec_sel.half_open_probe is True
+    assert rec_sel.fallback_only is False
+    await recover.finish_member(success=True)
+    await recover.close()
+
+
+@pytest.mark.asyncio
+async def test_multiple_fallback_only_members_follow_configured_order():
+    clock = _FakeClock()
+    config = _three_member_fallback_config(
+        members_spec=[
+            ("scorpio:grok-4.7", 8, False, 4),
+            ("scorpio:deepseek-flash", 2, True, 4),
+            ("deepseek:deepseek-flash", 1, True, 4),
+        ],
+        total=4,
+        failure_threshold=1,
+        open_seconds=5,
+    )
+    coordinator = LlmPoolCoordinatorRegistry(clock=clock).get(config, "shared")
+
+    # Healthy sole primary handles 100% of normal traffic.
+    for _ in range(5):
+        lease = await coordinator.acquire(deadline=clock() + 1)
+        sel = await lease.select_member(logical_profile="semantic", deadline=clock() + 1)
+        assert sel.source_label == "scorpio:grok-4.7"
+        assert sel.fallback_only is False
+        await lease.finish_member(success=True)
+        await lease.close()
+
+    # Trip sole primary grok -> repeated requests consistently pick first
+    # fallback_only (scorpio:deepseek-flash), never official deepseek.
+    trip = await coordinator.acquire(deadline=clock() + 1)
+    sel = await trip.select_member(logical_profile="semantic", deadline=clock() + 1)
+    assert sel.source_label == "scorpio:grok-4.7"
+    await trip.finish_member(success=False, error_code="provider_error", status_code=503)
+    await trip.close()
+
+    for _ in range(4):
+        lease = await coordinator.acquire(deadline=clock() + 1)
+        sel = await lease.select_member(logical_profile="semantic", deadline=clock() + 1)
+        assert sel.source_label == "scorpio:deepseek-flash"
+        assert sel.fallback_only is True
+        await lease.finish_member(success=True)
+        await lease.close()
+
+    # Only when scorpio:deepseek-flash is also excluded/open does official deepseek run.
+    lease = await coordinator.acquire(deadline=clock() + 1)
+    sel = await lease.select_member(
+        logical_profile="semantic",
+        deadline=clock() + 1,
+        excluded_sources=("scorpio:grok-4.7", "scorpio:deepseek-flash"),
+        failover=True,
+    )
+    assert sel.source_label == "deepseek:deepseek-flash"
+    assert sel.fallback_only is True
+    await lease.finish_member(success=True)
+    await lease.close()
+
+    snapshot = coordinator.snapshot()
+    assert [m.fallback_only for m in snapshot.members] == [False, True, True]

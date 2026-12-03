@@ -417,10 +417,11 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     members = config.pools["shared_semantic"].members
     assert [member.source_label for member in members] == [
         "scorpio:deepseek-flash",
-        "deepseek:deepseek-flash",
         "zai:glm-5.3-flash",
+        "deepseek:deepseek-flash",
     ]
-    assert [member.weight for member in members] == [6, 3, 1]
+    assert [member.weight for member in members] == [6, 1, 1]
+    assert [member.fallback_only for member in members] == [False, False, True]
     assert config.pools["shared_semantic"].failover.enabled is True
 
     review_pool = config.pools["workpaper_review"]
@@ -436,10 +437,15 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     ) is True
     assert [member.source_label for member in review_pool.members] == [
         "scorpio:grok-4.7",
-        "deepseek:deepseek-flash",
         "scorpio:deepseek-flash",
+        "deepseek:deepseek-flash",
     ]
     assert [member.weight for member in review_pool.members] == [8, 2, 1]
+    assert [member.fallback_only for member in review_pool.members] == [
+        False,
+        True,
+        True,
+    ]
     for resource in config.provider_resources.values():
         assert resource.workload_weights["cninfo_announcement_only_xdxr_triage"] == 1
 
@@ -599,26 +605,32 @@ def test_repository_llm_config_routes_dual_pools_with_coherent_timeouts_and_tran
         profile.name for profile in config.concrete_profiles_for("semantic_extraction")
     ] == [
         "semantic_extraction__scorpio_deepseek",
-        "semantic_extraction__deepseek",
         "semantic_extraction__zai",
+        "semantic_extraction__deepseek",
     ]
     assert [member.weight for member in config.pools["shared_semantic"].members] == [
         6,
-        3,
+        1,
         1,
     ]
+    assert [
+        member.fallback_only for member in config.pools["shared_semantic"].members
+    ] == [False, False, True]
     assert [
         profile.name for profile in config.concrete_profiles_for("workpaper_review")
     ] == [
         "workpaper_review__scorpio_grok",
-        "workpaper_review__deepseek",
         "workpaper_review__scorpio_deepseek",
+        "workpaper_review__deepseek",
     ]
     assert [member.weight for member in config.pools["workpaper_review"].members] == [
         8,
         2,
         1,
     ]
+    assert [
+        member.fallback_only for member in config.pools["workpaper_review"].members
+    ] == [False, True, True]
 
     # Verify aggregated transport connections across distinct resources (sum, not max).
     sem_desc = config.describe_logical_profile("semantic_extraction")
@@ -642,10 +654,10 @@ def test_repository_llm_config_routes_dual_pools_with_coherent_timeouts_and_tran
     )
     assert [profile.name for profile in verify_profiles] == [
         "corporate_action_semantic_verification__scorpio_grok",
-        "corporate_action_semantic_verification__deepseek",
         "corporate_action_semantic_verification__scorpio_deepseek",
+        "corporate_action_semantic_verification__deepseek",
     ]
-    assert [profile.max_concurrency for profile in verify_profiles] == [10, 20, 60]
+    assert [profile.max_concurrency for profile in verify_profiles] == [10, 60, 20]
     assert all(
         profile.default_workload == "corporate_action_semantic_verification"
         and profile.reasoning_effort == "high"
@@ -704,3 +716,37 @@ def test_profile_min_output_tokens_and_disable_thinking_from_mapping_and_fingerp
     bad_thinking["profiles"]["semantic__grok"]["disable_thinking"] = "yes"
     with pytest.raises(ValueError, match="disable_thinking"):
         LlmConfig.from_mapping(bad_thinking)
+
+
+def test_pool_member_fallback_only_validation_and_fingerprint():
+    raw = _routed_config()
+    base_cfg = LlmConfig.from_mapping(raw)
+    base_fp = base_cfg.route_fingerprint("semantic")
+    assert all(
+        "fallback_only" not in member.safe_dict()
+        for member in base_cfg.pools["semantic_pool"].members
+    )
+
+    with_fallback = copy.deepcopy(raw)
+    with_fallback["pools"]["semantic_pool"]["members"][1]["fallback_only"] = True
+    fallback_cfg = LlmConfig.from_mapping(with_fallback)
+    assert [m.fallback_only for m in fallback_cfg.pools["semantic_pool"].members] == [
+        False,
+        True,
+    ]
+    assert (
+        fallback_cfg.pools["semantic_pool"].members[1].safe_dict()["fallback_only"]
+        is True
+    )
+    assert fallback_cfg.route_fingerprint("semantic") != base_fp
+
+    bad_type = copy.deepcopy(raw)
+    bad_type["pools"]["semantic_pool"]["members"][1]["fallback_only"] = "yes"
+    with pytest.raises(ValueError, match="fallback_only"):
+        LlmConfig.from_mapping(bad_type)
+
+    all_fallback = copy.deepcopy(raw)
+    for member in all_fallback["pools"]["semantic_pool"]["members"]:
+        member["fallback_only"] = True
+    with pytest.raises(ValueError, match="non-fallback member"):
+        LlmConfig.from_mapping(all_fallback)

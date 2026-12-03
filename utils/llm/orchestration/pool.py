@@ -32,6 +32,7 @@ class LlmPoolSelection:
     weight: int
     borrowed: bool
     half_open_probe: bool
+    fallback_only: bool = False
 
 
 @dataclass(frozen=True)
@@ -56,6 +57,7 @@ class LlmPoolMemberSnapshot:
     consecutive_failures: int
     cooldown_remaining_seconds: float
     half_open_active_probes: int
+    fallback_only: bool = False
 
 
 @dataclass(frozen=True)
@@ -417,13 +419,14 @@ class LlmPoolCoordinator:
                     LOGGER.info(
                         "event=llm.source.selected pool=%s logical_profile=%s "
                         "source_label=%s selected_profile=%s borrowed=%s failover=%s "
-                        "correlation=%s",
+                        "fallback_only=%s correlation=%s",
                         self.config.name,
                         logical_profile,
                         selection.source_label,
                         selection.selected_profile,
                         selection.borrowed,
                         failover,
+                        selection.fallback_only,
                         correlation,
                     )
                     return selection
@@ -465,8 +468,10 @@ class LlmPoolCoordinator:
         excluded_sources: frozenset[str],
     ) -> tuple[Optional[LlmPoolSelection], set[str]]:
         now = self._clock()
-        compatible: list[_MemberState] = []
-        waiting_labels: set[str] = set()
+        primary_compatible: list[_MemberState] = []
+        primary_waiting: set[str] = set()
+        fallback_compatible: list[_MemberState] = []
+        fallback_waiting: set[str] = set()
         for member in self.config.members:
             state = self._members[member.source_label]
             if member.source_label in excluded_sources:
@@ -486,48 +491,93 @@ class LlmPoolCoordinator:
                     self.config.name,
                     member.source_label,
                 )
+            target_compatible = (
+                fallback_compatible if member.fallback_only else primary_compatible
+            )
+            target_waiting = (
+                fallback_waiting if member.fallback_only else primary_waiting
+            )
             if (
                 state.circuit_state == "half_open"
                 and state.half_open_active_probes
                 >= self.config.failover.half_open_max_probes
             ):
-                waiting_labels.add(member.source_label)
+                target_waiting.add(member.source_label)
                 continue
-            compatible.append(state)
-            state.current_weight += member.weight
-        if not compatible:
-            return None, waiting_labels
+            target_compatible.append(state)
 
-        total_weight = sum(state.member.weight for state in compatible)
-        preferred = max(
-            compatible,
-            key=lambda state: (
-                state.current_weight,
-                -self._member_index(state.member.source_label),
-            ),
-        )
+        if primary_compatible:
+            return self._select_from_candidates_locked(
+                compatible=primary_compatible,
+                waiting_labels=primary_waiting,
+                logical_profile=logical_profile,
+                ordered_fallback=False,
+            )
+        if fallback_compatible:
+            selection, waiting_labels = self._select_from_candidates_locked(
+                compatible=fallback_compatible,
+                waiting_labels=fallback_waiting,
+                logical_profile=logical_profile,
+                ordered_fallback=True,
+            )
+            if selection is None:
+                waiting_labels = waiting_labels | primary_waiting
+            return selection, waiting_labels
+        return None, primary_waiting | fallback_waiting
+
+    def _select_from_candidates_locked(
+        self,
+        *,
+        compatible: list[_MemberState],
+        waiting_labels: set[str],
+        logical_profile: str,
+        ordered_fallback: bool,
+    ) -> tuple[Optional[LlmPoolSelection], set[str]]:
         eligible = [
             state
             for state in compatible
             if state.active < self._member_limit(state.member, logical_profile)
         ]
         if not eligible:
-            return None, {state.member.source_label for state in compatible}
+            return None, waiting_labels | {
+                state.member.source_label for state in compatible
+            }
         borrowed = False
-        selected = preferred
-        if preferred not in eligible:
-            waiting_labels.add(preferred.member.source_label)
-            if not self.config.borrow_idle_capacity:
-                return None, waiting_labels
-            selected = max(
-                eligible,
+        if ordered_fallback:
+            preferred = compatible[0]
+            selected = preferred
+            if preferred not in eligible:
+                waiting_labels = waiting_labels | {preferred.member.source_label}
+                if not self.config.borrow_idle_capacity:
+                    return None, waiting_labels
+                selected = eligible[0]
+                borrowed = True
+        else:
+            total_weight = sum(state.member.weight for state in compatible)
+            preferred = max(
+                compatible,
                 key=lambda state: (
-                    state.current_weight,
+                    state.current_weight + state.member.weight,
                     -self._member_index(state.member.source_label),
                 ),
             )
-            borrowed = True
-        selected.current_weight -= total_weight
+            selected = preferred
+            if preferred not in eligible:
+                waiting_labels = waiting_labels | {preferred.member.source_label}
+                if not self.config.borrow_idle_capacity:
+                    return None, waiting_labels
+                selected = max(
+                    eligible,
+                    key=lambda state: (
+                        state.current_weight + state.member.weight,
+                        -self._member_index(state.member.source_label),
+                    ),
+                )
+                borrowed = True
+            for state in compatible:
+                state.current_weight += state.member.weight
+            selected.current_weight -= total_weight
+
         selected.active += 1
         selected.dispatches += 1
         if borrowed:
@@ -538,13 +588,14 @@ class LlmPoolCoordinator:
         concrete_name = selected.member.profiles[logical_profile]
         LOGGER.debug(
             "event=llm.pool.scheduler.selected pool=%s logical_profile=%s "
-            "source_label=%s weights=%s active=%s borrowed=%s",
+            "source_label=%s weights=%s active=%s borrowed=%s fallback_only=%s",
             self.config.name,
             logical_profile,
             selected.member.source_label,
             {label: state.current_weight for label, state in self._members.items()},
             selected.active,
             borrowed,
+            selected.member.fallback_only,
         )
         return LlmPoolSelection(
             pool=self.config.name,
@@ -554,6 +605,7 @@ class LlmPoolCoordinator:
             weight=selected.member.weight,
             borrowed=borrowed,
             half_open_probe=half_open_probe,
+            fallback_only=selected.member.fallback_only,
         ), waiting_labels
 
     async def _finish_member(
@@ -873,6 +925,7 @@ class LlmPoolCoordinator:
                 consecutive_failures=state.consecutive_failures,
                 cooldown_remaining_seconds=max(0.0, state.open_until - now),
                 half_open_active_probes=state.half_open_active_probes,
+                fallback_only=member.fallback_only,
             )
             for member in self.config.members
             for state in (self._members[member.source_label],)

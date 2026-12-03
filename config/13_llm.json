@@ -234,19 +234,20 @@
             }
           },
           {
-            "source_label": "deepseek:deepseek-flash",
-            "weight": 3,
-            "profiles": {
-              "semantic_extraction": "semantic_extraction__deepseek",
-              "corporate_action_title_classification": "corporate_action_title_classification__deepseek"
-            }
-          },
-          {
             "source_label": "zai:glm-5.3-flash",
             "weight": 1,
             "profiles": {
               "semantic_extraction": "semantic_extraction__zai",
               "corporate_action_title_classification": "corporate_action_title_classification__zai"
+            }
+          },
+          {
+            "source_label": "deepseek:deepseek-flash",
+            "weight": 1,
+            "fallback_only": true,
+            "profiles": {
+              "semantic_extraction": "semantic_extraction__deepseek",
+              "corporate_action_title_classification": "corporate_action_title_classification__deepseek"
             }
           }
         ],
@@ -284,19 +285,21 @@
             }
           },
           {
-            "source_label": "deepseek:deepseek-flash",
-            "weight": 2,
-            "profiles": {
-              "workpaper_review": "workpaper_review__deepseek",
-              "corporate_action_semantic_verification": "corporate_action_semantic_verification__deepseek"
-            }
-          },
-          {
             "source_label": "scorpio:deepseek-flash",
-            "weight": 1,
+            "weight": 2,
+            "fallback_only": true,
             "profiles": {
               "workpaper_review": "workpaper_review__scorpio_deepseek",
               "corporate_action_semantic_verification": "corporate_action_semantic_verification__scorpio_deepseek"
+            }
+          },
+          {
+            "source_label": "deepseek:deepseek-flash",
+            "weight": 1,
+            "fallback_only": true,
+            "profiles": {
+              "workpaper_review": "workpaper_review__deepseek",
+              "corporate_action_semantic_verification": "corporate_action_semantic_verification__deepseek"
             }
           }
         ],
