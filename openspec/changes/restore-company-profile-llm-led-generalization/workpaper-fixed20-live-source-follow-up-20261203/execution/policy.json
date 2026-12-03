@@ -1,0 +1,136 @@
+{
+  "schema_version": "company_profile_http_task_policy.v1",
+  "policy_id": "6gs-fixed20-20261203",
+  "allowed_actions": [
+    "run"
+  ],
+  "max_submissions": 20,
+  "template": {
+    "schema_version": "company_profile_task_plan.v2",
+    "run_id": "6gs-fixed20-template",
+    "authorization_status": "authorized",
+    "approval_reference": "6.GS user progression; A grant required by runner",
+    "action": "first_read",
+    "instrument_ids": [
+      "300014.SZ",
+      "002555.SZ",
+      "601169.SH",
+      "600755.SH",
+      "300207.SZ",
+      "601633.SH",
+      "603899.SH",
+      "920009.BJ",
+      "920015.BJ",
+      "000582.SZ",
+      "600131.SH",
+      "600125.SH",
+      "603882.SH",
+      "300413.SZ",
+      "002936.SZ",
+      "600109.SH",
+      "601555.SH",
+      "600548.SH",
+      "001979.SZ",
+      "000626.SZ"
+    ],
+    "document_versions": {
+      "300014.SZ": "3bee0ca9a6232c60c53f195d078446a45fd4941bd997258b474cebe835eea3b8",
+      "002555.SZ": "4a9903f261df820edca25d92793fd936465c15db3be494031903586b7b251626",
+      "601169.SH": "e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae",
+      "600755.SH": "a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc",
+      "300207.SZ": "1bf90eb16fc3b0ba81928df909c06ae13d97d27da23216f37f4a7fc1198bec04",
+      "601633.SH": "5f1ef188878af8d585bd6fb8151146a720fe1a943f04d2090a29905c15457cdb",
+      "603899.SH": "2ac6b67f156167c5d791d8b2ea5890ad0bbdad6382954c0644b63360b9c7010a",
+      "920009.BJ": "6b18df9c40d961c9839bf9bc259b1209a2cad98a88a0f15a4346504898539e3a",
+      "920015.BJ": "4d2c1612f6f62a9024b8947d7a01b70c40f8f347c2975fa1a05b908d0770695a",
+      "000582.SZ": "1866919a47ea00f29cada8a7039e82ba4817051f15964c2396a5f4f3faf695ce",
+      "600131.SH": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+      "600125.SH": "272b4c819250aa6ffecfe0049ef01d955fef064c18b83d2eb6e62dd0fd0f13b0",
+      "603882.SH": "80b6e6d4b83b317fee6589c68457e7aedf0db2bdce0c192216e2640d1376350d",
+      "300413.SZ": "cd0b370a2e8bd3396df09cdac1545f2e8fa3d842e5090f9e89afb5c1fd1ffdcc",
+      "002936.SZ": "97f6ae4dea8afd9dd6b1f76ee6e6dd01b613542fec26db09befac89167bf7833",
+      "600109.SH": "140b5907032dfef9bde799b3d7668d329708d06806ef2eb8423954a5ef29c70d",
+      "601555.SH": "1acbe54e5c65fee0dfe5f8c7e5befb78dcca87eca714f2a7b91769f1e915eb1b",
+      "600548.SH": "ec3c4a8c8754e9983e7fd0fbe177c9041488c42e1b8a9b4022bf8593b94e3b57",
+      "001979.SZ": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "000626.SZ": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676"
+    },
+    "knowledge_cutoff": "2026-11-25",
+    "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/output",
+    "checkpoint_root": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/checkpoints",
+    "extract": {
+      "name": "semantic_extraction",
+      "pool": "shared_semantic",
+      "route_fingerprint": "0c7c1170a2471bc9036791170adc9526faf2a3e7d19d8a8f2594aa3ae58f6055",
+      "config_fingerprint": "be210ef67dd5f8313de0e9c29bf08826bd53d2e39913a8ae3881971c8ef9bb04",
+      "logical_seconds": 2700.0,
+      "members": [
+        {
+          "name": "semantic_extraction__scorpio_deepseek",
+          "resource": "scorpio:deepseek",
+          "model": "deepseek-v4-flash",
+          "host": "scorpio.reepool.com"
+        },
+        {
+          "name": "semantic_extraction__zai",
+          "resource": "zai",
+          "model": "glm-5.3-flash",
+          "host": "open.bigmodel.cn"
+        },
+        {
+          "name": "semantic_extraction__deepseek",
+          "resource": "deepseek",
+          "model": "deepseek-flash",
+          "host": "api.deepseek.com"
+        }
+      ]
+    },
+    "review": {
+      "name": "workpaper_review",
+      "pool": "workpaper_review",
+      "route_fingerprint": "03014af2f09ea5a84bb03528a48efba1f45e6e2e7c741a15408436efd77059d6",
+      "config_fingerprint": "e16a208b505d2f3c64cef2a7edfb325787b51434e69186233c01011cfa0ea4ef",
+      "logical_seconds": 2700.0,
+      "members": [
+        {
+          "name": "workpaper_review__scorpio_grok",
+          "resource": "scorpio:grok",
+          "model": "grok-4.7",
+          "host": "scorpio.reepool.com"
+        },
+        {
+          "name": "workpaper_review__scorpio_chatgpt_sol",
+          "resource": "scorpio:chatgpt",
+          "model": "gpt-6.2-sol",
+          "host": "scorpio.reepool.com"
+        },
+        {
+          "name": "workpaper_review__scorpio_deepseek",
+          "resource": "scorpio:deepseek",
+          "model": "deepseek-v4-flash",
+          "host": "scorpio.reepool.com"
+        },
+        {
+          "name": "workpaper_review__deepseek",
+          "resource": "deepseek",
+          "model": "deepseek-flash",
+          "host": "api.deepseek.com"
+        }
+      ]
+    },
+    "budget": {
+      "seconds": 12600.0,
+      "tokens": 2000000,
+      "physical_requests": 16,
+      "recoveries": 6,
+      "logical_seconds": 2700.0,
+      "priced_cost_cny": "20",
+      "billing_mode": "development_unpriced",
+      "max_per_logical_request": 3
+    },
+    "review_plans": [],
+    "enrichment_plan": null,
+    "subject_scope_limits": true,
+    "section_guide_version": "company_profile_section_guide.2026-12-03.core-source-pairing.v9"
+  }
+}

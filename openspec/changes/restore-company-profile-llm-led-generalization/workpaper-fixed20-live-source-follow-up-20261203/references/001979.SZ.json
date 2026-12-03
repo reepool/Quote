@@ -1,0 +1,62 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "001979.SZ",
+  "name": "招商蛇口",
+  "group": "multiple_businesses",
+  "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/1e/1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/主要业务、经营概述及营业收入构成",
+      "pages": [
+        6,
+        7,
+        8,
+        9,
+        45,
+        46
+      ]
+    }
+  ],
+  "C1": "地产园区综合开发运营服务企业，开发业务、资产运营、物业服务三类业务并行。",
+  "C2": "住宅为主可售房产开发销售及代建；商业、产业园、办公、公寓酒店等持有物业、会展邮轮经营；物业基础管理及平台/专业增值服务。",
+  "C3": "开发出售房产获取销售价款、代建获取建设管理服务费；资产运营获取租金及相应经营/管理服务收入；物业管理和增值服务获取服务对价。不能只列三个板块标签，亦不把全部持有资产投资退出当租金。",
+  "important_numbers": [
+    {
+      "name": "营业收入合计",
+      "raw": "15,472,797.70",
+      "unit": "万元",
+      "page": 45
+    },
+    {
+      "name": "开发/资产运营/物业服务收入及占比",
+      "raw": "13,082,934.50/84.55%；717,281.93/4.64%；1,672,581.27/10.81%",
+      "unit": "万元/%",
+      "page": 45
+    },
+    {
+      "name": "签约销售金额",
+      "raw": "1,960.09",
+      "unit": "亿元",
+      "page": 7
+    }
+  ],
+  "risk_checks": [
+    "1960.09亿元是签约销售金额，不是1547.28亿元营业收入。",
+    "持有物业全口径收入76.3亿元不同于合并资产运营71.73亿元。",
+    "招商积余收入192.73亿元是子公司口径，不冒充集团物业分部167.26亿元；智能化效率数字不等于产品销售收入。"
+  ]
+}

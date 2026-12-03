@@ -1,0 +1,938 @@
+[
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "BS-01",
+    "state": "reviewed",
+    "fact_sha256": "b06ede939f06fe2e0489e3a01b016bfaaf6b0c58886a64e83ab5fb5cb0c3f2dc",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "BS-02",
+    "state": "reviewed",
+    "fact_sha256": "d364290c45d82d3dbdee9b8a20ed6a70b31b1b5fe68ca40ca091f63dd7f90fdb",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "BS-03",
+    "state": "reviewed",
+    "fact_sha256": "7129d8fe86ccac2bbb6b71bb40ac8b5bfb13799786bf4261d3234d3a43b1f1bc",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "BS-04",
+    "state": "reviewed",
+    "fact_sha256": "9882096da2ff09f9ca92ea29f92aa6a4aeb7c419aea2fbe1e5bf0a929b837c86",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "PS-01",
+    "state": "reviewed",
+    "fact_sha256": "95c8aca3442ad1c6aa37030a47a1856c82efb6a7bf5e771847793b02b4be9f74",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "PS-02",
+    "state": "reviewed",
+    "fact_sha256": "6eb863f772fa360f60ff057426be4bbd4dc8ef0c887c48b02e180676b6441d25",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "PS-03",
+    "state": "reviewed",
+    "fact_sha256": "c4839c9af4fdea37b31092b5a9dee0a1fe06662567e3f015a61a4c670bc505d9",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "PS-04",
+    "state": "reviewed",
+    "fact_sha256": "09e3d02175297b0db8b15ac490360e44c0a0a35b08eaf8af23c0d31b5d41a149",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "PS-05",
+    "state": "reviewed",
+    "fact_sha256": "fb5205cf13f62473b813dcd1278e73f5ff21668de64e175fd5bc719678f89492",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "PS-06",
+    "state": "reviewed",
+    "fact_sha256": "8ad764ad91f93e26bee44d08fb9da0574a0ae082b3fbab5755900743d90b0873",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "PS-07",
+    "state": "reviewed",
+    "fact_sha256": "b0e389b4f0d664d628d455a50fd084b5800f32931bb5715f16810ae03411a1ca",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "RV-02",
+    "state": "reviewed",
+    "fact_sha256": "a06cddae2034da26d3ffe616e6d50afd1e720702fd6bd0119b090a5ad629703f",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "RV-03",
+    "state": "reviewed",
+    "fact_sha256": "e48f1651d1df0fe482f186845bce62620993aa8a54e489519de2b90613f5c9fe",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "RV-04",
+    "state": "reviewed",
+    "fact_sha256": "424bd1a3804b10be7ad8c3efe5de9e82ca4a9807bde4a19cbaef8acc441da57d",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "RV-05",
+    "state": "reviewed",
+    "fact_sha256": "878ac397f2c10052f1c87c45ce62d7ad3a671722230cac79238f474fe48e53a5",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "RV-01",
+    "state": "reviewed",
+    "fact_sha256": "d0eded25b68db118e938baa7b5a20e70d9fd6c993528e4aad5cd1977e309be9d",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "SM-01",
+    "state": "reviewed",
+    "fact_sha256": "a96fa2c5e31af40ce726c7c31296f1f8973e46b8d1eb335f24be62fc2383e726",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "SM-02",
+    "state": "reviewed",
+    "fact_sha256": "312c1fe0cb3fb644a3d76c8328ef7a8499c0194e693988bf86a87414a71ee995",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "SM-03",
+    "state": "reviewed",
+    "fact_sha256": "1efdf9c76a13834ee31b543ad20204bddba1454cd969a146f1cd49dae1e31b06",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "SM-04",
+    "state": "reviewed",
+    "fact_sha256": "8d24b525168374d0eb2c2e30089538071ee3874b990aba368bff71d94aa32996",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "SM-05",
+    "state": "reviewed",
+    "fact_sha256": "43894c4fe30ca9d48e3a18197a06c1241f11646ff61b17f189ed0469d633884b",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "SM-06",
+    "state": "reviewed",
+    "fact_sha256": "e836af43ba54e5c8982d8b891118e13050ac4d93dafe359b946b8310603e92c7",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "SM-07",
+    "state": "reviewed",
+    "fact_sha256": "1cd5dcbd4e9252700c4e1ab947dc9b472bd27f1e863a96e9ecc1569f49409366",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OP-04",
+    "state": "reviewed",
+    "fact_sha256": "d232cc114a7c2c2eb6b5006908d0a62480dad4e6709ccf8ea55322b1cbb36d98",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OP-05",
+    "state": "reviewed",
+    "fact_sha256": "f76f4039c047b3fbd8ff615af2c71d95587eceb7c691f62b319be7bf73d8b892",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OP-01",
+    "state": "reviewed",
+    "fact_sha256": "664f1fabe56171a60ca8721328758608dc312719f86ada2769be1f6a0ceed991",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OP-02",
+    "state": "reviewed",
+    "fact_sha256": "186e2c24e95bfb8f0fee9d008fb1cf07fcadf3d14d0536d1b036cdd4446283c0",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OP-03",
+    "state": "reviewed",
+    "fact_sha256": "17b2278610680d2f2e12cbe7f8c1642b5451c0457de469c704d9e94ab0744553",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "CM-04",
+    "state": "reviewed",
+    "fact_sha256": "992f82577537e596048a303319bbe7d7a6ef1de1d17e7bc0a0aec69cfae5ad7b",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "CM-05",
+    "state": "reviewed",
+    "fact_sha256": "b7f85f76e994c3ed220f35b36c6454d32bfa8a27a1c6e4b6ad8c6788cfdcfac2",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "CM-01",
+    "state": "reviewed",
+    "fact_sha256": "2c83b504a4d8953d6fa29dc53dd2c9fdce14c84cb385b0c7fd16acacb1fbdd9e",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "CM-02",
+    "state": "reviewed",
+    "fact_sha256": "39d42efbfa96c4e8f131dc75c0d7213e3a8cf47e568c6d8712b8abe26a3a760d",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "CM-03",
+    "state": "reviewed",
+    "fact_sha256": "5decf416e1943125427824100d81cb825afc3f4f2e37b1e759609afc8131c578",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "CM-07",
+    "state": "reviewed",
+    "fact_sha256": "4d8e9168fa1899f0e1de7cb1eb4aee7afeb2ce0b936dbf1c0fdf2eead671522c",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "CM-08",
+    "state": "reviewed",
+    "fact_sha256": "7a57a5994bb35d454cdf0c062010d8296b4d7914e555b87a4757ce6c44793818",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "CM-09",
+    "state": "reviewed",
+    "fact_sha256": "f5e7cc34340dbaba1faa4cd4d3a526b84cba0951bc1013c59bec2da16439e48f",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "CM-10",
+    "state": "reviewed",
+    "fact_sha256": "9ade628b1523fda1948a75a2e0631e993d98dd5b566237138611cca2b85ca0a5",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "CM-11",
+    "state": "reviewed",
+    "fact_sha256": "baff778d393815c21b4c43099276e86a7cee36890d25151d59eb91bbdb5704b3",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OD-03",
+    "state": "limited",
+    "fact_sha256": "954ab3c1133f6f58180f6ee740ddfcc01454bf4ed9e6349674b3ab0e6604d514",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OD-04",
+    "state": "limited",
+    "fact_sha256": "75431dee8aaeb93e4b6a93a0592d5c0fa519fbffaf5c7c408af7f69d2b8cda6a",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OD-05",
+    "state": "limited",
+    "fact_sha256": "202e25e01b551191b4124d3e76b8081839c5ebf8d7b69cc0e3651abf1f1fce66",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OD-06",
+    "state": "limited",
+    "fact_sha256": "8fb9b0dbfdfb0d43f4885d0f058934da42a9cfbc36443dfc2bea8ef4505a41ce",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OD-01",
+    "state": "limited",
+    "fact_sha256": "35680d902fac549527fe147bf4124a5c0b1177e8351822349337dc8a53e223b9",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OD-02",
+    "state": "limited",
+    "fact_sha256": "a1c000f405b8a743a2bb05c7bc4d3edb505729a0e8f2bba6a1ad81356684b02f",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OD-07",
+    "state": "reviewed",
+    "fact_sha256": "74be6cab6eede16259a415bac1f541bac3ae444e3dbfecb93f3b00f549fa8376",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OD-08",
+    "state": "reviewed",
+    "fact_sha256": "5420c4a729bcea5970748b838186b917a6b255b9628fd2a77e50a0ea0ae1869b",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "OD-10",
+    "state": "reviewed",
+    "fact_sha256": "06e4fdf5ed257e080be302e8f8cfa6711e7dfd820e306d68d4504e12e2267527",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "MC-07",
+    "state": "limited",
+    "fact_sha256": "9f89b51a78efab92ae9c991f371e03889b1c656027f8383a564dcb3f9b15d477",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "MC-01",
+    "state": "reviewed",
+    "fact_sha256": "1cb4ea58216837e57169c2a433b69121d92265db29488b83cc71ccdbf01116b0",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "MC-02",
+    "state": "reviewed",
+    "fact_sha256": "09953856e61589d3715221ae1af0e852a483b47d37f2cf970642170d70f869b1",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "MC-03",
+    "state": "reviewed",
+    "fact_sha256": "7fa3be3a95d31600927d9b7867e2236b00b3bc50db167523bbf87f0352b4a00f",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "MC-04",
+    "state": "reviewed",
+    "fact_sha256": "2c06b65a03b8da80c8affd40401d0611ca4345febd30ca8e2b98d44051230158",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "MC-05",
+    "state": "reviewed",
+    "fact_sha256": "5c43cbe4e360f69bf4b12c110f8c7c44308ca3497f1228ef62296728abbc2211",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "MC-06",
+    "state": "reviewed",
+    "fact_sha256": "3d543cf124b56172ffa63da3928abdac511d916c3ed71b0fc53f46a22006dd0a",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "MC-08",
+    "state": "reviewed",
+    "fact_sha256": "a83a211acf13295c68a96c123d541b157022df1710a688b4539e429a3d695e78",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-4dbae45d471b6e2ecad61814",
+    "fact_id": "MC-09",
+    "state": "reviewed",
+    "fact_sha256": "0ac39b88cb9be9f81c53433bc089662f9e57978b7833dfede97124dc00e887e4",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-c8b735da5d1c0c6e686a2651",
+    "fact_id": "F-PS-USER-STORAGE-02",
+    "state": "reviewed",
+    "fact_sha256": "f66735fdb7b818702568d7fbef9f3915cbea16917ed8714d290fc4ab88958720",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-c8b735da5d1c0c6e686a2651",
+    "fact_id": "F-PS-ENERGY-SVC-SUB-01",
+    "state": "limited",
+    "fact_sha256": "8e69205be9c2232117582b737f19668f764e878dd4af889139b948b5396c07bb",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-c8b735da5d1c0c6e686a2651",
+    "fact_id": "F-REV-CLS-02",
+    "state": "reviewed",
+    "fact_sha256": "b66395e2681645358db428630afb7ed2c24de6bd4c5dbc2f856735a16ff04039",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300014.SZ",
+    "reading_work_id": "bp-work-c8b735da5d1c0c6e686a2651",
+    "fact_id": "F-REV-CLS-03",
+    "state": "reviewed",
+    "fact_sha256": "5fd10ae35a1f650e19820b1580e9089d9c8bfdd470dac545901c575017e2639b",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "bs-001",
+    "state": "reviewed",
+    "fact_sha256": "ca302059b898e672eac75fbc2e60a8021d7151922788f3f3ab5f58e44a2f0742",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "bs-002",
+    "state": "reviewed",
+    "fact_sha256": "bd21f530b118ff492ef1fc8f4a5151a29da3923708be9138521499144983840f",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "bs-003",
+    "state": "limited",
+    "fact_sha256": "39164e5b46cf716f5579591daafe04079858a1990dc35c3322740594096975b5",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "bs-004",
+    "state": "reviewed",
+    "fact_sha256": "28fd0f03561889af95885a8219388d5400a184e6b911aba729546dda9b6232d0",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "ps-002",
+    "state": "reviewed",
+    "fact_sha256": "e9b7eaf5293ad3dcd9d99bb627355470c2d4c0a5131288e8def229588899e183",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "ps-003",
+    "state": "reviewed",
+    "fact_sha256": "668e9af37ae81efc095e090d8686fc045fdd5223d37de7fadf6f1ad17ca91250",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "ps-004",
+    "state": "reviewed",
+    "fact_sha256": "fffa5de554b5409a80d6a3fab87e49ec0a70c6869668c41209e239a48aa7c4ba",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "ps-005",
+    "state": "limited",
+    "fact_sha256": "9ba0fbede7d00de022e55a676bdde6003baadca1f95cca9c3dd2e9f88a9a0d39",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "rm-001",
+    "state": "reviewed",
+    "fact_sha256": "25a298c1381558e01b5e05940f2be24d3d5b29c4530a251b65851aecd0386259",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "rm-002",
+    "state": "reviewed",
+    "fact_sha256": "1aa320a42906f980091840cb3e9b2237979ea7c0c513beef1d01149633ae50f6",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "rm-003",
+    "state": "reviewed",
+    "fact_sha256": "732b9e2d61953651a35920a2f6d2e355935e26f4ad25765cd9c963a5f243ab24",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "rm-004",
+    "state": "reviewed",
+    "fact_sha256": "ba7053716382fc031aae9a8e1763cb319df7528eb1fbaa83ae81e17fd6747b32",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "review-add:review-009",
+    "state": "reviewed",
+    "fact_sha256": "c763b70d760ce1e15e0a619ec95c6602feb7d9f6919d879b835cfcae489a6607",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "sm-f001",
+    "state": "reviewed",
+    "fact_sha256": "75ac809e9b1d4ebc7d0b6d24e63932168a220f062a266671c68e9a2063a0e0db",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "sm-f002",
+    "state": "limited",
+    "fact_sha256": "aef4df5fb037bfd5bfd35ce65c0e5b54d4938f1132f62cb70b708789d31c4597",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "sm-f003",
+    "state": "limited",
+    "fact_sha256": "a757efad59c3c9fc23eb0812fc77137b3dcd3a52892edcc5a2852bfd6ff6d199",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "sm-f004",
+    "state": "limited",
+    "fact_sha256": "8b557ef9556a72cc73647b13600e39e6a235c830d39c2e66061a404cab69d99c",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "sm-001",
+    "state": "reviewed",
+    "fact_sha256": "1893ed6532abb651ff9afcdb4590d1777cac5fb23509a499a7a3ebf936d3328b",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "oi-f001",
+    "state": "reviewed",
+    "fact_sha256": "2b8be59163b4326278a3362fa40a5996ad64d7b449f252f97eb915b286aecb71",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "oi-002",
+    "state": "reviewed",
+    "fact_sha256": "06a6c22300d75942ca923ad66a7b4f7aa059d1a4b6791a51a8436f02d5b27b0d",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "oi-003",
+    "state": "reviewed",
+    "fact_sha256": "7a771f224ea4a421409f27afdb56f6bb4ecaf4e7365a5bde66d55853c7487219",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "oi-004",
+    "state": "reviewed",
+    "fact_sha256": "040b8f7a06e648ec0292ffe9abf302605efb1a50c1712410d1b9e37db903c6e8",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "ccm-f001",
+    "state": "reviewed",
+    "fact_sha256": "b316f0eb6902c6b2c9f6ee110be7f3bc8193231cd398f9c3e98434117e687557",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "ccm-f002",
+    "state": "reviewed",
+    "fact_sha256": "966fe188309b7f2aa929209d77beba7bf224d0a3cbdf460d01885f1997a72c6a",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "ccm-f003",
+    "state": "limited",
+    "fact_sha256": "42ebc1d166c9a5462ea3474933b88a54876df686aa62b2a47878f2ee101d21ba",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "od-f002",
+    "state": "limited",
+    "fact_sha256": "ec19356bcd0cc7853dde9ee4f18560efdc834ce274ae223d9fe7ee87f252d50e",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "od-f003",
+    "state": "limited",
+    "fact_sha256": "3a2e98ea0fa41f8ae881db442b7587964560201b8bee79bf616051f6b2b5c46a",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "od-001",
+    "state": "reviewed",
+    "fact_sha256": "914302e67a31c727788a976da6ce88853c89ff625d78de0dcc78145681764b69",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "mc-001",
+    "state": "reviewed",
+    "fact_sha256": "f220f3e91183f2370bacc8de499df63ce7991812a0cf61b67ca33e7a1341589c",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "mc-002",
+    "state": "reviewed",
+    "fact_sha256": "ac061d5078d6e288804d5f5ad74fcbd1cc1ba1386f83b277af2b5fee041ec9b6",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "mc-003",
+    "state": "reviewed",
+    "fact_sha256": "d3860741d522c7e7d26f8354e109a9ecf776e38e3afc80f202457667ce9402c5",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "mc-004",
+    "state": "reviewed",
+    "fact_sha256": "da50251d5873332cb43500ed60dd567106a02d824c63e9c87a211bc2bdd7f781",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "002555.SZ",
+    "reading_work_id": "bp-work-40b36131d49ea6967d8b0aa8",
+    "fact_id": "mc-005",
+    "state": "reviewed",
+    "fact_sha256": "e606839c0ef6a2520496997ddab20e3775e7f8bc2c8715a07799a33e06b7af81",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "bs-n-001",
+    "state": "limited",
+    "fact_sha256": "942acc894955312ac0bcb2118f1942cd93e78ccb9df7af34becc21cbe5a13fde",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "bs-n-002",
+    "state": "reviewed",
+    "fact_sha256": "525f06c69e1e6067762145f6fb92de90730872a7384f565e8cc50b239c62eb8c",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "bs-n-003",
+    "state": "reviewed",
+    "fact_sha256": "b81ebaf42c52581d04be9f6cc3e721caef4a743bea78bb8811f2ff0137c9927a",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "bs-n-004",
+    "state": "reviewed",
+    "fact_sha256": "35812d8e630e46fc86ebf78fdbe51786434220957bd08e1691dec2a7f59a7380",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "ps-n-001",
+    "state": "reviewed",
+    "fact_sha256": "b1ed858776043d06184a0eee03b7ca413a7832f96c18e12b3c680bc4784f8377",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "ps-n-003",
+    "state": "reviewed",
+    "fact_sha256": "7d680173d14099acbd2ae96808a8be936b5f95e5b6d935a2f048b0a8167b41d5",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "ps-n-004",
+    "state": "reviewed",
+    "fact_sha256": "a3a56fb988f17bfad5f56d7d0b1466a6cb6f4122626ba84b504ac8845c1bba6b",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "rm-f-001",
+    "state": "limited",
+    "fact_sha256": "53b83174e82588236c888178c025280f6f35a11bd5bf14cb8a44a0524d226ce8",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "rm-f-002",
+    "state": "limited",
+    "fact_sha256": "44a8108018c212d4302bb653c3f4933db3be85113a4c596994f41d0f86d90556",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "rm-n-001",
+    "state": "reviewed",
+    "fact_sha256": "003a1ed826f0cee0525fdae784e049f0d13ae9f2b504f813018595d2093070fe",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "review-add:F05",
+    "state": "limited",
+    "fact_sha256": "08ce328d496bec7290f9d97ce4de9cf4e51b8e06ce2fefcc41f767cfbad0b5b0",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "oi-f-001",
+    "state": "limited",
+    "fact_sha256": "bf5ffa20d766a4bc0f6e80f81fc3c6bb34fdef45102c9fd71869fc317b976d5c",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "oi-n-001",
+    "state": "limited",
+    "fact_sha256": "bd0e725cb7d40d8aaf4b6a45f8389a50d13abe4f3835e819a400b988b2c599c5",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "oi-n-002",
+    "state": "reviewed",
+    "fact_sha256": "84242929badf2b2ca175fd7a641f18a7a7c47a8e1dc36bfbf4a2be03f38bb265",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "oi-n-003",
+    "state": "reviewed",
+    "fact_sha256": "da3aa326c8ab0663ad7452a403e9fa857f637a999002a44a16bdd3ffd44bbae7",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "cm-f-001",
+    "state": "limited",
+    "fact_sha256": "082e7699936395e2205cb19e1186c6831b99c3c638e1cee38205d22380af5179",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "cm-n-002",
+    "state": "reviewed",
+    "fact_sha256": "4037a6611773d877f54b9af31988d282f8e57da5ee782232c64430053191280c",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "od-f-001",
+    "state": "limited",
+    "fact_sha256": "a324c43ccffcd6f631038706ab4e924b0ad92cec54b6bf38958bae5116e5f6ab",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "od-f-002",
+    "state": "limited",
+    "fact_sha256": "c11bbb08a0e7d084362a23fdccd609a6826c3f6e31194bc5ce744093266eafc1",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "od-n-002",
+    "state": "reviewed",
+    "fact_sha256": "ff609d6211dfa6bd9ccbf1c3a5265d34b56c0cd9a4899b6c643ad2b747d9c461",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "od-n-003",
+    "state": "reviewed",
+    "fact_sha256": "bbab65350f3ae9e47ebb3fb745e30991d9874fa1a62890b88ba212feaa9cbc53",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "mc-n-001",
+    "state": "reviewed",
+    "fact_sha256": "568b3b97baad5f681945a38800fd9c8d78165e08473d66fd7672ca538d993ca2",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-81e4f0a5d7b54d9cbec0b3e2",
+    "fact_id": "mc-n-002",
+    "state": "reviewed",
+    "fact_sha256": "67dbb8ee07e315ad552e53b3c93dcf767cd834ba2b098d31ebc7564c1d3f532d",
+    "source_support": "supported_under_current_limits"
+  },
+  {
+    "instrument_id": "300207.SZ",
+    "reading_work_id": "bp-work-0714c01238d410cb0c2236ed",
+    "fact_id": "F-REV-OTHER-002",
+    "state": "reviewed",
+    "fact_sha256": "ba2419f54be81cb923b89a51c3d0444bc64ba8c486069e45dea1eee7db08e9fb",
+    "source_support": "supported_under_current_limits"
+  }
+]

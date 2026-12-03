@@ -1,0 +1,262 @@
+{
+  "schema_version": "company_profile_fixed20_execution_freeze.v1",
+  "private_snapshot_head": "dc05213b",
+  "policy_sha256": "44c274a56cf100c345a63ba701d098ca4b6e6a26d41e62a18696527ac5c30b12",
+  "seal_sha256": "7571dce9dd49120a7f72838bad2dc2bdaca9dc09dd8dca46055d10bc91b3583a",
+  "reference_manifest_sha256": "790c5eb0a5d86c68a932c0fa56e0fa7de9a72cab3d454684d3ad51c7172a0808",
+  "pools": {
+    "shared_semantic": {
+      "enabled": true,
+      "total_concurrency": 60,
+      "queue_size": 500,
+      "strategy": "weighted_fair",
+      "borrow_idle_capacity": true,
+      "members": [
+        {
+          "source_label": "scorpio:deepseek-flash",
+          "weight": 6,
+          "profiles": {
+            "semantic_extraction": "semantic_extraction__scorpio_deepseek",
+            "corporate_action_title_classification": "corporate_action_title_classification__scorpio_deepseek"
+          }
+        },
+        {
+          "source_label": "zai:glm-5.3-flash",
+          "weight": 1,
+          "profiles": {
+            "semantic_extraction": "semantic_extraction__zai",
+            "corporate_action_title_classification": "corporate_action_title_classification__zai"
+          }
+        },
+        {
+          "source_label": "deepseek:deepseek-flash",
+          "weight": 1,
+          "fallback_only": true,
+          "profiles": {
+            "semantic_extraction": "semantic_extraction__deepseek",
+            "corporate_action_title_classification": "corporate_action_title_classification__deepseek"
+          }
+        }
+      ],
+      "failover": {
+        "enabled": true,
+        "max_hops": 2,
+        "failure_threshold": 3,
+        "open_seconds": 60,
+        "half_open_max_probes": 1,
+        "min_attempt_seconds": 15,
+        "allow_auth_failover": false,
+        "on": [
+          "rate_limit_error",
+          "transient_transport_error",
+          "provider_error",
+          "response_parse_error",
+          "response_truncated",
+          "schema_validation_error"
+        ]
+      }
+    },
+    "workpaper_review": {
+      "enabled": true,
+      "total_concurrency": 20,
+      "queue_size": 300,
+      "strategy": "weighted_fair",
+      "borrow_idle_capacity": true,
+      "members": [
+        {
+          "source_label": "scorpio:grok-4.7",
+          "weight": 5,
+          "profiles": {
+            "workpaper_review": "workpaper_review__scorpio_grok",
+            "corporate_action_semantic_verification": "corporate_action_semantic_verification__scorpio_grok"
+          }
+        },
+        {
+          "source_label": "scorpio:chatgpt-sol",
+          "weight": 5,
+          "profiles": {
+            "workpaper_review": "workpaper_review__scorpio_chatgpt_sol",
+            "corporate_action_semantic_verification": "corporate_action_semantic_verification__scorpio_chatgpt_sol"
+          }
+        },
+        {
+          "source_label": "scorpio:deepseek-flash",
+          "weight": 2,
+          "fallback_only": true,
+          "profiles": {
+            "workpaper_review": "workpaper_review__scorpio_deepseek",
+            "corporate_action_semantic_verification": "corporate_action_semantic_verification__scorpio_deepseek"
+          }
+        },
+        {
+          "source_label": "deepseek:deepseek-flash",
+          "weight": 1,
+          "fallback_only": true,
+          "profiles": {
+            "workpaper_review": "workpaper_review__deepseek",
+            "corporate_action_semantic_verification": "corporate_action_semantic_verification__deepseek"
+          }
+        }
+      ],
+      "failover": {
+        "enabled": true,
+        "max_hops": 2,
+        "failure_threshold": 3,
+        "open_seconds": 60,
+        "half_open_max_probes": 1,
+        "min_attempt_seconds": 15,
+        "allow_auth_failover": false,
+        "on": [
+          "rate_limit_error",
+          "transient_transport_error",
+          "provider_error",
+          "response_parse_error",
+          "response_truncated",
+          "schema_validation_error"
+        ]
+      }
+    }
+  },
+  "routes": {
+    "semantic_extraction": {
+      "pool": "shared_semantic",
+      "required_structured_output_modes": [
+        "json_object"
+      ],
+      "revision": "v4-dual-pool-quality-first"
+    },
+    "corporate_action_title_classification": {
+      "pool": "shared_semantic",
+      "required_structured_output_modes": [
+        "json_object"
+      ],
+      "revision": "v4-dual-pool-quality-first"
+    },
+    "workpaper_review": {
+      "pool": "workpaper_review",
+      "required_structured_output_modes": [
+        "json_object"
+      ],
+      "revision": "v5-review-timeout-and-failover"
+    },
+    "corporate_action_semantic_verification": {
+      "pool": "workpaper_review",
+      "required_structured_output_modes": [
+        "json_object"
+      ],
+      "revision": "v5-review-timeout-and-failover"
+    }
+  },
+  "profiles": {
+    "semantic_extraction__scorpio_grok": {
+      "provider": "openai_compatible",
+      "provider_resource": "scorpio:grok",
+      "model": "grok-4.7",
+      "timeout_seconds": 1800,
+      "queue_timeout_seconds": 1200,
+      "attempt_timeout_seconds": 540,
+      "max_retries": 1,
+      "reasoning_effort": "high"
+    },
+    "semantic_extraction__scorpio_chatgpt_sol": {
+      "provider": "openai_compatible",
+      "provider_resource": "scorpio:chatgpt",
+      "model": "gpt-6.2-sol",
+      "timeout_seconds": 1500,
+      "queue_timeout_seconds": 900,
+      "attempt_timeout_seconds": 420,
+      "max_retries": 1,
+      "reasoning_effort": "xhigh"
+    },
+    "semantic_extraction__scorpio_deepseek": {
+      "provider": "openai_compatible",
+      "provider_resource": "scorpio:deepseek",
+      "model": "deepseek-v4-flash",
+      "timeout_seconds": 1500,
+      "queue_timeout_seconds": 900,
+      "attempt_timeout_seconds": 420,
+      "max_retries": 2,
+      "min_output_tokens": 32768,
+      "reasoning_effort": "high"
+    },
+    "semantic_extraction__scorpio_gemini": {
+      "provider": "openai_compatible",
+      "provider_resource": "scorpio:gemini",
+      "model": "gemini-3.8-flash-high",
+      "timeout_seconds": 1500,
+      "queue_timeout_seconds": 900,
+      "attempt_timeout_seconds": 420,
+      "max_retries": 1,
+      "reasoning_effort": "high"
+    },
+    "semantic_extraction__zai": {
+      "provider": "openai_compatible",
+      "provider_resource": "zai",
+      "model": "glm-5.3-flash",
+      "timeout_seconds": 2700,
+      "queue_timeout_seconds": 1200,
+      "attempt_timeout_seconds": 900,
+      "max_retries": 1,
+      "reasoning_effort": "high"
+    },
+    "semantic_extraction__deepseek": {
+      "provider": "openai_compatible",
+      "provider_resource": "deepseek",
+      "model": "deepseek-flash",
+      "timeout_seconds": 1500,
+      "queue_timeout_seconds": 900,
+      "attempt_timeout_seconds": 360,
+      "max_retries": 1,
+      "reasoning_effort": "high"
+    },
+    "workpaper_review__scorpio_grok": {
+      "provider": "openai_compatible",
+      "provider_resource": "scorpio:grok",
+      "model": "grok-4.7",
+      "timeout_seconds": 2700,
+      "queue_timeout_seconds": 1200,
+      "attempt_timeout_seconds": 900,
+      "max_retries": 0,
+      "reasoning_effort": "high"
+    },
+    "workpaper_review__scorpio_chatgpt_sol": {
+      "provider": "openai_compatible",
+      "provider_resource": "scorpio:chatgpt",
+      "model": "gpt-6.2-sol",
+      "timeout_seconds": 2700,
+      "queue_timeout_seconds": 1200,
+      "attempt_timeout_seconds": 900,
+      "max_retries": 0,
+      "reasoning_effort": "xhigh"
+    },
+    "workpaper_review__deepseek": {
+      "provider": "openai_compatible",
+      "provider_resource": "deepseek",
+      "model": "deepseek-flash",
+      "timeout_seconds": 2700,
+      "queue_timeout_seconds": 1200,
+      "attempt_timeout_seconds": 600,
+      "max_retries": 1,
+      "reasoning_effort": "high"
+    },
+    "workpaper_review__scorpio_deepseek": {
+      "provider": "openai_compatible",
+      "provider_resource": "scorpio:deepseek",
+      "model": "deepseek-v4-flash",
+      "timeout_seconds": 2700,
+      "queue_timeout_seconds": 1200,
+      "attempt_timeout_seconds": 600,
+      "max_retries": 1,
+      "min_output_tokens": 32768,
+      "reasoning_effort": "high"
+    }
+  },
+  "pre_send_install_rejection": "unused dry policy differed from final pool snapshot; retained and rebound before any send",
+  "tool_approval": "first automatic reviewer timed out with no process; single permitted retry launched in approved network environment",
+  "exclusions": [
+    "no secrets or .env copied",
+    "no A references or old answers in model inputs",
+    "source caches remain canonical assets",
+    "no production or existing API mutation"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "000626.SZ",
+  "name": "远大控股",
+  "group": "multiple_businesses",
+  "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/87/87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/主要业务和营业收入构成",
+      "pages": [
+        11,
+        12,
+        13,
+        30
+      ]
+    }
+  ],
+  "C1": "覆盖作物科学、大宗商品贸易及特种油脂的贸产一体化企业，贸易为当前绝大部分收入来源，作物科学为战略转型方向。",
+  "C2": "能源化工/金属/农产品等购销和终端消费品外贸，配套物流价格管理；春雷霉素、中生菌素等生物农药原药制剂；食用特种油脂服务烘焙乳品餐饮等。",
+  "C3": "大宗商品购销/分销取得商品销售收入，并有小额物流代理服务；生物农药与食用特种油脂以研发生产销售产品取得收入。不能仅写供应链平台收费，也不能把贸易商品都说成自产。",
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw": "75,049,626,720.01",
+      "unit": "元",
+      "page": 30
+    },
+    {
+      "name": "商品贸易/作物科学/特种油脂/物流代理收入及占比",
+      "raw": "74,428,747,817.22/99.17%；323,454,033.79/0.43%；234,367,251.06/0.31%；55,336,087.23/0.07%",
+      "unit": "元/%",
+      "page": 30
+    }
+  ],
+  "risk_checks": [
+    "远大种业甘肃成立于2026年2月，是期后事项，不当2025既有成熟收入板块。",
+    "作物科学战略重要不等于当期最大收入业务。",
+    "收入分行业与分产品不能叠加；期现套保对冲不自动全解释成纯投机盈利。"
+  ]
+}

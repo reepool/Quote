@@ -1,0 +1,20 @@
+{
+  "passed": 2,
+  "network_calls": 0,
+  "real_model_calls": 0,
+  "fixed_tmp_environment": true,
+  "cases": [
+    {
+      "case": "stage-bound v24; old/new JSON boundary; preserve valid siblings and null",
+      "gateway_json_object": false,
+      "physical": 2,
+      "passed": true
+    },
+    {
+      "case": "stage-bound v24; old/new JSON boundary; preserve valid siblings and null",
+      "gateway_json_object": true,
+      "physical": 2,
+      "passed": true
+    }
+  ]
+}

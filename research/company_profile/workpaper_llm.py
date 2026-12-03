@@ -146,6 +146,8 @@ required business fields, extra model stages or reading requests are needed.
 """
 WORKPAPER_READING_STRATEGY = "chapter_workpaper_v1"
 AUTO_FORMAT_RECOVERY = "local_shape_before_retry.v3"
+GATEWAY_JSON_CONTRACT_FLAG = "workpaper_gateway_json_contract"
+GATEWAY_JSON_OBJECT_CONTRACT = "json_object_local_shape.v1"
 ENRICHMENT_UNREAD_RECOVERY = "empty_non_target_unread_status.v1"
 METRIC_FORMAT_INSTRUCTIONS = """Preserve source-native directional percentage wording
 in raw_value, with unchanged source_unit, unit, qualifier, subject and evidence.
@@ -160,6 +162,7 @@ def workpaper_processing_identity(
     defer_review: bool = False,
     subject_scope_limits: bool = False,
     business_role_review_policy: str | None = None,
+    gateway_json_object: bool = True,
 ) -> dict[str, Any]:
     if business_role_review_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY):
         raise ValueError("unknown workpaper business role review policy")
@@ -191,6 +194,8 @@ def workpaper_processing_identity(
     }
     if business_role_review_policy is not None:
         identity[BUSINESS_ROLE_REVIEW_FLAG] = business_role_review_policy
+    if gateway_json_object:
+        identity[GATEWAY_JSON_CONTRACT_FLAG] = GATEWAY_JSON_OBJECT_CONTRACT
     if review:
         from .workpaper_review import REVIEW_POLICY, METRIC_LIMIT_POLICY, SUBJECT_REVIEW_POLICY, SUBJECT_LIMIT_POLICY, SUBJECT_LIMIT_FLAG
 
@@ -543,6 +548,9 @@ def run_workpaper(
         raise ValueError("unknown extraction continuation mode")
     local_only = mode in {"local_format_only", "local_enrichment_schema_only", "local_complete_response"}
     automatic_format = processing_identity.get("workpaper_format_recovery") == AUTO_FORMAT_RECOVERY
+    gateway_json_contract = processing_identity.get(GATEWAY_JSON_CONTRACT_FLAG)
+    if gateway_json_contract not in (None, GATEWAY_JSON_OBJECT_CONTRACT):
+        raise ValueError("unknown workpaper gateway JSON contract")
     if local_only and processing_identity.get("workpaper_review_policy"):
         raise ValueError("local-only format consumption cannot send model review requests")
     if not local_only and real == bool(getattr(provider, "offline_only", False)):
@@ -746,6 +754,7 @@ def run_workpaper(
                 max_output_tokens=int(processing_identity.get("workpaper_max_output_tokens", 12_000)),
                 timeout_seconds=timeout,
                 **({"local_format_recovery": True} if automatic_format else {}),
+                **({"gateway_json_contract": gateway_json_contract} if gateway_json_contract else {}),
             )
             if metric_format_policy or role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY:
                 # The existing provider's legacy normalizer can already have

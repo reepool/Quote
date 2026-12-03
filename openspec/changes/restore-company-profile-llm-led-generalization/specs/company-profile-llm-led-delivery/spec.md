@@ -2,6 +2,24 @@ Current policy: product v9 (2026-11-11), acceptance section 7.109 and company-pr
 
 ## ADDED Requirements
 
+### Requirement: New extraction identities retain gateway JSON recovery and local metric tolerance
+New workpaper extraction processing identities MUST declare `workpaper_gateway_json_contract=json_object_local_shape.v1` and request only a JSON object at the existing gateway boundary. The original gateway MUST own admitted parse/truncation recovery and charge it to the same company budget. Business fields and individual metrics MUST continue through the existing local standardization and source review; the gateway object check MUST NOT impose the full strict business schema before a safely limited metric can be retained. Legacy identities without this field MUST preserve their text/local-shape behavior. Truncated strings, values or missing business content MUST NOT be invented or completed locally, and offline replays MUST NOT alter original model failures or acceptance scores.
+
+#### Scenario: A nonempty extraction stream ends at its output limit
+- **WHEN** a new extraction identity receives incomplete JSON with `finish_reason=length`
+- **THEN** the original gateway classifies truncation and uses only its existing admitted recovery with the clean original payload
+- **AND** all physical attempts remain in the same ledger and stop at the original company/recovery limits
+
+#### Scenario: A complete object contains one unsafe metric format
+- **WHEN** a new extraction identity returns valid object JSON with supported narrative and one metric that cannot be safely standardized
+- **THEN** local standardization retains the narrative and valid sibling metrics, with the affected raw value and explicit uncertainty/null as already specified
+- **AND** a syntactically valid object alone never approves invalid business content, sources or numerical claims
+
+#### Scenario: An old saved reading uses the text response policy
+- **WHEN** an existing processing identity has no gateway JSON contract field
+- **THEN** its original identity/hash and text/local-shape consumption path remain unchanged
+- **AND** a new contract identity is distinct and cannot rewrite an old failed run
+
 ### Requirement: Ordinary HTTP tasks can explicitly run one complete company reading
 An explicitly permitted v2 HTTP run MUST delegate one stock to the original complete task owner, enabling its bounded source-gap follow-up under the same company budget. It MUST NOT require an existing profile or enter saved-review/enrichment validation. Fixed batches MAY submit one independent existing queue command per stock; failure and idempotency remain per command. Existing actions, default policy hashes, writer serialization and read-only status behavior MUST remain unchanged. Task results MUST attribute the first reading and nested review/enrichment IDs actually produced by that command.
 

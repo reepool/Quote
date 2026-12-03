@@ -1,0 +1,65 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "002555.SZ",
+  "name": "三七互娱",
+  "group": "services",
+  "document_version": "4a9903f261df820edca25d92793fd936465c15db3be494031903586b7b251626",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/4a/4a9903f261df820edca25d92793fd936465c15db3be494031903586b7b251626.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/主要业务及营业收入构成",
+      "pages": [
+        12,
+        19
+      ]
+    },
+    {
+      "section": "财务报告/收入/游戏运营具体方法",
+      "pages": [
+        121,
+        122
+      ]
+    }
+  ],
+  "C1": "面向全球从事网络游戏研发和发行/运营的企业，研发和发行角色均应说明。",
+  "C2": "主营移动游戏并有网页游戏，面向国内外游戏用户，包含自研/代理产品、SLG/MMORPG/模拟经营等类型；不要求列齐全部游戏或奖项。",
+  "C3": "自主运营中负责游戏运营推广维护及充值收款，主要责任人按玩家充值且已消费的虚拟道具金额确认游戏收入；第三方联运按协议结算分成取得收入。说明玩家付费与运营/联运分成的实际对价，不把玩家流水或全部充值余额直接当公司当期收入。",
+  "important_numbers": [
+    {
+      "name": "营业收入合计",
+      "raw": "15,965,709,257.73",
+      "unit": "元",
+      "page": 19
+    },
+    {
+      "name": "移动/网页游戏收入及占比",
+      "raw": "15,529,082,120.37/97.27%；324,604,647.16/2.03%",
+      "unit": "元/%",
+      "page": 19
+    },
+    {
+      "name": "自营/联运及其他收入占比",
+      "raw": "90.20%/9.80%",
+      "unit": "%",
+      "page": 19
+    }
+  ],
+  "risk_checks": [
+    "全球发行移动游戏最高月流水约22亿元不是年度营业收入。",
+    "自营可为取得代理权后的运营，并非全部自研。",
+    "游戏充值未消费部分不能一概写成已确认收入；投资AI等科技领域不等于2025主营已经转为AI服务。"
+  ]
+}

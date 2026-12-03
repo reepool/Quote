@@ -1,0 +1,139 @@
+{
+  "schema_version": "company_profile_all20_independent_reference_freeze.v1",
+  "card": "6.GS",
+  "frozen_at": "2026-12-03T14:46:52.905490+00:00",
+  "cohort_id": "source-follow-up-fixed20-20261203",
+  "source_plan_sha256": "6bcf61f58be8dc486ad8bcc150e1e37c03e08fea84a3fec16ede750457eb998d",
+  "completed": 20,
+  "pending": 0,
+  "core_objects": 60,
+  "sampling_seed": "company-profile-source-follow-up-fixed20-20261203",
+  "references": [
+    {
+      "instrument_id": "300014.SZ",
+      "document_version": "3bee0ca9a6232c60c53f195d078446a45fd4941bd997258b474cebe835eea3b8",
+      "reference_path": "references/300014.SZ.json",
+      "reference_sha256": "ad291bb4abb65de115245657552e99a51d84dcc8b81c525567dc4b31d04bb7a5"
+    },
+    {
+      "instrument_id": "002555.SZ",
+      "document_version": "4a9903f261df820edca25d92793fd936465c15db3be494031903586b7b251626",
+      "reference_path": "references/002555.SZ.json",
+      "reference_sha256": "bf15427a7c4070c1fb20789587868137994700e207d4c704d49f973fb5aafcdf"
+    },
+    {
+      "instrument_id": "601169.SH",
+      "document_version": "e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae",
+      "reference_path": "references/601169.SH.json",
+      "reference_sha256": "96140f210dad76dde042c705b457ad9f1e1fe8a5aa2f374560b3a2a530da2410"
+    },
+    {
+      "instrument_id": "600755.SH",
+      "document_version": "a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc",
+      "reference_path": "references/600755.SH.json",
+      "reference_sha256": "edbeae957e938c5e2da83931a169b0156238505b53a1d045c7f53e9a078747a7"
+    },
+    {
+      "instrument_id": "300207.SZ",
+      "document_version": "1bf90eb16fc3b0ba81928df909c06ae13d97d27da23216f37f4a7fc1198bec04",
+      "reference_path": "references/300207.SZ.json",
+      "reference_sha256": "c2e9fd3e3d0b192c2f9278e3563e668a0d423d7bdf6cc02cc0a87b8bf703f8fb"
+    },
+    {
+      "instrument_id": "601633.SH",
+      "document_version": "5f1ef188878af8d585bd6fb8151146a720fe1a943f04d2090a29905c15457cdb",
+      "reference_path": "references/601633.SH.json",
+      "reference_sha256": "279fcc6063f2f1666982043fed6445d4412043db1fa5873f4ba1c04051fef78e"
+    },
+    {
+      "instrument_id": "603899.SH",
+      "document_version": "2ac6b67f156167c5d791d8b2ea5890ad0bbdad6382954c0644b63360b9c7010a",
+      "reference_path": "references/603899.SH.json",
+      "reference_sha256": "cf5ad9a5d12fb28d735c75eeec763ee60795e6118f8ed9efc9d7bac8fc6a6732"
+    },
+    {
+      "instrument_id": "920009.BJ",
+      "document_version": "6b18df9c40d961c9839bf9bc259b1209a2cad98a88a0f15a4346504898539e3a",
+      "reference_path": "references/920009.BJ.json",
+      "reference_sha256": "360208538078202ae1863d162c46151ab430ce8d0de38a864c475f6237687fbe"
+    },
+    {
+      "instrument_id": "920015.BJ",
+      "document_version": "4d2c1612f6f62a9024b8947d7a01b70c40f8f347c2975fa1a05b908d0770695a",
+      "reference_path": "references/920015.BJ.json",
+      "reference_sha256": "4d13fe80a65bac9f38e46097cec243d381662e5077ddbceb5ccb34054d925efb"
+    },
+    {
+      "instrument_id": "000582.SZ",
+      "document_version": "1866919a47ea00f29cada8a7039e82ba4817051f15964c2396a5f4f3faf695ce",
+      "reference_path": "references/000582.SZ.json",
+      "reference_sha256": "651014a6400cf78546c9e9a40560d040da38d4c0a5adf5f3fc2a3890049a91b6"
+    },
+    {
+      "instrument_id": "600131.SH",
+      "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+      "reference_path": "references/600131.SH.json",
+      "reference_sha256": "547852434d57b6a913e64388dba11ca14b16ed000be643d0863cf525ec93beb3"
+    },
+    {
+      "instrument_id": "600125.SH",
+      "document_version": "272b4c819250aa6ffecfe0049ef01d955fef064c18b83d2eb6e62dd0fd0f13b0",
+      "reference_path": "references/600125.SH.json",
+      "reference_sha256": "9f0d9dc7e52ca679ee97478333b50312ed586118efe437e199f05de958c3edca"
+    },
+    {
+      "instrument_id": "603882.SH",
+      "document_version": "80b6e6d4b83b317fee6589c68457e7aedf0db2bdce0c192216e2640d1376350d",
+      "reference_path": "references/603882.SH.json",
+      "reference_sha256": "498bb8500e2b40a35c749beb70d00131155a1f45935f23fe47871957006faafe"
+    },
+    {
+      "instrument_id": "300413.SZ",
+      "document_version": "cd0b370a2e8bd3396df09cdac1545f2e8fa3d842e5090f9e89afb5c1fd1ffdcc",
+      "reference_path": "references/300413.SZ.json",
+      "reference_sha256": "964e37b294112db740310c699417d52bd84f70c869e67e32bff6b618e28c5665"
+    },
+    {
+      "instrument_id": "002936.SZ",
+      "document_version": "97f6ae4dea8afd9dd6b1f76ee6e6dd01b613542fec26db09befac89167bf7833",
+      "reference_path": "references/002936.SZ.json",
+      "reference_sha256": "1b071c40d9d901e5977a1c2988f5055fb9d1cc233f40f5e6ced7791918236ace"
+    },
+    {
+      "instrument_id": "600109.SH",
+      "document_version": "140b5907032dfef9bde799b3d7668d329708d06806ef2eb8423954a5ef29c70d",
+      "reference_path": "references/600109.SH.json",
+      "reference_sha256": "ee7cff473f16ce1174502885342b7e66d5a83e8f83d385bab624f01366a3c338"
+    },
+    {
+      "instrument_id": "601555.SH",
+      "document_version": "1acbe54e5c65fee0dfe5f8c7e5befb78dcca87eca714f2a7b91769f1e915eb1b",
+      "reference_path": "references/601555.SH.json",
+      "reference_sha256": "60dd39858ea0cfdae8cc7503269af783cf11358c520341ac871081674f855c05"
+    },
+    {
+      "instrument_id": "600548.SH",
+      "document_version": "ec3c4a8c8754e9983e7fd0fbe177c9041488c42e1b8a9b4022bf8593b94e3b57",
+      "reference_path": "references/600548.SH.json",
+      "reference_sha256": "298292a63af08aa1973154102643aa1ab20176a010a6e19bfed87a416867b1e8"
+    },
+    {
+      "instrument_id": "001979.SZ",
+      "document_version": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "reference_path": "references/001979.SZ.json",
+      "reference_sha256": "4bc18140cf92efecb9eddc266936147164f22f1521e00279d55e75e394e5707f"
+    },
+    {
+      "instrument_id": "000626.SZ",
+      "document_version": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "reference_path": "references/000626.SZ.json",
+      "reference_sha256": "c3198982fc1060d1f539f8f436aa12751d0bfe5a76cd9fd4d0e7e4ee9f427efc"
+    }
+  ],
+  "boundaries": [
+    "A references never supplied to business models",
+    "No new insurance validation claimed",
+    "Historical failures unchanged",
+    "Native source caches retained and reused"
+  ]
+}

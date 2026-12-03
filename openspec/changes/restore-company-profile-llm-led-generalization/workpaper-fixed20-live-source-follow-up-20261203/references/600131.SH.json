@@ -1,0 +1,65 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "600131.SH",
+  "name": "国网信通",
+  "group": "services",
+  "document_version": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/9a/9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/业务、产品服务及主营业务分析",
+      "pages": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        24,
+        25
+      ]
+    },
+    {
+      "section": "财务报告/35收入具体方法",
+      "pages": [
+        136
+      ]
+    }
+  ],
+  "C1": "面向能源电力等行业的数字化、智能化产品及技术服务企业，2025新增大数据板块后形成六类业务，不是因国家电网背景就经营电力零售或发电。",
+  "C2": "数字化基础设施、大数据、前沿技术创新（人工智能）、电力数字化应用、企业数字化应用、能源创新服务六类，包含通信/信息硬件及基础设施、数据平台及治理、AI/自主可控技术、电力生产营销交易及企业管理软件、双碳/水电/储能虚拟电厂等数字技术服务。概括主要角色即可，不强求全部系统品牌。",
+  "C3": "向电力能源等客户销售设备及系统类产品，并提供系统集成、软件开发、技术运维及创新服务取得商品和服务对价；平台支撑的电力交易或供电用户规模不能等同自身卖电收入或直接客户数量。",
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw": "10,627,820,486.01",
+      "unit": "人民币元",
+      "page": 24
+    },
+    {
+      "name": "数字化基础设施/大数据/AI/电力数字化/企业数字化/能源创新收入",
+      "raw": "5,378,019,659.36/331,483,804.40/663,173,015.68/2,501,287,299.93/1,445,167,573.38/297,654,296.33",
+      "unit": "人民币元",
+      "page": 25
+    }
+  ],
+  "risk_checks": [
+    "数字化基础设施收入起于物理24页跨25页；类别按2025调整口径，勿混旧分组。",
+    "网上国网累计注册用户4.63亿为平台用户，不是本公司收费客户。",
+    "绿证/电力交易平台为技术服务，不无据解释为自身全部电力销售或交易额收入。"
+  ]
+}

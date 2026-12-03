@@ -1,0 +1,12 @@
+{
+  "mode": "current",
+  "profiles": 3,
+  "failed_not_found": 2,
+  "query_export_fresh_original_http_equal": true,
+  "model_calls": 0,
+  "api_sha256": {
+    "300014.SZ": "28a60e8aa9b47f8500fcbec1426e230b0a046784fb314c8b6906f9fb0823f65a",
+    "002555.SZ": "dd15c41f3bcd43d2e49caa9fb428c30f64304acd7e389843059c089c341649b7",
+    "300207.SZ": "2498ab5e96b71a963bac095298bd3b23a05f4ccbecb98712a2abb406d38d7227"
+  }
+}

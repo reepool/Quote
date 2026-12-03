@@ -1,0 +1,53 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "300413.SZ",
+  "name": "芒果超媒",
+  "group": "services",
+  "document_version": "cd0b370a2e8bd3396df09cdac1545f2e8fa3d842e5090f9e89afb5c1fd1ffdcc",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/cd/cd0b370a2e8bd3396df09cdac1545f2e8fa3d842e5090f9e89afb5c1fd1ffdcc.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/主要业务及收入构成",
+      "pages": [
+        9,
+        13,
+        14
+      ]
+    }
+  ],
+  "C1": "新媒体平台和内容生态企业，芒果TV互联网视频、新媒体互动娱乐内容制作与运营、内容电商三类业务并行。",
+  "C2": "视频平台会员与广告、运营商合作内容；综艺影视等内容制作发行和艺人经纪、音乐/IP运营；小芒和快乐购等内容电商商品销售。无需列齐全部节目名。",
+  "C3": "视频从会员订阅费、广告客户投放、运营商授权点播分成等取得收入；内容创制/出品、版权分销、艺人经纪/IP等取得制作版权与运营服务对价；电商通过商品销售取得收入。不能只列平台名称和流量。",
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw": "13,813,480,305.41",
+      "unit": "元",
+      "page": 13
+    },
+    {
+      "name": "视频/内容制作运营/内容电商收入及占比",
+      "raw": "10,126,134,425.58/73.31%；1,399,283,788.02/10.13%；2,240,103,210.12/16.22%",
+      "unit": "元/%",
+      "page": 14
+    }
+  ],
+  "risk_checks": [
+    "小芒GMV186亿元不是公司或电商营业收入。",
+    "年末付费会员7560万不同于下载量3亿/平台MAU。",
+    "平台、湖南卫视及整个行业数据不可混成上市公司口径。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "old_tiny_pdf_asset_pins": 2,
+  "original_http_fixture_states": [
+    "failed",
+    "failed"
+  ],
+  "original_http_401_202_status_result_404": true,
+  "original_gr4_reused": {
+    "new_real_HTTP_original_owner_scripted_transport": 4,
+    "targeted_legacy_cases": 3,
+    "postman_request_VM": "passed",
+    "openspec_strict": "passed",
+    "narrow_static_and_diff": "passed"
+  },
+  "unchanged_gr_files": {
+    "research/company_profile/http_tasks.py": true,
+    "tests/unit/test_research/test_company_profile_6gr_http_run.py": true
+  },
+  "pulse_executor_shutdown": true,
+  "outside_write_refused": true,
+  "native_ssl_lookup_allowed": true,
+  "new20_semantic_tasks": 0,
+  "model_calls": 0,
+  "network_calls": 0,
+  "final_code_snapshot": false
+}

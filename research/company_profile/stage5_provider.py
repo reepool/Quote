@@ -4178,6 +4178,7 @@ class CommonGatewaySemanticProvider:
         timeout_seconds: float,
         profile_override: str | None = None,
         local_format_recovery: bool = False,
+        gateway_json_contract: str | None = None,
     ) -> Mapping[str, Any]:
         """Versioned v9 purposes, through the same adapter and public gateway."""
         if purpose not in {
@@ -4188,6 +4189,11 @@ class CommonGatewaySemanticProvider:
             raise ValueError("unregistered workpaper purpose")
         if local_format_recovery and purpose != "extract_profile_workpaper":
             raise ValueError("local format recovery is only an extraction response policy")
+        if gateway_json_contract is not None:
+            from .workpaper_llm import GATEWAY_JSON_OBJECT_CONTRACT
+
+            if gateway_json_contract != GATEWAY_JSON_OBJECT_CONTRACT or purpose != "extract_profile_workpaper":
+                raise ValueError("unknown or inapplicable workpaper gateway JSON contract")
         if purpose in {"review_profile_workpaper", "verify_profile_workpaper_repair"} and not profile_override:
             raise ValueError("explicit workpaper reviewer profile is required")
         if profile_override:
@@ -4244,7 +4250,8 @@ class CommonGatewaySemanticProvider:
             system_instruction_override=instructions,
             profile_override=profile_override,
             raw_workpaper_extraction=local_format_recovery or (independent and purpose in {
-                "extract_profile_workpaper", "repair_profile_workpaper"}),
+                "extract_profile_workpaper", "repair_profile_workpaper"}) or gateway_json_contract is not None,
+            gateway_json_object=gateway_json_contract is not None,
         )
 
     def interpret(self, request: ReportSemanticRequest) -> Mapping[str, Any]:
@@ -4429,6 +4436,7 @@ class CommonGatewaySemanticProvider:
         system_instruction_override: str | None = None,
         profile_override: str | None = None,
         raw_workpaper_extraction: bool = False,
+        gateway_json_object: bool = False,
     ) -> dict[str, Any]:
         workpaper_reading = schema_version in {
             "company_profile_workpaper_wire.v1",
@@ -4702,8 +4710,8 @@ class CommonGatewaySemanticProvider:
         if raw_workpaper_extraction:
             from utils.llm.schema import compact_schema_instruction
 
-            # Use the gateway's existing text mode for this versioned business
-            # response only: local validation must precede any paid JSON retry.
+            # Keep business/metric validation local. Legacy identities retain
+            # text mode; new identities let the gateway recover JSON syntax.
             system_instruction = compact_schema_instruction(model_schema) + "\n" + system_instruction
         llm_request = LlmRequest(
             profile=profile_override or self._profile,
@@ -4722,7 +4730,8 @@ class CommonGatewaySemanticProvider:
             # only the task/object-reachable schema to the provider.  The
             # configured route currently uses json_object, so a full model
             # schema would otherwise be embedded in the prompt.
-            response_schema=None if raw_workpaper_extraction else model_schema,
+            response_schema=({"type": "object"} if gateway_json_object else None)
+                if raw_workpaper_extraction else model_schema,
             schema_name=schema_name,
             schema_version=schema_version,
             temperature=0,

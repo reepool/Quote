@@ -1,0 +1,23 @@
+{
+  "status": "offline_continuation_passed_pending_A_seal",
+  "original_rejection": {
+    "status": 503,
+    "code": "company_profile_task_policy_drift"
+  },
+  "policy_sha256": "44c274a56cf100c345a63ba701d098ca4b6e6a26d41e62a18696527ac5c30b12",
+  "unchanged_app_files": 406,
+  "app_config_env_unchanged": true,
+  "original_error_unchanged": true,
+  "budget_and_sample_unchanged": true,
+  "submissions": 0,
+  "resume_matching_pin_is_noop": true,
+  "existing_ledger_unchanged_on_repeat": true,
+  "HTTP_window_and_catalog": 200,
+  "planned_single_stock_scope_budget_checks": 20,
+  "app_recopied": false,
+  "seal_created": false,
+  "network_calls": 0,
+  "model_calls": 0,
+  "runner_sha256": "4bb1eec66d3f2610f7ea8d49210236942ed268a77c32c404aad997bf28321bd9",
+  "review": "Only private runner continuation and typed error receipt changed; no remaining blocking offline wiring issue"
+}

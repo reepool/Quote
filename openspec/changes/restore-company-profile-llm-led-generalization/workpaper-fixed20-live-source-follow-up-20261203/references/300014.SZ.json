@@ -1,0 +1,57 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "300014.SZ",
+  "name": "亿纬锂能",
+  "group": "manufacturing",
+  "document_version": "3bee0ca9a6232c60c53f195d078446a45fd4941bd997258b474cebe835eea3b8",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/3b/3bee0ca9a6232c60c53f195d078446a45fd4941bd997258b474cebe835eea3b8.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/主要业务、主营业务分析及收入构成",
+      "pages": [
+        11,
+        12,
+        13,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  ],
+  "C1": "研发、生产和销售消费电池、动力电池及储能电池的锂电池企业，不仅是储能或单一汽车电池公司。",
+  "C2": "消费电池含锂原、小型锂离子、圆柱电池，面向消费电子/工业等；动力电池及系统服务新能源车等；储能电池及系统用于电力、工商业、户用、通信等储能。覆盖三个主要板块即可，具体型号和全部应用尾项可缺。",
+  "C3": "通过向消费/工业、新能源车辆及储能等客户销售自产电池/系统取得主要营业收入；研发生产与面向客户销售的实际角色应清楚，而非只列三板块名称/金额。CLS合作研发、技术授权、服务支持/利润共享为有源特色，不另作强制完成条件。",
+  "important_numbers": [
+    {
+      "name": "营业收入合计",
+      "raw": "61,469,630,776.09",
+      "unit": "元",
+      "page": 20
+    },
+    {
+      "name": "消费/动力/储能电池收入及占比",
+      "raw": "11,074,567,719.02/18.02%；25,858,369,302.45/42.07%；24,441,028,386.51/39.76%",
+      "unit": "元/%",
+      "page": 20
+    }
+  ],
+  "risk_checks": [
+    "消费电池已包含锂原电池，勿重复并列成财务第四收入大类。",
+    "2026及以后的260GWh新增产能是计划，不能当2025已建成。",
+    "CLS合作厂资源及技术服务不全等于自有合并电池产能；全球行业储能盈利组合不是公司营业收入口径。"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "prior_pins": [
+    {
+      "checkpoint_root": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/checkpoints",
+      "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/output",
+      "policy_sha256": "1df5dac570c38e75a42ff977bb8137f4d61f48995de246251b3e87eb9728ccba"
+    },
+    {
+      "checkpoint_root": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/checkpoints",
+      "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/output",
+      "policy_sha256": "1df5dac570c38e75a42ff977bb8137f4d61f48995de246251b3e87eb9728ccba"
+    }
+  ],
+  "old_policy_sha256": "1df5dac570c38e75a42ff977bb8137f4d61f48995de246251b3e87eb9728ccba",
+  "frozen_policy_sha256": "44c274a56cf100c345a63ba701d098ca4b6e6a26d41e62a18696527ac5c30b12",
+  "prior_ledger_sha256": "f13dd3cb8b56c092b588dbc80ca1a498067476c352e1a9d85e0c5869e7d492da",
+  "submissions": 0,
+  "business_work_items": 0,
+  "retained_at": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/receipts/unused-dry-install",
+  "app_reused": true,
+  "network_calls": 0,
+  "model_calls": 0
+}

@@ -1,0 +1,43 @@
+{
+  "300014.SZ": {
+    "core": {"C1": "supported", "C2": "supported", "C3": "supported"},
+    "core_support": {"C1": ["BS-01"], "C2": ["PS-01", "PS-02", "PS-03", "PS-04", "PS-06"], "C3": ["RV-01", "RV-03", "RV-04", "RV-05"]},
+    "source_pages_a": [11,12,13,18,19,20,191],
+    "primary_source_a_decision": "消费、动力及储能的生产销售、主要应用和商品销售对价均清楚；海外CLS细化及用户侧运营服务具体职责为可选缺项，不阻断基础完成。A按原页独核6条补读文本、子公司设立及100%限定；父56对象辅审回执另绑定当前API。",
+    "source_audit": "all_current_objects",
+    "a_supported_additional_ids": ["F-PS-USER-STORAGE-01", "F-PS-USER-STORAGE-02", "F-PS-ENERGY-SVC-SUB-01", "F-REV-CLS-01", "F-REV-CLS-02", "F-REV-CLS-03"],
+    "supplementary_audit_path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-audit-eve-cgPSRI2u/audit.json",
+    "duplicate_exclusions": {"F-PS-USER-STORAGE-01": "与PS-06同一产品与应用断言，补读重复不加分", "F-REV-CLS-01": "与BS-03为同一CLS年度合作概述，近义重复保守不加分"},
+    "errors": [],
+    "unassessed_ids": [],
+    "usable": true,
+    "usage_limits": ["行业主体标签保持unclear，原10个不可靠指标继续隔离", "约260GWh为规划及近似，不作已投产精确能力", "海外CLS对价和用户侧储能职责仍未充分取得，API缺项保留"],
+    "uncontained_known_bottom_line_error": false
+  },
+  "300207.SZ": {
+    "core": {"C1":"supported", "C2":"supported", "C3":"supported"},
+    "core_support": {"C1":["ps-n-001", "ps-n-004"], "C2":["ps-n-004", "bs-n-003", "bs-n-004"], "C3":["rm-n-001", "rm-f-002", "review-add:F05"]},
+    "source_pages_a":[5,7,10,13,14,15,16,17,30,31],
+    "primary_source_a_decision":"A核全部31个当前可见对象及原文数字/raw，主营消费/动力/储能的制造、产品角色、直销商品对价清楚。其他16.79%保原分类，不从未读/未取得内容强猜构成；综合能源服务管理仅确认子公司表有该业务，不虚构服务对价。实际出货42.72GWh保含储能电芯。",
+    "source_audit":"all_current_objects",
+    "duplicate_exclusions":{"F-PROD-XWENERGY-001":"同bs-n-003所含该子公司业务，无新角色", "N-PROD-XWENERGY-001":"同bs-n-003/F-PROD-XWENERGY-001", "F-REV-OTHER-001":"同rm-f-002已有其他收入/占比及原表；新增可计算值不当新来源断言加分", "N-REV-OTHER-001":"同ps-n-004/rm-f-002的产品分类", "mc-n-003":"合并重复oi-n-001与oi-n-002的扩产段", "cm-n-001":"同rm-n-001直销及境内外", "sm-n-001":"对rm-f-002收入排序的重复概述"},
+    "errors":[], "unassessed_ids":[], "usable":true,
+    "usage_limits":["原null指标只按原文引用，不虚计标准值非空或可计算覆盖", "毛利率变动列按原表-2.29%引用，未转换为相对下降率，跨期计算须重新明确口径", "其他收入的具体组成和综合能源服务对价仍可缺，不阻断基础三问"],
+    "uncontained_known_bottom_line_error":false
+  },
+  "601169.SH": {"core":{"C1":"not_delivered", "C2":"not_delivered", "C3":"not_delivered"}, "usable":false, "accuracy":"not_assessed_no_profile", "cause":"response_truncated_not_recovered", "uncontained_known_bottom_line_error":false},
+  "600755.SH": {"core":{"C1":"not_delivered", "C2":"not_delivered", "C3":"not_delivered"}, "usable":false, "accuracy":"not_assessed_no_profile", "cause":"response_truncated_not_recovered", "uncontained_known_bottom_line_error":false},
+  "002555.SZ": {
+    "core": {"C1": "supported", "C2": "supported", "C3": "supported"},
+    "core_support": {"C1": ["bs-001", "bs-002"], "C2": ["ps-001", "ps-002", "ps-004"], "C3": ["rm-001", "rm-002", "rm-003", "review-add:review-009"]},
+    "source_pages_a": [6,9,12,13,14,15,16,19,20,21,122],
+    "primary_source_a_decision": "A逐原页核当前39个非空对象及正文数字/raw和指标，全部获源支持；自研/代理、自营/联运、玩家充值与公司收入明确区分。原文p20有两个成本表，oi-f001正确取主营成本构成下表，不把上表相近数强改。",
+    "source_audit": "all_current_objects",
+    "duplicate_exclusions": {"ps-001": "基本业务已由bs-001/bs-002覆盖，重复不加分", "rm-005": "同bs-002运营模式概述", "oi-001": "同bs-002业务及运营模式", "od-f001": "同sm-f003月流水与最高月活", "od-002": "同oi-003研发商合作", "ccm-001": "同oi-002/运营模式的渠道描述"},
+    "errors": [],
+    "unassessed_ids": [],
+    "usable": true,
+    "usage_limits": ["2026年游戏上线与未指明月份的榜单表现保留原期间/不确定，不当2025实际收入", "约/超及截至目前原文限定保留，null不冒充确定值", "部分分部及地域指标局部隔离，仍可读原文但不按缺少的标准值计算"],
+    "uncontained_known_bottom_line_error": false
+  }
+}

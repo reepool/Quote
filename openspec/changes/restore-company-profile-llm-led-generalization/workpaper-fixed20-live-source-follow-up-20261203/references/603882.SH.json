@@ -1,0 +1,61 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "603882.SH",
+  "name": "金域医学",
+  "group": "services",
+  "document_version": "80b6e6d4b83b317fee6589c68457e7aedf0db2bdce0c192216e2640d1376350d",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/80/80b6e6d4b83b317fee6589c68457e7aedf0db2bdce0c192216e2640d1376350d.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/业务情况、主营业务分析",
+      "pages": [
+        19,
+        20,
+        27,
+        28
+      ]
+    },
+    {
+      "section": "财务报告/34收入具体方法",
+      "pages": [
+        116,
+        117
+      ]
+    }
+  ],
+  "C1": "独立第三方医学检验及病理诊断服务企业，主要服务医疗机构并开展实验室共建和相关诊断产品等业务。",
+  "C2": "临床检验、病理及精准医学诊断等，面向医院和医共体等；另有诊断产品销售、健康体检、冷链物流及健康咨询等小业务。不能把行业中的医院全部检验收入当其自身收入。",
+  "C3": "客户送检单及样本后由公司实施检验、出具报告取得检验服务费；另销售诊断试剂产品并提供体检和物流等服务取得相应对价。主体是检测服务商，不能只写成体外诊断试剂制造商。",
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw": "6,030,452,713.41",
+      "unit": "人民币元",
+      "page": 28
+    },
+    {
+      "name": "医学诊断服务/销售诊断产品收入",
+      "raw": "5,444,791,995.68/427,278,624.13",
+      "unit": "人民币元",
+      "page": 28
+    }
+  ],
+  "risk_checks": [
+    "医学诊断服务54.45亿元不同于全部60.30亿元。",
+    "行业价格/人口/政策数字不是公司收入；科研成果不自动构成已实现AI主营收入。",
+    "诊断产品销售与服务收入分开，共建实验室数量含超/近等原文限定。"
+  ]
+}

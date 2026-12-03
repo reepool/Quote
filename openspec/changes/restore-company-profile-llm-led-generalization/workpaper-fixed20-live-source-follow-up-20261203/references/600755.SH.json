@@ -1,0 +1,65 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "600755.SH",
+  "name": "厦门国贸",
+  "group": "multiple_businesses",
+  "document_version": "a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/a9/a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/业务情况、经营讨论及主营业务构成",
+      "pages": [
+        13,
+        14,
+        22
+      ]
+    },
+    {
+      "section": "财务报告/收入具体方法",
+      "pages": [
+        156
+      ]
+    }
+  ],
+  "C1": "以全球供应链管理为主的企业，服务冶金、能化、纺织、有色、浆纸、农产、橡胶、新能源等产业链，另培育健康科技业务；不能误写为全部商品的制造商。",
+  "C2": "为上下游产业客户提供采购、分销、价格管理、仓储物流及相关综合供应链解决方案，覆盖多类大宗商品；健康科技为补充，不要求每个品种/尾项齐全。",
+  "C3": "通过商品购销/分销取得销售收入，并通过仓储、物流等服务取得服务收入；不能仅写提供供应链服务而将大额商品销售一概当纯服务费。金融/价格管理服务也不能无据写成直接放贷利息收入。",
+  "important_numbers": [
+    {
+      "name": "公司营业收入",
+      "raw": "3,371.17",
+      "unit": "亿元",
+      "page": 14
+    },
+    {
+      "name": "供应链管理业务收入",
+      "raw": "335,877,639,721.44",
+      "unit": "人民币元",
+      "page": 22
+    },
+    {
+      "name": "健康科技/其他板块营业收入",
+      "raw": "1,177,275,432.82/61,955,724.65",
+      "unit": "人民币元",
+      "page": 22
+    }
+  ],
+  "risk_checks": [
+    "八条产业链与八种服务不是八个财务收入板块。",
+    "2026—2030战略为未来规划，不写成2025全部已实施。",
+    "投资收益、公允价值变动等与大宗商品购销营业收入分开，不能用行业描述替代公司已发生业务。"
+  ]
+}

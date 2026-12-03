@@ -1,0 +1,65 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "600548.SH",
+  "name": "深高速",
+  "group": "multiple_businesses",
+  "document_version": "ec3c4a8c8754e9983e7fd0fbe177c9041488c42e1b8a9b4022bf8593b94e3b57",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/ec/ec3c4a8c8754e9983e7fd0fbe177c9041488c42e1b8a9b4022bf8593b94e3b57.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第五节管理层讨论与分析/业务、经营情况及收入成本分析",
+      "pages": [
+        24,
+        25,
+        29,
+        30,
+        37,
+        38,
+        43,
+        44,
+        45
+      ]
+    }
+  ],
+  "C1": "以收费公路及大环保基础设施投资建设运营为主，兼有委托建设管理、开发及相关投资的企业，收费公路为最大收入及盈利来源。",
+  "C2": "高速公路通行服务；清洁能源发电；餐厨垃圾处理、拆车及退役电池资源综合利用；建设管理及特许经营安排下建造服务。其他开发/金融等可补充，不要求小额尾项齐全。",
+  "C3": "公路运营收取车辆通行费，发电取得售电对价，环保取得垃圾处理及资源化产品销售等收入；另有委托建设管理对价和特许经营安排建造服务收入，后者占比显著不能全归为通行费或理解成即时全部现金收费。",
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw": "9,264,481",
+      "unit": "人民币千元",
+      "page": 44
+    },
+    {
+      "name": "收费公路/清洁能源/餐厨处理/拆车电池收入",
+      "raw": "5,123,849/544,287/818,594/149,282",
+      "unit": "人民币千元",
+      "page": 43
+    },
+    {
+      "name": "特许经营安排建造服务收入/比重",
+      "raw": "1,995,659/21.54%",
+      "unit": "人民币千元/%",
+      "page": 44
+    }
+  ],
+  "risk_checks": [
+    "日均路费收入表含参股项目，不将非并表公路简单相加为集团合并收入。",
+    "其他收入28.31%含建造服务21.54%，不是全部房地产或租赁。",
+    "6300吨/日是设计处理能力不是2025每天实际处理量；千元与亿元区分。"
+  ]
+}

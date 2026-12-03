@@ -1,0 +1,59 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "600125.SH",
+  "name": "铁龙物流",
+  "group": "services",
+  "document_version": "272b4c819250aa6ffecfe0049ef01d955fef064c18b83d2eb6e62dd0fd0f13b0",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/27/272b4c819250aa6ffecfe0049ef01d955fef064c18b83d2eb6e62dd0fd0f13b0.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/业务情况及主营业务分析",
+      "pages": [
+        7,
+        8,
+        10
+      ]
+    }
+  ],
+  "C1": "以铁路特种集装箱物流为战略核心，同时经营铁路货运/临港物流及大宗物资供应链贸易等的企业，不能只用铁路货运概括全部收入来源。",
+  "C2": "干散货/罐式/冷藏/卷钢等特种箱物流，沙鲅铁路货运、仓储短运及冷链等物流；供应链管理含大宗物资贸易，房地产和其他小业务可作为补充。",
+  "C3": "铁路和特箱/临港物流获取运输物流等服务对价，供应链业务通过大宗物资贸易取得商品购销收入；主要毛利来源和最大收入来源不同，不能全部说成纯物流服务费。",
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw": "11,493,909,430.40",
+      "unit": "人民币元",
+      "page": 10
+    },
+    {
+      "name": "特种箱/铁路货运临港/供应链管理收入",
+      "raw": "271,989.65/138,968.49/722,306.80",
+      "unit": "人民币万元",
+      "page": 10
+    },
+    {
+      "name": "特种箱业务毛利占比",
+      "raw": "72.21%",
+      "unit": "%",
+      "page": 7
+    }
+  ],
+  "risk_checks": [
+    "72.21%是毛利占比，不是收入占比；供应链贸易收入规模高但毛利占比6.85%。",
+    "全国铁路货量/里程不当公司数据。",
+    "2014委托加工贸易是历史，2020已优化为大宗物资贸易；资产保有量不等于年发送量。"
+  ]
+}

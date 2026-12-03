@@ -1,0 +1,53 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "920009.BJ",
+  "name": "丹娜生物",
+  "group": "manufacturing",
+  "document_version": "6b18df9c40d961c9839bf9bc259b1209a2cad98a88a0f15a4346504898539e3a",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/6b/6b18df9c40d961c9839bf9bc259b1209a2cad98a88a0f15a4346504898539e3a.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第四节管理层讨论与分析/业务概要及经营计划",
+      "pages": [
+        14,
+        15,
+        16
+      ]
+    }
+  ],
+  "C1": "侵袭性真菌病血清学早期诊断及其他病原微生物体外诊断产品的研发、生产和销售企业。",
+  "C2": "真菌/部分病毒细菌诊断试剂及适配仪器，多种方法学产品组合服务医院和第三方医学检验实验室；不是直接向病人提供全部医疗诊断服务的医院。",
+  "C3": "经销为主并有直销和ODM贴牌，通过销售自有品牌或设计生产的诊断试剂/适配仪器取得收入及销售价款与成本费用之差，而不是把下游医院检验收费全部记为公司收入。",
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw": "242,282,883.91",
+      "unit": "元",
+      "page": 16
+    },
+    {
+      "name": "归母净利润",
+      "raw": "97,742,993.21",
+      "unit": "元",
+      "page": 16
+    }
+  ],
+  "risk_checks": [
+    "经销与直销为自有品牌，ODM为贴牌生产，不能写成全部外购转销。",
+    "部分关键抗原/抗体自主生产，不推成所有原材料均自供。",
+    "研发的AI微生物鉴定项目与已经注册商业产品区别；不用产品数量/奖项代替基本业务。"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": "6gs4_offline_json_recovery_handoff.v1",
+  "change": "restore-company-profile-llm-led-generalization",
+  "task": "6.GS4",
+  "status": "implemented_offline_and_ready_for_A_independent_review",
+  "scope": "主工作区两研究owner及一个直接测试文件；不修改冻结运行，不恢复旧失败",
+  "files": [
+    {
+      "path": "/home/python/Quote/research/company_profile/workpaper_llm.py",
+      "sha256": "204101bdd70fc26ecad7bda622b6c606ef7e2a003cf3b132693d6eb90a68cc57",
+      "change": "新建处理身份默认记录workpaper_gateway_json_contract=json_object_local_shape.v1；gateway_json_object=False可构建旧身份。run_workpaper只在字段存在且版本匹配时传递抽取契约。"
+    },
+    {
+      "path": "/home/python/Quote/research/company_profile/stage5_provider.py",
+      "sha256": "53ea548583fd6579427c51813f050908c1d8d65e22270e0369b17f239e80cc55",
+      "change": "抽取请求的窄可选参数启用response_schema={type:object}，网关只约束完整对象JSON；完整业务/指标schema仍留当前本地strict/normalize流程。无参数保原text路径。"
+    },
+    {
+      "path": "/home/python/Quote/tests/unit/test_research/test_company_profile_6gs_json_recovery.py",
+      "sha256": "d07122d70a0b5bba9b8b02d8f50ce49046a7dda2b61a5b8b672af3fc19ad9bd9",
+      "change": "11个新离线场景，真实LlmClient与ScriptedTransport；网络连接入口明确拒绝。"
+    }
+  ],
+  "acceptance": [
+    {
+      "item": "两原坏响应通过原客户端恢复",
+      "result": "PASS：北京银行/厦门国贸002各保原content/hash和length元数据重放，触发原response_truncated clean-base有界重试；后续为内联工程fixture，不是原公司的新模型答案。"
+    },
+    {
+      "item": "parse/schema恢复",
+      "result": "PASS：两原content另包stop作为明确人工对照，原网关带解析错误及未改prior_response进行现有schema恢复；未改原envelope文件。"
+    },
+    {
+      "item": "实际JSON对象载荷",
+      "result": "PASS：捕获response_format={type:json_object}及网关最小type:object说明，网关没有全严格业务Pydantic契约。"
+    },
+    {
+      "item": "本地指标保真",
+      "result": "PASS：原run_workpaper保正文与5个合法指标，第6个12.5%格式项按现有v4保raw/source_unit并value=null、有具体原因，未进行源审或晋升可靠。"
+    },
+    {
+      "item": "旧身份/retained兼容",
+      "result": "PASS：缺版本字段时仍text、坏JSON仍本地失败；合法旧/新内容一致；新旧身份仅差版本字段且hash不同；另复验3项旧retained/源数值边界。"
+    },
+    {
+      "item": "上限保持",
+      "result": "PASS：持续length坏稿在max_requests=1停止第2次发送；允许4物理但每逻辑仅1恢复时，实际仅2次发送，第3次按logical_recovery_already_used拒绝，账本未清零。"
+    },
+    {
+      "item": "错误业务字段不因网关对象通过而放行",
+      "result": "PASS：数组触发网关对象schema恢复；后继缺业务字段对象仍由本地拒绝。"
+    }
+  ],
+  "validation": {
+    "final_result": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "pytest_wall_seconds": 8.35,
+      "junit_seconds": 8.14
+    },
+    "artifact": "/home/python/Quote/data/QuoteBak/company-profile-6gs-audit-eve-cgPSRI2u/6gs4-pytest.xml",
+    "command": "source scripts/quote_dev_env.sh; export TMPDIR=/home/python/Quote/data/QuoteBak/company-profile-6gs-audit-eve-cgPSRI2u; export TMP=\"$TMPDIR\" TEMP=\"$TMPDIR\" SQLITE_TMPDIR=\"$TMPDIR\" PYTEST_DEBUG_TEMPROOT=\"$TMPDIR\"; export QUOTE_DEV_LOG_DIR=\"$TMPDIR/logs\"; export QUOTE_6GS_RECEIPT_ROOT=/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9; /home/python/miniconda3/envs/Quote/bin/python -B -m pytest -q -o cache_dir=/home/python/Quote/data/QuoteBak/company-profile-6gs-audit-eve-cgPSRI2u/pytest-cache --confcutdir=tests/unit/test_research --basetemp=/home/python/Quote/data/QuoteBak/company-profile-6gs-audit-eve-cgPSRI2u/pytest-6gs4-pass --junitxml=/home/python/Quote/data/QuoteBak/company-profile-6gs-audit-eve-cgPSRI2u/6gs4-pytest.xml tests/unit/test_research/test_company_profile_6gs_json_recovery.py tests/unit/test_research/test_company_profile_workpaper_format_consumption.py::test_only_container_structure_changes_and_old_model_stays_rejected tests/unit/test_research/test_company_profile_workpaper_format_consumption.py::test_local_formatting_does_not_bypass_numeric_source_check tests/unit/test_research/test_company_profile_workpaper_continuation.py::test_extraction_resume_skips_selection_and_keeps_actual_stage_attribution",
+    "temp_isolation": "confcutdir避免祖先conftest强制将tempfile指回QuoteBak主根；所有本轮pytest缓存/日志/JUnit/basetemp显式在本人audit根。无需修改conftest。",
+    "static_checks": "两研究文件及新测试compile()通过；git diff --check通过。",
+    "early_failures": [
+      "首次测试入口禁用cacheprovider与仓库strict cache_dir配置冲突，0测试；随后改为本人根缓存。",
+      "首次新用例10通过/1测试断言失败：误要求所有恢复停止设置全局stopped_reason。",
+      "第二轮13通过/1同类断言失败；按原预算合同区分全局物理停止与局部logical_recovery_already_used拒绝，最终14通过。业务代码在这些测试校正期间未再变化。"
+    ],
+    "warning": "pytest有1条warning；不宣称完整仓库套件或A strict已执行。"
+  },
+  "review": {
+    "method": "仅本人两owner改动与新测试的有限diff/调用链Review",
+    "blocking_findings": 0,
+    "nonblocking_scope_expansion": 0,
+    "notes": "原网关、typed模型、归一化实现及预算逻辑均未改；抽取以外阶段保持原行为。"
+  },
+  "original_evidence": {
+    "diagnosis": "/home/python/Quote/data/QuoteBak/company-profile-6gs-audit-eve-cgPSRI2u/bank-format-diagnosis.json",
+    "diagnosis_sha256": "06a0656bd96d5ea9e467a6214cb7e2833cd7b85e41870cb631bf4da482ff54b2",
+    "original_snapshots_verified_unchanged": 12,
+    "includes": "两公司原002/001、terminal/API404、sealed app中3个原owner文件及原亿纬audit.json",
+    "bank_and_guomao_source_review_accuracy": "未评",
+    "bank_and_guomao_current_nonempty_facts": 0,
+    "original_failure_or_fixed_cohort_scores_rewritten": false
+  },
+  "authority_and_limits": {
+    "new_network_or_real_model_calls": 0,
+    "shared_gateway_changes": 0,
+    "sealed_root_app_runner_or_inflight_writes": 0,
+    "API_or_business_output_writes": 0,
+    "task_design_or_other_dirty_file_edits": 0,
+    "git_operations": "仅status/diff等只读；无stage/commit/push。未修改既有dirty，包括core_evidence_selection.py/core_skeleton.py。",
+    "scope_of_evidence": "纯离线工程效果；没有新真实模型泛化、正式质量或旧稿成功恢复结论。",
+    "remaining_owner": "A独立挑战/strict、tasks勾选及文档同步、Git和cleanup。按用户限定未执行这些后续操作。",
+    "temporary_retention": "必要诊断+JUnit+本交接各一套；logs/pytest-cache在本人根，留给A完成独立挑战后清理；未复制PDF/DB或整套原响应。"
+  }
+}

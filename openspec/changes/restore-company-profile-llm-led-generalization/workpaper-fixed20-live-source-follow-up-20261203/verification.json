@@ -1,0 +1,74 @@
+{
+  "schema_version": "company_profile_6gs_verification.v1",
+  "review": {
+    "blocking_findings_remaining": 0,
+    "scope": "two original provider/workpaper owner changes and directly related tests; no shared gateway/config edits",
+    "implementation": "minimal JSON object at gateway, business/metric tolerance local, legacy identities distinct"
+  },
+  "tests": {
+    "command": "python -B -m pytest -q --confcutdir=tests/unit/test_research tests/unit/test_research/test_company_profile_6gs_json_recovery.py plus 3 retained/source-bound regressions; QUOTE_6GS_RECEIPT_ROOT points to original closed run",
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "warning_count": 1,
+    "seconds": "7.599",
+    "fixed_tmp_environment": true,
+    "independent_current_stage_v24_challenges": 2,
+    "openspec_strict": "passed",
+    "compile_and_diff": "passed"
+  },
+  "original_http_query_export_fresh_equal": {
+    "frozen_owner": true,
+    "new_owner": true,
+    "profiles": 3,
+    "failed_still_404": 2
+  },
+  "protected": {
+    "main_companies": 99,
+    "main_files": 555,
+    "main_files_sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542",
+    "main_unchanged": true,
+    "preexisting_dirty_hashes": {
+      "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+      "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+    },
+    "official_pdf_and_native_caches": 20,
+    "native_cache_hashes_unchanged": true
+  },
+  "evidence": {
+    "archive_hash_checked": true,
+    "all_retained_collected_files_verified": true,
+    "independent_references": 20,
+    "secrets_or_database_archived": false,
+    "model_calls_after_closed_run": 0,
+    "human_export": "display whitespace stripped only; original API/JSON/evidence unchanged"
+  },
+  "cleanup": {
+    "owned_roots": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9",
+        "logical_bytes": 44647397,
+        "purpose": "completed owned operator/test/reference staging; canonical public evidence retained"
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/b2-fixed20-native-20261203.Aenz42",
+        "logical_bytes": 426413,
+        "purpose": "completed owned operator/test/reference staging; canonical public evidence retained"
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-audit-eve-cgPSRI2u",
+        "logical_bytes": 140139,
+        "purpose": "completed owned operator/test/reference staging; canonical public evidence retained"
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-a-0HjICYFI",
+        "logical_bytes": 11578800,
+        "purpose": "completed owned operator/test/reference staging; canonical public evidence retained"
+      }
+    ],
+    "logical_bytes_removed": 56792749,
+    "other_or_parallel_roots_removed": false,
+    "canonical_evidence_and_sources_retained": true,
+    "status": "completed"
+  }
+}

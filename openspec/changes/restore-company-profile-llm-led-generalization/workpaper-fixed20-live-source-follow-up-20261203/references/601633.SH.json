@@ -1,0 +1,60 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "601633.SH",
+  "name": "长城汽车",
+  "group": "manufacturing",
+  "document_version": "5f1ef188878af8d585bd6fb8151146a720fe1a943f04d2090a29905c15457cdb",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/5f/5f1ef188878af8d585bd6fb8151146a720fe1a943f04d2090a29905c15457cdb.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第四节管理层讨论与分析/业务情况及经营模式、主要经营情况/主营业务构成",
+      "pages": [
+        15,
+        27,
+        28,
+        29
+      ]
+    }
+  ],
+  "C1": "整车及主要汽车零部件设计、研发、生产、销售和服务的全球化汽车企业。",
+  "C2": "整车覆盖SUV、皮卡、MPV、轿车及多动力类型，另有零部件、模具等和劳务服务；车型/技术品牌可按解释价值选择，不要求列齐。",
+  "C3": "通过生产销售整车及零配件、模具等取得商品销售收入，并取得相应服务劳务收入；不把整车销售、零配件销售或提供劳务科目相互合并或转作金融利息。",
+  "important_numbers": [
+    {
+      "name": "营业总收入/营业收入",
+      "raw": "222,824,238,516.25",
+      "unit": "人民币元",
+      "page": 27
+    },
+    {
+      "name": "汽车行业主营业务收入",
+      "raw": "219,956,296,311.57",
+      "unit": "人民币元",
+      "page": 28
+    },
+    {
+      "name": "销售汽车/零配件/模具及其他/劳务收入",
+      "raw": "195,848,235,177.17/13,665,736,487.68/7,970,021,632.00/2,472,303,014.72",
+      "unit": "人民币元",
+      "page": 28
+    }
+  ],
+  "risk_checks": [
+    "主营汽车行业2199.56亿元不同于公司总收入2228.24亿元。",
+    "全国汽车/新能源车行业产销不是公司产销。",
+    "公司统计表销量合计1323811辆与全行业量级分开，原页打印页数与物理页定位按本份映射。"
+  ]
+}

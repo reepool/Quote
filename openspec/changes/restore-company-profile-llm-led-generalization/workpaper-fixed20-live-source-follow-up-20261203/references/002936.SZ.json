@@ -1,0 +1,61 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "002936.SZ",
+  "name": "郑州银行",
+  "group": "financial",
+  "document_version": "97f6ae4dea8afd9dd6b1f76ee6e6dd01b613542fec26db09befac89167bf7833",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/97/97f6ae4dea8afd9dd6b1f76ee6e6dd01b613542fec26db09befac89167bf7833.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "经营情况讨论与分析/主要业务、利润表、利息分析及业务经营分部",
+      "pages": [
+        15,
+        17,
+        18,
+        19,
+        36
+      ]
+    }
+  ],
+  "C1": "立足河南服务地方经济、中小企业和居民的商业银行，主要公司银行、零售银行及金融市场/资金业务。",
+  "C2": "公司及个人存贷款、贸易融资、国际结算、财富管理和银行卡；货币市场、证券/其他金融资产投资、债券承分销、票据及代客资金业务。",
+  "C3": "贷款、债券投资、同业及应收租赁等取得利息，扣除存款/同业/债券等付息形成净利息；结算、代理、托管等中间业务手续费及资金投资交易等非息收入共同形成营业收入。不把存贷款余额当收入。",
+  "important_numbers": [
+    {
+      "name": "营业收入/利息净收入/非利息收入",
+      "raw": "12,921,145/10,864,110/2,057,035",
+      "unit": "人民币千元",
+      "page": 17
+    },
+    {
+      "name": "公司/零售/资金/其他分部营业收入占比",
+      "raw": "54.84%/13.32%/30.67%/1.18%",
+      "unit": "%",
+      "page": 36
+    },
+    {
+      "name": "净利差/净利息收益率",
+      "raw": "1.54%/1.61%",
+      "unit": "%",
+      "page": 18
+    }
+  ],
+  "risk_checks": [
+    "物理15页上半部480万亿元等是行业资产，不是本行。",
+    "237.05亿元利息收入不同于108.64亿元利息净收入；千元不可按元抄。",
+    "公司银行/零售/资金分部与利息/非息是不同视图，不重复求和。"
+  ]
+}

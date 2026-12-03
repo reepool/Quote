@@ -1,0 +1,64 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "601555.SH",
+  "name": "东吴证券",
+  "group": "financial",
+  "document_version": "1acbe54e5c65fee0dfe5f8c7e5befb78dcca87eca714f2a7b91769f1e915eb1b",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/1a/1acbe54e5c65fee0dfe5f8c7e5befb78dcca87eca714f2a7b91769f1e915eb1b.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/业务及经营分析",
+      "pages": [
+        24,
+        25,
+        26,
+        30,
+        31,
+        32,
+        34,
+        35
+      ]
+    }
+  ],
+  "C1": "证券金融服务企业，财富管理、投资银行、投资交易和资产管理四类主要业务。",
+  "C2": "证券期货经纪、研究投顾、产品代销及融资融券；股债承销保荐、ABS和财顾；自有资金权益/固收/衍生品、私募及商品交易；券商、公募基金和私募股权基金管理。",
+  "C3": "为客户交易、融资发行、咨询和受托管理资产提供服务收取佣金、承销/顾问/管理费，信用融资取得利息，自营投资交易取得投资和估值变动等收益。区分代客服务与自有资金投资、代销规模与本期收入。",
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw": "9,030,366,291.20",
+      "unit": "人民币元",
+      "page": 34
+    },
+    {
+      "name": "财富/投行/投资交易/资产管理收入",
+      "raw": "3,858,957,585.40/797,315,064.81/3,888,206,208.22/439,006,830.37",
+      "unit": "人民币元",
+      "page": 35
+    },
+    {
+      "name": "受托资管规模",
+      "raw": "633.30",
+      "unit": "亿元",
+      "page": 31
+    }
+  ],
+  "risk_checks": [
+    "母公司证券经纪净收入21.25亿元不等于集团财富收入38.59亿元。",
+    "东吴基金规模/产品收益率不等于集团营业收入/公司投资收益率。",
+    "部分业务原上年数据已重述，报告物理页与印刷页相差，引用物理页并记录章。"
+  ]
+}

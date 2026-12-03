@@ -1,5 +1,7 @@
 # 公司画像分阶段验收计划
 
+2026-12-04 [6.GS固定20已运行并明确未通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/result.md)：全部20独立参考/60核心、正式源/cache、源码/两池先冻；5启动/3画像/2抽取length无稿，15止损未启且不剔分母，固定核心9/60=15%、可用3/20。确认两无稿时最优核心上限已90%<95%，足以结束本批；当前3股去重117对象在声明限用下有源支持，仅限已审，不把null当确定值或推全20准确率。26物理/978643保守账/1恢复/3126.144串行秒/unknown。0调用共因修复让新身份经最小JSON对象触发既有有界恢复，本地指标保真和旧身份不改；14直接+A2 v24挑战及读/导出/fresh/原API一致通过，新真实恢复效果未测。旧失败/主99/555及S3/生产保持，不追加本批或靠换样制造通过。
+
 2026-12-03 [6.GR工程/候选规划完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-http-run-and-fixed-acceptance-20261203/result.md)：两不同报告真实HTTP/原owner替换传输4直接＋3兼容通过，普通v2 run可共用公司预算做一次源审问题补读，实际模型数仍0。固定20正式PDF/hash及所查业务未见资格已核，6/6/4/4、沪10深8北2，金融2银行2证券，不冒称保险覆盖；独立核心参考0/20与解析/最终执行冻结尚待。新前瞻合同明确一次模型问题补读纳入完整自动层、原95%/99%/18/19及raw数字全审不降，null/未审不计正确；历史分及主555不改，未开始正式20/100或启生产。
 
 2026-12-03 [6.GQ本例闭环已跑通](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-saved-draft-review-follow-up-20261203/result.md)：原owner0调用入待核51/67，源审提出3问题后一次原enrich完成2resolved/1partial；当前63可见内容/125原文指标、三问均有实质解释，原查询/导出/fresh/隔离API200一致。0发送策略错配先修、原失败保留并扣首次绝对截止；实际8逻辑/11物理/3恢复、804740账＝394310已知＋410430未知预留、后段1846.320秒、费用unknown，原GPusage不重充。A核13新增/9首批修订，不推全63/125准确率；value全null，不能宣称可计算覆盖/99%或新正式组通过。主99/555/旧分保持，无追加本卡窗口、新20/100/生产。

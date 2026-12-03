@@ -1,0 +1,61 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "300207.SZ",
+  "name": "欣旺达",
+  "group": "manufacturing",
+  "document_version": "1bf90eb16fc3b0ba81928df909c06ae13d97d27da23216f37f4a7fc1198bec04",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/1b/1bf90eb16fc3b0ba81928df909c06ae13d97d27da23216f37f4a7fc1198bec04.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/主要业务、主营业务分析及收入构成",
+      "pages": [
+        10,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "C1": "从事锂离子电芯及模组研发制造和销售，核心包括消费类、电动汽车类电池及储能系统；不能只写一家手机电池组装厂。",
+  "C2": "消费电子电池/电芯模组、电动汽车动力电池与系统、储能电芯/系统，应用手机笔电等消费设备、新能源车和储能市场；其他收入类别保原名，未明细不得凭常识归入某一类电池。",
+  "C3": "通过研发制造电芯/模组/系统并面向国内外客户直接销售取得收入，产品研发配合和按订单组织生产支撑客户供货。无需列全新品型号或把未来项目视为现有收入。",
+  "important_numbers": [
+    {
+      "name": "营业收入合计",
+      "raw": "63,246,252,072.73",
+      "unit": "元",
+      "page": 14
+    },
+    {
+      "name": "消费/电动汽车/储能系统/其他收入及占比",
+      "raw": "31,405,956,864.01/49.66%；18,907,902,088.73/29.90%；2,312,755,208.36/3.66%；10,619,637,911.63/16.79%",
+      "unit": "元/%",
+      "page": 14
+    },
+    {
+      "name": "直销收入比重",
+      "raw": "100.00%",
+      "unit": "%",
+      "page": 14
+    }
+  ],
+  "risk_checks": [
+    "电动汽车类电池出货42.72GWh明确含储能电芯，不当纯车用销量。",
+    "2026市场预测不是公司2025实际出货；海外越南在建与泰国一期投产/二期筹备分开。",
+    "其他收入16.79%不能隐去或无据全部重分类；不以未能拆全部尾项拒基础画像。"
+  ]
+}

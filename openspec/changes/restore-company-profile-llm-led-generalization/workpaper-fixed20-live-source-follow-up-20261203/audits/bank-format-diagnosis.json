@@ -1,0 +1,399 @@
+{
+  "schema_version": "6gs_original_json_failure_diagnosis.v1",
+  "scope": "只读诊断两份真实响应；原失败及API404不改，无事实源审或supported计分",
+  "response_hash_definition": {
+    "original_response_content_sha256": "SHA256(原response.choices[0].message.content的UTF-8字节)，与stream_summary.content_sha256一致",
+    "response_object_sha256": "SHA256(json.dumps(原response, ensure_ascii=False, sort_keys=True).encode())",
+    "receipt_sha256": "原receipts/002.json文件字节SHA256"
+  },
+  "cases": [
+    {
+      "instrument_id": "601169.SH",
+      "task_id": "profile-http-535527661f1c11e90d9c1fbeebf14253",
+      "receipt_path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/checkpoints/executions/profile-http-535527661f1c11e90d9c1fbeebf14253/receipts/002.json",
+      "receipt_sha256": "25bc7d909ac8761eb9d7c895c9714fbd0e16ecfb2bd22bf7326dccf377612178",
+      "response_object_sha256": "8a0532b844213029eaa4256c221b2d03b198958443a64522bf4d0c0327a2fc54",
+      "original_response_content_sha256": "4e320f779b4b98a180c7a94eddc56bcad841b3008b07508f05c7591ead09ff5b",
+      "original_response_content_chars": 39755,
+      "original_response_content_utf8_bytes": 48317,
+      "http_status_code": 200,
+      "finish_reason": "length",
+      "reported_model": "deepseek-v4-flash",
+      "request_parameters": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0,
+        "reasoning_effort": "high",
+        "max_completion_tokens": 32768,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "reported_usage": {
+        "prompt_tokens": 36481,
+        "completion_tokens": 32768,
+        "total_tokens": 69249,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 21606
+        }
+      },
+      "stream_summary": {
+        "event_count": 7738,
+        "content_fragments": 1940,
+        "content_chars": 39755,
+        "content_sha256": "4e320f779b4b98a180c7a94eddc56bcad841b3008b07508f05c7591ead09ff5b",
+        "reasoning_present": true,
+        "reasoning_chars": 67858,
+        "finish_reason": "length",
+        "done": true,
+        "usage_present": true,
+        "stream_opened_ms": 5185,
+        "first_event_ms": 5185
+      },
+      "json_error": {
+        "message": "Expecting ',' delimiter",
+        "line_1_based": 1230,
+        "column_1_based": 31,
+        "character_offset_0_based": 39755,
+        "position_is_eof": true,
+        "characters_after_error_position": 0
+      },
+      "fragment": {
+        "start_character_offset_0_based": 39505,
+        "end_character_offset_exclusive": 39755,
+        "text": "月31日\",\n              \"comparison_basis\": \"报告期末\"\n            },\n            {\n              \"name\": \"同业及其他金融机构存放款项余额较年初增长率\",\n              \"raw_value\": \"58.87%\",\n              \"value\": \"58.87\",\n              \"unit\": \"%\",\n              \"currency\": null"
+      },
+      "lexical_state_at_eof": {
+        "inside_unclosed_string": false,
+        "unclosed_container_count": 7,
+        "unclosed_containers": [
+          {
+            "character": "{",
+            "offset": 0,
+            "line": 1
+          },
+          {
+            "character": "{",
+            "offset": 361,
+            "line": 7
+          },
+          {
+            "character": "{",
+            "offset": 37711,
+            "line": 1167
+          },
+          {
+            "character": "[",
+            "offset": 38188,
+            "line": 1184
+          },
+          {
+            "character": "{",
+            "offset": 38198,
+            "line": 1185
+          },
+          {
+            "character": "[",
+            "offset": 38562,
+            "line": 1194
+          },
+          {
+            "character": "{",
+            "offset": 39580,
+            "line": 1225
+          }
+        ]
+      },
+      "navigation_response": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/checkpoints/executions/profile-http-535527661f1c11e90d9c1fbeebf14253/receipts/001.json",
+        "sha256": "0d29c2fb369010fdd71e6034fb43a579c11b93b3f3ff4a907fa3f98dc30b966f",
+        "status_code": 200,
+        "finish_reason": "stop",
+        "json_syntax_valid": true
+      },
+      "terminal": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/receipts/http/601169.SH-terminal.json",
+        "sha256": "aec32a74ff04dd80e9fc856a4e9c7059882456ec501647d80fb141f59325bd88",
+        "state": "failed",
+        "completed_items": 0,
+        "available_profiles": 0
+      },
+      "final_api": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/receipts/http/601169.SH-detail.json",
+        "sha256": "594b34cd9ec78a5fdff9b4ccfa7c785ed77029ee1f3f3303aaa52f695bb23f38",
+        "status_code": 404,
+        "body": {
+          "detail": "annual-report company profile not found"
+        },
+        "nonempty_fact_count": 0
+      },
+      "classification": "输出token上限触发的实质截断",
+      "complete_business_information": false,
+      "safe_local_syntax_normalization": false,
+      "distinction": "JSON在oi-f001的第4个metric之currency:null后结束；报逗号错误的偏移正好等于全文长度，7个容器未闭，当前metric缺必需subject_scope/period，且客户/驱动/变化三个要素未输出。",
+      "source_review_accuracy": "未评",
+      "supported_count": null,
+      "final_visible_fact_denominator": 0
+    },
+    {
+      "instrument_id": "600755.SH",
+      "task_id": "profile-http-d0885ac7208f975f3eeca6e1c3e71c9e",
+      "receipt_path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/checkpoints/executions/profile-http-d0885ac7208f975f3eeca6e1c3e71c9e/receipts/002.json",
+      "receipt_sha256": "bce8d5172fb72b931ca5c38c5c316982bd51d028a080cae9498968d2b734909c",
+      "response_object_sha256": "4b6bd88629a4cef45853e131ae6da146f2ec672f8434e69f62e2d29873c5a32c",
+      "original_response_content_sha256": "1974e2d0e8a9fd8496a1e3fb80a3019873aca774bdfba7d6ae58558852e601a3",
+      "original_response_content_chars": 54358,
+      "original_response_content_utf8_bytes": 65589,
+      "http_status_code": 200,
+      "finish_reason": "length",
+      "reported_model": "deepseek-v4-flash",
+      "request_parameters": {
+        "model": "deepseek-v4-flash",
+        "temperature": 0,
+        "reasoning_effort": "high",
+        "max_completion_tokens": 32768,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "reported_usage": {
+        "prompt_tokens": 19511,
+        "completion_tokens": 32768,
+        "total_tokens": 52279,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 17888
+        }
+      },
+      "stream_summary": {
+        "event_count": 7818,
+        "content_fragments": 2640,
+        "content_chars": 54358,
+        "content_sha256": "1974e2d0e8a9fd8496a1e3fb80a3019873aca774bdfba7d6ae58558852e601a3",
+        "reasoning_present": true,
+        "reasoning_chars": 58795,
+        "finish_reason": "length",
+        "done": true,
+        "usage_present": true,
+        "stream_opened_ms": 2593,
+        "first_event_ms": 2626
+      },
+      "json_error": {
+        "message": "Unterminated string starting at",
+        "line_1_based": 1719,
+        "column_1_based": 11,
+        "character_offset_0_based": 54350,
+        "position_is_eof": false,
+        "characters_after_error_position": 8
+      },
+      "fragment": {
+        "start_character_offset_0_based": 54100,
+        "end_character_offset_exclusive": 54358,
+        "text": "0027\"\n          ],\n          \"metrics\": []\n        }\n      ],\n      \"limitations\": [\n        \"未读取完整行业情况、核心竞争力分析及未来发展讨论章节；本要素仅依据选定章节的经营讨论与风险披露。\"\n      ]\n    },\n    \"material_changes\": {\n      \"status\": \"observed\",\n      \"facts\": [\n        {\n          \"fact_id"
+      },
+      "lexical_state_at_eof": {
+        "inside_unclosed_string": true,
+        "unclosed_container_count": 5,
+        "unclosed_containers": [
+          {
+            "character": "{",
+            "offset": 0,
+            "line": 1
+          },
+          {
+            "character": "{",
+            "offset": 74,
+            "line": 3
+          },
+          {
+            "character": "{",
+            "offset": 54283,
+            "line": 1715
+          },
+          {
+            "character": "[",
+            "offset": 54328,
+            "line": 1717
+          },
+          {
+            "character": "{",
+            "offset": 54338,
+            "line": 1718
+          }
+        ]
+      },
+      "navigation_response": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/checkpoints/executions/profile-http-d0885ac7208f975f3eeca6e1c3e71c9e/receipts/001.json",
+        "sha256": "82d11dcf4ba90b8cd1c249be2d3dbfd13df5cfd55bb1e03af01a0dce16d5c8e6",
+        "status_code": 200,
+        "finish_reason": "stop",
+        "json_syntax_valid": true
+      },
+      "terminal": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/receipts/http/600755.SH-terminal.json",
+        "sha256": "52fed9d28a8ebc23221a677c8139b6c332d5838226d28fb6557941b9dce8d17b",
+        "state": "failed",
+        "completed_items": 0,
+        "available_profiles": 0
+      },
+      "final_api": {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/receipts/http/600755.SH-detail.json",
+        "sha256": "594b34cd9ec78a5fdff9b4ccfa7c785ed77029ee1f3f3303aaa52f695bb23f38",
+        "status_code": 404,
+        "body": {
+          "detail": "annual-report company profile not found"
+        },
+        "nonempty_fact_count": 0
+      },
+      "classification": "输出token上限触发的实质截断",
+      "complete_business_information": false,
+      "safe_local_syntax_normalization": false,
+      "distinction": "JSON在material_changes.facts首个对象的键名\"fact_id中间结束；错误位置是未闭引号起点，距离EOF仅8字符，5个容器未闭。已出现八要素键不等于最后要素内容已完成。",
+      "source_review_accuracy": "未评",
+      "supported_count": null,
+      "final_visible_fact_denominator": 0
+    }
+  ],
+  "common_cause": {
+    "direct": "两份002均HTTP200但finish_reason=length；completion_tokens=32768，等于原请求max_completion_tokens=32768。完整流done只表明流已结束，不证明业务JSON完整。",
+    "reasoning_usage": "北京银行reasoning_tokens=21606；厦门国贸17888。这里使用供应商原usage，不把字符数冒充token或据此修改预算。",
+    "syntax_difference": "北京银行停在合法null标量之后，缺后续字段/容器；厦门国贸停在键名字符串内部。均非完整正文仅缺逗号；本组没有观察到finish_reason=stop而正文不闭合的抽取样本。两份001导航均stop且JSON合法。",
+    "recovery_gap_confirmed": true,
+    "path": [
+      {
+        "file": "app/research/company_profile/stage5_provider.py",
+        "line": 4725,
+        "evidence": "raw_workpaper_extraction时response_schema=None；完整模式以system文本说明发送，实际002没有response_format。"
+      },
+      {
+        "file": "app/utils/llm/client.py",
+        "line": 1785,
+        "evidence": "_parse_and_validate在schema=None时直接返回raw_content，不做json.loads。"
+      },
+      {
+        "file": "app/utils/llm/client.py",
+        "line": 1044,
+        "evidence": "非空文本被当网关成功返回；输出length转LlmResponseTruncatedError依赖parse/schema异常，故本路径未触发。"
+      },
+      {
+        "file": "app/research/company_profile/stage5_provider.py",
+        "line": 4812,
+        "evidence": "_strict_workpaper_json在网关返回后才解析；JSONDecodeError被包装为CANDIDATE_SCHEMA_INVALID，未进入网关原parse/schema恢复循环。"
+      },
+      {
+        "file": "app/research/company_profile/stage5_provider.py",
+        "line": 4826,
+        "evidence": "report_reading的length拒绝在本地解析/校验之后，本例先抛JSONDecodeError，未到该明确截断拒绝。"
+      },
+      {
+        "file": "app/utils/llm/client.py",
+        "line": 1284,
+        "evidence": "原网关已存在截断后使用原base payload的有界重试；parse/schema错误也有既有限额schema repair。新接线应复用这些原接点。"
+      }
+    ],
+    "limitation": "text路径导致恢复分类/接线失效，是这两次未进入原网关恢复的共同原因；恢复触发不保证能在相同输出上限下得到完整稿，不能据诊断恢复旧成绩或获得新调用。"
+  },
+  "original_owner_minimal_fix_proposal": {
+    "status": "建议；本诊断未实施。其后用户授权6.GS4工程实施，须形成另列离线验证结果，不改本诊断原证据。",
+    "preferred_authorized_direction": "新处理身份通过stage5_provider/workpaper_llm的窄接线使用网关最小JSON对象契约，启用真实json_object及原parse/schema有界恢复；业务字段和可降级metrics仍在当前本地保真标准化校验，旧text/local-shape身份和retained raw兼容。",
+    "safety": "不手补截断字符串/数值/缺失要素，不把局部完整对象晋升为正式稿；不增加provider业务重试循环，不修改共享网关、冻结快照、窗口或旧失败。",
+    "source_accuracy": "两家当前均无画像，源审未启动，准确率未评，不记supported。"
+  },
+  "proposed_positive_and_negative_checks": [
+    {
+      "kind": "正例",
+      "input": "完整JSON对象+stop，字段中存在当前允许局部降级的metric写法",
+      "expect": "网关只检查对象JSON；原本地保真标准化保raw并将该value置null，合法正文/同伴指标不被全严格Pydantic网关误拒。"
+    },
+    {
+      "kind": "正例",
+      "input": "旧text身份及绑定原hash的retained响应",
+      "expect": "旧请求/消费形状及原hash路径不变，新身份hash独立。"
+    },
+    {
+      "kind": "反例",
+      "input": "原北京银行002的同一content/hash",
+      "expect": "原客户端触发parse/truncated既有有界恢复；无新增业务循环，不补尾部业务值。"
+    },
+    {
+      "kind": "反例",
+      "input": "原厦门国贸002的同一content/hash",
+      "expect": "未闭字符串触发同一恢复；原失败不被重写。"
+    },
+    {
+      "kind": "反例",
+      "input": "stop但语法损坏或看似闭合而缺必需业务内容",
+      "expect": "不得仅因stop或json_object成功成为可用稿；本地字段/源约束保持。"
+    },
+    {
+      "kind": "反例",
+      "input": "坏响应重复到原物理/恢复/时间预算上限",
+      "expect": "按原限终止，不重置request身份/预算，不生成API正式画像。"
+    }
+  ],
+  "input_snapshots": [
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/checkpoints/executions/profile-http-535527661f1c11e90d9c1fbeebf14253/receipts/002.json",
+      "sha256": "25bc7d909ac8761eb9d7c895c9714fbd0e16ecfb2bd22bf7326dccf377612178"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/checkpoints/executions/profile-http-535527661f1c11e90d9c1fbeebf14253/receipts/001.json",
+      "sha256": "0d29c2fb369010fdd71e6034fb43a579c11b93b3f3ff4a907fa3f98dc30b966f"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/receipts/http/601169.SH-terminal.json",
+      "sha256": "aec32a74ff04dd80e9fc856a4e9c7059882456ec501647d80fb141f59325bd88"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/receipts/http/601169.SH-detail.json",
+      "sha256": "594b34cd9ec78a5fdff9b4ccfa7c785ed77029ee1f3f3303aaa52f695bb23f38"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/checkpoints/executions/profile-http-d0885ac7208f975f3eeca6e1c3e71c9e/receipts/002.json",
+      "sha256": "bce8d5172fb72b931ca5c38c5c316982bd51d028a080cae9498968d2b734909c"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/checkpoints/executions/profile-http-d0885ac7208f975f3eeca6e1c3e71c9e/receipts/001.json",
+      "sha256": "82d11dcf4ba90b8cd1c249be2d3dbfd13df5cfd55bb1e03af01a0dce16d5c8e6"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/receipts/http/600755.SH-terminal.json",
+      "sha256": "52fed9d28a8ebc23221a677c8139b6c332d5838226d28fb6557941b9dce8d17b"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/receipts/http/600755.SH-detail.json",
+      "sha256": "594b34cd9ec78a5fdff9b4ccfa7c785ed77029ee1f3f3303aaa52f695bb23f38"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/app/utils/llm/client.py",
+      "sha256": "f7e953f74a202c4dd7535522761d3be92f9543c69c50e69ae792110775badea8"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/app/research/company_profile/stage5_provider.py",
+      "sha256": "8ba02115f6283a6e4d2cb7c096919b67fa687e44aea2527b2dcc061a88d2ec54"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-b1-runner-2E90pvD9/app/research/company_profile/workpaper_llm.py",
+      "sha256": "22af3785d480036151298e91bb97b948ca72496acfb5344480474003964c5d3b"
+    },
+    {
+      "path": "/home/python/Quote/data/QuoteBak/company-profile-6gs-audit-eve-cgPSRI2u/audit.json",
+      "sha256": "f3164beef792673ac868abfdddb54a7f7bf607af2669090e8a057efe603fe65b"
+    }
+  ],
+  "restrictions": {
+    "network_calls": 0,
+    "real_model_calls": 0,
+    "code_changes_during_diagnosis": 0,
+    "original_receipt_or_result_writes": 0,
+    "git_writes": 0,
+    "pdf_or_db_copies": 0,
+    "output": "/home/python/Quote/data/QuoteBak/company-profile-6gs-audit-eve-cgPSRI2u/bank-format-diagnosis.json"
+  }
+}

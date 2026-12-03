@@ -1,0 +1,61 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "603899.SH",
+  "name": "晨光股份",
+  "group": "manufacturing",
+  "document_version": "2ac6b67f156167c5d791d8b2ea5890ad0bbdad6382954c0644b63360b9c7010a",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/2a/2ac6b67f156167c5d791d8b2ea5890ad0bbdad6382954c0644b63360b9c7010a.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/主要业务与经营模式、主营业务分析",
+      "pages": [
+        10,
+        11,
+        20,
+        21,
+        22
+      ]
+    }
+  ],
+  "C1": "综合文具供应商与办公服务商，传统文具产销、电商，科力普企业通用物资数智采购及九木/生活馆零售大店并行，不能只写文具制造。",
+  "C2": "书写工具、学生/办公文具和文创产品；科力普向政企客户供应办公/MRO工业品/营销礼品/福利等商品；零售大店提供文创生活商品。",
+  "C3": "传统业务采用自主生产与OEM委外结合，经销/直销/电商等渠道销售；科力普通过商品采购和办公直销供货取得收入，零售大店销售商品。服务业加盟管理费仅为小额科目，不能把科力普全部销售收入当纯平台费。",
+  "important_numbers": [
+    {
+      "name": "公司营业收入",
+      "raw": "25,063,909,836.47",
+      "unit": "人民币元",
+      "page": 20
+    },
+    {
+      "name": "文教办公用品制造与销售/零售业收入",
+      "raw": "8,787,849,273.38/16,216,302,425.98",
+      "unit": "人民币元",
+      "page": 21
+    },
+    {
+      "name": "办公直销",
+      "raw": "15,048,206,300.07",
+      "unit": "人民币元",
+      "page": 22
+    }
+  ],
+  "risk_checks": [
+    "收入分行业、分产品和业务模式不同视图不能相加；科力普包含所有类别办公直销产品。",
+    "制造组是抽样标签，公司真实经营具有制造和零售混合，不从标签猜全部是自产。",
+    "零售业解释为科力普/生活馆销售非晨光产品收入，服务业是加盟管理费；加盟商负担店租和人员等。"
+  ]
+}

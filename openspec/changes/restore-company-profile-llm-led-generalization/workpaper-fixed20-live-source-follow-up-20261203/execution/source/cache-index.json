@@ -1,0 +1,147 @@
+{
+  "assets": {
+    "300014.SZ": {
+      "content_hash": "3bee0ca9a6232c60c53f195d078446a45fd4941bd997258b474cebe835eea3b8",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/3b/derived/business_profile_pdfium_recovery.v4/3bee0ca9a6232c60c53f195d078446a45fd4941bd997258b474cebe835eea3b8_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "618e5b6d86ad9d23ad22c9100569d0ce6b7567e0772f73e5d9c9a80fd434331c",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "002555.SZ": {
+      "content_hash": "4a9903f261df820edca25d92793fd936465c15db3be494031903586b7b251626",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/4a/derived/business_profile_pdfium_recovery.v4/4a9903f261df820edca25d92793fd936465c15db3be494031903586b7b251626_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "7db44ed10771db5a4f915ab03e92744183db06aaad4f00859ab47d5fd04df9eb",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "601169.SH": {
+      "content_hash": "e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/e6/derived/business_profile_pdfium_recovery.v4/e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "ac35b1ae971d19bac6963c6cc31f23b7e010a26c1464cc4ad072032e91dbf2c0",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "600755.SH": {
+      "content_hash": "a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/a9/derived/business_profile_pdfium_recovery.v4/a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "59b5dfb166f110dfa9d63bf6c6ce68547c053ea26af16dc6a666b9ad9d953ab8",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "300207.SZ": {
+      "content_hash": "1bf90eb16fc3b0ba81928df909c06ae13d97d27da23216f37f4a7fc1198bec04",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/1b/derived/business_profile_pdfium_recovery.v4/1bf90eb16fc3b0ba81928df909c06ae13d97d27da23216f37f4a7fc1198bec04_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "b49dc1f5187ce0fe9c173ea6313490e44a502b0336c45fa014da68049ad953dd",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "601633.SH": {
+      "content_hash": "5f1ef188878af8d585bd6fb8151146a720fe1a943f04d2090a29905c15457cdb",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/5f/derived/business_profile_pdfium_recovery.v4/5f1ef188878af8d585bd6fb8151146a720fe1a943f04d2090a29905c15457cdb_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "3a08a0a3af6f06aad2ec1595e4f593ad7051d5526730e79c5687081ecc4d266b",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "603899.SH": {
+      "content_hash": "2ac6b67f156167c5d791d8b2ea5890ad0bbdad6382954c0644b63360b9c7010a",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/2a/derived/business_profile_pdfium_recovery.v4/2ac6b67f156167c5d791d8b2ea5890ad0bbdad6382954c0644b63360b9c7010a_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "4c3e093e4251fd24c7f3533c4c5b0f1c2bb16ae109f2512c456eed521e31f3de",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "920009.BJ": {
+      "content_hash": "6b18df9c40d961c9839bf9bc259b1209a2cad98a88a0f15a4346504898539e3a",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/6b/derived/business_profile_pdfium_recovery.v4/6b18df9c40d961c9839bf9bc259b1209a2cad98a88a0f15a4346504898539e3a_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "e5e0a0a691431a5a0416be86d5ca22c1896c3aa96d31fdc32a9504561067f40a",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "920015.BJ": {
+      "content_hash": "4d2c1612f6f62a9024b8947d7a01b70c40f8f347c2975fa1a05b908d0770695a",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/4d/derived/business_profile_pdfium_recovery.v4/4d2c1612f6f62a9024b8947d7a01b70c40f8f347c2975fa1a05b908d0770695a_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "233c287c2db0b468f2d7162f4fac45c99448e25d86c62c679d6d0b12fd2bb673",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "000582.SZ": {
+      "content_hash": "1866919a47ea00f29cada8a7039e82ba4817051f15964c2396a5f4f3faf695ce",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/18/derived/business_profile_pdfium_recovery.v4/1866919a47ea00f29cada8a7039e82ba4817051f15964c2396a5f4f3faf695ce_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "c73b66bc6afe4cb61f753b3fc11e1afd103b10074ace775b8122a6dba7477e5f",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "600131.SH": {
+      "content_hash": "9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/9a/derived/business_profile_pdfium_recovery.v4/9a137ab5089b9f936451c96cc81d12b1f266030f969aadc5b1e2046a32bd4091_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "4948f2f7ace513bc7a73fc0a5da7cae668603937635b65f1938e55e50419cb4d",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "600125.SH": {
+      "content_hash": "272b4c819250aa6ffecfe0049ef01d955fef064c18b83d2eb6e62dd0fd0f13b0",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/27/derived/business_profile_pdfium_recovery.v4/272b4c819250aa6ffecfe0049ef01d955fef064c18b83d2eb6e62dd0fd0f13b0_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "52bc238ec72a3ff9925a5b4a6a124c314c3c7ece8a92abc71e566b09e4c9cfd4",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "603882.SH": {
+      "content_hash": "80b6e6d4b83b317fee6589c68457e7aedf0db2bdce0c192216e2640d1376350d",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/80/derived/business_profile_pdfium_recovery.v4/80b6e6d4b83b317fee6589c68457e7aedf0db2bdce0c192216e2640d1376350d_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "1a503b128687c702a8b6b5f3b8882bba38dc7923151242f194fa3b9d58641013",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "300413.SZ": {
+      "content_hash": "cd0b370a2e8bd3396df09cdac1545f2e8fa3d842e5090f9e89afb5c1fd1ffdcc",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/cd/derived/business_profile_pdfium_recovery.v4/cd0b370a2e8bd3396df09cdac1545f2e8fa3d842e5090f9e89afb5c1fd1ffdcc_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "d690c3d87968563af17094e5ae0b18527209467d393d29238d3b02da9e30aa02",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "002936.SZ": {
+      "content_hash": "97f6ae4dea8afd9dd6b1f76ee6e6dd01b613542fec26db09befac89167bf7833",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/97/derived/business_profile_pdfium_recovery.v4/97f6ae4dea8afd9dd6b1f76ee6e6dd01b613542fec26db09befac89167bf7833_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "89ac47872d70e3f5a2d3793774a1445ba7f57a2d007ce51a9e4091e522d9a011",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "600109.SH": {
+      "content_hash": "140b5907032dfef9bde799b3d7668d329708d06806ef2eb8423954a5ef29c70d",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/14/derived/business_profile_pdfium_recovery.v4/140b5907032dfef9bde799b3d7668d329708d06806ef2eb8423954a5ef29c70d_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "e9234459c495c0e2dfb9d633fe9136fdf133f4da60b4cc02d7c06d0028c411e6",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "601555.SH": {
+      "content_hash": "1acbe54e5c65fee0dfe5f8c7e5befb78dcca87eca714f2a7b91769f1e915eb1b",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/1a/derived/business_profile_pdfium_recovery.v4/1acbe54e5c65fee0dfe5f8c7e5befb78dcca87eca714f2a7b91769f1e915eb1b_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "5bb4721cd9d2901d47bb7f078bb9f887fae28c3b155918f9ad2df75094297c36",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "600548.SH": {
+      "content_hash": "ec3c4a8c8754e9983e7fd0fbe177c9041488c42e1b8a9b4022bf8593b94e3b57",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/ec/derived/business_profile_pdfium_recovery.v4/ec3c4a8c8754e9983e7fd0fbe177c9041488c42e1b8a9b4022bf8593b94e3b57_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "6aa23366a01e74843772f55161350256fc520d7037cb098436e0baf01915262c",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "001979.SZ": {
+      "content_hash": "1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/1e/derived/business_profile_pdfium_recovery.v4/1ebfc806faa5b9436bb0eaba6dcffc9d99e0fedc577bbb36c14fc0bcf66a2085_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "4c418284a3529a4cea375bbff78c678500dc64c2d65fa689181541d72ccf71ef",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    },
+    "000626.SZ": {
+      "content_hash": "87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676",
+      "artifact_path": "/home/python/Quote/data/filings/announcements/blobs/87/derived/business_profile_pdfium_recovery.v4/87550480388a558010e710cbdcfd7a2693df1e5f36e3176882e70ade4ea37676_57e1dd4f16ef40ff.json.gz",
+      "artifact_sha256": "a8b8366333dee374f8f430b59a29fa9ce3c4f8abf5667c4751a18a021ad60e6b",
+      "owner_version": "business_profile_pdfium_recovery.v4",
+      "parameter_hash": "57e1dd4f16ef40ff1a7c6c04da6c4e766fa32ce87fc6625064328185a8181de2"
+    }
+  },
+  "source_index": "/home/python/Quote/data/QuoteBak/b2-fixed20-native-20261203.Aenz42/cache-index.json",
+  "source_index_sha256": "2b8d399cda48bcd8dee764d1942480ed05630d49a64d3b04bf6347e34e4db84c",
+  "native_empty_pages": 5
+}

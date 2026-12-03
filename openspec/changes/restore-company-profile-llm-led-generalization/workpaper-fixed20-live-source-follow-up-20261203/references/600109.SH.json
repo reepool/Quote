@@ -1,0 +1,68 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "600109.SH",
+  "name": "国金证券",
+  "group": "financial",
+  "document_version": "140b5907032dfef9bde799b3d7668d329708d06806ef2eb8423954a5ef29c70d",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/14/140b5907032dfef9bde799b3d7668d329708d06806ef2eb8423954a5ef29c70d.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/主要业务及主营业务分析",
+      "pages": [
+        17,
+        20,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        43,
+        44
+      ]
+    }
+  ],
+  "C1": "证券及综合资本市场金融服务企业，涵盖财富管理、投资银行、机构服务、资产管理、自营投资及期货等业务。",
+  "C2": "经纪/投顾/金融产品代销与信用融资；股债承销保荐、并购财顾；机构研究销售、托管及基金运营外包；证券/基金/私募股权资管及自有资金证券和衍生品投资、做市。",
+  "C3": "客户交易、承销保荐、财顾研究托管及资管等取得手续费佣金/管理服务费，融资融券等信用业务取得利息，自有资金投资交易取得投资及公允价值等收益。不能将承销融资额/客户资产管理规模直接当营业收入，也不能把自营投资只说成代客收费。",
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw": "8,456,815,830.54",
+      "unit": "人民币元",
+      "page": 43
+    },
+    {
+      "name": "财富/投行/机构/资管/自营分部收入",
+      "raw": "4,132,050,643.13/1,014,786,645.67/580,294,558.37/741,514,142.02/1,623,253,217.01",
+      "unit": "人民币元",
+      "page": 44
+    },
+    {
+      "name": "投资收益/公允价值变动收益",
+      "raw": "2,094,372,749.15/-31,266,586.90",
+      "unit": "人民币元",
+      "page": 44
+    }
+  ],
+  "risk_checks": [
+    "报告先谈行业后谈公司，不能把行业成交/IPO额当公司。",
+    "券商营业成本是财务报表口径，不强套制造业销售成本解释。",
+    "自营分部收入与投资收益不是同科目；公允价值负号不得丢失。"
+  ]
+}

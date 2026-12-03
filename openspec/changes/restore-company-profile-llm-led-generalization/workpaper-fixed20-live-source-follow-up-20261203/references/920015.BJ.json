@@ -1,0 +1,60 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "920015.BJ",
+  "name": "锦华新材",
+  "group": "manufacturing",
+  "document_version": "4d2c1612f6f62a9024b8947d7a01b70c40f8f347c2975fa1a05b908d0770695a",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/4d/4d2c1612f6f62a9024b8947d7a01b70c40f8f347c2975fa1a05b908d0770695a.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第四节管理层讨论与分析/业务概要、经营模式和营业情况",
+      "pages": [
+        12,
+        13,
+        15,
+        16
+      ]
+    }
+  ],
+  "C1": "酮肟系列精细化学品研发、生产和销售企业。",
+  "C2": "硅烷交联剂、羟胺盐、甲氧胺盐酸盐、乙醛肟、羟胺水溶液等，供有机硅密封胶/胶粘剂、农药医药等生产商或贸易商使用；新增电子级羟胺水溶液用于集成电路蚀刻后清洗。",
+  "C3": "向下游制造商/贸易商买断销售自产化工产品取得价款，通过生产技术和成本管理形成盈利；不存在保留风险报酬的代理销售。委外加工是公司供主要原料并支付加工费，不是公司收取受托加工收入。",
+  "important_numbers": [
+    {
+      "name": "营业收入",
+      "raw": "1,032,297,576.85",
+      "unit": "元",
+      "page": 16
+    },
+    {
+      "name": "主营业务收入/其他业务收入",
+      "raw": "1,014,715,549.55/17,582,027.30",
+      "unit": "元",
+      "page": 16
+    },
+    {
+      "name": "新增羟胺盐装置",
+      "raw": "40kt/a",
+      "unit": "装置年产能",
+      "page": 13
+    }
+  ],
+  "risk_checks": [
+    "公司卖密封胶原料交联剂，不等于公司生产终端密封胶。",
+    "40kt/a装置能力不是报告期实际产销；IPO募集资金不当营业收入。",
+    "贸易商是买断客户不是本公司代理销售身份。"
+  ]
+}

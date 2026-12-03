@@ -1,0 +1,53 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "000582.SZ",
+  "name": "北部湾港",
+  "group": "services",
+  "document_version": "1866919a47ea00f29cada8a7039e82ba4817051f15964c2396a5f4f3faf695ce",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/18/1866919a47ea00f29cada8a7039e82ba4817051f15964c2396a5f4f3faf695ce.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "第三节管理层讨论与分析/主要业务及营业收入构成",
+      "pages": [
+        10,
+        14,
+        15
+      ]
+    }
+  ],
+  "C1": "港口集装箱和散杂货装卸堆存及相关配套/增值服务运营企业。",
+  "C2": "为船公司/货主等提供集装箱及散杂货装卸堆存、拖轮、理货、船货代理等港口服务；所经手矿石煤炭等是货种，不是其自产商品。",
+  "C3": "通过为客户完成装卸、堆存及相关作业和辅助港口服务取得服务收入；不能只列吞吐量或把经手货物价值当公司收入，也不无据把协同船公司航线写成公司航运船队运费业务。",
+  "important_numbers": [
+    {
+      "name": "营业收入合计",
+      "raw": "7,613,959,063.58",
+      "unit": "元",
+      "page": 14
+    },
+    {
+      "name": "装卸堆存及相关业务收入/占比",
+      "raw": "7,169,657,303.22/94.16%",
+      "unit": "元/%",
+      "page": 14
+    }
+  ],
+  "risk_checks": [
+    "港口吞吐量、集装箱TEU、吨及可用能力不相互混用。",
+    "港口公司、北港集团及全国行业数据分开。",
+    "拖轮/理货/代理等小项可以概述，不要求每个尾项数字齐全。"
+  ]
+}
