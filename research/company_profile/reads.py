@@ -719,7 +719,7 @@ class CompanyProfileReadService:
             ),
         }
         if isinstance(record, CompanyProfileRuntimeRecordV3):
-            from .workpaper import workpaper_elements, render_workpaper
+            from .workpaper import extraction_calls, workpaper_elements, render_workpaper
             from .workpaper_delivery import project_workpaper_delivery
 
             profile["schema_version"] = "company_profile_common_core_profile.v3"
@@ -739,6 +739,15 @@ class CompanyProfileReadService:
             elements = workpaper_elements(record.workpaper)
             facts = [fact for element in elements.values() for fact in element.facts]
             generation = record.workpaper.generation
+            extraction_models = (
+                list(dict.fromkeys(c.model for c in extraction_calls(generation) if c.model))
+                if generation else []
+            )
+            extraction_model_summary = (
+                " + ".join(extraction_models)
+                if len(extraction_models) > 1
+                else (generation.extraction.model if generation else None)
+            )
             profile["workpaper_summary"] = {
                 "origin": record.workpaper.origin,
                 "business_description": "\n".join(e["fact"]["text"] for e in delivery["facts"]
@@ -748,7 +757,8 @@ class CompanyProfileReadService:
                 "element_fact_counts": {name: len(element.facts) for name, element in elements.items()},
                 "review_status": review.status if review else None,
                 "open_finding_count": sum(f.resolution != "corrected_pending_trust" for f in review.findings) if review else None,
-                "extraction_model": generation.extraction.model if generation else None,
+                "extraction_model": extraction_model_summary,
+                **({"extraction_models": extraction_models} if generation and generation.extraction_phases else {}),
                 "review_model": next((call.model for call in review.calls
                                       if call.purpose == "review_profile_workpaper" and call.contract_status == "accepted"), None) if review else None,
                 "delivery_counts": delivery["counts"],

@@ -92,7 +92,10 @@ def logical_route_snapshot(
     profiles = config.concrete_profiles_for(name)
     resources = {config.resource_for_profile(p).name: config.resource_for_profile(p) for p in profiles}
     contract = {"route": route.safe_dict(), "pool": config.pools[route.pool].safe_dict(),
-        "profiles": [asdict(p) for p in profiles],
+        "profiles": [
+            {k: v for k, v in asdict(p).items() if not (k == "max_output_tokens_cap" and v == 0)}
+            for p in profiles
+        ],
         "resources": {key: asdict(value) for key, value in sorted(resources.items())},
         "orchestration": asdict(config.orchestration)}
     return {"name": name, "pool": route.pool,
@@ -111,12 +114,12 @@ def _validate_route_snapshot(config: Any, spec: _RouteSnapshot) -> None:
 
 
 class _Budget(_PlanModel):
-    seconds: float = Field(gt=0, le=18000)
-    tokens: int = Field(gt=0, le=3_000_000)
-    physical_requests: int = Field(gt=0, le=96)
+    seconds: float = Field(gt=0, le=36000)
+    tokens: int = Field(gt=0, le=15_000_000)
+    physical_requests: int = Field(gt=0, le=192)
     recoveries: int = Field(ge=1)
     logical_seconds: float = Field(gt=0)
-    priced_cost_cny: Decimal = Field(gt=0, le=1000)
+    priced_cost_cny: Decimal = Field(gt=0, le=5000)
     billing_mode: Literal["development_unpriced"]
 
 
@@ -153,6 +156,7 @@ class CompanyProfileTaskPlan(_PlanModel):
     subject_scope_limits: bool = False
     section_guide_version: str | None = None
     source_gap_follow_up: bool = False
+    high_output_compact_mode: bool = False
 
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
@@ -163,6 +167,8 @@ class CompanyProfileTaskPlan(_PlanModel):
             payload.pop("section_guide_version", None)
         if not self.source_gap_follow_up:
             payload.pop("source_gap_follow_up", None)
+        if not self.high_output_compact_mode:
+            payload.pop("high_output_compact_mode", None)
         return payload
 
     @model_validator(mode="after")
@@ -182,8 +188,8 @@ class CompanyProfileTaskPlan(_PlanModel):
             or self.action not in {"run", "first_read", "review_batch"}
         ):
             raise ValueError("source_gap_follow_up requires a v2 single-stock run/first_read/review_batch")
-        if self.budget.seconds > 12600 and not self.source_gap_follow_up:
-            raise ValueError("extended company time requires source_gap_follow_up")
+        if self.budget.seconds > 12600 and not (self.source_gap_follow_up or self.high_output_compact_mode):
+            raise ValueError("extended company time requires source_gap_follow_up or high_output_compact_mode")
         if self.action == "run" and not routed:
             raise ValueError("inline run requires an explicit v2 task plan")
         if self.section_guide_version is not None:
@@ -303,7 +309,7 @@ class CompanyProfileLocalTaskPlan(_PlanModel):
     knowledge_cutoff: date
     output_root: Path
     checkpoint_root: Path
-    max_elapsed_seconds: float = Field(gt=0, le=1800)
+    max_elapsed_seconds: float = Field(gt=0, le=7200)
     saved_draft: _SavedDraft | _SavedCompleteDraft
     consumption_mode: Literal["local_format_only", "local_enrichment_schema_only", "local_complete_response"] = "local_format_only"
 
@@ -369,8 +375,10 @@ class _TaskReceiptTransport:
         _save_result(path, receipt)
         started = time.monotonic()
         try:
+            from utils.llm.transport import strip_reasoning_fields
+
             response = await self.delegate.send(url, headers, payload, timeout_seconds)
-            receipt.update(status_code=response.status_code, response=response.data,
+            receipt.update(status_code=response.status_code, response=strip_reasoning_fields(response.data),
                            provider_request_id=response.provider_request_id)
             return response
         except BaseException as exc:
@@ -487,6 +495,23 @@ async def execute_configured_task(
         profiles[spec.name] = bound
     if not routed:
         config = replace(config, profiles=profiles, routes={}, pools={})
+    if plan.high_output_compact_mode:
+        resolved_concrete = []
+        for spec in (plan.extract, plan.review):
+            if routed:
+                resolved_concrete.extend(
+                    p for p in config.concrete_profiles_for(spec.name) if p.enabled
+                )
+            else:
+                p = config.profiles.get(spec.name)
+                if p is not None and p.enabled:
+                    resolved_concrete.append(p)
+        missing_caps = sorted({p.name for p in resolved_concrete if p.max_output_tokens_cap <= 0})
+        if missing_caps:
+            raise ValueError(
+                "high_output_compact_mode requires explicit max_output_tokens_cap > 0 "
+                f"on all enabled profiles: {', '.join(missing_caps)}"
+            )
     deadline = (entry_started if routed else time.monotonic()) + plan.budget.seconds
     if deadline <= time.monotonic():
         raise TimeoutError("task budget expired while preparing route inputs")
@@ -508,21 +533,24 @@ async def execute_configured_task(
                 _validate_route_snapshot(client.config, spec)
         client.transport = _TaskReceiptTransport(client.transport, run_root / "receipts",
             before_send=check_routes if routed else None)
-        provider = _PlanProvider(client=client, profile=plan.extract.name, max_output_tokens=12000,
-            timeout_seconds=plan.budget.logical_seconds,
-            execution_authorization={"status": "authorized", "approval_reference": plan.approval_reference})
-        provider.document_versions = plan.document_versions
-        if routed:
-            provider.route_specs = (plan.extract, plan.review)
         role_options = {}
         if routed:
             from .workpaper import BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
 
             role_options["business_role_review_policy"] = BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
         identity = workpaper_processing_identity(real=True, review=True, review_profile=plan.review.name,
-            subject_scope_limits=plan.subject_scope_limits, **role_options)
+            subject_scope_limits=plan.subject_scope_limits,
+            compact_high_output=plan.high_output_compact_mode, **role_options)
+        extract_max_out = int(identity.get("workpaper_max_output_tokens", 12000))
+        review_max_out = int(identity.get("review_max_output_tokens", 16384)) if plan.high_output_compact_mode else 16384
+        provider = _PlanProvider(client=client, profile=plan.extract.name, max_output_tokens=extract_max_out,
+            timeout_seconds=plan.budget.logical_seconds,
+            execution_authorization={"status": "authorized", "approval_reference": plan.approval_reference})
+        provider.document_versions = plan.document_versions
+        if routed:
+            provider.route_specs = (plan.extract, plan.review)
         identity.update(logical_request_timeout_seconds=plan.budget.logical_seconds,
-            review_max_output_tokens=16384, repair_profile=plan.extract.name)
+            review_max_output_tokens=review_max_out, repair_profile=plan.extract.name)
         if routed:
             from .workpaper_llm import (
                 NESTED_NUMBERING_PREPROCESSING_VERSION,

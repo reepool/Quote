@@ -484,11 +484,12 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert "scorpio:luna" not in config.provider_resources
     assert profiles["semantic_extraction__scorpio_deepseek"].enabled is True
     assert profiles["semantic_extraction__scorpio_deepseek"].max_concurrency == 60
-    assert profiles["semantic_extraction__scorpio_deepseek"].attempt_timeout_seconds == 420
-    assert profiles["semantic_extraction__scorpio_deepseek"].timeout_seconds == 1500
+    assert profiles["semantic_extraction__scorpio_deepseek"].attempt_timeout_seconds == 600
+    assert profiles["semantic_extraction__scorpio_deepseek"].timeout_seconds == 1800
     assert profiles["semantic_extraction__scorpio_deepseek"].queue_timeout_seconds == 900
     assert profiles["semantic_extraction__scorpio_deepseek"].max_retries == 2
     assert profiles["semantic_extraction__scorpio_deepseek"].min_output_tokens == 32768
+    assert profiles["semantic_extraction__scorpio_deepseek"].max_output_tokens_cap == 65536
     assert config.provider_resources["scorpio:deepseek"].hard_max_concurrency == 60
     assert config.provider_resources["scorpio:deepseek"].default_bulk_concurrency == 54
     assert config.provider_resources["scorpio:deepseek"].reserved_concurrency == 6
@@ -532,6 +533,8 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert profiles["semantic_extraction__zai"].attempt_timeout_seconds == 900
     assert profiles["semantic_extraction__zai"].timeout_seconds == 2700
     assert profiles["semantic_extraction__zai"].queue_timeout_seconds == 1200
+    assert profiles["semantic_extraction__zai"].min_output_tokens == 32768
+    assert profiles["semantic_extraction__zai"].max_output_tokens_cap == 65536
     assert profiles["corporate_action_title_classification__zai"].enabled is True
     assert profiles["corporate_action_title_classification__zai"].reasoning_effort == "high"
     assert profiles["corporate_action_title_classification__zai"].attempt_timeout_seconds == 540
@@ -551,7 +554,10 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert config.provider_resources["zai"].hard_max_concurrency == 20
     assert config.provider_resources["zai"].requests_per_minute == 15
     assert profiles["semantic_extraction__deepseek"].enabled is True
-    assert profiles["semantic_extraction__deepseek"].attempt_timeout_seconds == 360
+    assert profiles["semantic_extraction__deepseek"].attempt_timeout_seconds == 600
+    assert profiles["semantic_extraction__deepseek"].timeout_seconds == 1800
+    assert profiles["semantic_extraction__deepseek"].min_output_tokens == 32768
+    assert profiles["semantic_extraction__deepseek"].max_output_tokens_cap == 65536
     assert (
         profiles["corporate_action_title_classification__deepseek"].enabled
         is True
@@ -578,6 +584,8 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert profiles["workpaper_review__scorpio_grok"].attempt_timeout_seconds == 900
     assert profiles["workpaper_review__scorpio_grok"].timeout_seconds == 2700
     assert profiles["workpaper_review__scorpio_grok"].max_retries == 0
+    assert profiles["workpaper_review__scorpio_grok"].min_output_tokens == 16384
+    assert profiles["workpaper_review__scorpio_grok"].max_output_tokens_cap == 65536
     assert profiles["workpaper_review__scorpio_chatgpt_sol"].enabled is True
     assert profiles["workpaper_review__scorpio_chatgpt_sol"].model == "gpt-6.2-sol"
     assert profiles["workpaper_review__scorpio_chatgpt_sol"].source_label == (
@@ -590,14 +598,19 @@ def test_repository_llm_config_is_enabled_non_secret_and_has_one_owner():
     assert profiles["workpaper_review__scorpio_chatgpt_sol"].attempt_timeout_seconds == 900
     assert profiles["workpaper_review__scorpio_chatgpt_sol"].timeout_seconds == 2700
     assert profiles["workpaper_review__scorpio_chatgpt_sol"].max_retries == 0
+    assert profiles["workpaper_review__scorpio_chatgpt_sol"].min_output_tokens == 16384
+    assert profiles["workpaper_review__scorpio_chatgpt_sol"].max_output_tokens_cap == 65536
     assert profiles["workpaper_review__deepseek"].enabled is True
     assert profiles["workpaper_review__deepseek"].attempt_timeout_seconds == 600
     assert profiles["workpaper_review__deepseek"].timeout_seconds == 2700
+    assert profiles["workpaper_review__deepseek"].min_output_tokens == 32768
+    assert profiles["workpaper_review__deepseek"].max_output_tokens_cap == 65536
     assert profiles["workpaper_review__scorpio_deepseek"].enabled is True
     assert profiles["workpaper_review__scorpio_deepseek"].attempt_timeout_seconds == 600
     assert profiles["workpaper_review__scorpio_deepseek"].timeout_seconds == 2700
     assert profiles["workpaper_review__scorpio_deepseek"].max_retries == 1
     assert profiles["workpaper_review__scorpio_deepseek"].min_output_tokens == 32768
+    assert profiles["workpaper_review__scorpio_deepseek"].max_output_tokens_cap == 65536
     assert profiles["semantic_extraction__scorpio_gemini"].api_key_env == (
         "QUOTE_LLM_SCORPIO_GEMINI_API_KEY"
     )

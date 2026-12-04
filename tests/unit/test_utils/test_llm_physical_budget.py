@@ -510,7 +510,7 @@ def test_workpaper_development_budget_admits_32768_output_and_rejects_excess():
     budget = LlmRunBudget(
         deadline=time.monotonic() + 60,
         prices={},
-        max_tokens=200_000,
+        max_tokens=1_000_000,
         max_requests=4,
         billing_mode=DEVELOPMENT_UNPRICED_BILLING,
         run_authorization="company_profile_workpaper_development.2026-11-11",
@@ -531,5 +531,5 @@ def test_workpaper_development_budget_admits_32768_output_and_rejects_excess():
     assert budget.snapshot()["attempts"][0]["reserved_output_tokens"] == 32_768
 
     with pytest.raises(LlmDeadlineExceededError):
-        asyncio.run(client.complete(_request(max_output_tokens=32_769)))
+        asyncio.run(client.complete(_request(max_output_tokens=327_681)))
     assert budget.snapshot()["denied_request"]["reason"] == "payload_not_admitted"

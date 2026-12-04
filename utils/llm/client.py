@@ -37,6 +37,7 @@ from .transport import (
     AsyncTransport,
     HttpxOpenAICompatibleTransport,
     TransportResponse,
+    _split_content_text,
     bind_stream_summary_sink,
     reset_stream_summary_sink,
 )
@@ -299,6 +300,14 @@ class LlmClient:
                     failover_count=failover_count,
                     budget=budget,
                 )
+                prefer_failover_at_output_cap = self._has_higher_cap_alternate(
+                    pool=pool,
+                    logical_profile=logical_profile,
+                    profile=profile,
+                    selected_source=selected_source,
+                    excluded_sources=excluded_sources,
+                    failover_count=failover_count,
+                )
                 source_attempt_started = time.monotonic()
                 source_attempt_failures: list[dict[str, Any]] = []
                 try:
@@ -310,6 +319,7 @@ class LlmClient:
                         routed_attempt_timeout_seconds=routed_attempt_timeout,
                         logical_request_id=logical_request_id,
                         source_label=selected_source,
+                        prefer_failover_at_output_cap=prefer_failover_at_output_cap,
                     )
                 except LlmError as exc:
                     last_error = exc
@@ -558,6 +568,42 @@ class LlmClient:
         remaining = budget.remaining(time.monotonic())
         return remaining is None or remaining >= config.min_attempt_seconds
 
+    def _has_higher_cap_alternate(
+        self,
+        *,
+        pool: Any,
+        logical_profile: str,
+        profile: LlmProfile,
+        selected_source: str,
+        excluded_sources: set[str],
+        failover_count: int,
+    ) -> bool:
+        """Return True only when an eligible alternate declares a strictly higher cap (> 0)."""
+        config = pool.failover
+        if (
+            not config.enabled
+            or failover_count >= config.max_hops
+            or "response_truncated" not in config.on
+            or profile.max_output_tokens_cap <= 0
+        ):
+            return False
+        blocked = excluded_sources | {selected_source}
+        for member in pool.members:
+            if member.source_label in blocked:
+                continue
+            profile_name = member.profiles.get(logical_profile)
+            if not profile_name:
+                continue
+            candidate = self.config.profiles.get(profile_name)
+            if candidate is None or not candidate.enabled:
+                continue
+            if (
+                candidate.max_output_tokens_cap > 0
+                and candidate.max_output_tokens_cap > profile.max_output_tokens_cap
+            ):
+                return True
+        return False
+
     def _routed_attempt_timeout_seconds(
         self,
         *,
@@ -648,6 +694,7 @@ class LlmClient:
         routed_attempt_timeout_seconds: Optional[float] = None,
         logical_request_id: Optional[str] = None,
         source_label: Optional[str] = None,
+        prefer_failover_at_output_cap: bool = False,
     ) -> LlmResponse:
         if self._closed:
             raise LlmConfigurationError("LLM client is closed")
@@ -709,6 +756,11 @@ class LlmClient:
                     request.max_output_tokens or 0,
                     profile.min_output_tokens,
                 )
+                if profile.max_output_tokens_cap > 0:
+                    effective_max_output_tokens = min(
+                        effective_max_output_tokens,
+                        profile.max_output_tokens_cap,
+                    )
             else:
                 effective_max_output_tokens = None
             timeout_seconds = float(request.timeout_seconds or profile.timeout_seconds)
@@ -801,6 +853,7 @@ class LlmClient:
             last_error: Optional[LlmError] = None
             max_attempts = profile.max_retries + 1
             current_payload = payload
+            current_effective_max_output_tokens = effective_max_output_tokens
             llm_logger.debug(
                 "event=llm.request.prepared profile=%s request_id=%s request_hash=%s "
                 "model=%s mode=%s attempts_max=%s execution_timeout_seconds=%.1f "
@@ -1054,7 +1107,7 @@ class LlmClient:
                         if _is_output_limit_finish_reason(finish_reason):
                             raise LlmResponseTruncatedError(
                                 finish_reason=finish_reason,
-                                requested_output_tokens=effective_max_output_tokens,
+                                requested_output_tokens=current_effective_max_output_tokens,
                                 observed_output_tokens=(
                                     usage.output_tokens if usage is not None else None
                                 ),
@@ -1066,10 +1119,10 @@ class LlmClient:
                         finish_reason,
                     )
                     if (
-                        effective_max_output_tokens is not None
+                        current_effective_max_output_tokens is not None
                         and usage is not None
                         and usage.output_tokens is not None
-                        and usage.output_tokens > effective_max_output_tokens
+                        and usage.output_tokens > current_effective_max_output_tokens
                     ):
                         warnings.extend(
                             (
@@ -1085,7 +1138,7 @@ class LlmClient:
                             request_id,
                             request_hash,
                             profile.max_output_tokens_field,
-                            effective_max_output_tokens,
+                            current_effective_max_output_tokens,
                             usage.output_tokens,
                             finish_reason,
                         )
@@ -1282,11 +1335,40 @@ class LlmClient:
                         (exc.stream_summary or {}).get("reasoning_present"),
                     )
                     if isinstance(exc, LlmResponseTruncatedError):
+                        can_escalate_cap = (
+                            profile.max_output_tokens_cap > 0
+                            and current_effective_max_output_tokens is not None
+                            and current_effective_max_output_tokens < profile.max_output_tokens_cap
+                        )
+                        at_profile_cap = (
+                            profile.max_output_tokens_cap > 0
+                            and current_effective_max_output_tokens is not None
+                            and current_effective_max_output_tokens >= profile.max_output_tokens_cap
+                        )
                         if attempt_count < max_attempts:
-                            # Retry the clean base payload without schema-repair
-                            # prompt bloat (e.g., to reach another upstream behind
-                            # an aggregator); otherwise surface for cross-source failover.
-                            current_payload = payload
+                            if can_escalate_cap:
+                                # Escalate output tokens up to the verified profile cap
+                                # on the clean base payload without lowering reasoning_effort.
+                                current_effective_max_output_tokens = profile.max_output_tokens_cap
+                                escalated_payload = dict(payload)
+                                escalated_payload[profile.max_output_tokens_field] = int(
+                                    current_effective_max_output_tokens
+                                )
+                                current_payload = escalated_payload
+                            elif at_profile_cap and prefer_failover_at_output_cap:
+                                # Already at cap and an alternate member explicitly declares
+                                # a strictly higher cap: fail over immediately.
+                                raise exc
+                            else:
+                                # Preserve clean-payload retries at the current effective
+                                # output ceiling (e.g., for multi-upstream aggregators
+                                # when no alternate has a higher cap).
+                                retry_payload = dict(payload)
+                                if current_effective_max_output_tokens is not None:
+                                    retry_payload[profile.max_output_tokens_field] = int(
+                                        current_effective_max_output_tokens
+                                    )
+                                current_payload = retry_payload
                         else:
                             raise exc
                     elif (
@@ -1958,6 +2040,8 @@ def _diagnostics_from_payload(data: Any) -> tuple[Optional[str], Optional[dict[s
     if not isinstance(data, Mapping):
         return None, None
     raw_summary = data.get("stream_summary")
+    if not isinstance(raw_summary, Mapping):
+        raw_summary = data.get("reasoning_diagnostics")
     summary = dict(raw_summary) if isinstance(raw_summary, Mapping) else None
     finish_reason = None
     choices = data.get("choices")
@@ -1986,9 +2070,15 @@ def extract_message_content(response: TransportResponse) -> tuple[str, Optional[
             stream_summary=summary,
         ) from exc
     if isinstance(content, list):
-        content = "".join(
-            str(item.get("text") or "") for item in content if isinstance(item, Mapping)
-        )
+        content, block_reasoning_chars = _split_content_text(content)
+        if block_reasoning_chars > 0:
+            summary = dict(summary or {})
+            summary["reasoning_present"] = True
+            summary["reasoning_chars"] = max(
+                int(summary.get("reasoning_chars") or 0),
+                block_reasoning_chars,
+            )
+            summary.setdefault("content_chars", len(content))
     text = str(content or "").strip()
     if isinstance(choice, Mapping):
         finish_reason = _optional_text(choice.get("finish_reason")) or finish_reason

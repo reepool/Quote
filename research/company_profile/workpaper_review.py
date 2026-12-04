@@ -621,7 +621,7 @@ def review_execution_failure_signature(review: WorkpaperQualityReview | None) ->
 
 def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft_base=None):
     """Reconstruct saved input, not the safe projection or caller-written facts."""
-    from .workpaper import normalize_workpaper_draft
+    from .workpaper import extraction_calls, normalize_workpaper_draft
     from .reads import _record_processing_identity
 
     paper = record.workpaper
@@ -641,10 +641,17 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
     generation_receipts = []
     if generation is None:
         raise ValueError("review recovery needs original extraction attribution")
-    for call in (generation.selection, generation.extraction):
-        locally_normalized = call is generation.extraction and (
-            generation.local_format_normalization is not None or generation.local_schema_normalization is not None
-            or generation.local_complete_consumption is not None)
+    extraction_stage_calls = extraction_calls(generation)
+    for call in (generation.selection, *extraction_stage_calls):
+        locally_normalized = (
+            not generation.extraction_phases
+            and call is generation.extraction
+            and (
+                generation.local_format_normalization is not None
+                or generation.local_schema_normalization is not None
+                or generation.local_complete_consumption is not None
+            )
+        )
         expected_status = "rejected" if locally_normalized else "accepted"
         items = [item for item in record.workpaper_receipts if item.get("request_id") == call.request_id
                  and item.get("purpose") == call.purpose]

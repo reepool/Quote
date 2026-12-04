@@ -924,6 +924,7 @@ class WorkpaperGenerationMetadata(_Model):
     section_guide_version: str | None = None
     selection: WorkpaperModelCall
     extraction: WorkpaperModelCall
+    extraction_phases: tuple[WorkpaperModelCall, ...] = ()
     local_format_normalization: WorkpaperFormatNormalization | None = None
     local_schema_normalization: WorkpaperUnreadNormalization | None = None
     local_complete_consumption: WorkpaperCompleteConsumption | None = None
@@ -932,6 +933,8 @@ class WorkpaperGenerationMetadata(_Model):
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
         payload = handler(self)
+        if not self.extraction_phases:
+            payload.pop("extraction_phases", None)
         if self.local_format_normalization is None:
             payload.pop("local_format_normalization", None)
         if self.local_schema_normalization is None:
@@ -948,6 +951,13 @@ class WorkpaperGenerationMetadata(_Model):
             raise ValueError("selection model attribution has wrong purpose")
         if self.extraction.purpose != "extract_profile_workpaper":
             raise ValueError("extraction model attribution has wrong purpose")
+        if self.extraction_phases:
+            if len(self.extraction_phases) < 2:
+                raise ValueError("extraction_phases requires at least two extraction phases")
+            if any(call.purpose != "extract_profile_workpaper" for call in self.extraction_phases):
+                raise ValueError("extraction_phases attribution has wrong purpose")
+            if self.extraction_phases[0] != self.extraction:
+                raise ValueError("extraction must match Phase A of extraction_phases")
         if self.local_format_normalization is not None and (
             self.extraction.contract_status != "rejected"
             or self.extraction.response_hash != self.local_format_normalization.original_content_sha256
@@ -966,6 +976,11 @@ class WorkpaperGenerationMetadata(_Model):
         ):
             raise ValueError("local complete consumption must retain its rejected original hash")
         return self
+
+
+def extraction_calls(generation: WorkpaperGenerationMetadata) -> tuple[WorkpaperModelCall, ...]:
+    """Return authoritative extraction calls without duplicating Phase A."""
+    return generation.extraction_phases if generation.extraction_phases else (generation.extraction,)
 
 
 class WorkpaperReviewMetricLimit(_Model):
@@ -1401,11 +1416,12 @@ class CompanyProfileWorkpaper(_Model):
             raise ValueError("evidence document version mismatch")
         if self.generation is not None:
             selected_ids = {item.section_id for item in self.reading_scope.sections}
-            if set(self.generation.extraction.section_ids) != selected_ids:
-                raise ValueError("model extraction attribution does not match selected sections")
             source_pages = {span.page for item in self.evidence for span in item.source_spans}
-            if set(self.generation.extraction.physical_pages) != source_pages:
-                raise ValueError("model extraction attribution does not match supplied pages")
+            for call in extraction_calls(self.generation):
+                if set(call.section_ids) != selected_ids:
+                    raise ValueError("model extraction attribution does not match selected sections")
+                if set(call.physical_pages) != source_pages:
+                    raise ValueError("model extraction attribution does not match supplied pages")
         if self.quality_review is not None:
             sources_set = set(sources)
             for finding in self.quality_review.findings:
@@ -1574,8 +1590,11 @@ def _flatten_independent_narratives(data):
                     kept.append(fact)
                     continue
                 try:
-                    if key == "narrative_facts" and (not isinstance(fact, Mapping) or fact.get("metrics") not in ([], ())):
-                        raise ValueError("narrative_facts requires explicit empty metrics=[]; original metrics not cleared")
+                    if key == "narrative_facts" and (
+                        not isinstance(fact, Mapping)
+                        or ("metrics" in fact and fact["metrics"] not in ([], ()))
+                    ):
+                        raise ValueError("narrative_facts requires omitted or empty metrics=[]; original metrics not cleared")
                     WorkpaperFact.model_validate(fact)
                 except (ValueError, TypeError) as exc:
                     fid = fact.get("fact_id", "未知编号") if isinstance(fact, Mapping) else "未知编号"
@@ -1965,7 +1984,13 @@ def render_workpaper(workpaper: CompanyProfileWorkpaper, *, delivery: Mapping | 
             )
             out.append(f"- 标准化策略：`{normalization.policy}`；操作：{'、'.join(normalization.operations)}。")
             out.append(f"- 原始正文hash：`{normalization.original_content_sha256}`；标准化对象hash：`{normalization.normalized_object_sha256}`。")
-        for label, call in (("选章", workpaper.generation.selection), ("正文抽取", workpaper.generation.extraction)):
+        phase_calls = extraction_calls(workpaper.generation)
+        labeled_calls = [("选章", workpaper.generation.selection)]
+        if len(phase_calls) == 1:
+            labeled_calls.append(("正文抽取", phase_calls[0]))
+        else:
+            labeled_calls.extend((f"正文抽取-阶段{idx}", call) for idx, call in enumerate(phase_calls, 1))
+        for label, call in labeled_calls:
             model = call.model or "模型未知"
             source = call.source_label or "来源未知"
             profile = call.selected_profile or call.logical_profile or "profile未知"

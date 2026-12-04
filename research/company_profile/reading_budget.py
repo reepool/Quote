@@ -60,6 +60,13 @@ def _request_messages(request: ReportSemanticRequestV3):
     )
 
 
+def _effective_output_tokens(requested: int, *, floor: int = 0, cap: int = 0) -> int:
+    effective = max(int(requested or 0), int(floor or 0))
+    if cap > 0:
+        effective = min(effective, int(cap))
+    return effective
+
+
 def _profile_payloads(request: ReportSemanticRequestV3):
     """Build each pool payload once. Fit checks must not serialize the same request twice."""
     messages, schema = _request_messages(request)
@@ -73,7 +80,11 @@ def _profile_payloads(request: ReportSemanticRequestV3):
                 schema_name="company_profile_report_response",
                 mode=LlmClient._select_output_mode(profile, schema),
                 temperature=0,
-                max_output_tokens=max(request.max_output_tokens, profile.min_output_tokens),
+                max_output_tokens=_effective_output_tokens(
+                    request.max_output_tokens,
+                    floor=profile.min_output_tokens,
+                    cap=profile.max_output_tokens_cap,
+                ),
                 max_output_tokens_field=profile.max_output_tokens_field,
                 stream=profile.stream,
                 stream_include_usage=profile.stream_include_usage,
@@ -104,7 +115,11 @@ def _meter_payload(request: ReportSemanticRequestV3, meter: Mapping[str, Any]):
         schema_name="company_profile_report_response",
         mode=mode,
         temperature=0,
-        max_output_tokens=max(request.max_output_tokens, int(meter.get("min_output_tokens") or 0)),
+        max_output_tokens=_effective_output_tokens(
+            request.max_output_tokens,
+            floor=int(meter.get("min_output_tokens") or 0),
+            cap=int(meter.get("max_output_tokens_cap") or 0),
+        ),
         max_output_tokens_field=str(meter.get("max_output_tokens_field") or "max_tokens"),
         stream=bool(meter.get("stream")),
         stream_include_usage=bool(meter.get("stream_include_usage", True)),

@@ -201,6 +201,7 @@ class LlmProfile:
     temperature: float = 0.0
     max_output_tokens_field: str = "max_tokens"
     min_output_tokens: int = 0
+    max_output_tokens_cap: int = 0
     stream: bool = False
     stream_include_usage: bool = True
     disable_thinking: bool = False
@@ -212,6 +213,27 @@ class LlmProfile:
     provider_resource: str = ""
     default_workload: str = "direct"
     source_label: str = ""
+
+    def __post_init__(self) -> None:
+        _strict_int(
+            self.min_output_tokens,
+            field_name=f"LLM profile {self.name} min_output_tokens",
+            minimum=0,
+        )
+        _strict_int(
+            self.max_output_tokens_cap,
+            field_name=f"LLM profile {self.name} max_output_tokens_cap",
+            minimum=0,
+        )
+        if (
+            self.max_output_tokens_cap > 0
+            and self.max_output_tokens_cap < self.min_output_tokens
+        ):
+            raise ValueError(
+                f"LLM profile {self.name} max_output_tokens_cap "
+                f"({self.max_output_tokens_cap}) cannot be less than "
+                f"min_output_tokens ({self.min_output_tokens})"
+            )
 
     @classmethod
     def from_mapping(cls, name: str, value: Mapping[str, Any]) -> "LlmProfile":
@@ -305,6 +327,11 @@ class LlmProfile:
                 field_name=f"LLM profile {name} min_output_tokens",
                 minimum=0,
             ),
+            max_output_tokens_cap=_strict_int(
+                _configured(value, "max_output_tokens_cap", 0),
+                field_name=f"LLM profile {name} max_output_tokens_cap",
+                minimum=0,
+            ),
             stream=value.get("stream") is True,
             stream_include_usage=value.get("stream_include_usage", True) is True,
             disable_thinking=_strict_bool(
@@ -356,6 +383,7 @@ class LlmProfile:
             "temperature": self.temperature,
             "max_output_tokens_field": self.max_output_tokens_field,
             "min_output_tokens": self.min_output_tokens,
+            "max_output_tokens_cap": self.max_output_tokens_cap,
             "stream": self.stream,
             "stream_include_usage": self.stream_include_usage,
             "disable_thinking": self.disable_thinking,
@@ -1241,7 +1269,7 @@ class LlmConfig:
 
     @staticmethod
     def _profile_contract(profile: LlmProfile) -> dict[str, Any]:
-        return {
+        contract = {
             "name": profile.name,
             "provider": profile.provider,
             "model": profile.model,
@@ -1258,6 +1286,9 @@ class LlmConfig:
             "disable_thinking": profile.disable_thinking,
             "reasoning_effort": profile.reasoning_effort,
         }
+        if profile.max_output_tokens_cap > 0:
+            contract["max_output_tokens_cap"] = profile.max_output_tokens_cap
+        return contract
 
     def route_fingerprint(self, name: str) -> str:
         logical_name = str(name or "").strip()

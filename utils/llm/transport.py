@@ -237,6 +237,8 @@ class HttpxOpenAICompatibleTransport:
             if 200 <= response.status_code < 300:
                 raise LlmResponseParseError("LLM provider response root is not an object")
             body = None
+        if body is not None:
+            body = strip_reasoning_fields(body)
         return TransportResponse(
             status_code=response.status_code,
             data=body,
@@ -311,6 +313,8 @@ class HttpxOpenAICompatibleTransport:
                         body = None
                     if body is not None and not isinstance(body, Mapping):
                         body = None
+                    if body is not None:
+                        body = strip_reasoning_fields(body)
                     return TransportResponse(
                         status_code=response.status_code,
                         data=body,
@@ -537,11 +541,17 @@ async def _collect_openai_stream(
             if not isinstance(message, Mapping):
                 message = choice.get("message")
             if isinstance(message, Mapping):
-                fragment = _stream_content_text(message.get("content"))
+                fragment, block_reasoning_chars = _split_content_text(
+                    message.get("content")
+                )
                 if fragment:
                     content_parts.append(fragment)
+                if block_reasoning_chars > 0:
+                    reasoning_chars += block_reasoning_chars
+                    if progress is not None:
+                        progress["reasoning_chars"] = reasoning_chars
                 for key in ("reasoning_content", "reasoning"):
-                    reasoning = _stream_content_text(message.get(key))
+                    reasoning = _raw_reasoning_text(message.get(key))
                     if reasoning:
                         reasoning_chars += len(reasoning)
                         if progress is not None:
@@ -590,7 +600,24 @@ async def _iter_sse_data(lines: AsyncIterator[str]) -> AsyncIterator[str]:
         yield "\n".join(data_lines)
 
 
-def _stream_content_text(value: Any) -> str:
+_REASONING_BLOCK_TYPES = frozenset({"thinking", "reasoning", "thought"})
+_VISIBLE_TEXT_BLOCK_TYPES = frozenset({"text", "output_text"})
+
+
+def _block_type(item: Mapping[str, Any]) -> str:
+    raw = item.get("type")
+    return str(raw).strip().lower() if isinstance(raw, str) else ""
+
+
+def _reasoning_block_text(item: Mapping[str, Any]) -> str:
+    for key in ("text", "thinking", "reasoning", "thought"):
+        val = item.get(key)
+        if isinstance(val, str) and val:
+            return val
+    return ""
+
+
+def _raw_reasoning_text(value: Any) -> str:
     if isinstance(value, str):
         return value
     if not isinstance(value, list):
@@ -599,9 +626,96 @@ def _stream_content_text(value: Any) -> str:
     for item in value:
         if isinstance(item, str):
             parts.append(item)
-        elif isinstance(item, Mapping) and isinstance(item.get("text"), str):
-            parts.append(item["text"])
+        elif isinstance(item, Mapping):
+            text = _reasoning_block_text(item)
+            if text:
+                parts.append(text)
     return "".join(parts)
+
+
+def _split_content_text(value: Any) -> tuple[str, int]:
+    """Extract visible text and count typed reasoning blocks without regex editing."""
+    if isinstance(value, str):
+        return value, 0
+    if not isinstance(value, list):
+        return "", 0
+    parts: list[str] = []
+    reasoning_chars = 0
+    for item in value:
+        if isinstance(item, str):
+            parts.append(item)
+        elif isinstance(item, Mapping):
+            kind = _block_type(item)
+            if kind in _REASONING_BLOCK_TYPES:
+                reasoning_chars += len(_reasoning_block_text(item))
+                continue
+            text = item.get("text")
+            if (not kind or kind in _VISIBLE_TEXT_BLOCK_TYPES) and isinstance(
+                text, str
+            ):
+                parts.append(text)
+    return "".join(parts), reasoning_chars
+
+
+def _stream_content_text(value: Any) -> str:
+    return _split_content_text(value)[0]
+
+
+def strip_reasoning_fields(payload: Any) -> Any:
+    """Strip ephemeral reasoning fields and typed reasoning blocks from JSON envelopes."""
+    if not isinstance(payload, Mapping):
+        return payload
+    cleaned = dict(payload)
+    choices = cleaned.get("choices")
+    if not isinstance(choices, list):
+        return cleaned
+    total_reasoning_chars = 0
+    total_content_chars = 0
+    new_choices: list[Any] = []
+    changed = False
+    for choice in choices:
+        if not isinstance(choice, Mapping):
+            new_choices.append(choice)
+            continue
+        choice_copy = dict(choice)
+        for msg_key in ("message", "delta"):
+            raw_msg = choice_copy.get(msg_key)
+            if not isinstance(raw_msg, Mapping):
+                continue
+            msg_copy = dict(raw_msg)
+            msg_changed = False
+            for r_key in ("reasoning_content", "reasoning"):
+                if r_key in msg_copy:
+                    r_val = msg_copy.pop(r_key)
+                    total_reasoning_chars += len(_raw_reasoning_text(r_val))
+                    msg_changed = True
+            content_val = msg_copy.get("content")
+            if isinstance(content_val, list):
+                kept_blocks: list[Any] = []
+                for item in content_val:
+                    if isinstance(item, Mapping) and _block_type(item) in _REASONING_BLOCK_TYPES:
+                        total_reasoning_chars += len(_reasoning_block_text(item))
+                        msg_changed = True
+                        continue
+                    kept_blocks.append(item)
+                if msg_changed:
+                    msg_copy["content"] = kept_blocks
+                total_content_chars += len(_split_content_text(kept_blocks)[0])
+            elif isinstance(content_val, str):
+                total_content_chars += len(content_val)
+            if msg_changed:
+                choice_copy[msg_key] = msg_copy
+                changed = True
+        new_choices.append(choice_copy)
+    if changed:
+        cleaned["choices"] = new_choices
+    if total_reasoning_chars > 0 and "stream_summary" not in cleaned:
+        cleaned["reasoning_diagnostics"] = {
+            "reasoning_present": True,
+            "reasoning_chars": total_reasoning_chars,
+            "content_chars": total_content_chars,
+        }
+    return cleaned
 
 
 SyncTransportCallable = Callable[

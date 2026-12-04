@@ -17,7 +17,7 @@ from .workpaper_metric_format import (
 from .workpaper import (
     ELEMENT_LABELS, SUPPLY_CHAIN_LABELS, FEATURE_ELEMENT, CompanyProfileWorkpaper, WorkpaperDraftResponse,
     WorkpaperFormatNormalization, WorkpaperGenerationMetadata, WorkpaperCompleteConsumption,
-    WorkpaperModelCall, bind_workpaper_draft, normalize_workpaper_draft,
+    WorkpaperModelCall, bind_workpaper_draft, extraction_calls, normalize_workpaper_draft,
     WORKPAPER_SUBJECT_INSTRUCTIONS,
     BUSINESS_ROLE_REVIEW_FLAG, BUSINESS_ROLE_REVIEW_POLICY, WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS,
     BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS,
@@ -148,7 +148,25 @@ WORKPAPER_READING_STRATEGY = "chapter_workpaper_v1"
 AUTO_FORMAT_RECOVERY = "local_shape_before_retry.v3"
 GATEWAY_JSON_CONTRACT_FLAG = "workpaper_gateway_json_contract"
 GATEWAY_JSON_OBJECT_CONTRACT = "json_object_local_shape.v1"
+OUTPUT_FORMAT_FLAG = "workpaper_output_format"
+COMPACT_MINIFIED_OUTPUT_FORMAT = "compact_minified_core.v1"
+HIGH_OUTPUT_BUDGET_FLAG = "workpaper_high_output_budget"
+HIGH_OUTPUT_BUDGET_POLICY = "tiered_5x_10x.v1"
+SPLIT_FALLBACK_FLAG = "workpaper_split_extraction_fallback"
+SPLIT_FALLBACK_POLICY = "two_phase_4plus4.v1"
+DEFAULT_STANDARD_HIGH_OUTPUT_TOKENS = 60_000
+DEFAULT_LONG_TEXT_HIGH_OUTPUT_TOKENS = 120_000
+DEFAULT_LONG_TEXT_CHAR_THRESHOLD = 40_000
+DEFAULT_AGGREGATE_SECTION_SOFT_TARGET = (35_000, 55_000)
+DEFAULT_AGGREGATE_SECTION_CAP = 80_000
+SPLIT_PHASE_A_ELEMENTS = ("business_structure", "products_services", "revenue_model", "scale_and_mix")
+SPLIT_PHASE_B_ELEMENTS = ("operations_and_inputs", "customers_channels_markets", "operating_drivers", "material_changes")
 ENRICHMENT_UNREAD_RECOVERY = "empty_non_target_unread_status.v1"
+COMPACT_MINIFIED_OUTPUT_INSTRUCTIONS = """Output MUST be single-line minified JSON: no indentation spaces, no pretty-print newlines, and no extra whitespace outside string literals.
+Omit optional keys whose value is null, an empty array [], or equal to the schema default (such as currency=null, comparison_basis=null, uncertainty_reason=null, qualifier="exact", empty facts/narrative_facts/metrics/limitations).
+Apply core-first metric discipline: prioritize main business structure, products/services, earning mechanisms, total company revenue, top primary segment/product/region mixes, and material YoY changes; do NOT expand entire auxiliary balance-sheet schedules, minor subsidiaries, or secondary breakdown tables into dozens of granular metric objects—record omitted detail tables honestly in limitations for optional enrichment."""
+AGGREGATE_SECTION_BUDGET_INSTRUCTIONS = """Target a compact combined selection of roughly 35,000-55,000 characters and keep multi-section selections at or below max_selected_total_characters (default 80,000).
+For banks and large conglomerates, prefer compact operating overview, income-composition, and segment-definition subsections over pulling an entire oversized management discussion block. State unselected scopes honestly in deferred."""
 METRIC_FORMAT_INSTRUCTIONS = """Preserve source-native directional percentage wording
 in raw_value, with unchanged source_unit, unit, qualifier, subject and evidence.
 When this local format cannot safely be normalized, set value=null and explain
@@ -163,6 +181,7 @@ def workpaper_processing_identity(
     subject_scope_limits: bool = False,
     business_role_review_policy: str | None = None,
     gateway_json_object: bool = True,
+    compact_high_output: bool = False,
 ) -> dict[str, Any]:
     if business_role_review_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY):
         raise ValueError("unknown workpaper business role review policy")
@@ -196,6 +215,17 @@ def workpaper_processing_identity(
         identity[BUSINESS_ROLE_REVIEW_FLAG] = business_role_review_policy
     if gateway_json_object:
         identity[GATEWAY_JSON_CONTRACT_FLAG] = GATEWAY_JSON_OBJECT_CONTRACT
+    if compact_high_output:
+        identity.update({
+            OUTPUT_FORMAT_FLAG: COMPACT_MINIFIED_OUTPUT_FORMAT,
+            HIGH_OUTPUT_BUDGET_FLAG: HIGH_OUTPUT_BUDGET_POLICY,
+            SPLIT_FALLBACK_FLAG: SPLIT_FALLBACK_POLICY,
+            "workpaper_max_output_tokens": DEFAULT_STANDARD_HIGH_OUTPUT_TOKENS,
+            "workpaper_long_text_max_output_tokens": DEFAULT_LONG_TEXT_HIGH_OUTPUT_TOKENS,
+            "workpaper_long_text_char_threshold": DEFAULT_LONG_TEXT_CHAR_THRESHOLD,
+            "max_selected_total_characters": DEFAULT_AGGREGATE_SECTION_CAP,
+            "logical_request_timeout_seconds": 1800,
+        })
     if review:
         from .workpaper_review import REVIEW_POLICY, METRIC_LIMIT_POLICY, SUBJECT_REVIEW_POLICY, SUBJECT_LIMIT_POLICY, SUBJECT_LIMIT_FLAG
 
@@ -209,6 +239,8 @@ def workpaper_processing_identity(
             quality_review_profile=review_profile,
             repair_profile="semantic_extraction__deepseek" if real else None,
         )
+        if compact_high_output:
+            identity["review_max_output_tokens"] = DEFAULT_STANDARD_HIGH_OUTPUT_TOKENS
         if subject_scope_limits:
             identity[SUBJECT_LIMIT_FLAG] = SUBJECT_LIMIT_POLICY
         if defer_review:
@@ -529,6 +561,78 @@ def normalize_retained_enrichment_unread(raw: str, target_elements) -> tuple[dic
         target_elements=targets, normalized_elements=tuple(changed))
 
 
+def _extraction_output_tokens(processing_identity: Mapping[str, Any], source_text: str) -> int:
+    base = int(processing_identity.get("workpaper_max_output_tokens", 12_000))
+    if processing_identity.get(HIGH_OUTPUT_BUDGET_FLAG) != HIGH_OUTPUT_BUDGET_POLICY:
+        return base
+    threshold = int(
+        processing_identity.get(
+            "workpaper_long_text_char_threshold",
+            DEFAULT_LONG_TEXT_CHAR_THRESHOLD,
+        )
+    )
+    long_budget = int(
+        processing_identity.get(
+            "workpaper_long_text_max_output_tokens",
+            DEFAULT_LONG_TEXT_HIGH_OUTPUT_TOKENS,
+        )
+    )
+    return max(base, long_budget) if len(source_text) > threshold else base
+
+
+def _is_truncation_provider_error(
+    exc: Exception,
+    rejected_receipts: Sequence[Mapping[str, Any]],
+) -> bool:
+    from utils.llm.errors import LlmResponseTruncatedError
+
+    cause = getattr(exc, "__cause__", None)
+    if isinstance(cause, LlmResponseTruncatedError) or getattr(cause, "code", None) == "response_truncated":
+        return True
+    if any(item.get("finish_reason") == "length" for item in rejected_receipts):
+        return True
+    msg = str(exc).lower()
+    return "finish_reason=length" in msg or "truncated" in msg
+
+
+def _merge_split_workpaper_drafts(
+    phase_a: Mapping[str, Any],
+    phase_b: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Deterministically merge Phase A (core 4) and Phase B (operating 4) drafts."""
+    elems_a = phase_a.get("elements")
+    elems_b = phase_b.get("elements")
+    if not isinstance(elems_a, Mapping) or not isinstance(elems_b, Mapping):
+        raise ValueError("split extraction phases must both return elements mappings")
+    merged_elements: dict[str, Any] = {}
+    for name in SPLIT_PHASE_A_ELEMENTS:
+        if name not in elems_a:
+            raise ValueError(f"split Phase A missing required element: {name}")
+        merged_elements[name] = elems_a[name]
+    for name in SPLIT_PHASE_B_ELEMENTS:
+        if name not in elems_b:
+            raise ValueError(f"split Phase B missing required element: {name}")
+        merged_elements[name] = elems_b[name]
+    merged: dict[str, Any] = {
+        "schema_version": phase_a.get("schema_version") or phase_b.get("schema_version") or "company_profile_workpaper_draft.v1",
+        "elements": merged_elements,
+    }
+    limitations: list[str] = []
+    for src in (phase_a, phase_b):
+        for note in src.get("limitations") or ():
+            if isinstance(note, str) and note.strip() and note not in limitations:
+                limitations.append(note)
+    if limitations:
+        merged["limitations"] = limitations
+    supply_chain = phase_b.get("supply_chain") if phase_b.get("supply_chain") is not None else phase_a.get("supply_chain")
+    if supply_chain is not None:
+        merged["supply_chain"] = supply_chain
+    features = phase_b.get(FEATURE_ELEMENT) if phase_b.get(FEATURE_ELEMENT) is not None else phase_a.get(FEATURE_ELEMENT)
+    if features is not None:
+        merged[FEATURE_ELEMENT] = features
+    return merged
+
+
 def run_workpaper(
     *, report: ReportIdentity, pages: Sequence[Mapping],
     processing_identity: Mapping[str, Any], provider: Any, work_id: str,
@@ -551,6 +655,15 @@ def run_workpaper(
     gateway_json_contract = processing_identity.get(GATEWAY_JSON_CONTRACT_FLAG)
     if gateway_json_contract not in (None, GATEWAY_JSON_OBJECT_CONTRACT):
         raise ValueError("unknown workpaper gateway JSON contract")
+    output_format_policy = processing_identity.get(OUTPUT_FORMAT_FLAG)
+    if output_format_policy not in (None, COMPACT_MINIFIED_OUTPUT_FORMAT):
+        raise ValueError("unknown workpaper output format policy")
+    high_output_policy = processing_identity.get(HIGH_OUTPUT_BUDGET_FLAG)
+    if high_output_policy not in (None, HIGH_OUTPUT_BUDGET_POLICY):
+        raise ValueError("unknown workpaper high output budget policy")
+    split_fallback_policy = processing_identity.get(SPLIT_FALLBACK_FLAG)
+    if split_fallback_policy not in (None, SPLIT_FALLBACK_POLICY):
+        raise ValueError("unknown workpaper split extraction fallback policy")
     if local_only and processing_identity.get("workpaper_review_policy"):
         raise ValueError("local-only format consumption cannot send model review requests")
     if not local_only and real == bool(getattr(provider, "offline_only", False)):
@@ -586,9 +699,16 @@ def run_workpaper(
         include_report_definitions=source_identity.get("section_guide_version") in {
             EVIDENCE_REVIEW_SECTION_GUIDE_VERSION, CORE_SOURCE_PAIRING_SECTION_GUIDE_VERSION})
     selection_id = f"{work_id}:workpaper:sections"
+    all_selection_ids = [selection_id]
     extraction_id = f"{work_id}:workpaper:extract"
+    all_extraction_ids = [extraction_id]
+    split_phase_calls: tuple[WorkpaperModelCall, ...] = ()
     path_ids = {section.section_path: section.section_id for section in index}
     limit = int(processing_identity.get("max_section_characters", 160_000))
+    agg_cap_raw = processing_identity.get("max_selected_total_characters")
+    agg_cap = int(agg_cap_raw) if agg_cap_raw is not None else None
+    if agg_cap is not None and agg_cap <= 0:
+        raise ValueError("max_selected_total_characters must be positive")
     timeout = float(processing_identity.get("logical_request_timeout_seconds", 300))
     retained_selection = None
     normalization = None
@@ -641,30 +761,38 @@ def run_workpaper(
     elif processing_identity.get("workpaper_extraction_resume_hash"):
         raise ValueError("hash-bound extraction continuation payload is missing")
     else:
+        selection_payload = {
+            "report": report.model_dump(mode="json"),
+            "section_columns": ["section_id", "parent_id", "title", "characters"],
+            "sections": [
+                [
+                    section.section_id,
+                    path_ids.get(section.section_path[:-1]),
+                    section.section_path[-1],
+                    section.characters,
+                ]
+                for section in index if new_guide or section.level <= 3
+            ],
+            "max_selected_characters": limit,
+            **({"target_selected_total_characters": list(DEFAULT_AGGREGATE_SECTION_SOFT_TARGET),
+                "max_selected_total_characters": agg_cap} if agg_cap is not None and not enrichment else {}),
+            "section_guide_version": guide_version if new_guide else SECTION_GUIDE_VERSION,
+            "reading_questions": CORE_SOURCE_PAIRING_SECTION_GUIDE if core_source_pairing else EVIDENCE_REVIEW_SECTION_GUIDE if evidence_review else EARNING_CONSIDERATION_SECTION_GUIDE if earning_consideration else EARNING_FIRST_SECTION_GUIDE if earning_first else STAGE_SECTION_GUIDE if new_guide else SECTION_GUIDE,
+            **reading_targets,
+        }
+        selection_instructions = (
+            (CORE_SOURCE_PAIRING_SELECTION_INSTRUCTIONS if core_source_pairing else EVIDENCE_SELECTION_INSTRUCTIONS if evidence_review else STAGE_SELECTION_INSTRUCTIONS if new_guide else SELECTION_INSTRUCTIONS)
+            + ("\n" + EARNING_FIRST_INSTRUCTIONS + "\nSelect compact earning/segment definitions as primary sources when useful, including report-local actor definitions. An oversized financial-report chapter is not a reason to defer all readable children; do not expand to every note." if earning_first else "")
+            + ("\n" + EARNING_CONSIDERATION_INSTRUCTIONS if earning_consideration else "")
+            + ("\n" + AGGREGATE_SECTION_BUDGET_INSTRUCTIONS if agg_cap is not None and not enrichment else "")
+            + ("\nFor this supplemental reading, select complete report-local subsections answering targeted_reading only; do not repeat a whole-company first read." if enrichment else "")
+        )
         selected = complete(
             request_id=selection_id, purpose="select_profile_sections",
             report=report,
-            payload={
-                "report": report.model_dump(mode="json"),
-                "section_columns": ["section_id", "parent_id", "title", "characters"],
-                "sections": [
-                    [
-                        section.section_id,
-                        path_ids.get(section.section_path[:-1]),
-                        section.section_path[-1],
-                        section.characters,
-                    ]
-                    for section in index if new_guide or section.level <= 3
-                ],
-                "max_selected_characters": limit,
-                "section_guide_version": guide_version if new_guide else SECTION_GUIDE_VERSION,
-                "reading_questions": CORE_SOURCE_PAIRING_SECTION_GUIDE if core_source_pairing else EVIDENCE_REVIEW_SECTION_GUIDE if evidence_review else EARNING_CONSIDERATION_SECTION_GUIDE if earning_consideration else EARNING_FIRST_SECTION_GUIDE if earning_first else STAGE_SECTION_GUIDE if new_guide else SECTION_GUIDE,
-                **reading_targets,
-            },
-            instructions=(CORE_SOURCE_PAIRING_SELECTION_INSTRUCTIONS if core_source_pairing else EVIDENCE_SELECTION_INSTRUCTIONS if evidence_review else STAGE_SELECTION_INSTRUCTIONS if new_guide else SELECTION_INSTRUCTIONS)
-                + ("\n" + EARNING_FIRST_INSTRUCTIONS + "\nSelect compact earning/segment definitions as primary sources when useful, including report-local actor definitions. An oversized financial-report chapter is not a reason to defer all readable children; do not expand to every note." if earning_first else "")
-                + ("\n" + EARNING_CONSIDERATION_INSTRUCTIONS if earning_consideration else "")
-                + ("\nFor this supplemental reading, select complete report-local subsections answering targeted_reading only; do not repeat a whole-company first read." if enrichment else ""), response_model=SectionSelection,
+            payload=selection_payload,
+            instructions=selection_instructions,
+            response_model=SectionSelection,
             max_output_tokens=2500, timeout_seconds=timeout,
         )
     selection = SectionSelection.model_validate(selected)
@@ -672,6 +800,46 @@ def run_workpaper(
     by_id = {section.section_id: section for section in index}
     if any(by_id[sid].characters > limit for sid in selection.selected_section_ids):
         raise ValueError("section too broad; choose smaller complete subsections")
+    if (
+        extraction_resume is None
+        and not enrichment
+        and agg_cap is not None
+        and len(selection.selected_section_ids) >= 2
+    ):
+        total_selected_chars = sum(by_id[sid].characters for sid in selection.selected_section_ids)
+        if total_selected_chars > agg_cap:
+            reselect_id = f"{selection_id}:compact"
+            all_selection_ids.append(reselect_id)
+            reselect_payload = {
+                **selection_payload,
+                "prior_selected_section_ids": list(selection.selected_section_ids),
+                "prior_selected_total_characters": total_selected_chars,
+            }
+            reselect_instructions = (
+                selection_instructions
+                + f"\nYour prior multi-section selection totaled {total_selected_chars} characters, exceeding the aggregate cap of {agg_cap}. "
+                  f"Re-select a tighter combination of core subsections whose combined characters are <= {agg_cap} "
+                  "(or select a single indivisible core subsection <= max_selected_characters), recording deferred scopes honestly."
+            )
+            selected = complete(
+                request_id=reselect_id, purpose="select_profile_sections",
+                report=report,
+                payload=reselect_payload,
+                instructions=reselect_instructions,
+                response_model=SectionSelection,
+                max_output_tokens=2500, timeout_seconds=timeout,
+            )
+            selection = SectionSelection.model_validate(selected)
+            chosen_pages = selected_pages(index, selection)
+            if any(by_id[sid].characters > limit for sid in selection.selected_section_ids):
+                raise ValueError("section too broad; choose smaller complete subsections")
+            reselected_total = sum(by_id[sid].characters for sid in selection.selected_section_ids)
+            if len(selection.selected_section_ids) >= 2 and reselected_total > agg_cap:
+                raise ValueError(
+                    f"selected sections ({reselected_total} chars) still exceed aggregate budget ({agg_cap} chars) "
+                    "after compression re-selection"
+                )
+            selection_id = reselect_id
     remap = source_pdf_path is not None
     if remap:
         assert content is not None
@@ -728,41 +896,38 @@ def run_workpaper(
             raise ValueError("local normalization requires the actual rejected extraction attribution")
         extraction_id = failed_call.request_id
     else:
-        try:
-            extracted = complete(
-                request_id=extraction_id, purpose="extract_profile_workpaper",
-                report=report,
-                payload={
-                    "report": report.model_dump(mode="json"),
-                    "reading_scope": packet.reading_scope.model_dump(mode="json"),
-                    "source_text": packet.model_text(),
-                    **recovery_content,
-                    **reading_targets,
-                    **({BUSINESS_ROLE_REVIEW_FLAG: role_policy} if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else {}),
-                    **({"workpaper_prompt_version": prompt_version} if stage_bound else {}),
-                },
-                instructions=(EVIDENCE_EXTRACTION_INSTRUCTIONS if evidence_review else COMPACT_EXTRACTION_INSTRUCTIONS
-                if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY and prompt_version in {WORKPAPER_COMPACT_PROMPT_VERSION, WORKPAPER_STAGE_PROMPT_VERSION}
-                else EXTRACTION_INSTRUCTIONS + ("\n" + METRIC_FORMAT_INSTRUCTIONS if metric_format_policy else "")
-                + ("\n" + WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS if role_policy is not None else "")
-                + ("\n" + WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS if role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY) else "")
-                + ("\n" + WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else ""))
-                + ("\n" + EARNING_FIRST_INSTRUCTIONS if earning_first else "")
-                + ("\n" + EARNING_CONSIDERATION_INSTRUCTIONS if earning_consideration else "")
-                + ("\nThis is a supplemental reading: answer only targeted_reading questions from these original sections. Do not regenerate unrelated profile content. Keep required element keys; non-target elements have no facts and an explicit not-read-for-this-task limitation. Retain any remaining uncertainty; an answer does not establish exhaustive coverage." if enrichment else ""),
-                response_model=WorkpaperDraftResponse,
-                max_output_tokens=int(processing_identity.get("workpaper_max_output_tokens", 12_000)),
-                timeout_seconds=timeout,
-                **({"local_format_recovery": True} if automatic_format else {}),
-                **({"gateway_json_contract": gateway_json_contract} if gateway_json_contract else {}),
-            )
+        source_text = packet.model_text()
+        extract_max_output = _extraction_output_tokens(processing_identity, source_text)
+        base_extraction_payload = {
+            "report": report.model_dump(mode="json"),
+            "reading_scope": packet.reading_scope.model_dump(mode="json"),
+            "source_text": source_text,
+            **recovery_content,
+            **reading_targets,
+            **({BUSINESS_ROLE_REVIEW_FLAG: role_policy} if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else {}),
+            **({"workpaper_prompt_version": prompt_version} if stage_bound else {}),
+        }
+        base_extraction_instructions = (
+            (EVIDENCE_EXTRACTION_INSTRUCTIONS if evidence_review else COMPACT_EXTRACTION_INSTRUCTIONS
+            if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY and prompt_version in {WORKPAPER_COMPACT_PROMPT_VERSION, WORKPAPER_STAGE_PROMPT_VERSION}
+            else EXTRACTION_INSTRUCTIONS + ("\n" + METRIC_FORMAT_INSTRUCTIONS if metric_format_policy else "")
+            + ("\n" + WORKPAPER_BUSINESS_ROLE_INSTRUCTIONS if role_policy is not None else "")
+            + ("\n" + WORKPAPER_QUALITATIVE_CORE_INSTRUCTIONS if role_policy in (BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY) else "")
+            + ("\n" + WORKPAPER_INDEPENDENT_CORE_INSTRUCTIONS if role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY else ""))
+            + ("\n" + EARNING_FIRST_INSTRUCTIONS if earning_first else "")
+            + ("\n" + EARNING_CONSIDERATION_INSTRUCTIONS if earning_consideration else "")
+            + ("\n" + COMPACT_MINIFIED_OUTPUT_INSTRUCTIONS if output_format_policy == COMPACT_MINIFIED_OUTPUT_FORMAT else "")
+            + ("\nThis is a supplemental reading: answer only targeted_reading questions from these original sections. Do not regenerate unrelated profile content. Keep required element keys; non-target elements have no facts and an explicit not-read-for-this-task limitation. Retain any remaining uncertainty; an answer does not establish exhaustive coverage." if enrichment else "")
+        )
+
+        def _reconsume_accepted_extraction(req_id: str, raw_extracted: Any) -> Any:
             if metric_format_policy or role_policy == BUSINESS_ROLE_INDEPENDENT_CORE_POLICY:
                 # The existing provider's legacy normalizer can already have
                 # withheld a metric-bearing fact. Reconsume its exact original
                 # response under this explicit identity, without changing the
                 # provider, original receipt, author, usage or contract status.
                 original_receipts = [item for item in getattr(provider, "workpaper_receipts", ())
-                    if item.get("request_id") == extraction_id and item.get("purpose") == "extract_profile_workpaper"]
+                    if item.get("request_id") == req_id and item.get("purpose") == "extract_profile_workpaper"]
                 if real or any("raw_content" in item for item in original_receipts):
                     if len(original_receipts) != 1:
                         raise ValueError("metric format policy requires one exact extraction receipt")
@@ -771,49 +936,130 @@ def run_workpaper(
                     if (original.get("contract_status") != "accepted" or original.get("finish_reason") != "stop"
                         or not isinstance(raw, str) or hashlib.sha256(raw.encode()).hexdigest() != original.get("response_hash")):
                         raise ValueError("metric format policy requires hash-bound complete extraction bytes")
-                    extracted = _strict_workpaper_json(raw)
-                extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy, prompt_version=prompt_version)
+                    raw_extracted = _strict_workpaper_json(raw)
+                raw_extracted = normalize_workpaper_draft(
+                    raw_extracted, metric_format_policy=metric_format_policy,
+                    business_role_policy=role_policy, prompt_version=prompt_version,
+                )
+            return raw_extracted
+
+        try:
+            extracted = complete(
+                request_id=extraction_id, purpose="extract_profile_workpaper",
+                report=report,
+                payload=base_extraction_payload,
+                instructions=base_extraction_instructions,
+                response_model=WorkpaperDraftResponse,
+                max_output_tokens=extract_max_output,
+                timeout_seconds=timeout,
+                **({"local_format_recovery": True} if automatic_format else {}),
+                **({"gateway_json_contract": gateway_json_contract} if gateway_json_contract else {}),
+            )
+            extracted = _reconsume_accepted_extraction(extraction_id, extracted)
         except SemanticProviderError as extraction_error:
             rejected = [item for item in getattr(provider, "workpaper_receipts", ())
                         if item.get("request_id") == extraction_id and item.get("purpose") == "extract_profile_workpaper"]
-            if (not automatic_format or len(rejected) != 1
-                or rejected[0].get("contract_status") != "rejected"
-                or rejected[0].get("finish_reason") != "stop"):
-                raise
-            raw = rejected[0].get("raw_content")
-            if not isinstance(raw, str) or hashlib.sha256(raw.encode()).hexdigest() != rejected[0].get("response_hash"):
-                raise ValueError("automatic format recovery requires exact rejected bytes")
-            if enrichment and processing_identity.get("enrichment_unread_recovery") == ENRICHMENT_UNREAD_RECOVERY:
-                try:
-                    extracted, schema_normalization = normalize_retained_enrichment_unread(
-                        raw, [target["element"] for target in enrichment["targets"]])
-                    extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy, prompt_version=prompt_version)
-                    WorkpaperDraftResponse.model_validate(extracted, context=validation_context)
-                except (ValueError, TypeError):
-                    # A malformed container may still use the unchanged shape-only owner.
+            if (
+                split_fallback_policy == SPLIT_FALLBACK_POLICY
+                and not enrichment
+                and _is_truncation_provider_error(extraction_error, rejected)
+            ):
+                phase_specs = (
+                    ("phase-a", SPLIT_PHASE_A_ELEMENTS, SPLIT_PHASE_B_ELEMENTS,
+                     "Split extraction Phase A of 2: extract ONLY the four core elements "
+                     f"({', '.join(SPLIT_PHASE_A_ELEMENTS)}) from the supplied source. "
+                     f"For the four Phase B elements ({', '.join(SPLIT_PHASE_B_ELEMENTS)}), set status='unclear', "
+                     "omit facts, and set limitations=['Deferred to split extraction Phase B.']. "
+                     "Omit supply_chain and company_features in Phase A."),
+                    ("phase-b", SPLIT_PHASE_B_ELEMENTS, SPLIT_PHASE_A_ELEMENTS,
+                     "Split extraction Phase B of 2: extract ONLY the four operating elements "
+                     f"({', '.join(SPLIT_PHASE_B_ELEMENTS)}) plus optional supply_chain/company_features if disclosed. "
+                     f"For the four Phase A elements ({', '.join(SPLIT_PHASE_A_ELEMENTS)}), set status='unclear', "
+                     "omit facts, and set limitations=['Extracted in split extraction Phase A.']. "
+                     "Ensure fact_id prefixes are distinct from Phase A (e.g., use op-/cm-/od-/mc- prefixes)."),
+                )
+                phase_outputs: list[Mapping[str, Any]] = []
+                built_phase_calls: list[WorkpaperModelCall] = []
+                selected_section_ids = tuple(item.section_id for item in packet.reading_scope.sections)
+                supplied_pages = tuple(sorted({span.page for item in packet.evidence for span in item.source_spans}))
+                for suffix, target_elems, deferred_elems, phase_note in phase_specs:
+                    phase_req_id = f"{extraction_id}:{suffix}"
+                    all_extraction_ids.append(phase_req_id)
+                    # Keep report, reading_scope, and source_text as the byte-identical leading prefix.
+                    phase_payload = {
+                        **base_extraction_payload,
+                        "split_extraction_phase": {
+                            "phase": suffix,
+                            "target_elements": list(target_elems),
+                            "deferred_elements": list(deferred_elems),
+                        },
+                    }
+                    phase_raw = complete(
+                        request_id=phase_req_id, purpose="extract_profile_workpaper",
+                        report=report,
+                        payload=phase_payload,
+                        instructions=base_extraction_instructions + "\n" + phase_note,
+                        response_model=WorkpaperDraftResponse,
+                        max_output_tokens=extract_max_output,
+                        timeout_seconds=timeout,
+                        **({"local_format_recovery": True} if automatic_format else {}),
+                        **({"gateway_json_contract": gateway_json_contract} if gateway_json_contract else {}),
+                    )
+                    phase_normalized = _reconsume_accepted_extraction(phase_req_id, phase_raw)
+                    WorkpaperDraftResponse.model_validate(phase_normalized, context=validation_context)
+                    phase_receipts = tuple(
+                        item for item in getattr(provider, "workpaper_receipts", ())
+                        if item.get("request_id") == phase_req_id
+                    )
+                    built_phase_calls.append(
+                        _model_call(
+                            phase_receipts, purpose="extract_profile_workpaper", request_id=phase_req_id,
+                            section_ids=selected_section_ids, pages=supplied_pages,
+                        )
+                    )
+                    phase_outputs.append(phase_normalized)
+                extracted = _merge_split_workpaper_drafts(phase_outputs[0], phase_outputs[1])
+                split_phase_calls = tuple(built_phase_calls)
+            else:
+                if (not automatic_format or len(rejected) != 1
+                    or rejected[0].get("contract_status") != "rejected"
+                    or rejected[0].get("finish_reason") != "stop"):
+                    raise
+                raw = rejected[0].get("raw_content")
+                if not isinstance(raw, str) or hashlib.sha256(raw.encode()).hexdigest() != rejected[0].get("response_hash"):
+                    raise ValueError("automatic format recovery requires exact rejected bytes")
+                if enrichment and processing_identity.get("enrichment_unread_recovery") == ENRICHMENT_UNREAD_RECOVERY:
+                    try:
+                        extracted, schema_normalization = normalize_retained_enrichment_unread(
+                            raw, [target["element"] for target in enrichment["targets"]])
+                        extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy, prompt_version=prompt_version)
+                        WorkpaperDraftResponse.model_validate(extracted, context=validation_context)
+                    except (ValueError, TypeError):
+                        # A malformed container may still use the unchanged shape-only owner.
+                        try:
+                            _strict_workpaper_json(raw)
+                        except (ValueError, TypeError):
+                            extracted, normalization = normalize_retained_workpaper_format(raw)
+                            extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy, prompt_version=prompt_version)
+                            schema_normalization = None
+                        else:
+                            raise extraction_error
+                else:
                     try:
                         _strict_workpaper_json(raw)
                     except (ValueError, TypeError):
-                        extracted, normalization = normalize_retained_workpaper_format(raw)
-                        extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy, prompt_version=prompt_version)
-                        schema_normalization = None
+                        pass
                     else:
-                        raise extraction_error
-            else:
-                try:
-                    _strict_workpaper_json(raw)
-                except (ValueError, TypeError):
-                    pass
-                else:
-                    raise  # Preserve the actual schema rejection of complete JSON.
-                extracted, normalization = normalize_retained_workpaper_format(raw)
-                extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy, prompt_version=prompt_version)
-            failed_call = _model_call(rejected, purpose="extract_profile_workpaper", request_id=extraction_id,
-                section_ids=tuple(item.section_id for item in packet.reading_scope.sections),
-                pages=tuple(sorted({span.page for item in packet.evidence for span in item.source_spans})),
-                include_rejected=True)
+                        raise  # Preserve the actual schema rejection of complete JSON.
+                    extracted, normalization = normalize_retained_workpaper_format(raw)
+                    extracted = normalize_workpaper_draft(extracted, metric_format_policy=metric_format_policy, business_role_policy=role_policy, prompt_version=prompt_version)
+                failed_call = _model_call(rejected, purpose="extract_profile_workpaper", request_id=extraction_id,
+                    section_ids=tuple(item.section_id for item in packet.reading_scope.sections),
+                    pages=tuple(sorted({span.page for item in packet.evidence for span in item.source_spans})),
+                    include_rejected=True)
+    tracked_ids = set(all_selection_ids) | set(all_extraction_ids)
     receipts = tuple(item for item in getattr(provider, "workpaper_receipts", ())
-                     if item.get("request_id") in {selection_id, extraction_id})
+                     if item.get("request_id") in tracked_ids)
     if retained_selection is not None:
         receipts = (dict(retained_selection, receipt_origin="retained_receipt"), *receipts)
     if local_only:
@@ -825,6 +1071,17 @@ def run_workpaper(
     author_identity = extraction_resume.get("original_processing_identity", {}) if local_only else processing_identity
     if local_only and (not author_identity.get("prompt_version") or not author_identity.get("preprocessing_version")):
         raise ValueError("retained extraction processing identity is required")
+    primary_extraction_call = (
+        split_phase_calls[0]
+        if split_phase_calls
+        else failed_call
+        if normalization is not None or schema_normalization is not None or complete_consumption is not None
+        else _model_call(
+            receipts, purpose="extract_profile_workpaper", request_id=extraction_id,
+            section_ids=tuple(item.section_id for item in packet.reading_scope.sections),
+            pages=tuple(sorted({span.page for item in packet.evidence for span in item.source_spans})),
+        )
+    )
     generation = WorkpaperGenerationMetadata(
         prompt_version=str(author_identity.get("prompt_version") or WORKPAPER_PROMPT_VERSION),
         preprocessing_version=str(author_identity.get("preprocessing_version") or "unknown"),
@@ -837,15 +1094,20 @@ def run_workpaper(
         local_complete_consumption=complete_consumption,
         local_metric_format_policy=(LOCAL_METRIC_PRESERVATION_POLICY
             if metric_format_policy == LOCAL_METRIC_PRESERVATION_POLICY else None),
-        extraction=failed_call if normalization is not None or schema_normalization is not None or complete_consumption is not None else _model_call(
-            receipts, purpose="extract_profile_workpaper", request_id=extraction_id,
-            section_ids=tuple(item.section_id for item in packet.reading_scope.sections),
-            pages=tuple(sorted({span.page for item in packet.evidence for span in item.source_spans})),
-        ),
+        extraction=primary_extraction_call,
+        extraction_phases=split_phase_calls,
     )
     if real:
-        for stage in (generation.selection, generation.extraction):
-            expected_status = "rejected" if (normalization is not None or schema_normalization is not None or complete_consumption is not None) and stage is generation.extraction else "accepted"
+        for stage in (generation.selection, *extraction_calls(generation)):
+            expected_status = (
+                "rejected"
+                if (
+                    not generation.extraction_phases
+                    and (normalization is not None or schema_normalization is not None or complete_consumption is not None)
+                    and stage is generation.extraction
+                )
+                else "accepted"
+            )
             if stage.contract_status != expected_status or not stage.model or not stage.source_label:
                 raise ValueError(f"actual model attribution is incomplete for {stage.purpose}")
     workpaper = bind_workpaper_draft(

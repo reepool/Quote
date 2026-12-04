@@ -59,6 +59,7 @@ STRICT_BILLING = "strict"
 DEVELOPMENT_UNPRICED_BILLING = "development_unpriced"
 DEVELOPMENT_PAYLOAD_BYTE_LIMIT = 65_536
 DEVELOPMENT_MAX_OUTPUT_TOKENS = 4_000
+WORKPAPER_DEVELOPMENT_MAX_OUTPUT_TOKENS = 327_680
 # Half of the 120000 development ledger. One unknown failure can be resent once.
 # This is not a payload cap; DEVELOPMENT_PAYLOAD_BYTE_LIMIT remains the hard cap.
 DEVELOPMENT_RECOVERY_RESERVATION = 60_000
@@ -154,7 +155,7 @@ class LlmRunBudget:
         authorized_s30 = run_authorization == "company_profile_s30_observation.2026-11-02"
         authorized_s28 = run_authorization == "company_profile_s28_observation.2026-11-01"
         if authorized_workpaper:
-            token_cap, request_cap, cost_cap = 3_000_000, 96, Decimal(1000)
+            token_cap, request_cap, cost_cap = 15_000_000, 192, Decimal(5000)
         elif authorized_s41 or authorized_s38 or authorized_s35 or authorized_s32:
             token_cap, request_cap, cost_cap = 120_000, 16, Decimal(10)
         elif authorized_s31:
@@ -316,7 +317,7 @@ class LlmRunBudget:
             payload_exceeded = self.billing_mode == DEVELOPMENT_UNPRICED_BILLING and (
                 payload_bytes > payload_limit
                 or output > (
-                    32_768
+                    WORKPAPER_DEVELOPMENT_MAX_OUTPUT_TOKENS
                     if self.run_authorization == "company_profile_workpaper_development.2026-11-11"
                     else DEVELOPMENT_MAX_OUTPUT_TOKENS
                 )
