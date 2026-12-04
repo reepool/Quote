@@ -6,8 +6,9 @@ Company-profile workpaper extraction, review, repair, verification, and task ent
 Under the new versioned processing identity, the system SHALL:
 1. Scale extraction `max_output_tokens` from the legacy `12,000` baseline by **5x–10x** according to selected source-text length (for example, `60,000` for standard packets and `120,000` for long-text packets exceeding `40,000` characters), delegating final upstream-safe clamping to the selected profile's `max_output_tokens_cap`.
 2. Scale review, targeted repair, and final verification `max_output_tokens` (removing the hard-coded `16,384` / `12,000` ceilings in `task_entry.py` and `workpaper_review.py`) to versioned expanded budgets (`60,000–120,000`, clamped by each review/repair profile's `max_output_tokens_cap`) so dense reports do not truncate downstream after extraction succeeds.
-3. Raise the per-company task token budget validation ceiling in `task_entry.py` from `3,000,000` to at least `15,000,000` (supporting `5,000,000–10,000,000` per-company token budgets) and align `logical_request_timeout_seconds`, `max_elapsed_seconds`, `seconds`, `physical_requests`, and `priced_cost_cny` bounds across `workpaper_llm.py`, `task_entry.py`, and `http_tasks.py` so high-output reasoning calls and recoveries are not prematurely aborted by legacy `620s` / `1800s` timeouts.
-4. Preserve legacy processing identities, historical task plans, and previously frozen failure/acceptance receipts unchanged.
+3. Require that every enabled concrete profile resolved for `shared_semantic` and `workpaper_review` under the new 5x–10x high-output processing identity declares an explicit verified `max_output_tokens_cap > 0` (failing closed at admission/preflight if missing, so expanded `60,000–120,000` caller budgets cannot leak unclamped to an upstream with a lower API ceiling and trigger non-retryable HTTP 400 errors).
+4. Raise the per-company task token budget validation ceiling in `task_entry.py` from `3,000,000` to at least `15,000,000` (supporting `5,000,000–10,000,000` per-company token budgets) and align `logical_request_timeout_seconds`, `max_elapsed_seconds`, `seconds`, `physical_requests`, and `priced_cost_cny` bounds across `workpaper_llm.py`, `task_entry.py`, and `http_tasks.py` so high-output reasoning calls and recoveries are not prematurely aborted by legacy `620s` / `1800s` timeouts.
+5. Preserve legacy processing identities, historical task plans, and previously frozen failure/acceptance receipts unchanged.
 
 #### Scenario: Long-text report packet requests expanded 5x-10x extraction and review output budgets
 - **WHEN** an extraction and source-review run executes under the new versioned processing identity for a long annual-report packet (`source_text` length `> 40,000` characters)
@@ -18,6 +19,10 @@ Under the new versioned processing identity, the system SHALL:
 #### Scenario: Task plan accepts 5x-10x per-company token and extended timeout budgets
 - **WHEN** an authorized company-profile task plan specifies a per-company token budget of `5,000,000` or `10,000,000` tokens and extended logical/elapsed timeouts
 - **THEN** `task_entry.py` and `http_tasks.py` validate and apply those budgets to `LlmRunBudget` without rejecting them at legacy `3,000,000` token or `1,800s` elapsed ceilings
+
+#### Scenario: High-output identity fails closed if target review or extraction profile lacks explicit max_output_tokens_cap
+- **WHEN** a run under the new 5x–10x high-output processing identity resolves an enabled `shared_semantic` or `workpaper_review` concrete profile whose `max_output_tokens_cap` is `0` (unset)
+- **THEN** preflight/admission fails closed with a configuration error before sending a `60,000–120,000` wire request that could trigger HTTP 400
 
 #### Scenario: Legacy processing identity keeps original baseline behavior
 - **WHEN** a caller or replay invokes a legacy processing identity without the new budget/format contract flag
@@ -43,25 +48,31 @@ Local strict JSON parsing, source-literal binding, single-metric `raw`/`null` pr
 ### Requirement: First-read section selection SHALL enforce a coherent aggregate character budget without deadlocking on indivisible core subsections
 First-read section selection in `workpaper_llm.py` SHALL complement the existing per-section limit (`max_section_characters`) with an explicit aggregate selected-section character budget (recommended soft target `35,000–55,000` characters and configurable normal multi-section cap, default `80,000` characters, surfaced in the selection prompt and validated locally).
 
-To avoid deadlocking when a report contains an indivisible core operating subsection larger than the normal multi-section aggregate cap:
-1. When a multi-section selection (2 or more sections) exceeds the normal aggregate cap (`80,000` chars), the adapter MUST perform at most one bounded compression re-selection prompt informing the model of the selected total and target budget, guiding banks and conglomerates to pick compact operating overview, income-composition, and segment-definition subsections.
-2. If a valid single indivisible core subsection (`<= max_section_characters`)—or a re-selected minimal set within `max_section_characters`—cannot be shrunk below `80,000` chars without dropping core business coverage, the adapter MUST allow it to proceed within `max_section_characters` and rely on expanded 5x–10x output budgets and two-phase split fallback rather than deadlocking with zero draft.
-3. Unselected subsections MUST remain honestly recorded in `deferred` / `limitations` and MUST NOT be treated as "not disclosed".
+To avoid deadlocking when a report contains an indivisible core operating subsection larger than the normal multi-section aggregate cap while still strictly enforcing the cap on multi-section sprawl:
+1. If a report selects a single valid indivisible core subsection (`len(selected_section_ids) == 1` and `<= max_section_characters`), the adapter MUST allow it to proceed directly without wasting a re-selection call and rely on expanded 5x–10x output budgets and two-phase split fallback.
+2. When a multi-section selection (`len(selected_section_ids) >= 2`) exceeds the normal aggregate cap (`80,000` chars), the adapter MUST perform at most one bounded compression re-selection prompt using a distinct `request_id` informing the model of the selected total and `80,000`-character budget, guiding banks and conglomerates to pick compact operating overview, income-composition, and segment-definition subsections.
+3. The re-selected result MUST satisfy either `sum(characters) <= 80,000` or reduction to a single valid subsection (`len == 1` and `<= max_section_characters`); if a multi-section re-selection still exceeds `80,000` chars, the adapter MUST fail closed rather than silently dispatching an unbounded multi-section packet.
+4. When compression re-selection succeeds, `WorkpaperGenerationMetadata.selection` MUST bind to the final effective selection's exact `request_id` and receipt while retaining the initial oversized selection receipt in execution audit/budget accounting.
+5. Unselected subsections MUST remain honestly recorded in `deferred` / `limitations` and MUST NOT be treated as "not disclosed".
 
-#### Scenario: Oversized multi-section selection triggers bounded compression re-selection
-- **WHEN** a bank annual report's initial selection picks 6 subsections totaling `112,000` characters (exceeding the `80,000` normal multi-section cap)
-- **THEN** the adapter issues one bounded re-selection prompt with the aggregate character budget to obtain a more compact subsection combination before dispatching extraction
+#### Scenario: Oversized multi-section selection succeeds after bounded compression re-selection
+- **WHEN** a bank annual report's initial selection picks 6 subsections totaling `112,000` characters (exceeding the `80,000` normal multi-section cap) and the one bounded re-selection (with its own `request_id`) narrows the selection to 4 subsections totaling `52,000` characters
+- **THEN** extraction proceeds on the `52,000`-character pack, `WorkpaperGenerationMetadata.selection` binds to the final re-selection `request_id`, and both selection calls are accounted in run budget/receipts
+
+#### Scenario: Multi-section re-selection that still exceeds 80K fails closed
+- **WHEN** a multi-section selection totaling `112,000` characters triggers compression re-selection and the model returns 5 subsections still totaling `111,500` characters
+- **THEN** the adapter fails closed instead of silently bypassing the `80,000`-character multi-section cap
 
 #### Scenario: Indivisible single core subsection above 80K does not deadlock
-- **WHEN** an annual report's smallest complete core operating subsection is `88,000` characters (`<= max_section_characters=160,000`) and is selected on its own
-- **THEN** the adapter permits the valid single-section packet to proceed to high-budget extraction rather than rejecting it into a zero-draft deadlock
+- **WHEN** an annual report's smallest complete core operating subsection is `88,000` characters (`<= max_section_characters=160,000`) and is selected on its own (`len == 1`)
+- **THEN** the adapter permits the valid single-section packet to proceed directly to high-budget extraction without an unnecessary re-selection call or zero-draft deadlock
 
 ### Requirement: Oversized annual reports SHALL support a lineage-complete bounded two-phase split extraction fallback
 When a full 8-element extraction under the new processing identity still fails with `LlmResponseTruncatedError` after gateway output-cap escalation and pool failover—and remaining company token, request, and deadline budgets permit—`workpaper_llm.py` SHALL execute a deterministic, bounded two-phase split extraction fallback:
 1. **Phase A (Core 4 elements)**: Extract `business_structure`, `products_services`, `revenue_model`, and `scale_and_mix`.
 2. **Phase B (Operating 4 elements)**: Extract `operations_and_inputs`, `customers_channels_markets`, `operating_drivers`, and `material_changes` (plus optional `company_features` / `supply_chain` only if disclosed in the same packet).
 3. **Shared source prefix & deterministic merge**: Both phases MUST receive the byte-identical canonical `source_text` and `reading_scope` prefix (maximizing upstream prompt-cache reuse) and MUST be merged deterministically into one standard `WorkpaperDraftResponse`.
-4. **Lineage and receipt contract compatibility**: `WorkpaperGenerationMetadata` (`workpaper.py`), `workpaper_llm.py`, `workpaper_review.py`, and `reads.py` SHALL support multi-phase extraction lineage via an optional backward-compatible `extraction_phases: tuple[WorkpaperModelCall, ...] = ()` field (omitted on legacy single-call drafts), validating each phase's own exact `request_id`, `raw_content`, and `response_hash` independently without fabricating a synthetic single-call `raw_content` hash or breaking existing single-receipt checks.
+4. **Lineage, author attribution, and non-duplicating usage contract**: `WorkpaperGenerationMetadata` (`workpaper.py`) SHALL add an optional backward-compatible `extraction_phases: tuple[WorkpaperModelCall, ...] = ()` field (omitted on legacy single-call drafts). On split drafts, `extraction` MUST hold Phase A's exact real `WorkpaperModelCall` (never a fabricated merged `request_id`, `response_hash`, or synthetic model name) and `extraction_phases` MUST hold `(phase_a, phase_b)`. All receipt validation, usage aggregation, Markdown rendering, and API metadata consumers (`workpaper.py`, `workpaper_llm.py`, `workpaper_review.py`, `reads.py`) MUST iterate through one authoritative `extraction_calls(generation)` helper (returning `extraction_phases` when non-empty, else `(extraction,)`) so Phase A is never double-counted and multi-model split drafts expose all actual phase models rather than misattributing the entire draft to Phase A's model alone.
 5. **Fail-closed partial handling**: If either phase fails or truncates, the adapter MUST NOT guess, patch, or promote a half-merged draft as a complete profile.
 
 #### Scenario: Truncated 8-element extraction recovers via lineage-complete 4+4 split
@@ -71,6 +82,10 @@ When a full 8-element extraction under the new processing identity still fails w
 #### Scenario: Failure in Phase B does not publish a partial merged profile
 - **WHEN** Phase A succeeds but Phase B fails due to truncation or budget exhaustion
 - **THEN** no partial 4-element profile is promoted as a complete automatic profile and both phase receipts and failure diagnostics are preserved
+
+#### Scenario: Cross-model two-phase split reports accurate multi-model attribution without double-counting usage
+- **WHEN** Phase A executes on `deepseek-v4-flash` and Phase B executes on `glm-5.3-flash` during a two-phase split fallback
+- **THEN** `extraction_calls(generation)` returns exactly `(phase_a, phase_b)` with zero double-counting of Phase A tokens, and API/Markdown projections expose both actual phase models instead of attributing the entire draft solely to `deepseek-v4-flash`
 
 #### Scenario: Legacy single-call workpaper metadata shape is unchanged
 - **WHEN** a standard single-call extraction succeeds (without split fallback)

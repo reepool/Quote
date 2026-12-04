@@ -3,7 +3,7 @@
 ### Requirement: Reasoning text SHALL be stripped strictly at protocol boundaries without heuristic answer text editing
 The gateway MUST treat model reasoning text (`reasoning_content`, `reasoning`, or structured content blocks typed as `thinking`, `reasoning`, or `thought`) strictly as transient in-flight inference state and MUST NOT retain it in normalized response envelopes, persisted receipts, logs, or downstream prompt contexts once a provider call completes or fails.
 
-Both streaming (`_collect_openai_stream`) and non-streaming (`_send_json`, including both 2xx and non-2xx JSON response bodies) transport paths MUST strip `reasoning_content` and `reasoning` text fields from `choices[*].message` before returning `TransportResponse.data`, while preserving numeric usage and stream telemetry (`usage.completion_tokens_details.reasoning_tokens`, `stream_summary.reasoning_chars`, `stream_summary.reasoning_present`) for accounting and diagnostics.
+Both streaming (`_collect_openai_stream`) and non-streaming (`_send_json`, including both 2xx and non-2xx JSON response bodies) transport paths MUST strip `reasoning_content` and `reasoning` text fields from `choices[*].message` before returning `TransportResponse.data`, while preserving numeric usage and lightweight reasoning telemetry (`usage.completion_tokens_details.reasoning_tokens`, `reasoning_chars`, `reasoning_present`) across both streaming and non-streaming responses so empty-content diagnostics (`reasoning is not the answer`) remain consistent when a model emits only reasoning without visible content.
 
 When `choices[*].message.content` (or streaming `delta.content`) is a list of structured content blocks, both `utils/llm/transport.py` (`_stream_content_text`) and `utils/llm/client.py` (`extract_message_content`) MUST filter blocks by `type`: keep only plain strings or mapping blocks whose `type` is absent, `"text"`, or `"output_text"`, and skip blocks whose `type` is `"thinking"`, `"reasoning"`, or `"thought"`.
 
@@ -28,6 +28,11 @@ Downstream gateway repair loops (`_repair_payload`) and returned `LlmResponse` o
 #### Scenario: Non-standard inline tag in plain content is not heuristically stripped
 - **WHEN** a non-standard upstream mixes `<think>...</think>` directly into a plain string `content` field on a JSON-schema or `json_object` request
 - **THEN** the gateway does not regex-edit the visible string and fails closed via strict JSON parsing
+
+#### Scenario: Non-streaming provider response emits only reasoning without visible content
+- **WHEN** a non-streaming provider response contains non-empty `reasoning_content` (or only `thinking` blocks in `content`) and empty visible content
+- **THEN** `_send_json` strips the reasoning text while recording numeric `reasoning_present=true` and `reasoning_chars`
+- **AND** `extract_message_content` raises the `"reasoning is not the answer"` parse diagnostic rather than a generic empty-content error
 
 #### Scenario: Schema repair does not propagate prior reasoning text
 - **WHEN** a response fails local JSON or schema validation and triggers `_repair_payload`
@@ -72,8 +77,8 @@ The gateway MUST decide response success from local parsing and schema validatio
 When a concrete attempt fails with `response_truncated`:
 1. The gateway MUST NOT append a `schema_repair` correction message containing the truncated or empty prior response to `messages`, and MUST NOT downgrade `reasoning_effort` or enable `disable_thinking`.
 2. If same-source retries remain and the attempt's effective `max_output_tokens` was strictly below the profile's `max_output_tokens_cap` (when `max_output_tokens_cap > 0`), the gateway MUST escalate the retry payload's output-token budget toward `profile.max_output_tokens_cap` (subject to remaining `LlmRunBudget`) on the clean base payload.
-3. If the attempt already executed at `profile.max_output_tokens_cap` and the logical route has an eligible alternate member whose output cap is strictly higher (or uncapped, `max_output_tokens_cap == 0`), the gateway MUST skip redundant capped same-source retries and surface `response_truncated` immediately for bounded cross-source failover.
-4. If the attempt already executed at `profile.max_output_tokens_cap` and no eligible alternate member has a higher cap (for example, when retrying an aggregator backed by multiple independent upstreams), the gateway MUST preserve the profile's configured bounded `max_retries` on the clean base payload before surfacing `response_truncated` for failover.
+3. If the attempt already executed at `profile.max_output_tokens_cap` (`> 0`) and the logical route has an eligible alternate member with an explicitly declared strictly higher cap (`alternate.max_output_tokens_cap > profile.max_output_tokens_cap`, both `> 0`; an unset `0` cap MUST NOT be treated as higher), the gateway MUST skip redundant capped same-source retries and surface `response_truncated` immediately for bounded cross-source failover.
+4. If the attempt already executed at `profile.max_output_tokens_cap` and no eligible alternate member has an explicitly declared higher cap (for example, when retrying an aggregator backed by multiple independent upstreams, or when alternates have equal/lower/unset caps), the gateway MUST preserve the profile's configured bounded `max_retries` on the clean base payload before surfacing `response_truncated` for failover.
 
 #### Scenario: Provider exceeds the requested budget but returns valid JSON
 - **WHEN** provider usage reports more output tokens than requested and the complete response passes local JSON and schema validation
@@ -84,10 +89,10 @@ When a concrete attempt fails with `response_truncated`:
 - **WHEN** an attempt sent with `max_completion_tokens=32768` and `reasoning_effort="high"` ends with `finish_reason="length"` and invalid JSON on a profile with `max_output_tokens_cap=65536` and remaining retries
 - **THEN** the next retry sends the clean base payload with `max_completion_tokens=65536` and unchanged `reasoning_effort="high"` without schema-repair prompt bloat
 
-#### Scenario: Truncated attempt at profile cap fast-fails over when a higher-cap alternate exists
-- **WHEN** an attempt sent at `max_completion_tokens == profile.max_output_tokens_cap` (e.g. `32768`) ends with `finish_reason="length"` and invalid JSON under a logical route that has an eligible alternate member with `max_output_tokens_cap=65536` (or `0`)
+#### Scenario: Truncated attempt at profile cap fast-fails over only when an explicitly higher-cap alternate exists
+- **WHEN** an attempt sent at `max_completion_tokens == profile.max_output_tokens_cap` (e.g. `32768`) ends with `finish_reason="length"` and invalid JSON under a logical route that has an eligible alternate member with explicitly declared `max_output_tokens_cap=65536`
 - **THEN** the gateway skips redundant identical retries on the lower-cap profile and surfaces `response_truncated` immediately so pool failover switches to the higher-cap member
 
-#### Scenario: Truncated attempt at profile cap preserves aggregator retry when no higher-cap alternate exists
-- **WHEN** an attempt on multi-upstream aggregator `scorpio:deepseek-flash` (`max_retries=2`) ends with `finish_reason="length"` at its cap and no remaining alternate pool member has a higher cap
-- **THEN** the gateway preserves bounded same-profile clean-payload retries before failing over
+#### Scenario: Truncated attempt at profile cap preserves aggregator retry when alternates are equal, lower, or unset (cap=0)
+- **WHEN** an attempt on multi-upstream aggregator `scorpio:deepseek-flash` (`max_retries=2`, `max_output_tokens_cap=65536`) ends with `finish_reason="length"` at its cap and remaining alternate pool members have `max_output_tokens_cap <= 65536` or unset (`0`)
+- **THEN** the gateway does NOT misclassify `0` as higher and preserves bounded same-profile clean-payload retries before failing over
