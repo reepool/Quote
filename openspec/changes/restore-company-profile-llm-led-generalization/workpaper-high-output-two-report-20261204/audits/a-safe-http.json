@@ -1,0 +1,8 @@
+{
+  "profiles": 2,
+  "original_http_detail_and_batch": 200,
+  "query_export_fresh_original_http_equal": true,
+  "bank_two_source_only_visible": true,
+  "new_model_calls": 0,
+  "production_service_modified": false
+}

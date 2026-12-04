@@ -1,0 +1,45 @@
+{
+  "schema_version": "6gt_bank_saved_review_limits.v1",
+  "action": "review_batch",
+  "instrument_ids": [
+    "601169.SH"
+  ],
+  "max_submissions": 1,
+  "request_id": "6gt-bank-saved-binding-review-20261204",
+  "task_id": "profile-http-183790695be4f40f315ecaba71174768",
+  "base_reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+  "base_workpaper_sha256": "bc7e8434d398070e2e9fa814bdf5969fff4ee5cfddd25f734a38f22d3b8e68a6",
+  "original_bank_deadline_utc": "2026-12-04T16:44:35.757254+00:00",
+  "maximum_seconds": 10800,
+  "safety_margin_seconds": 600,
+  "duration_rule": "floor(min(10800, original_absolute_deadline-now-600)); recalculate after DNS/TLS before submit",
+  "remaining_bank_budget": {
+    "tokens": 4908065,
+    "physical_requests": 30,
+    "recoveries": 12,
+    "max_per_logical_request": 3,
+    "logical_seconds": 1800,
+    "priced_cost_cny": "20",
+    "billing_mode": "development_unpriced"
+  },
+  "old_bank": {
+    "tokens": 91935,
+    "physical_requests": 2,
+    "recoveries": 0,
+    "charged_cost_cny": "unknown"
+  },
+  "old_other": {
+    "tokens": 451268,
+    "physical_requests": 10,
+    "charged_cost_cny": "unknown"
+  },
+  "original_group": {
+    "tokens": 10000000,
+    "physical_requests": 64,
+    "seconds": 36600,
+    "priced_cost_cny": "40",
+    "start_wall_time": 1796384674.8893018
+  },
+  "source_gap_follow_up": "original owner at most one",
+  "high_output_compact_mode": true
+}

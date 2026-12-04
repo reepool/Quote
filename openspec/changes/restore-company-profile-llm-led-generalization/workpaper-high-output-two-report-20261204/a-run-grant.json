@@ -1,0 +1,21 @@
+{
+  "owner": "A",
+  "authorized": true,
+  "seal_sha256": "990d38634996b038171c8bfa791cc48523cf27b776a8cb77fcdec1b021bea745",
+  "cohort_id": "6gt-high-output-two-report-20261204",
+  "approved_tool_environment": {
+    "tool": "functions.exec_command",
+    "environment_id": "quote-6gt-approved-exec-20261204",
+    "permission_mode": "require_escalated"
+  },
+  "reference_freeze": {
+    "601169.SH": {
+      "document_version": "e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae",
+      "reference_sha256": "96140f210dad76dde042c705b457ad9f1e1fe8a5aa2f374560b3a2a530da2410"
+    },
+    "600755.SH": {
+      "document_version": "a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc",
+      "reference_sha256": "edbeae957e938c5e2da83931a169b0156238505b53a1d045c7f53e9a078747a7"
+    }
+  }
+}

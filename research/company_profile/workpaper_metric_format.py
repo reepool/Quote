@@ -51,7 +51,8 @@ def check_local_metric_units(metric):
             raise ValueError("source_unit cannot relabel the raw monetary magnitude")
     if unit is not None and source is not None and unit != source:
         if not (isinstance(unit, str) and isinstance(source, str) and (
-            ((source, unit) in {("%", "百分点"), ("％", "百分点"), ("个百分点", "百分点")}
+            (source, unit) == ("个百分点", "百分点")
+            or ((source, unit) in {("%", "百分点"), ("％", "百分点")}
              and (metric.get("value") is not None or isinstance(raw, str) and raw.endswith("个百分点")))
             or bool(_money_unit_spelling(unit) and _money_unit_spelling(unit) == _money_unit_spelling(source))
             or source.replace("／", "/") == unit.replace("／", "/"))):
@@ -124,7 +125,7 @@ def _preserve_local_metric(metric):
         return False
     if metric.get("qualifier", "exact") not in {"exact", local_metric_qualifier(raw)}:
         return False
-    if (metric.get("unit") == "百分点" and metric.get("source_unit") in {"%", "％", "个百分点"}
+    if (metric.get("unit") == "百分点" and metric.get("source_unit") in {"%", "％"}
         and not raw.endswith("个百分点")):
         return False  # A format fallback cannot decide a rate/point interpretation.
     if value is not None:

@@ -916,6 +916,14 @@ class WorkpaperCompleteConsumption(_Model):
     policy: Literal["complete_saved_response.v1"] = "complete_saved_response.v1"
     original_content_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     normalized_object_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    original_contract_status: Literal["rejected", "accepted"] = "rejected"
+
+    @model_serializer(mode="wrap")
+    def preserve_legacy_shape(self, handler):
+        payload = handler(self)
+        if self.original_contract_status == "rejected":
+            payload.pop("original_contract_status", None)
+        return payload
 
 
 class WorkpaperGenerationMetadata(_Model):
@@ -971,10 +979,10 @@ class WorkpaperGenerationMetadata(_Model):
             raise ValueError("local schema normalization must retain its rejected original hash")
         if self.local_complete_consumption is not None and (
             self.local_format_normalization is not None or self.local_schema_normalization is not None
-            or self.extraction.contract_status != "rejected"
+            or self.extraction.contract_status != self.local_complete_consumption.original_contract_status
             or self.extraction.response_hash != self.local_complete_consumption.original_content_sha256
         ):
-            raise ValueError("local complete consumption must retain its rejected original hash")
+            raise ValueError("local complete consumption must retain its original contract status and hash")
         return self
 
 
@@ -1973,7 +1981,7 @@ def render_workpaper(workpaper: CompanyProfileWorkpaper, *, delivery: Mapping | 
         out.extend(["", "## 模型处理记录", ""])
         if workpaper.generation.local_complete_consumption is not None:
             consumption = workpaper.generation.local_complete_consumption
-            out.append("完整保存响应本地消费：未新增供应商调用或费用，原抽取合同仍为rejected；本地待核候选与后续源审分列。")
+            out.append(f"完整保存响应本地消费：未新增供应商调用或费用，原抽取合同仍为{consumption.original_contract_status}；本地待核候选与后续源审分列。")
             out.append(f"- 本地消费策略：`{consumption.policy}`；原始正文hash：`{consumption.original_content_sha256}`；消费对象hash：`{consumption.normalized_object_sha256}`。")
         if workpaper.generation.local_format_normalization is not None:
             normalization = workpaper.generation.local_format_normalization

@@ -1,0 +1,4189 @@
+{
+  "schema_version": "company_profile_independent_pdf_audit.v1",
+  "completed_at": "2026-12-04T13:11:56.943467+00:00",
+  "role": "6.GT A独立源核辅审；仅厦门国贸当前最终稿事实/数字核验，核心及全卡由A裁决",
+  "instrument_id": "600755.SH",
+  "write_root": "/home/python/Quote/data/QuoteBak/company-profile-6gt-audit-xgO31yH5",
+  "inputs": {
+    "api_receipt": "/home/python/Quote/data/QuoteBak/company-profile-6gt-b-ervx214L/receipts/http/600755.SH-detail.json",
+    "api_receipt_sha256": "9f605ba58af94883f27231f547531170de8e48e647bd6ca96fbbc9af96fb0ba7",
+    "workpaper_file_sha256": {
+      "/home/python/Quote/data/QuoteBak/company-profile-6gt-b-ervx214L/output/company_profile_common_core.v1/bp-work-08961d74465d126a9a76672a.json": "1d11fb4084ba6f7170db960a9cb6b01fec9f5be1be531f57af04123d0ab87a3f",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gt-b-ervx214L/output/company_profile_common_core.v1/bp-work-f25165f1b75b03bb6eea4d8b.json": "7d2ea384eaf4e37c6f451c294b6627d15648ca8c35bee4637753ba5de4496555"
+    },
+    "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/a9/a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc.pdf",
+    "pdf_expected_sha256": "a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc",
+    "pdf_actual_sha256": "a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc",
+    "pdf_sha256_matches": true,
+    "pdf_pages": 293,
+    "fact_hash_convention": "sha256(json.dumps(actual API fact, ensure_ascii=False, sort_keys=True).encode(utf-8)); 与workpaper_fact_hash同JSON约定，局部指标移除后以当前API对象重算；另留原workpaper对象hash。"
+  },
+  "method": {
+    "original_pdf_read_with": "pypdf.PdfReader; physical_pages are 1-based; extract_text(extraction_mode=layout)",
+    "physical_pages_read": [
+      5,
+      7,
+      8,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      34,
+      36,
+      126,
+      154,
+      155,
+      156,
+      223,
+      224,
+      226,
+      227,
+      243,
+      260,
+      277
+    ],
+    "page_count_read": 31,
+    "page_text_hashes": {
+      "5": "16af2f3cb1dc14a94479f1af0fd54b9b71c04d435951b06ed72342b68c84123c",
+      "7": "20b17a3d3cccc9d59a09db493d499097ce3a1b53585abc268dd807a24e8419da",
+      "8": "abcfaff5bc3d9935fe1d9c9750b24a85e14182476569aa01f54b8454365cdc1e",
+      "13": "e567f61e9f14ccad4e722513566e1b0d8cbae3b66af05ca444605cc27f88d3f6",
+      "14": "46ffaa1910d87a31a2688ed2f6d5ec9a2d8512b8a0560d6a99bfbb66b0f205d0",
+      "15": "2f6ff7a234350688733f2d828b85e3e8a1489b45a29add99d3dac546be8c5067",
+      "16": "87ddd3577d444d6daf3f51227a88c13563b5bc9953b904c8c65cf4e60e2c452c",
+      "17": "22b050938d76504fb6ad4781458e45dd8414f3febcbacc6b4cb5b6983d418229",
+      "18": "33650eaf77a272c0049fb8161888118a92126568d9b664516c06402a929127ee",
+      "19": "2869cfebe4559cf737129827a21f12ec2c6d8c58e5f596d441a07ddb632f140a",
+      "20": "a4c1cf25837f882f64551b53d933cf9734e3415536cf303020520acb3569802c",
+      "21": "ec2052557ab0aa919d60e7e01c67d54c9091917c4e553b09cb7feabcf6af7c79",
+      "22": "483757000324e24a8ea8464f775130b5a770fa698446722c8c83b7c131506b23",
+      "23": "b89c7add9c36d9d78b15f94b4b1587f2522be287ef589f9d624cf76ad0168c32",
+      "24": "c465feb7d8c3e1674821204db9c1d72b827e9d925fae339997da65e6d2d048b9",
+      "25": "1dca8222ba0640d99638f1850a304bea5df24d7d3e2ae7e95fc641a9006a2f0b",
+      "26": "5193b87afac508b99cd47b88e6047ca3ce8a3c03462d006667c8c87345ecdd6e",
+      "27": "a39acbeadb47e1513593e17d3aa99838affebdbe940abb4a43afdcce4e28a883",
+      "34": "f59d0342af05107c6d647fca943e5a1c0647eec42dd3adf536fc722597768175",
+      "36": "d2220e1b6cc906cd913bb5cd0bd9b657e5040871ed1df37d5019db36453fb653",
+      "126": "07dda6b53d63a567abf2ec14d522032d50292016af81727199fa8bc3cc4467bb",
+      "154": "2199d15abb47c32bdec992fd8bd96b3e657f92ee5ba45a749e9fb2f53c2df3af",
+      "155": "352308ed9b228e7d42371ad6b6ed7419a44910f3fcb207ba7cfeec1cc4c42b88",
+      "156": "0c297011d4fb8162c396a53ea9d63f2d23b72ce5b6958049b1e361fcb029d182",
+      "223": "363a93f28f1c2b7c91ed4be3d54b729096a18e483cfae7d56fee6c5cba16b063",
+      "224": "74da2acbbebe8ef517ea94470c6b5b4c2344a1e5207ef8aace50727858543951",
+      "226": "37ed8232854a815cc6d7d3ede06022818f1d0635439b23e399154b3d5233f216",
+      "227": "1410c6e2780e80587a3e732a93593cc797a99ce127148a8c38a4a8d546e96587",
+      "243": "de37380abf7ed77dddc1882555e723eb490fc39e74f11e3b8bc0584adc7094bf",
+      "260": "1da2ccaae758abad5b80f0e6a51a82c568acbe07f6c08550e4be0588059d6179",
+      "277": "8ff2ff2d63859236dc7cdc569f1623c32dd87520fd6ed6873ea4eae7f1166890"
+    },
+    "model_review_used_as_truth": false,
+    "external_industry_rank_database_checked": false,
+    "scope": "所有75当前非空事实正文，以及82当前可见metrics的raw/value/单位/币种/主体/期间/比较/近似；正文及comparison_basis含数也核原页，不把未结构化数字当已标准化。未扩读其他章节补全产品，不裁三问或全卡通过。"
+  },
+  "summary": {
+    "current_nonempty_fact_records": 75,
+    "current_api_reviewed_records": 69,
+    "current_api_limited_records": 6,
+    "original_pdf_source_supported_records": 75,
+    "source_supported_with_existing_limits_records": 6,
+    "unverified_current_records": 0,
+    "confirmed_current_fact_or_numeric_errors": 0,
+    "source_supported_but_exact_subject_unresolved_records": 1,
+    "unresolved_subject_fact_ids": [
+      "OD-F2"
+    ],
+    "fully_redundant_records_not_counted_again": 8,
+    "nonsuperseded_nonempty_records_after_cross_fact_deduplication": 67,
+    "accounting_policy_records_combined_into_one_audit_unit": 11,
+    "conservative_source_support_audit_units": 57,
+    "support_in_declared_57_audit_units": {
+      "supported": 57,
+      "unverified": 0,
+      "confirmed_errors": 0
+    },
+    "audit_unit_count_is_not_A_core_or_card_denominator": true,
+    "whole_fact_objects_withheld_from_current_api": 2,
+    "whole_fact_model_source_review_rejected_or_source_reference_only": 1,
+    "whole_fact_format_not_adopted": 1,
+    "old_metric_objects_removed_from_current_api": 2,
+    "superseded_null_fact_records_excluded": 56,
+    "current_structured_metric_entries": 82,
+    "current_metric_entries_independently_source_checked": 82,
+    "current_metric_value_nonnull_entries": 82,
+    "current_metric_value_null_entries": 0,
+    "current_exact_value_and_clear_subject_entries": 73,
+    "current_approximate_or_lower_bound_entries": 9,
+    "current_unclear_subject_metric_entries": 3,
+    "exact_calculation_eligible_fields_coverage": {
+      "numerator": 73,
+      "denominator": 82,
+      "percent": 89.02439
+    },
+    "unique_structured_metric_entries_after_cross_reading_deduplication": 73,
+    "unique_exact_value_and_clear_subject_entries": 64,
+    "unique_exact_calculation_eligible_fields_coverage": {
+      "numerator": 64,
+      "denominator": 73,
+      "percent": 87.671233
+    },
+    "calculation_coverage_caveat": "分母限当前API metrics，不是所有正文数字。所有82 value虽非null，9个约数/下界（含3主体unclear）不按精确值算；已移除的2旧metrics不算可计算。正文及比较字符串中的未结构化数字仍只是可引用，不能用此比例声称全文数字均已标准化或不同口径可相加。",
+    "new_error_notification_needed": false,
+    "A_core_recall_and_full_card_decision": "not_assessed_by_auxiliary_auditor"
+  },
+  "deduplication_notes": {
+    "rule": "对象不是metrics计数；完全或由现有对象组合覆盖的8记录不另计。11条同章收入政策合为一个核验单元，但各自原句仍逐条审；未把政策拆句充当11个独立业务交付。部分重叠但有新内容保留并标关系。57为本辅审保守核源单元，非A的正式核心或全卡分母。",
+    "fully_covered_records": {
+      "SM-N1": [
+        "SM-F1",
+        "SM-F7"
+      ],
+      "rm-f01": [
+        "SM-F1",
+        "SM-F4"
+      ],
+      "rm-f02": [
+        "SM-F5"
+      ],
+      "rm-f03": [
+        "SM-F6"
+      ],
+      "rm-n01": [
+        "PS-N1"
+      ],
+      "rm-n14": [
+        "PS-N4"
+      ],
+      "rm-n15": [
+        "PS-N4"
+      ],
+      "rm-n16": [
+        "BS-N4"
+      ]
+    },
+    "combined_accounting_policy": {
+      "fact_ids": [
+        "rm-n03",
+        "rm-n04",
+        "rm-n05",
+        "rm-n06",
+        "rm-n07",
+        "rm-n08",
+        "rm-n09",
+        "rm-n10",
+        "rm-n11",
+        "rm-n12",
+        "rm-n13"
+      ],
+      "physical_pages": [
+        154,
+        155,
+        156
+      ],
+      "unit_count": 1,
+      "reason": "同一收入确认/计量政策块；不能用政策条款数量证明典型合同具体收费已披露。"
+    },
+    "partial_overlap_with_distinct_content": {
+      "CF-F1": [
+        "BS-N1",
+        "OI-N2"
+      ],
+      "rm-n02": [
+        "PS-N2"
+      ],
+      "CM-N2": [
+        "OI-N1"
+      ],
+      "MC-N8": [
+        "SM-F2"
+      ],
+      "RM-N4": [
+        "SM-F4"
+      ],
+      "RM-N2": [
+        "SM-F4"
+      ]
+    },
+    "structured_metric_duplicate_entries": 9,
+    "medical_boundary": "PS-N4/rm-n14/rm-n15为同一SPD定义及新增合作段；rm-n16重复控股关系。rm-f04是派尔特新增财务数据，独立保留；不得把SPD项目一概归派尔特。"
+  },
+  "already_withheld_items": [
+    {
+      "fact_id": "RM-F1",
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "current_fact_sha256": null,
+      "visible_current_fact": false,
+      "kind": "format_not_adopted",
+      "basis": "当前API active information_gaps明确该事实因normalized value不保原值/单位而未作为结论采用；当前非空fact及metrics中不存在。不追加重审原模型raw，不把旧候选列为当前错。"
+    },
+    {
+      "fact_id": "RM-N3",
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "current_fact_sha256": null,
+      "visible_current_fact": false,
+      "kind": "source_review_repair_rejected",
+      "physical_pages": [
+        260
+      ],
+      "basis": "当前API只保unclear缺项，未返回该事实。独立原260页确认同时有已应用及未应用套期会计两类；整体化旧断言不能接受，但已不在75当前非空对象内。OI-F3的分类影响数据独立有源。"
+    },
+    {
+      "fact_id": "SM-F6",
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "original_metric_index": 2,
+      "metric_name": "金属及金属矿产行业期现毛利率",
+      "visible_current_metric": false,
+      "physical_pages": [
+        15
+      ],
+      "basis": "原文为经营品类行1.41%，旧行业标签已从API metrics移除；保真正文有源，不把被隔离标签重新计入当前错误。"
+    },
+    {
+      "fact_id": "CF-F3",
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "original_metric_index": 0,
+      "metric_name": "总股本",
+      "visible_current_metric": false,
+      "physical_pages": [
+        126
+      ],
+      "basis": "万股指标错误带人民币currency已移除；正文股数213,762.1097万股及人民币注册资本213,762.1097万元均有源，但不自动恢复结构化股本字段。"
+    }
+  ],
+  "remaining_boundaries_for_A": [
+    "补读会计政策支持控制权/履约义务及主要责任人与代理人规则，未披露典型供应链合同具体定价、结算和各服务实际收费分配；不据此自动关闭API仍保留的partial问题。",
+    "SPD定义和项目进展有源，具体承接主体、付款人和收费依据仍未唯一明确；其为可选补充，核心/全卡由A裁定。",
+    "约数、超过/余数、集团与分部/子公司及自有/管理口径均按原文限制使用；经营货量不是产量，营业收入不是纯服务费或净利润。",
+    "行业地位、福布斯及荣誉只确认本PDF这样披露，未做外部数据库真实性认证；本审不推为全市场或未见样本质量。"
+  ],
+  "objects": [
+    {
+      "sequence": 1,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "BS-N1",
+      "fact_sha256": "aa2b023bd6021253871c7c5046a26661a0f7b1e083399e9b98518dd1479d77fa",
+      "workpaper_original_fact_sha256": "aa2b023bd6021253871c7c5046a26661a0f7b1e083399e9b98518dd1479d77fa",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0005"
+      ],
+      "physical_pages": [
+        13
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原13页直接称国内领先、第一梯队、首批示范、5A级供应链服务及积极发展健康业务。只确认报告这样披露，不外查排名数据库。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/BS-N1",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 2,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "BS-N2",
+      "fact_sha256": "9b7dc83b6e2ced5dc70ae837d742b2d74eb2dfa12db2aa868cb73198e36fe062",
+      "workpaper_original_fact_sha256": "9b7dc83b6e2ced5dc70ae837d742b2d74eb2dfa12db2aa868cb73198e36fe062",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0032"
+      ],
+      "physical_pages": [
+        126
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原126页公司概况直接列批发和零售贸易业中的批发业、供应链管理及健康科技业务；保留报告默认集团表述，不推为某子公司。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/BS-N2",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 3,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "BS-N3",
+      "fact_sha256": "44b64d9583f0a36232eba38eec235a48dad77487fdafb4ab72787263246d865e",
+      "workpaper_original_fact_sha256": "44b64d9583f0a36232eba38eec235a48dad77487fdafb4ab72787263246d865e",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0050",
+        "source-0051"
+      ],
+      "physical_pages": [
+        277
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原277页逐项列三个报告分部及各自业务，集团管理层定期评价并分配资源；未把分部抵销前收入当集团收入。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/BS-N3",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 4,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "BS-N4",
+      "fact_sha256": "c779ee5ea9220ed98c91b4d26d317c99c29529f774da5c4ad5d8341d8f9d0b0c",
+      "workpaper_original_fact_sha256": "c779ee5ea9220ed98c91b4d26d317c99c29529f774da5c4ad5d8341d8f9d0b0c",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "physical_pages": [
+        5
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原5页释义分别列国贸控股为控股股东、北京派尔特医疗为控股子公司，报告期为2025年1—12月。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/BS-N4",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 5,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "BS-N5",
+      "fact_sha256": "dee2c707bd1d46061ffda0e4a0b3e81334dc434fe6df5f73e75c414b917dbe5c",
+      "workpaper_original_fact_sha256": "dee2c707bd1d46061ffda0e4a0b3e81334dc434fe6df5f73e75c414b917dbe5c",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0027",
+        "source-0038"
+      ],
+      "physical_pages": [
+        34,
+        243
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原34页八个主体的全称、子公司/参股公司及贸易/制造/加工/证券业务均相符；243页集团构成确列供应链板块境内外物流、运输、贸易主体。未说全部供应链收入均自产。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/BS-N5",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 6,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "PS-N1",
+      "fact_sha256": "abed728e2a453910b98519db746901b6e9c290b69a9150a70421e63ff904a722",
+      "workpaper_original_fact_sha256": "abed728e2a453910b98519db746901b6e9c290b69a9150a70421e63ff904a722",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0005"
+      ],
+      "physical_pages": [
+        13
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原13页八条产业链及采购、分销、价格管理、物流、金融、市场研发、数智运营、产业升级八类服务逐项相符；这是综合经营说明，不是全部收入均属服务费的断言。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/PS-N1",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 7,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "PS-N2",
+      "fact_sha256": "73aca303fcd8b820188d99ca523309b71794c4db31c97def4a90797e8cc8f91e",
+      "workpaper_original_fact_sha256": "73aca303fcd8b820188d99ca523309b71794c4db31c97def4a90797e8cc8f91e",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "physical_pages": [
+        18
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原18页ITG Solutions、五类核心诉求、定制化解决方案及原料端到销售端原文支持；创造利润空间是报告表述，不是已实现利润数值。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/PS-N2",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 8,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "PS-N3",
+      "fact_sha256": "19c759693d91c7627bcff4eaa50edd142eeddd3ca8a0cf3315409234f0e7b103",
+      "workpaper_original_fact_sha256": "19c759693d91c7627bcff4eaa50edd142eeddd3ca8a0cf3315409234f0e7b103",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0051",
+        "source-0012"
+      ],
+      "physical_pages": [
+        19,
+        277
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原277页供应链分部为大宗贸易/物流/其他；19页明确自有与外协物流、自有船舶等资源、一站式服务及轻重结合合资合作，未混为全部资产自有。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/PS-N3",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 9,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "PS-N4",
+      "fact_sha256": "25eb7cc92d24e0b0deb0ab1874dc719fcccee6c778bc41b31a34af24844ec276",
+      "workpaper_original_fact_sha256": "25eb7cc92d24e0b0deb0ab1874dc719fcccee6c778bc41b31a34af24844ec276",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0019",
+        "source-0008",
+        "source-0001"
+      ],
+      "physical_pages": [
+        5,
+        16,
+        23
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原23页健康科技聚焦医疗器械和健康服务；5页SPD定义；16页列五地区新增医院合作。未把该SPD段全部归给派尔特，也未编造收费率。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/PS-N4",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 10,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "PS-N5",
+      "fact_sha256": "7261ac6dec29c33854b773bd6c7e5920795a623c5d512ffd076432c27585a5d1",
+      "workpaper_original_fact_sha256": "7261ac6dec29c33854b773bd6c7e5920795a623c5d512ffd076432c27585a5d1",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0008",
+        "source-0001"
+      ],
+      "physical_pages": [
+        5,
+        16
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原16页派尔特研发—品牌—渠道、带量采购、80余国及200余家经销商均直接支持，余数限定保留；5页补足控股子公司身份。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/PS-N5",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 11,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "RM-F2",
+      "fact_sha256": "9553e01a264a11e9b5135df49e5249b56999402566adb5b3bbf0c548fc7dbc2c",
+      "workpaper_original_fact_sha256": "9553e01a264a11e9b5135df49e5249b56999402566adb5b3bbf0c548fc7dbc2c",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0036",
+        "source-0037",
+        "source-0016"
+      ],
+      "physical_pages": [
+        22,
+        226,
+        227
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原226—227页投资收益本期/上期及两分项金额逐列相符，22页直接列同比-50.32%并解释处置长期股权投资及期货收益减少；投资收益没有冒充营业收入或全部净利润。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/RM-F2",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "投资收益",
+          "raw_value": "1,103,492,284.26元",
+          "normalized_value": "1103492284.26",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "上期2,221,024,941.07元，同比下降50.32%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "衍生金融工具产生的投资收益",
+          "raw_value": "868,370,652.60元",
+          "normalized_value": "868370652.60",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "上期1,467,992,047.07元",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 2,
+          "name": "权益法核算的长期股权投资收益",
+          "raw_value": "152,107,341.75元",
+          "normalized_value": "152107341.75",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "上期95,078,250.49元",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 12,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "RM-N1",
+      "fact_sha256": "8ff74ae0a91e291a4dd94e1da3e80cb52d24cc6bc3309313afa109aab8567577",
+      "workpaper_original_fact_sha256": "8ff74ae0a91e291a4dd94e1da3e80cb52d24cc6bc3309313afa109aab8567577",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0019",
+        "source-0021"
+      ],
+      "physical_pages": [
+        23,
+        25
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原23页明示超过营业收入10%的业务为供应链管理；25页贸易业务表本期33,587,763.97万元、同比-4.91%。万元为该表精度，未把整项收入当纯服务费。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/RM-N1",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 13,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "RM-N2",
+      "fact_sha256": "d51674922089844fc5eafddc8b1bfc5117ce3a77c5a9ad9751a057279c596dd7",
+      "workpaper_original_fact_sha256": "d51674922089844fc5eafddc8b1bfc5117ce3a77c5a9ad9751a057279c596dd7",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0007",
+        "source-0019"
+      ],
+      "physical_pages": [
+        15,
+        23
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原15页注释定义期现毛利率含期货套期保值损益；23页供应链毛利率1.38%、含套保综合1.56%。这是不同口径，不是同比增加0.18个百分点的断言。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/RM-N2",
+        "partially_overlaps_fact_ids": [
+          "SM-F4"
+        ],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 14,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "RM-N4",
+      "fact_sha256": "e1689fa62ec406b7d25d5566f3be3fc2745d4b995346751ca0b7e3adc98a1fe1",
+      "workpaper_original_fact_sha256": "e1689fa62ec406b7d25d5566f3be3fc2745d4b995346751ca0b7e3adc98a1fe1",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0019"
+      ],
+      "physical_pages": [
+        23
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原23页直接披露供应链1.38%及期现1.56%、健康39.84%，并明确健康较高源于派尔特毛利较高；未混为集团净利率。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/RM-N4",
+        "partially_overlaps_fact_ids": [
+          "SM-F4"
+        ],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 15,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "SM-F1",
+      "fact_sha256": "531814c5688d7efdf0d2a92fe17b6036d93ba14feabdff627dad4d51ecfe1aff",
+      "workpaper_original_fact_sha256": "531814c5688d7efdf0d2a92fe17b6036d93ba14feabdff627dad4d51ecfe1aff",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "physical_pages": [
+        7
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原7页单位人民币元，2025营业收入337,116,870,878.91及扣除项后337,000,508,809.71；2024调整后比较数及-4.89%/-4.88%均相符。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/SM-F1",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "营业收入",
+          "raw_value": "337,116,870,878.91元",
+          "normalized_value": "337116870878.91",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "2024年度（调整后）354,439,609,686.32元，同比下降4.89%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "扣除与主营业务无关的业务收入和不具备商业实质的收入后的营业收入",
+          "raw_value": "337,000,508,809.71元",
+          "normalized_value": "337000508809.71",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "2024年度（调整后）354,274,776,746.86元，同比下降4.88%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 16,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "SM-F2",
+      "fact_sha256": "30a418acfff4126ac188d879365a04c8ce28e93e84a6bdd926fb3ecefee223fe",
+      "workpaper_original_fact_sha256": "30a418acfff4126ac188d879365a04c8ce28e93e84a6bdd926fb3ecefee223fe",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0003",
+        "source-0004"
+      ],
+      "physical_pages": [
+        7,
+        8
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原7页四个利润/现金流金额含负号逐列相符；8页基本EPS0.02元/股及ROE0.24%、比较0.04与0.37%、下降0.13个百分点均相符。归母净利润不改成普通股口径，永续债差别由MC-F2另述。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/SM-F2",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "利润总额",
+          "raw_value": "414,767,831.43元",
+          "normalized_value": "414767831.43",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "2024年度（调整后）454,175,795.97元，同比下降8.68%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "归属于上市公司股东的净利润",
+          "raw_value": "509,057,883.55元",
+          "normalized_value": "509057883.55",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "2024年度（调整后）625,662,758.30元，同比下降18.64%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 2,
+          "name": "归属于上市公司股东的扣除非经常性损益的净利润",
+          "raw_value": "-687,960,205.72元",
+          "normalized_value": "-687960205.72",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "2024年度（调整后）-1,251,479,259.02元",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 3,
+          "original_metric_index": 3,
+          "name": "经营活动产生的现金流量净额",
+          "raw_value": "240,909,809.60元",
+          "normalized_value": "240909809.60",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "2024年度（调整后）-931,461,130.03元",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 4,
+          "original_metric_index": 4,
+          "name": "基本每股收益",
+          "raw_value": "0.02元/股",
+          "normalized_value": "0.02",
+          "unit": "元/股",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "2024年度（调整后）0.04元/股，同比下降50.00%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 5,
+          "original_metric_index": 5,
+          "name": "加权平均净资产收益率",
+          "raw_value": "0.24%",
+          "normalized_value": "0.24",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "2024年度（调整后）0.37%，下降0.13个百分点",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 17,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "SM-F3",
+      "fact_sha256": "8df1af93e14b77565c80e1464dddcc54a5429714027bfbe66f5330b71edbedf5",
+      "workpaper_original_fact_sha256": "8df1af93e14b77565c80e1464dddcc54a5429714027bfbe66f5330b71edbedf5",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "physical_pages": [
+        7
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原7页年末栏净资产33,123,631,999.08元、总资产105,348,999,979.33元，2024年末调整后比较数及0.28%/5.67%均相符；是时点余额。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/SM-F3",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "归属于上市公司股东的净资产",
+          "raw_value": "33,123,631,999.08元",
+          "normalized_value": "33123631999.08",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis_checked": "2024年末（调整后）33,029,524,589.99元，增长0.28%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "总资产",
+          "raw_value": "105,348,999,979.33元",
+          "normalized_value": "105348999979.33",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis_checked": "2024年末（调整后）99,696,233,779.69元，增长5.67%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 18,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "SM-F4",
+      "fact_sha256": "370f0a353a5ffc077a058cb9d4666259062983a04021a302d6011fe6bbef4fc1",
+      "workpaper_original_fact_sha256": "370f0a353a5ffc077a058cb9d4666259062983a04021a302d6011fe6bbef4fc1",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0017",
+        "source-0019",
+        "source-0033"
+      ],
+      "physical_pages": [
+        22,
+        23,
+        223
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原22页三行业收入、毛利率、同比及百分点逐列相符，223页收入附注复核；23页期现综合1.56%。三项收入为分行业营业收入合计口径，不把“其他板块”误同223页“其他业务”收入116,362,069.20元。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/SM-F4",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "供应链管理业务营业收入",
+          "raw_value": "335,877,639,721.44元",
+          "normalized_value": "335877639721.44",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "比上年下降4.91%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "供应链管理业务毛利率",
+          "raw_value": "1.38%",
+          "normalized_value": "1.38",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "比上年增加0.01个百分点",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 2,
+          "name": "供应链管理业务期现综合毛利率",
+          "raw_value": "1.56%",
+          "normalized_value": "1.56",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "为结合期货套期保值损益后的综合毛利率",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 3,
+          "original_metric_index": 3,
+          "name": "健康科技业务营业收入",
+          "raw_value": "1,177,275,432.82元",
+          "normalized_value": "1177275432.82",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "比上年增长6.71%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 4,
+          "original_metric_index": 4,
+          "name": "健康科技业务毛利率",
+          "raw_value": "39.84%",
+          "normalized_value": "39.84",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "比上年减少1.20个百分点",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 5,
+          "original_metric_index": 5,
+          "name": "其他板块业务营业收入",
+          "raw_value": "61,955,724.65元",
+          "normalized_value": "61955724.65",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "比上年下降47.31%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 6,
+          "original_metric_index": 6,
+          "name": "其他板块业务毛利率",
+          "raw_value": "32.53%",
+          "normalized_value": "32.53",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "比上年减少1.89个百分点",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 19,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "SM-F5",
+      "fact_sha256": "66d482dc8f40b9a7cae7478494d3fc61b7ec54e121b6f02ff773ddb3195f2d97",
+      "workpaper_original_fact_sha256": "66d482dc8f40b9a7cae7478494d3fc61b7ec54e121b6f02ff773ddb3195f2d97",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0019",
+        "source-0034"
+      ],
+      "physical_pages": [
+        23,
+        224
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原23页境内/境外收入、毛利率及同比相符；224页使用合计栏267,253,696,818.27/69,863,174,060.64，不借用供应链分部列。地区切片不是新增独立法律主体。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/SM-F5",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "境内营业收入",
+          "raw_value": "267,253,696,818.27元",
+          "normalized_value": "267253696818.27",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "比上年下降7.29%，毛利率1.37%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "境外营业收入",
+          "raw_value": "69,863,174,060.64元",
+          "normalized_value": "69863174060.64",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "比上年增长5.57%，毛利率2.11%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 20,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "SM-F6",
+      "fact_sha256": "4defaa2cc1f60a6a7c8a28a128ee98d4ddb8127f2d3888cf35ce35a23fbd2b83",
+      "workpaper_original_fact_sha256": "c8208c3e1017c3522934d8ac81680418f69a6925eb3b3cb3936aca42db65e3ca",
+      "hash_is_current_api_projection": true,
+      "api_state": "limited",
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "physical_pages": [
+        15
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported_with_existing_limits",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原15页三品类收入/货量/期现毛利率及同比全部相符；1.41%为金属及金属矿产品类，非全行业统计。当前API已移除原指标索引2，正文仍有源；当前剩8指标逐项核过，不恢复该旧标签。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [
+        "原指标索引2已从API metrics移除；仅核当前8指标及有源正文，未恢复旧行业标签。"
+      ],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/SM-F6",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "金属及金属矿产营业收入",
+          "raw_value": "1,709.42亿元",
+          "normalized_value": "1709.42",
+          "unit": "亿元",
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "同比增长0.16%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "金属及金属矿产经营货量",
+          "raw_value": "9,663.65万吨",
+          "normalized_value": "9663.65",
+          "unit": "万吨",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "同比增长16.35%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 3,
+          "name": "能源化工营业收入",
+          "raw_value": "753.32亿元",
+          "normalized_value": "753.32",
+          "unit": "亿元",
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "同比下降20.78%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 3,
+          "original_metric_index": 4,
+          "name": "能源化工经营货量",
+          "raw_value": "3,589.78万吨",
+          "normalized_value": "3589.78",
+          "unit": "万吨",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "同比下降13.99%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 4,
+          "original_metric_index": 5,
+          "name": "能源化工期现毛利率",
+          "raw_value": "1.56%",
+          "normalized_value": "1.56",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "同比减少0.01个百分点",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 5,
+          "original_metric_index": 6,
+          "name": "农林牧渔营业收入",
+          "raw_value": "841.37亿元",
+          "normalized_value": "841.37",
+          "unit": "亿元",
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "同比增长2.25%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 6,
+          "original_metric_index": 7,
+          "name": "农林牧渔经营货量",
+          "raw_value": "2,478.09万吨",
+          "normalized_value": "2478.09",
+          "unit": "万吨",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "同比增长9.14%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 7,
+          "original_metric_index": 8,
+          "name": "农林牧渔期现毛利率",
+          "raw_value": "1.86%",
+          "normalized_value": "1.86",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "同比减少0.10个百分点",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 21,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "SM-F7",
+      "fact_sha256": "96984de198793b1673b21920616a79194431bec4996b0becc6d9e86fa1edf3e7",
+      "workpaper_original_fact_sha256": "96984de198793b1673b21920616a79194431bec4996b0becc6d9e86fa1edf3e7",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0019"
+      ],
+      "physical_pages": [
+        23
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原23页直接披露供应链99.63%、健康0.35%、其他板块0.02%，分母均公司全部营业收入，非利润或资产占比。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/SM-F7",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "供应链管理业务收入占公司营业收入比例",
+          "raw_value": "99.63%",
+          "normalized_value": "99.63",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "健康科技业务收入占公司营业收入比例",
+          "raw_value": "0.35%",
+          "normalized_value": "0.35",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 2,
+          "name": "其他板块业务收入占公司营业收入比例",
+          "raw_value": "0.02%",
+          "normalized_value": "0.02",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 22,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "SM-N1",
+      "fact_sha256": "ee6b95e2ca3c0d2ef7ff42cacd301ebc4fced1790e4a212275008551d61dbd0d",
+      "workpaper_original_fact_sha256": "ee6b95e2ca3c0d2ef7ff42cacd301ebc4fced1790e4a212275008551d61dbd0d",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0003",
+        "source-0019"
+      ],
+      "physical_pages": [
+        7,
+        23
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原7页总收入及23页三项占比、超过10%业务说明支持；完全复述SM-F1/SM-F7的规模组合，去重不另计新业务对象。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": false,
+        "covered_by_fact_ids": [
+          "SM-F1",
+          "SM-F7"
+        ],
+        "audit_unit_id": null,
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 23,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OI-F1",
+      "fact_sha256": "58d80b997fe5ab18e1803edb65d31fe4683ec7c17ad265d4d9732b1a8c629073",
+      "workpaper_original_fact_sha256": "58d80b997fe5ab18e1803edb65d31fe4683ec7c17ad265d4d9732b1a8c629073",
+      "hash_is_current_api_projection": true,
+      "api_state": "limited",
+      "evidence_ids": [
+        "source-0012"
+      ],
+      "physical_pages": [
+        19
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported_with_existing_limits",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原19页147万平方米约数、1500多个合作仓、113海外节点/23国家地区/17品种、6艘自有/45.5万吨与25艘管理/137万吨、年海运超3400万吨、30万吨级浮仓1艘、经营管理拖轮20/驳船18、32交割库资质/21品种均相符。区分自管/合作、自有/管理及约/超。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OI-F1",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "自管仓库面积",
+          "raw_value": "约147万平方米",
+          "normalized_value": "147",
+          "unit": "万平方米",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "approximate",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": false,
+          "note": "原文保真；约/超或主体未定，不按精确值加总、比较或补算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "合作仓库",
+          "raw_value": "超1,500个",
+          "normalized_value": "1500",
+          "unit": "个",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "greater_than",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": false,
+          "note": "原文保真；约/超或主体未定，不按精确值加总、比较或补算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 2,
+          "name": "海外仓储节点",
+          "raw_value": "113个",
+          "normalized_value": "113",
+          "unit": "个",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "分布于23个国家和地区，涵盖17种商品品种",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 3,
+          "original_metric_index": 3,
+          "name": "自有大型远洋船舶",
+          "raw_value": "6艘",
+          "normalized_value": "6",
+          "unit": "艘",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 4,
+          "original_metric_index": 4,
+          "name": "自有运力",
+          "raw_value": "45.5万吨",
+          "normalized_value": "45.5",
+          "unit": "万吨",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 5,
+          "original_metric_index": 5,
+          "name": "管理船舶",
+          "raw_value": "25艘",
+          "normalized_value": "25",
+          "unit": "艘",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 6,
+          "original_metric_index": 6,
+          "name": "管理运力",
+          "raw_value": "137万吨",
+          "normalized_value": "137",
+          "unit": "万吨",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 7,
+          "original_metric_index": 7,
+          "name": "年海运运输量",
+          "raw_value": "超3,400万吨",
+          "normalized_value": "3400",
+          "unit": "万吨",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "greater_than",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": false,
+          "note": "原文保真；约/超或主体未定，不按精确值加总、比较或补算。"
+        },
+        {
+          "api_metric_index": 8,
+          "original_metric_index": 8,
+          "name": "期货指定交割库资质",
+          "raw_value": "32个",
+          "normalized_value": "32",
+          "unit": "个",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "涵盖21个商品品种",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 24,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OI-F2",
+      "fact_sha256": "eb934536f4413468f775ff65a7b7a977d236f07ced92b5e9a8da317ea20ef80a",
+      "workpaper_original_fact_sha256": "eb934536f4413468f775ff65a7b7a977d236f07ced92b5e9a8da317ea20ef80a",
+      "hash_is_current_api_projection": true,
+      "api_state": "limited",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "physical_pages": [
+        17
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported_with_existing_limits",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原17页订单超12万笔、交易额突破650亿元，两个均为下界，不能当精确值或新增营业收入；API保greater_than及limited。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OI-F2",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "“国贸云链”完成订单",
+          "raw_value": "超12万笔",
+          "normalized_value": "12",
+          "unit": "万笔",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "greater_than",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": false,
+          "note": "原文保真；约/超或主体未定，不按精确值加总、比较或补算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "“国贸云链”交易金额",
+          "raw_value": "突破650亿元",
+          "normalized_value": "650",
+          "unit": "亿元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "greater_than",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": false,
+          "note": "原文保真；约/超或主体未定，不按精确值加总、比较或补算。"
+        }
+      ]
+    },
+    {
+      "sequence": 25,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OI-F3",
+      "fact_sha256": "7dfab75eccf8e7deb6bae6dd11070e7cd54eb1ec34ce55f3a65ce9f20f2fb841",
+      "workpaper_original_fact_sha256": "7dfab75eccf8e7deb6bae6dd11070e7cd54eb1ec34ce55f3a65ce9f20f2fb841",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0048"
+      ],
+      "physical_pages": [
+        260
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原260页上下两表分别列应用套期会计公允价值套期相关影响278,068,561.56与未应用套期会计商品期货影响502,572,783.99；按现货总量控头寸原因只属后者。未将后者推广为全部商品套期均不应用会计。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OI-F3",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "未应用套期会计的商品期货套期对财务报表的影响",
+          "raw_value": "502,572,783.99元",
+          "normalized_value": "502572783.99",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "商品价格风险公允价值套期（套期会计）对财务报表相关影响",
+          "raw_value": "278,068,561.56元",
+          "normalized_value": "278068561.56",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 26,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OI-N1",
+      "fact_sha256": "ff8206e0ed647a4e65d03571fdd525c6371f8e38f7e63c3425dbde4290759a25",
+      "workpaper_original_fact_sha256": "ff8206e0ed647a4e65d03571fdd525c6371f8e38f7e63c3425dbde4290759a25",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "physical_pages": [
+        18
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原18页170多个国家地区、9万余家上下游、境内超150家、境外约50家分支/投资企业及长协资源网络原文支持；所有约/超/余保留，不作确定存量。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OI-N1",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 27,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OI-N2",
+      "fact_sha256": "5c03c50cf4f4443574f282768f2a9e7acdc98e4001c348effac84487630bf59e",
+      "workpaper_original_fact_sha256": "5c03c50cf4f4443574f282768f2a9e7acdc98e4001c348effac84487630bf59e",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0012"
+      ],
+      "physical_pages": [
+        19
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原19页国家5A级物流、轻重结合合资合作及印尼/新加坡/几内亚物流投资均直接支持；没有把受管或合作资产升格为自有。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OI-N2",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 28,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OI-N3",
+      "fact_sha256": "20decf9882440d768ab5c03551d335a58b27dadd5968c04e099fc24203231b34",
+      "workpaper_original_fact_sha256": "20decf9882440d768ab5c03551d335a58b27dadd5968c04e099fc24203231b34",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0009",
+        "source-0013"
+      ],
+      "physical_pages": [
+        17,
+        20
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原17页集成DeepSeek、自助下单/资讯/客服、铁矿石智慧决策链及四国4家海外仓上线；20页电子签章/智慧物流/供应链金融及慧通+线上化/无人化/可视化相符。对预测用途仅列建设，未给实际预测准确率。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OI-N3",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 29,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OI-N4",
+      "fact_sha256": "3e48dec8354317d9524ae72ba7b44b078a9bad828a8838dfe7209bc64659c12b",
+      "workpaper_original_fact_sha256": "3e48dec8354317d9524ae72ba7b44b078a9bad828a8838dfe7209bc64659c12b",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0012",
+        "source-0009"
+      ],
+      "physical_pages": [
+        17,
+        19
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原19页风控手段及事前/事中/事后覆盖相符；17页新设信用管理部、超10万条客商数据及动态监控有源。数据是客商记录数，不是客户家数。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OI-N4",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 30,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "CM-F1",
+      "fact_sha256": "18b0f1ce66cb24d35b3a515072668c79d20f1521c7c4672a1977785845787db9",
+      "workpaper_original_fact_sha256": "18b0f1ce66cb24d35b3a515072668c79d20f1521c7c4672a1977785845787db9",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0020"
+      ],
+      "physical_pages": [
+        24
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原24页前五客户销售额2,354,737.22万元及其中关联方954,084.12万元、6.99%和2.83%均相符，后者分母仍年度销售总额，非前五客户合计。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/CM-F1",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "前五名客户销售额",
+          "raw_value": "2,354,737.22万元",
+          "normalized_value": "2354737.22",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度销售总额6.99%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "前五名客户中关联方销售额",
+          "raw_value": "954,084.12万元",
+          "normalized_value": "954084.12",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度销售总额2.83%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 31,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "CM-F2",
+      "fact_sha256": "98adaea9c894dca049012ef60de02e550a0f623ebd8bf34f154664a54b00174c",
+      "workpaper_original_fact_sha256": "98adaea9c894dca049012ef60de02e550a0f623ebd8bf34f154664a54b00174c",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0020"
+      ],
+      "physical_pages": [
+        24
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原24页前五供应商采购3,101,839.51万元/9.14%、关联方0.00万元/0.00%逐项相符。未由关联采购为零推断不存在任何关联交易。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/CM-F2",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "前五名供应商采购额",
+          "raw_value": "3,101,839.51万元",
+          "normalized_value": "3101839.51",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度采购总额9.14%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "前五名供应商中关联方采购额",
+          "raw_value": "0.00万元",
+          "normalized_value": "0",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度采购总额0.00%",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 32,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "CM-F3",
+      "fact_sha256": "46951fa76a3360df94c2042172e48fbbf413e3216f6378eff74bb51a0862cf12",
+      "workpaper_original_fact_sha256": "46951fa76a3360df94c2042172e48fbbf413e3216f6378eff74bb51a0862cf12",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0021"
+      ],
+      "physical_pages": [
+        25
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原25页贸易业务前五客户五个原名、金额、占年度销售总额比例及合计逐行相符；24页说明按同一控制口径合并列示，不将每行解释为未经合并的单一发票主体。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/CM-F3",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "对福建三钢闽光股份有限公司销售额",
+          "raw_value": "954,084.12万元",
+          "normalized_value": "954084.12",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度销售总额2.83%，贸易业务前五名客户第1名",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "对华铜（海南）国际供应链有限公司销售额",
+          "raw_value": "444,076.88万元",
+          "normalized_value": "444076.88",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度销售总额1.32%，贸易业务前五名客户第2名",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 2,
+          "name": "对双胞胎（集团）股份有限公司销售额",
+          "raw_value": "332,742.57万元",
+          "normalized_value": "332742.57",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度销售总额0.99%，贸易业务前五名客户第3名",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 3,
+          "original_metric_index": 3,
+          "name": "对上海德龙钢铁集团有限公司销售额",
+          "raw_value": "313,276.23万元",
+          "normalized_value": "313276.23",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度销售总额0.93%，贸易业务前五名客户第4名",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 4,
+          "original_metric_index": 4,
+          "name": "对DAXIN MARINE PTE LTD销售额",
+          "raw_value": "310,557.42万元",
+          "normalized_value": "310557.42",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度销售总额0.92%，贸易业务前五名客户第5名",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 33,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "CM-F4",
+      "fact_sha256": "9754b9c91c05d617086a6e491eaab7db87b008dafe073fb6d5c34af400a96b1d",
+      "workpaper_original_fact_sha256": "9754b9c91c05d617086a6e491eaab7db87b008dafe073fb6d5c34af400a96b1d",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0021"
+      ],
+      "physical_pages": [
+        25
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原25页贸易业务前五供应商五个原名、金额、占年度采购总额比例及合计逐行相符，BHP保新加坡分支限定，未混为销售客户或自有生产原料量。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/CM-F4",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "自河北新华联合冶金控股集团有限公司采购额",
+          "raw_value": "760,463.92万元",
+          "normalized_value": "760463.92",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度采购总额2.24%，贸易业务前五名供应商第1名",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "自广西盛隆冶金有限公司采购额",
+          "raw_value": "735,193.33万元",
+          "normalized_value": "735193.33",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度采购总额2.17%，贸易业务前五名供应商第2名",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 2,
+          "name": "自迁安市九江线材有限责任公司采购额",
+          "raw_value": "583,488.67万元",
+          "normalized_value": "583488.67",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度采购总额1.72%，贸易业务前五名供应商第3名",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 3,
+          "original_metric_index": 3,
+          "name": "自RIO TINTO COMMERCIAL PTE. LTD.采购额",
+          "raw_value": "512,596.17万元",
+          "normalized_value": "512596.17",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度采购总额1.51%，贸易业务前五名供应商第4名",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 4,
+          "original_metric_index": 4,
+          "name": "自BHP BILLITON MARKETING AG（SINGAPORE BRANCH）采购额",
+          "raw_value": "510,097.42万元",
+          "normalized_value": "510097.42",
+          "unit": "万元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "占年度采购总额1.50%，贸易业务前五名供应商第5名",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 34,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "CM-N1",
+      "fact_sha256": "518b242c9484c5c757a2dfe41c8b7ae1070f389933d8fccee0b17257f103e698",
+      "workpaper_original_fact_sha256": "518b242c9484c5c757a2dfe41c8b7ae1070f389933d8fccee0b17257f103e698",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0020"
+      ],
+      "physical_pages": [
+        24
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原24页两个50%/新增/严重依赖情形均勾选不适用，支持报告层面不存在所列情形；不扩大为任何客户依赖风险绝不存在。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/CM-N1",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 35,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "CM-N2",
+      "fact_sha256": "1c351b31e344c11849777b20e09756cfd934b571aed2e1ef895ab8e759a20654",
+      "workpaper_original_fact_sha256": "1c351b31e344c11849777b20e09756cfd934b571aed2e1ef895ab8e759a20654",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0011",
+        "source-0007",
+        "source-0008"
+      ],
+      "physical_pages": [
+        15,
+        16,
+        18
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原18页170多个国家地区及9万余家关系；15—16页四个新设节点、十余国家新增49海外仓逐项支持，49新增与113存量未混用。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/CM-N2",
+        "partially_overlaps_fact_ids": [
+          "OI-N1"
+        ],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 36,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OD-F1",
+      "fact_sha256": "c431f680e4228d6c2f363a2990315534ee38b78f72d5507f9b4c72e798200528",
+      "workpaper_original_fact_sha256": "c431f680e4228d6c2f363a2990315534ee38b78f72d5507f9b4c72e798200528",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "physical_pages": [
+        16
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原16页明确主体为供应链管理业务，海外收入696.01亿元；224页供应链境外列69,601,057,005.95元可按披露精度对照，不误作集团境外总收入。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OD-F1",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "供应链管理业务海外收入",
+          "raw_value": "696.01亿元",
+          "normalized_value": "696.01",
+          "unit": "亿元",
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 37,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OD-F2",
+      "fact_sha256": "997950dbbff9b32fb75413904b33d8da38cb83944e31674e4022b67030b7cde6",
+      "workpaper_original_fact_sha256": "997950dbbff9b32fb75413904b33d8da38cb83944e31674e4022b67030b7cde6",
+      "hash_is_current_api_projection": true,
+      "api_state": "limited",
+      "evidence_ids": [
+        "source-0008"
+      ],
+      "physical_pages": [
+        16
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported_with_existing_limits",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [
+        "原页未唯一明确该组贸易规模指标的完成主体为集团或供应链业务；当前unclear已保留，源披露本身支持。"
+      ],
+      "unverified": false,
+      "brief_source_evidence": "原16页约900亿元进出口、超800亿元一带一路、超720亿元RCEP原值及限定相符；该组紧接供应链海外收入，无法只凭段落唯一决定集团或分部主体。当前fact及3指标均unclear，保持此限制，不作确定集团数加总。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [
+        "原文该组指标紧接供应链管理业务海外收入表述，其完成主体属供应链管理业务还是公司整体无法唯一确定"
+      ],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OD-F2",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "进出口总额",
+          "raw_value": "约900亿元",
+          "normalized_value": "900",
+          "unit": "亿元",
+          "currency": "人民币",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "qualifier": "approximate",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": false,
+          "note": "原文保真；约/超或主体未定，不按精确值加总、比较或补算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "“一带一路”沿线贸易规模",
+          "raw_value": "超800亿元",
+          "normalized_value": "800",
+          "unit": "亿元",
+          "currency": "人民币",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "qualifier": "greater_than",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": false,
+          "note": "原文保真；约/超或主体未定，不按精确值加总、比较或补算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 2,
+          "name": "与RCEP国家的贸易规模",
+          "raw_value": "超720亿元",
+          "normalized_value": "720",
+          "unit": "亿元",
+          "currency": "人民币",
+          "subject_scope": "unclear",
+          "period": "2025年度",
+          "qualifier": "greater_than",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": false,
+          "note": "原文保真；约/超或主体未定，不按精确值加总、比较或补算。"
+        }
+      ]
+    },
+    {
+      "sequence": 38,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OD-N1",
+      "fact_sha256": "6d5e502ff14cee0ef1308d3e9ab5eee548f7051518b547a51317d00f9439f9ea",
+      "workpaper_original_fact_sha256": "6d5e502ff14cee0ef1308d3e9ab5eee548f7051518b547a51317d00f9439f9ea",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "physical_pages": [
+        14
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原14页外部/需求压力、优化结构及铁矿石/钢材/纸浆纸张/煤炭/PTA第一梯队均为直接披露；行业排名只核报告有此主张，不外查其数据库真伪。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OD-N1",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 39,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OD-N2",
+      "fact_sha256": "f52f3751769981fdf1fbdb65d4e95cbbe61a1f7980f69f17dc48c54e4e80dd62",
+      "workpaper_original_fact_sha256": "f52f3751769981fdf1fbdb65d4e95cbbe61a1f7980f69f17dc48c54e4e80dd62",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0006",
+        "source-0007"
+      ],
+      "physical_pages": [
+        14,
+        15
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原14—15页近85%为钢材业务板材/工业材占比，超130%木片货量增幅、超70%铝及制品货量增幅；均非公司收入增幅，近/超未删。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OD-N2",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 40,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OD-N3",
+      "fact_sha256": "cd6f6c9cceede57568a8cfcbbb86bde783ac3566da9a0d5e5a929c52c2129ec0",
+      "workpaper_original_fact_sha256": "cd6f6c9cceede57568a8cfcbbb86bde783ac3566da9a0d5e5a929c52c2129ec0",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "physical_pages": [
+        15
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原15页华祥智纤40万吨项目明确正式开工，未写成当期产量或已投产；山东港口青岛港集团有限公司和山东榕海矿业全名、两家战略入股对象及镍铁/氧化铝长协均相符。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OD-N3",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 41,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OD-N4",
+      "fact_sha256": "eb106640a4a9f8487e638c3656dd5336a57c3a70e481d196dde098cc5dcab072",
+      "workpaper_original_fact_sha256": "eb106640a4a9f8487e638c3656dd5336a57c3a70e481d196dde098cc5dcab072",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0007"
+      ],
+      "physical_pages": [
+        15
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原15页钢材国际签约超500万吨、出口量同比28%，纸张国际签约量同比超200%，越南木片自营加工厂投产逐项支持。签约量/出口量、增长率/存量不混。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OD-N4",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 42,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "OD-N5",
+      "fact_sha256": "eafd3bbf342356c015793ed1935e44123f44eef6c15817934af6737d87755b4e",
+      "workpaper_original_fact_sha256": "eafd3bbf342356c015793ed1935e44123f44eef6c15817934af6737d87755b4e",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0006",
+        "source-0029"
+      ],
+      "physical_pages": [
+        14,
+        36
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原14/36页明确2026—2030战略规划及三链五化五力；当前period保规划期，愿景及能力方向未冒充2025已经实现的结果。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/OD-N5",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 43,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "MC-F1",
+      "fact_sha256": "333d05476dbc3d52c7e41b3b673f530494678e4344b460d681d5dc017d50e818",
+      "workpaper_original_fact_sha256": "333d05476dbc3d52c7e41b3b673f530494678e4344b460d681d5dc017d50e818",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0015",
+        "source-0016"
+      ],
+      "physical_pages": [
+        21,
+        22
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原21—22页本期/上期营业收入成本、财务费用1,337,666,236.93、公允价值变动13,328,232.13及-4.89/-4.91/-32.33/-96.67%全部相符；各下降原因22页支持，非百分点变化。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/MC-F1",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "营业收入同比变动",
+          "raw_value": "-4.89%",
+          "normalized_value": "-4.89",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "2025年度对比2024年度（调整后）",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "营业成本同比变动",
+          "raw_value": "-4.91%",
+          "normalized_value": "-4.91",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "2025年度对比2024年度（调整后）",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 2,
+          "name": "财务费用",
+          "raw_value": "1,337,666,236.93元",
+          "normalized_value": "1337666236.93",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "上年同期1,976,653,784.24元，同比下降32.33%，主要因利息费用和汇兑损失减少",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 3,
+          "original_metric_index": 3,
+          "name": "公允价值变动收益",
+          "raw_value": "13,328,232.13元",
+          "normalized_value": "13328232.13",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": "上年同期399,866,715.57元，同比下降96.67%，主要因期货合约和外汇合约等衍生金融工具公允价值变动收益减少",
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 44,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "MC-F2",
+      "fact_sha256": "16c88258d6455ef2c61f885eecb5be552275b0c5fba2be3bbf4a4837c5fae2b1",
+      "workpaper_original_fact_sha256": "16c88258d6455ef2c61f885eecb5be552275b0c5fba2be3bbf4a4837c5fae2b1",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "physical_pages": [
+        8
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原8页明确报告归母净利润含永续债持有人利息460,868,251.02，扣后48,189,632.53；两者相加等于509,057,883.55。未将普通股东口径与含永续债混淆。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/MC-F2",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "归属于永续债持有人的利息",
+          "raw_value": "460,868,251.02元",
+          "normalized_value": "460868251.02",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "扣除永续债利息后归属于上市公司股东的净利润",
+          "raw_value": "48,189,632.53元",
+          "normalized_value": "48189632.53",
+          "unit": "元",
+          "currency": "人民币",
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 45,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "MC-N1",
+      "fact_sha256": "503e070ff4faa593cc35e798450f2f279e49e4c2f4abec691674834d319d2783",
+      "workpaper_original_fact_sha256": "503e070ff4faa593cc35e798450f2f279e49e4c2f4abec691674834d319d2783",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0015",
+        "source-0016"
+      ],
+      "physical_pages": [
+        21,
+        22
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原22页直接解释供应链业务规模下降导致收入/成本下降，利息费用及汇兑损失减少导致财务费用下降，未把收入降幅直接解释为货量跌幅。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/MC-N1",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 46,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "MC-N2",
+      "fact_sha256": "819dff86c977e4d0d4f98fb9621453f9245ff36adc622a3835c89e025f58defe",
+      "workpaper_original_fact_sha256": "819dff86c977e4d0d4f98fb9621453f9245ff36adc622a3835c89e025f58defe",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "physical_pages": [
+        8
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原8页逐项披露扣非净利增加5.64亿元、非经常损益减少6.80亿元、本期11.97亿元，以及衍生工具配套现货、与主营密切相关和降低风险的说明。均为报告自身解释，未改写为衍生工具保证盈利。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/MC-N2",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 47,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "MC-N3",
+      "fact_sha256": "a315aede8a65a44fab216b731e2aa5ec5f2baaedba6d1e37b9580755ee2021e4",
+      "workpaper_original_fact_sha256": "a315aede8a65a44fab216b731e2aa5ec5f2baaedba6d1e37b9580755ee2021e4",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "physical_pages": [
+        8
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原8页注明财政部会计司2025-07-08标准仓单处理实施问答、追调2024与2023报表，日期/政策/追溯期间相符；不把调整前后数字混列。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/MC-N3",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 48,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "MC-N4",
+      "fact_sha256": "1ce1be289b21fa62758da7b942e68aeda9b4afbe205a72ab6098797101729243",
+      "workpaper_original_fact_sha256": "1ce1be289b21fa62758da7b942e68aeda9b4afbe205a72ab6098797101729243",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0019"
+      ],
+      "physical_pages": [
+        23
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原23页明确转让时间2024年12月、81%及受让国贸控股；2025其他板块0.62亿元/0.02%/-47.31%/毛利率减少1.89个百分点有源。句内历史日期保留，不冒称2025才完成转让。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/MC-N4",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 49,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "MC-N5",
+      "fact_sha256": "8fa5bdd5d8fd93c24ca92f07fc42d01d84da7570eff6b3b9077180c1e1b1a7c6",
+      "workpaper_original_fact_sha256": "8fa5bdd5d8fd93c24ca92f07fc42d01d84da7570eff6b3b9077180c1e1b1a7c6",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0022"
+      ],
+      "physical_pages": [
+        26
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原26页明确出售数科公司、研发人员结构变化、非主营及继续以市场化供应商服务；未推断公司不再进行任何数字化建设。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/MC-N5",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 50,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "MC-N6",
+      "fact_sha256": "163beaf806af6d6b45c2756dc984a82f2241abbae0752b9dcf6bc8e60157cee8",
+      "workpaper_original_fact_sha256": "163beaf806af6d6b45c2756dc984a82f2241abbae0752b9dcf6bc8e60157cee8",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0023",
+        "source-0016"
+      ],
+      "physical_pages": [
+        22,
+        27
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原27页长期应收款同比+58.45%、无形资产-88.78%及采矿权注销原因；22页投资现金流原因包括理财支出减少、采矿权退还及政策补偿增加。指标是集团账面项目变化，非矿山产能或收入。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/MC-N6",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 51,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "MC-N7",
+      "fact_sha256": "68c0fdf0103fcdfe633260ca7db657a13b0aaf63c87ea990a01d7f683e829bfe",
+      "workpaper_original_fact_sha256": "68c0fdf0103fcdfe633260ca7db657a13b0aaf63c87ea990a01d7f683e829bfe",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0016",
+        "source-0005"
+      ],
+      "physical_pages": [
+        13,
+        22
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原13页新增重要非主营、22页本期业务类型/利润构成/来源重大变动说明均勾不适用；只支持公司报告的未发生重大变动，不否认其他事实列出的局部业务变化。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/MC-N7",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 52,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "MC-N8",
+      "fact_sha256": "d7d3e367fc7dae19e095136d52adf937ad84343de7cc0e5c4f345a8eb5923fa3",
+      "workpaper_original_fact_sha256": "d7d3e367fc7dae19e095136d52adf937ad84343de7cc0e5c4f345a8eb5923fa3",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0015",
+        "source-0016"
+      ],
+      "physical_pages": [
+        21,
+        22
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原21页经营现金净额由-931,461,130.03至240,909,809.60，22页明确因供应链加大回款。符号、时间、归因相符，净额不是销售回款总额。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/MC-N8",
+        "partially_overlaps_fact_ids": [
+          "SM-F2"
+        ],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 53,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "CF-F1",
+      "fact_sha256": "fb1731d3b9ade6d91fddcbf9817f7043d983acb6bb0e19f9773567a5bfd56176",
+      "workpaper_original_fact_sha256": "fb1731d3b9ade6d91fddcbf9817f7043d983acb6bb0e19f9773567a5bfd56176",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0005",
+        "source-0012",
+        "source-0011"
+      ],
+      "physical_pages": [
+        13,
+        18,
+        19
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原13页首批示范及5A供应链、19页国家5A物流、18页深耕40余年均有源；与BS-N1/OI-N2局部重叠，40余年为新增描述，未把荣誉当本轮外部独立认证。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/CF-F1",
+        "partially_overlaps_fact_ids": [
+          "BS-N1",
+          "OI-N2"
+        ],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 54,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "CF-F2",
+      "fact_sha256": "dfb5bc32856bdf59874354a589adb45e5fde8d5a507f3b99c319640f74bdb88b",
+      "workpaper_original_fact_sha256": "dfb5bc32856bdf59874354a589adb45e5fde8d5a507f3b99c319640f74bdb88b",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0011"
+      ],
+      "physical_pages": [
+        18
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原18页连续9年福布斯全球上市公司2000强、守合同重信用及ITG/国贸驰名商标全部直接披露；9年为年数、2000为榜单名称，未推算具体排名。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/CF-F2",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 55,
+      "reading_work_id": "bp-work-08961d74465d126a9a76672a",
+      "fact_id": "CF-F3",
+      "fact_sha256": "4050bd0b8767e79a08788e24cce1938b52dc28ce750629b6c8ba530313ea265e",
+      "workpaper_original_fact_sha256": "20a1becfbdb484ffd2ae9659e9b71ffafeb2428d0b44de3d7e12f93723807f2c",
+      "hash_is_current_api_projection": true,
+      "api_state": "limited",
+      "evidence_ids": [
+        "source-0032"
+      ],
+      "physical_pages": [
+        126
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported_with_existing_limits",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原126页1993-02-19设立、1996-10-03上市、代码600755、213,762.1097万股/人民币213,762.1097万元资本及高少镛均相符。当前已隔离把总股本currency标人民币的旧metric，股数正文仍有源，不能因此声称该股本已成为可计算字段。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [
+        "原总股本metric索引0已从API移除；万股正文支持，但不存在当前可计算股本字段。"
+      ],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-08961d74465d126a9a76672a/CF-F3",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 56,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-f01",
+      "fact_sha256": "468eaa3904c58483a9a0353b893a6a81c169a4601be9e1b966edda24bd6cdd07",
+      "workpaper_original_fact_sha256": "468eaa3904c58483a9a0353b893a6a81c169a4601be9e1b966edda24bd6cdd07",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "physical_pages": [
+        223
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原223页使用分行业收入合计及三行本期列，四金额均相符；重复SM-F1总收入及SM-F4三业务收入，不重复计四个业务对象，不把3370亿主营收入误同3371亿总收入。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": false,
+        "covered_by_fact_ids": [
+          "SM-F1",
+          "SM-F4"
+        ],
+        "audit_unit_id": null,
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "营业收入合计",
+          "raw_value": "337,116,870,878.91",
+          "normalized_value": "337116870878.91",
+          "unit": "元",
+          "currency": "CNY",
+          "subject_scope": "consolidated_group",
+          "period": "2025年1-12月",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "供应链管理业务收入",
+          "raw_value": "335,877,639,721.44",
+          "normalized_value": "335877639721.44",
+          "unit": "元",
+          "currency": "CNY",
+          "subject_scope": "business_segment",
+          "period": "2025年1-12月",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 2,
+          "name": "健康科技业务收入",
+          "raw_value": "1,177,275,432.82",
+          "normalized_value": "1177275432.82",
+          "unit": "元",
+          "currency": "CNY",
+          "subject_scope": "business_segment",
+          "period": "2025年1-12月",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 3,
+          "original_metric_index": 3,
+          "name": "其他板块业务收入",
+          "raw_value": "61,955,724.65",
+          "normalized_value": "61955724.65",
+          "unit": "元",
+          "currency": "CNY",
+          "subject_scope": "business_segment",
+          "period": "2025年1-12月",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 57,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-f02",
+      "fact_sha256": "07eb503b1e0a67038d830b7fddc9b784d99df6a0f6977f3bccfcef3621d83148",
+      "workpaper_original_fact_sha256": "07eb503b1e0a67038d830b7fddc9b784d99df6a0f6977f3bccfcef3621d83148",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0017"
+      ],
+      "physical_pages": [
+        224
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原224页两地域合计列267,253,696,818.27/69,863,174,060.64相符，非供应链单列；与SM-F5重复。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": false,
+        "covered_by_fact_ids": [
+          "SM-F5"
+        ],
+        "audit_unit_id": null,
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "境内营业收入",
+          "raw_value": "267,253,696,818.27",
+          "normalized_value": "267253696818.27",
+          "unit": "元",
+          "currency": "CNY",
+          "subject_scope": "consolidated_group",
+          "period": "2025年1-12月",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "境外营业收入",
+          "raw_value": "69,863,174,060.64",
+          "normalized_value": "69863174060.64",
+          "unit": "元",
+          "currency": "CNY",
+          "subject_scope": "consolidated_group",
+          "period": "2025年1-12月",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 58,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-f03",
+      "fact_sha256": "f8c5375e39cc1839644854871174d4e1974317fab2d526654a8b295f3eb9bc10",
+      "workpaper_original_fact_sha256": "f8c5375e39cc1839644854871174d4e1974317fab2d526654a8b295f3eb9bc10",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0005"
+      ],
+      "physical_pages": [
+        15
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原15页三品类收入1709.42/753.32/841.37亿元，主体为经营品类行，非集团总额或自产销售；与SM-F6收入部分重复。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": false,
+        "covered_by_fact_ids": [
+          "SM-F6"
+        ],
+        "audit_unit_id": null,
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "金属及金属矿产营业收入",
+          "raw_value": "1,709.42",
+          "normalized_value": "1709.42",
+          "unit": "亿元",
+          "currency": "CNY",
+          "subject_scope": "business_segment",
+          "period": "2025年1-12月",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "能源化工营业收入",
+          "raw_value": "753.32",
+          "normalized_value": "753.32",
+          "unit": "亿元",
+          "currency": "CNY",
+          "subject_scope": "business_segment",
+          "period": "2025年1-12月",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 2,
+          "name": "农林牧渔营业收入",
+          "raw_value": "841.37",
+          "normalized_value": "841.37",
+          "unit": "亿元",
+          "currency": "CNY",
+          "subject_scope": "business_segment",
+          "period": "2025年1-12月",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 59,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-f04",
+      "fact_sha256": "49f3a0f5c5786ff8aae6dec695cad72bd70eb9f5e1e54ab154a8f23bbff6a2f4",
+      "workpaper_original_fact_sha256": "49f3a0f5c5786ff8aae6dec695cad72bd70eb9f5e1e54ab154a8f23bbff6a2f4",
+      "hash_is_current_api_projection": true,
+      "api_state": "limited",
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "physical_pages": [
+        16
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported_with_existing_limits",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原16页派尔特营业收入5.45亿元、境外占比约50%、归母9409.01万元直接支持；归母为该子公司自身口径，不是上市公司归母，约50%不可按精确比例计算境外收入。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [
+        "保留原文主体、数值或近似限定，不作为确定值使用。"
+      ],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-f25165f1b75b03bb6eea4d8b/rm-f04",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "original_metric_index": 0,
+          "name": "派尔特医疗营业收入",
+          "raw_value": "5.45",
+          "normalized_value": "5.45",
+          "unit": "亿元",
+          "currency": "CNY",
+          "subject_scope": "named_subsidiary",
+          "period": "2025年1-12月",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        },
+        {
+          "api_metric_index": 1,
+          "original_metric_index": 1,
+          "name": "派尔特医疗境外收入占比",
+          "raw_value": "约50",
+          "normalized_value": "50",
+          "unit": "%",
+          "currency": null,
+          "subject_scope": "named_subsidiary",
+          "period": "2025年1-12月",
+          "qualifier": "approximate",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": false,
+          "note": "原文保真；约/超或主体未定，不按精确值加总、比较或补算。"
+        },
+        {
+          "api_metric_index": 2,
+          "original_metric_index": 2,
+          "name": "派尔特医疗归母净利润",
+          "raw_value": "9,409.01",
+          "normalized_value": "9409.01",
+          "unit": "万元",
+          "currency": "CNY",
+          "subject_scope": "named_subsidiary",
+          "period": "2025年1-12月",
+          "qualifier": "exact",
+          "comparison_basis_checked": null,
+          "source_supported": true,
+          "exact_calculation_eligible_in_own_scope": true,
+          "note": "按该对象实据核值、单位、列/主体、期间、比较及限定；只允许同口径运算。"
+        }
+      ]
+    },
+    {
+      "sequence": 60,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n01",
+      "fact_sha256": "d498b69289334bec7ded743994968febe4a953892ca1448d23a53ad3c783b053",
+      "workpaper_original_fact_sha256": "d498b69289334bec7ded743994968febe4a953892ca1448d23a53ad3c783b053",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0003"
+      ],
+      "physical_pages": [
+        13
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原13页八条产业链/八种服务/解决方案支持；上下文属于公司供应链主业，但不是特定法律实体或某种商品的全部自产业务。与PS-N1同义，不新计。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": false,
+        "covered_by_fact_ids": [
+          "PS-N1"
+        ],
+        "audit_unit_id": null,
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 61,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n02",
+      "fact_sha256": "91e0fbf61fe498f8d150a813208eb30b4ab385166e3388a68d7af831f2e8a618",
+      "workpaper_original_fact_sha256": "91e0fbf61fe498f8d150a813208eb30b4ab385166e3388a68d7af831f2e8a618",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "physical_pages": [
+        18
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原18页ITG Solutions及通过投资/合资、上游资源平台、下游参与实体工厂运营逐项有源；与PS-N2局部重复，上下游资源组织角色是新增部分，不能据此将全部收入认作自产或管理费。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "bp-work-f25165f1b75b03bb6eea4d8b/rm-n02",
+        "partially_overlaps_fact_ids": [
+          "PS-N2"
+        ],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 62,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n03",
+      "fact_sha256": "fb5545b1394cfadb47029698bd49c0ea3d2cef7041f6edee603396c7ce2fe08d",
+      "workpaper_original_fact_sha256": "fb5545b1394cfadb47029698bd49c0ea3d2cef7041f6edee603396c7ce2fe08d",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0013"
+      ],
+      "physical_pages": [
+        154
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原154页收入一般原则明确履约、客户控制商品及几乎全部经济利益；这是会计政策，不能证明所有供应链合同均已给出具体交易条款。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "accounting-policy-154-156",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": true
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 63,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n04",
+      "fact_sha256": "8a17ba12aaf56b1aa1f98270d6f733f6359b708fe003daa01ad666a344881a20",
+      "workpaper_original_fact_sha256": "8a17ba12aaf56b1aa1f98270d6f733f6359b708fe003daa01ad666a344881a20",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0013"
+      ],
+      "physical_pages": [
+        154
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原154页多项履约义务按单独售价相对比例分摊交易价格有源；属一般政策，不是已经披露具体物流与货款的实际分配比例。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "accounting-policy-154-156",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": true
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 64,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n05",
+      "fact_sha256": "9a8aa6895dc7725aa7d0eac2a07d5c0c8af01aaa7cd33ddc04dbb6c16fbbb94c",
+      "workpaper_original_fact_sha256": "9a8aa6895dc7725aa7d0eac2a07d5c0c8af01aaa7cd33ddc04dbb6c16fbbb94c",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "physical_pages": [
+        155
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原155页对价不含代第三方、可变对价重大转回约束、重大融资成分现金价格差额实际利率摊销及不超一年豁免均支持；不推断实际合同付款期。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "accounting-policy-154-156",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": true
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 65,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n06",
+      "fact_sha256": "4e9b34760c6a567f5f3b494b67d00040a7e4e6f00b4898b64666230666ab200d",
+      "workpaper_original_fact_sha256": "4e9b34760c6a567f5f3b494b67d00040a7e4e6f00b4898b64666230666ab200d",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "physical_pages": [
+        155
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原155页时段条件/进度投入或产出法、成本可补偿的进度不确定例外及否则时点确认相符；未写成公司所有服务一律按时段计收入。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "accounting-policy-154-156",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": true
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 66,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n07",
+      "fact_sha256": "aea2812185c25b32f3af72db7941ebc7b4ba5e58b194b39593445558d7ca06cb",
+      "workpaper_original_fact_sha256": "aea2812185c25b32f3af72db7941ebc7b4ba5e58b194b39593445558d7ca06cb",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "physical_pages": [
+        155
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原155页现时收款权、法定所有权、实物、主要风险报酬及客户接受五类控制权迹象逐项相符，是判断迹象非所有条件必须同时满足。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "accounting-policy-154-156",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": true
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 67,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n08",
+      "fact_sha256": "ba359f004a5464af1f6bec216a0f6a496502fc7dfd45359f96920fd36a6a32bb",
+      "workpaper_original_fact_sha256": "ba359f004a5464af1f6bec216a0f6a496502fc7dfd45359f96920fd36a6a32bb",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "physical_pages": [
+        155
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原155页主要责任人/代理人按转移前控制权区分，总额与佣金手续费/净额规则准确；没有声明本公司所有大宗商品合同一律代理净额或一律总额。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "accounting-policy-154-156",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": true
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 68,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n09",
+      "fact_sha256": "0cb9264611e4d892824493103638ba4832c8f3d1d576e0b31e3202473788e77e",
+      "workpaper_original_fact_sha256": "0cb9264611e4d892824493103638ba4832c8f3d1d576e0b31e3202473788e77e",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0014"
+      ],
+      "physical_pages": [
+        155
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原155页销售退回对价/负债/应收退货成本及每期重新估计有源；仅限附退回条款销售，不把政策当已披露退货金额。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "accounting-policy-154-156",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": true
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 69,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n10",
+      "fact_sha256": "8c63134d4dad1a7380fa0e13def4c2ce7ad1750aef5f89ecdf082e72b3968d19",
+      "workpaper_original_fact_sha256": "8c63134d4dad1a7380fa0e13def4c2ce7ad1750aef5f89ecdf082e72b3968d19",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0015"
+      ],
+      "physical_pages": [
+        156
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原156页应付客户对价一般冲减交易价格、可明确区分商品服务例外及确认收入/支付承诺孰晚原则均相符。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "accounting-policy-154-156",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": true
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 70,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n11",
+      "fact_sha256": "d4e111f1a7fb2e71f02339635591dc19ff1e5abf12b22084f0af0783f1be0fe3",
+      "workpaper_original_fact_sha256": "d4e111f1a7fb2e71f02339635591dc19ff1e5abf12b22084f0af0783f1be0fe3",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0015"
+      ],
+      "physical_pages": [
+        156
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原156页预收先列负债、履约转收入、未行使合同权利的预计有权金额按模式确认及否则极低履约可能时确认有源。按该政策的无需退回、可能放弃权利情形理解，不解释为可退款预收也可随意确认为收入。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "accounting-policy-154-156",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": true
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 71,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n12",
+      "fact_sha256": "3e7972e6484bbb97d88756be65ccb3c62a27396a7c75bae3c7acacbcead13043",
+      "workpaper_original_fact_sha256": "3e7972e6484bbb97d88756be65ccb3c62a27396a7c75bae3c7acacbcead13043",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0015"
+      ],
+      "physical_pages": [
+        156
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原156页商品销售为时点义务，控制权转移并有货物转移/收入或收款凭据后确认逐项相符；未据此声称货物必为自产。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "accounting-policy-154-156",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": true
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 72,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n13",
+      "fact_sha256": "060f63474fb940670b6855518d55ad9bab993d12a45722c0bb70c8e658f4e31d",
+      "workpaper_original_fact_sha256": "060f63474fb940670b6855518d55ad9bab993d12a45722c0bb70c8e658f4e31d",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0015"
+      ],
+      "physical_pages": [
+        156
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原156页仓储/物流服务按合同和交易实质判断时段或时点有源；不补造具体收费率、结算周期或单独服务占比。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": true,
+        "covered_by_fact_ids": [],
+        "audit_unit_id": "accounting-policy-154-156",
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": true
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 73,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n14",
+      "fact_sha256": "08e963e4f9ee9c5d3442f6202a63c99396f14b9b125221351ef0e3bb9c9066a8",
+      "workpaper_original_fact_sha256": "08e963e4f9ee9c5d3442f6202a63c99396f14b9b125221351ef0e3bb9c9066a8",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "physical_pages": [
+        5
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原5页SPD定义及院内集中采购/仓储/配送/结算直接支持，重复PS-N4定义部分，不新计。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": false,
+        "covered_by_fact_ids": [
+          "PS-N4"
+        ],
+        "audit_unit_id": null,
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 74,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n15",
+      "fact_sha256": "c57e11f5c26a4a4497e50dfe96499b03ed63aeb57f3a08d7ae5706fab1a7e98c",
+      "workpaper_original_fact_sha256": "c57e11f5c26a4a4497e50dfe96499b03ed63aeb57f3a08d7ae5706fab1a7e98c",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0006"
+      ],
+      "physical_pages": [
+        16
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原16页SPD五地区新增多个医院项目及扩大区域覆盖有源；该段仅说健康业务，未明SPD具体承接子公司。当前保未明确主体，重复PS-N4进展部分，不归到派尔特。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": false,
+        "covered_by_fact_ids": [
+          "PS-N4"
+        ],
+        "audit_unit_id": null,
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    },
+    {
+      "sequence": 75,
+      "reading_work_id": "bp-work-f25165f1b75b03bb6eea4d8b",
+      "fact_id": "rm-n16",
+      "fact_sha256": "d0465481fe01111963b7e00b13ed236170ee3befc6e2b44ba3aacbdc72155b1f",
+      "workpaper_original_fact_sha256": "d0465481fe01111963b7e00b13ed236170ee3befc6e2b44ba3aacbdc72155b1f",
+      "hash_is_current_api_projection": true,
+      "api_state": "reviewed",
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "physical_pages": [
+        5
+      ],
+      "original_pdf_read": true,
+      "verdict": "supported",
+      "source_supported": true,
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原5页明确派尔特全称及控股子公司关系，重复BS-N4的一部分；不据此把相邻SPD项目归给该子公司。",
+      "raw_numeric_and_comparison_assertions_checked": true,
+      "subject_period_approximation_gross_net_checked": true,
+      "use_limits": [],
+      "deduplication": {
+        "count_as_additional_object": false,
+        "covered_by_fact_ids": [
+          "BS-N4"
+        ],
+        "audit_unit_id": null,
+        "partially_overlaps_fact_ids": [],
+        "same_policy_block": false
+      },
+      "metric_checks": []
+    }
+  ],
+  "write_and_cleanup": {
+    "authorized_writes_only_in": "/home/python/Quote/data/QuoteBak/company-profile-6gt-audit-xgO31yH5",
+    "persistent_deliverable": "/home/python/Quote/data/QuoteBak/company-profile-6gt-audit-xgO31yH5/audit.json",
+    "formal_pdf_or_cache_copied_or_deleted": false,
+    "repo_app_results_main99_555_git_model_network_services_mutated": false,
+    "four_TMP_environment": "/home/python/Quote/data/QuoteBak",
+    "temporary_helper": "build_audit.py生成后删除；无PDF正文副本/数据库/模型调用/新缓存。"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": "company_profile_6gt_result.v1",
+  "card": "6.GT",
+  "business_delivery": "two_research_profiles_delivered_with_explicit_limits",
+  "formal_scale_acceptance": "not_passed_or_started_by_this_seen_sample_study",
+  "initial_full_json": 2,
+  "initial_complete_automatic_tasks": 1,
+  "initial_failed_binding_tasks": 1,
+  "zero_call_bank_recovery": true,
+  "review_completed_after_continuation": 2,
+  "original_GS_scores_unchanged": true,
+  "core_supported": 6,
+  "core_total": 6,
+  "automatic_current": {
+    "visible_facts": 113,
+    "unique_objects": 102,
+    "semantic_source_supported": 102,
+    "fully_bound_source_supported": 100,
+    "binding_incomplete_objects": 2,
+    "strict_binding_support_ratio": 0.9803921568627451,
+    "observed_accuracy_target": 0.99,
+    "target_reached": false,
+    "limitations": "semantic correctness and citation completeness separately assessed; all current raw/units/subjects checked, null values not scored as computed numbers"
+  },
+  "research_protection": {
+    "visible_facts": 111,
+    "unique_objects": 100,
+    "source_supported_under_limits": 100,
+    "bank_source_only": [
+      "sm-001",
+      "cc-002"
+    ],
+    "known_uncontained_citation_errors": 0,
+    "original_automatic_score_not_raised": true
+  },
+  "by_company": [
+    {
+      "instrument_id": "601169.SH",
+      "core": "3/3",
+      "automatic_objects": 38,
+      "automatic_unique": 35,
+      "fully_bound": 33,
+      "protected_visible": 36,
+      "protected_unique": 33,
+      "raw_metric_positions": 85,
+      "value_nonnull": 0,
+      "value_null": 85,
+      "usage_limit": "source raw figures remain readable; standardized calculation coverage is zero; two citation-only objects excluded"
+    },
+    {
+      "instrument_id": "600755.SH",
+      "core": "3/3",
+      "automatic_objects": 75,
+      "automatic_unique": 67,
+      "fully_bound": 67,
+      "protected_visible": 75,
+      "protected_unique": 67,
+      "raw_metric_positions": 82,
+      "value_nonnull": 82,
+      "value_null": 0,
+      "usage_limit": "retain six existing limits; exact/approximate and parent/subsidiary/segment scopes remain distinct"
+    }
+  ],
+  "resources": {
+    "physical_requests": 15,
+    "tokens": 752335,
+    "recoveries": 0,
+    "cost_cny": "unknown",
+    "ledgers": [
+      {
+        "epoch": "initial",
+        "task_id": "profile-http-10a1e6fee4c310a6dd64f1b7263c8a18",
+        "physical": 2,
+        "tokens": 91935
+      },
+      {
+        "epoch": "initial",
+        "task_id": "profile-http-2a959147e1ce517ea2ace6c15ed1a06f",
+        "physical": 10,
+        "tokens": 451268
+      },
+      {
+        "epoch": "bank_review",
+        "task_id": "profile-http-183790695be4f40f315ecaba71174768",
+        "physical": 3,
+        "tokens": 209132
+      }
+    ],
+    "bank_cumulative_tokens": 301067,
+    "bank_cumulative_physical": 5,
+    "bank_review_finished_utc": "2026-12-04T15:00:35.160573+00:00",
+    "original_bank_deadline_utc": "2026-12-04T16:44:35.757254+00:00",
+    "original_deadline_preserved": true,
+    "actual_requested_members": [
+      {
+        "source_label": "scorpio:chatgpt-sol",
+        "model": "gpt-6.2-sol",
+        "physical": 3
+      },
+      {
+        "source_label": "scorpio:deepseek-flash",
+        "model": "deepseek-v4-flash",
+        "physical": 8
+      },
+      {
+        "source_label": "scorpio:grok-4.7",
+        "model": "grok-4.7",
+        "physical": 3
+      },
+      {
+        "source_label": "zai:glm-5.3-flash",
+        "model": "glm-5.3-flash",
+        "physical": 1
+      }
+    ]
+  },
+  "observed_effect": {
+    "truncation_count": 0,
+    "split_fallback_live": false,
+    "compression_reselection_live": false,
+    "full_split_offline_path_verified": true,
+    "thought_text_persistence": "protocol scans passed, numeric telemetry retained; no regex answer stripping",
+    "claimed_5_profile_hard_ceiling_probes": false
+  },
+  "engineering": {
+    "related_distinct_tests_passed": 53,
+    "independent_alias_controls": 5,
+    "shared_gateway_or_configuration_modified": false
+  },
+  "boundaries": [
+    "no main99/555 writes",
+    "no production or market-scale activation",
+    "seen sample recovery is not prospective20 acceptance",
+    "two original automatic binding defects remain in the historical score"
+  ]
+}

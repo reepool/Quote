@@ -311,7 +311,7 @@ class CompanyProfileLocalTaskPlan(_PlanModel):
     checkpoint_root: Path
     max_elapsed_seconds: float = Field(gt=0, le=7200)
     saved_draft: _SavedDraft | _SavedCompleteDraft
-    consumption_mode: Literal["local_format_only", "local_enrichment_schema_only", "local_complete_response"] = "local_format_only"
+    consumption_mode: Literal["local_format_only", "local_enrichment_schema_only", "local_complete_response", "local_accepted_binding_response"] = "local_format_only"
 
     @model_validator(mode="after")
     def scope(self):
@@ -322,7 +322,7 @@ class CompanyProfileLocalTaskPlan(_PlanModel):
             or any(not re.fullmatch(r"[0-9a-f]{64}", value) for value in self.document_versions.values())
             or self.authorization_status == "authorized" and not self.approval_reference.strip()):
             raise ValueError("local saved-content plan requires its explicit single report and authority")
-        if (self.consumption_mode == "local_complete_response") != isinstance(self.saved_draft, _SavedCompleteDraft):
+        if (self.consumption_mode in {"local_complete_response", "local_accepted_binding_response"}) != isinstance(self.saved_draft, _SavedCompleteDraft):
             raise ValueError("complete saved response requires its explicit new source descriptor")
         return self
 

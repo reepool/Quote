@@ -1,0 +1,56 @@
+{
+  "schema_version": "company_profile_6gt_source_reference_freeze.v1",
+  "card": "6.GT",
+  "cohort_id": "6gt-high-output-two-report-20261204",
+  "frozen_at": "2026-12-04T10:56:19.582079+00:00",
+  "knowledge_cutoff": "2026-11-25",
+  "references": [
+    {
+      "instrument_id": "601169.SH",
+      "document_version": "e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae",
+      "reference_path": "references/601169.SH.json",
+      "reference_sha256": "96140f210dad76dde042c705b457ad9f1e1fe8a5aa2f374560b3a2a530da2410",
+      "original_reference_reused_unchanged": true,
+      "A_original_pages_rechecked": [
+        7,
+        14,
+        39,
+        43,
+        44,
+        48,
+        49,
+        61,
+        62,
+        63,
+        64,
+        65
+      ]
+    },
+    {
+      "instrument_id": "600755.SH",
+      "document_version": "a9018dab47e6745329e0c3e48d3d101a7e6b736e95a9b4917fcdb7fb2d69f1bc",
+      "reference_path": "references/600755.SH.json",
+      "reference_sha256": "edbeae957e938c5e2da83931a169b0156238505b53a1d045c7f53e9a078747a7",
+      "original_reference_reused_unchanged": true,
+      "A_original_pages_rechecked": [
+        13,
+        14,
+        22,
+        156
+      ]
+    }
+  ],
+  "completed": 2,
+  "pending": 0,
+  "core_objects": 6,
+  "basic_criteria": [
+    "C1 actual main business",
+    "C2 main products/services and roles",
+    "C3 main economic consideration"
+  ],
+  "sampling_seed": "company-profile-high-output-two-20261204",
+  "reference_not_sent_to_business_models": true,
+  "product_scope": "major roles first; optional detail/supply chain and uncertain original values may remain missing/limited",
+  "historical_6GS_scores_unchanged": true,
+  "qualification": "seen failed reports; development re-verification only"
+}

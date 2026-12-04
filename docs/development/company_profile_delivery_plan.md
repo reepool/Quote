@@ -1,5 +1,7 @@
 # 公司画像交付路径与开发任务卡
 
+2026-12-05 [6.GT已交两份研究画像及明确差距](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-two-report-20261204/result.md)：两完整JSON/0截断，初轮厦门完整、银行在合法百分点别名/null绑定误拒；一处通用修复及显式accepted保存响应消费0重抽恢复银行，原剩余额度/截止内三请求完成源审。基础6/6；自动层102去重对象100绑定完整=98.04%低于99%，两银行引用漏绑定经原UseReview仅源参考，其余111可见/100去重研究对象有源支持，不抬自动分。总15物理/752335账/0恢复/unknown，high/xhigh及协议思维正文丢弃保持。53相关+A5正反检查、两稿query/export/fresh/原HTTP200一致；主99/555/GS/dirty不改。结束旧两股付费细项循环，下一同版固定未见20的前瞻准备仍沿95/99/18/19，记录引用风险，不自动100/生产；必要一套后清本人根及隔离Git同卡收口。
+
 2026-12-04 [6.GS真实固定验收及共因修复已交](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-fixed20-live-source-follow-up-20261203/result.md)：20独立原源/60核心和原生缓存、代码/双池均发送前冻结；原HTTP实际5启动/3已审画像/2截断无稿，15按止损未派发，固定分母保留。确认两无稿后核心理论上限90%低于95%，本组明确未通过，不再笼统待评；当前3股9/9核心、132可见/去重117有源支持，仅限已交且保null/主体等限制。26物理/978643账/1恢复/3126.144串行秒/unknown费用；主99/555及旧成绩保持。6.GS4沿原owner以新处理身份接回最小JSON对象与网关已有截断恢复，0新真实调用，14直接及A2当前v24独立挑战通过、旧/新reader三读和原API相等。下一仅考虑两失败样本的有据真实开发复验，不重开本窗/重抽20或先启100/生产；必要证据一套后清本人根及隔离Git同卡收口。
 
 2026-12-03 [6.GR普通批量接线已交](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-http-run-and-fixed-acceptance-20261203/result.md)：原HTTP显式授权v2单股run使用同一完整链与公司预算，原队列逐股提交，状态不丢源审/补读归属；真实owner只替换传输的新4/旧3验证通过。Postman集合和runbook已备，旧policy/hash/串行锁及已安装窗口不变。20正式PDF/hash及所查资格已核，4复杂分组A源确认，金融仅银行/证券；固定前瞻合同保95%/99%/18/19和raw审核。尚有20核心参考、解析/最终冻结及新批运行授权前置，0真实新模型，不把本轮当正式验收或主服务已启run。下一次应连续补齐这些前置并按固定合同整组执行，不再拆国海细项。主555/GQ/dirty保护、清理/隔离Git同卡收口。

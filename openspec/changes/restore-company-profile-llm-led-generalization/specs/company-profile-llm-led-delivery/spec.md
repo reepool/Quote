@@ -29,12 +29,22 @@ An explicitly permitted v2 HTTP run MUST delegate one stock to the original comp
 - **AND** duplicates do not send again, one failed company does not remove the other's profile, and status/result retain the correct generated readings without treating optional missing information as a task failure
 
 ### Requirement: Saved complete model responses can become pending readings without repeating extraction
-An explicit local-only mode MAY materialize an already complete source-bound response through the original normalizer/runtime/writer after a local consumption defect is fixed. It MUST bind the original public report, source packet, wire bytes, model author and ledger; preserve the old rejection, usage and failure; and issue no supplier requests. The saved pending reading MUST support the existing source-review plan and bounded model-question enrichment. Historical local input modes and fingerprints MUST remain unchanged, and local recovery MUST NOT be claimed as a new successful supplier extraction or formal quality result.
+An explicit local-only mode MAY materialize an already complete source-bound response through the original normalizer/runtime/writer after a local consumption defect is fixed. It MUST bind the original public report, source packet, wire bytes, model author and ledger; preserve the original provider contract status, usage and actual failed stage; and issue no supplier requests. A response accepted by the provider but rejected later during binding MUST use an explicit accepted-binding mode and MUST NOT be relabeled as rejected. Known author metadata MAY be reconstructed from exact original wire/ledger and the frozen owner control flow with explicit provenance; missing request hashes MUST remain unknown. The saved pending reading MUST support the existing source-review plan and bounded model-question enrichment. Historical local input modes, rejected-response defaults and fingerprints MUST remain unchanged, and local recovery MUST NOT be claimed as a new successful supplier extraction or formal quality result.
 
 #### Scenario: A complete extraction was rejected because its legal default field was omitted
 - **WHEN** the original default-consumption defect is fixed and the exact saved response and source are available
 - **THEN** the original local owner can persist a pending reading without rerunning selection/extraction, keeping the historical failed contract separately visible
 - **AND** subsequent source review judges its current actual content against the original report, without receiving human answers or prior judgments
+
+#### Scenario: A complete accepted response failed only during local source binding
+- **WHEN** a complete hash-bound provider response was accepted but a later binding defect prevented a pending workpaper from being persisted
+- **THEN** the explicit local_accepted_binding_response mode can rebuild and validate the same original source packet and persist a pending reading without another supplier request, retaining its accepted provider status and actual failed original task
+- **AND** original wire/ledger author, response hash and usage remain distinct from the zero-call local consumption and later source review
+
+#### Scenario: Nullable metrics use an explicit synonymous percentage-point unit
+- **WHEN** local canonicalization changes the explicit source unit 个百分点 to the synonymous 百分点 on a raw/null metric
+- **THEN** typed revalidation accepts the alias without filling its value or dropping valid sibling facts
+- **AND** percent-to-point ambiguity, monetary magnitude changes, wrong numerical proposals and source/subject/period failures remain rejected or isolated under their existing contracts
 
 ### Requirement: Model-identified source gaps can follow the original bounded enrichment path
 An explicitly enabled single-stock v2 mode MUST save an ordinary pending first reading before source review. The reviewer MAY return structured acquisition questions when the current packet cannot substantively explain a main role, or when useful optional report information warrants reading. Questions are acquisition metadata, not invented economic facts or proof of nondisclosure. The original TaskService MUST be able to consume valid saved questions through at most one combined original enrichment plan under the same cumulative company budget and unchanged report/version. Optional or malformed acquisition metadata MUST NOT discard independently valid review findings or the existing profile. Historical default plans and request/schema hashes remain unchanged.

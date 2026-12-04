@@ -1,0 +1,16 @@
+{
+  "current_bank_two_citation_limits": [
+    "sm-001",
+    "cc-002"
+  ],
+  "all_other_bank_fact_entries_unchanged": true,
+  "xiamen_full_profile_unchanged": true,
+  "original_model_records_overwritten": false,
+  "query_export_fresh_equal": true,
+  "source_review_calls_added": 0,
+  "original_automatic_bank_binding_support": "33/35; not promoted by independent protection",
+  "final_visible": {
+    "600755.SH": 75,
+    "601169.SH": 36
+  }
+}

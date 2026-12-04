@@ -1,0 +1,149 @@
+{
+  "schema_version": "company_profile_6gt_verification.v1",
+  "implementation_review": {
+    "blocking_software_findings_remaining": 0,
+    "known_binding_data_issues_handled_as_source_only": 2,
+    "changed_owners": [
+      "research/company_profile/workpaper_metric_format.py",
+      "research/company_profile/workpaper.py",
+      "research/company_profile/workpaper_llm.py",
+      "research/company_profile/workpaper_review.py",
+      "research/company_profile/saved_draft_input.py",
+      "research/company_profile/task_entry.py",
+      "tests/unit/test_research/test_company_profile_nullable_percentage_points.py"
+    ],
+    "shared_gateway_or_config_modified": false
+  },
+  "tests": {
+    "distinct_related_passed": 53,
+    "failed": 0,
+    "independent_alias_controls_passed": 5,
+    "receipts": [
+      "local/receipts/final-tests.xml",
+      "local/receipts/legacy-local-tests.xml"
+    ],
+    "pytest_reproduction_argv": [
+      "python",
+      "-B",
+      "<QuoteBak-restored-local>/test_driver.py",
+      ".py::test_ambiguous_or_semantically_incomplete_content_is_not_repaired[already_valid]",
+      ".py::test_ambiguous_or_semantically_incomplete_content_is_not_repaired[array]",
+      ".py::test_ambiguous_or_semantically_incomplete_content_is_not_repaired[duplicate]",
+      ".py::test_ambiguous_or_semantically_incomplete_content_is_not_repaired[missing_element]",
+      ".py::test_ambiguous_or_semantically_incomplete_content_is_not_repaired[nan]",
+      ".py::test_ambiguous_or_semantically_incomplete_content_is_not_repaired[overflow]",
+      ".py::test_ambiguous_or_semantically_incomplete_content_is_not_repaired[root_conflict]",
+      ".py::test_ambiguous_or_semantically_incomplete_content_is_not_repaired[string]",
+      ".py::test_ambiguous_or_semantically_incomplete_content_is_not_repaired[unknown]",
+      ".py::test_ambiguous_or_semantically_incomplete_content_is_not_repaired[wrong_version]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes0]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes10]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes11]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes12]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes13]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes14]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes1]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes2]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes3]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes4]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes5]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes6]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes7]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes8]",
+      ".py::test_explicit_conflicts_and_unrecognized_formats_are_not_laundered[changes9]",
+      ".py::test_local_binding_never_fakes_acceptance_or_sends_on_invalid_input[attribution]",
+      ".py::test_local_binding_never_fakes_acceptance_or_sends_on_invalid_input[attribution_hash]",
+      ".py::test_local_binding_never_fakes_acceptance_or_sends_on_invalid_input[finish]",
+      ".py::test_local_binding_never_fakes_acceptance_or_sends_on_invalid_input[hash]",
+      ".py::test_local_binding_never_fakes_acceptance_or_sends_on_invalid_input[mode]",
+      ".py::test_local_binding_never_fakes_acceptance_or_sends_on_invalid_input[review]",
+      ".py::test_local_binding_never_fakes_acceptance_or_sends_on_invalid_input[scope]",
+      ".py::test_local_consumption_keeps_original_status_hash_usage_and_legacy_shape[local_accepted_binding_response-accepted]",
+      ".py::test_local_consumption_keeps_original_status_hash_usage_and_legacy_shape[local_complete_response-rejected]",
+      ".py::test_local_formatting_does_not_bypass_numeric_source_check",
+      ".py::test_local_job_dispatch_is_zero_model_and_repeated_id_is_read_only",
+      ".py::test_local_source_packet_binding_checks_real_rebuilt_bytes[None]",
+      ".py::test_local_source_packet_binding_checks_real_rebuilt_bytes[reading_scope]",
+      ".py::test_local_source_packet_binding_checks_real_rebuilt_bytes[source_text]",
+      ".py::test_nullable_percentage_point_synonyms_bind_standardize_and_json_readback[\\u4e2a\\u767e\\u5206\\u70b9-None-1.35]",
+      ".py::test_nullable_percentage_point_synonyms_bind_standardize_and_json_readback[\\u4e2a\\u767e\\u5206\\u70b9-None-1]",
+      ".py::test_nullable_percentage_point_synonyms_bind_standardize_and_json_readback[\\u4e2a\\u767e\\u5206\\u70b9-None-28]",
+      ".py::test_nullable_percentage_point_synonyms_bind_standardize_and_json_readback[\\u767e\\u5206\\u70b9-\\u4e2a\\u767e\\u5206\\u70b9-1.35]",
+      ".py::test_nullable_percentage_point_synonyms_bind_standardize_and_json_readback[\\u767e\\u5206\\u70b9-\\u4e2a\\u767e\\u5206\\u70b9-1]",
+      ".py::test_nullable_percentage_point_synonyms_bind_standardize_and_json_readback[\\u767e\\u5206\\u70b9-\\u4e2a\\u767e\\u5206\\u70b9-28]",
+      ".py::test_only_container_structure_changes_and_old_model_stays_rejected",
+      ".py::test_percentage_point_nullable_fix_keeps_narrative_and_evidence_checks",
+      ".py::test_percentage_point_synonym_fix_keeps_conflicting_fact_isolated_after_json_readback[changes0]",
+      ".py::test_percentage_point_synonym_fix_keeps_conflicting_fact_isolated_after_json_readback[changes1]",
+      ".py::test_percentage_point_synonym_fix_keeps_conflicting_fact_isolated_after_json_readback[changes2]",
+      ".py::test_percentage_point_synonym_fix_keeps_conflicting_fact_isolated_after_json_readback[changes3]",
+      ".py::test_percentage_point_synonym_fix_keeps_conflicting_fact_isolated_after_json_readback[changes4]",
+      ".py::test_percentage_point_synonym_fix_keeps_conflicting_fact_isolated_after_json_readback[changes5]"
+    ],
+    "original_http_high_output_split_scripted_path": "passed before local alias correction; no real split trigger claimed",
+    "openspec_command": "openspec validate restore-company-profile-llm-led-generalization --strict",
+    "openspec_strict": "passed",
+    "diff_check": "passed",
+    "note": "same existing receipts reused; no unrelated gateway/full-repository suites rerun"
+  },
+  "data": {
+    "original_model_api_copies_preserved": true,
+    "automatic_binding_ratio": "100/102 <99%",
+    "independent_source_only_not_added_to_automatic_score": true,
+    "safe_profiles": 2,
+    "safe_unique_objects": 100,
+    "original_http_query_export_fresh_equal": true,
+    "new_model_calls_in_data_verification": 0
+  },
+  "resource_protection": {
+    "real_physical": 15,
+    "conservative_tokens": 752335,
+    "recoveries": 0,
+    "bank_cumulative_physical": 5,
+    "bank_cumulative_tokens": 301067,
+    "bank_finished_before_original_deadline": true,
+    "protocol_reasoning_text_scans": "passed; only numeric telemetry retained",
+    "cost": "unknown"
+  },
+  "workspace_protection": {
+    "main_companies": 99,
+    "main_files": 555,
+    "main_sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542",
+    "preexisting_dirty_hashes": {
+      "research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+      "research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc"
+    },
+    "formal_pdf_and_native_cache_hashes_unchanged": 2,
+    "frozen_initial_and_continuation_seals_verified": true,
+    "main_service_or_production_modified": false
+  },
+  "artifact_protection": {
+    "archive_sha256": "dbb834b44e797d133273ba21123a8f3426f6313d03cf07d7d4556121def6d9ac",
+    "all_retained_archive_hashes_verified": true,
+    "no_env_or_development_databases_archived": true,
+    "official_sources_and_native_caches_retained": true
+  },
+  "cleanup": {
+    "owned_roots": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gt-b-ervx214L",
+        "logical_bytes": 37784257
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gt-fix-07Zx0jHm",
+        "logical_bytes": 35704759
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gt-audit-xgO31yH5",
+        "logical_bytes": 337483
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gt-a-al3k0B3B",
+        "logical_bytes": 10176248
+      }
+    ],
+    "logical_bytes_removed": 84002747,
+    "unknown_or_parallel_roots_removed": false,
+    "status": "completed"
+  }
+}

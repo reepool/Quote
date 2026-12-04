@@ -82,7 +82,7 @@ class SavedDraftInput:
 
 def load_saved_draft_input(plan: Any, root: Path) -> SavedDraftInput:
     """Project old wire/ledger attribution, not a new model result or JSON repair."""
-    if getattr(plan, "consumption_mode", None) == "local_complete_response":
+    if getattr(plan, "consumption_mode", None) in {"local_complete_response", "local_accepted_binding_response"}:
         return _load_complete_saved_input(plan, root)
     saved = plan.saved_draft
     checkpoint = _read(saved.checkpoint, root)
@@ -166,6 +166,7 @@ def _load_complete_saved_input(plan: Any, root: Path) -> SavedDraftInput:
     from .workpaper_metric_format import METRIC_FORMAT_FLAG
 
     saved = plan.saved_draft
+    accepted_binding = plan.consumption_mode == "local_accepted_binding_response"
     descriptor = _read(saved.source_descriptor, root)
     if (set(descriptor) != {"schema_version", "report", "source_pdf_path", "native_cache", "author_workpaper", "frozen_plan"}
         or descriptor["schema_version"] != "company_profile_saved_complete_source.v1"):
@@ -197,6 +198,12 @@ def _load_complete_saved_input(plan: Any, root: Path) -> SavedDraftInput:
     generation = WorkpaperGenerationMetadata.model_validate(author["generation"])
     if ReportIdentity.model_validate(author["report"]) != report:
         raise ValueError("saved author belongs to another report")
+    checkpoint = None
+    if accepted_binding:
+        checkpoint_ref = author.get("binding_failure_checkpoint") or {}
+        if set(checkpoint_ref) != {"path", "sha256"}:
+            raise ValueError("accepted binding consumption requires the original failed checkpoint")
+        checkpoint = _read(SimpleNamespace(**checkpoint_ref), root)
     frozen = _read(reference("frozen_plan"), root)
     if (frozen.get("document_versions") != plan.document_versions
         or frozen.get("instrument_ids") != list(plan.instrument_ids)
@@ -223,7 +230,10 @@ def _load_complete_saved_input(plan: Any, root: Path) -> SavedDraftInput:
             or attempt.get("finish_reason") != "stop" or choice.get("finish_reason") != "stop"
             or not isinstance(raw, str) or not raw
             or _sha(raw.encode()) != (attempt.get("stream_summary") or {}).get("content_sha256")
-            or call.response_hash != _sha(raw.encode()) or call.request_id != attempt.get("logical_request_id")
+            or call.response_hash != _sha(raw.encode())
+            or call.request_id != (f"{checkpoint['work_id']}:workpaper:" +
+                ("sections" if call.purpose == "select_profile_sections" else "extract")
+                if accepted_binding else attempt.get("logical_request_id"))
             or call.model != attempt.get("model") or wire.get("request", {}).get("model") != call.model
             or call.source_label != attempt.get("source_label") or not call.source_label
             or call.selected_profile != attempt.get("profile") or not call.selected_profile
@@ -243,7 +253,8 @@ def _load_complete_saved_input(plan: Any, root: Path) -> SavedDraftInput:
         wire_rows.append((payloads[0], raw, call.model_copy(update={"reported_model": wire["response"].get("model")}), attempt))
     selection_request, selection_raw, selection_call, selection_attempt = wire_rows[0]
     request, raw, failed_call, failed_attempt = wire_rows[1]
-    if (selection_call.contract_status != "accepted" or failed_call.contract_status != "rejected"
+    if (selection_call.contract_status != "accepted"
+        or failed_call.contract_status != ("accepted" if accepted_binding else "rejected")
         or selection_request.get("section_guide_version") != generation.section_guide_version
         or request.get("workpaper_prompt_version") != generation.prompt_version
         or generation.section_guide_version != frozen.get("section_guide_version")):
@@ -256,6 +267,18 @@ def _load_complete_saved_input(plan: Any, root: Path) -> SavedDraftInput:
         business_role_review_policy=request[BUSINESS_ROLE_REVIEW_FLAG])
     original.update(prompt_version=generation.prompt_version, preprocessing_version=generation.preprocessing_version,
         section_guide_version=generation.section_guide_version, logical_request_timeout_seconds=frozen["budget"]["logical_seconds"])
+    if accepted_binding:
+        observed = checkpoint.get("execution", {}).get("input_identity", {}).get("processing_identity")
+        if (checkpoint.get("workpaper") is not None or checkpoint.get("workpaper_packet") is not None
+            or ReportIdentity.model_validate(checkpoint["report"]) != report
+            or not isinstance(observed, dict) or observed.get("execution_mode") != "provider"
+            or observed.get("prompt_version") != generation.prompt_version
+            or observed.get("preprocessing_version") != generation.preprocessing_version
+            or observed.get("section_guide_version") != generation.section_guide_version
+            or observed.get("task_route_snapshots") != [frozen["extract"], frozen["review"]]
+            or observed.get("logical_request_timeout_seconds") != frozen["budget"]["logical_seconds"]):
+            raise ValueError("accepted binding source/processing identity differs from failed checkpoint")
+        original = dict(observed)
     if generation.local_metric_format_policy:
         original[METRIC_FORMAT_FLAG] = generation.local_metric_format_policy
     if frozen.get("source_gap_follow_up"):
@@ -270,7 +293,7 @@ def _load_complete_saved_input(plan: Any, root: Path) -> SavedDraftInput:
         raise ValueError("saved complete extraction scope differs from original selection")
     selection = {**selection_call.model_dump(mode="json", exclude_none=True), "raw_content": selection_raw,
         "response_payload": selected, "original_physical_attempt": selection_attempt}
-    resume = {"mode": "local_complete_response", "document_version": report.document_version,
+    resume = {"mode": plan.consumption_mode, "document_version": report.document_version,
         "selection_receipt": selection, "selection_response": selected,
         "failed_response": {"content": raw, "content_sha256": _sha(raw.encode()), "finish_reason": "stop"},
         "failed_call": failed_call.model_dump(mode="json", exclude_none=True),
@@ -286,4 +309,6 @@ def _load_complete_saved_input(plan: Any, root: Path) -> SavedDraftInput:
     }}
     identity.update(local_format_only=True, workpaper_extraction_resume_hash=_sha(
         json.dumps(resume, ensure_ascii=False, sort_keys=True).encode()))
+    if accepted_binding:
+        identity["local_complete_consumption_policy"] = "accepted_binding_response.v1"
     return SavedDraftInput(report, tuple(cache["pages"]), str(source_path), identity, resume)

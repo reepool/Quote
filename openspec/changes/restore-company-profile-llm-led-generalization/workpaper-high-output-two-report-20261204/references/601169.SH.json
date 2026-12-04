@@ -1,0 +1,74 @@
+{
+  "schema_version": "company_profile_independent_core_reference.v1",
+  "instrument_id": "601169.SH",
+  "name": "北京银行",
+  "group": "financial",
+  "document_version": "e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae",
+  "source_pdf": "/home/python/Quote/data/filings/announcements/blobs/e6/e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae.pdf",
+  "fiscal_year": 2025,
+  "knowledge_cutoff": "2026-11-25",
+  "author": "A",
+  "source_read": "original_pdf",
+  "page_numbering": "physical_pdf_1_based",
+  "before_business_supplier_send": true,
+  "core_denominator": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "semantic_scoring": "source-based; major business roles covered; optional detail not mandatory",
+  "not_sent_to_business_models": true,
+  "chapters": [
+    {
+      "section": "释义；公司业务概要；主要业务情况",
+      "pages": [
+        7,
+        14,
+        39,
+        40,
+        43,
+        48,
+        49
+      ]
+    },
+    {
+      "section": "管理层讨论与分析/利润表、收入及利息净收入分析",
+      "pages": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ]
+    }
+  ],
+  "C1": "经营公司银行、零售银行及金融市场业务的商业银行，不能把数字化技术战略等同纯软件服务公司。",
+  "C2": "对公司和个人客户提供存贷款、支付结算、财富管理/信用卡等金融产品服务，金融市场开展同业/债券等资金投资交易。按三主要业务线覆盖，不要求全部信贷品牌。",
+  "C3": "贷款/垫款、债券等生息资产取得利息并承担吸收存款、同业和债券等融资利息支出形成净利息；结算、代理、托管等中间服务取得手续费佣金；资金投资交易等形成其他非息收益。存贷款余额与营业收入、净息差和净利差应分开。",
+  "important_numbers": [
+    {
+      "name": "本公司营业收入",
+      "raw": "68,036",
+      "unit": "人民币百万元",
+      "page": 61
+    },
+    {
+      "name": "利息净收入/净手续费佣金/其他净收入及占比",
+      "raw": "52,875/77.72%；3,825/5.62%；11,336/16.66%",
+      "unit": "人民币百万元/%",
+      "page": 62
+    },
+    {
+      "name": "净利差/净息差",
+      "raw": "1.26%/1.27%",
+      "unit": "%",
+      "page": 64
+    }
+  ],
+  "risk_checks": [
+    "3.3主要业务情况脚注为本行角度分析，不能无条件与本公司集团收入范围混写。",
+    "利息收入1207.35亿元和利息净收入528.75亿元不是同一科目。",
+    "本行与本公司/本集团按报告释义区分；不把子公司纳入日期或行业借款增速当成本行同期间事实。"
+  ]
+}

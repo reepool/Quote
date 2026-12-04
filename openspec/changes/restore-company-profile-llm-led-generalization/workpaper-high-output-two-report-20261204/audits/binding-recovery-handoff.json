@@ -1,0 +1,54 @@
+{
+  "status": "bank_recovered_pending_A_source_review",
+  "mode": "local_accepted_binding_response",
+  "root": "/home/python/Quote/data/QuoteBak/company-profile-6gt-fix-07Zx0jHm",
+  "work_id": "bp-work-1ba5b1eff134adb250fe7174",
+  "facts": 39,
+  "metrics": 88,
+  "new_model_calls": 0,
+  "new_supplier_usage": 0,
+  "network_calls": 0,
+  "review_started": false,
+  "source_review_plan": "review-recovery-plan.json",
+  "source_review_plan_sha256": "1f847a657370c0a2565d29b1a045c30255c91b858bb4f944f3e309b5de2362eb",
+  "workpaper_sha256": "bc7e8434d398070e2e9fa814bdf5969fff4ee5cfddd25f734a38f22d3b8e68a6",
+  "recovery_result": "recovery-result.json",
+  "recovery_result_sha256": "ddc7934e7799b82c23c5d046c68a5dc95bf7d77c48085606b1f07318f002fee3",
+  "original_extraction": {
+    "contract_status": "accepted",
+    "response_sha256": "05a7ebc8eb0c4df5384e3d62cae384c4464f20540ede452af72ddda54c268aa8",
+    "model": "deepseek-v4-flash",
+    "total_tokens": 65119
+  },
+  "original_bank": {"physical_requests": 2, "charged_tokens": 91935, "failure_not_regraded": true},
+  "remaining_original_limits": {
+    "tokens": 4908065,
+    "physical_requests": 30,
+    "deadline": "A must retain the original bank 18000-second absolute deadline; never start a fresh company window",
+    "recoveries_and_cost": "A binds remaining original cumulative ledger allocations"
+  },
+  "current_delivery": "delivery-final/",
+  "query_export_fresh_equal": true,
+  "original_bank_hashes_unchanged": true,
+  "derived_author_metadata": "Original checkpoint receipt arrays are empty; original wire/ledger and frozen owner control flow reconstruct metadata, with unknown request_hash=null and accepted status preserved. No original response JSON was edited.",
+  "validation": {
+    "different_related_cases": 53,
+    "current_and_conflict_cases": {"passed": 30, "xml": "receipts/final-tests.xml"},
+    "original_local_format_only_compatibility": {"passed": 23, "xml": "receipts/legacy-local-tests.xml"},
+    "final_render_status_recheck": {"passed": 2, "xml": "receipts/render-status-tests.xml", "included_in_30": true},
+    "review": "No remaining blocking finding in this scope; old malformed-format helper restored unchanged; diff --check passed"
+  },
+  "source_sha256": {
+    "research/company_profile/workpaper_metric_format.py": "eb2415e1491a4af0c54e21ac91e78535d11ba712078bcb3d8cd140f3d4f3cf5f",
+    "research/company_profile/workpaper.py": "12e8906de6769c8f9d12a02b598d97c82f175e2f3da2dd76c4d311df146a8d66",
+    "research/company_profile/workpaper_llm.py": "f3fbf9ecae3c672bad162c13d19ec925f7c27c14aa77322d4b22a2336cd7acea",
+    "research/company_profile/workpaper_review.py": "f442c75080ee6948c4ce27beebab4d8b8da92a0501412e13cc2080185463025a",
+    "research/company_profile/saved_draft_input.py": "5cd302c98e861ce7e0e3e13ef51dbe1359c94c50106031719d05d6910a8763d6",
+    "research/company_profile/task_entry.py": "a50f1a27049c40cdb321d3ac9ba2c4ef61070ca5c055d5056a4df6c854a88330",
+    "tests/unit/test_research/test_company_profile_nullable_percentage_points.py": "1e78bce7c43fbef17d6c7edd556a20a85d64e0478bc27afcf274d24d293f7472"
+  },
+  "cleanup": {"pytest_directory_removed_apparent_bytes": 22648, "superseded_private_export_removed": true,
+    "retain": "runtime DB/input/writer/local first-failure marker and result/final export/unused review plan for A continuation"},
+  "git": {"commit": null, "push": "not performed by user instruction", "pre_existing_dirty": "untouched; core_evidence/core_skeleton untouched"},
+  "protected": "Original frozen ROOT/app/runner/sources/outputs and main99/555 remained read-only. No restart, model call, paid review, new full-company run or expanded budget."
+}

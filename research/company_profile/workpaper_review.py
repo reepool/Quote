@@ -653,7 +653,9 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
                 or generation.local_complete_consumption is not None
             )
         )
-        expected_status = "rejected" if locally_normalized else "accepted"
+        expected_status = (generation.local_complete_consumption.original_contract_status
+            if locally_normalized and generation.local_complete_consumption is not None
+            else "rejected" if locally_normalized else "accepted")
         items = [item for item in record.workpaper_receipts if item.get("request_id") == call.request_id
                  and item.get("purpose") == call.purpose]
         if len(items) != 1:
@@ -671,7 +673,8 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
 
             stage_payload, consumption = normalize_retained_complete_workpaper(raw,
                 business_role_policy=saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG),
-                metric_format_policy=metric_format_policy, prompt_version=saved_identity.get("prompt_version"))
+                metric_format_policy=metric_format_policy, prompt_version=saved_identity.get("prompt_version"),
+                original_contract_status=expected_status)
             if consumption != generation.local_complete_consumption:
                 raise ValueError("saved complete consumption differs from rejected original bytes")
         elif locally_normalized and generation.local_schema_normalization is not None:

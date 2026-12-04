@@ -1,0 +1,13 @@
+{
+  "owner": "A",
+  "authorized": true,
+  "seal_sha256": "2665da234ace8a16f17be212525b0f9c57c07b3db5aa87a7dc13edc88d27831b",
+  "authorization_limits_sha256": "59bbb7711eab370900efedf37c4d3db8f28588d8149b56cad97b9836630f99d2",
+  "base_reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+  "base_workpaper_sha256": "bc7e8434d398070e2e9fa814bdf5969fff4ee5cfddd25f734a38f22d3b8e68a6",
+  "approved_tool_environment": {
+    "tool": "functions.exec_command",
+    "environment_id": "quote-6gt-bank-review-approved-20261204",
+    "permission_mode": "require_escalated"
+  }
+}

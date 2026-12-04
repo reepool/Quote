@@ -1,0 +1,3929 @@
+{
+  "schema_version": "company_profile_independent_pdf_audit.v1",
+  "completed_at": "2026-12-04T15:09:00.441014+00:00",
+  "role": "6.GT A独立源核辅审；北京银行保存响应恢复稿及源审最终API事实/数字；不裁核心和全卡",
+  "instrument_id": "601169.SH",
+  "write_root": "/home/python/Quote/data/QuoteBak/company-profile-6gt-audit-xgO31yH5",
+  "inputs": {
+    "reference": "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-two-report-20261204/references/601169.SH.json",
+    "pdf_path": "/home/python/Quote/data/filings/announcements/blobs/e6/e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae.pdf",
+    "pdf_expected_sha256": "e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae",
+    "pdf_actual_sha256": "e668db3e5d979f45653a271bc9d7a15cd39565f512f6f8e8a0d3aa33b6210eae",
+    "pdf_sha256_matches": true,
+    "pdf_pages": 336,
+    "pending_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+    "pending_workpaper": "/home/python/Quote/data/QuoteBak/company-profile-6gt-fix-07Zx0jHm/output/company_profile_common_core.v1/bp-work-1ba5b1eff134adb250fe7174.json",
+    "original_contract_status": "accepted",
+    "original_stop_response_content_sha256": "05a7ebc8eb0c4df5384e3d62cae384c4464f20540ede452af72ddda54c268aa8",
+    "final_reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+    "final_workpaper": "/home/python/Quote/data/QuoteBak/company-profile-6gt-fix-07Zx0jHm/output/company_profile_common_core.v1/bp-work-d78d05e5148f56d2f1092598.json",
+    "final_http_detail": "/home/python/Quote/data/QuoteBak/company-profile-6gt-fix-07Zx0jHm/review-launch/receipts/http/detail.json",
+    "final_task_result": "/home/python/Quote/data/QuoteBak/company-profile-6gt-fix-07Zx0jHm/review-launch/receipts/http/result.json",
+    "file_sha256": {
+      "/home/python/Quote/openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-two-report-20261204/references/601169.SH.json": "96140f210dad76dde042c705b457ad9f1e1fe8a5aa2f374560b3a2a530da2410",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gt-fix-07Zx0jHm/output/company_profile_common_core.v1/bp-work-1ba5b1eff134adb250fe7174.json": "e00e6482ded2b3b4eb37af70509ffe58ba494a02cbe9e48f2ed516e9f1c1f021",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gt-fix-07Zx0jHm/output/company_profile_common_core.v1/bp-work-d78d05e5148f56d2f1092598.json": "01228ee31cfa472a8eba7349d8f259178aa6852d3d9c78bb535b0781db51377c",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gt-fix-07Zx0jHm/review-launch/receipts/http/detail.json": "607a597d4da5e2f6dfd97e0d130b11d26d0e6856b83bef4f2faeb10f0edcd8da",
+      "/home/python/Quote/data/QuoteBak/company-profile-6gt-fix-07Zx0jHm/review-launch/receipts/http/result.json": "9580ebce330e1cb8f03be756c2a97584a3d5048e7f3e80fd677e062587174d9c"
+    },
+    "fact_hash_convention": "sha256(json.dumps(actual fact, ensure_ascii=False, sort_keys=True).encode(utf-8)); hash current API projection separately from stored original when metrics are removed."
+  },
+  "source_review_terminal": {
+    "http_task_state": "completed",
+    "http_task_id": "profile-http-183790695be4f40f315ecaba71174768",
+    "updated_at": "2026-12-04T15:00:35.160573+00:00",
+    "model_review_status": "completed_with_open_findings",
+    "original_bank_deadline": "2026-12-04T16:44:35.757254+00:00",
+    "finished_before_original_deadline": true,
+    "pending_not_relabelled_as_reviewed": true
+  },
+  "method": {
+    "reader": "pypdf.PdfReader, original physical PDF pages 1-based; layout extraction viewed directly",
+    "physical_pages_read": [
+      7,
+      10,
+      14,
+      25,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      70,
+      71,
+      72,
+      73,
+      74,
+      80,
+      81,
+      82,
+      86
+    ],
+    "physical_page_count_read": 35,
+    "page_text_sha256": {
+      "7": "3a1ebea56693fc2481325089553c05926b14d6c71ad900bae106c4465b0dc389",
+      "10": "9ff510fd3399ab9fae1e1dd5a3ce497fe3a071b502aa5f2965e0dd68c2f18f67",
+      "14": "03d96a69800a18aa1c747241c8750515305f1a3a48464d13705073d41f64657c",
+      "25": "d03a33fc91267de27f9424415424fe12208aec3af3d70a18c25af753251a6aa8",
+      "38": "13d52d17adb9c2fb54c3f05459006e8d555846a026e84c12e0f6623a803edfba",
+      "39": "8735b28d4abb122c766c9eaed87ae43edb2617db642683564ec42d38d96924b6",
+      "40": "f976f021f3ef128615fc76ebb28f68d0b04dd2b47ea289e38a1a47f753f9e233",
+      "41": "e658fe4a31e29d245cd057ee33b6bddada8914312cc6545755628b4068ae4539",
+      "42": "8e98bf6ffce026a15cd05143ccfb31583d9e2781cc45dfe9feebdc119c3254ff",
+      "43": "8524c1be6ac3d902b401f9a2cb34ec9a3601ae615c2513fe041241d991f07835",
+      "44": "4af3de907312930831db97e2194fe7d4826d998f4eec1d54e480df45577ed040",
+      "45": "d818fa4edaf754e577bdc0d24dc3ccf7aba519a42672751434794057fbf1e90d",
+      "46": "09f0e365fe30902e2f89349029d97832e116f24552f21cb31b23d70c6e09297c",
+      "47": "29ebd07fdd226fde2ee028197fe41469c88ff475fa0e031c78261bbe851b0123",
+      "48": "ceac8e9b39c5939989b040b338162fe8b545495b2a707cb8e32973de4cb7a87a",
+      "49": "0c703fa596f4625014f9e7114ad768b681cd26ee93a210b897cb972cc7c437fe",
+      "50": "649b615957b20351a246f66985d14bfeb70a91ab3c012aafa72772a2d0563dac",
+      "51": "f151f5687db05f9e36a678fd20971d3dc846b72e704ea2d2232a5c0637434757",
+      "58": "b5d4c3ff0f2b2b44b2b3bd23a9cee43731d6793a1b49d581c246a40f555f0981",
+      "59": "ac80688dd9ac79bc5dd128e115dfac01008e4c4191299db3af3e38d2f149074e",
+      "60": "33438bb332e28481c532d3bba4062297f2b4f2305379914b4639603f0c2b6aaa",
+      "61": "29937666d5c5cc27ee28331cc3316583065c66d6638bdf760343da685133ea5f",
+      "62": "08803af50d0cf2ee6e034a719f6c3040303bb76c7c36bac0fc69a99b7e16f611",
+      "63": "6f7d1895b1561f797bc5e65a11d46b165ec3d42717c4f0aa9aedbeb641dab62a",
+      "64": "c8ff3e4ee3503968fb7adbab1541d08c6fdd1e9b2f5c3c1823713cfe9e168c50",
+      "65": "5ac109f04bc2f65461e97465833359aef96d296e22d0ba54539dcf5ff5b19313",
+      "70": "1cf82faa15fe647e1c038329c64fb3864aec3a2db3934fdae50d0c4c4bb5b19c",
+      "71": "b82e841be3c117e0e10ab89e3a61c476c0b6bc9b18a60fc158aedf59331f3c73",
+      "72": "bf1972714735cf4dc2b6f104483969707b233d00971e16534f18c2358c71c63f",
+      "73": "60da1c75b9378ff3fd2641f38fef8fb2fe90cb9938f2df92f83de44301f28ad1",
+      "74": "595c6c8a848a7b756132c90439b94e34c811b10f8d37a58e745748c7619968e4",
+      "80": "8912d2f8e75a8527b4328947547b87cf1a6f47385fe63cf8fdbd3318fc74f934",
+      "81": "6442fc74389b059d9989a25db3e74e42a0c0f02fbb396b649e8aac6db9c52ab6",
+      "82": "62c7dc72996356309c38ec6759009936dd624cc2d4e8d1a18d2acf5c1c305e04",
+      "86": "38762fc5cce75025771493105e605d9184378569edfd6555b030b0cf1ccbda98"
+    },
+    "all_current_and_pending_fact_bound_pages_read": true,
+    "baseline_full_read_then_only_changed_current_facts_rechecked": true,
+    "unchanged_current_fact_objects": 30,
+    "changed_current_fact_objects": 8,
+    "removed_pending_fact_objects": [
+      "oi-001"
+    ],
+    "model_reviewed_not_used_as_true": true,
+    "external_network_or_industry_database": false,
+    "scope": "39待核事实/88 raw指标及其绑定原页；源审终态后38当前非空事实/85 raw指标，仅8变化补核，30不重做；15原已隔离格式事实及3被移除metrics不复活；供应链及可选全文补充不扩查。"
+  },
+  "summary": {
+    "pending_fact_objects_checked": 39,
+    "pending_metric_raw_entries_checked": 88,
+    "pending_objects_with_source_subject_denominator_or_binding_issue": 11,
+    "current_nonempty_fact_records": 38,
+    "current_api_reviewed_records": 20,
+    "current_api_limited_records": 18,
+    "current_unique_objects_after_three_full_duplicates": 35,
+    "full_duplicates": 3,
+    "current_semantic_assertions_supported_by_original_pdf": 38,
+    "current_records_fully_supported_by_bound_evidence": 36,
+    "current_confirmed_binding_incomplete_objects": 2,
+    "current_confirmed_wrong_number_or_false_business_assertion_objects": 0,
+    "current_unverified_records": 0,
+    "current_binding_error_fact_ids": [
+      "sm-001",
+      "cc-002"
+    ],
+    "unique_objects_with_full_bound_evidence": 33,
+    "unique_objects_with_confirmed_binding_issue": 2,
+    "strict_bound_support_ratio": {
+      "numerator": 33,
+      "denominator": 35,
+      "percent": 94.285714
+    },
+    "ratio_scope": "辅审逐对象绑定支持率，不代A正式核心/全卡评分；两条事实原PDF另页可核实，不能混称错数或直接当绑定完整。",
+    "current_existing_subject_unclear_fact_ids": [
+      "sm-f006",
+      "mc-001"
+    ],
+    "current_raw_metric_entries_checked": 85,
+    "current_metric_value_null": 85,
+    "current_metric_value_nonnull": 0,
+    "current_calculable_fields_coverage": {
+      "numerator": 0,
+      "denominator": 85,
+      "percent": 0.0
+    },
+    "current_unique_structured_raw_metric_entries": 78,
+    "unique_calculable_fields_coverage": {
+      "numerator": 0,
+      "denominator": 78,
+      "percent": 0.0
+    },
+    "numeric_coverage_note": "所有raw均按原PDF核数及完整正文口径，但null从不算已标准化。指标去重仅扣重复零售6项及重复科技投入1项，不把88/85项拆成事实分母；正文超/突破及比较上下文仍须保留。",
+    "whole_fact_model_review_quarantined": 1,
+    "whole_fact_original_format_withheld": 15,
+    "metric_objects_removed_in_source_review": 3,
+    "superseded_pending_null_fact_records": 39,
+    "A_core_and_full_card_decision": "not_assessed_by_auxiliary_auditor"
+  },
+  "high_risk_source_checks": {
+    "definitions": {
+      "pages": [
+        7,
+        39
+      ],
+      "finding": "本行与本集团分开；3.3脚注[1]为本行，业务切片不能自动套合并总额。"
+    },
+    "group_revenue": {
+      "pages": [
+        61,
+        62,
+        63
+      ],
+      "raw": "680.36亿元营业收入；528.75亿元利息净收入；1207.35亿元利息收入；678.60亿元利息支出",
+      "finding": "原文各科目成立，但对应原数字对象rm-f001等已格式隔离；当前rm-001/002仅有源定性解释，不恢复金额字段或宣称数字可计算。"
+    },
+    "spreads": {
+      "pages": [
+        58,
+        64
+      ],
+      "raw": "净利差1.26%；净息差1.27%；同比分别下降0.21/0.20个百分点",
+      "finding": "两概念不同。当前原数值对象已隔离，od-001只保有源压力和管理措施，不复活被隔离的变化率。"
+    },
+    "fees": {
+      "pages": [
+        65
+      ],
+      "raw": "手续费佣金收入5004百万元，支出1179，净额3825；非息15161",
+      "finding": "rm-003列收入来源，rm-001列净收入结构；没有把毛额等同净额。"
+    },
+    "loan_deposit_scope": {
+      "pages": [
+        39,
+        44,
+        70,
+        72,
+        73
+      ],
+      "finding": "公司银行、零售、集团本金、集团本金净额、余额与营收、个贷比例和总贷款比例分别保留；贷款存款规模不能当营业收入。"
+    },
+    "acquisition": {
+      "pages": [
+        25,
+        62,
+        81,
+        82
+      ],
+      "finding": "蠡州5月取得控制、5月28日并表，8月增至74.41%；文成12月40%至100%不证明此前未并表。当前mc-001已收窄，无新增并表推断。"
+    }
+  },
+  "current_binding_findings": [
+    {
+      "fact_id": "sm-001",
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "current_fact_sha256": "2993b10b7d94e3735f3323df06bf8e7874b98e94251c6385830913d3f58d2c22",
+      "kind": "binding_evidence_incomplete",
+      "affected_claim": "负债较年初增长",
+      "bound_pages": [
+        38
+      ],
+      "supporting_original_pages_not_bound": [
+        70
+      ],
+      "available_but_unbound_evidence_id": "source-0043",
+      "original_support": "原70页本公司负债总额45,596.28亿元、较年初增长18.03%。原38页仅资产/贷款/存款，不能覆盖负债子句。"
+    },
+    {
+      "fact_id": "cc-002",
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "current_fact_sha256": "9a3a897a879283550d03f2ebe61cfa697337fc1aec3004b6ee99dcc611ad04d4",
+      "kind": "binding_evidence_incomplete",
+      "affected_claim": "央企、北京市属国企、上市公司客群",
+      "bound_pages": [
+        41,
+        44,
+        45
+      ],
+      "supporting_original_pages_not_bound": [
+        40
+      ],
+      "available_but_unbound_evidence_id": "source-0019",
+      "original_support": "原40页明确央企本部、市属国企及上市公司合作；所绑41页为科技/绿色/普惠等特色金融及供应链，44/45为零售，不含前三类。"
+    }
+  ],
+  "duplicates": {
+    "fully_covered_current_fact_ids": {
+      "oi-f003": [
+        "oi-003"
+      ],
+      "od-f005": [
+        "oi-003"
+      ],
+      "cc-f003": [
+        "ps-f003"
+      ]
+    },
+    "partial_overlap_not_counted_as_full_duplicate": {
+      "sm-002": [
+        "sm-f002",
+        "sm-f004"
+      ],
+      "cc-001": [
+        "bs-003"
+      ],
+      "mc-001": [
+        "mc-f002",
+        "mc-f003"
+      ]
+    },
+    "rule": "只合并完整同义/完全被既有对象覆盖的3事实；含新增AI经营内容的oi-003保留为科技代表，部分重复仍保独立新内容，不拆metrics凑分母。"
+  },
+  "already_withheld": {
+    "original_format_fact_ids_and_current_api_reasons": {
+      "rm-f001": "事实rm-f001已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 营业收入同比增速",
+      "rm-f002": "事实rm-f002已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 利息收入同比增速",
+      "rm-f003": "事实rm-f003已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 非利息净收入同比增速",
+      "rm-f004": "事实rm-f004已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 非利息净收入占比同比变动",
+      "sm-f001": "事实sm-f001已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 负债总额",
+      "oi-f001": "事实oi-f001已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 生息资产平均收益率同比变动",
+      "oi-f002": "事实oi-f002已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 本外币储蓄存款付息率较年初变动",
+      "cc-f001": "事实cc-f001已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 公司有效客户数",
+      "od-f001": "事实od-f001已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 净息差同比变动",
+      "od-f002": "事实od-f002已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 不良贷款率较年初变动",
+      "od-f003": "事实od-f003已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 政府融资平台全口径授信业务余额较年初变动",
+      "od-f004": "事实od-f004已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 本外币储蓄存款付息率较年初变动",
+      "mc-f001": "事实mc-f001已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 营业收入同比增速",
+      "mc-f004": "事实mc-f004已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 其他资产变动",
+      "mc-f005": "事实mc-f005已隔离，未作为结论采用：uncertain metric original wording is absent from cited source: 非利息净收入同比增速"
+    },
+    "source_review_fact": {
+      "fact_id": "oi-001",
+      "current_fact_is_nonempty": false,
+      "basis": "原64/70页不能支持所绑经营因果；API仅缺项，不作为当前38对象。"
+    },
+    "metrics": {
+      "fact_id": "sm-f006",
+      "original_metric_indices": [
+        0,
+        1,
+        2
+      ],
+      "current_api_metrics": [],
+      "basis": "15投资机构总量被错标集团；原数仍留有源正文，主体unclear，指标不复活。"
+    }
+  },
+  "baseline_objects": [
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "bs-001",
+      "fact_sha256": "67478d9daf4d1a096f619dd107e60907692b6b53deaabef8652d341a26c46100",
+      "original_state": "pending_not_model_reviewed",
+      "element": "business_structure",
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "physical_pages": [
+        7
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原7页释义明确本行=北京银行股份有限公司，公司/本公司/集团/本集团=该行及附属机构，不能将两个词随意互换。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "bs-002",
+      "fact_sha256": "a9818f3432975357f5e1b9ef99290fe4cbe22d507dba3228b7a1c984314b1d62",
+      "original_state": "pending_not_model_reviewed",
+      "element": "business_structure",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "physical_pages": [
+        14
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原14页成立1996年、北京总部、系统重要性银行、2005引入ING、2007-09-19上交所主板上市及601169均直接支持；仅核年报披露，不外查排名或监管底库。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "bs-003",
+      "fact_sha256": "b8c313938c64e182d328b17b22a2ade61bf05d18090d6d8e76f26946ff213f4d",
+      "original_state": "pending_not_model_reviewed",
+      "element": "business_structure",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "physical_pages": [
+        14
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原14页逐项列十五个中心城市、香港及荷兰代表处、商业银行主体及消费金融/寿险/租赁/基金/理财/农村金融平台有源。平台包含投资机构，不能把所有机构简单等同母行。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "ps-f001",
+      "fact_sha256": "ad03ae996fe8f418ee0d89d2c26b92cf60a56113878d4afd488f72e32bbf20d1",
+      "original_state": "pending_not_model_reviewed",
+      "element": "products_services",
+      "evidence_ids": [
+        "source-0018"
+      ],
+      "physical_pages": [
+        39
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原39页3.3.1公司银行：时点公司存款18,689亿元/增1,630/9.56%，日均17,898/增2,152/13.67%，不含贴现公司贷款14,245/增1,439/11.24%逐项相符。同页脚注[1]明确本行；是母行业务切片，不能与集团贷款本金全口径混算。日均规模不是期末余额。",
+      "baseline_metric_raw_entries_checked": 9,
+      "baseline_metric_values_null": 9,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "ps-f002",
+      "fact_sha256": "bd6513a5bf31f5687001f4a9dd5c325598933534850f9f4ef3d9d1e22f69f0a2",
+      "original_state": "pending_not_model_reviewed",
+      "element": "products_services",
+      "evidence_ids": [
+        "source-0018"
+      ],
+      "physical_pages": [
+        39
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [
+        "文化金融比较基数修订脚注遗漏"
+      ],
+      "brief_original_pdf_evidence": "原39页科技4489.97/847.18/23.26%、对公绿色2559.53/543.3/26.95%、普惠2564.84/333.98/14.97%、文化1448.51/316.66/27.98%均支持；脚注[2]文化金融年初基数因统计口径修订略调，原待核稿遗漏此比较限定。",
+      "baseline_metric_raw_entries_checked": 12,
+      "baseline_metric_values_null": 12,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "ps-f003",
+      "fact_sha256": "0b053915de23041040dd96a29b128a085d8dc87221854b051582879750552af4",
+      "original_state": "pending_not_model_reviewed",
+      "element": "products_services",
+      "evidence_ids": [
+        "source-0023"
+      ],
+      "physical_pages": [
+        44
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原44页零售营收217.62亿元，净手续费同比15.17%、贡献占比提高1.35个百分点；资金量突破1.34万亿元/增1279.65/10.53%、储蓄8153.07/增764.68/10.35%、个贷6989.34均相符。3.3为本行口径，营收为期间流量，AUM/存贷款为规模；突破是下界。",
+      "baseline_metric_raw_entries_checked": 10,
+      "baseline_metric_values_null": 10,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "ps-f004",
+      "fact_sha256": "b1a047b893fb4f2ccbe998e3936d0db36158c4199c35a34911faa068c58db31e",
+      "original_state": "pending_not_model_reviewed",
+      "element": "products_services",
+      "evidence_ids": [
+        "source-0028"
+      ],
+      "physical_pages": [
+        49
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原49页金融市场本行表内管理3.09万亿元/30.67%、托管2.94万亿元/29.27%、托管收入4.73亿元/同比15.27%逐项相符。管理/托管资产不能并入营业收入，收入指标period已保2025年度。",
+      "baseline_metric_raw_entries_checked": 6,
+      "baseline_metric_values_null": 6,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "ps-001",
+      "fact_sha256": "df18604e2a947f1f17658125f7bd169e9c8fde1552d86fab22ba6480765385b1",
+      "original_state": "pending_not_model_reviewed",
+      "element": "products_services",
+      "evidence_ids": [
+        "source-0018"
+      ],
+      "physical_pages": [
+        39
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原39页公司存贷款及四类特色金融贷款明确支持，按3.3本行公司银行业务表述，不推作集团总额或具体全部产品清单。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "ps-002",
+      "fact_sha256": "465ca35a22c971c1758582663ab5c1477dc1b2ce13372d47a2732f48524312b7",
+      "original_state": "pending_not_model_reviewed",
+      "element": "products_services",
+      "evidence_ids": [
+        "source-0020",
+        "source-0021",
+        "source-0022"
+      ],
+      "physical_pages": [
+        41,
+        42,
+        43
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原41—43页供应链服务、跨境金融、承销、并购、REITs托监管及企业财富管理直接支持，是银行提供融资/托监管等服务，不是银行自己运营REIT底层实业。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "ps-003",
+      "fact_sha256": "7a1e066ebdd3e02ceef2814013eb4a20850fccaec282b5af583c1cf8696b31e9",
+      "original_state": "pending_not_model_reviewed",
+      "element": "products_services",
+      "evidence_ids": [
+        "source-0023",
+        "source-0024",
+        "source-0026",
+        "source-0027"
+      ],
+      "physical_pages": [
+        44,
+        45,
+        47,
+        48
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原44—45、47—48页零售营收/AUM/存贷及按揭、经营、消费、信用卡、财富/私人银行、养老与儿童金融均有源。AUM与营收只是零售业务经营维度，未当作独立资产收入相加。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "ps-004",
+      "fact_sha256": "0d2059ed355f56735e678183c5e7fa0a50fe2e20cf64c93609bb946cbd8f726c",
+      "original_state": "pending_not_model_reviewed",
+      "element": "products_services",
+      "evidence_ids": [
+        "source-0028",
+        "source-0029",
+        "source-0030"
+      ],
+      "physical_pages": [
+        49,
+        50,
+        51
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原49—51页金融市场表内管理、托管、债券投资、货币市场、同业、外汇与黄金业务支持，未把服务客户的证券化产品发行误作本行发行。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "rm-001",
+      "fact_sha256": "0e5c6537d60cb1a9a1bf09e983b0408c728ba367d45dd2bfca037b6a972a0858",
+      "original_state": "pending_not_model_reviewed",
+      "element": "revenue_model",
+      "evidence_ids": [
+        "source-0037",
+        "source-0041"
+      ],
+      "physical_pages": [
+        62,
+        65
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原62页集团营业收入680.36亿元，净利息528.75亿元/77.72%、净手续费38.25亿元/5.62%、其他净收入113.36亿元/16.66%；65页投资、公允价值和汇兑等非息构成支持。当前事实是有源定性收入结构，不代表上述金额已成为当前可计算字段。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "rm-002",
+      "fact_sha256": "fcba742b876dae75f9693ee6d96caee55be9d3602ccfb0921520a163bfcbad37",
+      "original_state": "pending_not_model_reviewed",
+      "element": "revenue_model",
+      "evidence_ids": [
+        "source-0038"
+      ],
+      "physical_pages": [
+        63
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原63页集团贷款垫款/债券投资/同业/央行等利息收入和存款/债券/同业/央行借款/回购/拆借等利息支出逐类相符。利息收入1207.35亿元、利息支出678.60亿元、净利息528.75亿元明确不同，净息差与净利差也不互换。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "rm-003",
+      "fact_sha256": "0fb8a0ff6e6fc722c727ce04a457b91999d1edc72e54b83fa3151f56fe1f65bf",
+      "original_state": "pending_not_model_reviewed",
+      "element": "revenue_model",
+      "evidence_ids": [
+        "source-0041"
+      ],
+      "physical_pages": [
+        65
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原65页代理委托、结算清算、承销咨询、保函承诺、银行卡五类手续费收入直接支持。收入小计50.04亿元减支出11.79亿元才是净额38.25亿元，当前未把毛额/净额混写。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "sm-f002",
+      "fact_sha256": "72b82e89186492177adb62328924930a6e37259f475e1424c1d67816aeb186d2",
+      "original_state": "pending_not_model_reviewed",
+      "element": "scale_and_mix",
+      "evidence_ids": [
+        "source-0045"
+      ],
+      "physical_pages": [
+        72
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原72页集团贷款本金产品表：公司1680876百万元/70.04%、个人718879/29.96%、合计2399755；公司行含贴现及福费廷，不可与原39页母行不含贴现公司贷款14245亿元直接比较。",
+      "baseline_metric_raw_entries_checked": 5,
+      "baseline_metric_values_null": 5,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "sm-f003",
+      "fact_sha256": "f97a6bf51c1c91bfea80bdc9b05fd79e7bfa776679dce935337045ee6170cf31",
+      "original_state": "pending_not_model_reviewed",
+      "element": "scale_and_mix",
+      "evidence_ids": [
+        "source-0045"
+      ],
+      "physical_pages": [
+        72
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [
+        "个人贷款子项占比未保贷款本金总额分母"
+      ],
+      "brief_original_pdf_evidence": "原72页四个余额330189/167700/205745/15245百万元及13.76/6.99/8.57/0.64%均取2025列，但占比分母是全集团贷款本金2399755百万元，不是个人贷款718879。待核稿“个人贷款中”未交代分母。",
+      "baseline_metric_raw_entries_checked": 8,
+      "baseline_metric_values_null": 8,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "sm-f004",
+      "fact_sha256": "114baa4c33c24e5f3722e668fe89945dc5c5188119c3505db98399ad03497d93",
+      "original_state": "pending_not_model_reviewed",
+      "element": "scale_and_mix",
+      "evidence_ids": [
+        "source-0046"
+      ],
+      "physical_pages": [
+        73
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原73页集团贷款地区表：北京991411/41.31%、浙江236368/9.85%、江苏208369/8.68%、山东201304/8.39%、深圳173658/7.24%逐项相符，余额单位人民币百万元，比例分母全部贷款本金。",
+      "baseline_metric_raw_entries_checked": 10,
+      "baseline_metric_values_null": 10,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "sm-f005",
+      "fact_sha256": "de56298e951afd5705791684829afbc10993ae865be919dd07708ff957e2f5e6",
+      "original_state": "pending_not_model_reviewed",
+      "element": "scale_and_mix",
+      "evidence_ids": [
+        "source-0047"
+      ],
+      "physical_pages": [
+        74
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原74页集团金融投资17544.69亿元、较年初21.96%与表合计1754469百万元相符，是期末投资余额，不是当年投资收益或营业收入。",
+      "baseline_metric_raw_entries_checked": 2,
+      "baseline_metric_values_null": 2,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "sm-f006",
+      "fact_sha256": "cec7ae63037f688b62d7cd1be2761db8484274a146605b444f415425ab1cba55",
+      "original_state": "pending_not_model_reviewed",
+      "element": "scale_and_mix",
+      "evidence_ids": [
+        "source-0051"
+      ],
+      "physical_pages": [
+        80
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [
+        "投资机构集合三个metric错误标为集团口径"
+      ],
+      "brief_original_pdf_evidence": "原80页写15家投资机构资产1885.5亿元、营业收入95.5亿元、净利润19.3亿元合计，属于投资机构集合，不是集团合并总资产/收入/净利润，且本节同时包括子公司、合营及联营。原三个metric的集团范围不可接受；不能凭持股将未统一合并范围的总量相加。",
+      "baseline_metric_raw_entries_checked": 3,
+      "baseline_metric_values_null": 3,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "sm-001",
+      "fact_sha256": "2993b10b7d94e3735f3323df06bf8e7874b98e94251c6385830913d3f58d2c22",
+      "original_state": "pending_not_model_reviewed",
+      "element": "scale_and_mix",
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "physical_pages": [
+        38
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [
+        "负债增长子句未被绑定原38页支持，另原70页支持"
+      ],
+      "brief_original_pdf_evidence": "所绑原38页支持资产、贷款本金及存款增长，未披露负债增长。原70页另有集团负债较年初增长18.03%，故叙述事实可另源核实，但当前source-0016只绑38页，负债子句缺已绑定支持。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "sm-002",
+      "fact_sha256": "1bb700c0901e6c5c5a432cbc99cc2691662a36cb904ce8f4990ee56833d247e2",
+      "original_state": "pending_not_model_reviewed",
+      "element": "scale_and_mix",
+      "evidence_ids": [
+        "source-0045",
+        "source-0046"
+      ],
+      "physical_pages": [
+        72,
+        73
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原72页公司贷款70.04%大于个人29.96%；73页北京41.31%最大并列浙江/江苏/上海、山东、深圳，支持组合及区域定性摘要。不得把地区贷款余额当地区收入。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "oi-f003",
+      "fact_sha256": "a60cf33c23d22e06ff52ef16e5b59e9b4ac87df24d157a99e9aa5a214f1eb52c",
+      "original_state": "pending_not_model_reviewed",
+      "element": "operations_and_inputs",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "physical_pages": [
+        10
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原10页年度致辞明确科技投入占营收4.8%，未披露对应可计算值，不能借null恢复金额；与od-f005完全重复，与oi-003重复该数值。",
+      "baseline_metric_raw_entries_checked": 1,
+      "baseline_metric_values_null": 1,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "oi-001",
+      "fact_sha256": "80684bf3f61457db0c9ce2e1986ef26b0752bbef637277d793a079793600368d",
+      "original_state": "pending_not_model_reviewed",
+      "element": "operations_and_inputs",
+      "evidence_ids": [
+        "source-0039",
+        "source-0043"
+      ],
+      "physical_pages": [
+        64,
+        70
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [
+        "经营机制因果缺绑定出处支持"
+      ],
+      "brief_original_pdf_evidence": "原64/70页只支持主要付息负债及资金来源构成，未直接支持所绑句“通过资产负债配置和成本管控支持生息资产投放”的因果/机制。原58页有净息差成本管控，但未绑定此事实，不能用它追认该引用。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "oi-002",
+      "fact_sha256": "9467aa0fe5eb0085b4a816ed9ac72f675a28dc9f90a902c028fecf771d314bd1",
+      "original_state": "pending_not_model_reviewed",
+      "element": "operations_and_inputs",
+      "evidence_ids": [
+        "source-0034"
+      ],
+      "physical_pages": [
+        60
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [
+        "本行行动改称集团"
+      ],
+      "brief_original_pdf_evidence": "原60页明确行动者是本行，12大类/62小类、询证函集中回函、超90%网点、视频下户与手机银行办理均支持；原待核稿改称公司/集团，违背7页释义。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "oi-003",
+      "fact_sha256": "78fa2f2d897ceaf8565be2a74c3f1adc3e2bac00f89ff2cb9834d340d5ac1416",
+      "original_state": "pending_not_model_reviewed",
+      "element": "operations_and_inputs",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "physical_pages": [
+        10
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原10页科技投入4.8%、打造人工智能驱动商业银行及1+3+1体系有源；并非纯软件收入业务。与oi-f003/od-f005数字同义，保留此较完整技术经营叙述作为去重代表。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "cc-f002",
+      "fact_sha256": "da7fed496a35dc93296416cc8af0bbe294cccd30e48bee996584c1004a7deb5e",
+      "original_state": "pending_not_model_reviewed",
+      "element": "customers_channels_markets",
+      "evidence_ids": [
+        "source-0023",
+        "source-0024"
+      ],
+      "physical_pages": [
+        44,
+        45
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原44—45页本行零售客户3239万/新增167.67万、贵宾增11.7%、手机银行增11.52%及月活行业领先均为直接披露，客户数量不是金额。领先仅核报告有此主张，不外查行业库。",
+      "baseline_metric_raw_entries_checked": 4,
+      "baseline_metric_values_null": 4,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "cc-f003",
+      "fact_sha256": "e3c21abd241f558914fe2638c5f3e4c75db4843b36532a21f4d2c4a320e4457e",
+      "original_state": "pending_not_model_reviewed",
+      "element": "customers_channels_markets",
+      "evidence_ids": [
+        "source-0023"
+      ],
+      "physical_pages": [
+        44
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原44页资金量突破1.34万亿元及增量/增速、储蓄8153.07亿元及增量/增速，完全重复ps-f003对应六指标及文字，不另计独立对象。",
+      "baseline_metric_raw_entries_checked": 6,
+      "baseline_metric_values_null": 6,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "cc-f004",
+      "fact_sha256": "462f14b09ad2e97f077417201f5a0e2673ac7796422f4c519c198e20dbaa66bc",
+      "original_state": "pending_not_model_reviewed",
+      "element": "customers_channels_markets",
+      "evidence_ids": [
+        "source-0023"
+      ],
+      "physical_pages": [
+        44
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [
+        "个贷类别遗漏，易误为全部贷款"
+      ],
+      "brief_original_pdf_evidence": "原44页66%、提高1个百分点、增量89%、提高28个百分点在“个贷结构”下；39页脚注3.3是本行口径。原待核稿泛称贷款未保个贷类别，不能当全行/集团全部贷款区域占比。",
+      "baseline_metric_raw_entries_checked": 4,
+      "baseline_metric_values_null": 4,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "cc-f005",
+      "fact_sha256": "8d5d3a6855c54dd7f7f0a455857942a7f0ca093611ec08ef266b2ad61bc25916",
+      "original_state": "pending_not_model_reviewed",
+      "element": "customers_channels_markets",
+      "evidence_ids": [
+        "source-0056",
+        "source-0024"
+      ],
+      "physical_pages": [
+        45,
+        86
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原86页本行贵宾超124万户；45页个人养老金开户领先及儿童金融突破247万户有源。超/突破保在正文，两个null metric虽然qualifier写exact，也不能据此当精确124/247万户。",
+      "baseline_metric_raw_entries_checked": 2,
+      "baseline_metric_values_null": 2,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "cc-001",
+      "fact_sha256": "925cc0903aa7b2ce7b491f3de352b3ace4155479dfff1377b16c0f483dac4260",
+      "original_state": "pending_not_model_reviewed",
+      "element": "customers_channels_markets",
+      "evidence_ids": [
+        "source-0009",
+        "source-0025",
+        "source-0034"
+      ],
+      "physical_pages": [
+        14,
+        46,
+        60
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原14页全国十余城市网络、46页手机/远程银行及60页网点/视频渠道支持服务渠道汇总；不将本行渠道数或客户数冒充集团合计。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "cc-002",
+      "fact_sha256": "9a3a897a879283550d03f2ebe61cfa697337fc1aec3004b6ee99dcc611ad04d4",
+      "original_state": "pending_not_model_reviewed",
+      "element": "customers_channels_markets",
+      "evidence_ids": [
+        "source-0020",
+        "source-0023",
+        "source-0024"
+      ],
+      "physical_pages": [
+        41,
+        44,
+        45
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [
+        "三类公司客群未被绑定原41页支持，另原40页支持"
+      ],
+      "brief_original_pdf_evidence": "所绑41/44/45页支持科技、小微和零售/贵宾/养老/儿童客户，但央企、北京市属国企及上市公司不在所绑41页，明确段落在原40页（source-0019，当前未绑定）。内容有原文，当前引文覆盖不足。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "od-f005",
+      "fact_sha256": "dda0c931dfc2eb8f90bbd669aad2a03d52869da281cfb2c7dc97982258f13221",
+      "original_state": "pending_not_model_reviewed",
+      "element": "operating_drivers",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "physical_pages": [
+        10
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原10页4.8%有源，与oi-f003及oi-003完全同义的科技投入比重，不因跨要素重复计分。",
+      "baseline_metric_raw_entries_checked": 1,
+      "baseline_metric_values_null": 1,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "od-001",
+      "fact_sha256": "205ab3a9567d18ad3fcf44f7d7208f3dfd76bf909998c520f4814360cd7d8d43",
+      "original_state": "pending_not_model_reviewed",
+      "element": "operating_drivers",
+      "evidence_ids": [
+        "source-0032"
+      ],
+      "physical_pages": [
+        58
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原58页集团净息差1.27%、降20基点及LPR/低利率/存量房贷因素，压降负债成本、结算资金/AUM、市场化资金等措施支持。64页净利差1.26%与净息差1.27%各自定义口径不同，不当同一个指标。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "od-002",
+      "fact_sha256": "b3164636824dc26f7955172940a9af783f51d158cb4eaf0879f193959798499a",
+      "original_state": "pending_not_model_reviewed",
+      "element": "operating_drivers",
+      "evidence_ids": [
+        "source-0032",
+        "source-0033"
+      ],
+      "physical_pages": [
+        58,
+        59
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [
+        "本行风险行动改称集团"
+      ],
+      "brief_original_pdf_evidence": "原58—59页授信、不良连续五年改善、房地产/融资平台/互联网贷款风险说明行动者明确本行；原待核稿公司/集团范围错误。原39页另有集团不良率1.29%，不能用同数跨主体补齐其余风险行为。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "od-003",
+      "fact_sha256": "f961122d2d2fe0a50fdef1b7cae531c65aee77516424a85317cd6f84b630fe71",
+      "original_state": "pending_not_model_reviewed",
+      "element": "operating_drivers",
+      "evidence_ids": [
+        "source-0033",
+        "source-0034"
+      ],
+      "physical_pages": [
+        59,
+        60
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [
+        "本行实施集团管控的行动者错置"
+      ],
+      "brief_original_pdf_evidence": "原59—60页本行完善集团管控、总部引领、资源统筹与业务协同，集团是管控对象及竞争力结果。原待核稿公司/集团当同一行动者不保该关系。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "mc-f002",
+      "fact_sha256": "00ff7a864e9da52b8ab6f542e307b2e0c9590f4bfabeb61b799281d28fb19abf",
+      "original_state": "pending_not_model_reviewed",
+      "element": "material_changes",
+      "evidence_ids": [
+        "source-0052"
+      ],
+      "physical_pages": [
+        81
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原81页2025年5月由30.00%至59.80%取得控制，8月至74.41%；合并自取得控制时起，62页另给2025-05-28并表。不能当2025年初已经并表。",
+      "baseline_metric_raw_entries_checked": 3,
+      "baseline_metric_values_null": 3,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "mc-f003",
+      "fact_sha256": "69b34bc85bfd4abf511b2b521cf34a1db8e6cae35b51101bffde477122a9a50f",
+      "original_state": "pending_not_model_reviewed",
+      "element": "material_changes",
+      "evidence_ids": [
+        "source-0053"
+      ],
+      "physical_pages": [
+        82
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原81—82页文成村镇银行2025年12月批复并完成股权受让，由40.00%升100%，原文未说明这次才开始并表。",
+      "baseline_metric_raw_entries_checked": 2,
+      "baseline_metric_values_null": 2,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "mc-001",
+      "fact_sha256": "248bb71a128c0e2f740f7cad220550e7dc3a29e6c574e840d053e7623388c9de",
+      "original_state": "pending_not_model_reviewed",
+      "element": "material_changes",
+      "evidence_ids": [
+        "source-0012",
+        "source-0052",
+        "source-0053"
+      ],
+      "physical_pages": [
+        25,
+        81,
+        82
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [
+        "文成此次纳入合并的无据推断及混合主体"
+      ],
+      "brief_original_pdf_evidence": "原25页新保险合同准则自2025-01-01实施并追调2024比较；81页蠡州取得控制并纳合并，82页文成仅支持40%至100%受让。待核稿把两家一并说成纳入合并，对文成为无据推断。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    },
+    {
+      "reading_work_id": "bp-work-1ba5b1eff134adb250fe7174",
+      "fact_id": "mc-002",
+      "fact_sha256": "e70ba2bab830b317133e5312d684932db1679a3d5321b40e44d9aad04ffecf82",
+      "original_state": "pending_not_model_reviewed",
+      "element": "material_changes",
+      "evidence_ids": [
+        "source-0044"
+      ],
+      "physical_pages": [
+        71
+      ],
+      "independent_pdf_read": true,
+      "baseline_source_issues": [],
+      "brief_original_pdf_evidence": "原71页同业、贵金属、买返、其他债权、同业存放、拆入及卖回购等项目变动超过30%有源，含增长和下降，当前“变动幅度”没有误称全部增长。",
+      "baseline_metric_raw_entries_checked": 0,
+      "baseline_metric_values_null": 0,
+      "original_numbers_not_rewritten": true
+    }
+  ],
+  "objects": [
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "bs-001",
+      "fact_sha256": "67478d9daf4d1a096f619dd107e60907692b6b53deaabef8652d341a26c46100",
+      "workpaper_fact_sha256": "67478d9daf4d1a096f619dd107e60907692b6b53deaabef8652d341a26c46100",
+      "baseline_fact_sha256": "67478d9daf4d1a096f619dd107e60907692b6b53deaabef8652d341a26c46100",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0001"
+      ],
+      "physical_pages": [
+        7
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原7页释义明确本行=北京银行股份有限公司，公司/本公司/集团/本集团=该行及附属机构，不能将两个词随意互换。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "bs-002",
+      "fact_sha256": "a9818f3432975357f5e1b9ef99290fe4cbe22d507dba3228b7a1c984314b1d62",
+      "workpaper_fact_sha256": "a9818f3432975357f5e1b9ef99290fe4cbe22d507dba3228b7a1c984314b1d62",
+      "baseline_fact_sha256": "a9818f3432975357f5e1b9ef99290fe4cbe22d507dba3228b7a1c984314b1d62",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "physical_pages": [
+        14
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原14页成立1996年、北京总部、系统重要性银行、2005引入ING、2007-09-19上交所主板上市及601169均直接支持；仅核年报披露，不外查排名或监管底库。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "bs-003",
+      "fact_sha256": "b8c313938c64e182d328b17b22a2ade61bf05d18090d6d8e76f26946ff213f4d",
+      "workpaper_fact_sha256": "b8c313938c64e182d328b17b22a2ade61bf05d18090d6d8e76f26946ff213f4d",
+      "baseline_fact_sha256": "b8c313938c64e182d328b17b22a2ade61bf05d18090d6d8e76f26946ff213f4d",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0009"
+      ],
+      "physical_pages": [
+        14
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原14页逐项列十五个中心城市、香港及荷兰代表处、商业银行主体及消费金融/寿险/租赁/基金/理财/农村金融平台有源。平台包含投资机构，不能把所有机构简单等同母行。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "ps-f001",
+      "fact_sha256": "ad03ae996fe8f418ee0d89d2c26b92cf60a56113878d4afd488f72e32bbf20d1",
+      "workpaper_fact_sha256": "ad03ae996fe8f418ee0d89d2c26b92cf60a56113878d4afd488f72e32bbf20d1",
+      "baseline_fact_sha256": "ad03ae996fe8f418ee0d89d2c26b92cf60a56113878d4afd488f72e32bbf20d1",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0018"
+      ],
+      "physical_pages": [
+        39
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原39页3.3.1公司银行：时点公司存款18,689亿元/增1,630/9.56%，日均17,898/增2,152/13.67%，不含贴现公司贷款14,245/增1,439/11.24%逐项相符。同页脚注[1]明确本行；是母行业务切片，不能与集团贷款本金全口径混算。日均规模不是期末余额。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "公司存款时点",
+          "raw_value": "18,689",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 1,
+          "name": "公司存款时点较年初增量",
+          "raw_value": "1,630",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 2,
+          "name": "公司存款时点增速",
+          "raw_value": "9.56",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 3,
+          "name": "公司存款日均规模",
+          "raw_value": "17,898",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 4,
+          "name": "公司存款日均较年初增量",
+          "raw_value": "2,152",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 5,
+          "name": "公司存款日均增速",
+          "raw_value": "13.67",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 6,
+          "name": "公司贷款（不含贴现）规模",
+          "raw_value": "14,245",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 7,
+          "name": "公司贷款（不含贴现）较年初增量",
+          "raw_value": "1,439",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 8,
+          "name": "公司贷款（不含贴现）增速",
+          "raw_value": "11.24",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "ps-f002",
+      "fact_sha256": "fce63d52e3ad9b450c1617f59412eed214652b244e3bdad4a0c91d956e6cbe6d",
+      "workpaper_fact_sha256": "fce63d52e3ad9b450c1617f59412eed214652b244e3bdad4a0c91d956e6cbe6d",
+      "baseline_fact_sha256": "bd6513a5bf31f5687001f4a9dd5c325598933534850f9f4ef3d9d1e22f69f0a2",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [
+        "text",
+        "evidence_ids",
+        "metrics"
+      ],
+      "delta_review": "增补本行及原7页释义、39页脚注[2]基数修订，并在文化两比较指标保口径；原数不变，修后原文支持。",
+      "evidence_ids": [
+        "source-0018",
+        "source-0001"
+      ],
+      "physical_pages": [
+        7,
+        39
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原39页科技4489.97/847.18/23.26%、对公绿色2559.53/543.3/26.95%、普惠2564.84/333.98/14.97%、文化1448.51/316.66/27.98%均支持；脚注[2]文化金融年初基数因统计口径修订略调，原待核稿遗漏此比较限定。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "科技金融贷款余额",
+          "raw_value": "4,489.97",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 1,
+          "name": "科技金融贷款较年初增量",
+          "raw_value": "847.18",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": "较年初",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 2,
+          "name": "科技金融贷款增速",
+          "raw_value": "23.26",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": "较年初",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 3,
+          "name": "对公绿色金融贷款余额",
+          "raw_value": "2,559.53",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 4,
+          "name": "对公绿色金融贷款较年初增量",
+          "raw_value": "543.3",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": "较年初",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 5,
+          "name": "对公绿色金融贷款增速",
+          "raw_value": "26.95",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": "较年初",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 6,
+          "name": "普惠型小微企业贷款余额",
+          "raw_value": "2,564.84",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 7,
+          "name": "普惠型小微企业贷款较年初增量",
+          "raw_value": "333.98",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": "较年初",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 8,
+          "name": "普惠型小微企业贷款增速",
+          "raw_value": "14.97",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": "较年初",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 9,
+          "name": "文化金融贷款余额",
+          "raw_value": "1,448.51",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 10,
+          "name": "文化金融贷款较年初增量",
+          "raw_value": "316.66",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": "较年初；年初基数因统计口径修订略有调整",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 11,
+          "name": "文化金融贷款增速",
+          "raw_value": "27.98",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": "较年初；年初基数因统计口径修订略有调整",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "ps-f003",
+      "fact_sha256": "0b053915de23041040dd96a29b128a085d8dc87221854b051582879750552af4",
+      "workpaper_fact_sha256": "0b053915de23041040dd96a29b128a085d8dc87221854b051582879750552af4",
+      "baseline_fact_sha256": "0b053915de23041040dd96a29b128a085d8dc87221854b051582879750552af4",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0023"
+      ],
+      "physical_pages": [
+        44
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原44页零售营收217.62亿元，净手续费同比15.17%、贡献占比提高1.35个百分点；资金量突破1.34万亿元/增1279.65/10.53%、储蓄8153.07/增764.68/10.35%、个贷6989.34均相符。3.3为本行口径，营收为期间流量，AUM/存贷款为规模；突破是下界。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "零售营收",
+          "raw_value": "217.62",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 1,
+          "name": "零售手续费及佣金净收入同比增速",
+          "raw_value": "15.17",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 2,
+          "name": "零售手续费及佣金净收入贡献占比变动",
+          "raw_value": "1.35",
+          "value": null,
+          "unit": "百分点",
+          "source_unit": "个百分点",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 3,
+          "name": "零售资金量规模",
+          "raw_value": "1.34",
+          "value": null,
+          "unit": "万亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": "原文突破/超仅完整保在fact文字中；raw数字片段及qualifier=exact不能单独当精确值，当前value=null及limited，不参与计算。"
+        },
+        {
+          "api_metric_index": 4,
+          "name": "零售资金量较年初增量",
+          "raw_value": "1,279.65",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 5,
+          "name": "零售资金量增速",
+          "raw_value": "10.53",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 6,
+          "name": "储蓄存款",
+          "raw_value": "8,153.07",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 7,
+          "name": "储蓄存款较年初增量",
+          "raw_value": "764.68",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 8,
+          "name": "储蓄存款增速",
+          "raw_value": "10.35",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 9,
+          "name": "个贷余额",
+          "raw_value": "6,989.34",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "ps-f004",
+      "fact_sha256": "b1a047b893fb4f2ccbe998e3936d0db36158c4199c35a34911faa068c58db31e",
+      "workpaper_fact_sha256": "b1a047b893fb4f2ccbe998e3936d0db36158c4199c35a34911faa068c58db31e",
+      "baseline_fact_sha256": "b1a047b893fb4f2ccbe998e3936d0db36158c4199c35a34911faa068c58db31e",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0028"
+      ],
+      "physical_pages": [
+        49
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原49页金融市场本行表内管理3.09万亿元/30.67%、托管2.94万亿元/29.27%、托管收入4.73亿元/同比15.27%逐项相符。管理/托管资产不能并入营业收入，收入指标period已保2025年度。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "金融市场管理表内业务规模",
+          "raw_value": "3.09",
+          "value": null,
+          "unit": "万亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 1,
+          "name": "金融市场管理表内业务规模增速",
+          "raw_value": "30.67",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 2,
+          "name": "托管资产规模",
+          "raw_value": "2.94",
+          "value": null,
+          "unit": "万亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 3,
+          "name": "托管资产规模增速",
+          "raw_value": "29.27",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 4,
+          "name": "托管业务收入",
+          "raw_value": "4.73",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 5,
+          "name": "托管业务收入同比增速",
+          "raw_value": "15.27",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "ps-001",
+      "fact_sha256": "df18604e2a947f1f17658125f7bd169e9c8fde1552d86fab22ba6480765385b1",
+      "workpaper_fact_sha256": "df18604e2a947f1f17658125f7bd169e9c8fde1552d86fab22ba6480765385b1",
+      "baseline_fact_sha256": "df18604e2a947f1f17658125f7bd169e9c8fde1552d86fab22ba6480765385b1",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0018"
+      ],
+      "physical_pages": [
+        39
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原39页公司存贷款及四类特色金融贷款明确支持，按3.3本行公司银行业务表述，不推作集团总额或具体全部产品清单。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "ps-002",
+      "fact_sha256": "465ca35a22c971c1758582663ab5c1477dc1b2ce13372d47a2732f48524312b7",
+      "workpaper_fact_sha256": "465ca35a22c971c1758582663ab5c1477dc1b2ce13372d47a2732f48524312b7",
+      "baseline_fact_sha256": "465ca35a22c971c1758582663ab5c1477dc1b2ce13372d47a2732f48524312b7",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0020",
+        "source-0021",
+        "source-0022"
+      ],
+      "physical_pages": [
+        41,
+        42,
+        43
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原41—43页供应链服务、跨境金融、承销、并购、REITs托监管及企业财富管理直接支持，是银行提供融资/托监管等服务，不是银行自己运营REIT底层实业。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "ps-003",
+      "fact_sha256": "7a1e066ebdd3e02ceef2814013eb4a20850fccaec282b5af583c1cf8696b31e9",
+      "workpaper_fact_sha256": "7a1e066ebdd3e02ceef2814013eb4a20850fccaec282b5af583c1cf8696b31e9",
+      "baseline_fact_sha256": "7a1e066ebdd3e02ceef2814013eb4a20850fccaec282b5af583c1cf8696b31e9",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0023",
+        "source-0024",
+        "source-0026",
+        "source-0027"
+      ],
+      "physical_pages": [
+        44,
+        45,
+        47,
+        48
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原44—45、47—48页零售营收/AUM/存贷及按揭、经营、消费、信用卡、财富/私人银行、养老与儿童金融均有源。AUM与营收只是零售业务经营维度，未当作独立资产收入相加。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "ps-004",
+      "fact_sha256": "0d2059ed355f56735e678183c5e7fa0a50fe2e20cf64c93609bb946cbd8f726c",
+      "workpaper_fact_sha256": "0d2059ed355f56735e678183c5e7fa0a50fe2e20cf64c93609bb946cbd8f726c",
+      "baseline_fact_sha256": "0d2059ed355f56735e678183c5e7fa0a50fe2e20cf64c93609bb946cbd8f726c",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0028",
+        "source-0029",
+        "source-0030"
+      ],
+      "physical_pages": [
+        49,
+        50,
+        51
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原49—51页金融市场表内管理、托管、债券投资、货币市场、同业、外汇与黄金业务支持，未把服务客户的证券化产品发行误作本行发行。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "rm-001",
+      "fact_sha256": "0e5c6537d60cb1a9a1bf09e983b0408c728ba367d45dd2bfca037b6a972a0858",
+      "workpaper_fact_sha256": "0e5c6537d60cb1a9a1bf09e983b0408c728ba367d45dd2bfca037b6a972a0858",
+      "baseline_fact_sha256": "0e5c6537d60cb1a9a1bf09e983b0408c728ba367d45dd2bfca037b6a972a0858",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0037",
+        "source-0041"
+      ],
+      "physical_pages": [
+        62,
+        65
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原62页集团营业收入680.36亿元，净利息528.75亿元/77.72%、净手续费38.25亿元/5.62%、其他净收入113.36亿元/16.66%；65页投资、公允价值和汇兑等非息构成支持。当前事实是有源定性收入结构，不代表上述金额已成为当前可计算字段。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "rm-002",
+      "fact_sha256": "fcba742b876dae75f9693ee6d96caee55be9d3602ccfb0921520a163bfcbad37",
+      "workpaper_fact_sha256": "fcba742b876dae75f9693ee6d96caee55be9d3602ccfb0921520a163bfcbad37",
+      "baseline_fact_sha256": "fcba742b876dae75f9693ee6d96caee55be9d3602ccfb0921520a163bfcbad37",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0038"
+      ],
+      "physical_pages": [
+        63
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原63页集团贷款垫款/债券投资/同业/央行等利息收入和存款/债券/同业/央行借款/回购/拆借等利息支出逐类相符。利息收入1207.35亿元、利息支出678.60亿元、净利息528.75亿元明确不同，净息差与净利差也不互换。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "rm-003",
+      "fact_sha256": "0fb8a0ff6e6fc722c727ce04a457b91999d1edc72e54b83fa3151f56fe1f65bf",
+      "workpaper_fact_sha256": "0fb8a0ff6e6fc722c727ce04a457b91999d1edc72e54b83fa3151f56fe1f65bf",
+      "baseline_fact_sha256": "0fb8a0ff6e6fc722c727ce04a457b91999d1edc72e54b83fa3151f56fe1f65bf",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0041"
+      ],
+      "physical_pages": [
+        65
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原65页代理委托、结算清算、承销咨询、保函承诺、银行卡五类手续费收入直接支持。收入小计50.04亿元减支出11.79亿元才是净额38.25亿元，当前未把毛额/净额混写。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "sm-f002",
+      "fact_sha256": "72b82e89186492177adb62328924930a6e37259f475e1424c1d67816aeb186d2",
+      "workpaper_fact_sha256": "72b82e89186492177adb62328924930a6e37259f475e1424c1d67816aeb186d2",
+      "baseline_fact_sha256": "72b82e89186492177adb62328924930a6e37259f475e1424c1d67816aeb186d2",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0045"
+      ],
+      "physical_pages": [
+        72
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原72页集团贷款本金产品表：公司1680876百万元/70.04%、个人718879/29.96%、合计2399755；公司行含贴现及福费廷，不可与原39页母行不含贴现公司贷款14245亿元直接比较。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "公司贷款",
+          "raw_value": "1,680,876",
+          "value": null,
+          "unit": "百万元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 1,
+          "name": "公司贷款占比",
+          "raw_value": "70.04",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 2,
+          "name": "个人贷款",
+          "raw_value": "718,879",
+          "value": null,
+          "unit": "百万元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 3,
+          "name": "个人贷款占比",
+          "raw_value": "29.96",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 4,
+          "name": "贷款本金合计",
+          "raw_value": "2,399,755",
+          "value": null,
+          "unit": "百万元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "sm-f003",
+      "fact_sha256": "2adb91750045b91a0322b4a13f2872925fcccbb18e5915c88856ff7c4dfe2acf",
+      "workpaper_fact_sha256": "2adb91750045b91a0322b4a13f2872925fcccbb18e5915c88856ff7c4dfe2acf",
+      "baseline_fact_sha256": "f97a6bf51c1c91bfea80bdc9b05fd79e7bfa776679dce935337045ee6170cf31",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [
+        "text",
+        "subject_scope",
+        "metrics"
+      ],
+      "delta_review": "文字及四比例指标明确分母贷款本金总额，原72页支持；金额不变，未把个人贷款718879作为分母。",
+      "evidence_ids": [
+        "source-0045"
+      ],
+      "physical_pages": [
+        72
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原72页四个余额330189/167700/205745/15245百万元及13.76/6.99/8.57/0.64%均取2025列，但占比分母是全集团贷款本金2399755百万元，不是个人贷款718879。待核稿“个人贷款中”未交代分母。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "个人住房贷款余额",
+          "raw_value": "330,189",
+          "value": null,
+          "unit": "百万元",
+          "source_unit": "人民币百万元",
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 1,
+          "name": "个人住房贷款占贷款本金总额比例",
+          "raw_value": "13.76",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": "占贷款本金总额比例",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 2,
+          "name": "个人经营贷款余额",
+          "raw_value": "167,700",
+          "value": null,
+          "unit": "百万元",
+          "source_unit": "人民币百万元",
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 3,
+          "name": "个人经营贷款占贷款本金总额比例",
+          "raw_value": "6.99",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": "占贷款本金总额比例",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 4,
+          "name": "个人消费贷款余额",
+          "raw_value": "205,745",
+          "value": null,
+          "unit": "百万元",
+          "source_unit": "人民币百万元",
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 5,
+          "name": "个人消费贷款占贷款本金总额比例",
+          "raw_value": "8.57",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": "占贷款本金总额比例",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 6,
+          "name": "信用卡余额",
+          "raw_value": "15,245",
+          "value": null,
+          "unit": "百万元",
+          "source_unit": "人民币百万元",
+          "currency": "人民币",
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 7,
+          "name": "信用卡占贷款本金总额比例",
+          "raw_value": "0.64",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": "占贷款本金总额比例",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "sm-f004",
+      "fact_sha256": "114baa4c33c24e5f3722e668fe89945dc5c5188119c3505db98399ad03497d93",
+      "workpaper_fact_sha256": "114baa4c33c24e5f3722e668fe89945dc5c5188119c3505db98399ad03497d93",
+      "baseline_fact_sha256": "114baa4c33c24e5f3722e668fe89945dc5c5188119c3505db98399ad03497d93",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0046"
+      ],
+      "physical_pages": [
+        73
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原73页集团贷款地区表：北京991411/41.31%、浙江236368/9.85%、江苏208369/8.68%、山东201304/8.39%、深圳173658/7.24%逐项相符，余额单位人民币百万元，比例分母全部贷款本金。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "北京地区贷款",
+          "raw_value": "991,411",
+          "value": null,
+          "unit": "百万元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 1,
+          "name": "北京地区贷款占比",
+          "raw_value": "41.31",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 2,
+          "name": "浙江地区贷款",
+          "raw_value": "236,368",
+          "value": null,
+          "unit": "百万元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 3,
+          "name": "浙江地区贷款占比",
+          "raw_value": "9.85",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 4,
+          "name": "江苏地区贷款",
+          "raw_value": "208,369",
+          "value": null,
+          "unit": "百万元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 5,
+          "name": "江苏地区贷款占比",
+          "raw_value": "8.68",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 6,
+          "name": "山东地区贷款",
+          "raw_value": "201,304",
+          "value": null,
+          "unit": "百万元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 7,
+          "name": "山东地区贷款占比",
+          "raw_value": "8.39",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 8,
+          "name": "深圳地区贷款",
+          "raw_value": "173,658",
+          "value": null,
+          "unit": "百万元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 9,
+          "name": "深圳地区贷款占比",
+          "raw_value": "7.24",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "sm-f005",
+      "fact_sha256": "de56298e951afd5705791684829afbc10993ae865be919dd07708ff957e2f5e6",
+      "workpaper_fact_sha256": "de56298e951afd5705791684829afbc10993ae865be919dd07708ff957e2f5e6",
+      "baseline_fact_sha256": "de56298e951afd5705791684829afbc10993ae865be919dd07708ff957e2f5e6",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0047"
+      ],
+      "physical_pages": [
+        74
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原74页集团金融投资17544.69亿元、较年初21.96%与表合计1754469百万元相符，是期末投资余额，不是当年投资收益或营业收入。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "金融投资总额",
+          "raw_value": "17,544.69",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 1,
+          "name": "金融投资总额较年初增速",
+          "raw_value": "21.96",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "sm-f006",
+      "fact_sha256": "30043ce002db9c3e5132813cb07691ea31ef36a7af3bf0369c553b7ecb5911df",
+      "workpaper_fact_sha256": "cec7ae63037f688b62d7cd1be2761db8484274a146605b444f415425ab1cba55",
+      "baseline_fact_sha256": "cec7ae63037f688b62d7cd1be2761db8484274a146605b444f415425ab1cba55",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [
+        "subject_scope",
+        "metrics",
+        "uncertainty_reason"
+      ],
+      "delta_review": "最终正文及三数未改，fact主体unclear并附投资机构集合限制，三个原metrics全部移除；只支持原披露集合，不能按集团计算。",
+      "evidence_ids": [
+        "source-0051"
+      ],
+      "physical_pages": [
+        80
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [
+        "15家投资机构不能由当前披露统一确定为集团合并范围；unclear及三个metric隔离已在API生效。"
+      ],
+      "unverified": false,
+      "brief_source_evidence": "原80页写15家投资机构资产1885.5亿元、营业收入95.5亿元、净利润19.3亿元合计，属于投资机构集合，不是集团合并总资产/收入/净利润，且本节同时包括子公司、合营及联营。原三个metric的集团范围不可接受；不能凭持股将未统一合并范围的总量相加。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "sm-001",
+      "fact_sha256": "2993b10b7d94e3735f3323df06bf8e7874b98e94251c6385830913d3f58d2c22",
+      "workpaper_fact_sha256": "2993b10b7d94e3735f3323df06bf8e7874b98e94251c6385830913d3f58d2c22",
+      "baseline_fact_sha256": "2993b10b7d94e3735f3323df06bf8e7874b98e94251c6385830913d3f58d2c22",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0016"
+      ],
+      "physical_pages": [
+        38
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": false,
+      "verdict": "source_supported_elsewhere_but_binding_gap",
+      "errors": [
+        {
+          "kind": "binding_evidence_incomplete",
+          "affected_claim": "负债较年初增长",
+          "bound_pages": [
+            38
+          ],
+          "supporting_original_pages_not_bound": [
+            70
+          ],
+          "available_but_unbound_evidence_id": "source-0043",
+          "original_support": "原70页本公司负债总额45,596.28亿元、较年初增长18.03%。原38页仅资产/贷款/存款，不能覆盖负债子句。"
+        }
+      ],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "所绑原38页支持资产、贷款本金及存款增长，未披露负债增长。原70页另有集团负债较年初增长18.03%，故叙述事实可另源核实，但当前source-0016只绑38页，负债子句缺已绑定支持。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "sm-002",
+      "fact_sha256": "1bb700c0901e6c5c5a432cbc99cc2691662a36cb904ce8f4990ee56833d247e2",
+      "workpaper_fact_sha256": "1bb700c0901e6c5c5a432cbc99cc2691662a36cb904ce8f4990ee56833d247e2",
+      "baseline_fact_sha256": "1bb700c0901e6c5c5a432cbc99cc2691662a36cb904ce8f4990ee56833d247e2",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0045",
+        "source-0046"
+      ],
+      "physical_pages": [
+        72,
+        73
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原72页公司贷款70.04%大于个人29.96%；73页北京41.31%最大并列浙江/江苏/上海、山东、深圳，支持组合及区域定性摘要。不得把地区贷款余额当地区收入。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [
+        "sm-f002",
+        "sm-f004"
+      ],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "oi-f003",
+      "fact_sha256": "a60cf33c23d22e06ff52ef16e5b59e9b4ac87df24d157a99e9aa5a214f1eb52c",
+      "workpaper_fact_sha256": "a60cf33c23d22e06ff52ef16e5b59e9b4ac87df24d157a99e9aa5a214f1eb52c",
+      "baseline_fact_sha256": "a60cf33c23d22e06ff52ef16e5b59e9b4ac87df24d157a99e9aa5a214f1eb52c",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "physical_pages": [
+        10
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原10页年度致辞明确科技投入占营收4.8%，未披露对应可计算值，不能借null恢复金额；与od-f005完全重复，与oi-003重复该数值。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "科技投入占营收比重",
+          "raw_value": "4.8",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [
+        "oi-003"
+      ],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": false
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "oi-002",
+      "fact_sha256": "965cda23501839bb365eadcabb0e4b500b9e2f93e47650d5d75a9db4c672a51d",
+      "workpaper_fact_sha256": "965cda23501839bb365eadcabb0e4b500b9e2f93e47650d5d75a9db4c672a51d",
+      "baseline_fact_sha256": "9467aa0fe5eb0085b4a816ed9ac72f675a28dc9f90a902c028fecf771d314bd1",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [
+        "text",
+        "subject_scope",
+        "evidence_ids"
+      ],
+      "delta_review": "行动者收回本行、subject_scope=issuer并绑7页；60页支持，原12/62/超90%不变。",
+      "evidence_ids": [
+        "source-0034",
+        "source-0001"
+      ],
+      "physical_pages": [
+        7,
+        60
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原60页明确行动者是本行，12大类/62小类、询证函集中回函、超90%网点、视频下户与手机银行办理均支持；原待核稿改称公司/集团，违背7页释义。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "oi-003",
+      "fact_sha256": "78fa2f2d897ceaf8565be2a74c3f1adc3e2bac00f89ff2cb9834d340d5ac1416",
+      "workpaper_fact_sha256": "78fa2f2d897ceaf8565be2a74c3f1adc3e2bac00f89ff2cb9834d340d5ac1416",
+      "baseline_fact_sha256": "78fa2f2d897ceaf8565be2a74c3f1adc3e2bac00f89ff2cb9834d340d5ac1416",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "physical_pages": [
+        10
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原10页科技投入4.8%、打造人工智能驱动商业银行及1+3+1体系有源；并非纯软件收入业务。与oi-f003/od-f005数字同义，保留此较完整技术经营叙述作为去重代表。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "cc-f002",
+      "fact_sha256": "da7fed496a35dc93296416cc8af0bbe294cccd30e48bee996584c1004a7deb5e",
+      "workpaper_fact_sha256": "da7fed496a35dc93296416cc8af0bbe294cccd30e48bee996584c1004a7deb5e",
+      "baseline_fact_sha256": "da7fed496a35dc93296416cc8af0bbe294cccd30e48bee996584c1004a7deb5e",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0023",
+        "source-0024"
+      ],
+      "physical_pages": [
+        44,
+        45
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原44—45页本行零售客户3239万/新增167.67万、贵宾增11.7%、手机银行增11.52%及月活行业领先均为直接披露，客户数量不是金额。领先仅核报告有此主张，不外查行业库。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "零售客户数",
+          "raw_value": "3,239",
+          "value": null,
+          "unit": "万户",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 1,
+          "name": "零售客户数较年初增量",
+          "raw_value": "167.67",
+          "value": null,
+          "unit": "万户",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 2,
+          "name": "贵宾客户数较年初增速",
+          "raw_value": "11.7",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 3,
+          "name": "手机银行客户规模较年初增速",
+          "raw_value": "11.52",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "cc-f003",
+      "fact_sha256": "e3c21abd241f558914fe2638c5f3e4c75db4843b36532a21f4d2c4a320e4457e",
+      "workpaper_fact_sha256": "e3c21abd241f558914fe2638c5f3e4c75db4843b36532a21f4d2c4a320e4457e",
+      "baseline_fact_sha256": "e3c21abd241f558914fe2638c5f3e4c75db4843b36532a21f4d2c4a320e4457e",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0023"
+      ],
+      "physical_pages": [
+        44
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原44页资金量突破1.34万亿元及增量/增速、储蓄8153.07亿元及增量/增速，完全重复ps-f003对应六指标及文字，不另计独立对象。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "零售资金量规模",
+          "raw_value": "1.34",
+          "value": null,
+          "unit": "万亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": "原文突破/超仅完整保在fact文字中；raw数字片段及qualifier=exact不能单独当精确值，当前value=null及limited，不参与计算。"
+        },
+        {
+          "api_metric_index": 1,
+          "name": "零售资金量较年初增量",
+          "raw_value": "1,279.65",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 2,
+          "name": "零售资金量增速",
+          "raw_value": "10.53",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 3,
+          "name": "储蓄存款",
+          "raw_value": "8,153.07",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 4,
+          "name": "储蓄存款较年初增量",
+          "raw_value": "764.68",
+          "value": null,
+          "unit": "亿元",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 5,
+          "name": "储蓄存款增速",
+          "raw_value": "10.35",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [
+        "ps-f003"
+      ],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": false
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "cc-f004",
+      "fact_sha256": "706258d82a9d53dd79d9be6cee51cc8a94d6035781125253539573c46fb3fe29",
+      "workpaper_fact_sha256": "706258d82a9d53dd79d9be6cee51cc8a94d6035781125253539573c46fb3fe29",
+      "baseline_fact_sha256": "462f14b09ad2e97f077417201f5a0e2673ac7796422f4c519c198e20dbaa66bc",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [
+        "text",
+        "evidence_ids",
+        "metrics"
+      ],
+      "delta_review": "明确本行个贷，四指标名称/比较保个人贷款，绑39页脚注及7页定义；44页支持，66/1/89/28不变，1与28仍百分点。",
+      "evidence_ids": [
+        "source-0023",
+        "source-0018",
+        "source-0001"
+      ],
+      "physical_pages": [
+        7,
+        39,
+        44
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原44页66%、提高1个百分点、增量89%、提高28个百分点在“个贷结构”下；39页脚注3.3是本行口径。原待核稿泛称贷款未保个贷类别，不能当全行/集团全部贷款区域占比。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "重点区域个人贷款规模占比",
+          "raw_value": "66",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": "个人贷款规模占比",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 1,
+          "name": "重点区域个人贷款规模占比同比变动",
+          "raw_value": "1",
+          "value": null,
+          "unit": "百分点",
+          "source_unit": "个百分点",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": "同比变动",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 2,
+          "name": "重点区域个人贷款规模增量占比",
+          "raw_value": "89",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": "个人贷款规模增量占比",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 3,
+          "name": "重点区域个人贷款规模增量占比同比变动",
+          "raw_value": "28",
+          "value": null,
+          "unit": "百分点",
+          "source_unit": "个百分点",
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": "同比变动",
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "cc-f005",
+      "fact_sha256": "8d5d3a6855c54dd7f7f0a455857942a7f0ca093611ec08ef266b2ad61bc25916",
+      "workpaper_fact_sha256": "8d5d3a6855c54dd7f7f0a455857942a7f0ca093611ec08ef266b2ad61bc25916",
+      "baseline_fact_sha256": "8d5d3a6855c54dd7f7f0a455857942a7f0ca093611ec08ef266b2ad61bc25916",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0056",
+        "source-0024"
+      ],
+      "physical_pages": [
+        45,
+        86
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原86页本行贵宾超124万户；45页个人养老金开户领先及儿童金融突破247万户有源。超/突破保在正文，两个null metric虽然qualifier写exact，也不能据此当精确124/247万户。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "贵宾客户规模",
+          "raw_value": "124",
+          "value": null,
+          "unit": "万户",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": "原文突破/超仅完整保在fact文字中；raw数字片段及qualifier=exact不能单独当精确值，当前value=null及limited，不参与计算。"
+        },
+        {
+          "api_metric_index": 1,
+          "name": "儿童金融客户数",
+          "raw_value": "247",
+          "value": null,
+          "unit": "万户",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "business_segment",
+          "period": "截至2025年12月31日",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": "原文突破/超仅完整保在fact文字中；raw数字片段及qualifier=exact不能单独当精确值，当前value=null及limited，不参与计算。"
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "cc-001",
+      "fact_sha256": "925cc0903aa7b2ce7b491f3de352b3ace4155479dfff1377b16c0f483dac4260",
+      "workpaper_fact_sha256": "925cc0903aa7b2ce7b491f3de352b3ace4155479dfff1377b16c0f483dac4260",
+      "baseline_fact_sha256": "925cc0903aa7b2ce7b491f3de352b3ace4155479dfff1377b16c0f483dac4260",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0009",
+        "source-0025",
+        "source-0034"
+      ],
+      "physical_pages": [
+        14,
+        46,
+        60
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原14页全国十余城市网络、46页手机/远程银行及60页网点/视频渠道支持服务渠道汇总；不将本行渠道数或客户数冒充集团合计。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [
+        "bs-003"
+      ],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "cc-002",
+      "fact_sha256": "9a3a897a879283550d03f2ebe61cfa697337fc1aec3004b6ee99dcc611ad04d4",
+      "workpaper_fact_sha256": "9a3a897a879283550d03f2ebe61cfa697337fc1aec3004b6ee99dcc611ad04d4",
+      "baseline_fact_sha256": "9a3a897a879283550d03f2ebe61cfa697337fc1aec3004b6ee99dcc611ad04d4",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0020",
+        "source-0023",
+        "source-0024"
+      ],
+      "physical_pages": [
+        41,
+        44,
+        45
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": false,
+      "verdict": "source_supported_elsewhere_but_binding_gap",
+      "errors": [
+        {
+          "kind": "binding_evidence_incomplete",
+          "affected_claim": "央企、北京市属国企、上市公司客群",
+          "bound_pages": [
+            41,
+            44,
+            45
+          ],
+          "supporting_original_pages_not_bound": [
+            40
+          ],
+          "available_but_unbound_evidence_id": "source-0019",
+          "original_support": "原40页明确央企本部、市属国企及上市公司合作；所绑41页为科技/绿色/普惠等特色金融及供应链，44/45为零售，不含前三类。"
+        }
+      ],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "所绑41/44/45页支持科技、小微和零售/贵宾/养老/儿童客户，但央企、北京市属国企及上市公司不在所绑41页，明确段落在原40页（source-0019，当前未绑定）。内容有原文，当前引文覆盖不足。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "od-f005",
+      "fact_sha256": "dda0c931dfc2eb8f90bbd669aad2a03d52869da281cfb2c7dc97982258f13221",
+      "workpaper_fact_sha256": "dda0c931dfc2eb8f90bbd669aad2a03d52869da281cfb2c7dc97982258f13221",
+      "baseline_fact_sha256": "dda0c931dfc2eb8f90bbd669aad2a03d52869da281cfb2c7dc97982258f13221",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0004"
+      ],
+      "physical_pages": [
+        10
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原10页4.8%有源，与oi-f003及oi-003完全同义的科技投入比重，不因跨要素重复计分。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "科技投入占营收比重",
+          "raw_value": "4.8",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "consolidated_group",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [
+        "oi-003"
+      ],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": false
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "od-001",
+      "fact_sha256": "205ab3a9567d18ad3fcf44f7d7208f3dfd76bf909998c520f4814360cd7d8d43",
+      "workpaper_fact_sha256": "205ab3a9567d18ad3fcf44f7d7208f3dfd76bf909998c520f4814360cd7d8d43",
+      "baseline_fact_sha256": "205ab3a9567d18ad3fcf44f7d7208f3dfd76bf909998c520f4814360cd7d8d43",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0032"
+      ],
+      "physical_pages": [
+        58
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原58页集团净息差1.27%、降20基点及LPR/低利率/存量房贷因素，压降负债成本、结算资金/AUM、市场化资金等措施支持。64页净利差1.26%与净息差1.27%各自定义口径不同，不当同一个指标。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "od-002",
+      "fact_sha256": "031b77f62a824a2712a0c15d5d863bf10c1abe3beaec2cb5b785e5ee2172428c",
+      "workpaper_fact_sha256": "031b77f62a824a2712a0c15d5d863bf10c1abe3beaec2cb5b785e5ee2172428c",
+      "baseline_fact_sha256": "b3164636824dc26f7955172940a9af783f51d158cb4eaf0879f193959798499a",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [
+        "text",
+        "subject_scope",
+        "evidence_ids"
+      ],
+      "delta_review": "行动者收回本行并绑7页，新增原58页1.29%/下降0.02个百分点有源，保五年改善及其他风险措施，不把集团同数替本行。",
+      "evidence_ids": [
+        "source-0032",
+        "source-0033",
+        "source-0001"
+      ],
+      "physical_pages": [
+        7,
+        58,
+        59
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原58—59页授信、不良连续五年改善、房地产/融资平台/互联网贷款风险说明行动者明确本行；原待核稿公司/集团范围错误。原39页另有集团不良率1.29%，不能用同数跨主体补齐其余风险行为。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "od-003",
+      "fact_sha256": "9f32fe63fd16ddd4aed25cc02f65ef09fd29260a104307bd43a09c68ed42e710",
+      "workpaper_fact_sha256": "9f32fe63fd16ddd4aed25cc02f65ef09fd29260a104307bd43a09c68ed42e710",
+      "baseline_fact_sha256": "f961122d2d2fe0a50fdef1b7cae531c65aee77516424a85317cd6f84b630fe71",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [
+        "text",
+        "subject_scope",
+        "evidence_ids"
+      ],
+      "delta_review": "行动者收回本行，集团仍为统筹对象及竞争力结果，原59—60页支持。",
+      "evidence_ids": [
+        "source-0033",
+        "source-0034",
+        "source-0001"
+      ],
+      "physical_pages": [
+        7,
+        59,
+        60
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原59—60页本行完善集团管控、总部引领、资源统筹与业务协同，集团是管控对象及竞争力结果。原待核稿公司/集团当同一行动者不保该关系。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "mc-f002",
+      "fact_sha256": "00ff7a864e9da52b8ab6f542e307b2e0c9590f4bfabeb61b799281d28fb19abf",
+      "workpaper_fact_sha256": "00ff7a864e9da52b8ab6f542e307b2e0c9590f4bfabeb61b799281d28fb19abf",
+      "baseline_fact_sha256": "00ff7a864e9da52b8ab6f542e307b2e0c9590f4bfabeb61b799281d28fb19abf",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0052"
+      ],
+      "physical_pages": [
+        81
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原81页2025年5月由30.00%至59.80%取得控制，8月至74.41%；合并自取得控制时起，62页另给2025-05-28并表。不能当2025年初已经并表。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "蠡州北银农商行受让前持股比例",
+          "raw_value": "30.00",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "issuer",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 1,
+          "name": "蠡州北银农商行受让后持股比例（2025年5月）",
+          "raw_value": "59.80",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "issuer",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 2,
+          "name": "蠡州北银农商行受让后持股比例（2025年8月）",
+          "raw_value": "74.41",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "issuer",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "mc-f003",
+      "fact_sha256": "69b34bc85bfd4abf511b2b521cf34a1db8e6cae35b51101bffde477122a9a50f",
+      "workpaper_fact_sha256": "69b34bc85bfd4abf511b2b521cf34a1db8e6cae35b51101bffde477122a9a50f",
+      "baseline_fact_sha256": "69b34bc85bfd4abf511b2b521cf34a1db8e6cae35b51101bffde477122a9a50f",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0053"
+      ],
+      "physical_pages": [
+        82
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原81—82页文成村镇银行2025年12月批复并完成股权受让，由40.00%升100%，原文未说明这次才开始并表。",
+      "metric_checks": [
+        {
+          "api_metric_index": 0,
+          "name": "浙江文成北银村镇银行受让前持股比例",
+          "raw_value": "40.00",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "issuer",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        },
+        {
+          "api_metric_index": 1,
+          "name": "浙江文成北银村镇银行受让后持股比例",
+          "raw_value": "100",
+          "value": null,
+          "unit": "%",
+          "source_unit": null,
+          "currency": null,
+          "subject_scope": "issuer",
+          "period": "2025年度",
+          "qualifier": "exact",
+          "comparison_basis": null,
+          "raw_number_checked_against_original_pdf": true,
+          "source_meaning_checked_with_complete_fact_context": true,
+          "standardized_numeric_value": false,
+          "exact_calculation_eligible": false,
+          "qualification_note": null
+        }
+      ],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "mc-001",
+      "fact_sha256": "db5cdd85688f9444fd52d21c764ae86114e972dfca91cf750c5500b442ec457f",
+      "workpaper_fact_sha256": "db5cdd85688f9444fd52d21c764ae86114e972dfca91cf750c5500b442ec457f",
+      "baseline_fact_sha256": "248bb71a128c0e2f740f7cad220550e7dc3a29e6c574e840d053e7623388c9de",
+      "api_state": "limited",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [
+        "text",
+        "subject_scope",
+        "evidence_ids",
+        "uncertainty_reason"
+      ],
+      "delta_review": "终稿明确集团准则/母行受让混合主体unclear；仅蠡州自控制起并表，不再说文成此次并表。25/81/82/7页支持；30%至74.41%为本年整体变化，不抹去5月59.80%的中间阶段。",
+      "evidence_ids": [
+        "source-0012",
+        "source-0052",
+        "source-0053",
+        "source-0001"
+      ],
+      "physical_pages": [
+        7,
+        25,
+        81,
+        82
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported_with_existing_limits",
+      "errors": [],
+      "not_determined": [
+        "同一对象混合集团准则变更与母行股权行动，单一主体枚举保持unclear，不改原文关系。"
+      ],
+      "unverified": false,
+      "brief_source_evidence": "原25页新保险合同准则自2025-01-01实施并追调2024比较；81页蠡州取得控制并纳合并，82页文成仅支持40%至100%受让。待核稿把两家一并说成纳入合并，对文成为无据推断。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [
+        "mc-f002",
+        "mc-f003"
+      ],
+      "count_as_additional_unique_object": true
+    },
+    {
+      "reading_work_id": "bp-work-d78d05e5148f56d2f1092598",
+      "fact_id": "mc-002",
+      "fact_sha256": "e70ba2bab830b317133e5312d684932db1679a3d5321b40e44d9aad04ffecf82",
+      "workpaper_fact_sha256": "e70ba2bab830b317133e5312d684932db1679a3d5321b40e44d9aad04ffecf82",
+      "baseline_fact_sha256": "e70ba2bab830b317133e5312d684932db1679a3d5321b40e44d9aad04ffecf82",
+      "api_state": "reviewed",
+      "model_review_is_truth_basis": false,
+      "changed_fields_from_independently_checked_pending": [],
+      "delta_review": "正文/指标/绑定未变，复用本次已独立核验的同SHA原页，只绑定新的reading及fact hash。",
+      "evidence_ids": [
+        "source-0044"
+      ],
+      "physical_pages": [
+        71
+      ],
+      "original_pdf_read": true,
+      "semantic_assertion_source_supported": true,
+      "all_assertions_supported_by_bound_evidence": true,
+      "verdict": "supported",
+      "errors": [],
+      "not_determined": [],
+      "unverified": false,
+      "brief_source_evidence": "原71页同业、贵金属、买返、其他债权、同业存放、拆入及卖回购等项目变动超过30%有源，含增长和下降，当前“变动幅度”没有误称全部增长。",
+      "metric_checks": [],
+      "fully_duplicate_of_fact_ids": [],
+      "partially_overlaps_fact_ids": [],
+      "count_as_additional_unique_object": true
+    }
+  ],
+  "boundary": [
+    "38当前断言在原PDF均可找到支持，但2条当前绑定引文未覆盖所有子句，已立即在会话报A；是否及如何局部限用/补绑定由A裁决，辅审未改原稿。",
+    "主集团收入及息差来源已独读，不把数字原文存在推作当前API已有可计算指标。",
+    "不将pending、模型reviewed或A独立核源改写成原自动流程首发成绩；原GTbank绑定失败0稿仍保持原失败。",
+    "不外查行业排名/系统重要性底库，不为可选供应链、次要补充或全部其他章节追完美。"
+  ],
+  "xiamen_previous_delivery": {
+    "audit_json_path": "/home/python/Quote/data/QuoteBak/company-profile-6gt-audit-xgO31yH5/audit.json",
+    "audit_json_sha256_unchanged": "ddd311d1f2ac540ad98d7616e517066227403a8cdbd9d986dcd64de98af61b2c",
+    "A_accepted_formal_unique_count": 67,
+    "A_clarification": "75记录扣8完全重复=67正式unique；57仅原辅审核查工作单元；11会计条款不合成新的正式分母。原audit.json字节完全保留，不重复厦门。"
+  },
+  "cleanup": {
+    "only_new_deliverable": "/home/python/Quote/data/QuoteBak/company-profile-6gt-audit-xgO31yH5/bank-audit.json",
+    "temporary_helper_removed_after_generation": true,
+    "formal_pdf_cache_results_repo_git_model_network_services_untouched": true
+  }
+}

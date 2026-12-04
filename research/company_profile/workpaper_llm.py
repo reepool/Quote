@@ -516,16 +516,19 @@ def normalize_retained_workpaper_format(raw: str) -> tuple[dict, WorkpaperFormat
 
 
 def normalize_retained_complete_workpaper(raw: str, *, business_role_policy=None,
-    metric_format_policy=None, prompt_version=None) -> tuple[dict, WorkpaperCompleteConsumption]:
+    metric_format_policy=None, prompt_version=None, original_contract_status="rejected") -> tuple[dict, WorkpaperCompleteConsumption]:
     """Consume complete original JSON through the existing typed normalizer only."""
     payload = _strict_workpaper_json(raw)
-    if not isinstance(payload, dict) or payload.get("schema_version") != "company_profile_workpaper_draft.v1":
+    schema = payload.get("schema_version", "company_profile_workpaper_draft.v1"
+        if original_contract_status == "accepted" else None) if isinstance(payload, dict) else None
+    if not isinstance(payload, dict) or schema != "company_profile_workpaper_draft.v1":
         raise ValueError("complete saved response requires its original workpaper JSON object")
     normalized = normalize_workpaper_draft(payload, business_role_policy=business_role_policy,
         metric_format_policy=metric_format_policy, prompt_version=prompt_version)
     WorkpaperDraftResponse.model_validate(normalized,
         context=workpaper_validation_context(prompt_version, metric_format_policy))
     return normalized, WorkpaperCompleteConsumption(
+        original_contract_status=original_contract_status,
         original_content_sha256=hashlib.sha256(raw.encode()).hexdigest(),
         normalized_object_sha256=hashlib.sha256(json.dumps(normalized, ensure_ascii=False, sort_keys=True).encode()).hexdigest())
 
@@ -688,9 +691,10 @@ def run_workpaper(
         raise ValueError(f"unknown workpaper metric format policy: {metric_format_policy!r}")
     real = processing_identity.get("execution_mode") == "provider"
     mode = extraction_resume.get("mode") if extraction_resume is not None else None
-    if mode not in (None, "local_format_only", "local_enrichment_schema_only", "local_complete_response"):
+    if mode not in (None, "local_format_only", "local_enrichment_schema_only", "local_complete_response", "local_accepted_binding_response"):
         raise ValueError("unknown extraction continuation mode")
-    local_only = mode in {"local_format_only", "local_enrichment_schema_only", "local_complete_response"}
+    local_only = mode in {"local_format_only", "local_enrichment_schema_only", "local_complete_response", "local_accepted_binding_response"}
+    accepted_binding = mode == "local_accepted_binding_response"
     automatic_format = processing_identity.get("workpaper_format_recovery") == AUTO_FORMAT_RECOVERY
     gateway_json_contract = processing_identity.get(GATEWAY_JSON_CONTRACT_FLAG)
     if gateway_json_contract not in (None, GATEWAY_JSON_OBJECT_CONTRACT):
@@ -789,9 +793,10 @@ def run_workpaper(
                 "instructions": "Return a complete schema-conforming JSON object grounded only in the supplied source; correct the format, do not invent or infer missing business facts.",
             }}
         else:
-            if local_only and mode == "local_complete_response":
+            if local_only and mode in {"local_complete_response", "local_accepted_binding_response"}:
                 normalize_retained_complete_workpaper(raw_failure, business_role_policy=role_policy,
-                    metric_format_policy=metric_format_policy, prompt_version=prompt_version)
+                    metric_format_policy=metric_format_policy, prompt_version=prompt_version,
+                    original_contract_status="accepted" if accepted_binding else "rejected")
             elif local_only and extraction_resume.get("mode") == "local_enrichment_schema_only" and enrichment:
                 normalize_retained_enrichment_unread(raw_failure, [t["element"] for t in enrichment["targets"]])
             else:
@@ -912,9 +917,10 @@ def run_workpaper(
             "source_text": packet.model_text(),
         }, ensure_ascii=False, sort_keys=True).encode()).hexdigest():
             raise ValueError("saved extraction source packet differs from reconstructed source")
-        if mode == "local_complete_response":
+        if mode in {"local_complete_response", "local_accepted_binding_response"}:
             extracted, complete_consumption = normalize_retained_complete_workpaper(raw_failure,
-                business_role_policy=role_policy, metric_format_policy=metric_format_policy, prompt_version=prompt_version)
+                business_role_policy=role_policy, metric_format_policy=metric_format_policy, prompt_version=prompt_version,
+                original_contract_status="accepted" if accepted_binding else "rejected")
         elif extraction_resume.get("mode") == "local_enrichment_schema_only":
             extracted, schema_normalization = normalize_retained_enrichment_unread(
                 raw_failure, [t["element"] for t in enrichment["targets"]])
@@ -929,11 +935,11 @@ def run_workpaper(
                 span.page for item in packet.evidence for span in item.source_spans
             }))})
         if (failed_call.purpose != "extract_profile_workpaper"
-            or failed_call.contract_status != "rejected"
+            or failed_call.contract_status != ("accepted" if accepted_binding else "rejected")
             or failed_call.finish_reason != "stop"
             or failed_call.response_hash != (normalization or schema_normalization or complete_consumption).original_content_sha256
             or not failed_call.model or not failed_call.source_label):
-            raise ValueError("local normalization requires the actual rejected extraction attribution")
+            raise ValueError("local normalization requires the actual original extraction attribution")
         extraction_id = failed_call.request_id
     else:
         source_text = packet.model_text()
@@ -1110,7 +1116,7 @@ def run_workpaper(
         receipts = (dict(retained_selection, receipt_origin="retained_receipt"), *receipts)
     if local_only:
         receipts = (*receipts, dict(failed_call.model_dump(mode="json", exclude_none=True),
-            raw_content=raw_failure, receipt_origin="retained_rejected_receipt",
+            raw_content=raw_failure, receipt_origin="retained_accepted_binding_receipt" if accepted_binding else "retained_rejected_receipt",
             **({"original_physical_attempt": extraction_resume["original_failed_physical_attempt"]}
                if complete_consumption is not None else {}),
             **({"response_payload": _strict_workpaper_json(raw_failure)} if schema_normalization or complete_consumption else {})))
@@ -1146,7 +1152,7 @@ def run_workpaper(
     if real:
         for stage in (generation.selection, *extraction_calls(generation)):
             expected_status = (
-                "rejected"
+                ("accepted" if accepted_binding else "rejected")
                 if (
                     not generation.extraction_phases
                     and (normalization is not None or schema_normalization is not None or complete_consumption is not None)
