@@ -356,20 +356,34 @@ def test_two_phase_split_fallback_cross_model_lineage_and_partial_fail_closed():
     assert len(calls) == 2
     assert sum(c.usage.total_tokens for c in calls) == 41000  # No double counting Phase A
 
-    # Byte-identical leading prefix for prompt cache reuse across Phase A and Phase B
+    # Byte-identical system prompt AND leading user payload prefix for prompt cache reuse
+    single_instructions = provider.calls[1]["instructions"]
+    pa_instructions = provider.calls[2]["instructions"]
+    pb_instructions = provider.calls[3]["instructions"]
+    assert single_instructions == pa_instructions == pb_instructions
     pa_payload = provider.calls[2]["payload"]
     pb_payload = provider.calls[3]["payload"]
     assert pa_payload["source_text"] == pb_payload["source_text"]
     assert pa_payload["reading_scope"] == pb_payload["reading_scope"]
     assert list(pa_payload.keys())[:3] == ["report", "reading_scope", "source_text"]
     assert list(pb_payload.keys())[:3] == ["report", "reading_scope", "source_text"]
+    pa_wire = json.dumps(pa_payload, ensure_ascii=False, separators=(",", ":"))
+    pb_wire = json.dumps(pb_payload, ensure_ascii=False, separators=(",", ":"))
+    split_marker = '"split_extraction_phase":'
+    assert pa_wire.split(split_marker, 1)[0] == pb_wire.split(split_marker, 1)[0]
 
     # Markdown and reads.py API projection accurately expose both cross-model authors
     md = render_workpaper(run.workpaper)
     assert "正文抽取-阶段1" in md and "deepseek-v4-flash" in md
     assert "正文抽取-阶段2" in md and "glm-5.3-flash" in md
 
+    from types import SimpleNamespace
     from research.company_profile.core_skeleton import form_core_skeleton
+    from research.company_profile.workpaper_review import (
+        METRIC_LIMIT_POLICY,
+        prepare_review_recovery,
+        workpaper_hash,
+    )
 
     record = CompanyProfileRuntimeRecordV3.model_construct(
         work_id="w-split",
@@ -381,10 +395,48 @@ def test_two_phase_split_fallback_cross_model_lineage_and_partial_fail_closed():
         provider_blocked=False,
         workpaper=run.workpaper,
         workpaper_receipts=run.receipts,
+        execution=SimpleNamespace(input_identity=SimpleNamespace(processing_identity=identity)),
     )
     proj = CompanyProfileReadService(output_root=Path("data/QuoteBak")).render_profile(record)
     assert proj["workpaper_summary"]["extraction_models"] == ["deepseek-v4-flash", "glm-5.3-flash"]
     assert proj["workpaper_summary"]["extraction_model"] == "deepseek-v4-flash + glm-5.3-flash"
+
+    # prepare_review_recovery accurately reconstructs BOTH Phase A and Phase B into the exact merged draft
+    recovery_seed, _, recovery_receipts = prepare_review_recovery(
+        record, source_recheck_policy=METRIC_LIMIT_POLICY
+    )
+    assert workpaper_hash(recovery_seed) == workpaper_hash(run.workpaper)
+    assert len(recovery_receipts) == 3  # selection + phase-a + phase-b
+    for elem_name in (*SPLIT_PHASE_A_ELEMENTS, *SPLIT_PHASE_B_ELEMENTS):
+        assert getattr(recovery_seed.elements, elem_name).status == "observed"
+
+    # Insufficient remaining company budget (< 2 physical requests) skips split fallback fail-closed
+    class _TightBudget:
+        max_requests = 2
+        max_tokens = 10_000_000
+
+        def remaining(self):
+            return 600.0
+
+        def snapshot(self):
+            return {"physical_requests": 1, "charged_tokens": 1000, "stopped_reason": None}
+
+    provider_tight = _ScriptedWorkpaperProvider(
+        [
+            (
+                {"selected_section_ids": ["section-0001"], "rationale": "选章", "deferred": [], "stop_reason": "ok"},
+                "deepseek-v4-flash",
+                "scorpio:deepseek-flash",
+                {"input_tokens": 100, "output_tokens": 100, "total_tokens": 200},
+            ),
+            trunc_err,
+        ]
+    )
+    provider_tight.run_budget = _TightBudget()
+    with pytest.raises(SemanticProviderError):
+        run_workpaper(report=report, pages=pages, processing_identity=identity, provider=provider_tight, work_id="w-tight")
+    # Never wasted Phase A when only 1 request remained
+    assert len(provider_tight.calls) == 2
 
     # Phase B failure -> fail closed, no half-merged profile
     provider_half_fail = _ScriptedWorkpaperProvider(
@@ -492,3 +544,100 @@ def test_task_receipt_transport_strips_reasoning_and_plan_validates_10m_budget_a
                 llm_config=cfg,
             )
         )
+
+
+def test_http_task_policy_reading_budget_enrichment_omission_and_non2xx_receipt(tmp_path):
+    from research.company_profile.http_tasks import CompanyProfileHttpTaskPolicy
+    from research.company_profile.reading_budget import _effective_output_tokens
+    from research.company_profile.workpaper_llm import normalize_retained_enrichment_unread
+
+    # 1. CompanyProfileHttpTaskPolicy accepts 10M budget + extended timeout and preserves high_output_compact_mode
+    raw_cfg = json.loads(Path("config/13_llm.json").read_text(encoding="utf-8"))["llm"]
+    cfg = LlmConfig.from_mapping(raw_cfg)
+    template = {
+        "schema_version": "company_profile_task_plan.v2",
+        "run_id": "http-10m-template",
+        "authorization_status": "authorized",
+        "approval_reference": "test-ref",
+        "action": "first_read",
+        "instrument_ids": ["601169.SH"],
+        "document_versions": {"601169.SH": "b" * 64},
+        "knowledge_cutoff": "2026-04-30",
+        "output_root": "data/QuoteBak/test-http-out",
+        "checkpoint_root": "data/QuoteBak/test-http-ckpt",
+        "extract": logical_route_snapshot(cfg, "semantic_extraction", member_timeout_envelope=True),
+        "review": logical_route_snapshot(cfg, "workpaper_review", member_timeout_envelope=True),
+        "budget": {
+            "seconds": 24000,
+            "tokens": 10_000_000,
+            "physical_requests": 40,
+            "recoveries": 10,
+            "max_per_logical_request": 3,
+            "logical_seconds": 2700,
+            "priced_cost_cny": "500",
+            "billing_mode": "development_unpriced",
+        },
+        "high_output_compact_mode": True,
+    }
+    policy = CompanyProfileHttpTaskPolicy.model_validate_json(
+        json.dumps(
+            {
+                "schema_version": "company_profile_http_task_policy.v1",
+                "policy_id": "http-high-budget",
+                "allowed_actions": ["first_read", "run"],
+                "max_submissions": 2,
+                "template": template,
+            },
+            ensure_ascii=False,
+        )
+    )
+    assert policy.template.budget.tokens == 10_000_000
+    assert policy.template.high_output_compact_mode is True
+    assert policy.template.model_dump(mode="json")["high_output_compact_mode"] is True
+
+    # 2. reading_budget._effective_output_tokens respects both floor and cap
+    assert _effective_output_tokens(12_000, floor=32_768, cap=65_536) == 32_768
+    assert _effective_output_tokens(120_000, floor=32_768, cap=65_536) == 65_536
+    assert _effective_output_tokens(120_000, floor=32_768, cap=0) == 120_000
+
+    # 3. normalize_retained_enrichment_unread tolerates omitted empty "facts" key
+    raw_enrichment = json.dumps(
+        {
+            "schema_version": "company_profile_workpaper_draft.v1",
+            "elements": {
+                name: (
+                    {"status": "observed", "facts": []}
+                    if name == "business_structure"
+                    else {"status": "not_read_for_this_task", "limitations": ["本次增补未读此项"]}
+                )
+                for name in ELEMENT_LABELS
+            },
+        },
+        ensure_ascii=False,
+    )
+    normalized, unread_meta = normalize_retained_enrichment_unread(raw_enrichment, ["business_structure"])
+    assert normalized["elements"]["products_services"]["status"] == "unclear"
+    assert "products_services" in unread_meta.normalized_elements
+
+    # 4. _TaskReceiptTransport strips reasoning_content on non-2xx JSON error bodies too
+    class _ErrDelegate:
+        async def send(self, url, headers, payload, timeout_seconds):
+            return TransportResponse(
+                status_code=502,
+                data={
+                    "error": {"message": "bad gateway"},
+                    "choices": [{"message": {"reasoning_content": "secret error reasoning", "content": ""}}],
+                },
+                headers={},
+                provider_request_id="err-502",
+            )
+
+        async def close(self):
+            return None
+
+    err_dir = tmp_path / "err_receipts"
+    wrapper = _TaskReceiptTransport(_ErrDelegate(), err_dir)
+    asyncio.run(wrapper.send("https://example.com/v1/chat/completions", {}, {"model": "m"}, 30.0))
+    saved_err = json.loads((err_dir / "001.json").read_text(encoding="utf-8"))
+    assert "secret error reasoning" not in json.dumps(saved_err, ensure_ascii=False)
+    assert "reasoning_content" not in saved_err["response"]["choices"][0]["message"]

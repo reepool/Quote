@@ -1337,8 +1337,10 @@ class LlmClient:
                     if isinstance(exc, LlmResponseTruncatedError):
                         can_escalate_cap = (
                             profile.max_output_tokens_cap > 0
-                            and current_effective_max_output_tokens is not None
-                            and current_effective_max_output_tokens < profile.max_output_tokens_cap
+                            and (
+                                current_effective_max_output_tokens is None
+                                or current_effective_max_output_tokens < profile.max_output_tokens_cap
+                            )
                         )
                         at_profile_cap = (
                             profile.max_output_tokens_cap > 0

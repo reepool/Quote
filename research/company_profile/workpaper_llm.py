@@ -163,8 +163,9 @@ SPLIT_PHASE_A_ELEMENTS = ("business_structure", "products_services", "revenue_mo
 SPLIT_PHASE_B_ELEMENTS = ("operations_and_inputs", "customers_channels_markets", "operating_drivers", "material_changes")
 ENRICHMENT_UNREAD_RECOVERY = "empty_non_target_unread_status.v1"
 COMPACT_MINIFIED_OUTPUT_INSTRUCTIONS = """Output MUST be single-line minified JSON: no indentation spaces, no pretty-print newlines, and no extra whitespace outside string literals.
-Omit optional keys whose value is null, an empty array [], or equal to the schema default (such as currency=null, comparison_basis=null, uncertainty_reason=null, qualifier="exact", empty facts/narrative_facts/metrics/limitations).
+Omit optional keys whose value is null, an empty array [], or equal to the schema default (such as currency=null, comparison_basis=null, uncertainty_reason=null, qualifier="exact", empty facts/metrics/limitations, and empty narrative_facts on unclear/not_disclosed elements; observed elements with substantive core narratives still author narrative_facts as instructed).
 Apply core-first metric discipline: prioritize main business structure, products/services, earning mechanisms, total company revenue, top primary segment/product/region mixes, and material YoY changes; do NOT expand entire auxiliary balance-sheet schedules, minor subsidiaries, or secondary breakdown tables into dozens of granular metric objects—record omitted detail tables honestly in limitations for optional enrichment."""
+SPLIT_EXTRACTION_PROTOCOL_INSTRUCTIONS = """If the user payload includes split_extraction_phase, extract ONLY the listed target_elements (plus optional supply_chain/company_features when instructed for that phase), follow split_extraction_phase.instructions, and set every deferred_elements entry to status="unclear" with no facts and the specified deferral limitation."""
 AGGREGATE_SECTION_BUDGET_INSTRUCTIONS = """Target a compact combined selection of roughly 35,000-55,000 characters and keep multi-section selections at or below max_selected_total_characters (default 80,000).
 For banks and large conglomerates, prefer compact operating overview, income-composition, and segment-definition subsections over pulling an entire oversized management discussion block. State unselected scopes honestly in deferred."""
 METRIC_FORMAT_INSTRUCTIONS = """Preserve source-native directional percentage wording
@@ -547,7 +548,7 @@ def normalize_retained_enrichment_unread(raw: str, target_elements) -> tuple[dic
     for name, element in elements.items():
         if not isinstance(element, dict) or element.get("status") != "not_read_for_this_task":
             continue
-        if (name in targets or element.get("facts") != []
+        if (name in targets or element.get("facts") not in (None, [])
             or not isinstance(element.get("limitations"), list) or not element["limitations"]
             or any(not isinstance(note, str) or not note.strip() for note in element["limitations"])):
             raise ValueError("unread normalization requires empty explicitly limited non-target elements")
@@ -593,6 +594,45 @@ def _is_truncation_provider_error(
         return True
     msg = str(exc).lower()
     return "finish_reason=length" in msg or "truncated" in msg
+
+
+def _can_afford_split_fallback(
+    provider: Any,
+    *,
+    source_text: str,
+    extract_max_output: int,
+) -> bool:
+    """Return False when remaining company budget cannot accommodate both split phases."""
+    budget = getattr(provider, "run_budget", None)
+    if budget is None:
+        return True
+    try:
+        remaining_seconds = budget.remaining()
+    except Exception:
+        return False
+    if remaining_seconds <= 0:
+        return False
+    snap = budget.snapshot()
+    if snap.get("stopped_reason"):
+        return False
+    remaining_requests = int(budget.max_requests) - int(snap.get("physical_requests") or 0)
+    if remaining_requests < 2:
+        return False
+    effective_out = int(extract_max_output)
+    client = getattr(provider, "_client", None)
+    cfg = getattr(client, "config", None)
+    profile_name = getattr(provider, "_profile", None)
+    if cfg is not None and profile_name:
+        try:
+            concrete = [p for p in cfg.concrete_profiles_for(profile_name) if p.enabled]
+        except Exception:
+            concrete = []
+        positive_caps = [p.max_output_tokens_cap for p in concrete if p.max_output_tokens_cap > 0]
+        if positive_caps:
+            effective_out = min(effective_out, min(positive_caps))
+    min_per_phase_tokens = len(source_text.encode("utf-8")) + 256 + max(0, effective_out)
+    remaining_tokens = int(budget.max_tokens) - int(snap.get("charged_tokens") or 0)
+    return remaining_tokens >= 2 * min_per_phase_tokens
 
 
 def _merge_split_workpaper_drafts(
@@ -917,6 +957,7 @@ def run_workpaper(
             + ("\n" + EARNING_FIRST_INSTRUCTIONS if earning_first else "")
             + ("\n" + EARNING_CONSIDERATION_INSTRUCTIONS if earning_consideration else "")
             + ("\n" + COMPACT_MINIFIED_OUTPUT_INSTRUCTIONS if output_format_policy == COMPACT_MINIFIED_OUTPUT_FORMAT else "")
+            + ("\n" + SPLIT_EXTRACTION_PROTOCOL_INSTRUCTIONS if split_fallback_policy == SPLIT_FALLBACK_POLICY and not enrichment else "")
             + ("\nThis is a supplemental reading: answer only targeted_reading questions from these original sections. Do not regenerate unrelated profile content. Keep required element keys; non-target elements have no facts and an explicit not-read-for-this-task limitation. Retain any remaining uncertainty; an answer does not establish exhaustive coverage." if enrichment else "")
         )
 
@@ -963,6 +1004,9 @@ def run_workpaper(
                 split_fallback_policy == SPLIT_FALLBACK_POLICY
                 and not enrichment
                 and _is_truncation_provider_error(extraction_error, rejected)
+                and _can_afford_split_fallback(
+                    provider, source_text=source_text, extract_max_output=extract_max_output
+                )
             ):
                 phase_specs = (
                     ("phase-a", SPLIT_PHASE_A_ELEMENTS, SPLIT_PHASE_B_ELEMENTS,
@@ -985,20 +1029,22 @@ def run_workpaper(
                 for suffix, target_elems, deferred_elems, phase_note in phase_specs:
                     phase_req_id = f"{extraction_id}:{suffix}"
                     all_extraction_ids.append(phase_req_id)
-                    # Keep report, reading_scope, and source_text as the byte-identical leading prefix.
+                    # Keep system instructions AND report/reading_scope/source_text leading prefix byte-identical
+                    # across single-pass, Phase A, and Phase B to maximize upstream prompt-cache reuse.
                     phase_payload = {
                         **base_extraction_payload,
                         "split_extraction_phase": {
                             "phase": suffix,
                             "target_elements": list(target_elems),
                             "deferred_elements": list(deferred_elems),
+                            "instructions": phase_note,
                         },
                     }
                     phase_raw = complete(
                         request_id=phase_req_id, purpose="extract_profile_workpaper",
                         report=report,
                         payload=phase_payload,
-                        instructions=base_extraction_instructions + "\n" + phase_note,
+                        instructions=base_extraction_instructions,
                         response_model=WorkpaperDraftResponse,
                         max_output_tokens=extract_max_output,
                         timeout_seconds=timeout,

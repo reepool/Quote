@@ -642,6 +642,7 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
     if generation is None:
         raise ValueError("review recovery needs original extraction attribution")
     extraction_stage_calls = extraction_calls(generation)
+    extraction_payloads: list[Any] = []
     for call in (generation.selection, *extraction_stage_calls):
         locally_normalized = (
             not generation.extraction_phases
@@ -664,10 +665,11 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
             or hashlib.sha256(raw.encode()).hexdigest() != call.response_hash
             or item.get("response_hash") != call.response_hash):
             raise ValueError("original extraction receipt is not complete and hash-bound")
+        stage_payload: Any = None
         if locally_normalized and generation.local_complete_consumption is not None:
             from .workpaper_llm import normalize_retained_complete_workpaper
 
-            extraction_payload, consumption = normalize_retained_complete_workpaper(raw,
+            stage_payload, consumption = normalize_retained_complete_workpaper(raw,
                 business_role_policy=saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG),
                 metric_format_policy=metric_format_policy, prompt_version=saved_identity.get("prompt_version"))
             if consumption != generation.local_complete_consumption:
@@ -675,20 +677,22 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
         elif locally_normalized and generation.local_schema_normalization is not None:
             from .workpaper_llm import normalize_retained_enrichment_unread
 
-            extraction_payload, normalization = normalize_retained_enrichment_unread(
+            stage_payload, normalization = normalize_retained_enrichment_unread(
                 raw, generation.local_schema_normalization.target_elements)
             if normalization != generation.local_schema_normalization:
                 raise ValueError("saved schema normalization differs from rejected original bytes")
         elif locally_normalized:
             from .workpaper_llm import normalize_retained_workpaper_format
 
-            extraction_payload, normalization = normalize_retained_workpaper_format(raw)
+            stage_payload, normalization = normalize_retained_workpaper_format(raw)
             if normalization != generation.local_format_normalization:
                 raise ValueError("saved local normalization differs from rejected original bytes")
         elif json.loads(raw) != item.get("response_payload"):
             raise ValueError("original extraction payload differs from its receipt")
         else:
-            extraction_payload = json.loads(raw)
+            stage_payload = json.loads(raw)
+        if call.purpose == "extract_profile_workpaper":
+            extraction_payloads.append(stage_payload)
         if any(getattr(call, key) is not None and item.get(key) != getattr(call, key) for key in (
             "request_hash", "source_label", "model", "selected_profile", "logical_profile", "route_fingerprint", "reported_model",
         )):
@@ -714,10 +718,29 @@ def prepare_review_recovery(record, *, source_recheck_policy=None, current_draft
     elif paper.quality_review is None and source_recheck_policy is None:
         seed = paper.model_copy(update={"use_review": None})
     else:
+        if generation.extraction_phases:
+            from .workpaper_llm import _merge_split_workpaper_drafts
+
+            if len(extraction_payloads) != 2:
+                raise ValueError("two-phase split review recovery requires exactly two extraction receipts")
+            normalized_phases = [
+                normalize_workpaper_draft(
+                    phase_payload, metric_format_policy=metric_format_policy,
+                    business_role_policy=saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG),
+                    prompt_version=saved_identity.get("prompt_version"),
+                )
+                for phase_payload in extraction_payloads
+            ]
+            reconstructed_draft = _merge_split_workpaper_drafts(normalized_phases[0], normalized_phases[1])
+        else:
+            reconstructed_draft = normalize_workpaper_draft(
+                extraction_payloads[0], metric_format_policy=metric_format_policy,
+                business_role_policy=saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG),
+                prompt_version=saved_identity.get("prompt_version"),
+            )
         seed = bind_workpaper_draft(
-            WorkpaperDraftResponse.model_validate(normalize_workpaper_draft(
-                extraction_payload, metric_format_policy=metric_format_policy,
-                business_role_policy=saved_identity.get(BUSINESS_ROLE_REVIEW_FLAG), prompt_version=saved_identity.get("prompt_version")),
+            WorkpaperDraftResponse.model_validate(
+                reconstructed_draft,
                 context=workpaper_validation_context(saved_identity.get("prompt_version"), metric_format_policy)),
             report=paper.report, reading_scope=paper.reading_scope, evidence=paper.evidence,
             origin=paper.origin, generation=generation,

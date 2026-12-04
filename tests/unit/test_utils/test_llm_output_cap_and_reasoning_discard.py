@@ -492,3 +492,102 @@ def test_truncation_at_cap_fast_failover_only_when_explicitly_higher_cap_exists(
     resp_b = asyncio.run(LlmClient(cfg_unset, transport=CallableTransport(handler_b)).complete(_json_request(120_000)))
     assert resp_b.data == {"recovered_on_retry": True}
     assert calls_b == ["https://primary.example.com/v1/chat/completions"] * 3
+
+
+def test_schema_repair_never_propagates_prior_reasoning_text(monkeypatch):
+    monkeypatch.setenv("TEST_PRIMARY_KEY", "k1")
+    monkeypatch.setenv("TEST_SECONDARY_KEY", "k2")
+    cfg = LlmConfig.from_mapping(_base_config_dict(primary_min=32768, primary_cap=65536, primary_retries=1))
+    seen_payloads: list[dict] = []
+
+    def handler(url, headers, payload, timeout):
+        seen_payloads.append(payload)
+        if len(seen_payloads) == 1:
+            return {
+                "status_code": 200,
+                "data": strip_reasoning_fields(
+                    {
+                        "id": "bad-schema-1",
+                        "choices": [
+                            {
+                                "finish_reason": "stop",
+                                "message": {
+                                    "reasoning_content": "TOP_SECRET_CHAIN_OF_THOUGHT_DO_NOT_FORWARD",
+                                    "content": [
+                                        {"type": "thinking", "thinking": "HIDDEN_BLOCK_THOUGHT"},
+                                        {"type": "text", "text": '{"wrong":'},
+                                    ],
+                                },
+                            }
+                        ],
+                    }
+                ),
+            }
+        return {
+            "status_code": 200,
+            "data": {
+                "id": "fixed-2",
+                "choices": [{"finish_reason": "stop", "message": {"content": '{"ok":true}'}}],
+            },
+        }
+
+    resp = asyncio.run(LlmClient(cfg, transport=CallableTransport(handler)).complete(_json_request(32768)))
+    assert resp.data == {"ok": True}
+    assert len(seen_payloads) == 2
+    repair_wire = json.dumps(seen_payloads[1]["messages"], ensure_ascii=False)
+    assert "TOP_SECRET_CHAIN_OF_THOUGHT_DO_NOT_FORWARD" not in repair_wire
+    assert "HIDDEN_BLOCK_THOUGHT" not in repair_wire
+    repair_msg = json.loads(seen_payloads[1]["messages"][-1]["content"])
+    assert repair_msg["prior_response"] == '{"wrong":'
+
+
+def test_streaming_reasoning_deltas_stripped_with_usage_and_none_output_escalates_to_cap(monkeypatch):
+    async def _sse_lines():
+        yield 'data: {"id":"s-delta","model":"m1","choices":[{"index":0,"delta":{"reasoning_content":"secret delta 1","reasoning":"secret delta 2"}}]}'
+        yield ""
+        yield 'data: {"id":"s-delta","model":"m1","choices":[{"index":0,"delta":{"content":"{\\"ok\\":true}"},"finish_reason":"stop"}]}'
+        yield ""
+        yield 'data: {"id":"s-delta","model":"m1","choices":[],"usage":{"prompt_tokens":10,"completion_tokens":50,"total_tokens":60,"completion_tokens_details":{"reasoning_tokens":42}}}'
+        yield ""
+        yield "data: [DONE]"
+        yield ""
+
+    collected = asyncio.run(_collect_openai_stream(_sse_lines(), provider_request_id="s-delta", started=0.0))
+    assert collected["choices"][0]["message"] == {"content": '{"ok":true}'}
+    assert "secret delta" not in json.dumps(collected, ensure_ascii=False)
+    assert collected["usage"]["completion_tokens_details"]["reasoning_tokens"] == 42
+    assert collected["stream_summary"]["reasoning_present"] is True
+    assert collected["stream_summary"]["reasoning_chars"] == len("secret delta 1") + len("secret delta 2")
+
+    # Truncation with caller max_output_tokens=None and profile min=0, cap=65536 escalates to cap
+    monkeypatch.setenv("TEST_PRIMARY_KEY", "k1")
+    monkeypatch.setenv("TEST_SECONDARY_KEY", "k2")
+    cfg = LlmConfig.from_mapping(_base_config_dict(primary_min=0, primary_cap=65536, primary_retries=1))
+    seen_payloads: list[dict] = []
+
+    def handler(url, headers, payload, timeout):
+        seen_payloads.append(payload)
+        if len(seen_payloads) == 1:
+            return {
+                "status_code": 200,
+                "data": {"choices": [{"finish_reason": "length", "message": {"content": '{"cut":'}}]},
+            }
+        return {
+            "status_code": 200,
+            "data": {"choices": [{"finish_reason": "stop", "message": {"content": '{"ok":true}'}}]},
+        }
+
+    req = LlmRequest(
+        profile="extract",
+        messages=(
+            LlmMessage(role="system", content="Return JSON.", is_safety_instruction=True),
+            LlmMessage(role="user", content="hello"),
+        ),
+        response_schema={"type": "object"},
+        max_output_tokens=None,
+        content_is_untrusted=True,
+    )
+    resp = asyncio.run(LlmClient(cfg, transport=CallableTransport(handler)).complete(req))
+    assert resp.data == {"ok": True}
+    assert "max_completion_tokens" not in seen_payloads[0]
+    assert seen_payloads[1]["max_completion_tokens"] == 65536
