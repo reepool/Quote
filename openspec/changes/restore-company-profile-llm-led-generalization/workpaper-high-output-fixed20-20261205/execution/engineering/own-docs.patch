@@ -1,0 +1,51 @@
+--- a/docs/development/company_profile_acceptance_program.md
++++ b/docs/development/company_profile_acceptance_program.md
+@@ -1,4 +1,6 @@
+ # 公司画像分阶段验收计划
++
++2026-12-05 [6.GU按预设止损完成评估，正式未通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution-result.md)：固定20实际7启动/5完整/2失败/13未派，失败及未派仍占分母，完整自动核心15/60=25%；即使余13全成功，上限54/60=90%仍不足95%。五完整链当前229记录独立核原文并经济去重后196对象，194支持/1错/1不确定，保守源确认98.9796%低于99%；194/195=99.4872%只作排除不确定后的诊断，不替正式分母。核心/风险全核、实际补充75全查；余15家公司完整自动层未评，不称全20准确率。原自动正式可用3/20，局部独立保护后研究可用4/20、非自动补救达标；两失败稿仍限用。原48物理/2305757账/0恢复/unknown和错误保留，主99/555保持。组后已离线修唯一ID归owner的通用消费断点，41相关验证及永久fixture11复验成立，0新模型；不回算成绩，不自动新组/13家续跑/100或生产。
+ 
+ 2026-12-05 [6.GU固定20完整准备完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/result.md)：20正式源/未见资格、20独立参考60三问及全部native缓存已冻，GS未派15与5新同源合组6/6/4/4、沪10深8北2，金融2银行2证券。原HTTP实际20计划/空库/GET200及受控完整链、2700逻辑/约900审核物理、三读一致成立；0新真实模型/运行，质量未评。95%/99%/18首发/19最终及原分层/补救/底线不降，GT引用风险单列，不再追旧两股细项。源码/config及私有运行seal已备，新20整组外呼授权及获准同进程环境预检仍待，不自动100/生产；旧99/555/GS/GT/dirty保持，必要证据一套与本人清理见结果。
+ 
+--- a/docs/development/company_profile_delivery_plan.md
++++ b/docs/development/company_profile_delivery_plan.md
+@@ -1,4 +1,6 @@
+ # 公司画像交付路径与开发任务卡
++
++2026-12-05 [6.GU执行及收口已完成，正式未通过](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/execution-result.md)：7启动/5完整/2初核意见消费失败，13按预设止损未派且不减分母；固定核心15/60=25%、理论上限90%不足95%。五完成链229记录去重/去非断言后196对象，194源支持、1错、1不确定，保守98.98%，不是全20准确率；75实际补充总体全核，停止后其余范围未评。七份隔离研究稿及缺项已交，国网F-REV-002持股路径错误按原UseReview仅源参考，北部湾mc-6披露状态不确定随独审说明、不强收口。48物理/2305757保守账/0恢复/unknown费用；唯一ID归属优先的显式新消费策略离线修复及41相关验证、永久fixture11复验成立，0新增真实调用，不回算原失败或宣称模型质量改善。主99/555保持；本卡结束，不复活13家或自动新20/100/生产，后续先使用研究稿，若另作正式验证须说明本次实际改进与仍未证的语义风险。
+ 
+ 2026-12-05 [6.GU固定20准备已完成](../../openspec/changes/restore-company-profile-llm-led-generalization/workpaper-high-output-fixed20-20261205/result.md)：全20资格/正式PDF/cache和A独立60核心先冻，原HTTP高输出/一次问题补读/双池及逐股18k秒/5M账/32物理/2700逻辑接线已验证，受控原完整链、实际约900审核物理和读回一致。当前真实0/20、模型0调用，未评新组质量；下一只按[已冻结任务卡](../../openspec/changes/restore-company-profile-llm-led-generalization/company-profile-high-output-fixed20-card.md)一次确认整组发送后连续执行/独审裁决，不再拆名单/参考准备卡或追GS/GT两股尾项。95/99/18/19、供应链可选及原99/555/dirty保护，未知费用如实；必要证据一套后清本人非依赖过程物，仅保封存runtime及其显式来源/cache到运行结束，不自动100/生产。
+ 
+--- a/openspec/changes/restore-company-profile-llm-led-generalization/tasks.md
++++ b/openspec/changes/restore-company-profile-llm-led-generalization/tasks.md
+@@ -1,11 +1,12 @@
+ # 实施任务：A/B 连续开发与末端审核
+ 
+-### 6.GU 高输出通用版本固定20家前瞻验收准备（继续授权；新组发送待整组批准）
++### 6.GU 高输出通用版本固定20家前瞻验收（已按预设止损结束，正式未通过）
+ 
+ - [x] 6.GU1 GS未启动15股及5新正式2025源/资格/cache全部核，20份A独立参考/60三问先冻；6/6/4/4、沪10深8北2及金融2银行2证券如实。源/缓存hash一致，600004旧记录独核零模型规则回放可用，实际已见000089/600153排除；不送旧答案/参考。
+ - [x] 6.GU2 原HTTP实际20计划/GET200/空私有业务库及sealed snapshot完成，高输出/一次模型问题补读/双池、公司18k秒/5M账/32物理/2700逻辑均贯通；仅替换传输的完整链8次脚本发送、约900秒源审物理及三读/HTTP一致，4授权负例通过，0真实模型/主99/555写，不把工程当语义通过。
+ - [x] 6.GU3 A有限独审、全源/ref/运行seal及新组有界提案同卡交，dotenv同进程运行说明遗漏已补，未新增提示/产品代码/共享配置；必要一套证据及本人非依赖过程物清理、strict/保护/本人隔离Git见result.md/verification.json。全部准备完成，新组发送仍待授权，不停在只有名单的准备稿。
+-- [ ] 6.GU4 仅获新组整卡明确授权及同环境预检后，固定20同版原HTTP各一次真实完整链；按95/99/18/19/分层/底线及原停止条件独审交画像/API缺项/资源和确定结论，保旧失败及99/555，不自动额外整股/第二组/100/生产。
++- [x] 6.GU4 用户批准后原HTTP真实7启动/5完整/2初核消费不完整，13按止损未派且保分母；固定核心15/60=25%、理论上限90%低于95%，正式未通过。五完成链229当前记录经独立源核/经济去重为196对象，194支持/1错/1不确定，保守98.98%；仅此范围、非全20准确率，75实际补充总体全查不凑400。48物理/2305757保守账/0恢复/unknown；七研究稿及剩余缺项、原错误局部保护和首次失败分列，主99/555保持。详见workpaper-high-output-fixed20-20261205/execution-result.md，不自动复活13家/新组/100/生产。
++- [x] 6.GU5 原组停止后在唯一owner离线修已有唯一fact_id归属优先于element提示，显式新v2策略贯通普通CLI/HTTP、磁盘复核/处理身份及checkpoint；新事实/未知ID/证据/hash/覆盖/动作/自身终核硬约束保持。41独立相关用例有效，永久fixture脱离原runtime另复验11通过零跳过；0新增真实调用，不把受控核修算真实语义改善。A有限Review/strict、一套原件及可用研究JSON/人读稿、清本人根和隔离Git同卡收口。
+ 
+ ### 6.GT 高输出紧凑模式两份失败样本真实交付（用户交付LLM团队优化后授权继续）
+ 
+--- a/openspec/changes/restore-company-profile-llm-led-generalization/proposal.md
++++ b/openspec/changes/restore-company-profile-llm-led-generalization/proposal.md
+@@ -0,0 +1,2 @@
++2026-12-05 6.GU固定20已按原止损结束，7启动/5完整/2意见消费失败/13未派，正式未通过。已有唯一fact_id被父级或路径element提示误拒，是两个真实失败共因；沿原review owner增加显式v2消费策略，ID归属优先、无ID新事实仍须合法要素，保全部来源/hash/覆盖/动作和自身终核检查。组后离线修复与研究保护不追改自动分数，不追加本组调用；独审质量、资源及交付见workpaper-high-output-fixed20-20261205/execution-result.md。
++
+--- a/openspec/changes/restore-company-profile-llm-led-generalization/design.md
++++ b/openspec/changes/restore-company-profile-llm-led-generalization/design.md
+@@ -1,4 +1,8 @@
+ ## Context
++
++### 6.GU unique existing fact identity owns review consumption
++
++The frozen fixed20 run stopped with seven started, five completed, two incomplete reviews and thirteen undispatched; it failed the declared core upper bound. Only after stopping, an explicit v2 plan may select `review_owner_binding_policy=unique_existing_fact_id.v1`. The existing review owner resolves any element spelling from an existing unique fact ID before its unchanged action/evidence/hash/coverage checks. New or no-ID omission targets still require a registered permitted element. No stock aliases, industry rules, alternative writer or new review framework are introduced. The field is preserved through ordinary CLI/HTTP saved plans and processing/checkpoint identity; omission/null retains legacy serialization and hashes. Controlled saved-response replay proves consumption and own-final enforcement, not real model semantic improvement. Original failures and fees remain; a separately bound existing UseReview limits the independently discovered direct/indirect ownership error in the isolated research copy. See the GU execution result and engineering receipts.
+ 
+ ### 6.GT observed delivery after the upstream high-output/compact change
+ 

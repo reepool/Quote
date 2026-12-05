@@ -56,6 +56,8 @@ METRIC_LIMIT_POLICY = "source_review_exact_metric_limits.v1"
 CURRENT_DRAFT_REVIEW_POLICY = "source_review_current_draft.v1"
 RECOVERED_REPAIR_POLICY = "source_review_recovered_repair_batch.v1"
 BATCH_STOP_POLICY = "consecutive_same_execution_failure.v1"
+REVIEW_OWNER_BINDING_FLAG = "workpaper_review_owner_binding_policy"
+REVIEW_OWNER_BINDING_POLICY = "unique_existing_fact_id.v1"
 
 
 class ReviewRecoveryLink(_Model):
@@ -1187,6 +1189,12 @@ def review_workpaper(
     if subject_limits_enabled != (review_policy in {SUBJECT_REVIEW_POLICY, WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY}):
         raise ValueError("subject scope limits require the explicit v16 review policy")
     context_evidence = review_policy in {WORKPAPER_CONTEXT_REVIEW_POLICY, WORKPAPER_STAGE_REVIEW_POLICY}
+    owner_binding = identity.get(REVIEW_OWNER_BINDING_FLAG)
+    if owner_binding is not None and (
+        owner_binding != REVIEW_OWNER_BINDING_POLICY
+        or not stage_bound or review_policy != WORKPAPER_STAGE_REVIEW_POLICY
+    ):
+        raise ValueError("review owner binding requires the explicit stage-bound review policy")
     response_type = _review_response_type(subject_policy)
     source_policy = identity.get(SOURCE_ACQUISITION_FLAG)
     if source_policy not in (None, SOURCE_ACQUISITION_POLICY):
@@ -1409,11 +1417,13 @@ def review_workpaper(
                 target_notes.append(f"复核范围提示标准化：{finding.finding_id}仅保留为未决阅读限定，不新增事实、不扩大已核范围；原回复未改。")
                 scope_note_ids.add(finding.finding_id)
                 finding = finding.model_copy(update={"action": "human_review"})
-            # A unique existing ID determines its owner element. Normalize the
-            # known hint before action-specific binding, never hashes/evidence.
-            if compact_core and not (evidence_review and finding.element == "limitations") and finding.affected_fact_id in facts and finding.element in {
-                *ELEMENT_LABELS, *SUPPLY_CHAIN_LABELS, FEATURE_ELEMENT, "limitations",
-            }:
+            # The opt-in consumption policy treats every element spelling as a
+            # hint for an existing unique ID. Legacy consumption only normalizes
+            # registered hints. Neither path changes hashes, evidence or actions.
+            if finding.affected_fact_id in facts and (owner_binding == REVIEW_OWNER_BINDING_POLICY or (
+                compact_core and not (evidence_review and finding.element == "limitations")
+                and finding.element in {*ELEMENT_LABELS, *SUPPLY_CHAIN_LABELS, FEATURE_ELEMENT, "limitations"}
+            )):
                 actual_element, original = facts[finding.affected_fact_id]
                 if finding.element != actual_element:
                     target_notes.append(f"复核目标标准化：{finding.finding_id}/{original.fact_id}的要素提示{finding.element}按已有唯一编号绑定为{actual_element}；原回复未改。")

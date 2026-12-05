@@ -222,6 +222,12 @@ New processing identities MUST compose only the instructions applicable to their
 - **THEN** the original review owner may bind the hint to the fact's actual element, preserving the response and recording the mapping before local action validation
 - **AND** unknown IDs, stale hashes, incomplete evidence or incompatible actions do not acquire approval through that normalization; independent findings remain consumable and unresolved scope stays visible
 
+#### Scenario: Explicit unique-ID consumption accepts a parent or path hint
+- **WHEN** a new v2 plan explicitly selects `review_owner_binding_policy=unique_existing_fact_id.v1` and an initial opinion references one unique existing fact with a parent, path or otherwise unregistered element hint
+- **THEN** the existing review owner binds that existing ID to its actual owner and records the hint mapping, without changing original responses, facts, evidence, actions or hashes
+- **AND** no-ID omissions and new facts still require registered permitted elements; unknown or ambiguous IDs, invalid evidence, incomplete coverage, stale hashes and incompatible actions remain invalid, and repaired candidates still need their own source recheck
+- **AND** the explicit policy reaches ordinary CLI/HTTP saved plans, processing identity and checkpoint compatibility; omitted/null legacy plans retain their original serialization, hashes and consumption behavior, and v1 cannot select the policy
+
 #### Scenario: Instruction simplification is measured without new model execution
 - **WHEN** repeated semantic instructions are consolidated for a new processing identity
 - **THEN** actual request boundaries must expose before/after instruction and schema burden, preserve optional features and uncertainty, and pass affected saved-response and negative checks

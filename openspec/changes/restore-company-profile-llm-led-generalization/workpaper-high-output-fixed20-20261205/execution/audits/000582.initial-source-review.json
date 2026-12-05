@@ -1,0 +1,709 @@
+{
+  "instrument_id": "000582.SZ",
+  "author": "A",
+  "status": "audited_current_automatic_layer_with_local_uncertainty",
+  "automatic_pack_sha256": "2749e8e2fd56863d5a382dbef036a90979e838c9f88e1dd3440844a0cb35f643",
+  "core": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "supporting_ids": [
+      "bs-2",
+      "bs-3",
+      "ps-1",
+      "ps-2",
+      "ps-3",
+      "rm-1",
+      "rm-2"
+    ],
+    "rationale": "Port loading/unloading, storage and associated towing/tally/agency services, customer roles and service consideration explicit. Small entrusted-management fee and customs-agency detail are useful supplements, not new core prerequisites."
+  },
+  "audited_current_visible_records": 61,
+  "audited_unique_objects": 61,
+  "supported_unique_objects": 60,
+  "uncertain_or_unsupported_unique_objects": 1,
+  "uncertainty": {
+    "fact_id": "mc-6",
+    "source_pages": [
+      10,
+      16
+    ],
+    "reason": "p10 explicitly states no major change in main operating model. p16 marks business/product/service major-change disclosure not applicable; that checkbox alone does not establish the broader second negative clause as a directly confirmed economic assertion.",
+    "interpretation": "Disclosure-state uncertainty, not a fabricated core business or reason to discard the company; do not count as confirmed. Prefer original wording or local source-only protection.",
+    "required_research_disposition": "source_only through existing UseReview after the frozen group ends; no A rewriting or additional model calls"
+  },
+  "model_review_effect": {
+    "entrusted_fee": "real added 11,412,799.91 yuan nonrecurring entrusted-management fee, no inference of asset ownership",
+    "prepayment": "real contract-progress prepayment disclosure, no invented revenue-recognition time",
+    "transaction": "repair correctly distinguishes 9,109.1万元 paid-in contribution from an undisclosed transfer price",
+    "workforce": "annual outsourced hours/pay distinguished from year-end parent-and-major-subsidiary headcount",
+    "citations": "cross-page domestic-revenue header and shareholder definition actually added and finally verified"
+  },
+  "numeric": {
+    "visible_metrics": 75,
+    "normalized_non_null": 75,
+    "independent_value_unit_period_checks": "75/75 supported in original tables; amounts in 元/万元, tonnage 万吨, headcount stock versus annual flows, share percentage and negative valuation distinguished",
+    "calculation_fitness": "not universally certified: current metric/scope restrictions remain; geographical/sales/product views cannot be summed, throughput/network counts do not prove facility ownership"
+  },
+  "boundary": {
+    "audit_method": "census of 61 visible current records including core and all 75 visible metrics",
+    "supplemental_population": "separate core/risk/supplement and conservative cross-element duplicate treatment at group close; do not use duplicated statements to meet sample targets",
+    "important_source_pages": [
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      42,
+      43,
+      101
+    ],
+    "optional_absence": "unaccepted customs-agency supplement remains a disclosed omission, not a core failure"
+  },
+  "provisional_company_grade": "text core usable; local disclosure-state assertion requires source-only protection; automatic accuracy recorded conservatively as 60/61 before final duplicate treatment",
+  "formal_group_pass": "not_assessed_until_fixed_cohort_closes",
+  "manual_use_review_or_written_answers_at_audit": 0,
+  "decisions": [
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "bs-1",
+      "fact_sha256": "c900a168353cf1fa396ab84484e81057971b76b2a5d3c6ccb55c1e7f56f7962f",
+      "source_pdf_physical_pages": [
+        11
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "bs-2",
+      "fact_sha256": "bc647afd7497a580471297697ada708a384a67bc4b21ae21583bf1445f31da5d",
+      "source_pdf_physical_pages": [
+        10
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "bs-3",
+      "fact_sha256": "0f4745dc7b3fdfd1ab4612c1067179ebf20e0705a0d7eb8ec648a3be999cb11c",
+      "source_pdf_physical_pages": [
+        101
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "bs-4",
+      "fact_sha256": "dbebd601eb07c83a2912d87fb2c9e0a150c9b9dd3c11efea1cd9175ff1e81c50",
+      "source_pdf_physical_pages": [
+        5,
+        101
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "review-add:review-03",
+      "fact_sha256": "6ec89b77170ebb25898b9a229e76e6b6bcbf31edc3a67830794df8e51d6c8b12",
+      "source_pdf_physical_pages": [
+        5,
+        24,
+        101
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "ps-1",
+      "fact_sha256": "85425584c4637cac72d180edc2641a00ac4d08f431eba198e2337bfe9afa7321",
+      "source_pdf_physical_pages": [
+        10
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "ps-2",
+      "fact_sha256": "8122781b0d49e4f196f720bed0e71add708a97c20608aa3feb53e1ae87577f70",
+      "source_pdf_physical_pages": [
+        10
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "ps-3",
+      "fact_sha256": "fb6b0613bf830dc1413eeafc17dc68b4646ef5f29636c061449c33e21e0cf50c",
+      "source_pdf_physical_pages": [
+        101
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "rm-f1",
+      "fact_sha256": "03c7d2eb6413878adca0e0b660d9903c935381c259d999428286bf59c13048ec",
+      "source_pdf_physical_pages": [
+        14,
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "rm-f2",
+      "fact_sha256": "41a8b18cfa83d1fdbca816d3e574dc99fb77c5e0ccd1180c3dcb364948c10a75",
+      "source_pdf_physical_pages": [
+        14,
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "rm-1",
+      "fact_sha256": "d7c2bfc3e29c80345f4bf0ee16b98b0595d991a9a1d8193b1afe30ed6ce2eaa5",
+      "source_pdf_physical_pages": [
+        10
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "rm-2",
+      "fact_sha256": "41c4280f53793b256cd632477e4b3851fd320acc328c5d7cb2f4dfa5c4c33211",
+      "source_pdf_physical_pages": [
+        14,
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "review-add:review-01",
+      "fact_sha256": "7bed1f4c18a9779c3daaa010dfc6aad92f634a72e8800bcf16ef2f44d6d54409",
+      "source_pdf_physical_pages": [
+        8,
+        9
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "review-add:review-02",
+      "fact_sha256": "2b0c5e9a98c4dee5525edf51a39b8d6106d84c06b3c2fa8787383814c180e973",
+      "source_pdf_physical_pages": [
+        10,
+        20
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "sm-f1",
+      "fact_sha256": "8395da598472d6a75dff901b514520c9ed65376a91e2266fac8ed102c543048f",
+      "source_pdf_physical_pages": [
+        7
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "sm-f2",
+      "fact_sha256": "d1bc6e14977ac1d29bf02b3d894c8c2351cbd073c22845d69699dad684bd6907",
+      "source_pdf_physical_pages": [
+        14,
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "sm-f3",
+      "fact_sha256": "a812c16e319be478c2bc3cbadd0bd1529ac31f7f87901507092d88b7542b8a2b",
+      "source_pdf_physical_pages": [
+        14,
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "sm-f4",
+      "fact_sha256": "c8b45af51d1b4464278f1cd4558ef003a17e6fbd0a90deda24195cdcd4e1becd",
+      "source_pdf_physical_pages": [
+        11
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "sm-f5",
+      "fact_sha256": "0402aae267e5d538639503828c7a9f2f3a4ba112d4b7ee2f234d88d8d909c3e3",
+      "source_pdf_physical_pages": [
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "sm-1",
+      "fact_sha256": "d11b1b6f83ec7f5479dfc2c3fd0fbab5a769d26019443ba5222121ec5d241614",
+      "source_pdf_physical_pages": [
+        7
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "sm-2",
+      "fact_sha256": "42cc3ffced684cc5751afa10388392ca036429fc84c0eb249dca8d1291fdcaa2",
+      "source_pdf_physical_pages": [
+        11
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "sm-3",
+      "fact_sha256": "18be578252c3300843670add28d7342b9e9dc2f4a4337f5b6f73d43a356c0c4e",
+      "source_pdf_physical_pages": [
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "oi-f1",
+      "fact_sha256": "c7e24d728de415b87aef95c638cb2066cf2425d28c5d0dd7f872cd86d8642438",
+      "source_pdf_physical_pages": [
+        13,
+        18
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "oi-f2",
+      "fact_sha256": "84449128ee08a82590e0e72f1722111a9353a55588c1489a6fbec00ae32f4a0e",
+      "source_pdf_physical_pages": [
+        42,
+        43
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "oi-f3",
+      "fact_sha256": "f5ee14cca07b752f375fda7c91146bbe53281d2ffb6840bf6b35c7d2c2d42026",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "oi-1",
+      "fact_sha256": "559a2c54a240faed34c7734165da25c02fd799bec9c764253b8cf9405073f189",
+      "source_pdf_physical_pages": [
+        10
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "oi-2",
+      "fact_sha256": "5c73da56b9f96df27a9ee87adc793225769a928a5b8aa57c5a5ef425a2e2698c",
+      "source_pdf_physical_pages": [
+        11,
+        13
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "oi-3",
+      "fact_sha256": "5d7b5ad0bc0521c5ad25d081108906795bcc5244aad11df4ff7a315d515e9597",
+      "source_pdf_physical_pages": [
+        13
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "oi-4",
+      "fact_sha256": "6d40e1f00c092ae2d6a67399504095e2b053afe50694d3c6d511f4c4ccd6b3b5",
+      "source_pdf_physical_pages": [
+        13
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "oi-5",
+      "fact_sha256": "23155e894dd1db73f9ec48a72a8fe730ed748d57ae798cb8e61da91656f5295d",
+      "source_pdf_physical_pages": [
+        18
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "oi-6",
+      "fact_sha256": "b6bd5500bcb1cedf84ba485fa40c33b2143e276528a00995e3c3ffadfe4ceb52",
+      "source_pdf_physical_pages": [
+        42,
+        43
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "oi-7",
+      "fact_sha256": "d1aab7174ecaae749d8c19c8e3b79e43d3371d1b1cc32cd93c577ad519648d53",
+      "source_pdf_physical_pages": [
+        43
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "oi-8",
+      "fact_sha256": "cf4e475ae389035e0f337d4f27d6c34066d4c362a0fae81b5f43d17034cba0aa",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "review-add:review-04",
+      "fact_sha256": "7fa310ed771f0f7d6615c9b55836669d1bcb9305b6627ec4629d2d2dd1fc8198",
+      "source_pdf_physical_pages": [
+        13
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "cc-f1",
+      "fact_sha256": "1449a636abde93daaffb4b59fa8000238f7bc3e4bb0a8f4122c107349e4bac46",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "cc-f2",
+      "fact_sha256": "e8988021a829b0cdbaaf6f659ce124f1ef8bea4949a1059e0e66993b5bfc0284",
+      "source_pdf_physical_pages": [
+        10,
+        12
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "cc-f3",
+      "fact_sha256": "11823ffc56c76a0adfa73b6e9f7a9f1bf49fa58aa88001cfeb284aabbaa5fe15",
+      "source_pdf_physical_pages": [
+        14,
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "cc-1",
+      "fact_sha256": "35822e553b1e20a83814c83c55a3db749bf8e72a04a7899ebf2682306807940c",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "cc-2",
+      "fact_sha256": "3b41a9917a0900f2a59da2dd7b4ae0a3baa4b6e656fd056893d3d8f293ada376",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "cc-3",
+      "fact_sha256": "8a76f241409ca4495435c9f5ac1ebc91b1c2a0ed14150f2785b737e2c3d4d81b",
+      "source_pdf_physical_pages": [
+        10,
+        12
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "cc-4",
+      "fact_sha256": "fe905c6d5f17c0f531894e045bd983501dc6b5f7e38f342c9f151c76fde4b8ff",
+      "source_pdf_physical_pages": [
+        14,
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "cc-5",
+      "fact_sha256": "ca036ff609fcd292d4518815855f4abc826619a0589fb4c89c6043b22604e95b",
+      "source_pdf_physical_pages": [
+        11
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "od-f1",
+      "fact_sha256": "48de82deba4cb5af68e16aebfd25636b34ba68c37e945924cb1c2ccf557f45c9",
+      "source_pdf_physical_pages": [
+        10
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "od-f2",
+      "fact_sha256": "713dfb5179527c22ed0404f4f08009304850d78d666ff92ed25c18614ea1d6ae",
+      "source_pdf_physical_pages": [
+        13
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "od-1",
+      "fact_sha256": "d001297e7dcb98b764a9161a50bf14cfee9034cb943569cbc6da7b3e29aac10b",
+      "source_pdf_physical_pages": [
+        10
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "od-2",
+      "fact_sha256": "d326bef54091403218169ebb7383cb4fb91017aa05b76bfe11a34da1f0d17266",
+      "source_pdf_physical_pages": [
+        10
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "od-3",
+      "fact_sha256": "5440e620bd0d0e1f5f9c3be39d3a045283e069c19f168e2be1c7ee51baffc065",
+      "source_pdf_physical_pages": [
+        10
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "od-4",
+      "fact_sha256": "0394f2fdddb13ceb8ac2b779e7d0702c4ef0f016df0b5b5e17ad8c3c615eda71",
+      "source_pdf_physical_pages": [
+        10
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "od-5",
+      "fact_sha256": "806490ae79782dc4d15f34f26da4ffbbe375cacc02084708170c01a9e47f541b",
+      "source_pdf_physical_pages": [
+        10,
+        11
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "od-6",
+      "fact_sha256": "cbb13fef5a5bc7632a4ab3a2b5e9288c06b1265878a8b3439a7d90ed94cb66d8",
+      "source_pdf_physical_pages": [
+        11
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "od-7",
+      "fact_sha256": "0121a3b570a1ddb1fb642ada0349511b49a491ece0702a016f0fa9a34934185c",
+      "source_pdf_physical_pages": [
+        13
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "mc-f1",
+      "fact_sha256": "327a87c4c705480c2a9122b815d82e8c63cccdff846e0d1b28777449ba5ae30a",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "mc-f2",
+      "fact_sha256": "f1075a78b91de5ba2d2997525e0a239ec3cd5295dba9b1c835f89151b85f39f8",
+      "source_pdf_physical_pages": [
+        25
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "mc-f3",
+      "fact_sha256": "9930792f973d023c406cdb406e366f6d24739b5a29a851b0780022962d0cd7cd",
+      "source_pdf_physical_pages": [
+        25
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "mc-f4",
+      "fact_sha256": "99f498be1e45ee0b8b34a172f8d87fa1d4b96af1c32474308d75f43d7cba61b4",
+      "source_pdf_physical_pages": [
+        25
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "mc-1",
+      "fact_sha256": "0c353a2d4190ff7d231bb832744ef38a3bfd684c5a878ecf5093f0b1f4ee7807",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "mc-2",
+      "fact_sha256": "caba0d33c09558a8d60dd17adf8f98dad027bfbabcc404f4cd4213c1af6bf699",
+      "source_pdf_physical_pages": [
+        25
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "mc-3",
+      "fact_sha256": "beb4b1dce30c2b272dc97da41061590712868cbe0340e5bcbf1466feed6b43d1",
+      "source_pdf_physical_pages": [
+        25
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "mc-4",
+      "fact_sha256": "00dda3a7c7df063abbe4405b2485b54889be3134f3d6f28628a1a7d2f3466423",
+      "source_pdf_physical_pages": [
+        25
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "mc-5",
+      "fact_sha256": "cda7f263141f93b2a1f5075e27682f8979de64053d444a8209b44f3692e02c24",
+      "source_pdf_physical_pages": [
+        25
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independent source judgment; own bound context, raw/normalized values, periods and scope limits checked"
+    },
+    {
+      "reading_work_id": "bp-work-e6bff65f7c9f2098c8f6e27c",
+      "fact_id": "mc-6",
+      "fact_sha256": "a3cc9a487473fa6accd7f5cd0e44217dde9290c34fc712b25b4d20d73139c36b",
+      "source_pdf_physical_pages": [
+        10,
+        16
+      ],
+      "source_support": "unclear_disclosure_state_inference",
+      "rationale": "Only operating-mode absence is explicit; wider checkbox-derived absence not confirmed."
+    }
+  ],
+  "layer": "initial_source_review_before_model_directed_enrichment"
+}

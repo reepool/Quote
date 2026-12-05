@@ -157,6 +157,8 @@ class CompanyProfileTaskPlan(_PlanModel):
     section_guide_version: str | None = None
     source_gap_follow_up: bool = False
     high_output_compact_mode: bool = False
+    # Optional consumption identity; omission preserves historical plan hashes.
+    review_owner_binding_policy: Literal["unique_existing_fact_id.v1"] | None = None
 
     @model_serializer(mode="wrap")
     def preserve_legacy_shape(self, handler):
@@ -169,6 +171,8 @@ class CompanyProfileTaskPlan(_PlanModel):
             payload.pop("source_gap_follow_up", None)
         if not self.high_output_compact_mode:
             payload.pop("high_output_compact_mode", None)
+        if self.review_owner_binding_policy is None:
+            payload.pop("review_owner_binding_policy", None)
         return payload
 
     @model_validator(mode="after")
@@ -183,6 +187,8 @@ class CompanyProfileTaskPlan(_PlanModel):
         if self.authorization_status == "authorized" and not self.approval_reference.strip():
             raise ValueError("authorized task plan requires its approval reference")
         routed = self.schema_version == "company_profile_task_plan.v2"
+        if self.review_owner_binding_policy is not None and not routed:
+            raise ValueError("review_owner_binding_policy requires an explicit v2 task plan")
         if self.source_gap_follow_up and (
             not routed or len(self.instrument_ids) != 1
             or self.action not in {"run", "first_read", "review_batch"}
@@ -540,7 +546,8 @@ async def execute_configured_task(
             role_options["business_role_review_policy"] = BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
         identity = workpaper_processing_identity(real=True, review=True, review_profile=plan.review.name,
             subject_scope_limits=plan.subject_scope_limits,
-            compact_high_output=plan.high_output_compact_mode, **role_options)
+            compact_high_output=plan.high_output_compact_mode,
+            review_owner_binding_policy=plan.review_owner_binding_policy, **role_options)
         extract_max_out = int(identity.get("workpaper_max_output_tokens", 12000))
         review_max_out = int(identity.get("review_max_output_tokens", 16384)) if plan.high_output_compact_mode else 16384
         provider = _PlanProvider(client=client, profile=plan.extract.name, max_output_tokens=extract_max_out,
@@ -584,6 +591,10 @@ async def execute_configured_task(
             result["execution_plan"]["processing_policy"] = {
                 key: identity[key] for key in ("section_guide_version", "prompt_version",
                     "preprocessing_version", "workpaper_review_policy")}
+            if plan.review_owner_binding_policy is not None:
+                from .workpaper_review import REVIEW_OWNER_BINDING_FLAG
+
+                result["execution_plan"]["processing_policy"][REVIEW_OWNER_BINDING_FLAG] = plan.review_owner_binding_policy
         _save_result(result_path, result)
         return result
     except Exception as exc:

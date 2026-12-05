@@ -1,0 +1,41 @@
+{
+  "approved_at": "2026-12-05T04:39:41.245519+00:00",
+  "user_reply": "批准",
+  "scope": "6.GU fixed20 once, exact previous question and frozen card",
+  "cohort_id": "high-output-fixed20-20261205",
+  "execution_environment": {
+    "tool": "functions.exec_command",
+    "environment_id": "6gu-approved-network-exec-20261205",
+    "permission_mode": "require_escalated"
+  },
+  "grant_sha256": "0fe9238d31ecbe97e55b737740d83fd845357a0bf1b103fe200c84c55e184a42",
+  "seal_sha256": "e4a9cec35070a70cb007088371a08a89733dcd27162a4924246ec73f5c7fafeb",
+  "budgets": {
+    "per_company": {
+      "seconds": 18000,
+      "tokens": 5000000,
+      "physical_requests": 32,
+      "recoveries": 12,
+      "max_per_logical_request": 3,
+      "logical_seconds": 2700,
+      "priced_cost_cny": "20",
+      "billing_mode": "development_unpriced"
+    },
+    "dispatch_seconds": 86400,
+    "tail_seconds": 18000,
+    "group_seconds": 104400,
+    "group_tokens": 100000000,
+    "group_physical_requests": 640,
+    "group_recoveries": 240,
+    "group_priced_cost_cny": "400"
+  },
+  "main_before": {
+    "files": 555,
+    "sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542"
+  },
+  "references_verified": 20,
+  "model_calls_at_grant": 0,
+  "no_reference_or_old_answer_body_in_grant": true,
+  "production_authorized": false,
+  "unlimited_retry_or_additional_cohort_authorized": false
+}

@@ -1,0 +1,19 @@
+{
+  "hosts": [
+    "api.deepseek.com",
+    "open.bigmodel.cn",
+    "scorpio.reepool.com"
+  ],
+  "credential_members_nonempty": [
+    "semantic_extraction__deepseek",
+    "semantic_extraction__scorpio_deepseek",
+    "semantic_extraction__zai",
+    "workpaper_review__deepseek",
+    "workpaper_review__scorpio_chatgpt_sol",
+    "workpaper_review__scorpio_deepseek",
+    "workpaper_review__scorpio_grok"
+  ],
+  "dns_tls": "passed_in_run_process",
+  "network_environment_id": "6gu-approved-network-exec-20261205",
+  "model_calls": 0
+}

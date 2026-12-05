@@ -1,0 +1,84 @@
+{
+  "formal_group_result": "failed",
+  "archive_all_files_hash_verified": true,
+  "query_export_fresh_and_offline_ASGI": {
+    "http": {
+      "seven_details_equal_reader": true,
+      "batch_equals_fresh_equals_export": true,
+      "undispatched_detail_404": true,
+      "in_process_ASGI": true,
+      "main_service_changed": false
+    },
+    "query_export_fresh": true,
+    "protected_wrong_fact_not_visible": true,
+    "unrelated_facts_and_three_reading_lineage_preserved": true,
+    "network_model_calls": 0,
+    "main_service_restarted": false,
+    "main_dataset_writes": 0
+  },
+  "main_protected": {
+    "companies": 99,
+    "files": 555,
+    "sha256": "b1ccbbb42859ced6b3e216427249c1fea41eeece396e1f97acd17caa059d7542",
+    "writes": 0,
+    "post_cleanup_hash_verified": true
+  },
+  "preexisting_dirty_cores_unchanged": true,
+  "unrelated_preexisting_git_changes_preserved": true,
+  "review": {
+    "blocking": "portable fixture dependency fixed and rerun 11 passed, zero skipped",
+    "remaining_blocking_source_issues": 0,
+    "nonblocking_scope_expansion": false,
+    "original_model_ownership_error": "local source_only, original scores retained",
+    "generated_evidence_whitespace": "original source/table whitespace in generated annual markdown and patch context retained; code/current-doc narrow checks pass; no semantic or code change for style"
+  },
+  "checks": {
+    "unique_related_tests": 41,
+    "portable_affected_retests": 11,
+    "retests_added_to_unique_count": false,
+    "openspec_strict": "passed",
+    "ruff_F": "passed",
+    "source_AST": "passed",
+    "narrow_diff_check": "passed"
+  },
+  "model_network_calls_after_original_stop": 0,
+  "production_service_changes": 0,
+  "cleanup": {
+    "targets": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-b-20261205",
+        "files": 7,
+        "logical_bytes": 990351
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205",
+        "files": 642,
+        "logical_bytes": 106050178
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-fix-b-20261205",
+        "files": 11,
+        "logical_bytes": 63098
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-live-b-diagnosis-20261205",
+        "files": 3,
+        "logical_bytes": 34826
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-live-b-evidence-20261205",
+        "files": 30,
+        "logical_bytes": 17994240
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-live-a-20261205",
+        "files": 81,
+        "logical_bytes": 28600802
+      }
+    ],
+    "logical_bytes": 153733495,
+    "state": "completed_after_authority_and_safe_delivery_verified",
+    "retained": "one authority archive/index, safe research delivery, audits, test receipts, official PDFs and native caches",
+    "recoverability": "official sources/caches retained, original execution recoverable from authority archive, disposable DB/app/log copies rebuildable"
+  }
+}

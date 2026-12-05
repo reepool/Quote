@@ -183,7 +183,15 @@ def workpaper_processing_identity(
     business_role_review_policy: str | None = None,
     gateway_json_object: bool = True,
     compact_high_output: bool = False,
+    review_owner_binding_policy: str | None = None,
 ) -> dict[str, Any]:
+    from .workpaper_review import REVIEW_OWNER_BINDING_FLAG, REVIEW_OWNER_BINDING_POLICY
+
+    if review_owner_binding_policy is not None and (
+        review_owner_binding_policy != REVIEW_OWNER_BINDING_POLICY or not review
+        or not subject_scope_limits or business_role_review_policy != BUSINESS_ROLE_INDEPENDENT_CORE_POLICY
+    ):
+        raise ValueError("review_owner_binding_policy requires stage-bound source review")
     if business_role_review_policy not in (None, BUSINESS_ROLE_REVIEW_POLICY, BUSINESS_ROLE_QUALITATIVE_CORE_POLICY, BUSINESS_ROLE_INDEPENDENT_CORE_POLICY):
         raise ValueError("unknown workpaper business role review policy")
     if defer_review and not review:
@@ -246,6 +254,8 @@ def workpaper_processing_identity(
             identity[SUBJECT_LIMIT_FLAG] = SUBJECT_LIMIT_POLICY
         if defer_review:
             identity["workpaper_review_execution"] = "deferred"
+        if review_owner_binding_policy is not None:
+            identity[REVIEW_OWNER_BINDING_FLAG] = review_owner_binding_policy
     return identity
 
 

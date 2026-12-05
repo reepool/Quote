@@ -1,0 +1,178 @@
+{
+  "schema_version": "company_profile_gu_acceptance.v1",
+  "result": "failed",
+  "fixed_company_denominator": 20,
+  "started": 7,
+  "completed": 5,
+  "failed": 2,
+  "undispatched": 13,
+  "failed_instruments": [
+    "920015.BJ",
+    "600125.SH"
+  ],
+  "undispatched_instruments": [
+    "603882.SH",
+    "300413.SZ",
+    "002936.SZ",
+    "600109.SH",
+    "601555.SH",
+    "600548.SH",
+    "001979.SZ",
+    "000626.SZ",
+    "000157.SZ",
+    "300308.SZ",
+    "600004.SH",
+    "600926.SH",
+    "002091.SZ"
+  ],
+  "stop": {
+    "reason": "core_quality_upper_bound_below_95_percent",
+    "failed_companies": 2,
+    "upper_bound": 0.9
+  },
+  "core": {
+    "formal_satisfied": 15,
+    "formal_denominator": 60,
+    "formal_macro_recall": 0.25,
+    "completed_only_satisfied": 15,
+    "completed_only_denominator": 15,
+    "best_possible_if_remaining_13_successful": 0.9,
+    "required": 0.95
+  },
+  "accuracy": {
+    "current_records": 229,
+    "duplicate_records": 31,
+    "nonassertive_records": 2,
+    "unique_audited_objects": 196,
+    "supported": 194,
+    "incorrect": 1,
+    "uncertain": 1,
+    "conservative_source_confirmation": 0.9897959183673469,
+    "conditional_confirmed_accuracy": 0.9948717948717949,
+    "supplement_population_audited": 75,
+    "required": 0.99,
+    "scope": "only_five_completed_automatic_chains",
+    "conditional_accuracy_is_diagnostic_only": true,
+    "full_twenty_accuracy": "not_assessed",
+    "first_read_separate_accuracy": "not_scored",
+    "uncertainty_not_counted_as_correct": true,
+    "aliases_and_topic_only_records": "execution/unique-object-index.json"
+  },
+  "supplement": {
+    "group_target": 400,
+    "actual_unique_population_in_five_completed_chains": 75,
+    "audited": 75,
+    "coverage_of_actual_population": 1,
+    "remaining_companies": "not_assessed",
+    "target_is_not_mandatory_model_output_count": true
+  },
+  "company_grades_automatic": {
+    "601633.SH": "usable",
+    "603899.SH": "usable",
+    "920009.BJ": "usable",
+    "000582.SZ": "limited",
+    "600131.SH": "limited"
+  },
+  "formal_usable_automatic": 3,
+  "research_usable_after_independent_local_protection": 4,
+  "research_protection_not_automatic_remediation_score": true,
+  "strata": {
+    "manufacturing": {
+      "total": 6,
+      "started": 4,
+      "completed": 3,
+      "failed": 1,
+      "undispatched": 2,
+      "core": 9,
+      "core_denominator": 18,
+      "accuracy": 1.0
+    },
+    "service": {
+      "total": 6,
+      "started": 3,
+      "completed": 2,
+      "failed": 1,
+      "undispatched": 3,
+      "core": 6,
+      "core_denominator": 18,
+      "accuracy": 0.9782608695652174
+    },
+    "financial": {
+      "total": 4,
+      "started": 0,
+      "completed": 0,
+      "undispatched": 4,
+      "core": 0,
+      "core_denominator": 12,
+      "accuracy": "not_assessed"
+    },
+    "multi_business": {
+      "total": 4,
+      "started": 0,
+      "completed": 0,
+      "undispatched": 4,
+      "core": 0,
+      "core_denominator": 12,
+      "accuracy": "not_assessed"
+    }
+  },
+  "legacy_scores_in_current_denominator": false,
+  "original_scores_revised": false,
+  "offline_fix": {
+    "policy": "unique_existing_fact_id.v1",
+    "unique_related_tests_passed": 41,
+    "portable_fixture_affected_tests_passed": 11,
+    "portable_fixture_skipped": 0,
+    "real_calls": 0,
+    "new_semantic_quality_demonstrated": false
+  },
+  "resources": {
+    "physical_requests": 48,
+    "charged_tokens": 2305757,
+    "recoveries": 0,
+    "wire_unique_count": 48,
+    "wire_path_count": 48,
+    "charged_cost_cny": "unknown"
+  },
+  "production_authorization": "not_authorized",
+  "run_remaining_13_authorized": false,
+  "new_cohort_authorized": false,
+  "s3_authorized": false,
+  "main_dataset_writes": 0,
+  "api_scope": "isolated saved research package, not installed on LAN service",
+  "exchange_breakdown": {
+    "SH": {
+      "total": 10,
+      "started": 4,
+      "completed": 3,
+      "core_satisfied": 9,
+      "core_denominator": 30,
+      "unique_objects_audited": 116,
+      "supported": 115,
+      "accuracy": 0.9913793103448276,
+      "usable_automatic": 2
+    },
+    "SZ": {
+      "total": 8,
+      "started": 1,
+      "completed": 1,
+      "core_satisfied": 3,
+      "core_denominator": 24,
+      "unique_objects_audited": 49,
+      "supported": 48,
+      "accuracy": 0.9795918367346939,
+      "usable_automatic": 0
+    },
+    "BJ": {
+      "total": 2,
+      "started": 2,
+      "completed": 1,
+      "core_satisfied": 3,
+      "core_denominator": 6,
+      "unique_objects_audited": 31,
+      "supported": 31,
+      "accuracy": 1.0,
+      "usable_automatic": 1
+    }
+  }
+}

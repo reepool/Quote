@@ -1,0 +1,407 @@
+{
+  "instrument_id": "920009.BJ",
+  "author": "A",
+  "status": "audited_current_automatic_layer",
+  "automatic_pack_sha256": "e94d347ded9efdc58a304f1b23b77efd6d1ddab33a4cf36f9be0409809908aa4",
+  "core": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "supporting_ids": [
+      "N-BS-001",
+      "N-PROD-001",
+      "N-PROD-002",
+      "N-PROD-003",
+      "N-REV-001",
+      "N-REV-002",
+      "N-REV-003"
+    ],
+    "rationale": "IVD reagents and compatible instruments R&D/manufacture/sales, fungal/other pathogen diagnostic use, dealer/direct self-brand sales and private-label ODM production distinct; product sales, not downstream hospital testing fees, explain consideration."
+  },
+  "audited_unique_objects": 33,
+  "supported_unique_objects": 33,
+  "errors_in_current_visible_objects": 0,
+  "first_read_diagnostic": {
+    "visible_objects": 33,
+    "definite_issues": [
+      "N-PROD-002 own-brand generalization across ODM",
+      "N-MAT-001 subsidiary purpose/status not in bound p38"
+    ],
+    "legal_name": "Report-global supplied definition may support a necessary actor equation without redundant citation; explicit added p5 is useful but not counted as another definite first-read error."
+  },
+  "model_review_effect": {
+    "ODM": "real own-brand/private-label semantic correction, final candidate checked at p15",
+    "subsidiary": "real final citation repair adds p30 to p38 and preserves distinct parent/subsidiary relationships",
+    "geographical_metrics": "3 metric scope fields withheld while sourced regional narrative remains",
+    "industry_scope_note": "contradictory unread note suspended by source review; no A answer sent"
+  },
+  "boundary": {
+    "audit_method": "census of all 33 current visible unique objects, including core and major numbers",
+    "supplemental_population": "core/risk/supplement classification at group close; full census already checked",
+    "important_source_pages": [
+      5,
+      13,
+      14,
+      15,
+      16,
+      17,
+      22,
+      23,
+      25,
+      26,
+      27,
+      30,
+      38,
+      47,
+      48
+    ],
+    "qualifiers": "1500+/1200+ hospitals, 90+ countries, 100+ CE certificates and 5+ future years preserved.",
+    "raw_material": "Purchasing horseshoe-crab serum protein from Vietnam is distinct from purchasing/catching crabs; original regulatory and inventory forecast wording retained.",
+    "IPO": "IPO, capital-reserve increase and financing inflow supported as nonexclusive summary by p22 table/listing event and p27 explicit IPO financing explanation; no claim of sole cause or invented amount.",
+    "truth_scope": "Consistency with disclosed annual-report evidence, not an independent clinical or WHO external fact check."
+  },
+  "visible_metrics": 29,
+  "non_null_metrics": 0,
+  "calculation_coverage": 0,
+  "provisional_company_grade": "usable_text_research_with_explicit_numeric_and_scope_limits",
+  "formal_group_pass": "not_assessed_until_fixed_cohort_closes",
+  "manual_use_review_or_written_answers": 0,
+  "decisions": [
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-BS-001",
+      "fact_sha256": "74f7dcc83e566a39d0515036c11ee8cc5b9a0ab95b6b76e614491f828d4db183",
+      "source_pdf_physical_pages": [
+        5,
+        14
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-BS-002",
+      "fact_sha256": "ab63e9178976fd370c2879d966ae14db840f28e09f53e939375d25f4fa0c544b",
+      "source_pdf_physical_pages": [
+        5
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "F-PROD-001",
+      "fact_sha256": "13e239af8ee6edefdd37751da97b7d2c5d27bbccf0ee77aa1283c4a45c7b9fd9",
+      "source_pdf_physical_pages": [
+        14
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-PROD-001",
+      "fact_sha256": "d41796617c4e8e1806b5943470aab346f0be61fcd2282f8e3b87e64083edfa0c",
+      "source_pdf_physical_pages": [
+        14
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-PROD-002",
+      "fact_sha256": "b3b266625b2750696c9f277bba362e565ebdc020b39c1f847813858dfb1d1673",
+      "source_pdf_physical_pages": [
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-PROD-003",
+      "fact_sha256": "e5a797b42364f29b6f862458508def1ccea1134dee4dac6560bbb564a101175c",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-REV-001",
+      "fact_sha256": "04005ceba916207ee1dd1ffcdf3e377e63fa7baeb5cf8eab8c7ef74ce08223ba",
+      "source_pdf_physical_pages": [
+        14,
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-REV-002",
+      "fact_sha256": "630bd9c90a8631fe1d8347a098538e8ba343e47bf02791b1272c3193eabecb23",
+      "source_pdf_physical_pages": [
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-REV-003",
+      "fact_sha256": "92bccd7bb2ebc922d181bb457b63fd3bac38900de8c34c0928b3c4be04fa8e17",
+      "source_pdf_physical_pages": [
+        25
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "F-SCALE-001",
+      "fact_sha256": "b68994e346e9c4e504199afc52823864fe722adcbb497e766271d52570cb5a77",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "F-SCALE-002",
+      "fact_sha256": "1748d648a0a946efccbb33883a66c1b2d845213eaf0f26224c3f39d5583e51f4",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "F-SCALE-003",
+      "fact_sha256": "8707004aa02383582807cc69573f9017236a7e7ca2720333dcdaee882bb2e5f2",
+      "source_pdf_physical_pages": [
+        25
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "F-SCALE-004",
+      "fact_sha256": "5a3370ade46e69900fe8adb05c26b3d95d4df19f3ee954651158e25c9ab8ccfc",
+      "source_pdf_physical_pages": [
+        25
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "F-SCALE-005",
+      "fact_sha256": "542f210e177662ff588b2c306ffbfead7596645186f56f2f235944b3aa5bae60",
+      "source_pdf_physical_pages": [
+        25,
+        26
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-SCALE-001",
+      "fact_sha256": "1dceba355807224a400845c60b6c32cc4ef1d3a3dddb29662b4d1549ac4b104b",
+      "source_pdf_physical_pages": [
+        25
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "F-OPS-001",
+      "fact_sha256": "fa8ceb8ff213fbf1cf2607788b8be2c0ff76c70eadef3eb3f8b4179f4e662de0",
+      "source_pdf_physical_pages": [
+        26
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "F-OPS-002",
+      "fact_sha256": "abd82f5a0e9d9cf94314ccfe8f7a425861f7b220d08c05c6d02dca0f5c10ce6a",
+      "source_pdf_physical_pages": [
+        47
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-OPS-001",
+      "fact_sha256": "694916dd30829ed20b6c86779040270e1c1f4177af6a332980218d2fa9a93183",
+      "source_pdf_physical_pages": [
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-OPS-002",
+      "fact_sha256": "f01ff9c78b4a2a31d289aaef8f63a37ca3d93b3f08471fc58a421c4085bfd5fa",
+      "source_pdf_physical_pages": [
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-OPS-003",
+      "fact_sha256": "96daf770ca34eee5f5c741d161d26efe74cc78d88ff226b0d0a8bbf82c9b6e12",
+      "source_pdf_physical_pages": [
+        47
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "F-CUST-002",
+      "fact_sha256": "385fbffef3ae5bdab2c602db3885292bc89a5dfe34ee8affbf17eb5eb306bf75",
+      "source_pdf_physical_pages": [
+        26
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-CUST-001",
+      "fact_sha256": "1837fbfbc05ef1184c6c88e4fe6f4f6ee8133510ab073278f4ac333f0ebfb1d8",
+      "source_pdf_physical_pages": [
+        14,
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-CUST-002",
+      "fact_sha256": "4777927ff58ccdb9849ef229d76d3afb8b4bdf97a6eebe746768599c676eed41",
+      "source_pdf_physical_pages": [
+        17
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-CUST-003",
+      "fact_sha256": "0db67037df211c0ebb508d022bf5db3396c0f54d7981e74c81b05f3a0d439193",
+      "source_pdf_physical_pages": [
+        26
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "F-DRV-001",
+      "fact_sha256": "209701b432f6fc48682fc9bf9b518f3e1e9d320a3c4def4535a7715ec055d30f",
+      "source_pdf_physical_pages": [
+        23
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "F-DRV-002",
+      "fact_sha256": "68d0fb49b7c746a3b06f46aa02c471a608bfa6d3028ae88581763d40aa6b7da1",
+      "source_pdf_physical_pages": [
+        23
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-DRV-001",
+      "fact_sha256": "654d195eda7cb8b0fdfb48da2e6c411a1c373099642a19c31b07fa0be9d7ab88",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-DRV-002",
+      "fact_sha256": "ae07732a783f90342926045a32d92c27fb9d9a0e32342f520d53999a83db238a",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-DRV-003",
+      "fact_sha256": "2062034fe3f9bdbb5df48ac96af7d37236ea506e545a1cdb43799f95a7e46d9d",
+      "source_pdf_physical_pages": [
+        17
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-MAT-001",
+      "fact_sha256": "947a2854adc5584efd7e3c91f4a2a224d90bdcf2026f71378f22da1cb9a7d86e",
+      "source_pdf_physical_pages": [
+        30,
+        38
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-MAT-002",
+      "fact_sha256": "2b659f4490c7bf0a57127a14d70738cc457f07b3c5073eb9f23059f2517159c9",
+      "source_pdf_physical_pages": [
+        13
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-MAT-003",
+      "fact_sha256": "b9780c257bd29135d3767ffb53b53704b0759aa9e2147a4dec6c0d16e7c442f1",
+      "source_pdf_physical_pages": [
+        48
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-63a261d30ef5b4f26ed448db",
+      "fact_id": "N-MAT-004",
+      "fact_sha256": "c8988e10b7bbf039407d93da7da6b85a5dd73f972e05567ba7475d8e34508936",
+      "source_pdf_physical_pages": [
+        22,
+        27
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A independently read original source; authored scope, period, raw amounts/units/qualifiers and bound support assessed; current numerical restrictions retained"
+    }
+  ]
+}

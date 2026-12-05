@@ -1,0 +1,64 @@
+{
+  "kind": "offline_engineering_only",
+  "real_model_requests": 0,
+  "new_business_tasks": 0,
+  "pytest_args": [
+    "tests/unit/test_research/test_company_profile_review_owner_hint.py",
+    "-k",
+    "original_003 or saved_parent_target or saved_local_limits",
+    "-x"
+  ],
+  "exit_code": 0,
+  "protected_unchanged": true,
+  "protected_sha256": {
+    "/home/python/Quote/research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "/home/python/Quote/research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "/home/python/Quote/tests/fixtures/company_profile/review_owner_hint_jinhua_6gu.json.gz": "14b1ca7e2e7e9e387a81af5e06328b526fa02206193f179bfc777d1dd7948cd9",
+    "/home/python/Quote/tests/fixtures/company_profile/review_owner_hint_tielong_6gu.json.gz": "2ca6b3b219b802f9e9c527d4957f1094646f8ee2b708f26e6920da05490d28b7"
+  },
+  "implementation_sha256": {
+    "workpaper_review.py": "200e3d59d0d921bd6f595c5ae84db3b213e537d96dd738e8010103034425b385",
+    "workpaper_llm.py": "ea804fef82857a4b75db6b00f9ed8a081ca017c67aa30f8946f510d4d554fe90",
+    "task_entry.py": "3962131238510775cce4620ab4db546bf8d376eb8f300947d9be7c33638be027",
+    "runtime.py": "2a142320186a36fd52ab12fd0cde26cf911026dfd14529ab1db41b7f46265370"
+  },
+  "runs": [
+    {
+      "label": "portable",
+      "pytest_args": [
+        "tests/unit/test_research/test_company_profile_review_owner_hint.py",
+        "-k",
+        "original_003 or saved_parent_target or saved_local_limits",
+        "-x"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "original_runtime_reads_forbidden": true,
+  "passed": 11,
+  "skipped": 0,
+  "deselected": 19,
+  "accepted_owner_code_unchanged": true,
+  "test_file_sha256": "5c1e974f0db4b5761ffc90d3e92c5deca46756c1a672399f6c8c09546f525f42",
+  "cleanup": {
+    "removed": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-fix-b-20261205/pytest",
+        "bytes": 10765856
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-fix-b-20261205/cache",
+        "bytes": 2872
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-fix-b-20261205/logs",
+        "bytes": 0
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-fix-b-20261205/pytest.log",
+        "bytes": 21285
+      }
+    ],
+    "removed_bytes": 10790013
+  }
+}

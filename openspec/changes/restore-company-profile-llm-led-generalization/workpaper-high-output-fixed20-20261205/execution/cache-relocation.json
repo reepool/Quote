@@ -1,0 +1,38 @@
+{
+  "frozen_seals_not_rewritten": true,
+  "reparsed_or_downloaded": false,
+  "artifacts": [
+    {
+      "instrument_id": "000157.SZ",
+      "original": "/home/python/Quote/data/QuoteBak/company-profile-6gu-b-20261205/native-cache/business_profile_pdfium_recovery.v4/7337024c99356cb2087c09578525461334a1a8dee48f0aee3a61262e5fbba6ce_57e1dd4f16ef40ff.json.gz",
+      "canonical": "/home/python/Quote/data/filings/announcements/blobs/73/derived/business_profile_pdfium_recovery.v4/7337024c99356cb2087c09578525461334a1a8dee48f0aee3a61262e5fbba6ce_57e1dd4f16ef40ff.json.gz",
+      "sha256": "ee8def7023bbe11bc6a5ac545a0da6a953683d160aac858c281cc69251998a66",
+      "bytes": 233750,
+      "already_present_identical": false
+    },
+    {
+      "instrument_id": "300308.SZ",
+      "original": "/home/python/Quote/data/QuoteBak/company-profile-6gu-b-20261205/native-cache/business_profile_pdfium_recovery.v4/0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e_57e1dd4f16ef40ff.json.gz",
+      "canonical": "/home/python/Quote/data/filings/announcements/blobs/02/derived/business_profile_pdfium_recovery.v4/0290f380253dde79613d43a1c6203674ae36cb89f849f063668ccde9a8789b5e_57e1dd4f16ef40ff.json.gz",
+      "sha256": "5a43e69cc13f5847892dd5197bbbbdbf5de7df79300a8d13bce8a06ec0cd1563",
+      "bytes": 172791,
+      "already_present_identical": false
+    },
+    {
+      "instrument_id": "600926.SH",
+      "original": "/home/python/Quote/data/QuoteBak/company-profile-6gu-b-20261205/native-cache/business_profile_pdfium_recovery.v4/8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b_57e1dd4f16ef40ff.json.gz",
+      "canonical": "/home/python/Quote/data/filings/announcements/blobs/89/derived/business_profile_pdfium_recovery.v4/8969c2e4b35d820cb1ee90b2cd6b5a5625a4c1226bf3e092d69eceba8d72849b_57e1dd4f16ef40ff.json.gz",
+      "sha256": "6591263f488fd134451aa15d599a1609fd17b8cf728df273005f2ce4d94ac3a5",
+      "bytes": 220651,
+      "already_present_identical": false
+    },
+    {
+      "instrument_id": "002091.SZ",
+      "original": "/home/python/Quote/data/QuoteBak/company-profile-6gu-b-20261205/native-cache/business_profile_pdfium_recovery.v4/bb0011ef32e84c57ef474df7b739a3309929f4896cc3ef9d602be7c1ec2568cc_57e1dd4f16ef40ff.json.gz",
+      "canonical": "/home/python/Quote/data/filings/announcements/blobs/bb/derived/business_profile_pdfium_recovery.v4/bb0011ef32e84c57ef474df7b739a3309929f4896cc3ef9d602be7c1ec2568cc_57e1dd4f16ef40ff.json.gz",
+      "sha256": "6b69dcd47e15f2834d53a2318d4971a58862a9fb41eb58fd4552ebc1041caa5c",
+      "bytes": 255037,
+      "already_present_identical": false
+    }
+  ]
+}

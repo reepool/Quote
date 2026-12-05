@@ -1,0 +1,72 @@
+{
+  "jinhua": {
+    "fixture": "/home/python/Quote/tests/fixtures/company_profile/review_owner_hint_jinhua_6gu.json.gz",
+    "gzip_sha256": "14b1ca7e2e7e9e387a81af5e06328b526fa02206193f179bfc777d1dd7948cd9",
+    "gzip_bytes": 64078,
+    "uncompressed_bytes": 271948,
+    "responses": [
+      {
+        "receipt_number": 3,
+        "raw_content_sha256": "1ffeff09a0d1605ceea3185925325d294a8b707a74e17ea74da6bc06595fca2f"
+      }
+    ],
+    "original_files": {
+      "review_checkpoint": {
+        "relative_path": "output/company_profile_common_core.v1/checkpoints/bp-work-7a247da9ea5b29709a7afa4f.json",
+        "sha256": "cbcd497621c2b56b1a8ef7360efbb2775b35d46b5c4752c1b6308b43e697cd87"
+      },
+      "review_record": {
+        "relative_path": "output/company_profile_common_core.v1/bp-work-7a247da9ea5b29709a7afa4f.json",
+        "sha256": "b7b708be657527c949ad0672f917f6648a4414d96a14fc22f323c348ffb7562a"
+      },
+      "receipt_003": {
+        "relative_path": "checkpoints/executions/profile-http-889d13e9688765a41cb2e69a428322b5/receipts/003.json",
+        "sha256": "f656f5ddcc34eb65d2c21d90f0d26290b0827d5905d8b515b25980d0c086e63a"
+      }
+    },
+    "original_files_unchanged": true
+  },
+  "tielong": {
+    "fixture": "/home/python/Quote/tests/fixtures/company_profile/review_owner_hint_tielong_6gu.json.gz",
+    "gzip_sha256": "2ca6b3b219b802f9e9c527d4957f1094646f8ee2b708f26e6920da05490d28b7",
+    "gzip_bytes": 84376,
+    "uncompressed_bytes": 392784,
+    "responses": [
+      {
+        "receipt_number": 3,
+        "raw_content_sha256": "a30be996db7bd76fa434404835a6bcf2e60c83e2578216d5feb750bc40fab647"
+      },
+      {
+        "receipt_number": 4,
+        "raw_content_sha256": "79b99719754aa2c4cd5a3b6a1b812f2ce2da9b6b55534916ecc36cd4efc5061d"
+      },
+      {
+        "receipt_number": 5,
+        "raw_content_sha256": "a49cd94bf5bc74a8d12df8558db4e1d61cdb708780ab76bbd791fdaaf70931ed"
+      }
+    ],
+    "original_files": {
+      "review_checkpoint": {
+        "relative_path": "output/company_profile_common_core.v1/checkpoints/bp-work-3fc7063233a3928e0ba2cf26.json",
+        "sha256": "e46ad5ef7516356a761d7c77b09b4470cf4a68fec8df1a1d39f23205c54ca66a"
+      },
+      "review_record": {
+        "relative_path": "output/company_profile_common_core.v1/bp-work-3fc7063233a3928e0ba2cf26.json",
+        "sha256": "0eb23445fa030058f3b4449949a5398e386f42cd27f5f94f2b1992d6d73d68da"
+      },
+      "receipt_003": {
+        "relative_path": "checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/003.json",
+        "sha256": "eb64751e901bdbfee0f8256643203a1f477d0095bb034efa5524c712d6e28cc3"
+      },
+      "receipt_004": {
+        "relative_path": "checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/004.json",
+        "sha256": "7bc0267c532760d0e55cc4bad4b25aa97c2ec1bc78e35ddc68b964d1aa44ade3"
+      },
+      "receipt_005": {
+        "relative_path": "checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/005.json",
+        "sha256": "e92563d41593d8c69314b956330e705cc10c7d039b944f9bdaad8c092ffe0ed0"
+      }
+    },
+    "original_files_unchanged": true
+  }
+}

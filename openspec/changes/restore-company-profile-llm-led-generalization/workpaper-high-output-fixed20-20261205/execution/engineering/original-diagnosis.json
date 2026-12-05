@@ -1,0 +1,229 @@
+{
+  "scope": "920015.BJ 锦华；仅已结束task的保存响应离线绑定诊断，非真实修订/终核/新20预演",
+  "task_id": "profile-http-889d13e9688765a41cb2e69a428322b5",
+  "seed_work_id": "bp-work-d006c662cf17d2b7ce1fee11",
+  "review_work_id": "bp-work-7a247da9ea5b29709a7afa4f",
+  "runtime_read_only": "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205",
+  "output_root": "/home/python/Quote/data/QuoteBak/company-profile-6gu-live-b-diagnosis-20261205",
+  "method": {
+    "typed_frozen_modules": [
+      "models",
+      "workpaper",
+      "workpaper_source_requests"
+    ],
+    "exact_frozen_binding_lines": [
+      1386,
+      1540
+    ],
+    "boundary": "Stop before if targets / repair request. No TaskService, gateway, writer, database or entrypoint.",
+    "candidate": "reproduce.py:CANDIDATE (in-memory AST only)",
+    "default": "off; diagnostic-only explicit opt-in",
+    "provider_transport": "not imported or constructed",
+    "model_calls": 0,
+    "new_tasks": 0
+  },
+  "original": {
+    "state": "incomplete",
+    "physical_requests": 3,
+    "charged_tokens": 195891,
+    "cost_status": "unknown",
+    "phases": [
+      "select_profile_sections",
+      "extract_profile_workpaper",
+      "review_profile_workpaper"
+    ],
+    "facts": 59,
+    "review_findings": 11,
+    "other_findings_preserved": 10,
+    "raw_response_sha256": "1ffeff09a0d1605ceea3185925325d294a8b707a74e17ea74da6bc06595fca2f",
+    "original_draft_hash": "a3b8523cb707afee55ebea714c2b5aac181b47a75e4e3cd5c3aa93df5c5c09f1",
+    "binding": {
+      "binding_contract_status": "incomplete",
+      "error": "复核意见隔离：f-scp-f1-citation；review finding names unknown element；原回复保留。",
+      "checked_fact_count": 59,
+      "bound_finding_count": 10,
+      "resolutions": {
+        "metrics_limited": 8,
+        "subject_scope_limited": 2,
+        "quarantined": 1
+      },
+      "repair_target_ids": [],
+      "notes": [
+        "复核意见隔离：f-scp-f1-citation；review finding names unknown element；原回复保留。"
+      ]
+    }
+  },
+  "candidate_offline_only": {
+    "binding_contract_status": "completed",
+    "error": null,
+    "checked_fact_count": 59,
+    "bound_finding_count": 11,
+    "resolutions": {
+      "metrics_limited": 8,
+      "subject_scope_limited": 2,
+      "quarantined": 1
+    },
+    "repair_target_ids": [
+      "scp-f1"
+    ],
+    "notes": [
+      "离线候选父级hint归一化：f-scp-f1-citation/scp-f1: supply_chain -> position；原响应未改。"
+    ]
+  },
+  "citation_semantics": {
+    "fact_id": "scp-f1",
+    "canonical_owner": "position",
+    "currently_bound": [
+      "source-0036",
+      "source-0008"
+    ],
+    "reviewer_also_cites": "source-0039",
+    "physical_pages": {
+      "source-0008": [
+        12
+      ],
+      "source-0036": [
+        48
+      ],
+      "source-0039": [
+        51
+      ]
+    },
+    "parent_and_fact_really_supplied_in_003_request": true,
+    "finding_has_basis": "原绑12/48页能源电力为下游用途，51页另有蒸汽/电采购；仅归一hint不能修补事实引用。",
+    "no_evidence_or_fact_changed": true
+  },
+  "cases": [
+    {
+      "name": "saved_original_exact_failure",
+      "passed": true
+    },
+    {
+      "name": "opt_in_parent_owner_binding_only",
+      "passed": true
+    },
+    {
+      "name": "all_other_10_findings_exactly_preserved",
+      "passed": true
+    },
+    {
+      "name": "only_element_changes_no_fact_evidence_action_hash_or_numbers",
+      "passed": true
+    },
+    {
+      "name": "unknown_evidence_stays_rejected",
+      "passed": true,
+      "rejection": "复核意见隔离：f-scp-f1-citation；review finding identity/evidence is unknown or duplicated；原回复保留。"
+    },
+    {
+      "name": "unknown_fact_id_not_mapped",
+      "passed": true,
+      "rejection": "复核意见隔离：f-scp-f1-citation；review finding names unknown element；原回复保留。"
+    },
+    {
+      "name": "no_id_omission_cannot_create_child_fact",
+      "passed": true,
+      "rejection": "复核意见隔离：f-scp-f1-citation；review finding names unknown element；原回复保留。"
+    },
+    {
+      "name": "misspelled_parent_not_mapped",
+      "passed": true,
+      "rejection": "复核意见隔离：f-scp-f1-citation；review finding names unknown element；原回复保留。"
+    },
+    {
+      "name": "parent_cannot_map_non_supply_owner",
+      "passed": true,
+      "rejection": "复核意见隔离：f-scp-f1-citation；review finding names unknown element；原回复保留。"
+    },
+    {
+      "name": "stale_metric_hash_stays_rejected",
+      "passed": true,
+      "rejection": "复核意见隔离：f-ps-f1-limit-metrics；metric-only finding has stale fact hash, wrong element or unknown/duplicate positions；原回复保留。"
+    },
+    {
+      "name": "wrong_metric_position_stays_rejected",
+      "passed": true,
+      "rejection": "复核意见隔离：f-ps-f1-limit-metrics；metric-only finding has stale fact hash, wrong element or unknown/duplicate positions；原回复保留。"
+    },
+    {
+      "name": "stale_subject_hash_stays_rejected",
+      "passed": true,
+      "rejection": "复核意见隔离：f-cm-f1-limit-subject；subject scope finding has stale hash, wrong element, incomplete evidence or incompatible issue；原回复保留。"
+    },
+    {
+      "name": "known_but_incomplete_subject_evidence_stays_rejected",
+      "passed": true,
+      "rejection": "复核意见隔离：f-cm-f2-limit-subject；subject scope finding has stale hash, wrong element, incomplete evidence or incompatible issue；原回复保留。"
+    },
+    {
+      "name": "duplicate_finding_id_stays_rejected",
+      "passed": true,
+      "rejection": "复核意见隔离：f-scp-f1-citation；review finding identity/evidence is unknown or duplicated；原回复保留。; 复核意见隔离：f-scp-f1-citation；review finding identity/evidence is unknown or duplicated；原回复保留。"
+    },
+    {
+      "name": "canonical_child_behavior_unchanged",
+      "passed": true
+    },
+    {
+      "name": "non_compact_identity_not_opted_in",
+      "passed": true
+    },
+    {
+      "name": "parent_owner_upstream_inputs_structural_only",
+      "passed": true
+    },
+    {
+      "name": "parent_owner_downstream_customers_structural_only",
+      "passed": true
+    },
+    {
+      "name": "absent_optional_supply_chain_not_invented",
+      "passed": true
+    },
+    {
+      "name": "duplicate_fact_id_rejected_by_real_seed_model_before_fact_map",
+      "passed": true
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "recommendation": {
+    "modify_fact_map": false,
+    "code_point": "workpaper_review.py:1414 before known-hint normalization; keep unknown-element rejection at 1426-1429",
+    "condition": "explicit new consumption policy AND compact_core AND exact supplied supply_chain parent hint AND unique existing affected_fact_id AND actual owner in supplied supply-chain children",
+    "version_required": true,
+    "version_scope": "新显式消费策略/处理身份，纳入identity/hash及产物记录；旧默认与冻结v24/v18不变。未来原owner workpaper_processing_identity/task-plan接线另卡处理。",
+    "do_not_add_parent_to_global_known_set": true,
+    "do_not_guess": "No content inference, fuzzy aliases, no-ID additions, hash/evidence/action/numeric edits.",
+    "future_validation": "先复用本保存响应和上述正反例，再验证显式身份隔离及原owner修订/候选自身终核硬约束；真实修订/终核仅在另获范围/预算授权后验证。"
+  },
+  "limits": [
+    "Binding contract completed is only the pre-repair local boundary; whole task remains incomplete.",
+    "No real repair, final verification, quality improvement, changed batch score or resumed budget.",
+    "No A reference/answer/audit read; no other company receipt/response read.",
+    "Frozen code and original evidence unchanged; hashes cover only listed immutable inputs, not live runtime as a whole."
+  ],
+  "protected_inputs_sha256_before_equals_after": {
+    "app/research/company_profile/models.py": "e85e4bd785ad698b814b84ecb69cba750f118a37140775d596fe01c3e12e2a2b",
+    "app/research/company_profile/workpaper.py": "12e8906de6769c8f9d12a02b598d97c82f175e2f3da2dd76c4d311df146a8d66",
+    "app/research/company_profile/workpaper_review.py": "f442c75080ee6948c4ce27beebab4d8b8da92a0501412e13cc2080185463025a",
+    "app/research/company_profile/workpaper_source_requests.py": "a82d55304cfd6795203ad2da9537eb4f584951f3eae3c9a481b56ebdda7688b3",
+    "app/research/company_profile/workpaper_llm.py": "f3fbf9ecae3c672bad162c13d19ec925f7c27c14aa77322d4b22a2336cd7acea",
+    "output/company_profile_common_core.v1/bp-work-d006c662cf17d2b7ce1fee11.json": "335aa3c4f1343bc556f05e9dbf6a045a8592a3ff1b0e59b4e1bc7a5ea89bba9e",
+    "output/company_profile_common_core.v1/bp-work-7a247da9ea5b29709a7afa4f.json": "b7b708be657527c949ad0672f917f6648a4414d96a14fc22f323c348ffb7562a",
+    "output/company_profile_common_core.v1/checkpoints/bp-work-7a247da9ea5b29709a7afa4f.json": "cbcd497621c2b56b1a8ef7360efbb2775b35d46b5c4752c1b6308b43e697cd87",
+    "checkpoints/executions/profile-http-889d13e9688765a41cb2e69a428322b5/budget.json": "36f479ac560624149e76640ba8e41adf69f89a9ec37f83a4a52a4f582824b73e",
+    "checkpoints/executions/profile-http-889d13e9688765a41cb2e69a428322b5/result.json": "70f197dddc60b9b9d6fbcd8622f2f863e732742b07d5cac4e8f5820db671e351",
+    "checkpoints/executions/profile-http-889d13e9688765a41cb2e69a428322b5/receipts/001.json": "a8cd6f036a4920dd3678bf3623229e4492bc5bc8af11f21c5dcda6c14d33ba57",
+    "checkpoints/executions/profile-http-889d13e9688765a41cb2e69a428322b5/receipts/002.json": "76666f3bc585872fe8019a6542d6d228781d6efff2583c2e523c86678221bbf0",
+    "checkpoints/executions/profile-http-889d13e9688765a41cb2e69a428322b5/receipts/003.json": "f656f5ddcc34eb65d2c21d90f0d26290b0827d5905d8b515b25980d0c086e63a"
+  },
+  "cleanup": {
+    "baseline_diagnostic_root": "empty",
+    "deleted": [],
+    "released_bytes": 0,
+    "retained": "reproduce.py, diagnosis.json, diagnosis.md only; needed for A review; removable after acceptance",
+    "other_task_artifacts": "ownership out of scope; untouched"
+  },
+  "git": "No Git operation, repository patch, commit or push; this task explicitly prohibits them."
+}

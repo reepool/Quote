@@ -1,0 +1,223 @@
+{
+  "kind": "offline_engineering_only",
+  "real_model_requests": 0,
+  "new_business_tasks": 0,
+  "pytest_args": [
+    "tests/unit/test_research/test_company_profile_review_owner_hint.py::test_explicit_plan_selection_reaches_provider_and_saved_review_fresh_read[http]",
+    "-x"
+  ],
+  "exit_code": 0,
+  "protected_unchanged": true,
+  "protected_sha256": {
+    "/home/python/Quote/research/company_profile/core_evidence_selection.py": "ec85df0ec7f0c89e13f6dd1bbeecd4b4838f3af587819a8c4014c95fe60f5f1d",
+    "/home/python/Quote/research/company_profile/core_skeleton.py": "288c1e58ee1f4d94096a19bc5e27df516c49bc7a2caa6b3329414dd1756027bc",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/app/research/company_profile/workpaper_review.py": "f442c75080ee6948c4ce27beebab4d8b8da92a0501412e13cc2080185463025a",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/app/research/company_profile/workpaper_llm.py": "f3fbf9ecae3c672bad162c13d19ec925f7c27c14aa77322d4b22a2336cd7acea",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/app/research/company_profile/task_entry.py": "a50f1a27049c40cdb321d3ac9ba2c4ef61070ca5c055d5056a4df6c854a88330",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/app/research/company_profile/runtime.py": "08323ab1559102017a63c2bb9664de82cfdca6b498d33970197b724db4f6bbef",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-889d13e9688765a41cb2e69a428322b5/budget.json": "36f479ac560624149e76640ba8e41adf69f89a9ec37f83a4a52a4f582824b73e",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-889d13e9688765a41cb2e69a428322b5/started.json": "08403740cd4526ec3546e0c2e097bb80ae67501e3cf2e0e07379aa5ac5049790",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-889d13e9688765a41cb2e69a428322b5/result.json": "70f197dddc60b9b9d6fbcd8622f2f863e732742b07d5cac4e8f5820db671e351",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-889d13e9688765a41cb2e69a428322b5/receipts/002.json": "76666f3bc585872fe8019a6542d6d228781d6efff2583c2e523c86678221bbf0",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-889d13e9688765a41cb2e69a428322b5/receipts/001.json": "a8cd6f036a4920dd3678bf3623229e4492bc5bc8af11f21c5dcda6c14d33ba57",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-889d13e9688765a41cb2e69a428322b5/receipts/003.json": "f656f5ddcc34eb65d2c21d90f0d26290b0827d5905d8b515b25980d0c086e63a",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/output/company_profile_common_core.v1/bp-work-7a247da9ea5b29709a7afa4f.json": "b7b708be657527c949ad0672f917f6648a4414d96a14fc22f323c348ffb7562a",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/output/company_profile_common_core.v1/checkpoints/bp-work-7a247da9ea5b29709a7afa4f.json": "cbcd497621c2b56b1a8ef7360efbb2775b35d46b5c4752c1b6308b43e697cd87",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/budget.json": "40ca3b27687d2a13140324f240a585f9e89962c68968d703d03a5ae10cf091da",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/started.json": "ca277eef5c7e62a0a1b7326e93dad41bc5d0c3b7cb4c584aeb32b4245d447057",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/result.json": "c0dc6cd19ff03b2067aa5356ec4630dcf1217dffe64407d51ef9f32a85afd787",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/002.json": "cdf6139b5b468e30c00f454ef6f823181b41ec4cd6f48f34160f1b0ec1218630",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/006.json": "a0d8ee6a0d1ac867d0ff6efbf453b0b29be2454b49fdc4469815b4f345923f22",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/010.json": "03e4da6cb924b9b12c77abd50d8e43f530dcb509154111a6a1bc4c8f46db44df",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/007.json": "ca0e2201b1460c3c45aacb6715e70be3916652f87d4e159f79c90ec2255f6f01",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/004.json": "7bc0267c532760d0e55cc4bad4b25aa97c2ec1bc78e35ddc68b964d1aa44ade3",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/001.json": "2ed1b7df40402d56fe54eda904dc56a69a6f9036b05c3a419f47380fcbff1ba3",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/005.json": "e92563d41593d8c69314b956330e705cc10c7d039b944f9bdaad8c092ffe0ed0",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/003.json": "eb64751e901bdbfee0f8256643203a1f477d0095bb034efa5524c712d6e28cc3",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/008.json": "3690ac2608d4b09b22b5df86d65372f26f35575ed491f4b58e272e24c2c8b0d5",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/checkpoints/executions/profile-http-f0d21d27be6fc2207d744d90578e9ad2/receipts/009.json": "7053b4544aaf5512464ade3d66699a2ce52b0316eb517b7343be2eab0e926a73",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/output/company_profile_common_core.v1/bp-work-3fc7063233a3928e0ba2cf26.json": "0eb23445fa030058f3b4449949a5398e386f42cd27f5f94f2b1992d6d73d68da",
+    "/home/python/Quote/data/QuoteBak/company-profile-6gu-b2-runtime-20261205/output/company_profile_common_core.v1/checkpoints/bp-work-3fc7063233a3928e0ba2cf26.json": "e46ad5ef7516356a761d7c77b09b4470cf4a68fec8df1a1d39f23205c54ca66a"
+  },
+  "implementation_sha256": {
+    "workpaper_review.py": "200e3d59d0d921bd6f595c5ae84db3b213e537d96dd738e8010103034425b385",
+    "workpaper_llm.py": "ea804fef82857a4b75db6b00f9ed8a081ca017c67aa30f8946f510d4d554fe90",
+    "task_entry.py": "3962131238510775cce4620ab4db546bf8d376eb8f300947d9be7c33638be027",
+    "runtime.py": "2a142320186a36fd52ab12fd0cde26cf911026dfd14529ab1db41b7f46265370"
+  },
+  "runs": [
+    {
+      "label": "direct",
+      "pytest_args": [
+        "tests/unit/test_research/test_company_profile_review_owner_hint.py",
+        "-k",
+        "not explicit_plan_selection"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "entry",
+      "pytest_args": [
+        "tests/unit/test_research/test_company_profile_review_owner_hint.py",
+        "-k",
+        "explicit_plan_selection",
+        "-x"
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "http",
+      "pytest_args": [
+        "tests/unit/test_research/test_company_profile_review_owner_hint.py::test_explicit_plan_selection_reaches_provider_and_saved_review_fresh_read[http]",
+        "tests/unit/test_research/test_company_profile_6gm_processing_policy.py::test_omitted_field_keeps_serialization_and_hash_exact",
+        "tests/unit/test_research/test_company_profile_6gk_dual_pool_plan.py::test_v1_shape_and_processing_defaults_stay_exact",
+        "tests/unit/test_research/test_company_profile_stage_bound_contract.py::test_new_repair_target_and_own_final_guards_stay_strict",
+        "tests/unit/test_research/test_company_profile_6gp_source_requests.py::test_source_metadata_survives_saved_initial_and_repair_for_final_only_resume",
+        "tests/unit/test_research/test_company_profile_6gp_source_requests.py::test_nonempty_existing_review_repairs_fact_despite_bad_source_metadata"
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "httpfinal",
+      "pytest_args": [
+        "tests/unit/test_research/test_company_profile_review_owner_hint.py::test_explicit_plan_selection_reaches_provider_and_saved_review_fresh_read[http]",
+        "-x"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "unique_test_results": {
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_original_003_full_review_owner_preserves_other_findings_and_raw_bytes[jinhua]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_original_003_full_review_owner_preserves_other_findings_and_raw_bytes[tielong]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_parent_target_candidate_requires_its_own_final_and_persistent_owner[accept-jinhua]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_parent_target_candidate_requires_its_own_final_and_persistent_owner[reject-jinhua]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_parent_target_candidate_requires_its_own_final_and_persistent_owner[missing_own_citation-jinhua]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_parent_target_candidate_requires_its_own_final_and_persistent_owner[missing_check-jinhua]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_parent_target_candidate_requires_its_own_final_and_persistent_owner[unknown_evidence-jinhua]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_new_mode_uses_id_for_any_hint_legacy_remains_strict[supply_chain]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_new_mode_uses_id_for_any_hint_legacy_remains_strict[supply_chain.position]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_new_mode_uses_id_for_any_hint_legacy_remains_strict[unregistered/path]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_new_mode_uses_id_for_any_hint_legacy_remains_strict[supply_chian]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_new_mode_uses_id_for_any_hint_legacy_remains_strict[limitations]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[unknown_id]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[missing_id]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[unknown_source]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[missing_coverage]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[duplicate_coverage]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[duplicate_finding]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[unauthorized_action]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[extra_field]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[unflagged_repair]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_new_fact_omission_still_requires_registered_owner_and_duplicate_fact_ids_fail": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_local_limits_keep_exact_hash_position_and_evidence_constraints[metric_hash-jinhua]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_local_limits_keep_exact_hash_position_and_evidence_constraints[metric_index-jinhua]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_local_limits_keep_exact_hash_position_and_evidence_constraints[subject_hash-jinhua]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_local_limits_keep_exact_hash_position_and_evidence_constraints[subject_evidence-jinhua]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_absent_selection_preserves_old_plan_hash_and_new_identity_is_distinct[v1]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_absent_selection_preserves_old_plan_hash_and_new_identity_is_distinct[v2]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_explicit_plan_selection_reaches_provider_and_saved_review_fresh_read[cli]": "passed",
+    "tests.unit.test_research.test_company_profile_review_owner_hint::test_explicit_plan_selection_reaches_provider_and_saved_review_fresh_read[http]": "passed",
+    "tests.unit.test_research.test_company_profile_6gm_processing_policy::test_omitted_field_keeps_serialization_and_hash_exact[v1-031d2e125a0b906ec45709365cf45fafc7c320b0738d3fbf495b2a04db4df480]": "passed",
+    "tests.unit.test_research.test_company_profile_6gm_processing_policy::test_omitted_field_keeps_serialization_and_hash_exact[v2-3971959e338bd18ee8afa3532a1278c047f262e5652b14d73526cac929863512]": "passed",
+    "tests.unit.test_research.test_company_profile_6gk_dual_pool_plan::test_v1_shape_and_processing_defaults_stay_exact": "passed",
+    "tests.unit.test_research.test_company_profile_stage_bound_contract::test_new_repair_target_and_own_final_guards_stay_strict[unknown]": "passed",
+    "tests.unit.test_research.test_company_profile_stage_bound_contract::test_new_repair_target_and_own_final_guards_stay_strict[duplicate]": "passed",
+    "tests.unit.test_research.test_company_profile_stage_bound_contract::test_new_repair_target_and_own_final_guards_stay_strict[no_final]": "passed",
+    "tests.unit.test_research.test_company_profile_stage_bound_contract::test_new_repair_target_and_own_final_guards_stay_strict[bad_final]": "passed",
+    "tests.unit.test_research.test_company_profile_stage_bound_contract::test_new_repair_target_and_own_final_guards_stay_strict[extra_lane]": "passed",
+    "tests.unit.test_research.test_company_profile_6gp_source_requests::test_source_metadata_survives_saved_initial_and_repair_for_final_only_resume[False]": "passed",
+    "tests.unit.test_research.test_company_profile_6gp_source_requests::test_source_metadata_survives_saved_initial_and_repair_for_final_only_resume[True]": "passed",
+    "tests.unit.test_research.test_company_profile_6gp_source_requests::test_nonempty_existing_review_repairs_fact_despite_bad_source_metadata": "passed"
+  },
+  "test_run_reports": [
+    {
+      "report": "junit.xml",
+      "statuses": {
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_original_003_full_review_owner_preserves_other_findings_and_raw_bytes[jinhua]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_original_003_full_review_owner_preserves_other_findings_and_raw_bytes[tielong]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_parent_target_candidate_requires_its_own_final_and_persistent_owner[accept-jinhua]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_parent_target_candidate_requires_its_own_final_and_persistent_owner[reject-jinhua]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_parent_target_candidate_requires_its_own_final_and_persistent_owner[missing_own_citation-jinhua]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_parent_target_candidate_requires_its_own_final_and_persistent_owner[missing_check-jinhua]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_parent_target_candidate_requires_its_own_final_and_persistent_owner[unknown_evidence-jinhua]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_new_mode_uses_id_for_any_hint_legacy_remains_strict[supply_chain]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_new_mode_uses_id_for_any_hint_legacy_remains_strict[supply_chain.position]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_new_mode_uses_id_for_any_hint_legacy_remains_strict[unregistered/path]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_new_mode_uses_id_for_any_hint_legacy_remains_strict[supply_chian]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_new_mode_uses_id_for_any_hint_legacy_remains_strict[limitations]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[unknown_id]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[missing_id]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[unknown_source]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[missing_coverage]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[duplicate_coverage]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[duplicate_finding]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[unauthorized_action]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[extra_field]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_id_policy_cannot_bypass_binding_coverage_or_schema[unflagged_repair]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_new_fact_omission_still_requires_registered_owner_and_duplicate_fact_ids_fail": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_local_limits_keep_exact_hash_position_and_evidence_constraints[metric_hash-jinhua]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_local_limits_keep_exact_hash_position_and_evidence_constraints[metric_index-jinhua]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_local_limits_keep_exact_hash_position_and_evidence_constraints[subject_hash-jinhua]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_saved_local_limits_keep_exact_hash_position_and_evidence_constraints[subject_evidence-jinhua]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_absent_selection_preserves_old_plan_hash_and_new_identity_is_distinct[v1]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_absent_selection_preserves_old_plan_hash_and_new_identity_is_distinct[v2]": "passed"
+      }
+    },
+    {
+      "report": "junit-entry.xml",
+      "statuses": {
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_explicit_plan_selection_reaches_provider_and_saved_review_fresh_read[cli]": "passed",
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_explicit_plan_selection_reaches_provider_and_saved_review_fresh_read[http]": "failed"
+      }
+    },
+    {
+      "report": "junit-http.xml",
+      "statuses": {
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_explicit_plan_selection_reaches_provider_and_saved_review_fresh_read[http]": "failed",
+        "tests.unit.test_research.test_company_profile_6gm_processing_policy::test_omitted_field_keeps_serialization_and_hash_exact[v1-031d2e125a0b906ec45709365cf45fafc7c320b0738d3fbf495b2a04db4df480]": "passed",
+        "tests.unit.test_research.test_company_profile_6gm_processing_policy::test_omitted_field_keeps_serialization_and_hash_exact[v2-3971959e338bd18ee8afa3532a1278c047f262e5652b14d73526cac929863512]": "passed",
+        "tests.unit.test_research.test_company_profile_6gk_dual_pool_plan::test_v1_shape_and_processing_defaults_stay_exact": "passed",
+        "tests.unit.test_research.test_company_profile_stage_bound_contract::test_new_repair_target_and_own_final_guards_stay_strict[unknown]": "passed",
+        "tests.unit.test_research.test_company_profile_stage_bound_contract::test_new_repair_target_and_own_final_guards_stay_strict[duplicate]": "passed",
+        "tests.unit.test_research.test_company_profile_stage_bound_contract::test_new_repair_target_and_own_final_guards_stay_strict[no_final]": "passed",
+        "tests.unit.test_research.test_company_profile_stage_bound_contract::test_new_repair_target_and_own_final_guards_stay_strict[bad_final]": "passed",
+        "tests.unit.test_research.test_company_profile_stage_bound_contract::test_new_repair_target_and_own_final_guards_stay_strict[extra_lane]": "passed",
+        "tests.unit.test_research.test_company_profile_6gp_source_requests::test_source_metadata_survives_saved_initial_and_repair_for_final_only_resume[False]": "passed",
+        "tests.unit.test_research.test_company_profile_6gp_source_requests::test_source_metadata_survives_saved_initial_and_repair_for_final_only_resume[True]": "passed",
+        "tests.unit.test_research.test_company_profile_6gp_source_requests::test_nonempty_existing_review_repairs_fact_despite_bad_source_metadata": "passed"
+      }
+    },
+    {
+      "report": "junit-httpfinal.xml",
+      "statuses": {
+        "tests.unit.test_research.test_company_profile_review_owner_hint::test_explicit_plan_selection_reaches_provider_and_saved_review_fresh_read[http]": "passed"
+      }
+    }
+  ],
+  "final_dedicated_passed": 30,
+  "final_regression_passed": 11,
+  "source_review": "No task-related blocking findings; legacy semantics and strict checks retained.",
+  "cleanup": {
+    "removed": [
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-fix-b-20261205/pytest",
+        "bytes": 2777197
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-fix-b-20261205/cache",
+        "bytes": 236482
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-fix-b-20261205/logs",
+        "bytes": 0
+      },
+      {
+        "path": "/home/python/Quote/data/QuoteBak/company-profile-6gu-fix-b-20261205/pytest.log",
+        "bytes": 82593
+      }
+    ],
+    "removed_bytes": 3096272,
+    "retention": "Keep script, XML receipts, hashes and handoff until A review; original runtime untouched."
+  },
+  "test_file_sha256": "f05eb4bf6a8524ac3feb0790937e9962281aa2a840ca1531b85906bdd9aa8fb4"
+}

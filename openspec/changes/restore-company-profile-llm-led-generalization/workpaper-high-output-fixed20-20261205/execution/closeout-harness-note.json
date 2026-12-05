@@ -1,0 +1,9 @@
+{
+  "scope": "offline_closeout_only",
+  "local_ASGI_harness_attempts": ["terminated_after_event_loop_wait_stall", "all_HTTP_assertions_completed_then_terminated_during_asyncio_run_shutdown"],
+  "business_code_changed_for_harness": false,
+  "adjustment": "reuse accepted test-loop pulse, bound each local ASGI request to 60 seconds, and close the dedicated offline loop without asyncio.run executor-shutdown wait",
+  "model_calls": 0,
+  "main_dataset_writes": 0,
+  "original_real_run_or_scores_changed": false
+}

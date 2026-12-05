@@ -1,0 +1,22 @@
+{
+  "result": "failed",
+  "acceptance": "acceptance.json",
+  "research_delivery": "execution/delivery",
+  "source_audits": "execution/audits",
+  "real_resources": "execution/resources.json",
+  "offline_verification": "execution/engineering/verification.json",
+  "timing": {
+    "business_wall_seconds_from_marker_to_last_terminal": 8188.146825313568,
+    "summed_company_task_seconds": 8163.823192,
+    "pdf_and_reference_preparation_included": false,
+    "parallelism": 1,
+    "post_run_independent_audit_time_measured": false
+  },
+  "http_verification": {
+    "seven_details_equal_reader": true,
+    "batch_equals_fresh_equals_export": true,
+    "undispatched_detail_404": true,
+    "in_process_ASGI": true,
+    "main_service_changed": false
+  }
+}

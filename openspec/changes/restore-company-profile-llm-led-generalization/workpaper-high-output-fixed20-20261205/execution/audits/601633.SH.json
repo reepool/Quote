@@ -1,0 +1,530 @@
+{
+  "instrument_id": "601633.SH",
+  "author": "A",
+  "status": "audited_current_automatic_layer",
+  "automatic_pack_sha256": "1e6618c7a9f8d5d8478ad4e69387bfddaf711ab79b8a32d3281ad921617a3c69",
+  "core": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "supporting_ids": [
+      "bs-n3",
+      "bs-n4",
+      "ps-n1",
+      "ps-n2",
+      "rm-n1",
+      "rm-n2"
+    ],
+    "rationale": "Auto and components design/R&D/production/sales/service, vehicle classes and product sale/labor consideration covered; optional subproduct amounts not completion prerequisites"
+  },
+  "audited_unique_objects": 47,
+  "supported_unique_objects": 47,
+  "errors_in_current_visible_objects": 0,
+  "first_read_diagnostic": {
+    "visible_objects": 48,
+    "definite_incomplete_citations": [
+      "cc-n3"
+    ],
+    "note": "The actual initial source-0016 p19 lacks the directors clause. Final candidate adds source-0027 p30 and passed its own real verification; no A answer sent."
+  },
+  "model_review_effect": {
+    "cc_n3": "citation actually corrected and verified",
+    "rm_f5": "repair rejected and object withheld; source subject ambiguity not silently rewritten by A",
+    "numeric_scope_limits": "visible prose retained, only exact designated metric/scope fields limited"
+  },
+  "boundary": {
+    "supplemental_population": "separate core/risk/supplement classification to be counted at group summary; full visible census already audited",
+    "audit_method": "census of all 47 visible unique objects, including core and major numeric assertions",
+    "approximate_qualifiers_preserved": true,
+    "source_table_continuation_19_20_supported": true,
+    "other_report_pages_do_not_replace_own_bound_support": true
+  },
+  "visible_metrics": 49,
+  "non_null_metrics": 0,
+  "calculation_coverage": 0,
+  "provisional_company_grade": "usable_text_research_with_explicit_numeric_and_scope_limits",
+  "formal_group_pass": "not_assessed_until_fixed_cohort_closes",
+  "manual_use_review_or_written_answers": 0,
+  "decisions": [
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "bs-n1",
+      "fact_sha256": "bbd70a4f670b53ed82dc639436f1f15ad16647ba0da7ab6401d7fa9fb8a6f51d",
+      "source_pdf_physical_pages": [
+        4
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "bs-n2",
+      "fact_sha256": "10deb87a21e3388ff106c0660f0647ef3a26294d281a3cc6a6dcc27ec24751a8",
+      "source_pdf_physical_pages": [
+        4
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "bs-n3",
+      "fact_sha256": "4a9f46839c3bf797e4f8840b1ed22afb809f5c10fb6e0ce93f97a1ea1b756ce4",
+      "source_pdf_physical_pages": [
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "bs-n4",
+      "fact_sha256": "9b6d77c603716dfeca693ad9f742a75de6123a521ce361bc8d5240ca702345cc",
+      "source_pdf_physical_pages": [
+        19
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "bs-n5",
+      "fact_sha256": "2246c57aac789b9c371df82202185fdbe993e432c5a6768044341855f4104433",
+      "source_pdf_physical_pages": [
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "ps-f1",
+      "fact_sha256": "8d075aa4fc713e0d7b6cbc633d4a59c51e59ce6ade21c62c4d3010e04e371052",
+      "source_pdf_physical_pages": [
+        20
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "ps-f2",
+      "fact_sha256": "7639cde6753df0bd997eee80717dbfae02193f52178b59bda3625fcaef0439e0",
+      "source_pdf_physical_pages": [
+        20
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "ps-f3",
+      "fact_sha256": "6159d2ba93c5d4505d68c2334a9b51d20ab0410335b66caf3c4888c6ad4175de",
+      "source_pdf_physical_pages": [
+        21
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "ps-f4",
+      "fact_sha256": "d477719366403116c9616f888d6c4b2341b4abdd527642a2c41eeaeafb159b72",
+      "source_pdf_physical_pages": [
+        21
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "ps-f5",
+      "fact_sha256": "58a67dd6d804c8f4b6fd365a9762522375070c4e40cd504f5cfefcded37887d3",
+      "source_pdf_physical_pages": [
+        21
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "ps-n1",
+      "fact_sha256": "10ab23cc546500fca0a7ccfd6c4988fee5c07e32602a1d9e6a31f9291491dca4",
+      "source_pdf_physical_pages": [
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "ps-n2",
+      "fact_sha256": "46c82e61b1b93e3013af568c7ea0d811916e8022e7c7289f0e17de5c5e5d67e7",
+      "source_pdf_physical_pages": [
+        20
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "ps-n3",
+      "fact_sha256": "682935f48a93e4312c7daf1b59fff8160d14b055ad46565544a5a508d869f769",
+      "source_pdf_physical_pages": [
+        24,
+        25
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "ps-n4",
+      "fact_sha256": "aa46d2b488cf3e23ff325e07589d72a2b0eb84c34fd92da49b39d8811c5af0fc",
+      "source_pdf_physical_pages": [
+        22
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "rm-f1",
+      "fact_sha256": "777b3dbbee3910c0097c8f315f5e94faa6c622a4d961147551d5df820a97d21f",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "rm-f2",
+      "fact_sha256": "82c96205a6aed7fd3a9b073cffc85b02e1eb8f5af1638f40e1f1f9580356c719",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "rm-f3",
+      "fact_sha256": "f13e04dde92f4d317dd2649b91762a53977f69273d39cc518494c6bdd478421d",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "rm-f4",
+      "fact_sha256": "d77bb27076a6ac185c5a7ddd7910982180c27f1c1e21baa3be732336d133c287",
+      "source_pdf_physical_pages": [
+        28
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "rm-n1",
+      "fact_sha256": "385fe970a0fa57252b55660d1dc6e40943ff9b37cfb1734be45cc8434ad4201f",
+      "source_pdf_physical_pages": [
+        16,
+        28
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "rm-n2",
+      "fact_sha256": "0093fe454eee49652d59b41fbf494c87dc8ac95e6bb30a8f64d7245fae0f8aa2",
+      "source_pdf_physical_pages": [
+        28
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "sm-f2",
+      "fact_sha256": "e446edc4e311074e83b66897bd5278342a9290504bce9f7b844f4ceb2da7402b",
+      "source_pdf_physical_pages": [
+        20,
+        35
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "sm-f3",
+      "fact_sha256": "a6c4f1e174df6e07823c94e140024f3a654736f976bd0ab5fc1f2146aab9aa96",
+      "source_pdf_physical_pages": [
+        19,
+        20
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "sm-f4",
+      "fact_sha256": "761ef3275d68331716c2bff3bf40f067b70a7d56ab1c3ad06d5568490157b96f",
+      "source_pdf_physical_pages": [
+        28
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "sm-f5",
+      "fact_sha256": "9efa3ab54076bc44e0c29db2a871b4e414f5e725d682fa7d0e11cffb088f03e4",
+      "source_pdf_physical_pages": [
+        35
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "oi-f1",
+      "fact_sha256": "8f4ae1f93e4b81aa1963e8e47387d1625d186c6644eedf74157d363ef2550006",
+      "source_pdf_physical_pages": [
+        19
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "oi-f2",
+      "fact_sha256": "763f0fa330123f17f0b9cd32bd1c4780cdb91b2c9653e58567737670a1729ffe",
+      "source_pdf_physical_pages": [
+        19
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "oi-f3",
+      "fact_sha256": "87b3a86676115c7408f9e0d3dc9b53d11b8460faafad4217cd6622a22a67ec8d",
+      "source_pdf_physical_pages": [
+        28
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "oi-f4",
+      "fact_sha256": "50cf997eb7ae28a8e4f51760195c58f55ee63ee510b666fbf0c0fd65069ea773",
+      "source_pdf_physical_pages": [
+        29
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "oi-f5",
+      "fact_sha256": "22cbbf70e7a0fb93c661581b0955516b9154f032e4f01d567f907f83acc15500",
+      "source_pdf_physical_pages": [
+        30
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "oi-n1",
+      "fact_sha256": "4251ed2a2da0a7e742d081067025d7448d37bdc356fd9e7dd27e799c2bb22299",
+      "source_pdf_physical_pages": [
+        19,
+        35
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "oi-n2",
+      "fact_sha256": "ef7289e2a4446e3a776c020622ee49d6e483abc5aaa75035a329d33cccad81c5",
+      "source_pdf_physical_pages": [
+        15
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "oi-n3",
+      "fact_sha256": "e32c18395d281e4820883925c021df7fac864f397aa99448f48c4a29eb07c74f",
+      "source_pdf_physical_pages": [
+        34,
+        35
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "cc-f1",
+      "fact_sha256": "8efd883af1d4c672f62e2571f4e8516338d35c9c25718549d745006557314d4d",
+      "source_pdf_physical_pages": [
+        30
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "cc-n1",
+      "fact_sha256": "4c565269e0ea3395bca946c4d062510c89f0073262e6ddb41d0bbfefb8f3ce0e",
+      "source_pdf_physical_pages": [
+        15,
+        23
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "cc-n2",
+      "fact_sha256": "edbdd6878d7e49b32eea0ee4bb023562a70c5c02b53ed905b2f92da0c9949911",
+      "source_pdf_physical_pages": [
+        17
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "cc-n3",
+      "fact_sha256": "4e731edf6b59fb1d1fc6d2c7fdfb758e8d14ef0dd88f6d0b34f2b8f294822736",
+      "source_pdf_physical_pages": [
+        19,
+        30
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "od-f2",
+      "fact_sha256": "a0f9fe4c2b819abd20e15e675af6075e383916e37e75f1a558673ec5a3d9f4e4",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "od-f3",
+      "fact_sha256": "6f5a5794e41b55dc20423640c40bb693e6c63d6be8ccff602038238daf56b3d4",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "od-f4",
+      "fact_sha256": "ba69739a658f24000c990cb760229c76d31c0b1eace658709c76e57100a35f34",
+      "source_pdf_physical_pages": [
+        16
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "od-f5",
+      "fact_sha256": "f15296c2021dd7327d4c64b433f237a614b3ad0359634d663edf6cc73f4db870",
+      "source_pdf_physical_pages": [
+        27
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "od-n1",
+      "fact_sha256": "01bef0ef532970eec2c5421df6d86dbd5149870b782ab4020f19c7dbbd470fb0",
+      "source_pdf_physical_pages": [
+        10
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "od-n2",
+      "fact_sha256": "6cc13588fde2d8c42e09655d319e3dc22e28ace3d3a7a9a774f9c708e208e8ae",
+      "source_pdf_physical_pages": [
+        17,
+        27
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "mc-f1",
+      "fact_sha256": "714552171143fc9e99278d89f460230938a4c69015da37590f0c31a80264db27",
+      "source_pdf_physical_pages": [
+        18
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "mc-n1",
+      "fact_sha256": "7884c91fc4b0df03f79c3b3e91cf27b54ba3aaf10e25168a39c697c9e1b7ab35",
+      "source_pdf_physical_pages": [
+        18
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "mc-n2",
+      "fact_sha256": "9bd3b197cd924ff6f343b01d88bf225b78e1883786d1607a41a048b14a900a5a",
+      "source_pdf_physical_pages": [
+        18
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "mc-n3",
+      "fact_sha256": "bb5592c58498719035741a49730c1a6dd91d2db1fccb5605fa6927df960ee321",
+      "source_pdf_physical_pages": [
+        21
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    },
+    {
+      "reading_work_id": "bp-work-18f9df939d9711dc4e377181",
+      "fact_id": "mc-n4",
+      "fact_sha256": "d1297d73130a089abc0774187fa29e70857e46186af386f00327e8c3ea5520e8",
+      "source_pdf_physical_pages": [
+        15,
+        23
+      ],
+      "source_support": "supported_with_current_disclosed_limits",
+      "rationale": "A original-source semantic check; authored narrative and visible raw figures/units/periods supported; current metric/scope restrictions retained"
+    }
+  ]
+}

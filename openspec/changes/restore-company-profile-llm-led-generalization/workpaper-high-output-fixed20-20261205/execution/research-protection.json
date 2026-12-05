@@ -1,0 +1,63 @@
+{
+  "network_calls": 0,
+  "model_calls": 0,
+  "original_output_hashes_unchanged": true,
+  "main_dataset_writes": 0,
+  "protected_fact": {
+    "reading_work_id": "bp-work-cd554105366cb69a041d3aa4",
+    "fact_id": "F-REV-002",
+    "original_fact_sha256": "36a2eb9d57a82c58d229625541013507556f1952fcf85c1b962d2fd6012cc6b2",
+    "disposition": "source_only"
+  },
+  "research_profile": {
+    "before_visible": 46,
+    "after_visible": 45,
+    "readings": 3,
+    "other_facts_unchanged": true
+  },
+  "before_after_query_fresh_consistent": true,
+  "export": {
+    "action": "export",
+    "state": "completed",
+    "requested_instrument_ids": [
+      "601633.SH",
+      "603899.SH",
+      "920009.BJ",
+      "920015.BJ",
+      "000582.SZ",
+      "600131.SH",
+      "600125.SH",
+      "603882.SH",
+      "300413.SZ",
+      "002936.SZ",
+      "600109.SH",
+      "601555.SH",
+      "600548.SH",
+      "001979.SZ",
+      "000626.SZ",
+      "000157.SZ",
+      "300308.SZ",
+      "600004.SH",
+      "600926.SH",
+      "002091.SZ"
+    ],
+    "missing_instrument_ids": [
+      "603882.SH",
+      "300413.SZ",
+      "002936.SZ",
+      "600109.SH",
+      "601555.SH",
+      "600548.SH",
+      "001979.SZ",
+      "000626.SZ",
+      "000157.SZ",
+      "300308.SZ",
+      "600004.SH",
+      "600926.SH",
+      "002091.SZ"
+    ],
+    "delivered": 7
+  },
+  "original_automatic_scores_unchanged": true,
+  "beibu_note": "mc-6 is separately marked as disclosure-state uncertainty in the independent audit. Do not mutate its parent paper and invalidate its already completed enrichment chain solely to force this noncore issue to a determined answer."
+}

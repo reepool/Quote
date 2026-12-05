@@ -1,0 +1,32 @@
+[
+  {
+    "path": "docs/development/company_profile_acceptance_program.md",
+    "original_dirty_bytes_preserved_except_own_prefix": true,
+    "baseline_sha256": "56791192eee04d4d0fff4675079788d0d7bac4b31439f1e56140ed8dcc277f86",
+    "own_hunks": 1
+  },
+  {
+    "path": "docs/development/company_profile_delivery_plan.md",
+    "original_dirty_bytes_preserved_except_own_prefix": true,
+    "baseline_sha256": "7a6fbadf84a762f60409e10e2e75f39743d460476939739db5e7c62c99900702",
+    "own_hunks": 1
+  },
+  {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/tasks.md",
+    "original_dirty_bytes_preserved_except_own_prefix": true,
+    "baseline_sha256": "02040dc3681795b56f4be4e1c8473acd571d78435d84b8919a36206db6bd0949",
+    "own_hunks": 1
+  },
+  {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/proposal.md",
+    "original_dirty_bytes_preserved_except_own_prefix": true,
+    "baseline_sha256": "df89abed078846097d1a809de0dca57f90659ef40eddef2b8f5bd9b3f874a058",
+    "own_hunks": 1
+  },
+  {
+    "path": "openspec/changes/restore-company-profile-llm-led-generalization/design.md",
+    "original_dirty_bytes_preserved_except_own_prefix": true,
+    "baseline_sha256": "202a95ca552649eba88b8953118cfefd10589084e9668fc318b634f184542978",
+    "own_hunks": 1
+  }
+]
